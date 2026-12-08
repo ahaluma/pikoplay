@@ -64,6 +64,16 @@ Technically this is one rule in one place (the *cast* of a scene), not special c
 - **Sandpit:** the reworked flow (Eulentour PR 5), as built.
 - **Changing objects** (PR 6), estimating and "what comes first?" (PR 8) stay.
 
+### The website around the game
+
+PikoPlay is a small website with the game inside it. Every page is static and works offline ([the frame](frame.md)).
+
+- **Landing page** (`index.html`): for parents. What PikoPlay is, the characters, the places to play (those that are ready and those still coming), and links to play, install and the parents' area.
+- **The game** (`play.html`): only the children of the device, one card each with their character's face. A tap starts that child's game, **always full screen and in landscape**: the first tap asks for full screen and locks landscape where the device allows it; held upright, the game turns itself sideways. The screen stays on while playing.
+- **Parents' area** (`parents.html`): behind a written sum that small children cannot read. Children, play time, what each child is learning, backup, deleting.
+- **Install page** (`install.html`): put PikoPlay on the home screen, with the device's own install button where there is one and the steps for each device otherwise. Installed, it opens full screen and landscape.
+- **Built for more stations:** the game only plays stations that are registered (`src/stations/index.js`). A new station is one module and one line there; the game, the controller and the landing page pick it up by themselves.
+
 ## What the review asked for, and PikoPlay does from the start
 
 The reviews (ChatGPT, Gemini, checked against the code on 8 December 2026) found one real gap: the model was well described, but the game only used part of it. In PikoPlay:
@@ -99,7 +109,7 @@ Every step is its own pull request, is playable or testable, and is accepted bef
    1. **Stage and pond scene:** stage, characters, tap help, English speech, the pond backdrop and the ducks, with a preview and no maths yet.
    2. **Station format:** one runner plays the state model through the controller and the cast and reports the exact question; the first events of the pond become playable.
    3. **The rest of the pond:** the remaining events and the end.
-4. **Frame:** start page, parents' area, storage, offline.
+4. **Frame:** the website around the game: landing page, the game page with the children's cards (full screen, landscape), parents' area, install page, storage, offline, and the station registry.
 5. **The day:** crossroads, taking turns at the signpost, guests, getting tired, going home.
 6. **The other stations**, one by one: picnic (with cups), brook, playground (slide, ice-cream van, frog pond, seesaw and sandpit), home (cake, dinner, bedroom with the staircase), the ditch.
 7. **Treehouse and patterns:** treehouse with its three games, greetings, baby frog.
@@ -111,6 +121,7 @@ Every step is its own pull request, is playable or testable, and is accepted bef
 
 - All stations that run in Eulentour's day today (14 activities and the treehouse), with the changes above.
 - English, German and Nepali; up to six children per device; parents' area with backup.
+- The website: landing page, install page, full-screen landscape game, offline.
 - First-grade content for children who are further along.
 
 Not in Version 1: questions on the way between stations, new places, activities that exist only as data in Eulentour.

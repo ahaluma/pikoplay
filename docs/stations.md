@@ -48,7 +48,7 @@ Scripts draw in their own frame of 1600 × 900 script units and only use the met
 
 ## Playing a station
 
-`src/stations/<station>/index.js` exports `play({ root, child, model, plan, speed, mute })`. It builds the stage in `root`, picks a guest, plays the visit from the controller's `plan`, and resolves to `{ state }`, the child's new state. The caller remembers the visit and saves it. `dev.html` (`src/app.js`) is a small start screen that does this for the pond until the frame (step 4) comes.
+`src/stations/<station>/index.js` exports `play({ root, child, model, plan, speed, mute })`. It builds the stage in `root`, picks a guest, plays the visit from the controller's `plan`, and resolves to `{ state }`, the child's new state. The caller remembers the visit and saves it. The frame does this (`src/frame/game.js`, [the frame](frame.md)); a new station is registered in `src/stations/index.js`.
 
 ## Built so far
 

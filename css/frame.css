@@ -1,0 +1,37 @@
+/* The game page around the stage (play.html, src/frame/game.js): the child cards, the corner buttons, the
+   screens between and after visits. Always landscape: in portrait css/stage.css turns #app by 90 degrees. */
+.frame{display:flex;align-items:center;justify-content:center;background:linear-gradient(#9fd8ff,#e9f7ff 70%,#9fd27f 70%,#78c460)}
+.frame.game{background:var(--sky)}
+.frame .face{width:100%;height:100%;display:block}
+
+/* One big card per child: the face and the name (for the parents; children know their face). */
+.pick-child{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,3vmin,32px);padding:24px 96px;max-width:1100px}
+.child{appearance:none;border:5px solid var(--card-rim);background:var(--card);border-radius:28px;padding:14px 14px 10px;width:clamp(120px,22vmin,190px);
+  display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:600 clamp(16px,3vmin,24px)/1.1 Fredoka,ui-rounded,system-ui,sans-serif;color:var(--ink);
+  box-shadow:0 6px 0 var(--card-rim);transition:transform .12s}
+.child:active{transform:translateY(4px);box-shadow:0 2px 0 var(--card-rim)}
+.child .face{width:clamp(84px,16vmin,140px);height:clamp(84px,16vmin,140px)}
+.child b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Corner buttons: the house top left, "Parents" top right. Small and quiet, out of the child's way. */
+.corner{position:absolute;top:max(10px,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;padding:6px;border-radius:18px;
+  background:#fffaf0d9;border:3px solid var(--card-rim);color:#5a3a22;text-decoration:none;font:600 14px Fredoka,ui-rounded,system-ui,sans-serif;cursor:pointer;z-index:5}
+.corner svg{width:36px;height:36px;display:block}
+.corner.site,.corner.home-button{left:var(--edge-l)}
+.corner.parents{right:var(--edge-r);padding-right:12px}
+.home-button{appearance:none}
+
+/* No child yet, or a station that is not built: a calm card with Piko. */
+.empty{background:var(--card);border:5px solid var(--card-rim);border-radius:28px;padding:20px 32px 24px;text-align:center;max-width:460px;box-shadow:0 6px 0 var(--card-rim)}
+.empty .face{width:110px;height:110px;margin:0 auto}
+.empty h1{margin:6px 0 0;font-size:34px}
+.empty p{margin:8px 0 16px}
+.big{display:inline-block;appearance:none;border:0;border-radius:999px;background:#3d8f5a;color:#fff;font:600 20px Fredoka,ui-rounded,system-ui,sans-serif;padding:12px 28px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #2a6a40}
+.small{display:block;margin-top:12px;color:#5a3a22}
+
+/* Between two visits: one big round arrow, pulsing. */
+.again .round{width:clamp(110px,24vmin,180px);height:clamp(110px,24vmin,180px);animation:beckon 1.2s ease-in-out infinite}
+
+/* Tired: the friends with half-closed eyes. */
+.sleepy{display:flex;gap:4vmin;align-items:flex-end;height:60%}
+.sleepy svg{height:100%;width:auto}
