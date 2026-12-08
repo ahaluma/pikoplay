@@ -492,3 +492,19 @@ measuring stick, the see-through buckets and mould with a line for each part, th
 - "Which place are you in now?" is the same question type as "who is first", with its own wording for that
   scene (a station may now word a question per event).
 - How many are still waiting is said with "still waiting", not "left over".
+
+**Built in the second step: the ice-cream van** (the activity "At the ice-cream van")
+
+- The van stands on its own part of the playground and does not drive off: the backdrop van cannot move, so in
+  the end the seller waves and the friends walk back to the bridge.
+- One to three children of the playground queue in front of us, and one or two come behind us, so "who is
+  last" is a child behind us and "how many are in front of us" stays up to three.
+- How the chain is broken comes from the question the child gets: the short pattern stops (P3), a long one
+  stops (P5), a gap (P4 do, the child puts a spare ring in), or the seller mended it wrongly (P4 recognize, the
+  child picks the swapped ring). Without a question to the child, by age. The chain is always whole before
+  the ice cream.
+- Every child picks a flavour; that choice is free and not scored.
+- "Are there enough cones?" is a yes or no question without a claim; then a cone goes back or the seller gets
+  one more, and everybody gets one scoop as a present.
+- Scoops the child puts on the cones stay there; afterwards a friend passes one over until all have the same.
+- On the bench a friend gives the child a scoop or eats one, so the difference is one or two.

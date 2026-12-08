@@ -101,6 +101,12 @@ export default {
     big: ['Each of the {things} gets one piece. How many pieces do we need?', 'We want one piece for each. How many pieces is that?'],
     school: ['Each of the {things} should get exactly one piece. How many pieces do we need?', 'Exactly one piece for each of the {things}. How many pieces is that?'],
   },
+  'N8-same:recognize': {
+    little: ['Enough {things} for all of us?', 'Are the {things} enough for us?'],
+    middle: ['Are there enough {things} for all of us?', 'Look at the {things}. Are there enough for us all?'],
+    big: ['Look at the {things} closely. Are there enough for all of us?', 'Will the {things} be enough for all of us?'],
+    school: ['Compare the {things} with all of us. Are there enough for everybody?', 'Will the {things} be enough for all of us, one for everybody?'],
+  },
   // N11 ordinal numbers
   'N11:recognize': {
     little: ['Who is first?', 'Which one is first?'],
@@ -185,6 +191,12 @@ export default {
     middle: ['{n} {things}, but only {m} pieces. How many pieces are missing?', 'There are {n} {things} and {m} pieces. How many are missing?'],
     big: ['{n} {things} are here, and there are {m} pieces. How many pieces are missing?', 'For {n} {things} there are only {m} pieces. How many are missing?'],
     school: ['{n} {things} are waiting, but only {m} pieces are here. How many are missing?', 'There are {m} pieces ready for {n} {things}. How many pieces are missing?'],
+  },
+  'N19:recognize': {
+    little: ['How many more {things} than {who}?', 'How many more than {who}?'],
+    middle: ['How many more {things} do you have than {who}?', 'Look at yours and at {who}. How many more do you have?'],
+    big: ['Compare yours with {who}. How many more {things} do you have?', 'How many more {things} do you have than {who} has?'],
+    school: ['Compare your {things} with those of {who}. How many more do you have?', 'You and {who} both have some {things}. How many more do you have?'],
   },
   // N21 count to 20
   'N21:do': {

@@ -292,4 +292,36 @@ export default [
         questions: ['N11:recognize'], layout: 'row' },
     ],
   },
+  {
+    id: 'ice-cream-van',
+    name: 'At the ice-cream van',
+    station: 'playground',
+    setting: 'ice-cream-van',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3],
+    occasions: ['It is hot, and the ice-cream van is here. We queue up.', 'The ice-cream van has come. We would like an ice cream.'],
+    orders: [
+      // We queue up; at the front the seller's chain is broken and we mend it; then cones, scoops and the bench.
+      ['ice-cream-van.queue', 'ice-cream-van.chain', 'ice-cream-van.cones', 'ice-cream-van.scoops', 'ice-cream-van.bench'],
+    ],
+    parents: {
+      why: 'A pattern goes on the same way: whoever sees how it goes knows the next ring and finds the wrong one. Sharing fairly means everybody gets the same number.',
+      tip: 'Make a chain of coloured things together (clothes pegs, beads), leave one out and ask: Which one is missing?',
+    },
+    open: [{ id: 'ice-cream-van.eat', what: 'Everybody picks a flavour and eats on the bench.' }],
+    end: 'everybody ate their ice cream',
+    events: [
+      { id: 'ice-cream-van.queue', what: 'Children queue at the van, and we join at the back. Who is last? How many are in front of us?',
+        questions: ['N11:recognize', ...ranged('N6:recognize', [3])], layout: 'row' },
+      { id: 'ice-cream-van.chain', what: 'At the front the seller\'s chain of rings is broken or mended wrongly. Which ring comes next, which goes into the gap, which is swapped?',
+        questions: ['P3:predict', 'P5:predict', 'P4:do', 'P4:recognize'], layout: 'row', required: true },
+      { id: 'ice-cream-van.cones', what: 'The seller puts out cones. Are there enough for everybody?',
+        questions: ranged('N8-same:recognize', [3]), layout: 'row' },
+      { id: 'ice-cream-van.scoops', what: 'The seller has scoops left. Share them fairly, or say how many each gets.',
+        questions: ['N12:do', 'N12:apply'], layout: 'side-by-side' },
+      { id: 'ice-cream-van.bench', what: 'On the bench a friend gives the child a scoop or eats one. How many more scoops does the child have?',
+        questions: ranged('N19:recognize', [3]), layout: 'side-by-side' },
+    ],
+  },
 ];
