@@ -18,6 +18,10 @@ export function fakeStage({ answer = null } = {}) {
         }
         return spec.free ? null : { doubles: 0, missed: 0 };
       }
+      case 'feed': {
+        while (!spec.until?.() && spec.things().length && spec.targets().length) await spec.onFeed(spec.things().at(-1), spec.targets()[0]);
+        return true;
+      }
       case 'putOut': { for (let i = 0; i < 3; i++) await spec.onPut?.(); return 3; }
       case 'split': return { left: 1, right: spec.ids.length - 1 };
       default: throw new Error(`Unknown answer kind ${spec.kind}`);

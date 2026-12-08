@@ -286,7 +286,9 @@ export class Input {
   //   targets: [{ x, y, rx, ry, value, free? }]          free: an area where the thing may lie anywhere.
   // Returns { thing, target, at } with the values. at: where the thing was let go, after the pull (the thing
   // starts from there); null after a tap.
-  async drag(things, targets, { ms = WAITING_DRAG, next = false } = {}) {
+  // any: the things are all alike (pieces of bread), so a tap on a destination takes one of them without
+  // choosing it first; the child may still choose or drag a particular one.
+  async drag(things, targets, { ms = WAITING_DRAG, next = false, any = false } = {}) {
     this.clear();
     if (next) {
       this.button('round', nextButton(), label('next')).addEventListener('click', (e) => {
@@ -294,7 +296,7 @@ export class Input {
         this.waiter?.({ next: true });
       }, { once: true });
     }
-    let chosen = things.length === 1 ? things[0] : null;
+    let chosen = things.length === 1 || any ? things.at(-1) ?? null : null;
     const done = (thing, target, at = null) => this.waiter?.({ thing: thing.value, target: target.value, at });
     const choose = (d) => {
       chosen = d;

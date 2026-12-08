@@ -11,7 +11,7 @@
 import { language, SOURCE } from '../../core/languages.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { PICTURES, SIZE, BAG, BOARD, STAND, OFFSTAGE, water, farOut, boardPlace } from './scene.js';
+import { PICTURES, SIZE, BAG, BOARD, STAND, OFFSTAGE, OUT_AGAIN, water, farOut, atBank, boardPlace } from './scene.js';
 
 const SWIM = 900, FLY = 1100;
 
@@ -117,16 +117,28 @@ async function breadOnBoard(ctx, n, from = BAG) {
   }
 }
 
-// One piece of bread from the board to a duck; the duck eats it.
-async function feed(ctx, duck) {
+// One piece of bread from the board to a duck; the duck eats it. piece: the one the child took, otherwise
+// the last one on the board.
+async function feed(ctx, duck, piece = null) {
   const p = ctx.pond;
   if (!p.board.length || p.fed.has(duck)) return false;
-  const id = p.board.pop();
+  const id = p.board.includes(piece) ? piece : p.board.at(-1);
+  p.board.splice(p.board.indexOf(id), 1);
   p.fed.add(duck);
-  await ctx.stage.move(id, ctx.stage.where(duck), 500);
+  await ctx.stage.move(id, ctx.stage.where(duck), 400);
   ctx.stage.remove(id);
   ctx.stage.nod?.(duck);
+  // It has eaten and swims out again, to a free place away from the bank. The feeding goes on meanwhile.
+  const at = water(1, p.next + p.fed.size, [...p.away.values(), ...placesOf(ctx, p.ducks.filter((d) => !p.away.has(d)))], OUT_AGAIN)[0];
+  p.away.set(duck, at);
+  p.swimming.push(ctx.stage.move(duck, at, SWIM));
   return true;
+}
+
+// The ducks that have not eaten yet come to the bank and wait there in a row, left to right as they were.
+async function comeToBank(ctx) {
+  const waiting = hungry(ctx).sort((a, b) => ctx.stage.where(a).x - ctx.stage.where(b).x);
+  await swimTo(ctx, waiting, atBank(waiting.length));
 }
 
 const hungry = (ctx) => ctx.pond.ducks.filter((d) => !ctx.pond.fed.has(d));
@@ -222,7 +234,7 @@ events['feed-ducks.bread'] = {
       await ctx.say(who, L().breadAndDucks(p.board.length, f.n));
     }
     if (!p.board.length) await breadOnBoard(ctx, f.bread);
-    await ctx.say(ctx.shower(), L().feedNow);
+    await Promise.all([comeToBank(ctx), ctx.say(ctx.shower(), text(ctx, 'feedNow'))]);
     await feeding(ctx);
     // Ducks still waiting: the child fetches more bread from the bag and feeds them; a friend helps when
     // nothing happens for a while.
@@ -245,13 +257,16 @@ events['feed-ducks.bread'] = {
   },
 };
 
-// The child feeds: each tap on a duck gives it one piece from the board. Nobody tapped for a while: the friends
-// feed the ducks that are still waiting, as long as there is bread.
+// The child feeds the ducks waiting at the bank: drags a piece from the board to a duck, or taps a piece and
+// then a duck, or just taps a duck (docs/concept.md, "Moving things"). A duck that has eaten swims out again;
+// only those still waiting at the bank are destinations and glow. Nobody did anything for a while: the friends feed the ducks that are still waiting,
+// as long as there is bread.
 async function feeding(ctx) {
   const p = ctx.pond;
   if (!p.board.length || !hungry(ctx).length) return;
-  await ctx.stage.answer({ kind: 'tapEach', ids: [...p.ducks], free: true, wait: 15000, onTap: (d) => feed(ctx, d), until: () => !p.board.length || !hungry(ctx).length });
+  await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...p.board], targets: () => hungry(ctx), onFeed: (piece, duck) => feed(ctx, duck, piece), until: () => !p.board.length || !hungry(ctx).length });
   for (const d of hungry(ctx)) if (p.board.length) await feed(ctx, d);
+  await Promise.all(p.swimming.splice(0));
 }
 
 // Bread is left on the board: somebody says so, and it is kept for later.
@@ -364,7 +379,7 @@ export default {
   unstaged: {},
   async begin(ctx) {
     const { stage } = ctx;
-    ctx.pond = { ducks: [], board: [], fed: new Set(), next: 0 };
+    ctx.pond = { ducks: [], board: [], fed: new Set(), away: new Map(), swimming: [], next: 0 };
     stage.backdrop();
     const where = { player: STAND[0], piko: STAND[1], guest: STAND[2] };
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFFSTAGE, r);

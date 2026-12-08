@@ -197,6 +197,21 @@ export class ScriptStage {
             }
           }
         }
+        // Feeding: pieces go to those who wait, by drag or by tap (tap a piece and then a duck, or just a
+        // duck: the pieces are all alike). Only those still waiting are destinations, so only they glow.
+        //   things(), targets()  what is left to give and who still waits, asked again after every piece
+        //   onFeed(thing, target)   until()  true when it is over
+        case 'feed': {
+          for (;;) {
+            if (spec.until?.()) return true;
+            const pieces = spec.things().map((id) => this.grip(id));
+            const waiting = spec.targets().map((id) => ({ ...this.spot(id), value: id }));
+            if (!pieces.length || !waiting.length) return true;
+            const v = await this.until(() => s.input.drag(pieces, waiting, { ms, any: true }));
+            if (v === null) return null;
+            await spec.onFeed(v.thing, v.target);
+          }
+        }
         case 'split': {
           // Tap a thing and then an area, or drag it there. It lies where it was let go.
           const areas = Object.entries(spec.areas).map(([side, a]) => ({ ...this.region(a), value: side, free: true }));

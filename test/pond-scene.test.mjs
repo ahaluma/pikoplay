@@ -31,3 +31,14 @@ test('ducks that land later find room away from the others', () => {
 test('ducks leaving swim side by side, without covering each other', () => {
   for (let n = 1; n <= 12; n++) assert.ok(n === 1 || closest(farOut(n)) >= width, `${n}`);
 });
+
+test('feeding: the waiting ducks stand in a row at the bank, and a fed duck swims out, clear of that row', async () => {
+  const { atBank, AT_BANK, OUT_AGAIN, water, GAP } = await import('../src/stations/pond/scene.js');
+  for (let n = 1; n <= 10; n++) {
+    const row = atBank(n);
+    assert.equal(row.length, n);
+    assert.ok(row.every((p) => p.y === AT_BANK && p.x >= 100 && p.x <= 1430), `row of ${n} on the water`);
+    for (let i = 1; i < n; i++) assert.ok(row[i].x - row[i - 1].x >= 120, `row of ${n}: room between the ducks`);
+    for (const p of water(n, n, row, OUT_AGAIN)) assert.ok(p.y >= OUT_AGAIN && p.y - AT_BANK >= GAP * 0.7, 'fed ducks are away from the bank');
+  }
+});

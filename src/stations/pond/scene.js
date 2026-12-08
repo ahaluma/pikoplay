@@ -41,12 +41,12 @@ const ISLAND = { x: 665, y: 585, w: 140 };
 // n places over the whole water (never on the island), as far from each other and from the places
 // already taken as the water allows, and at least GAP apart where it fits. Best-candidate sampling: for each
 // new place, many candidates are drawn and the one farthest from all others wins. Seeded, so the same visit
-// looks the same.
-export function water(n, seed = n, taken = []) {
+// looks the same. fromY: only this far from the bank or farther.
+export function water(n, seed = n, taken = [], fromY = SWIM.y) {
   const r = rng(seed * 7919 + 17), out = [], all = [...taken];
   const candidate = () => {
     for (;;) {
-      const c = { x: SWIM.x + r() * SWIM.w, y: SWIM.y + r() * SWIM.h };
+      const c = { x: SWIM.x + r() * SWIM.w, y: fromY + r() * (SWIM.y + SWIM.h - fromY) };
       if (!(c.x > ISLAND.x && c.x < ISLAND.x + ISLAND.w && c.y > ISLAND.y)) return c;
     }
   };
@@ -72,6 +72,16 @@ export function farOut(n) {
   const gap = Math.min(110, 1100 / Math.max(1, n));
   return [...Array(n).keys()].map((i) => ({ x: 800 - ((n - 1) * gap) / 2 + i * gap, y: i % 2 ? 470 : 438 }));
 }
+
+// Where the ducks wait for bread: one row right at the bank, in front of the friends, side by side.
+export const AT_BANK = 448;
+export function atBank(n) {
+  const gap = Math.min(170, 1300 / Math.max(1, n));
+  return [...Array(n).keys()].map((i) => ({ x: 765 - ((n - 1) * gap) / 2 + i * gap, y: AT_BANK }));
+}
+// A duck that has eaten swims out again: at least this far from the bank, so the row at the bank is only
+// those still waiting.
+export const OUT_AGAIN = 560;
 
 // Places on the bread board: ten places in two rows of five.
 export const boardPlace = (i) => ({ x: BOARD.x - 96 + (i % 5) * 48, y: BOARD.y - 24 + Math.floor(i / 5) * 48 });

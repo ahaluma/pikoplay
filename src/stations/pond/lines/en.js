@@ -107,7 +107,7 @@ export default {
   right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
   countBread: 'Let us count the bread.',
   breadAndDucks: (b, n) => `${En(b, 'piece', 'pieces')}, and ${en(n, 'duck', 'ducks')}.`,
-  feedNow: 'Now we feed them.',
+  feedNow: 'Look, they are coming to the bank. Now we feed them.',
   leftOver: (k) => `${En(k, 'piece is', 'pieces are')} left over.`,
   keepIt: 'We keep it for later.',
   justEnough: 'Every duck got one piece.',
