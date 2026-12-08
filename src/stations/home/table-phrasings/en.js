@@ -1,0 +1,47 @@
+// Laying the table's own wording of its questions, in English: plates, chairs, the doorbell, sitting down, the
+// cake. Eulentour's questions (saetze.en.js: t.holstTeller, t.stuehle, t.wieVieleStuehle, t.tellerJetzt,
+// t.kommenNoch, t.gleich, t.wieVieleJeder) where they fit the rules.
+export default {
+  'N5:do': {
+    little: ['A plate for each, please.', 'Get a plate for each one.'],
+    middle: ['Can you get a plate for each of us?', 'Each one needs a plate. Can you get them?'],
+    big: ['Can you get a plate for each one at the table?', 'Each one at the table needs a plate. Can you get them?'],
+    school: ['Can you get exactly one plate for each one at the table?', 'Each one who eats with us needs a plate. Can you get them?'],
+  },
+  'N8-same:recognize': {
+    little: ['Enough chairs for everybody?', 'Are the chairs enough?'],
+    middle: ['Are there enough chairs for everybody?', 'Are there enough chairs for everybody at the table?'],
+    big: ['Are there enough chairs for all the plates?', 'Will the chairs be enough for everybody?'],
+    school: ['Compare the chairs with the plates. Are there enough chairs?', 'Will the chairs be enough for everybody at the table?'],
+  },
+  'N19:apply': {
+    little: ['{n} plates, {m} chairs. How many missing?', 'How many chairs are missing?'],
+    middle: ['{n} plates, but only {m} chairs. How many chairs are missing?', 'How many chairs are missing at the table?'],
+    big: ['There are {n} plates and {m} chairs. How many chairs are missing?', '{n} plates, but only {m} chairs. How many are missing?'],
+    school: ['There are {n} plates on the table, but only {m} chairs. How many are missing?', 'For {n} plates there are {m} chairs. How many chairs are missing?'],
+  },
+  'N16:apply': {
+    little: ['{m} and {k} more. How many plates?', 'We are {m}. {k} more came. How many?'],
+    middle: ['We are {m}, and {k} more came in. How many plates now?', '{m} of us, and {k} more came. How many plates do we need?'],
+    big: ['We are {m}, and {k} more came in. How many plates do we need now?', 'There are {m} of us, and {k} more have come. How many plates now?'],
+    school: ['There are {m} of us at home, and {k} more came in. How many plates now?', 'We were {m}, then {k} more came in. How many plates do we need now?'],
+  },
+  'N15:apply': {
+    little: ['{m} sit already. How many still come?', '{m} are sitting. How many still come?'],
+    middle: ['{m} are sitting already. How many are still coming?', '{m} sit at the table already. How many are still coming?'],
+    big: ['{m} are sitting at the table already. How many are still coming?', 'Look, {m} are sitting already. How many are still coming to the table?'],
+    school: ['{m} are already sitting at the table. How many are still coming to the table?', 'There are {n} places, and {m} are sitting already. How many are still coming?'],
+  },
+  'N12:do': {
+    little: ['Each gets the same number, please.', 'Give each the same number.'],
+    middle: ['Can you give each of us the same number?', 'Share the pieces: each one gets the same number.'],
+    big: ['Can you share the pieces so each gets the same number?', 'Give each one the same number of pieces, please.'],
+    school: ['Share the pieces fairly, so that each one gets the same number.', 'Can you share out the pieces so each of us has the same number?'],
+  },
+  'N12:apply': {
+    little: ['{n} pieces for {m}. How many each?', 'How many pieces does each get?'],
+    middle: ['{n} pieces for {m}. How many does each one get?', 'There are {n} pieces for {m}. How many does each get?'],
+    big: ['{n} pieces for {m} of us. How many does each one get?', 'We share {n} pieces between {m}. How many does each get?'],
+    school: ['We share {n} pieces fairly between {m}. How many does each one get?', 'There are {n} pieces for {m} of us. How many does each one get?'],
+  },
+};

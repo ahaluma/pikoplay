@@ -13,10 +13,11 @@ import { homeBackdrop } from '../../stage/backdrops/home.js';
 import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
 import bakeCake from './bake-cake.js';
+import layTable from './lay-table.js';
 
-export const SCRIPTS = { 'bake-cake': bakeCake };
+export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable };
 // Which room each activity plays in (src/stage/backdrops/home.js).
-const ROOM = { 'bake-cake': 'kitchen' };
+const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

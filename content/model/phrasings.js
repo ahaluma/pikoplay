@@ -612,4 +612,35 @@ export default {
     big: ['{who} is sure about the order. Is that right?', 'Listen to the order {who} says. Is that right?'],
     school: ['{who} explains the order like that. Is that right?', 'Is the order right, the way {who} says it?'],
   },
+  // Laying the table at home (N6 predict, N9 apply, S3 do and check, S4 recognize).
+  'N6:predict': {
+    little: ['How many {things} do we need?', 'How many {things} will we need?'],
+    middle: ['Have a think. How many {things} do we need?', 'Before we get them: how many {things} do we need?'],
+    big: ['Before we get them, think: how many {things} do we need?', 'How many {things} will we need, do you think?'],
+    school: ['Think ahead before we get them: how many {things} will we need?', 'Before anybody gets them: how many {things} will we need?'],
+  },
+  'N9-more:apply': {
+    little: ['One more is here. How many now?', 'One more came. How many {things} now?'],
+    middle: ['One more has come. How many {things} do we need now?', 'Now one more is here. How many {things} do we need?'],
+    big: ['One more has come along. How many {things} do we need now?', 'There is one more of us now. How many {things} do we need?'],
+    school: ['One more person has come along. How many {things} do we need now?', 'Now we are one more than before. How many {things} do we need?'],
+  },
+  'S3:do': {
+    little: ['Put the {things} on the right.', 'The {things} go on the right.'],
+    middle: ['Can you put the {things} on the right?', 'Put the {things} down on the right side, please.'],
+    big: ['Can you put the {things} down on the right side?', 'The {things} belong on the right. Can you put them there?'],
+    school: ['The {things} belong on the right side. Can you put them there?', 'Can you put the {things} down on the right side, as you see it?'],
+  },
+  'S3:check': {
+    little: ['{who} says: all on the right. True?', 'All on the right, says {who}. True?'],
+    middle: ['{who} says all the {things} are on the right. Is that true?', '{who} thinks all the {things} are on the right. True?'],
+    big: ['{who} put the {things} down and says: all on the right. Is that true?', '{who} is sure all the {things} are on the right. Is that true?'],
+    school: ['{who} put the {things} down and says they are all on the right. Is that true?', '{who} is sure that all the {things} are on the right side. Is that true?'],
+  },
+  'S4:recognize': {
+    little: ['What is {place}?', 'Show me something {place}.'],
+    middle: ['What here is {place}?', 'Can you find something {place}?'],
+    big: ['Look closely. Which of these things is {place}?', 'Can you find something here that is {place}?'],
+    school: ['Look at the shapes closely. Which thing is {place}?', 'Which of these things is {place}? Look at the shape.'],
+  },
 };

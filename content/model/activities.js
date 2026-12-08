@@ -448,4 +448,42 @@ export default [
         questions: ['M3:recognize'], layout: 'side-by-side' },
     ],
   },
+  {
+    id: 'lay-table',
+    name: 'Eating at home',
+    station: 'home',
+    setting: 'lay-table',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5],
+    occasions: ['There is soup for dinner, and visitors are coming.', 'We are hungry. The table must be laid before the visitors come.'],
+    orders: [
+      // Plates for everybody, enough chairs, the napkins, the doorbell, who is still coming to the table, the cake.
+      ['lay-table.plates', 'lay-table.chairs', 'lay-table.napkins', 'lay-table.doorbell', 'lay-table.sitting', 'lay-table.cake'],
+      // Plates, the spoons on the right, the doorbell, who is still coming, the cake.
+      ['lay-table.plates', 'lay-table.spoons', 'lay-table.doorbell', 'lay-table.sitting', 'lay-table.cake'],
+    ],
+    parents: {
+      why: 'Laying the table is matching: one plate for each person, one chair for each plate. When somebody else comes, one more is needed.',
+      tip: 'Let your child lay the table and ask: Are there enough chairs for everybody?',
+    },
+    open: [{ id: 'lay-table.next-to', what: 'Who sits next to whom?' }],
+    end: 'everybody has eaten, and the visitors go home',
+    events: [
+      { id: 'lay-table.plates', what: 'The plates are in the cupboard. How many do we need? Get a plate for everybody.',
+        questions: [...ranged('N5:do', [3, 5]), ...ranged('N6:predict', [3, 5])], layout: 'row', required: true },
+      { id: 'lay-table.chairs', what: 'Are there enough chairs for everybody? How many are missing?',
+        questions: [...ranged('N8-same:recognize', [3, 5]), ...ranged('N19:apply', [3, 5])], layout: 'row' },
+      { id: 'lay-table.spoons', what: 'The spoon goes to the right of the plate. Put the spoons down; are all of them on the right?',
+        questions: ['S3:do', 'S3:check'], layout: 'row' },
+      { id: 'lay-table.napkins', what: 'The napkins are square. What on the table is round, square, or has three corners?',
+        questions: ['S4:recognize'], layout: 'row' },
+      { id: 'lay-table.doorbell', what: 'The doorbell rings: the visitors, and somebody else came along. How many plates do we need now?',
+        questions: [...ranged('N9-more:apply', [3, 5]), ...ranged('N16:apply', [5])], layout: 'row', required: true, arriving: true },
+      { id: 'lay-table.sitting', what: 'Some are sitting already. How many are still coming to the table?',
+        questions: ranged('N15:apply', [3, 5]), layout: 'row' },
+      { id: 'lay-table.cake', what: 'After the soup there is cake. Share it fairly: how many pieces does each get?',
+        questions: ['N12:do', 'N12:apply'], layout: 'side-by-side' },
+    ],
+  },
 ];

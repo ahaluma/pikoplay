@@ -1,0 +1,47 @@
+// Die eigenen Fragen am Tisch, auf Deutsch: Teller, Stühle, die Türklingel, das Hinsetzen, der Kuchen. Eulentours
+// Fragen (saetze.js: t.holstTeller, t.stuehle, t.wieVieleStuehle, t.tellerJetzt, t.kommenNoch, t.gleich,
+// t.wieVieleJeder), wo sie zu den Regeln passen.
+export default {
+  'N5:do': {
+    little: ['Für jeden einen Teller, bitte.', 'Hol für jeden einen Teller.'],
+    middle: ['Holst du für jeden einen Teller?', 'Jeder braucht einen Teller. Holst du sie?'],
+    big: ['Holst du für jeden am Tisch einen Teller?', 'Jeder am Tisch braucht einen Teller. Holst du die Teller?'],
+    school: ['Holst du für jeden, der mitisst, genau einen Teller?', 'Jeder, der mit uns isst, braucht einen Teller. Holst du sie?'],
+  },
+  'N8-same:recognize': {
+    little: ['Reichen die Stühle für alle?', 'Genug Stühle für alle?'],
+    middle: ['Reichen die Stühle für alle?', 'Reichen die Stühle für alle hier am Tisch?'],
+    big: ['Reichen die Stühle für alle Teller?', 'Reichen die Stühle für alle am Tisch?'],
+    school: ['Vergleich die Stühle mit den Tellern. Reichen die Stühle?', 'Reichen die Stühle für alle, die am Tisch essen?'],
+  },
+  'N19:apply': {
+    little: ['{n} Teller, {m} Stühle. Wie viele fehlen?', 'Wie viele Stühle fehlen?'],
+    middle: ['{n} Teller, aber nur {m} Stühle. Wie viele Stühle fehlen?', 'Wie viele Stühle fehlen am Tisch?'],
+    big: ['Es sind {n} Teller und {m} Stühle. Wie viele Stühle fehlen?', '{n} Teller, aber nur {m} Stühle. Wie viele fehlen?'],
+    school: ['Auf dem Tisch stehen {n} Teller, aber nur {m} Stühle. Wie viele fehlen?', 'Für {n} Teller gibt es {m} Stühle. Wie viele Stühle fehlen?'],
+  },
+  'N16:apply': {
+    little: ['{m} und {k} dazu. Wie viele Teller?', 'Wir sind {m}. {k} kamen dazu. Wie viele?'],
+    middle: ['Wir sind {m}, und {k} kamen dazu. Wie viele Teller jetzt?', 'Wir sind {m}, {k} kamen dazu. Wie viele Teller brauchen wir?'],
+    big: ['Wir sind {m}, und {k} sind dazu gekommen. Wie viele Teller brauchen wir jetzt?', 'Zu uns {m} kamen {k} dazu. Wie viele Teller brauchen wir jetzt?'],
+    school: ['Zu Hause sind wir {m}, und {k} kamen noch dazu. Wie viele Teller jetzt?', 'Erst waren wir {m}, dann kamen {k} dazu. Wie viele Teller brauchen wir jetzt?'],
+  },
+  'N15:apply': {
+    little: ['{m} sitzen schon. Wie viele kommen noch?', 'Schon {m} sitzen. Wie viele noch?'],
+    middle: ['{m} sitzen schon. Wie viele kommen noch an den Tisch?', 'Am Tisch sitzen schon {m}. Wie viele kommen noch?'],
+    big: ['Am Tisch sitzen schon {m}. Wie viele kommen noch an den Tisch?', 'Schau, {m} sitzen schon. Wie viele kommen noch an den Tisch?'],
+    school: ['Es gibt {n} Plätze, und {m} sitzen schon. Wie viele kommen noch an den Tisch?', 'Am Tisch sitzen schon {m}. Wie viele von uns kommen noch an den Tisch?'],
+  },
+  'N12:do': {
+    little: ['Gib jedem gleich viele.', 'Jeder bekommt gleich viele, bitte.'],
+    middle: ['Gibst du jedem gleich viele Stücke?', 'Verteil die Stücke: Jeder bekommt gleich viele.'],
+    big: ['Verteilst du die Stücke so, dass jeder gleich viele bekommt?', 'Gib bitte jedem gleich viele Stücke.'],
+    school: ['Verteil die Stücke gerecht, sodass jeder gleich viele bekommt.', 'Verteilst du die Stücke so, dass jeder von uns gleich viele hat?'],
+  },
+  'N12:apply': {
+    little: ['{n} Stücke für {m}. Wie viele für jeden?', 'Wie viele Stücke bekommt jeder?'],
+    middle: ['{n} Stücke für {m}. Wie viele bekommt jeder?', 'Es sind {n} Stücke für {m}. Wie viele bekommt jeder?'],
+    big: ['{n} Stücke für {m} von uns. Wie viele bekommt jeder?', 'Wir teilen {n} Stücke unter {m} auf. Wie viele bekommt jeder?'],
+    school: ['Wir teilen {n} Stücke gerecht unter {m} auf. Wie viele bekommt jeder?', 'Es gibt {n} Stücke für {m} von uns. Wie viele bekommt jeder?'],
+  },
+};

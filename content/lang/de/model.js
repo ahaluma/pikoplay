@@ -150,6 +150,11 @@ export const activities = {
     why: 'Der Eierkarton zeigt Mengen in Reihen, so sieht Ihr Kind sie auf einen Blick. Eier nach dem Rezept holen heißt eine Anzahl abzählen; „Reichen die Eier?“ heißt vergleichen.',
     tip: 'Lassen Sie Ihr Kind beim Backen die Eier abzählen und fragen Sie, wie viele im Karton bleiben.',
   },
+  'lay-table': {
+    name: 'Essen zu Hause',
+    why: 'Tischdecken ist Zuordnen: zu jedem Teller ein Stuhl. Wenn noch jemand kommt, braucht es einen mehr.',
+    tip: 'Lassen Sie Ihr Kind den Tisch decken und fragen Sie: Reichen die Stühle für alle?',
+  },
   'feed-ducks': {
     name: 'Enten füttern',
     why: 'Beim Spazierengehen ist überall Mathematik: Wie viele Enten? Reicht das Brot?',

@@ -280,6 +280,48 @@ const tin = (i) => `<ellipse cx="0" cy="12" rx="34" ry="6" fill="#0002"/><path d
   ${i === 1 ? '<ellipse cx="0" cy="-6" rx="30" ry="6" fill="#f6e3b0"/>' : i === 2 ? '<path d="M-30 -6 Q-30 -26 0 -26 Q30 -26 30 -6Z" fill="#c98a45" stroke="#a9743c" stroke-width="2.5"/><path d="M-18 -16 Q0 -22 18 -16" stroke="#e9c58f" stroke-width="3" fill="none"/>' : '<ellipse cx="0" cy="-6" rx="30" ry="6" fill="#9aa8b5"/>'}`;
 Object.assign(PICTURE, { egg: () => EGG, carton: (i = 606) => carton(i), bowl: (i = 0) => bowl(i), recipe: (i = 2) => recipe(i), tin: (i = 0) => tin(i) });
 
+// ---------- Home: laying the table (Eulentour H1)
+
+// A plate on the table, seen a little from above. i: 0 empty, 1 with soup.
+const dish = (i) => `<ellipse cx="0" cy="3" rx="25" ry="10" fill="#0002"/><ellipse rx="25" ry="10" fill="#fffdf8" stroke="#c9bba3" stroke-width="2.4"/><ellipse rx="15" ry="5.6" fill="${i === 1 ? '#f2a33a' : '#f4efe4'}" stroke="#d9cfbf" stroke-width="1.6"/>${i === 1 ? '<circle cx="-5" cy="-1" r="1.8" fill="#7cc35a"/><circle cx="4" cy="1" r="1.6" fill="#e0524a"/>' : ''}`;
+// A stack of plates on the dresser, i plates high (0: none left).
+const dishes = (i) => {
+  let out = '<ellipse cx="0" cy="4" rx="27" ry="8" fill="#0002"/>';
+  for (let k = 0; k < Math.min(i, 8); k += 1) out += `<ellipse cx="0" cy="${-k * 5}" rx="25" ry="9" fill="#fffdf8" stroke="#c9bba3" stroke-width="2.2"/>`;
+  return out;
+};
+// A spoon lying on the table, the bowl at the back.
+const SPOON = '<ellipse cx="0" cy="-11" rx="5" ry="7" fill="#c7d1da" stroke="#7d8b98" stroke-width="2"/><path d="M0 -4 V14" stroke="#7d8b98" stroke-width="3.4" stroke-linecap="round"/>';
+// The cutlery box on the dresser with i spoons in it.
+const spoons = (i) => {
+  let out = '<rect x="-24" y="-6" width="48" height="20" rx="5" fill="#0002"/>';
+  for (let k = 0; k < Math.min(i, 6); k += 1) out += `<g transform="translate(${-15 + k * 6} -8) rotate(${-8 + k * 3})">${SPOON}</g>`;
+  return `${out}<rect x="-24" y="-8" width="48" height="20" rx="5" fill="#a8742a" stroke="#7a5420" stroke-width="2.5"/>`;
+};
+// A chair seen from behind the table: only the back shows above it.
+const CHAIR = '<path d="M-20 34 V-26 Q-20 -34 -12 -34 H12 Q20 -34 20 -26 V34" fill="#c9965a" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/><path d="M-11 -24 V10 M0 -24 V10 M11 -24 V10" stroke="#8a5a2b" stroke-width="3" opacity=".6"/>';
+// Sandwiches cut in triangles, on a board.
+const SANDWICHES = '<rect x="-30" y="-6" width="60" height="18" rx="6" fill="#0002"/><rect x="-30" y="-9" width="60" height="18" rx="6" fill="#c98a45" stroke="#8a5a2b" stroke-width="2.4"/><g stroke="#b9853f" stroke-width="2" stroke-linejoin="round"><path d="M-24 4 L-6 4 L-15 -16Z" fill="#f6e3b0"/><path d="M-4 4 L14 4 L5 -16Z" fill="#f6e3b0"/><path d="M12 -14 L28 -14 L20 4Z" fill="#f6e3b0"/></g><path d="M-21 1 H-9 M-1 1 H11" stroke="#7cc35a" stroke-width="2.4"/>';
+// The cake, cut in pieces. i: pieces it was cut into times a hundred plus the pieces still on it (0: whole).
+function cake(i) {
+  const all = Math.floor(i / 100), left = i % 100;
+  const plate = '<ellipse cx="0" cy="8" rx="38" ry="11" fill="#0002"/><ellipse cx="0" cy="4" rx="38" ry="11" fill="#fffdf8" stroke="#c9bba3" stroke-width="2.4"/>';
+  if (!all) return `${plate}<path d="M-30 2 V-12 Q-30 -22 0 -22 Q30 -22 30 -12 V2 Q30 10 0 10 Q-30 10 -30 2Z" fill="#c98a45" stroke="#a9743c" stroke-width="2.5"/><ellipse cx="0" cy="-12" rx="30" ry="9" fill="#ff8fb3" stroke="#d6668a" stroke-width="2"/>`;
+  let out = plate;
+  for (let k = 0; k < left; k += 1) {
+    const a0 = (k / all) * 2 * Math.PI, a1 = ((k + 1) / all) * 2 * Math.PI, r = 28, ry = 9;
+    const p = (a) => `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * ry - 6).toFixed(1)}`;
+    out += `<path d="M0 -6 L${p(a0)} A${r} ${ry} 0 0 1 ${p(a1)}Z" fill="#ff8fb3" stroke="#a9743c" stroke-width="2"/>`;
+  }
+  return out;
+}
+// One piece of cake.
+const PIECE = '<path d="M-12 6 L12 6 L4 -10Z" fill="#c98a45" stroke="#a9743c" stroke-width="2"/><path d="M-12 6 L4 -10 L-2 -12 L-16 3Z" fill="#ff8fb3" stroke="#d6668a" stroke-width="1.6"/>';
+Object.assign(PICTURE, {
+  dish: (i = 0) => dish(i), dishes: (i = 4) => dishes(i), spoon: () => SPOON, spoons: (i = 4) => spoons(i), chair: () => CHAIR,
+  sandwiches: () => SANDWICHES, cake: (i = 0) => cake(i), piece: () => PIECE,
+});
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -303,6 +345,7 @@ export const THING_SIZE = {
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
+  dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

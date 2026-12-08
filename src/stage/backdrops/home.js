@@ -1,6 +1,6 @@
 // Home: the house of the player's character (docs/station-plans.md, home), on the grid every backdrop shares.
-// This file does not touch the DOM. Each activity shows its room; for now the kitchen, where the cake is baked
-// (the dining table and the bedroom come with their activities).
+// This file does not touch the DOM. Each activity shows its room: the kitchen, where the cake is baked, and the
+// dining room, where the table is laid (the bedroom comes with its activities).
 //
 // The kitchen: a warm wall with a window, a shelf and a clock; the fridge on the left, the counter with the sink
 // and the oven on the right. In front stands the big kitchen table, seen a little from above, so things lie on
@@ -30,13 +30,30 @@ export const SPOTS = {
 export const EGGS = { from: 10.6, places: 10 };
 export const PILE = { from: [3.85, 7.35], places: 7 };
 
+// ---------- The dining room
+
+// The door on the left; the friends wait beside it until they sit down. The dining table in the middle with five
+// places; spare chairs against the wall on the right, and the dresser with the plates, the spoons and the cake.
+export const DOOR = { from: 0.2, to: 2.0, top: 1.3 };
+export const DINING = { from: 5.0, to: 15.4, top: 4.3, front: 5.45, edge: 5.8, legs: 7.4 };
+export const DRESSER = { from: 17.0, to: 19.9, top: 3.45, shelf: 1.1, bottom: 4.85 };
+export const SEATS = [6.0, 7.9, 9.8, 11.7, 13.6];
+const WAIT = { guest: 1.2, piko: 2.6, player: 4.0 };
+const SPARE = [15.9, 16.25, 16.6];
+// On the table: the plates in a row, a napkin left of each, the spoon right of it; the sandwiches at the end.
+const DISH_Y = 4.68, SIDE = 0.62;
+const DINING_SPOTS = {
+  dishes: { x: 17.6, y: 3.3 }, spoons: { x: 18.5, y: 3.32 }, cake: { x: 19.3, y: 3.15 }, sandwiches: { x: 14.65, y: 5.12 },
+  table: { x: 9.8, y: 4.8 }, door: { x: (DOOR.from + DOOR.to) / 2, y: 3.0 },
+  'by:door': { x: (DOOR.from + DOOR.to) / 2, y: GROUND }, 'by:dresser': { x: 16.4, y: GROUND }, 'by:wall': { x: 16.2, y: GROUND },
+};
+
 export function layout() {
   const y = GROUND * Q;
-  return {
-    id: 'home', scale: SCALE, width: WIDTH * Q, ground: y, horizon: WALL * Q, bubbleScale: 0.5,
-    seats: Object.fromEntries(Object.entries(ROW).map(([k, f]) => [k, { x: f * Q, y }])),
-    offLeft: -9 * Q, offRight: 29 * Q,
-  };
+  const seats = Object.fromEntries(Object.entries(ROW).map(([k, f]) => [k, { x: f * Q, y }]));
+  // Visitors at the dining table (they come in through the door).
+  for (let i = 0; i < 3; i++) seats[`visitor${i}`] = { x: (DOOR.from - 3) * Q, y };
+  return { id: 'home', scale: SCALE, width: WIDTH * Q, ground: y, horizon: WALL * Q, bubbleScale: 0.5, seats, offLeft: -9 * Q, offRight: 29 * Q };
 }
 
 const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, ry: ry * Q });
@@ -47,10 +64,31 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'oven', 'in:oven', 'fridge'                         the oven, inside it, the fridge
 //   'by:fridge', 'by:oven'                               standing there
 //   'stand:player'  standing behind the table             'left', 'right'   outside the picture
-export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right'];
+//
+// In the dining room:
+//   'seat:2'    sitting (standing) behind the table at place 2 (0 to 4)   'wait:piko'  standing by the door
+//   'dish:2', 'napkin:2', 'spoon:2:r', 'spoon:2:l', 'chair:2'   the plate at place 2, its napkin, its spoon
+//                                                     (right or left of it, as the child sees it), its chair
+//   'spare:1'   a spare chair against the wall (0 to 2)
+//   'dishes', 'spoons', 'cake'   on the dresser       'sandwiches', 'table'   on the table, the whole table
+//   'door', 'by:door', 'by:dresser', 'by:wall'
+export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right',
+  'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door'];
 export function place(name, L) {
   const parts = String(name).split(':');
   const [a, b, c] = parts, i = Number(b), j = Number(c);
+  const seat = Number.isInteger(i) && i >= 0 && i < SEATS.length;
+  if (a === 'spoon') return parts.length === 3 && seat && ['l', 'r'].includes(c) ? field(SEATS[i] + (c === 'r' ? SIDE : -SIDE), DISH_Y, 0.22, 0.28) : null;
+  if (['seat', 'dish', 'napkin', 'chair'].includes(a)) {
+    if (parts.length !== 2 || !seat) return null;
+    if (a === 'seat') return field(SEATS[i], GROUND, 0.6, 0.4);
+    if (a === 'dish') return field(SEATS[i], DISH_Y, 0.42, 0.22);
+    if (a === 'napkin') return field(SEATS[i] - SIDE, DISH_Y, 0.25, 0.25);
+    return field(SEATS[i], 3.95, 0.38, 0.6);
+  }
+  if (a === 'spare') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < SPARE.length ? field(SPARE[i], 3.95, 0.38, 0.6) : null;
+  if (a === 'wait') return parts.length === 2 && WAIT[b] !== undefined ? field(WAIT[b], GROUND, 0.6, 0.4) : null;
+  if (DINING_SPOTS[name]) return name === 'table' ? field(DINING_SPOTS.table.x, DINING_SPOTS.table.y, 4.6, 0.5) : field(DINING_SPOTS[name].x, DINING_SPOTS[name].y);
   if (a === 'pile') {
     if (parts.length !== 3 || ![0, 1].includes(i) || !Number.isInteger(j) || j < 0 || j >= PILE.places) return null;
     return field(PILE.from[i] + j * STEP, FRONT, 0.2, 0.26);
@@ -106,10 +144,37 @@ function table() {
   <g fill="#b9853f">${[x0 + 24, x1 - 48].map((x) => `<rect x="${x}" y="${t.edge * Q}" width="24" height="${(t.legs - t.edge) * Q}" rx="6"/>`).join('')}</g>`;
 }
 
-// The background as SVG text: the room and the kitchen behind the friends, the table in front of them.
+// The door on the left and the dresser on the right, with cups behind glass at the top.
+function dining() {
+  const d = DOOR, r = DRESSER;
+  let cups = '';
+  for (let k = 0; k < 4; k++) cups += `<g transform="translate(${(r.from + 0.45 + k * 0.65) * Q} ${(r.shelf + 0.75) * Q})"><path d="M-10 -12 H10 L8 8 H-8Z" fill="#fffdf8" stroke="#3d8bd3" stroke-width="2.5"/><path d="M10 -6 q8 0 6 8 l-7 1" fill="none" stroke="#3d8bd3" stroke-width="2.5"/></g>`;
+  return `<g><rect x="${d.from * Q}" y="${d.top * Q}" width="${(d.to - d.from) * Q}" height="${(WALL - d.top) * Q}" rx="6" fill="#b9853f" stroke="#8a5a2b" stroke-width="5"/>
+    <rect x="${(d.from + 0.25) * Q}" y="${(d.top + 0.3) * Q}" width="${(d.to - d.from - 0.5) * Q}" height="${1.1 * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
+    <rect x="${(d.from + 0.25) * Q}" y="${(d.top + 1.7) * Q}" width="${(d.to - d.from - 0.5) * Q}" height="${1.0 * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
+    <circle cx="${(d.to - 0.3) * Q}" cy="${2.9 * Q}" r="7" fill="#f2c230" stroke="#a8742a" stroke-width="2"/></g>
+  <g><rect x="${r.from * Q}" y="${r.shelf * Q}" width="${(r.to - r.from) * Q}" height="${(r.top - r.shelf) * Q}" rx="8" fill="#bfe3f5" opacity=".55" stroke="#a8742a" stroke-width="5"/>
+    <path d="M${r.from * Q} ${(r.shelf + 1.0) * Q} H${r.to * Q}" stroke="#a8742a" stroke-width="5"/>${cups}
+    <rect x="${(r.from - 0.1) * Q}" y="${r.top * Q}" width="${(r.to - r.from + 0.2) * Q}" height="14" rx="4" fill="#e7d6b8"/>
+    <rect x="${r.from * Q}" y="${r.top * Q + 14}" width="${(r.to - r.from) * Q}" height="${(r.bottom - r.top) * Q - 14}" rx="6" fill="#c9965a" stroke="#8a5a2b" stroke-width="4"/>
+    <path d="M${((r.from + r.to) / 2) * Q} ${r.top * Q + 14} V${r.bottom * Q}" stroke="#8a5a2b" stroke-width="3"/>
+    <g fill="#f2c230">${[-0.25, 0.25].map((dx) => `<circle cx="${((r.from + r.to) / 2 + dx) * Q}" cy="${4.1 * Q}" r="6"/>`).join('')}</g></g>`;
+}
+
+// The dining table in front of the friends: the top, its front edge and the legs.
+function diningTable() {
+  const t = DINING, x0 = t.from * Q, x1 = t.to * Q;
+  return `<path d="M${x0 + 40} ${t.top * Q} H${x1 - 40} L${x1} ${t.front * Q} H${x0}Z" fill="#f4d9a8" stroke="#b9853f" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="${x0}" y="${t.front * Q}" width="${x1 - x0}" height="${(t.edge - t.front) * Q}" fill="#c9965a" stroke="#a9743c" stroke-width="4"/>
+  <g fill="#b9853f">${[x0 + 24, x1 - 48].map((x) => `<rect x="${x}" y="${t.edge * Q}" width="24" height="${(t.legs - t.edge) * Q}" rx="6"/>`).join('')}</g>`;
+}
+
+// The background as SVG text: the room and the kitchen (or the dining room) behind the friends, the table in
+// front of them.
 export function paint(L, part = 'kitchen') {
-  if (part !== 'kitchen') throw new Error(`No room ${part} at home yet`);
-  return { world: `${room()}${kitchen()}`, ground: '', front: table() };
+  if (part === 'kitchen') return { world: `${room()}${kitchen()}`, ground: '', front: table() };
+  if (part === 'dining') return { world: `${room()}${dining()}`, ground: '', front: diningTable() };
+  throw new Error(`No room ${part} at home yet`);
 }
 
 export function homeBackdrop(part = 'kitchen') {
