@@ -33,6 +33,7 @@ body{background:var(--sky);color:var(--ink);font:17px/1.45 Fredoka,ui-rounded,sy
   font:700 calc(var(--high)*.5)/1 Fredoka,ui-rounded,system-ui,sans-serif;color:var(--ink);box-shadow:0 5px 0 var(--card-rim);transition:transform .12s,opacity .3s}
 .card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--card-rim)}
 .card svg{height:calc(var(--high) - 12px);width:calc((var(--high) - 12px)*1.2)}
+.card.word{grid-template-columns:auto;font-size:calc(var(--high)*.36)}
 .card.chosen{border-color:var(--gold);background:#fff1c7;transform:translateY(-6px)}
 
 /* Fits, does not fit and next: round, all the same size. Between the two thumbs lies 0.3 of a diameter. */
@@ -67,6 +68,7 @@ body{background:var(--sky);color:var(--ink);font:17px/1.45 Fredoka,ui-rounded,sy
 #scene.more .thing.lures:not(.chosen)>g{animation-duration:1s}
 @keyframes lure{50%{transform:scale(1.12)}}
 .thing.lures.chosen>g{animation:none;transform:scale(1.12)}
+.mark{fill:#ffd23f33;stroke:#5fae3a;stroke-width:4px;vector-effect:non-scaling-stroke;pointer-events:none}
 .hand{filter:drop-shadow(0 3px 0 #0003)}
 .glow{fill:var(--ring);opacity:.55;animation:glow .9s ease-in-out;pointer-events:none}
 @keyframes glow{0%,100%{opacity:0}40%{opacity:.6}}

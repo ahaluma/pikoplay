@@ -14,8 +14,8 @@ import { pondBackdrop, PLACES, LAYER } from '../src/stage/backdrops/pond.js';
 import { GROUPS } from '../src/core/age-group.js';
 import { seeded, switches } from '../src/stage/tools.js';
 
-test('Piko and ten characters to pick, each drawn from the front and the back, with sizes', () => {
-  assert.equal(PICKABLE.length, 10);
+test('Piko and thirteen characters to pick, each drawn from the front and the back, with sizes', () => {
+  assert.equal(PICKABLE.length, 13);
   assert.ok(!PICKABLE.includes(PIKO));
   assert.deepEqual([...FIGURES].sort(), Object.keys(CHARACTERS).sort());
   for (const f of FIGURES) {

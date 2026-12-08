@@ -6,18 +6,19 @@ How PikoPlay shows a station: one scene that fills the screen, with the characte
 
 | File | Content | From Eulentour |
 | --- | --- | --- |
-| `content/characters.js` | Piko and the ten characters a child can pick: name, height, nature, voice | `js/besetzung.js`, `js/stimmen.js` |
+| `content/characters.js` | Piko, and the Smiley and twelve animals a child can pick: name, height, nature, voice | `js/besetzung.js`, `js/stimmen.js` |
 | `src/stage/figures.js` | the drawings, from the front and from behind, head and body sizes, scale | `js/quer/figuren.js` |
 | `src/stage/voices.js` | a voice per character, the one device voice, speech pace by age group | `js/stimmen.js` |
 | `src/stage/speech.js` | the speaker: speaks a sentence in a character's voice | `js/quer/sprechen.js` |
 | `src/stage/things.js` | ducks, bread, the bread board, the bag; dot pictures, cards, round buttons | `js/quer/dinge.js`, `teichdinge.js` |
-| `src/stage/input.js` | cards, thumbs, next, tap, drag, and the tap help | `js/quer/eingabe.js` |
+| `src/stage/input.js` | cards, words, thumbs, next, tap, drag, and the tap help | `js/quer/eingabe.js` |
 | `src/stage/stage.js` | the stage: layers, seats, places, movement, gaze, speech, bubbles | `js/quer/buehne.js`, `blasen.js`, `tiere.js` |
+| `src/stage/script-stage.js` | the narrow API station scripts use, mapped onto the stage | new |
 | `src/stage/tools.js` | SVG, the beat, movement, address switches, seeded chance | `js/quer/werkzeug.js` |
 | `src/stage/backdrops/` | the grid and the pond | `js/quer/kulissen/` |
 | `css/stage.css` | the look of scene, bar, cards, buttons, rings and characters | `css/quer.css` |
 
-Left out on purpose: the nine other smileys (queen, cook, wizard, …), plates, cups, trays and the cookie tin (they come with the picnic), the greeting row, the ditch and the picture puzzle (they come with their stations). Kangaroo, penguin and unicorn are not drawn yet; they come with the frame, where the child picks a character.
+Left out on purpose: the nine other smileys (queen, cook, wizard, …), plates, cups, trays and the cookie tin (they come with the picnic), the greeting row, the ditch and the picture puzzle (they come with their stations).
 
 ## Characters and seats
 
@@ -46,6 +47,7 @@ Handling is shown, never said. What the child may tap or move glows: a thing pul
 | Input | Returns |
 | --- | --- |
 | `cards(numbers)` | the number |
+| `words(options)` | the chosen option |
 | `thumbs()` | `true` (fits) or `false` (does not fit) |
 | `next()` | `true` |
 | `tap(targets)` | the target's value |
@@ -55,7 +57,7 @@ Every input can also return `{ figure: key }` when the child taps a character, a
 
 ## The preview
 
-`index.html` shows the pond with Piko, the player's character (Smiley) and a guest. The round button starts it. Everybody comes, the ducks swim over, whoever has spoken least says the next line (`pickSpeaker`), the bread comes from whoever's turn it is (`whoBrings`), and the child can tap the ducks. There is no maths yet: the pond station (next step) adds the questions, and the frame (step 4) replaces the preview.
+`index.html` shows the pond with Piko, the player's character (Smiley) and a guest. The round button starts it. Everybody comes, the ducks swim over, whoever has spoken least says the next line (`pickSpeaker`), the bread comes from whoever's turn it is (`whoBrings`), and the child can tap the ducks. It has no maths: `dev.html` plays the pond station with the questions, and the frame (step 4) replaces both.
 
 Serve the folder with any static server and open `index.html`. Switches in the address:
 

@@ -1,0 +1,218 @@
+// The stage as a station script sees it (src/play/visit.js, src/stations/): things with ids, places in the
+// script's own units, characters by name, and one answer() for every kind of answer. It runs on the stage
+// (src/stage/stage.js), so the characters, speech, gaze and tap help are the same everywhere.
+// test/helpers/fake-stage.mjs offers exactly the same methods without a DOM.
+import { svg, place, positionOf, hop } from './tools.js';
+
+export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'look', 'think',
+  'addCharacter', 'walk', 'say', 'wait', 'now', 'answer'];
+
+// The script's layers on the stage's layers: on the ground, on the water (behind the reeds and under the
+// characters), and in front of everything.
+const LAYER = { back: 'ground', things: 'water', front: 'things' };
+const inside = (p, a) => p.x >= a.x && p.x <= a.x + a.w && p.y >= a.y && p.y <= a.y + a.h;
+// A tap beside the targets or on a character is not an answer: the question waits on.
+const isAnswer = (v) => v === null || typeof v !== 'object' || v.next;
+
+export class ScriptStage {
+  // stage: a Stage. backdrop: what stage.showStation() shows. toStage: script units to stage units, with one
+  // uniform scale (pictures are scaled the same, so places on them fit).
+  constructor(stage, { backdrop, toStage, scale = 1 }) {
+    Object.assign(this, { stage, scenery: backdrop, toStage, unit: scale, things: new Map(), role: {} });
+  }
+
+  // ---------- Things
+
+  backdrop() {
+    this.stage.showStation(this.scenery);
+    this.things.clear();
+    this.role = {};
+  }
+
+  // Adds a thing. picture: SVG text, origin in its middle. size: [half width, half height] for tapping.
+  async add(id, picture, at, { size = [40, 40], layer = 'things', scale = 1 } = {}) {
+    if (this.things.has(id)) throw new Error(`Thing ${id} exists`);
+    const g = svg('g', { class: 'thing', 'data-id': id }, `<g>${picture}</g>`);
+    const p = this.toStage(at);
+    place(g, p.x, p.y, this.unit * scale);
+    this.stage.layer[LAYER[layer] ?? 'things'].append(g);
+    this.things.set(id, { g, at: { ...at }, size, scale });
+  }
+
+  get(id) {
+    const t = this.things.get(id);
+    if (!t) throw new Error(`No thing ${id}`);
+    return t;
+  }
+
+  // Where a thing is on the stage, as a place to tap or ring.
+  spot(id) {
+    const t = this.get(id), p = positionOf(t.g);
+    return { x: p.x, y: p.y, rx: t.size[0] * p.s, ry: t.size[1] * p.s };
+  }
+
+  async move(id, at, ms = 800) {
+    const t = this.get(id);
+    t.at = { ...at };
+    await this.stage.slide(t.g, this.toStage(at), { ms });
+  }
+
+  change(id, picture) {
+    this.get(id).g.innerHTML = `<g>${picture}</g>`;
+  }
+
+  remove(id) {
+    this.things.get(id)?.g.remove();
+    this.things.delete(id);
+  }
+
+  show(id, visible) {
+    const t = this.things.get(id);
+    if (t) t.g.style.opacity = visible ? '' : '0';
+  }
+
+  scale(id, f) {
+    const t = this.get(id), p = positionOf(t.g);
+    t.scale = f;
+    place(t.g, p.x, p.y, this.unit * f);
+  }
+
+  where(id) {
+    return { ...this.get(id).at };
+  }
+
+  // A ring flashes around a thing, so everybody looks there.
+  point(id) {
+    if (this.things.has(id)) this.stage.showTap(this.spot(id), 600);
+  }
+
+  // ---------- Characters
+
+  // c: the drawing ('fox'); role: 'player', 'piko' or 'guest', the key the stage and the cast use.
+  async addCharacter(c, at, role) {
+    if (!role) throw new Error(`No role for the character ${c}`);
+    this.role[c] = role;
+    this.stage.addCharacter(role, c, { outside: 'right' });
+  }
+
+  key(c) {
+    const role = this.role[c];
+    if (!role) throw new Error(`"${c}" is not in the scene`);
+    return role;
+  }
+
+  walk(c, at) {
+    return this.stage.walkTo(this.key(c), this.toStage(at));
+  }
+
+  nod(c) {
+    if (this.role[c]) this.stage.gesture(this.role[c], 'nod');
+    else if (this.things.has(c)) hop(this.get(c).g);
+  }
+
+  think(c) {
+    return this.stage.thinks(this.key(c), 900);
+  }
+
+  // The gaze shows where to look: at the player's character, another character or a thing.
+  look(c, at) {
+    const goal = at === 'player' || Object.values(this.role).includes(at) ? at : this.role[at] ?? (this.things.has(at) ? this.spot(at) : null);
+    return this.stage.look(this.key(c), goal);
+  }
+
+  say(c, text) {
+    return this.stage.say(this.key(c), text);
+  }
+
+  wait(ms) {
+    return this.stage.pause(ms);
+  }
+
+  now() {
+    return globalThis.performance?.now() ?? Date.now();
+  }
+
+  // ---------- Answers
+
+  // Asks the stage again until it brings an answer: a tap beside the targets or on a character does not end
+  // the question. Returns the value, or null when the child did nothing in time.
+  async until(ask) {
+    for (;;) {
+      const v = await ask();
+      if (isAnswer(v)) return v;
+    }
+  }
+
+  // Waits for the child's answer (see src/play/visit.js for the kinds). Resolves with the value, or null when
+  // nothing came within spec.wait milliseconds. Handling is shown by the stage: glow, rings, pointing hand.
+  async answer(spec) {
+    const s = this.stage, ms = spec.wait ?? 30000;
+    const things = (ids) => ids.map((id) => ({ at: this.spot(id), value: id }));
+    try {
+      switch (spec.kind) {
+        case 'number': return await this.until(() => s.cards(spec.options, { ms }));
+        case 'words': return await this.until(() => s.input.words(spec.options, { ms }));
+        case 'yesno': return await this.until(() => s.thumbs({ ms }));
+        case 'side': {
+          const areas = Object.entries(spec.areas).map(([side, a]) => {
+            const c = this.toStage({ x: a.x + a.w / 2, y: a.y + a.h / 2 });
+            return { at: { ...c, rx: (a.w / 2) * this.unit, ry: (a.h / 2) * this.unit }, value: side };
+          });
+          return await this.until(() => s.tap(areas, { ms }));
+        }
+        case 'pick': return await this.until(() => s.tap(things(spec.ids), { ms }));
+        case 'tapEach': return await this.tapEach(spec, ms);
+        case 'putOut': {
+          let count = 0;
+          for (;;) {
+            const v = await this.until(() => s.tap(things([spec.from]), { ms, next: true }));
+            if (v === null) return null;
+            if (v.next) return count;
+            if (count < (spec.max ?? 10)) {
+              count += 1;
+              await spec.onPut?.();
+            }
+          }
+        }
+        case 'split': {
+          for (;;) {
+            const v = await this.until(() => s.tap(things(spec.ids), { ms, next: true }));
+            if (v === null) return null;
+            if (v.next) {
+              const left = spec.ids.filter((id) => inside(this.get(id).at, spec.areas.left)).length;
+              return { left, right: spec.ids.length - left };
+            }
+            const t = this.get(v), a = spec.areas[inside(t.at, spec.areas.left) ? 'right' : 'left'];
+            await this.move(v, { x: a.x + 40 + Math.random() * (a.w - 80), y: a.y + 30 + Math.random() * (a.h - 60) }, 500);
+          }
+        }
+        default: throw new Error(`Unknown answer kind ${spec.kind}`);
+      }
+    } finally {
+      s.clearAnswers();
+      this.stage.layer.hints.querySelectorAll('.mark').forEach((m) => m.remove());
+    }
+  }
+
+  // Tap each thing once. A thing tapped again flashes and counts as a double. Ends when all are tapped or
+  // spec.until() says so.
+  async tapEach(spec, ms) {
+    const seen = new Set();
+    let doubles = 0;
+    while (seen.size < spec.ids.length && !spec.until?.()) {
+      const id = await this.until(() => this.stage.tap(spec.ids.map((x) => ({ at: this.spot(x), value: x })), { ms }));
+      if (id === null) return null;
+      if (seen.has(id)) {
+        doubles += 1;
+        this.point(id);
+        continue;
+      }
+      seen.add(id);
+      const p = this.spot(id);
+      this.stage.layer.hints.append(svg('ellipse', { class: 'mark', cx: p.x, cy: p.y, rx: p.rx + 4, ry: p.ry + 4 }));
+      spec.onCount?.(seen.size);
+      await spec.onTap?.(id);
+    }
+    return spec.free ? null : { doubles, missed: spec.ids.length - seen.size };
+  }
+}

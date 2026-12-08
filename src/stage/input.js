@@ -147,6 +147,13 @@ export class Input {
     return this.choice(numbers.map((n) => [this.button('card', `${dotPicture(n)}<span>${n}</span>`, String(n)), n]), ms);
   }
 
+  // Word cards, for answers like "more", "fewer", "the same". options: [{ value, label }]. The words are
+  // spoken in the question; the card shows them for the grown-ups who read along.
+  words(options, { ms = WAITING } = {}) {
+    this.clear();
+    return this.choice(options.map((o) => [this.button('card word', `<span>${o.label}</span>`, o.label), o.value]), ms);
+  }
+
   // Fits (left, true) or does not fit (right, false).
   thumbs({ ms = WAITING } = {}) {
     this.clear();

@@ -1,0 +1,47 @@
+// A stage without DOM for tests: does everything at once, logs what is said and answers by a rule.
+//   answer(spec) => value   how the "child" answers; default: the first option
+export function fakeStage({ answer = null } = {}) {
+  const things = new Map();
+  const log = [];
+  let clock = 0;
+  const firstAnswer = async (spec) => {
+    switch (spec.kind) {
+      case 'number': case 'words': return spec.options[0]?.value ?? spec.options[0];
+      case 'yesno': return true;
+      case 'side': return 'left';
+      case 'pick': return spec.ids[0];
+      case 'tapEach': {
+        for (const [i, id] of spec.ids.entries()) {
+          if (spec.until?.()) break;
+          await spec.onTap?.(id);
+          await spec.onCount?.(i + 1);
+        }
+        return spec.free ? null : { doubles: 0, missed: 0 };
+      }
+      case 'putOut': { for (let i = 0; i < 3; i++) await spec.onPut?.(); return 3; }
+      case 'split': return { left: 1, right: spec.ids.length - 1 };
+      default: throw new Error(`Unknown answer kind ${spec.kind}`);
+    }
+  };
+  return {
+    log, things,
+    backdrop() {},
+    async add(id, svg, at) { if (things.has(id)) throw new Error(`Thing ${id} exists`); things.set(id, { at, visible: true }); },
+    async move(id, at) { const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); t.at = at; },
+    change(id) { if (!things.has(id)) throw new Error(`No thing ${id}`); },
+    remove(id) { things.delete(id); },
+    show(id, visible) { const t = things.get(id); if (t) t.visible = visible; },
+    scale() {},
+    where(id) { return things.get(id)?.at; },
+    point() {},
+    nod() {},
+    look() {},
+    think() {},
+    async addCharacter(c, at, role) { if (!role) throw new Error(`No role for ${c}`); things.set(`fig:${c}`, { at }); },
+    async walk(c, at) { things.get(`fig:${c}`).at = at; },
+    async say(character, text) { log.push({ character, text }); },
+    async wait(ms) { clock += ms; },
+    now: () => clock,
+    async answer(spec) { log.push({ answer: spec.kind }); return (answer ?? firstAnswer)(spec, firstAnswer); },
+  };
+}
