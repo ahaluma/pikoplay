@@ -537,3 +537,169 @@ measuring stick, the see-through buckets and mould with a line for each part, th
   a question to the child, by age.
 - There are two sand cakes for each of us (four or six), shared out by tap or drag onto each friend's place.
 - The tower of blocks and the beetle on the stepping stones (first grade) are left out, as planned.
+
+## Home: baking, laying the table, tidying up and the staircase to the loft bed (draft, not yet shown or agreed)
+
+From Eulentour H1 to H3 (`js/stationen/zuhause/`). Home is the house of the player's character, reached by the
+home sign at the crossroads ("Come, let's play at my place."). Four activities, one per visit (the controller
+chooses, as at the playground), at most 3 questions per visit and at most five scenes. Two rooms: the kitchen
+(baking, laying the table) and the bedroom (tidying up, the staircase). When the guest is there, the guest
+comes in too; at the end of a visit the guest goes home ("Komm gut nach Hause."). The player's character asks
+for help in its own house ("Will you help me tidy up?"), and Piko and the guest say yes.
+
+Built in this order, each in its own small pull requests: baking, laying the table, tidying up, the staircase.
+The German comes from Eulentour's `js/stationen/zuhause/saetze.js` (z.*, b.*, t.*, a.*, v.*, ze.*); new
+sentences, above all at the staircase, are written in German.
+
+### Baking: eggs for the cake (H3)
+
+**Story.** "Today we're baking a cake." The player's character has started already: flour, sugar, butter and
+salt are in the bowl, only the eggs are missing. First the hands are washed. The recipe shows how many eggs
+(dots for the youngest, a numeral later). Eggs are fetched from the carton, cracked into the bowl, the dough is
+stirred and the cake goes into the oven. While it bakes, the table is cleared: who carries what? The clock
+rings, the cake is done, and everybody gets a piece.
+
+**Small numbers.** The recipe needs two or three eggs (up to 3), three to five (up to 5), up to six (up to
+10). The carton holds six eggs in two rows of three for numbers up to 5, ten in two rows of five for numbers up
+to 10.
+
+**Skills:** M6 first, then, N5 give an amount, N20 numerals, N6 find how many, N13 structured amounts, N8 the
+same number, N15 missing part, N16 add to, N17 take away, N14 split into parts, M3 compare weight.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Egg carton, bowl and oven | M6 first, then (recognize) | What do we do first? | Was machen wir zuerst? | three steps |
+| Egg carton, bowl and oven | M6 first, then (predict) | We get the eggs first. What comes next? | Die Eier holen wir zuerst. Was kommt als Nächstes? | three steps |
+| Egg carton, bowl and oven | M6 first, then (check) | *"First we bake, then we stir."* Is that right? | *„Zuerst backen wir, dann rühren wir."* Stimmt das? | three steps |
+| The recipe | N5 give an amount (do) | Can you take that many eggs out of the carton? | Holst du so viele Eier aus dem Karton? | 3, 5, then 6 |
+| The recipe | N20 numerals (recognize) | Which number is on the recipe? How many eggs do we need? | Welche Zahl steht da? Wie viele Eier brauchen wir? | 1 to 6 |
+| The carton | N6 find how many (recognize) | How many eggs are still in the carton? | Wie viele Eier sind noch im Karton? | 3, 5 |
+| The carton | N13 structured amounts (recognize) | How many eggs are still in the carton? *(a full row and two)* | Wie viele Eier sind noch im Karton? *(„Eine volle Reihe und zwei.")* | rows of 3 or 5 |
+| Not enough | N8 the same number (recognize) | The recipe needs four. We have three. Are there enough eggs? | Das Rezept braucht vier. Wir haben drei. Reichen die Eier? | 3, 5 |
+| Not enough | N15 missing part (apply) | How many eggs are missing? | Wie viele Eier fehlen? | 3, 5 |
+| A new carton | N16 add to (apply) | Three and one more. How many are there together? | Drei und eins dazu. Wie viele sind es zusammen? | 3, 5 |
+| Cracking | N17 take away (apply) | Two are in already. How many eggs are still lying there? | Zwei sind schon drin. Wie viele Eier liegen noch da? | 3, 5 |
+| Two cartons | N14 split into parts (do) | Can you take four eggs from the two cartons in another way? | Holst du vier Eier anders aus den zwei Kartons? | 4, 5, from age 5 |
+| Clearing up | M3 compare weight (recognize) | What is heavier to carry, the egg carton or the recipe? | Was ist schwerer zu tragen? | two, clearly different |
+
+Every answer counts: as many eggs as the child takes go on the table; then somebody counts them against the
+recipe and fetches the missing ones or puts some back ("Das sind zu viele. Ich lege welche zurück."). If the
+child says the eggs are enough and one is missing, the next egg is not there: we fetch the new carton. The
+order the child picks is tried: "First we bake?" The oven stays cold with an empty tin, so we stir first.
+
+### Laying the table and eating (H1)
+
+**Story.** "I'm hungry." There is soup or pasta, and visitors are coming. Hands are washed, then the table is
+laid: plates from the cupboard, a chair for every plate, the spoons on the right, the napkins. The doorbell
+rings: one or two animals come in (side characters, others each time). Some sit down already. After the meal
+there is cake, and it is shared fairly. In the end the table is cleared and the visitors go home.
+
+**Skills:** N5 give an amount, N6 find how many, N8 the same number, N19 difference, S3 left and right, S4
+recognize shapes, N9 one more, N16 add to, N15 missing part, N12 share fairly.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Plates from the cupboard | N5 give an amount (do) | Can you get a plate for everybody? | Holst du für jeden einen Teller? | 3, 5 |
+| Plates from the cupboard | N6 find how many (predict) | We are three, and one is still coming. How many plates do we need? | Wir sind drei, und einer kommt noch. Wie viele Teller brauchen wir? | 3, 5 |
+| The chairs | N8 the same number (recognize) | Are there enough chairs for everybody? | Reichen die Stühle für alle? | 3, 5 |
+| The chairs | N19 difference (apply) | How many chairs are missing? | Wie viele Stühle fehlen? | 3, 5, from age 6 |
+| The spoons | S3 left and right (do) | The spoon goes to the right of the plate. Can you put the spoons down? | Der Löffel liegt rechts neben dem Teller. Legst du die Löffel hin? | 3 places |
+| The spoons | S3 left and right (check) | Are all the spoons on the right? | Liegen alle Löffel rechts? | 3 places |
+| Napkins | S4 recognize shapes (recognize) | The napkins are square. What on the table is round? | Die Servietten sind eckig. Was auf dem Tisch ist rund? | round, square, three corners |
+| The doorbell | N9 one more (apply) | Somebody else came along. How many plates do we need now? | Da ist noch jemand mitgekommen. Wie viele Teller brauchen wir jetzt? | 3, 5 |
+| The doorbell | N16 add to (apply) | Two more came along. How many plates do we need now? | Wie viele Teller brauchen wir jetzt? | 5 |
+| Sitting down | N15 missing part (apply) | Two are sitting already. How many are still coming to the table? | Zwei sitzen schon. Wie viele kommen noch an den Tisch? | 3, 5 |
+| The cake | N12 share fairly (do) | I cut six pieces. Can you give everybody the same? | Ich habe sechs Stücke geschnitten. Gibst du jedem gleich viele? | 1 or 2 each |
+| The cake | N12 share fairly (apply) | Six pieces for three. How many does each get? | Sechs Stücke für drei. Wie viele bekommt jeder? | 1 or 2 each |
+
+Every answer counts: as many plates as the child brings are put on the table; a place without a plate stays
+empty until somebody notices ("Hier fehlt noch ein Teller."), one too many goes back. If the child says the
+chairs are enough, everybody sits down and one is left standing, so a chair is fetched from the wall. A spoon
+laid on the left stays there until somebody checks place by place and moves it. Cake pieces the child shares
+stay where they are until somebody passes one over.
+
+### Tidying up the bedroom (H2)
+
+**Story.** "Everything is lying on the floor. You can't play here at all." The player's character asks for
+help, Piko and the guest say yes. The toys go into their boxes by kind (each box shows its kind on the front),
+the blocks into the shape box, the ball under the bed and the teddy between the pillows. When the floor is
+free: "Now we can play." The guest hides (without a guest, Piko), and the others look for them.
+
+**Small numbers.** Six toys, two kinds of three for the youngest; nine toys, three kinds of three, later. The
+kinds change from visit to visit (cars, balls, cuddly toys, dolls, dinosaurs, planes, spinning tops), as in
+Eulentour.
+
+**Skills:** P1 sort, S4 recognize shapes, S6 same, only turned, S1 on, under, in, next to, S2 in front of,
+behind, between.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| The toys | P1 sort (do) | Every thing has its box. Can you put the toys away? | Jedes Ding hat seine Kiste. Räumst du die Spielsachen ein? | 2 kinds, then 3 |
+| The toys | P1 sort (recognize) | Which box does this go in? | In welche Kiste gehört das? | 2 kinds, then 3 |
+| The shape box | S4 recognize shapes (recognize) | Which block fits into this hole? | Welcher Klotz passt in dieses Loch? | round, three corners, four corners |
+| The shape box | S6 same, only turned (predict) | It doesn't fit. Will the block fit if we turn it? | Der passt nicht. Passt der Klotz, wenn wir ihn drehen? | turned a little, turned a lot |
+| Ball and teddy | S1 on, under, in, next to (do) | Can you put the ball under the bed? | Legst du den Ball unter das Bett? | under, on, next to |
+| Ball and teddy | S2 between, in front of, behind (do) | Can you sit the teddy between the pillows? | Setzt du den Teddy zwischen die Kissen? | between, in front of |
+| Hide and seek | S1, S2 (recognize) | Do you know where the fox is? Show me. | Weißt du, wo der Fuchs ist? Zeig es mir. | behind the curtain, in the box, behind the tent, under the loft bed |
+| Hide and seek | S2 (check) | *"I think the fox is behind the curtain."* Is that right? | *„Ich glaube, der Fuchs ist hinter dem Vorhang."* Stimmt das? | as above |
+
+Every answer counts: the toy the child drags goes into that box; a wrong box is noticed when the box is full
+("Das hat Räder. Das kommt zu den Autos.") and the toy moves over. A block put to a hole that doesn't fit stays
+on top; turning it is tried and shows whether it fits. In hide and seek the friends walk to the hiding place the
+child taps: "Hier ist niemand." and they look on, until "Du hast mich gefunden."
+
+### The staircase to the loft bed (new)
+
+**Story.** The player's character's bed is up high, a loft bed, and the staircase up to it is made of big soft
+blocks in colours (not wood like the bridge at the brook). "My staircase fell apart. Will you help me build it
+again?" Piko and the guest say yes. The steps are towers of blocks: the first step one block high, the next one
+block more. The towers are put in order, a missing block is fetched, and in the end everybody climbs up,
+counting the steps, and sits on the bed.
+
+**Small numbers.** Three steps (one, two and three blocks) for the youngest, four or five later. Blocks are
+only counted up to five.
+
+**Skills:** M2 order by length, N9 one more, N15 missing part, N6 find how many, M1 compare length.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| The towers lie around | M2 order by length (do) | Can you put the steps in order, from the smallest to the biggest? | Stellst du die Stufen der Größe nach auf, von der kleinsten bis zur größten? | 3, then 4 or 5 steps |
+| Building | M2 order by length (recognize) | Which step comes next? | Welche Stufe kommt als nächste? | 3, then 4 or 5 steps |
+| Two towers | M1 compare length (check) | *"This step is taller than that one."* Is that right? | *„Diese Stufe ist höher als die da."* Stimmt das? | clearly, then by one block |
+| A step is too low | N9 one more (predict) | This step has two blocks. The next one has one more. How many blocks does it have? | Diese Stufe hat zwei Klötze. Die nächste hat einen mehr. Wie viele Klötze hat sie? | 3, 5 |
+| A step is too low | N15 missing part (recognize) | This step needs four blocks. It has two. How many are missing? | Die Stufe braucht vier Klötze. Sie hat zwei. Wie viele fehlen? | 3, 5 |
+| Climbing up | N6 find how many (recognize) | How many steps up to the bed? | Wie viele Stufen sind es bis zum Bett? | 3, 5 |
+
+Every answer counts: the towers stand where the child puts them; then somebody walks up the steps, and where a
+step is lower than the one before, the foot does not reach: "Die hier ist kleiner. Die kommt weiter nach
+vorn." As many blocks as the child says are put on; somebody counts the tower against the step before, and
+takes one off or adds one.
+
+### Removed compared with Eulentour
+
+- First grade extras (may come back later, as at the picnic): a full and a half carton, how many until full,
+  the cake that needs an hour, the kitchen clock (E1, E2, E11); money from the piggy bank and the marble jar
+  (E10, E13).
+- Books by size onto the shelf (G2): replaced by the staircase to the loft bed (concept).
+- Juice at the meal (G4): comparing juice in see-through cups is done at the picnic.
+- Counting all the eggs to twenty (Z21): counting to twenty is at the pond and the picnic already.
+- The picture card game in the tent ("find the same picture"): it trains no number skill and has the stars on
+  the chalkboard; it may come back with the treehouse games.
+- One or two activities per visit with tidying first and the meal last: now one activity per visit, so a visit
+  stays short. The cake at the meal does not have to come from the baking.
+
+**Kept from Eulentour:** the house of the player's character, washing hands first, the started dough with only
+the eggs missing, the recipe, the carton with rows, cracking eggs, stirring, the oven and the clock ringing,
+who carries what, laying the table with plates, chairs, spoons on the right and square napkins, the doorbell and
+visitors, sharing the cake, the toys by kind with changing kinds, the shape box with turned blocks, the ball
+under the bed and the teddy between the pillows, hide and seek, the guest going home at the end.
+
+**New**
+
+- The child taps or drags: eggs out of the carton, plates and spoons onto the table, cake pieces onto the
+  plates, toys into the boxes, blocks into the shape box, the ball and the teddy, the towers of the staircase.
+- Fetching rotates, the player's character too (eggs, plates, chairs, blocks).
+- The staircase to the loft bed, as the concept asks.
+- After every answer a friend agrees, or somebody says "Let's check." and somebody else checks: counting the
+  eggs against the recipe, going round the table place by place, trying a block in the hole, walking up the
+  steps.
