@@ -95,7 +95,10 @@ Every step is its own pull request, is playable or testable, and is accepted bef
 
 1. **Concept** (this document).
 2. **Data model and controller:** skills, questions, phrasing by age, setup knobs, memory, anchors, state trees, the controller with the review fixes, the rotating cast. Tests and checks in GitHub Actions.
-3. **First station, in English:** the pond (feeding the ducks), from start to end, in the one station format, with the rotating cast and the real controller. This fixes the station format.
+3. **First station, in English:** the pond (feeding the ducks), from start to end, in the one station format, with the rotating cast and the real controller. This fixes the station format. Three pull requests, because the pond needs the whole stage first:
+   1. **Stage and pond scene:** stage, characters, tap help, English speech, the pond backdrop and the ducks, with a preview and no maths yet.
+   2. **Station format:** one runner plays the state model through the controller and the cast and reports the exact question; the first events of the pond become playable.
+   3. **The rest of the pond:** the remaining events and the end.
 4. **Frame:** start page, parents' area, storage, offline.
 5. **The day:** crossroads, taking turns at the signpost, guests, getting tired, going home.
 6. **The other stations**, one by one: picnic (with cups), brook, playground (slide, ice-cream van, frog pond, seesaw and sandpit), home (cake, dinner, bedroom with the staircase), the ditch.

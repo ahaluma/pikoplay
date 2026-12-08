@@ -1,0 +1,111 @@
+/* The stage in landscape, taken over from Eulentour: a picture book to play along with, warm and calm. The
+   scene fills the whole screen. At the bottom a bar holds cards, thumbs and next, where they cover nothing. */
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:light;--sky:#9fd8ff;--ink:#2b1a10;--gold:#f2b23a;--ring:#ffd23f;--card:#fffaf0;--card-rim:#e7d6b8;
+  --edge-l:max(12px,env(safe-area-inset-left,0px));--edge-r:max(12px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--sky);color:var(--ink);font:17px/1.45 Fredoka,ui-rounded,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0;overflow:hidden;background:var(--sky)}
+#stage{position:absolute;inset:0}
+/* touch-action:none on the whole scene: otherwise the browser takes the drag away from the finger. */
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* The caption, only without sound: who speaks and what. */
+#caption{position:absolute;bottom:6px;left:calc(var(--edge-l) + 136px);max-width:40%;background:#fff;border-radius:16px;padding:5px 14px;
+  font:600 15px/1.3 Fredoka,ui-rounded,system-ui,sans-serif;box-shadow:0 4px 0 #0001;display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+#caption.on{opacity:1}
+#caption .who{flex:none;width:28px;height:28px}
+#caption .who svg{width:100%;height:100%;display:block}
+#caption .text{flex:1}
+
+/* The answer bar along the bottom edge. */
+#bar{position:absolute;bottom:0;left:0;right:0;height:var(--bar,60px);display:flex;align-items:flex-end;justify-content:flex-end;
+  padding:0 calc(var(--edge-r) + 144px) 4px calc(var(--edge-l) + 136px);pointer-events:none;--button:calc(var(--bar,60px)*1.3)}
+#answers{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.4vw,16px);pointer-events:auto}
+#answers.shows{pointer-events:none}
+#answers.shows>:not(.chosen){opacity:.45}
+
+/* Number cards lie across in the bar: the dot picture left, the numeral right. */
+.card{--high:calc(var(--bar,60px)*1.2);appearance:none;border:4px solid var(--card-rim);background:var(--card);height:var(--high);display:grid;grid-template-columns:auto auto;
+  gap:calc(var(--high)*.12);place-items:center;padding:0 calc(var(--high)*.22);margin-bottom:5px;border-radius:calc(var(--high)*.3);cursor:pointer;
+  font:700 calc(var(--high)*.5)/1 Fredoka,ui-rounded,system-ui,sans-serif;color:var(--ink);box-shadow:0 5px 0 var(--card-rim);transition:transform .12s,opacity .3s}
+.card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--card-rim)}
+.card svg{height:calc(var(--high) - 12px);width:calc((var(--high) - 12px)*1.2)}
+.card.chosen{border-color:var(--gold);background:#fff1c7;transform:translateY(-6px)}
+
+/* Fits, does not fit and next: round, all the same size. Between the two thumbs lies 0.3 of a diameter. */
+.round{appearance:none;border:0;background:none;padding:0;width:var(--button);height:var(--button);cursor:pointer;border-radius:50%;transition:transform .15s,opacity .3s,box-shadow .3s;flex:none}
+.round svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 0 #0002)}
+.round:active{transform:scale(.94)}
+.round+.round{margin-left:calc(var(--button)*.3 - clamp(8px,1.4vw,16px))}
+/* Every button that waits for the player pulses gently. When it calls, it glows strongly. */
+#answers:not(.shows) .round{animation:beckon 1s ease-in-out infinite}
+#answers:not(.shows) .card{animation:shine 1s ease-in-out infinite}
+@keyframes beckon{50%{transform:scale(1.12);box-shadow:0 0 0 calc(var(--button)*.09) #FFD23Fcc}}
+@keyframes shine{50%{transform:scale(1.04);border-color:var(--gold);box-shadow:0 5px 0 var(--card-rim),0 0 0 8px #FFD23Fcc}}
+#answers:not(.shows) .round.calls{box-shadow:0 0 0 calc(var(--button)*.12) #FFD23F;animation:call .8s ease-in-out infinite}
+@keyframes call{50%{transform:scale(1.14);box-shadow:0 0 0 calc(var(--button)*.22) #FFD23Fcc}}
+
+/* In the scene */
+.tap{cursor:pointer}
+.drag{cursor:grab;touch-action:none}
+.figure{cursor:pointer}
+/* One rule for everything the player should move or tap, as clear as the buttons below. A thing that already
+   lies there pulses itself with a golden glow (.lures). Where no thing is, a golden ring with a dark seam shows
+   the spot; the seam keeps it visible on light wood and water. The width counts in screen pixels
+   (non-scaling-stroke), otherwise the ring gets very thin on a phone. Chosen: filled, no pulse. No blinking.
+   If the child does nothing, both get stronger (#scene.more, src/stage/input.js), then a hand shows the move. */
+.ring{fill:none;stroke:var(--ring);stroke-width:4px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.5px #5a3a10cc);animation:calm 2s ease-in-out infinite;pointer-events:none}
+.ring.chosen{fill:#ffd23f40;stroke-width:6px;animation:none}
+@keyframes calm{50%{stroke-width:7px}}
+#scene.more .ring:not(.chosen,.quiet){animation:urge 1s ease-in-out infinite}
+@keyframes urge{50%{stroke-width:10px}}
+.ring.quiet{stroke:none;animation:none}
+.thing.lures>g{animation:lure 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 2px #ffd23f)}
+#scene.more .thing.lures:not(.chosen)>g{animation-duration:1s}
+@keyframes lure{50%{transform:scale(1.12)}}
+.thing.lures.chosen>g{animation:none;transform:scale(1.12)}
+.hand{filter:drop-shadow(0 3px 0 #0003)}
+.glow{fill:var(--ring);opacity:.55;animation:glow .9s ease-in-out;pointer-events:none}
+@keyframes glow{0%,100%{opacity:0}40%{opacity:.6}}
+.bubble{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0}}
+
+/* The characters live: they breathe, blink, move their heads and mouths. */
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5s infinite}
+.g2 .lid{animation-delay:1.7s}.g3 .lid{animation-delay:3.1s}.g4 .lid{animation-delay:.8s}.g5 .lid{animation-delay:2.4s}.g6 .lid{animation-delay:4.1s}
+/* Tired: the lids half closed. Yawning: lids closed, the wing before the beak. */
+.tired .lid{animation:none;transform:scaleY(.55)}.yawns .lid{animation:none;transform:scaleY(1)}
+.yawns .wing.r{transform:rotate(95deg)}.yawns .head{transform:rotate(-4deg)}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.breathe{animation:breathe 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:scaleY(1.025)}}
+.head{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.thinks .head{transform:rotate(-9deg)!important}
+.wonders>g{animation:wonder .3s ease-out}
+@keyframes wonder{40%{transform:translateY(-8px) scaleY(1.04)}}
+.chews .head{animation:nod .35s ease-in-out 4 alternate}
+.nods .head{animation:nod .25s ease-in-out 4 alternate}
+@keyframes nod{to{transform:translateY(5px) rotate(3deg)}}
+.mouth{transform-box:fill-box;transform-origin:50% 0}
+.speaks .mouth{animation:mouth .22s ease-in-out infinite alternate}
+@keyframes mouth{to{transform:scaleY(1.55) translateY(1px)}}
+.wing{transform-box:fill-box}
+.wing.l{transform-origin:100% 20%}.wing.r{transform-origin:0 20%}
+.flaps .wing.l{animation:flap .18s ease-in-out infinite alternate}
+.flaps .wing.r{animation:flapr .18s ease-in-out infinite alternate}
+@keyframes flap{to{transform:rotate(-38deg)}}
+@keyframes flapr{to{transform:rotate(38deg)}}
+.waves>g{animation:wave .27s ease-in-out 4 alternate}
+@keyframes wave{to{transform:translateY(-14px)}}
+.dot{animation:hop 1s infinite;transform-box:fill-box}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes hop{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.breathe,.lid,.ring,#scene.more .ring:not(.chosen,.quiet),.thing.lures>g,.dot,#answers .round,#answers .card{animation:none}}
+
+/* Held upright: the page turns by 90 degrees. There is no second arrangement. */
+@media (orientation:portrait){
+  #app{inset:auto;top:0;left:100vw;width:100vh;height:100vw;width:100dvh;transform-origin:0 0;transform:rotate(90deg)}
+}

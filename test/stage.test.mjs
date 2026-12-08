@@ -1,0 +1,140 @@
+// The stage: characters, voices, things, tap help and the pond backdrop. Only the pure parts; the preview
+// (index.html) shows the rest in a browser.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CHARACTERS, PICKABLE, PIKO } from '../content/characters.js';
+import { CHARACTERS as ROLES } from '../content/model/figures.js';
+import { DRAWING, BACK, FIGURES, HEAD_Y, HEAD_H, HALF_WIDTH, SCALE, stamp } from '../src/stage/figures.js';
+import { voiceOf, distinct, chooseDeviceVoice, PACE } from '../src/stage/voices.js';
+import { Speaker, forEar } from '../src/stage/speech.js';
+import { THINGS, THING_SIZE, thingPicture, dotPicture, SIDEWAYS } from '../src/stage/things.js';
+import { hits, tapRadius, handMove, MIN_TARGET } from '../src/stage/input.js';
+import { Stage, INTERFACE, seatOf, namedPlace } from '../src/stage/stage.js';
+import { pondBackdrop, PLACES, LAYER } from '../src/stage/backdrops/pond.js';
+import { GROUPS } from '../src/core/age-group.js';
+import { seeded, switches } from '../src/stage/tools.js';
+
+test('Piko and ten characters to pick, each drawn from the front and the back, with sizes', () => {
+  assert.equal(PICKABLE.length, 10);
+  assert.ok(!PICKABLE.includes(PIKO));
+  assert.deepEqual([...FIGURES].sort(), Object.keys(CHARACTERS).sort());
+  for (const f of FIGURES) {
+    for (const part of ['class="breathe"', 'class="head"', 'class="lid"', 'class="mouth"']) assert.ok(DRAWING[f]().includes(part), `${f}: ${part}`);
+    assert.ok(BACK[f]().length > 20, `${f} from behind`);
+    for (const table of [HEAD_Y, HEAD_H, HALF_WIDTH]) assert.ok(table[f] > 0, f);
+    assert.ok(SCALE[f] > 0.5 && SCALE[f] < 1.5, `${f}: scale ${SCALE[f]}`);
+    assert.ok(stamp(f).includes('clip-path'), f);
+  }
+});
+
+test('taller characters stand taller', () => {
+  const byHeight = PICKABLE.slice().sort((a, b) => CHARACTERS[b].height - CHARACTERS[a].height);
+  assert.deepEqual(PICKABLE, byHeight);
+});
+
+test('every two characters sound different, and an unknown character has no voice', () => {
+  for (const a of FIGURES) for (const b of FIGURES) if (a < b) assert.ok(distinct(a, b), `${a} and ${b} sound the same`);
+  assert.throws(() => voiceOf('queen'), /No voice for the character: queen/);
+  assert.throws(() => voiceOf(undefined), /No voice/);
+  for (const g of GROUPS) assert.ok(PACE[g], g);
+});
+
+test('the device voice: English, regional first, local first', () => {
+  const voices = [
+    { name: 'German', lang: 'de-DE', localService: true },
+    { name: 'US remote', lang: 'en-US', localService: false },
+    { name: 'GB local', lang: 'en-GB', localService: true },
+    { name: 'IN', lang: 'en_IN', localService: false },
+  ];
+  assert.equal(chooseDeviceVoice(voices, 'en').name, 'GB local');
+  assert.equal(chooseDeviceVoice(voices, 'en', ['en-IN']).name, 'GB local');
+  assert.equal(chooseDeviceVoice(voices.filter((v) => v.localService === false), 'en', ['en-IN']).name, 'IN');
+  assert.equal(chooseDeviceVoice([{ name: 'German', lang: 'de-DE' }], 'en'), null);
+});
+
+test('the speaker speaks in the character\'s voice, and waits without sound', async () => {
+  const spoken = [];
+  class Utterance { constructor(text) { this.text = text; } }
+  const synth = { getVoices: () => [{ name: 'GB', lang: 'en-GB', localService: true }], cancel() {}, speak(u) { spoken.push(u); setTimeout(() => u.onend(), 1); } };
+  const s = new Speaker({ synth, Utterance });
+  await s.speak('bear', 'Look, “the ducks” …');
+  assert.equal(spoken[0].text, 'Look, the ducks');
+  assert.equal(spoken[0].pitch, 0.5);
+  assert.equal(spoken[0].voice.name, 'GB');
+  assert.equal(s.log[0].who, 'bear');
+  const quiet = new Speaker({ synth, Utterance, mute: true, tempo: 0.001 });
+  await quiet.speak('piko', 'Hello.');
+  assert.equal(spoken.length, 1);
+  assert.throws(() => s.speak('queen', 'Hi.'), /No voice/);
+  assert.equal(forEar('One …  two.'), 'One two.');
+});
+
+test('every thing has a picture and a size; dot pictures go to twenty', () => {
+  for (const t of THINGS) {
+    assert.ok(thingPicture(t).length > 20, t);
+    assert.ok(THING_SIZE[t], t);
+  }
+  for (const s of SIDEWAYS) assert.ok(THINGS.includes(s), s);
+  for (let n = 0; n <= 20; n += 1) assert.ok(dotPicture(n).startsWith('<svg'), String(n));
+  assert.throws(() => dotPicture(21), /No dot picture/);
+  assert.throws(() => thingPicture('plate'), /Unknown thing: plate/);
+});
+
+test('tap help: generous targets, never smaller than 60 pixels, the hand never gives away an answer', () => {
+  const a = { x: 0, y: 0, rx: 20, ry: 20, value: 'a' }, b = { x: 100, y: 0, rx: 20, ry: 20, value: 'b' };
+  assert.equal(hits([a, b], { x: 30, y: 10 }).value, 'a');
+  assert.equal(hits([a, b], { x: 80, y: 0 }).value, 'b');
+  assert.equal(hits([a, b], { x: 50, y: 200 }), null);
+  assert.equal(tapRadius(5, 1), MIN_TARGET / 2);
+  assert.equal(tapRadius(5, 0.1, 40), 40);
+  assert.equal(tapRadius(50, 1), 62);
+  assert.equal(handMove([a]).kind, 'tap');
+  assert.equal(handMove([a], [b]).kind, 'drag');
+  // Several targets: the hand only lifts the thing or moves over all targets, so it never picks one.
+  assert.equal(handMove([a], [a, b]).kind, 'lift');
+  assert.deepEqual(handMove([a, b]).path, [a, b]);
+});
+
+test('the stage offers every method of its interface', () => {
+  for (const m of INTERFACE) assert.equal(typeof Stage.prototype[m], 'function', m);
+});
+
+test('the pond has a seat for every role of the cast, and every place resolves', () => {
+  const backdrop = pondBackdrop(), L = backdrop.layout;
+  for (const role of ROLES) assert.ok(seatOf(L, role).x > 0, role);
+  const names = ['duck:front:0', 'duck:back:4', 'duck:far:12', 'bay:left', 'bay:right:3', 'bay:left:crumb:1', 'flight:right:2',
+    'reeds:1', 'flock:19', 'chain:3', 'scatter:7', 'air:2', 'sky:1', 'board', 'board:9', 'bag', 'basket', 'bin', 'at:board', 'at:bin',
+    'stand:2', 'left', 'right'];
+  for (const n of names) {
+    const p = namedPlace(n, L, backdrop, {});
+    for (const k of ['x', 'y', 'rx', 'ry']) assert.ok(Number.isFinite(p[k]), `${n}.${k}`);
+  }
+  assert.deepEqual([...new Set(names.map((n) => n.split(':')[0]))].sort(), [...PLACES].sort());
+  for (const kind of Object.keys(LAYER)) assert.ok(THINGS.includes(kind), kind);
+  const v = backdrop.views(1280, 720);
+  for (const name of ['wide', 'near', 'bread', 'bays']) assert.equal(v[name].length, 4, name);
+  // The close views stay inside the wide one.
+  for (const name of ['bread', 'bays']) {
+    assert.ok(v[name][0] >= v.near[0] && v[name][0] + v[name][2] <= v.near[0] + v.near[2] + 1e-9, name);
+  }
+});
+
+test('a missing seat is a clear error, never "no seat: undefined"', () => {
+  const backdrop = pondBackdrop(), L = backdrop.layout;
+  assert.throws(() => seatOf(L, 'bear'), /No seat for "bear" at the pond; seats: piko, player, guest/);
+  assert.throws(() => seatOf(L, undefined), /No seat for "undefined"/);
+  // Without a guest in the scene, the guest's seat is not a place.
+  const present = { piko: 'piko', player: 'smiley' };
+  assert.ok(namedPlace('seat:player', L, backdrop, present).x > 0);
+  assert.throws(() => namedPlace('seat:guest', L, backdrop, present), /"guest" is not in the scene, so there is no seat:guest; in the scene: piko, player/);
+  assert.throws(() => namedPlace('pier', L, backdrop, present), /Unknown place at the pond: pier/);
+});
+
+test('switches and seeded chance', () => {
+  const s = switches('?fast&mute&seed=7&guest=none');
+  assert.equal(s.tempo, 0.03);
+  assert.equal(s.mute, true);
+  assert.equal(s.guest, 'none');
+  const a = seeded(7), b = seeded(7);
+  assert.deepEqual([a(), a(), a()], [b(), b(), b()]);
+});
