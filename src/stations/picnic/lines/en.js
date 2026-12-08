@@ -69,7 +69,7 @@ export default {
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
   about: (n) => `About ${word(n, 'en')}.`,
   aboutIs: (n, near) => `${W(n)}. That is about ${word(near, 'en')}.`,
-  countedAll: (n) => `${W(n)}. You counted each one once.`,
+  countedAll: (n) => `${W(n)}. We counted them all.`,
 
   // ---------- Sharing (Eulentour verteilen.*, 6a to 6f, einigen.*)
   hungry: ['My mouth is watering.', 'I am so hungry.', 'They look so good.'],

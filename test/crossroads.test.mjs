@@ -144,3 +144,19 @@ test('the crossroads backdrop has a seat for everybody, every place resolves, an
   assert.ok(PLACES.includes('sign'));
   assert.match(b.paint(b.layout).world, /way-sign grey/);
 });
+
+test('after an answer that does not fit, the child counts us along: every tap is the next one, a friend says the numbers', async () => {
+  let along = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const answer = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
+    const { stage } = await run(seed, { answer });
+    stage.log.forEach((l, i) => {
+      if (l.answer !== 'countAlong') return;
+      along += 1;
+      assert.equal(stage.log[i - 1].text, 'You count them, I will count along.', `seed ${seed}`);
+      assert.equal(stage.log[i + 1].text, 'One.', `seed ${seed}`);
+      assert.notEqual(stage.log[i + 1].character, 'fox', `seed ${seed}`);
+    });
+  }
+  assert.ok(along > 0);
+});

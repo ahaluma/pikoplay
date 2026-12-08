@@ -76,7 +76,7 @@ export default {
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
   about: (n) => `Ungefähr ${word(n, 'de')}.`,
   aboutIs: (n, near) => `${W(n)}. Das sind ungefähr ${word(near, 'de')}.`,
-  countedAll: (n) => `${W(n)}. Du hast jedes einmal gezählt.`,
+  countedAll: (n) => `${W(n)}. Wir haben alle gezählt.`,
 
   // ---------- Verteilen (Eulentour verteilen.*, 6a bis 6f, einigen.*)
   hungry: ['Mir läuft schon das Wasser im Mund zusammen.', 'Ich habe so einen Hunger.', 'Die sehen so lecker aus.'],

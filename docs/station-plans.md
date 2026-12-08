@@ -107,6 +107,9 @@ question a skill needs to become secure.
   others take one more from the box too, so it is fair again.
 - "How many on your plate", "who has more" and "if I give you one more" are only asked to the child, never
   among the friends, because "you" is the child.
+- After a number that does not fit, the child counts along: every tap anywhere is the next piece, and a
+  friend says the numbers ("Zähl du, ich zähle mit."). Now a rule for every station (concept, "Counting by
+  hand").
 
 **Kept from Eulentour:** the guest on the bench, the visitor joining and greeting, asking the way, everybody
 turning round so their left is the child's left, the child tapping the left or right end of the path, "one

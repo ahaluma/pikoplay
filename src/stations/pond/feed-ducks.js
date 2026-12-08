@@ -175,7 +175,8 @@ events['feed-ducks.how-many'] = {
   questions: {
     'N6:recognize': ({ facts: f }) => ({ vars: { place: L().words.place }, answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1 }) }, correct: f.n, say: pluralDucks }),
     'N6:apply': ({ facts: f }) => ({ answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1 }), dots: true }, correct: f.n, say: pluralDucks }),
-    'N4:do': (ctx) => ({ answer: { kind: 'tapEach', ids: [...ctx.pond.ducks], countAloud: true }, check: (v) => v.doubles === 0 && v.missed === 0 }),
+    // Counting along (docs/concept.md, "Counting by hand"): every tap anywhere is the next duck; counted to the end.
+    'N4:do': (ctx) => ({ answer: { kind: 'countAlong', ids: [...ctx.pond.ducks], countAloud: true }, check: (v) => v.counted === ctx.pond.ducks.length }),
   },
   async reveal(ctx, result) {
     // "Each one tapped once" only when it is true; otherwise somebody counts.

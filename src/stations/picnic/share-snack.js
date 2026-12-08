@@ -168,7 +168,7 @@ events['share-snack.tray'] = {
     }),
     'N21:do': (ctx) => (ctx.facts.n < 10 ? null : {
       vars: { things: snackWords(ctx).things },
-      answer: { kind: 'tapEach', ids: [...ctx.pic.tray], countAloud: true }, check: (v) => v.doubles === 0 && v.missed === 0,
+      answer: { kind: 'countAlong', ids: [...ctx.pic.tray], countAloud: true }, check: (v) => v.counted === ctx.facts.n,
     }),
     'N22:recognize': (ctx) => (ctx.facts.n < 10 ? null : {
       vars: { things: snackWords(ctx).things },

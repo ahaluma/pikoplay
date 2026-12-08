@@ -10,6 +10,14 @@ export function fakeStage({ answer = null } = {}) {
       case 'yesno': return true;
       case 'side': return 'left';
       case 'pick': return spec.ids[0];
+      case 'countAlong': {
+        for (const [i, id] of spec.ids.entries()) {
+          if (spec.until?.()) break;
+          await spec.onCount?.(i + 1);
+          await spec.onTap?.(id);
+        }
+        return { counted: spec.ids.length };
+      }
       case 'tapEach': {
         for (const [i, id] of spec.ids.entries()) {
           if (spec.until?.()) break;
