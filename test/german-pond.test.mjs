@@ -55,7 +55,7 @@ test('every pond line is there in every language', () => {
 });
 
 test('the story conversations have the same turns in every language, and the player\'s character only asks', () => {
-  for (const k of ['arrive', 'whatAreTheyDoing', 'goodbye', 'moveOn']) {
+  for (const k of ['arrive', 'arriveMine', 'whatAreTheyDoing', 'goodbye', 'moveOn']) {
     const shape = (l) => l[k].map((c) => c.map(([who]) => who).join(','));
     for (const [code, l] of Object.entries(LINES)) {
       assert.deepEqual(shape(l), shape(LINES.en), `${code} ${k}`);

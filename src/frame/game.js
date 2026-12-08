@@ -92,13 +92,14 @@ async function visit(id) {
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);
   running = { id, started: Date.now() };
-  let state = child.state;
+  let state = child.state, brought = memory.brought;
   try {
     const result = await station.play({
       root, child: { ...child, memory }, model, plan: p, speed, mute,
       timeLeft: () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now())),
     });
     state = result?.state ?? state;
+    brought = result?.brought ?? brought;
   } catch (e) {
     console.error(e); // a broken visit must not lose what was played before
   }
@@ -106,7 +107,7 @@ async function visit(id) {
   running = null;
   const saved = update((d) => {
     const next = addPlayTime(d, id, played);
-    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, memory, p, Date.now()) } : c)) };
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, ...(brought ? { brought } : {}) }, p, Date.now()) } : c)) };
   });
   const after = childById(saved, id);
   if (!after || timeLeft(after) <= 0) return tired(after ?? child);

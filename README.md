@@ -47,7 +47,7 @@ css/, fonts/     the look of the stage
 preview.html     the stage alone, without maths
 tools/           model check and simulation
 test/            node --test
-docs/            concept, data model, controller
+docs/            concept, data model, controller, stations, frame, stage, languages
 ```
 
 ## Documentation
@@ -60,4 +60,5 @@ docs/            concept, data model, controller
 | [Stations](docs/stations.md) | how a visit is played, the stage, and how to build a station |
 | [Frame](docs/frame.md) | the website around the game: landing, game shell, parents' area, install, offline, the station registry |
 | [Stage](docs/stage.md) | the scene, characters, speech, input and tap help; the pond preview |
+| [Languages](docs/languages.md) | English and German, written in the language; where the texts are |
 | [Contributing](CONTRIBUTING.md) | rules for working on the code |
