@@ -31,6 +31,9 @@
 
 /* Between two visits: one big round arrow, pulsing. */
 .again .round{width:clamp(110px,24vmin,180px);height:clamp(110px,24vmin,180px);animation:beckon 1.2s ease-in-out infinite}
+/* A parent's thorough run: under the arrow, how many questions are open and the way to the report. */
+.again.run{text-align:center}
+.again.run p{margin:12px 0 0;font:600 20px Fredoka,ui-rounded,system-ui,sans-serif;color:#5a3a22}
 
 /* Tired: the friends with half-closed eyes. */
 .sleepy{display:flex;gap:4vmin;align-items:flex-end;height:60%}
