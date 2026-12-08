@@ -140,5 +140,7 @@ export default {
   ],
 
   letUsCount: 'Wir zählen nach.',
+  // Das Kind zählt mit dem Finger, der Freund zählt mit (Eulentour P2a.zaehl: „Ich zähle mit.“).
+  countTogether: ['Zähl du, ich zähle mit.', 'Wir zählen zusammen. Zeig mir jeden einzeln.'],
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 };

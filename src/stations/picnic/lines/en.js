@@ -125,5 +125,7 @@ export default {
   ],
 
   letUsCount: 'Let us count.',
+  // The child counts by hand, the friend says the numbers along.
+  countTogether: ['You count them, I will count along.', 'Let us count together. You show me each one.'],
   right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
 };

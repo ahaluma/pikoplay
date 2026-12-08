@@ -6,6 +6,7 @@
 //
 // Nobody judges an answer. Every answer plays out, and afterwards somebody shows how it is (docs/concept.md,
 // "Every answer counts"). The child's sharing is never wrong: if one plate has more, the friends sort it out.
+import { Word } from '../../play/visit.js';
 import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
@@ -138,6 +139,15 @@ async function confirmOrCount(ctx, result, ids, line) {
   const who = ctx.shower();
   if (result?.mine && result.correct) {
     ctx.stage.nod?.(ctx.character(who));
+    await ctx.say(who, line);
+    return;
+  }
+  // The child's own answer did not fit: the child counts by hand, tapping each piece once, and the one who
+  // checks says the numbers along (decided 8 December 2026). Nobody tapped for a while: the friend counts.
+  if (result?.mine && !result.none) {
+    await ctx.say(who, ctx.pick(T(ctx).countTogether));
+    const got = await ctx.stage.answer({ kind: 'tapEach', ids: [...ids], wait: 20000, onCount: (i) => ctx.stage.say(ctx.character(who), `${Word(i)}.`) });
+    if (got === null) await ctx.count(who, ids);
     await ctx.say(who, line);
     return;
   }
