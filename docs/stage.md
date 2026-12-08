@@ -89,5 +89,6 @@ picture, and the bridge crosses it with steps up and down. The railing stands at
 friends walking across do not hide it. The slats (`slat`, small `slat-small`, grey `slat-grey` on the plan, the
 dashed `slat-gap`, and `slat-part` for a part of a pattern), the bridge box (closed and open, the plan in its
 lid) and the cloths for sorting are things (`src/stage/things.js`), taken over from Eulentour's bachdinge.
+The floor's boards (`board`, the too short `board-short`) and the water seen through a hole (`deck-hole`) are things too, eight boards one field wide (places `board:i` and `on:i`).
 Eulentour's staircase of posts is not a part to mend here; the steps are part of the picture.
 

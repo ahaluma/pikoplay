@@ -3,12 +3,15 @@
 // there is one), 'p' the player's character (it only asks). {Look|Look} the form for one listener or several.
 const COLOUR = ['red', 'blue', 'yellow', 'green'];
 const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const list = (cs) => (cs.length === 2 ? `${cs[0]} and ${cs[1]}` : `${cs.slice(0, -1).join(', ')} and ${cs.at(-1)}`);
 
 export default {
   // The words the shared questions fill in (src/play/visit.js, fill).
   words: { things: 'slats', figure: 'us', place: 'in the railing', singular: { slats: '1 slat' } },
+  // The floor's words (mend-floor.js).
+  floorWords: { things: 'boards', figure: 'us', place: 'on the bridge', singular: { boards: '1 board' } },
   colour: (c) => COLOUR[c],
   ordinal: (i) => ORDINAL[i],
 
@@ -68,6 +71,35 @@ export default {
   ordinalLabel: (i) => ORDINAL[i],
   countOrdinal: (i) => `${cap(ORDINAL[i])}.`,
   wasLoose: (i) => `The ${ORDINAL[i]} one was loose. Now it holds.`,
+
+  // ---------- The floor (Eulentour boden.*, hin.*)
+  damageFloor: ['There is a hole in the floor.', 'Boards are missing in the floor.'],
+  getBoards: ['I will get the boards out.', 'I will open the box.'],
+  getBoardsMine: [[['p', 'Shall I get the boards out?'], ['a', 'Yes, please. Here they are.']]],
+  twoBoards: ['This one is long, and this one is short.', 'Here are two boards.'],
+  boardSay: (long) => (long ? 'The long one.' : 'The short one.'),
+  tryIt: 'I will try it.',
+  reaches: 'It reaches across both beams.',
+  tooShort: 'It is too short. It falls between the beams.',
+  takeLong: 'I will take a long one.',
+  oneWide: ['One board is this wide.', 'Look, one board is this wide.'],
+  holeSay: (k) => (k === 1 ? 'One board.' : `${cap(NUMBER[k] ?? String(k))} boards.`),
+  getN: (k) => `I will get ${NUMBER[k] ?? k} ${k === 1 ? 'board' : 'boards'}.`,
+  layIn: ['Can you lay the boards into the hole?', 'Will you lay them in?'],
+  iLay: 'I will lay them in.',
+  stillHole: 'There is still a hole.',
+  fetchMore: (k) => (k === 1 ? 'I will get one more.' : `I will get ${NUMBER[k]} more.`),
+  leftOverBoards: (k) => (k === 1 ? 'One board is left over. It goes back into the box.' : `${cap(NUMBER[k])} boards are left over. They go back into the box.`),
+  holeFits: (n) => `${cap(NUMBER[n])} boards fit in.`,
+  floorWhole: 'Now the floor is whole again.',
+  upToHole: (n) => `Up to the hole, ${NUMBER[n]} boards were there already.`,
+  numberSay: (n) => `${cap(NUMBER[n])}.`,
+  togetherIs: (t) => `Together there are ${NUMBER[t]} boards.`,
+  standOn: (i) => `I am standing on the ${ORDINAL[i]} board.`,
+  placeBoard: (i) => `the ${ORDINAL[i]} board`,
+  thisBoard: 'This one.',
+  countBoard: (i) => `${cap(ORDINAL[i])}.`,
+  isBoard: (i) => `This is the ${ORDINAL[i]} board.`,
 
   // ---------- Across (Eulentour hin.*, weiter.*)
   holds: ['The bridge holds.', 'It does not wobble any more.'],

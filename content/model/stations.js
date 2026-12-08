@@ -75,10 +75,12 @@ export default [
     setup: {
       id: 'brook', name: 'Brook with a broken bridge',
       knobs: [
-        range([3]),
+        range([3, 5]),
         guests(0, 1),
+        // How many boards the hole in the floor is wide: two or three, then up to five.
+        { id: 'hole', what: 'boards missing in the floor', from: 2, to: 5, learning: true },
       ],
-      activities: ['mend-railing'],
+      activities: ['mend-railing', 'mend-floor'],
     },
   },
 ];

@@ -5,11 +5,14 @@ const F = ['rot', 'blau', 'gelb', 'grün'];
 const FE = ['rote', 'blaue', 'gelbe', 'grüne'];
 const FEN = ['roten', 'blauen', 'gelben', 'grünen'];
 const TE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte'];
+const TEN = ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften', 'sechsten', 'siebten', 'achten'];
+const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const list = (cs) => (cs.length === 2 ? `${cs[0]} und ${cs[1]}` : `${cs.slice(0, -1).join(', ')} und ${cs.at(-1)}`);
 
 export default {
   words: { things: 'Latten', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'im Geländer', singular: { Latten: 'eine Latte' } },
+  floorWords: { things: 'Bretter', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'auf der Brücke', singular: { Bretter: 'ein Brett' } },
   colour: (c) => F[c],
   ordinal: (i) => TE[i],
 
@@ -68,6 +71,35 @@ export default {
   ordinalLabel: (i) => `die ${TE[i]}`,
   countOrdinal: (i) => `Die ${TE[i]}.`,
   wasLoose: (i) => `Die ${TE[i]} war locker. Jetzt hält sie.`,
+
+  // ---------- Der Boden (Eulentour boden.*, hin.*)
+  damageFloor: ['Im Boden ist ein Loch.', 'Im Boden fehlen Bretter.'],
+  getBoards: ['Ich hole die Bretter heraus.', 'Ich mache die Kiste auf.'],
+  getBoardsMine: [[['p', 'Soll ich die Bretter herausholen?'], ['a', 'Ja, bitte. Da sind sie.']]],
+  twoBoards: ['Das hier ist lang, und das hier ist kurz.', 'Hier sind zwei Bretter.'],
+  boardSay: (long) => (long ? 'Das lange.' : 'Das kurze.'),
+  tryIt: 'Ich probiere es aus.',
+  reaches: 'Es reicht über beide Balken.',
+  tooShort: 'Es ist zu kurz. Es fällt zwischen den Balken hindurch.',
+  takeLong: 'Ich nehme ein langes.',
+  oneWide: ['Ein Brett ist so breit.', 'Schau, ein Brett ist so breit.'],
+  holeSay: (k) => (k === 1 ? 'Ein Brett.' : `${cap(ZAHL[k] ?? String(k))} Bretter.`),
+  getN: (k) => `Ich hole ${k === 1 ? 'ein Brett' : `${ZAHL[k] ?? k} Bretter`}.`,
+  layIn: ['Legst du die Bretter hinein?', 'Legst du sie ins Loch?'],
+  iLay: 'Ich lege die Bretter hinein.',
+  stillHole: 'Da ist noch ein Loch.',
+  fetchMore: (k) => (k === 1 ? 'Ich hole noch eins.' : `Ich hole noch ${ZAHL[k]}.`),
+  leftOverBoards: (k) => (k === 1 ? 'Ein Brett ist übrig. Das kommt zurück in die Kiste.' : `${cap(ZAHL[k])} Bretter sind übrig. Die kommen zurück in die Kiste.`),
+  holeFits: (n) => `${cap(ZAHL[n])} Bretter passen hinein.`,
+  floorWhole: 'Jetzt ist der Boden wieder ganz.',
+  upToHole: (n) => `Bis zum Loch lagen schon ${ZAHL[n]} Bretter.`,
+  numberSay: (n) => `${cap(ZAHL[n])}.`,
+  togetherIs: (t) => `Zusammen sind es ${ZAHL[t]} Bretter.`,
+  standOn: (i) => `Ich stehe auf dem ${TEN[i]} Brett.`,
+  placeBoard: (i) => `das ${TE[i]} Brett`,
+  thisBoard: 'Das hier.',
+  countBoard: (i) => `Das ${TE[i]}.`,
+  isBoard: (i) => `Das ist das ${TE[i]} Brett.`,
 
   // ---------- Hinüber (Eulentour hin.*, weiter.*)
   holds: ['Die Brücke hält.', 'Die Brücke wackelt gar nicht mehr.'],

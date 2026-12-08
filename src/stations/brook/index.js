@@ -13,8 +13,9 @@ import { brookBackdrop } from '../../stage/backdrops/brook.js';
 import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
 import mendRailing from './mend-railing.js';
+import mendFloor from './mend-floor.js';
 
-export const SCRIPTS = { 'mend-railing': mendRailing };
+export const SCRIPTS = { 'mend-railing': mendRailing, 'mend-floor': mendFloor };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

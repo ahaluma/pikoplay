@@ -14,10 +14,11 @@ import shareSnack from '../src/stations/picnic/share-snack.js';
 import pourJuice from '../src/stations/picnic/pour-juice.js';
 import whoComesAlong from '../src/stations/crossroads/who-comes-along.js';
 import mendRailing from '../src/stations/brook/mend-railing.js';
+import mendFloor from '../src/stations/brook/mend-floor.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS = { 'feed-ducks': pond, 'share-snack': shareSnack, 'pour-juice': pourJuice, 'who-comes-along': whoComesAlong, 'mend-railing': mendRailing };
+const SCRIPTS = { 'feed-ducks': pond, 'share-snack': shareSnack, 'pour-juice': pourJuice, 'who-comes-along': whoComesAlong, 'mend-railing': mendRailing, 'mend-floor': mendFloor };
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {

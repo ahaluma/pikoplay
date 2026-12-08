@@ -417,4 +417,29 @@ export default {
     big: ['{who} zeigt auf ein Stück und sagt: das kommt immer wieder. Stimmt das?', '{who} ist sicher, das Stück wiederholt sich. Stimmt das?'],
     school: ['{who} behauptet, die Reihe besteht immer wieder aus dem Stück. Stimmt das?', '{who} sagt, das Stück kommt immer wieder. Stimmt das?'],
   },
+  // Der Boden der Brücke: M1 Längen vergleichen, M5 messen, N18 weiterzählen, N11 Ordnungszahlen.
+  'M1:predict': {
+    little: ['Welches ist lang genug?', 'Welches reicht hinüber?'],
+    middle: ['Welches ist lang genug, dass es hinüberreicht?', 'Schau beide an. Welches reicht hinüber?'],
+    big: ['Schau dir beide genau an. Welches reicht ganz hinüber?', 'Welches von beiden ist lang genug?'],
+    school: ['Bevor wir es probieren: Welches von beiden reicht ganz hinüber?', 'Vergleich die beiden. Welches ist lang genug?'],
+  },
+  'M5:predict': {
+    little: ['Wie viele passen hinein?', 'Wie viele passen da rein?'],
+    middle: ['Eins ist so breit. Wie viele passen hinein?', 'Wie viele passen in die Lücke?'],
+    big: ['Eins ist so breit. Wie viele passen in die Lücke?', 'Bevor wir sie legen: Wie viele passen hinein?'],
+    school: ['Eins davon ist so breit. Wie viele passen in die Lücke?', 'Überleg, bevor wir sie legen. Wie viele passen hinein?'],
+  },
+  'N18:predict': {
+    little: ['{n} sind da. {k} kommen. Wie viele?', 'Schon {n}. Dann {k}. Wie viele?'],
+    middle: ['{n} sind schon da. {k} kommen. Wie viele dann?', 'Es sind {n}, und {k} kommen. Wie viele dann?'],
+    big: ['{n} sind schon da, und {k} kommen. Wie viele dann?', 'Zähl ab {n} weiter: {k} kommen. Wie viele dann?'],
+    school: ['Es sind schon {n}. Zähl weiter: {k} kommen. Wie viele dann?', 'Fang bei {n} an und zähl {k} weiter. Wie viele sind das?'],
+  },
+  'N11:apply': {
+    little: ['Geh bitte auf {place}.', 'Gehst du auf {place}?'],
+    middle: ['Stellst du dich auf {place}?', 'Wo ist {place}? Gehst du dorthin?'],
+    big: ['Zähl vom Anfang. Gehst du auf {place}?', 'Findest du {place}? Geh dorthin.'],
+    school: ['Vom Anfang gezählt: Stellst du dich auf {place}?', 'Such {place}, vom Anfang gezählt, und geh dorthin.'],
+  },
 };

@@ -233,7 +233,7 @@ does not pour, only answers and taps a cup), juice brought in turn.
 
 ---
 
-## Brook: mending the bridge (approved 8 December 2026; the railing built, the floor next)
+## Brook: mending the bridge (approved and built 8 December 2026)
 
 From Eulentour W1 "Brücke bauen" (`js/stationen/bach/`). In Eulentour the brook lies on the way from the
 picnic to the playground. PikoPlay has no playground yet, so for now the brook is reached by the playground
@@ -314,4 +314,15 @@ activity, so the controller alternates between the two and one part is broken pe
 - A slat the child puts in or picks goes in and stays; after "Let's check." somebody compares with the plan
   and swaps it. The railing is always whole before everybody walks across.
 - The wobbling slat is the second to the fifth; the answer cards say "the second", "the third", ...
+
+**Built in the second step: the floor** (the activity "Mending the floor")
+
+- How many boards fit into the hole is asked before laying them (M5 predict, not recognize as in the table):
+  the child says it first, then that many come out of the box and the child lays them in by tap or drag.
+- Counting on is about the boards up to the hole: "Up to the hole, four boards were there already. Two go in.
+  How many then?" A friend counts on from the last old board.
+- The long board: the child picks one of two (long or short); the chosen one is tried over the hole first.
+- Walking across: a friend stands on the second board, the child taps a board, and the child's character goes
+  there; then somebody counts from the first board if it was another one.
+- The hole is two or three boards wide, up to five later (the knob `hole`).
 

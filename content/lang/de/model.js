@@ -115,6 +115,11 @@ export const activities = {
     why: 'Muster sind Regeln, die man sieht: rot, blau, rot, blau. Wer die Regel sieht, kann weitermachen, Fehler finden und sie mit anderen Farben legen.',
     tip: 'Legen Sie ein Muster mit Löffeln und Gabeln oder bunten Klötzen. Hören Sie in der Mitte auf und fragen Sie: Was kommt als Nächstes?',
   },
+  'mend-floor': {
+    name: 'Boden reparieren',
+    why: 'Messen fängt mit der Frage an: Wie viele davon passen hinein? Und ein Brett hält nur, wenn es lang genug ist.',
+    tip: 'Messen Sie den Tisch mit Löffeln oder ein Zimmer mit Schritten: Wie viele passen? Erst schätzen, dann probieren.',
+  },
   'who-comes-along': {
     name: 'Wer kommt mit?',
     why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',

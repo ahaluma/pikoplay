@@ -41,9 +41,12 @@ const slatX = (i) => BRIDGE.from + (BRIDGE.length - SLATS) / 2 + i + 0.5;
 //   'slat:2'      a place in the railing (the third)     'plan:2'   the same place on the plan in the box lid
 //   'box'         the bridge box                         'mat:1'    a cloth for sorting (0 to 2)
 //   'shelf:4'     a place on the grass for slats out of the box (0 to 5)
+//   'board:3'     the fourth board of the floor          'on:3'     whoever stands on it
 //   'deck:start', 'deck:middle'   on the bridge        'across'    beyond the bridge, on the path
 //   'left', 'right'   outside the picture
-export const PLACES = ['slat', 'plan', 'box', 'mat', 'shelf', 'deck', 'across', 'left', 'right'];
+export const PLACES = ['slat', 'plan', 'box', 'mat', 'shelf', 'board', 'on', 'deck', 'across', 'left', 'right'];
+// The floor has eight boards, one field wide each.
+export const BOARDS = 8;
 export function place(name, L) {
   const [a, b] = String(name).split(':'), i = Number(b);
   const one = (n) => b !== undefined && Number.isInteger(i) && i >= 0 && i < n;
@@ -52,6 +55,8 @@ export function place(name, L) {
   if (a === 'box' && b === undefined) return field(BOX_AT.x, BOX_AT.y, 2.1, 0.5);
   if (a === 'mat' && one(3)) return field(1.05 + i * 1.4, 6.65, 0.62, 0.42);
   if (a === 'shelf' && one(6)) return field(SHELF.x + (i % 3) * SHELF.step, 4.5 + Math.floor(i / 3) * 1.02, 0.45, 0.5);
+  if (a === 'board' && one(BOARDS)) return field(BRIDGE.from + i + 0.5, (BRIDGE.back + BRIDGE.front) / 2, 0.45, 0.47);
+  if (a === 'on' && one(BOARDS)) return field(BRIDGE.from + i + 0.5, BRIDGE.deck, 0.4, 0.3);
   if (a === 'deck' && b === 'start') return field(BRIDGE.from + 0.4, BRIDGE.deck, 0.4, 0.3);
   if (a === 'deck' && b === 'middle') return field(BRIDGE.from + BRIDGE.length / 2, BRIDGE.deck, 0.4, 0.3);
   if (a === 'across' && b === undefined) return field(19.0, GROUND, 0.6, 0.3);
