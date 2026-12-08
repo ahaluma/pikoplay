@@ -68,7 +68,7 @@ export default [
   },
   {
     // The brook (Eulentour W1, docs/station-plans.md): the flood broke the bridge to the playground, and the
-    // friends mend it. Until the playground is built, the brook is reached by the playground sign.
+    // friends mend it. The brook is reached by the playground sign: the bridge is on the way there.
     id: 'brook', name: 'Brook', kind: 'place',
     wish: ['I want to cross the brook to the playground.', 'Let us go over the bridge to the playground.'],
     limit: { questions: 3 },
@@ -81,6 +81,23 @@ export default [
         { id: 'hole', what: 'boards missing in the floor', from: 2, to: 5, learning: true },
       ],
       activities: ['mend-railing', 'mend-floor'],
+    },
+  },
+  {
+    // The playground (Eulentour S1 to S4, docs/station-plans.md): reached by the playground sign, over the
+    // bridge. The slide first; the ice-cream van, the frog pond, the seesaw and the sandpit follow.
+    id: 'playground', name: 'Playground', kind: 'place',
+    wish: ['I want to go to the playground.', 'Let us go and slide.'],
+    limit: { questions: 3 },
+    setup: {
+      id: 'playground', name: 'Playground with the slide',
+      knobs: [
+        range([3, 5]),
+        guests(0, 1),
+        // How many children of the playground already wait at the slide: two or three, up to four.
+        { id: 'waiting', what: 'children waiting at the slide', from: 2, to: 4, learning: true },
+      ],
+      activities: ['queue-slide'],
     },
   },
 ];

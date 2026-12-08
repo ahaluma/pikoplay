@@ -445,4 +445,36 @@ export default {
     big: ['Count from the start. Can you go to {place}?', 'Can you find {place} and go there?'],
     school: ['Counting from the start, can you go and stand on {place}?', 'Find {place}, counted from the start, and go there.'],
   },
+  // N11 ordinal numbers: do and check (the line at the slide)
+  'N11:do': {
+    little: ['Stand in {place}, please.', 'Can you stand in {place}?'],
+    middle: ['There is room. Can you stand in {place}?', 'Can you go and stand in {place}?'],
+    big: ['Count from the front. Can you stand in {place}?', 'There is room. Can you go and stand in {place}?'],
+    school: ['Counting from the front, can you stand in {place}?', 'Count from the front and go and stand in {place}.'],
+  },
+  'N11:check': {
+    little: ['{who} says the place. Is that right?', '{who} counted the place. Is that right?'],
+    middle: ['{who} says which place that is. Is that right?', '{who} counted the place in the line. Is that right?'],
+    big: ['{who} counted from the front and says the place. Is that right?', '{who} is sure about the place in the line. Is that right?'],
+    school: ['{who} counted from the front of the line. Is that place right?', '{who} claims to know the place in the line. Is that right?'],
+  },
+  // S2 in front of, behind, between
+  'S2:do': {
+    little: ['Can you stand {place}?', 'Stand {place}, please.'],
+    middle: ['There is room. Can you stand {place}?', 'Can you go and stand {place}?'],
+    big: ['Look at the line. Can you stand {place}?', 'There is room for you. Can you stand {place}?'],
+    school: ['Look at who is standing where. Can you stand {place}?', 'There is room in the line. Can you go and stand {place}?'],
+  },
+  'S2:recognize': {
+    little: ['Who is {place}?', 'Who stands {place}?'],
+    middle: ['Who is standing {place}?', 'Look around. Who is standing {place}?'],
+    big: ['Look at the line. Who is standing {place}?', 'Who is standing right {place}?'],
+    school: ['Look along the line. Who is standing right {place}?', 'You are in the line. Who is standing {place}?'],
+  },
+  'S2:check': {
+    little: ['{who} says who stands there. Is that right?', '{who} tells us who stands there. Is that right?'],
+    middle: ['{who} says who is standing there. Is that right?', '{who} told us who stands there. Is that right?'],
+    big: ['{who} looked at the line and said who stands there. Is that right?', '{who} is sure who is standing there. Is that right?'],
+    school: ['{who} claims to know who is standing there. Is that right?', '{who} looked along the line and said it. Is that right?'],
+  },
 };

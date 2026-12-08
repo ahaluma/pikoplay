@@ -253,5 +253,43 @@ export default [
         questions: ['N11:apply'], layout: 'row' },
     ],
   },
+  {
+    // The playground (Eulentour S1 to S4, docs/station-plans.md): one activity per visit. The slide: children
+    // of the playground wait in line; the friends join it, and in the end everybody slides.
+    id: 'queue-slide',
+    name: 'Queueing at the slide',
+    station: 'playground',
+    setting: 'queue-slide',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5],
+    occasions: ['Everybody wants to slide. We join the line.', 'Some are waiting at the slide already. We wait for our turn.'],
+    orders: [
+      // Before we join, we watch the line: who is first, they move closer, some come, some go. Then we join,
+      // wait, and the line moves up.
+      ['queue-slide.front', 'queue-slide.closer', 'queue-slide.come', 'queue-slide.go', 'queue-slide.join', 'queue-slide.neighbours', 'queue-slide.move-up'],
+    ],
+    parents: {
+      why: 'A line has a front: first, second, third. Who stands in front of you and who behind you is the same line seen from you.',
+      tip: 'When you queue at the bakery or the slide, ask: Which place are we in? Who is in front of us?',
+    },
+    open: [{ id: 'queue-slide.slide', what: 'Everybody slides down, the player\'s character too.' }],
+    end: 'everybody slid',
+    events: [
+      { id: 'queue-slide.front', what: 'Children of the playground wait at the ladder. Who is first?',
+        questions: ['N11:recognize'], layout: 'row' },
+      { id: 'queue-slide.closer', what: 'They stand far apart and move closer together. More, fewer or the same number?',
+        questions: ranged('N7:recognize', [3, 5]), layout: 'row' },
+      { id: 'queue-slide.come', what: 'More children come and join the line. How many are waiting now?',
+        questions: ranged('N16:apply', [3, 5]), layout: 'row', arriving: true },
+      { id: 'queue-slide.go', what: 'Some children go home. How many are still waiting?',
+        questions: ranged('N17:apply', [3, 5]), layout: 'row', arriving: true },
+      { id: 'queue-slide.join', what: 'We join the line: somebody makes room (the third place, between two), or somebody says their place.',
+        questions: ['N11:do', 'S2:do', 'N11:check'], layout: 'row', required: true },
+      { id: 'queue-slide.neighbours', what: 'Waiting in the line: who stands in front of you, who behind you?',
+        questions: ['S2:recognize', 'S2:check'], layout: 'row' },
+      { id: 'queue-slide.move-up', what: 'The front ones slide and the line moves up. Which place are you in now?',
+        questions: ['N11:recognize'], layout: 'row' },
+    ],
+  },
 ];
-

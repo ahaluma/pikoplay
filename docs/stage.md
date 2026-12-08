@@ -92,3 +92,13 @@ lid) and the cloths for sorting are things (`src/stage/things.js`), taken over f
 The floor's boards (`board`, the too short `board-short`) and the water seen through a hole (`deck-hole`) are things too, eight boards one field wide (places `board:i` and `on:i`).
 Eulentour's staircase of posts is not a part to mend here; the steps are part of the picture.
 
+## The playground
+
+`src/stage/backdrops/playground.js` is the playground on the shared grid, for now with the slide: a ladder up to
+a platform and a red chute down to the sand on the right. Whoever waits stands in a line on the path, from the
+ladder to the left (places `line:i`, or `wide:i` when they stand far apart), so the first is the one at the
+ladder. The children of the playground are side characters with seats of their own (`kid0` to `kid5`): animals
+that are neither the player's character nor the guest. Whoever slides walks to `ladder`, up to `top`, down to
+`bottom` and runs off to `away`. The ice-cream van, the frog pond, the seesaw and the sandpit come with their
+activities.
+
