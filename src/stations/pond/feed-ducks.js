@@ -11,7 +11,7 @@
 import { language } from '../../core/languages.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { PICTURES, SIZE, BAYS, BAG, BOARD, STAND, OFFSTAGE, spread, water, boardPlace } from './scene.js';
+import { PICTURES, SIZE, BAG, BOARD, STAND, OFFSTAGE, water, farOut, boardPlace } from './scene.js';
 
 const SWIM = 900, FLY = 1100;
 
@@ -19,6 +19,35 @@ const SWIM = 900, FLY = 1100;
 const L = () => LINES[language()] ?? LINES.en;
 
 // ---------- Helpers
+
+// The story lines (lines.js): a string, a list (one is picked) or a table by age group; the form for one
+// listener or several ({Look|Look}, {Schau|Schaut}).
+const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
+function text(ctx, key) {
+  let v = L()[key];
+  if (v && !Array.isArray(v) && typeof v === 'object') {
+    let g = ctx.plan.group ?? 'middle';
+    while (g && !v[g]) g = SIMPLER[g];
+    v = v[g] ?? v.middle;
+  }
+  if (Array.isArray(v)) v = ctx.pick(v);
+  return listeners(ctx, v);
+}
+const listeners = (ctx, t) => t.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (_, one, more) => (ctx.roles.length > 2 ? more : one));
+
+// Somebody (the least talkative friend, or `who`) says a story line.
+const tell = (ctx, key, who = null) => (who ? ctx.say(who, text(ctx, key)) : ctx.anyone(text(ctx, key)));
+
+// A short conversation (lines.js): 'a' is `a`, 'b' another friend ('b?' is left out when there is none, and
+// 'b' is then `a` again), 'p' the player's character, which only asks.
+async function talk(ctx, key, a = ctx.friend()) {
+  const b = ctx.roles.filter((r) => r !== 'player' && r !== a)[0] ?? null;
+  for (const [slot, line] of ctx.pick(L()[key])) {
+    if (slot === 'b?' && !b) continue;
+    const who = slot === 'p' ? 'player' : slot === 'a' ? a : b ?? a;
+    await ctx.say(who, listeners(ctx, line));
+  }
+}
 
 // Three number cards around n, never below `min`; where n sits among them comes from the facts.
 export function numberCards(n, shift, { min = 0, max = 20 } = {}) {
@@ -47,18 +76,29 @@ async function flyAway(ctx, ids) {
 // Moves the ducks to places (all at the same time).
 const swimTo = (ctx, ids, places, ms = SWIM) => Promise.all(ids.map((id, i) => ctx.stage.move(id, places[i], ms)));
 
-// Makes the pond show exactly n ducks, spread over the water: new ones land, extra ones fly away.
+// Makes the pond show exactly n ducks: new ones land where there is room, extra ones fly away; the others stay.
 async function ducksOnPond(ctx, n) {
   const p = ctx.pond;
   if (p.ducks.length > n) await flyAway(ctx, p.ducks.splice(n));
-  const places = water(n, n + p.ducks.length);
-  const landing = [];
-  for (let i = p.ducks.length; i < n; i++) landing.push(landDuck(ctx, places[i]));
-  const moving = swimTo(ctx, p.ducks, places);
-  p.ducks.push(...(await Promise.all(landing)));
-  await moving;
   for (const id of p.ducks) ctx.stage.show(id, true);
+  // Already there: everyone stays where they are.
+  if (p.ducks.length === n) return;
+  const places = water(n - p.ducks.length, n + 5, placesOf(ctx, p.ducks));
+  p.ducks.push(...(await Promise.all(places.map((at) => landDuck(ctx, at)))));
 }
+
+// The ducks are far out when the friends arrive, and swim over, each to its own place with space around it.
+async function ducksSwimOver(ctx, n) {
+  const p = ctx.pond, far = farOut(n), places = water(n, n);
+  for (let i = 0; i < n; i++) {
+    const id = newId(ctx, 'duck');
+    await ctx.stage.add(id, PICTURES.duck(), far[i], { size: SIZE.duck, layer: 'things' });
+    p.ducks.push(id);
+  }
+  await swimTo(ctx, p.ducks, places, 1800);
+}
+
+const placesOf = (ctx, ids) => ids.map((id) => ctx.stage.where(id)).filter(Boolean);
 
 // Bread on the board: puts pieces from the bag until there are n. from: where a new piece starts (the bag, or
 // where the child let it go).
@@ -112,6 +152,8 @@ const events = {};
 events['feed-ducks.how-many'] = {
   async show(ctx) {
     await ducksOnPond(ctx, ctx.world.ducks);
+    // Why we count: the bread (the question never comes from nowhere).
+    await tell(ctx, 'whyCount', ctx.pond.broughtBag);
     return { n: ctx.world.ducks, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -138,6 +180,7 @@ events['feed-ducks.bread'] = {
     const bread = Math.max(1, Math.min(10, ctx.world.bread));
     // Somebody other than the one who brought the bag puts it out (src/core/cast.js rotates who brings things).
     const bringer = ctx.friend(ctx.pond.broughtBag);
+    await tell(ctx, 'onePieceEach', ctx.pond.broughtBag);
     return { n, bread, bringer };
   },
   async prepare(ctx, type) {
@@ -191,6 +234,7 @@ events['feed-ducks.bread'] = {
       }
       await feeding(ctx);
     }
+    await tell(ctx, 'eaten');
     if (p.board.length) await leftOver(ctx);
     else await ctx.anyone(L().justEnough);
   },
@@ -223,10 +267,13 @@ events['feed-ducks.dive'] = {
     const ids = p.ducks.slice(0, k), m = n - k;
     // The claim forgets the ones under the water, or counts them (never "1 ducks").
     const claim = m >= 2 && ctx.random() < 0.5 ? m : n;
-    await ctx.anyone(L().diveForCrumbs);
+    await tell(ctx, 'watch');
+    await talk(ctx, 'whatAreTheyDoing');
     for (const id of ids) ctx.stage.change(id, PICTURES.diving());
     await ctx.stage.wait(500);
     for (const id of ids) ctx.stage.show(id, false);
+    // Why we ask: we watch out that they all come back up.
+    await tell(ctx, 'watchThem');
     // How many dived, as somebody claims it: right, or one off.
     const glance = Math.max(1, Math.min(3, k + [0, 1, -1][Math.floor(ctx.random() * 3)]));
     return { n, k, m, ids, claim, glance };
@@ -265,6 +312,8 @@ events['feed-ducks.dive'] = {
 events['feed-ducks.land'] = {
   async show(ctx) {
     const n = ctx.world.ducks, delta = ctx.next.ducks - n, k = Math.abs(delta);
+    // What is about to happen, so the question has a reason (docs/concept.md, "The story comes first").
+    await tell(ctx, delta > 0 ? 'landing' : 'leaving');
     const off = [0, 1, -1][Math.floor(ctx.random() * 3)];
     return { n, k, up: delta > 0, total: ctx.next.ducks, claim: Math.max(0, ctx.next.ducks + off), done: false };
   },
@@ -285,7 +334,8 @@ async function change(ctx) {
   const f = ctx.facts, p = ctx.pond;
   f.done = true;
   if (f.up) {
-    for (const at of spread(f.k, BAYS.right, f.total)) p.ducks.push(await landDuck(ctx, at));
+    // New ducks land where there is room, away from the ones already there.
+    for (const at of water(f.k, f.total + 5, placesOf(ctx, p.ducks))) p.ducks.push(await landDuck(ctx, at));
   } else await flyAway(ctx, p.ducks.splice(p.ducks.length - f.k));
 }
 
@@ -311,22 +361,23 @@ export default {
     stage.show('board', false);
     stage.show('bag', false);
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), where[r], 1400 + i * 250)));
-    const occasion = ctx.pick(L().occasions ?? ctx.model.activity['feed-ducks'].occasions);
+    // Arriving: a real conversation first (Eulentour ankommen.*), then the ducks swim over and look hungry.
     const brings = ctx.friend();
     ctx.pond.broughtBag = brings;
-    await ctx.say(brings, occasion);
+    await talk(ctx, 'arrive', brings);
     stage.show('board', true);
     stage.show('bag', true);
-    await ctx.anyone(L().hereTheyCome, ctx.roles.filter((r) => r !== brings));
-    await ducksOnPond(ctx, ctx.world.ducks);
+    await tell(ctx, 'comeOver', ctx.friend(brings));
+    await ducksSwimOver(ctx, ctx.world.ducks);
+    await tell(ctx, 'hungry');
   },
   async end(ctx) {
     const { stage } = ctx;
-    await ctx.anyone(L().bye);
-    await swimTo(ctx, ctx.pond.ducks, spread(ctx.pond.ducks.length, { x: 300, y: 440, w: 1000, h: 60 }, 3), 1500);
+    await talk(ctx, 'goodbye');
+    await swimTo(ctx, ctx.pond.ducks, farOut(ctx.pond.ducks.length), 1800);
     stage.show('board', false);
     stage.show('bag', false);
-    await ctx.anyone(L().whereNext);
+    await talk(ctx, 'moveOn');
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: 1800 + i * 120, y: STAND[0].y }, 1400)));
   },
   events,

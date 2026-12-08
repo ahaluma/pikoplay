@@ -48,6 +48,12 @@ The child picks one of thirteen characters: Smiley and twelve animals. Nine anim
 
 **The child's voice.** Parents can give the child's sex in the profile (girl, boy, or not given). It decides the voice of the player's character: with a sex, it speaks like a girl or a boy (a fitting device voice where there is one, otherwise a high or low pitch); without, it speaks with its character's own voice. Guests always sound different from the child.
 
+### The story comes first
+
+**A rule for every station** (decided 8 December 2026). The story is as important as the maths. The children count, compare or share because the story needs it, never because a question turns up out of nowhere. Before every question, the scene gives its reason: we need to know how many ducks there are, because every duck should get bread; we watch the divers, because we want them all to come back up; more ducks land, and we wonder whether the bread is still enough.
+
+The friends talk like real friends on an outing, as in Eulentour ("Oh, die Enten warten schon!", "Ich mag Enten füttern.", "Die sehen hungrig aus."): they arrive and chat, notice things, enjoy what happens (the ducks gobbling the bread, the water sparkling), and say goodbye. Each such moment has several wordings, by age group, so no two visits sound the same. The player's character takes part by asking ("Where are the ducks?", "Can we come back tomorrow?"), never by telling.
+
 ### Every answer counts: mistakes are allowed
 
 **The most important rule of the game, for every station** (decided 8 December 2026, as in Eulentour). Mistakes are allowed. Every answer, right or wrong, becomes part of the scene: the friends act on it, the situation changes, and what follows shows whether it fits, which may bring new questions. Nobody says "right" or "wrong". For example: Piko asks how many pieces of bread we need, and the child answers 7. Seven pieces go on the board, and the feeding begins. If there are more ducks than 7, some are still waiting; if there are fewer, bread is left on the board.
@@ -84,7 +90,7 @@ Technically this is one rule in one place (the *cast* of a scene), not special c
 
 ### Stations: what changes in content
 
-- **Pond:** kept simple (decided 8 December 2026). It trains how many ducks there are, counting each one once, and one piece of bread for each duck: how many pieces do we need, is it enough? The child does the work with their own hands: puts the bread on the board, feeds the ducks, fetches more from the bag. While some ducks are under water: how many dived (asked straight out: "How many dived?"), how many are under the water, how many are there in all, where are more, and is a claim right (one or two divers for ages 3 and 4). From five, ducks land or fly away. The reeds, the two bays, the ducklings in a row, ducks swimming apart, the big flock and estimating are gone from the pond; they may come back at stations where they fit better.
+- **Pond:** kept simple (decided 8 December 2026). It trains how many ducks there are, counting each one once, and one piece of bread for each duck: how many pieces do we need, is it enough? The child does the work with their own hands: puts the bread on the board, feeds the ducks, fetches more from the bag. While some ducks are under water: how many dived (asked straight out: "How many dived?"), how many are under the water, how many are there in all, where are more, and is a claim right (one or two divers for ages 3 and 4). From five, ducks land or fly away. The ducks are spread over the pond with room between them, also when more land, so each one is easy to see, tap and count. The reeds, the two bays, the ducklings in a row, ducks swimming apart, the big flock and estimating are gone from the pond; they may come back at stations where they fit better.
 
 - **Bedroom:** "books by size onto the shelf" is gone. New is the **staircase to the loft bed**: it is made of blocks like the bridge at the brook, but of different material and colours, and it is broken. The player's character asks Piko and the guest (if there is one) for help. Together they build it.
 - **Picnic:** **see-through cups**, sometimes with different widths. Comparisons are practised there: where is more in it? How high does the juice stand in the wide cup?

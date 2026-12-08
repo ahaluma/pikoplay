@@ -22,9 +22,70 @@ export const LINES = {
       place: 'on the pond',
       bread: (n) => (n === 1 ? 'piece of bread' : 'pieces of bread'),
     },
-    hereTheyCome: 'Here they come!',
-    bye: 'Bye, ducks! See you soon.',
-    whereNext: 'Where shall we go next?',
+    // ---------- The story around the maths (docs/concept.md, "The story comes first"). A line is a string, a
+    // list (one is picked), or a table by age group (little, middle, big, school; a missing group takes the
+    // next simpler one). A conversation is a list of turns [who, text]: 'a' the one who brought the bread,
+    // 'b' another friend ('b?' only said when there is one), 'p' the player's character, which only asks.
+    // {Look|Look} picks the form for one listener or several.
+    arrive: [
+      [['a', "There's the pond."], ['b', 'Oh look, the ducks are already waiting!'], ['a', 'Good thing I brought bread.']],
+      [['p', 'Where are the ducks?'], ['a', "Way out there. Wait, I'll get the bread out."]],
+      [['a', 'I love feeding the ducks.'], ['b?', "Me too. It's so peaceful here."], ['a', 'I brought a whole bag of bread.']],
+    ],
+    comeOver: {
+      little: ['Here they come!', 'They saw us!', 'Look, they are coming!'],
+      middle: ['Here they come!', "They've spotted us!", 'Look, they are swimming over.'],
+      big: ['Here they come! They know we have bread.', "They've spotted the bag already.", 'Look, they are racing each other over.'],
+    },
+    hungry: {
+      little: ['They look hungry.', 'They want bread.', 'Hungry ducks!'],
+      middle: ['They look really hungry.', 'I bet they want some bread.', 'Listen, they are quacking for bread.'],
+      big: ['They look hungry. They have been looking for food all morning.', 'Listen to them quack. They want their breakfast.', 'They look hungry. Every one of them wants a piece.'],
+    },
+    // Why we need to know how many there are.
+    whyCount: {
+      little: ['Each one needs bread.', 'Every duck wants some.'],
+      middle: ['I need to know how much bread we need.', 'Every duck should get some bread.'],
+      big: ['Before we start, I need to know how much bread we need.', 'Every duck should get some, so nobody goes without.'],
+      school: ['First we need to know how many ducks there are. Then we know how much bread we need.', 'Every duck should get something, so we had better know how many there are.'],
+    },
+    // Why one piece each.
+    onePieceEach: {
+      little: ['One piece for each duck.', 'Each duck gets one piece.'],
+      middle: ['Each duck should get one piece.', 'One piece for every duck, that is fair.'],
+      big: ['Each duck should get one piece, or they start squabbling.', 'One piece each. Otherwise the fast ones get it all.'],
+      school: ['Each duck gets exactly one piece. Otherwise the fastest ducks gobble up everything.', 'One piece per duck, that is the rule.'],
+    },
+    // After feeding.
+    eaten: {
+      little: ['Yum!', 'They like it!', 'All gone!'],
+      middle: ['Mmm, they like it.', 'Listen to them quacking!', 'That one gobbled it right up.'],
+      big: ['They like it. Listen to them quacking!', 'That one gobbled it up in one go.', 'Mmm. Now they are much happier.'],
+    },
+    // Watching before something happens: no maths.
+    watch: {
+      little: ['They swim so fast!', 'I like the little one.', 'The water sparkles!'],
+      middle: ['They swim so fast!', 'I like the little one over there.', 'Look how the water sparkles.'],
+      big: ['They swim so fast! Their feet must be paddling like crazy.', 'I like the little one over there. She always wants to be first.', 'Look how the water sparkles in the sun.'],
+      school: ['Their webbed feet work like little paddles under the water.', 'I like the little one over there. She is always at the front.', 'The sun makes the water sparkle like glass.'],
+    },
+    // The ducks go for the crumbs that sank, and why we watch them.
+    whatAreTheyDoing: [[['p', 'What are they doing?'], ['a', 'They are diving for the crumbs that sank.']], [['a', '{Look|Look}, they are diving for crumbs!']]],
+    watchThem: {
+      little: ['Will they come back?', 'Where did they go?'],
+      middle: ['I hope they all come back up.', 'Let us keep an eye on them.'],
+      big: ['I want to make sure they all come back up.', 'Let us keep watch until they are back.'],
+    },
+    // Just before ducks land or fly away: what is about to happen, without numbers (the question tells them).
+    landing: { little: ['Listen! More ducks!', 'Look up! Visitors!'], middle: ['Listen, more ducks are coming.', 'Look up, we are getting visitors!'], big: ['Listen, more ducks are coming. They must have smelled the bread.', 'Look up, we are getting visitors! I hope we have enough bread.'] },
+    leaving: { little: ['Some are full.', 'Some want to go.'], middle: ['Some of them look full.', 'Some are flapping their wings.'], big: ['Some of them look full. They are flapping their wings.', 'Some have had enough. They are getting ready to fly.'] },
+    // Saying goodbye, and moving on.
+    goodbye: [
+      [['a', 'The ducks are full now.'], ['b?', 'Bye, ducks!']],
+      [['a', 'Now they are swimming back out.'], ['b?', 'See you next time, ducks!']],
+      [['a', 'They have had enough.'], ['p', 'Can we come back tomorrow?'], ['b', 'Of course. We will bring bread again.']],
+    ],
+    moveOn: [[['a', 'That was lovely.'], ['p', 'Where shall we go now?']], [['a', 'Time to go.']], [['a', "I'll come back here soon."], ['b?', 'Me too. Come on.']]],
     ducks: (n) => `${En(n, 'duck', 'ducks')}.`,
     letUsCount: 'Let us count.',
     eachTappedOnce: (n) => `${En(n, 'duck', 'ducks')}. Each one tapped once.`,
@@ -44,7 +105,6 @@ export const LINES = {
     fetchMore: 'Can you get more bread from the bag?',
     getMore: (k) => `I get ${word(k, 'en')} more from the bag.`,
     // Diving
-    diveForCrumbs: 'Look, they dive for crumbs.',
     underWater: (n) => `${W(n, 'en')} ${n === 1 ? 'is' : 'are'} under the water.`,
     onTop: 'On top',
     under: 'Under the water',
@@ -62,12 +122,61 @@ export const LINES = {
       place: 'auf dem Teich',
       bread: (n) => (n === 1 ? 'Brotstück' : 'Brotstücke'),
     },
-    // What the one who brought the bread says on arrival. English takes the activity's occasions
-    // (content/model/activities.js). Eulentour: ankommen.A3, ankommen.C2, brot.jede.
-    occasions: ['Ich habe Brot dabei. Die Enten haben bestimmt Hunger.', 'Jede Ente soll ein Brotstück bekommen. Ich habe Brot dabei.'],
-    hereTheyCome: 'Da kommen sie angeschwommen.',
-    bye: 'Bis zum nächsten Mal, Enten.',
-    whereNext: 'Das war schön. Wohin gehen wir jetzt?',
+    // ---------- Die Geschichte um die Mathe (docs/concept.md). Eulentour: ankommen.*, erste.C1, brot.jede,
+    // schauen.*, tauchen.kruemel, landen.*, weg.*, weiter.*, mit KLEIN, GROSS, SCHULE aus saetze-alter.js.
+    arrive: [
+      [['a', 'Da ist der Teich.'], ['b', 'Oh, die Enten warten schon!'], ['a', 'Ich habe Brot dabei.']],
+      [['p', 'Wo sind denn die Enten?'], ['a', 'Dort draußen. {Warte|Wartet}, ich hole das Brot.']],
+      [['a', 'Ich mag Enten füttern.'], ['b?', 'Ich auch. Hier ist es so still.'], ['a', 'Ich habe eine ganze Tüte Brot dabei.']],
+    ],
+    comeOver: {
+      little: ['Da kommen sie!', 'Sie haben uns gesehen!', '{Schau|Schaut}, sie kommen!'],
+      middle: ['Da kommen sie angeschwommen.', 'Jetzt haben sie uns gesehen.', '{Schau|Schaut}, sie kommen schon.'],
+      big: ['Da kommen sie angeschwommen. Die wissen genau, dass wir Brot haben.', 'Jetzt haben sie uns gesehen. Die Tüte kennen sie schon.', '{Schau|Schaut}, sie kommen schon. Wer ist wohl zuerst da?'],
+    },
+    hungry: {
+      little: ['Die sehen hungrig aus.', 'Die wollen Brot.', 'Hungrige Enten!'],
+      middle: ['Die Enten sehen hungrig aus.', 'Die Enten haben bestimmt Hunger.', '{Hör|Hört} mal, wie sie schnattern.'],
+      big: ['Die Enten haben bestimmt Hunger. Sie suchen schon die ganze Zeit nach Futter.', '{Hör|Hört} mal, wie sie schnattern. Die wollen ihr Frühstück.', 'Die sehen hungrig aus. Jede will etwas abhaben.'],
+      school: ['Die Enten haben bestimmt Hunger. Beim Gründeln stecken sie den Kopf unter Wasser und suchen Futter.', '{Hör|Hört} mal, wie sie schnattern. So betteln Enten.', 'Die sehen hungrig aus. Jede will etwas abhaben.'],
+    },
+    whyCount: {
+      little: ['Jede Ente braucht Brot.', 'Jede will etwas haben.'],
+      middle: ['Ich muss wissen, wie viel Brot wir brauchen.', 'Jede Ente soll etwas bekommen.'],
+      big: ['Ich muss wissen, wie viel Brot wir brauchen. Jede Ente will ihren Teil.', 'Jede Ente soll etwas bekommen, keine soll leer ausgehen.'],
+      school: ['Ich muss wissen, wie viel Brot wir brauchen. Dafür muss ich erst die Enten zählen.', 'Jede Ente soll etwas bekommen. Also müssen wir wissen, wie viele es sind.'],
+    },
+    onePieceEach: {
+      little: ['Jede Ente kriegt ein Stück.', 'Ein Stück für jede Ente.'],
+      middle: ['Jede Ente soll ein Brotstück bekommen.', 'Für jede Ente ein Stück, das ist gerecht.'],
+      big: ['Jede Ente soll ein Brotstück bekommen, sonst gibt es Streit.', 'Für jede ein Stück. Sonst schnappen die Schnellen alles weg.'],
+      school: ['Jede Ente soll ein Brotstück bekommen. Ein Stück pro Ente, das ist die Regel.', 'Für jede Ente genau ein Stück. Sonst fressen die schnellsten alles allein.'],
+    },
+    eaten: {
+      little: ['Lecker!', 'Das schmeckt ihnen!', 'Alles weg!'],
+      middle: ['Hm, das schmeckt ihnen.', '{Hör|Hört} mal, wie sie schnattern!', 'Die da hat ihr Stück ganz schnell verschluckt.'],
+      big: ['Das schmeckt ihnen. {Hör|Hört} mal, wie zufrieden sie schnattern!', 'Die da hat ihr Stück in einem Happs verschluckt.', 'Hm. Jetzt sind sie viel fröhlicher.'],
+    },
+    watch: {
+      little: ['Die schwimmen schnell!', 'Die kleine mag ich.', 'Das Wasser glitzert!'],
+      middle: ['Die schwimmen aber schnell.', 'Die kleine dort gefällt mir.', 'Das Wasser glitzert in der Sonne.'],
+      big: ['Die schwimmen aber schnell. Ihre Füße paddeln unter Wasser wie verrückt.', 'Die kleine dort gefällt mir. Sie ist die Mutigste.', 'Das Wasser glitzert in der Sonne wie tausend kleine Spiegel.'],
+      school: ['Die schwimmen aber schnell. Unter Wasser paddeln ihre Schwimmfüße wie kleine Ruder.', 'Die kleine dort gefällt mir. Sie schwimmt immer vorneweg.', 'Das Wasser glitzert in der Sonne. Jede kleine Welle wirft Licht zurück wie ein Spiegel.'],
+    },
+    whatAreTheyDoing: [[['p', 'Was machen die denn da?'], ['a', 'Sie tauchen nach den Krümeln.']], [['a', '{Schau|Schaut}, sie tauchen nach den Krümeln!']]],
+    watchThem: {
+      little: ['Kommen sie wieder?', 'Wo sind sie hin?'],
+      middle: ['Hoffentlich kommen alle wieder hoch.', 'Ich passe auf, dass alle wiederkommen.'],
+      big: ['Ich passe auf, dass alle wieder hochkommen.', 'Wir passen auf, bis alle wieder oben sind.'],
+    },
+    landing: { little: ['{Hör|Hört} mal! Noch mehr Enten!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommen noch Enten.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommen noch Enten. Die haben das Brot gerochen.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Hoffentlich reicht das Brot.'] },
+    leaving: { little: ['Ein paar sind satt.', 'Ein paar wollen los.'], middle: ['Ein paar sehen satt aus.', 'Ein paar schlagen schon mit den Flügeln.'], big: ['Ein paar sehen satt aus. Sie schlagen schon mit den Flügeln.', 'Ein paar haben genug. Gleich fliegen sie los.'] },
+    goodbye: [
+      [['a', 'Die Enten sind satt.'], ['b?', 'Tschüss, Enten!']],
+      [['a', 'Jetzt schwimmen die Enten wieder hinaus.'], ['b?', 'Bis zum nächsten Mal, Enten.']],
+      [['a', 'Jetzt haben sie genug.'], ['p', 'Kommen wir morgen wieder?'], ['b', 'Klar. Dann bringen wir wieder Brot mit.']],
+    ],
+    moveOn: [[['a', 'Das war schön.'], ['p', 'Wohin gehen wir jetzt?']], [['a', 'Zeit zum Weitergehen.']], [['a', 'Ich komme bald wieder her.'], ['b?', 'Ich auch. {Komm|Kommt}.']]],
     ducks: (n) => `${De(n, 'eine Ente', 'Enten')}.`,
     letUsCount: 'Wir zählen nach.',
     eachTappedOnce: (n) => `${De(n, 'eine Ente', 'Enten')}. Jede einmal gezählt.`,
@@ -87,7 +196,6 @@ export const LINES = {
     fetchMore: 'Holst du noch Brot aus der Tüte?',
     getMore: () => 'Ich hole noch Brot aus der Tüte.',
     // Eulentour tauchen.kruemel, tauchen.sind, tauchen.ich1, tauchen.wieder
-    diveForCrumbs: 'Schaut, sie tauchen nach den Krümeln.',
     underWater: (n) => (n === 1 ? 'Eine ist unter Wasser.' : `${W(n, 'de')} sind unter Wasser.`),
     onTop: 'Oben',
     under: 'Unter Wasser',
