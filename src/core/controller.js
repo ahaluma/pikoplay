@@ -374,12 +374,16 @@ export function chooseQuestion(p, sit, { asked = [] } = {}) {
 //   present  characters in the scene, e.g. ['player', 'piko', 'guest']
 //   talk     how much each has spoken in this scene so far
 //   last     the phrasing of this question type said last (memory, variety)
-export function phrase(m, questionId, { group = 'middle', present = ['player', 'piko'], talk = {}, last = null, random = Math.random, language = 'en' } = {}) {
+// own: the station's own wording for the question type, in this language (content/model/index.js, phrasingsFor).
+// notAsking: who must not ask (the one the question is about: nobody names themselves).
+export function phrase(m, questionId, { group = 'middle', present = ['player', 'piko'], talk = {}, last = null, random = Math.random, language = 'en', own = null, notAsking = null } = {}) {
   const q = m.question[questionId];
-  const all = phrasingsFor(q, group, language);
+  const all = phrasingsFor(q, group, language, own);
   const others = all.filter((s) => s !== last);
   const out = { question: questionId, type: q.type, group, sentence: pick(others.length ? others : all, random) };
-  out.asks = pickSpeaker(q.asks.filter((c) => present.includes(c)), talk, random);
+  const askers = q.asks.filter((c) => present.includes(c));
+  const free = askers.filter((c) => c !== notAsking);
+  out.asks = pickSpeaker(free.length ? free : askers, talk, random);
   if (q.claims) {
     const claimants = q.claims.filter((c) => present.includes(c));
     const notAsker = claimants.filter((c) => c !== out.asks);

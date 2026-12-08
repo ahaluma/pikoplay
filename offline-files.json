@@ -6,6 +6,7 @@
  "content/lang/de/phrasings.js",
  "content/lang/de/terms.js",
  "content/lang/numbers.js",
+ "content/lang/talk.js",
  "content/lang/ui.js",
  "content/model/activities.js",
  "content/model/anchors.js",
@@ -72,5 +73,6 @@
  "src/stations/pond/feed-ducks.js",
  "src/stations/pond/index.js",
  "src/stations/pond/lines.js",
+ "src/stations/pond/phrasings.js",
  "src/stations/pond/scene.js"
 ]

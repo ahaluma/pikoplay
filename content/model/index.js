@@ -75,8 +75,10 @@ export function buildModel(data) {
 
 // How a question sounds for an age group, in a language: the list of equally hard phrasings. A missing group uses its
 // fallback (little → middle, big → middle, school → big → middle).
-export function phrasingsFor(question, group = 'middle', code = 'en') {
-  const table = code === 'en' ? question.phrasings : TRANSLATIONS[code]?.phrasings[question.type];
+// own: a station's own wording for this question type in this language (checkOwnPhrasings); it replaces the
+// shared one, so the question speaks of what the child sees.
+export function phrasingsFor(question, group = 'middle', code = 'en', own = null) {
+  const table = own ?? (code === 'en' ? question.phrasings : TRANSLATIONS[code]?.phrasings[question.type]);
   if (!table) throw new Error(`No phrasings in ${code} for ${question.type}`);
   const fallback = Object.fromEntries(AGE_GROUPS.map((g) => [g.id, g.fallback]));
   for (let g = group; g; g = fallback[g]) if (table[g]?.length) return table[g];
@@ -136,6 +138,40 @@ export function checkSentence(sentence, group, code = 'en') {
   if (/["“”„]/.test(sentence)) errors.push('quotation marks.');
   // Handling is shown by gaze, a pointing hand and a glow, never said (docs/concept.md).
   if (r.operate.test(sentence)) errors.push('says how to operate the game.');
+  return errors;
+}
+
+// Checks a station's own question wording: { en: { type: { group: [sentences] } }, de: { ... } }. The same rules
+// as the shared phrasings: every language and every age group, at least two each, the sentence rules of the
+// language, the same terms as the question (equally hard), and {who} in a check question. Returns errors.
+export function checkOwnPhrasings(m, own, name = 'station') {
+  const errors = [];
+  const groups = AGE_GROUPS.map((g) => g.id);
+  const termsOf = { en: m.terms, ...Object.fromEntries(Object.entries(TRANSLATIONS).map(([c, t]) => [c, t.terms])) };
+  const types = Object.keys(own.en ?? {});
+  for (const code of Object.keys(termsOf)) {
+    if (!own[code]) { errors.push(`${name}: no wording in ${code}.`); continue; }
+    for (const t of Object.keys(own[code])) if (!types.includes(t)) errors.push(`${name} ${code} ${t}: no English wording for this type.`);
+  }
+  for (const [code, table] of Object.entries(own)) {
+    if (!termsOf[code]) { errors.push(`${name}: unknown language ${code}.`); continue; }
+    for (const t of types) {
+      const q = m.questions.find((x) => x.type === t);
+      if (!q) { errors.push(`${name} ${t}: no such question type.`); continue; }
+      const per = table[t];
+      if (!per) { errors.push(`${name} ${code} ${t}: missing.`); continue; }
+      for (const g of groups) if ((per[g]?.length ?? 0) < 2) errors.push(`${name} ${code} ${t} (${g}): at least two.`);
+      for (const [g, list] of Object.entries(per)) {
+        if (!groups.includes(g)) { errors.push(`${name} ${code} ${t}: unknown age group ${g}.`); continue; }
+        for (const sentence of list) {
+          for (const e of checkSentence(sentence, g, code)) errors.push(`${name} ${code} ${t} (${g}): ${e} "${sentence}"`);
+          const found = termsIn(termsOf[code], sentence).join(', ');
+          if (found !== q.terms.join(', ')) errors.push(`${name} ${code} ${t} (${g}): terms [${found}] instead of [${q.terms.join(', ')}] "${sentence}"`);
+          if (q.perspective === 'check' && !sentence.includes('{who}')) errors.push(`${name} ${code} ${t} (${g}): a check question names {who}, who claims. "${sentence}"`);
+        }
+      }
+    }
+  }
   return errors;
 }
 
