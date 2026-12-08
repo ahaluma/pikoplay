@@ -2,7 +2,10 @@
 // screen and in landscape. Which station comes next is the controller's choice among the stations that are
 // built (src/stations/index.js); the frame loads that station, lets it play one visit, and saves.
 //
-//   ?fast  everything at 3 % of the time    ?mute  captions instead of speech
+//   ?fast  everything at 3 % of the time    ?mute  captions instead of speech    ?lang=de  in that language
+//
+// The cards are in the device's language; while a child plays, the child's own language holds
+// (docs/languages.md).
 import { model } from '../../content/model/index.js';
 import { plan, rememberVisit, childOf } from '../core/controller.js';
 import { ageGroup } from '../core/age-group.js';
@@ -15,6 +18,8 @@ import { childById, timeLeft, addPlayTime, today } from './children.js';
 import { face } from './faces.js';
 import { enterFullscreen, KeepAwake } from './screen.js';
 import { registerOffline } from './offline.js';
+import { translatePage, deviceLanguage, childLanguage, keepAddressLanguage, t } from './i18n.js';
+import { setLanguage } from '../core/languages.js';
 
 const params = new URLSearchParams(location.search);
 const speed = params.has('fast') ? 0.03 : 1;
@@ -30,14 +35,16 @@ const PARENTS = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke=
 
 function home() {
   awake.off();
+  setLanguage(deviceLanguage());
   const { children } = load();
   app.className = 'frame home';
   app.innerHTML = children.length
     ? `<div class="pick-child">${children.map((c) => `<button class="child" data-id="${esc(c.id)}">${face(c.state.profile.character, { label: '' })}<b>${esc(c.name)}</b></button>`).join('')}</div>
-       <a class="corner parents" href="parents.html" aria-label="For parents">${PARENTS}<span>Parents</span></a>
-       <a class="corner site" href="./" aria-label="PikoPlay website">${HOUSE}</a>`
-    : `<div class="empty">${face('piko', { label: 'Piko' })}<h1>PikoPlay</h1><p>Parents: add a child first. It takes a minute.</p>
-       <a class="big" href="parents.html#add">Add a child</a><a class="small" href="./">About PikoPlay</a></div>`;
+       <a class="corner parents" href="parents.html" aria-label="${t('game.forParents')}">${PARENTS}<span>${t('nav.parents')}</span></a>
+       <a class="corner site" href="./" aria-label="${t('game.website')}">${HOUSE}</a>`
+    : `<div class="empty">${face('piko', { label: 'Piko' })}<h1>PikoPlay</h1><p>${t('game.empty')}</p>
+       <a class="big" href="parents.html#add">${t('game.add')}</a><a class="small" href="./">${t('game.about')}</a></div>`;
+  keepAddressLanguage(app);
   for (const b of app.querySelectorAll('.child')) b.addEventListener('click', () => start(b.dataset.id));
 }
 
@@ -55,7 +62,7 @@ async function start(id) {
 // The game screen: the house to go home, and an empty stage for the station.
 function gameScreen() {
   app.className = 'frame game';
-  app.innerHTML = `<div id="stage"></div><button class="corner home-button" aria-label="Home">${HOUSE}</button>`;
+  app.innerHTML = `<div id="stage"></div><button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;
   app.querySelector('.home-button').addEventListener('click', goHome);
   return app.querySelector('#stage');
 }
@@ -75,6 +82,7 @@ async function visit(id) {
   const data = load();
   const child = childById(data, id);
   if (!child) return home();
+  setLanguage(childLanguage(child));
   if (timeLeft(child) <= 0) return tired(child);
   const day = today();
   const memory = { ...child.memory, today: child.memory.day === day ? child.memory.today ?? [] : [], day };
@@ -108,7 +116,7 @@ async function visit(id) {
 // Between two visits: a big round arrow for the next one. Nothing to read.
 function between(id) {
   app.className = 'frame game between';
-  app.innerHTML = `<div class="again"><button class="round" aria-label="Play on">${nextButton()}</button></div><button class="corner home-button" aria-label="Home">${HOUSE}</button>`;
+  app.innerHTML = `<div class="again"><button class="round" aria-label="${t('game.playOn')}">${nextButton()}</button></div><button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;
   app.querySelector('.again .round').addEventListener('click', () => visit(id));
   app.querySelector('.home-button').addEventListener('click', home);
 }
@@ -120,19 +128,21 @@ async function tired(child) {
   const me = child.state.profile.character;
   const who = ['piko', me].filter((c, i, a) => a.indexOf(c) === i && DRAWING[c]);
   app.innerHTML = `<div class="sleepy">${who.map((c) => `<svg viewBox="-130 -265 260 275" class="tired yawns" aria-hidden="true">${DRAWING[c]()}</svg>`).join('')}</div>
-    <button class="corner home-button" aria-label="Home">${HOUSE}</button>`;
+    <button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;
   app.querySelector('.home-button').addEventListener('click', home);
+  setLanguage(childLanguage(child));
   const speaker = new Speaker({ mute, tempo: speed, group: ageGroup(child.state.profile.age) });
-  await speaker.speak('piko', `We are tired now, ${child.name}. Let us play again tomorrow.`);
+  await speaker.speak('piko', t('game.tired', { name: child.name }));
 }
 
 // The controller chose a station whose script is not there yet.
 function notReady(child) {
   app.className = 'frame game';
-  app.innerHTML = `<div class="empty">${face('piko', { label: 'Piko' })}<p>This station is still being built.</p><button class="big">Back</button></div>`;
+  app.innerHTML = `<div class="empty">${face('piko', { label: 'Piko' })}<p>${t('game.notReady')}</p><button class="big">${t('game.back')}</button></div>`;
   app.querySelector('.big').addEventListener('click', home);
   console.warn(`No playable station for ${child.name}; registered: ${STATION_IDS.join(', ')}`);
 }
 
+translatePage();
 registerOffline();
 home();

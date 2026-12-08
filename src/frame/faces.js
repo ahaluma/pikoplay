@@ -2,10 +2,16 @@
 // The one place where the frame reads the stage's drawings.
 import { CHARACTERS, PICKABLE } from '../../content/characters.js';
 import { DRAWING, HEAD_Y } from '../stage/figures.js';
+import { language } from '../core/languages.js';
+import DE from '../../content/lang/de/names.js';
 
 export { PICKABLE };
 
-export const nameOf = (c) => {
+// How the website writes a character's name, in the language of the page: 'Bear', 'Bär'.
+const NAMES = { de: (c) => DE[c]?.name };
+export const nameOf = (c, code = language()) => {
+  const own = NAMES[code]?.(c);
+  if (own) return own;
   const n = CHARACTERS[c]?.name ?? c;
   return n.replace(/^the /, '').replace(/^./, (x) => x.toUpperCase());
 };

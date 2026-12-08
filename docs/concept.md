@@ -10,7 +10,7 @@ PikoPlay is a maths game for children aged 3 to 6: the child walks through a sma
 
 ## Project language
 
-The project language is **English**: code, identifiers, comments, documentation, commit messages and pull requests. Developers anywhere in the world should be able to read and extend it. The game itself is built in English first; German and Nepali follow once the game runs (translations only touch what is spoken or written, never the logic).
+The project language is **English**: code, identifiers, comments, documentation, commit messages and pull requests. Developers anywhere in the world should be able to read and extend it. The game itself is built in English first. German comes now, pulled forward on request (8 December 2026); Nepali follows later. Other languages only touch what is spoken or written, never the logic, and are written in the language rather than translated word for word ([languages](languages.md)).
 
 ## What is different from Eulentour
 
@@ -115,7 +115,7 @@ Every step is its own pull request, is playable or testable, and is accepted bef
 5. **The day:** crossroads, taking turns at the signpost, guests, getting tired, going home.
 6. **The other stations**, one by one: picnic (with cups), brook, playground (slide, ice-cream van, frog pond, seesaw and sandpit), home (cake, dinner, bedroom with the staircase), the ditch.
 7. **Treehouse and patterns:** treehouse with its three games, greetings, baby frog.
-8. **German and Nepali.**
+8. **German and Nepali.** German was pulled forward on request and comes right after the pond: first the language infrastructure and the German website, then the German pond. From then on every new station comes in English and German. Nepali stays here.
 9. **Test with 3 to 5 children:** before, right after, after a week. Then corrections.
 10. **Version 1.**
 

@@ -8,7 +8,8 @@ export const KEY = 'pikoplay';
 export const VERSION = 1;
 export const BACKUP_KIND = 'pikoplay-backup';
 
-export const DEFAULT_SETTINGS = { minutes: 10 };
+// language: the website and the parents' area on this device (src/frame/i18n.js); null: the browser's.
+export const DEFAULT_SETTINGS = { minutes: 10, language: null };
 
 export function emptyData() {
   return { version: VERSION, children: [], settings: { ...DEFAULT_SETTINGS } };

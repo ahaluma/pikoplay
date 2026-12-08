@@ -57,7 +57,7 @@ export function chooseDeviceVoice(voices, code = 'en', preferred = []) {
 
 // ---------- The player's character speaks like a girl or a boy (the sex in the child's profile)
 //
-// Where the device has an English voice that sounds female or male (known by its name), the player's character
+// Where the device has a voice in the child's language that sounds female or male (known by its name), the player's character
 // takes it, with OWN_PITCH. Otherwise the one device voice stays and only the pitch makes the difference:
 // PLAYER_PITCH, high for a girl, low for a boy. The rate stays the character's own. Without a sex in the
 // profile the player's character speaks with its own voice like everybody else.
@@ -65,10 +65,11 @@ export const SEXES = ['girl', 'boy'];
 export const PLAYER_PITCH = { girl: 1.65, boy: 0.5 };
 export const OWN_PITCH = { girl: 1.2, boy: 0.95 };
 
-// Known voices (Apple, Microsoft, Google) and words for the sex in their names.
+// Known voices (Apple, Microsoft, Google) and words for the sex in their names, English and German (the
+// German names come from Eulentour).
 const VOICE_NAMES = {
-  girl: /(^|[^a-z])(female|woman|samantha|karen|moira|tessa|serena|kate|susan|zira|hazel|libby|sonia|jenny|aria|martha|emma|fiona|victoria|allison|ava|joanna|salli|kimberly|ivy|amy|veena|catherine|natasha|clara|michelle|heera)([^a-z]|$)/i,
-  boy: /(^|[^a-z])(male|man|daniel|alex|fred|arthur|oliver|thomas|guy|ryan|george|david|mark|james|aaron|rishi|tom|lee|gordon|matthew|joey|justin|brian|william|ravi|liam|eric|christopher|roger|steffan)([^a-z]|$)/i,
+  girl: /(^|[^a-zäöü])(female|weiblich|frau|woman|anna|petra|helena|hedda|katja|marlene|vicki|sandy|shelley|louisa|seraphina|elke|klarissa|maja|tanja|gisela|ingrid|leni|amala|samantha|karen|moira|tessa|serena|kate|susan|zira|hazel|libby|sonia|jenny|aria|martha|emma|fiona|victoria|allison|ava|joanna|salli|kimberly|ivy|amy|veena|catherine|natasha|clara|michelle|heera)([^a-zäöü]|$)/i,
+  boy: /(^|[^a-zäöü])(male|männlich|mann|man|markus|yannick|martin|viktor|hans|stefan|conrad|florian|killian|kasper|ralf|bernd|christoph|jonas|jan|klaus|daniel|alex|fred|arthur|oliver|thomas|guy|ryan|george|david|mark|james|aaron|rishi|tom|lee|gordon|matthew|joey|justin|brian|william|ravi|liam|eric|christopher|roger|steffan)([^a-zäöü]|$)/i,
 };
 
 // A device voice in the language that sounds like a girl or a boy, or null. Local voices first. "female"
