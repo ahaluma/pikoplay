@@ -508,3 +508,16 @@ measuring stick, the see-through buckets and mould with a line for each part, th
   one more, and everybody gets one scoop as a present.
 - Scoops the child puts on the cones stay there; afterwards a friend passes one over until all have the same.
 - On the bench a friend gives the child a scoop or eats one, so the difference is one or two.
+
+**Built in the third step: the frog pond** (the activity "Helping the little frog home")
+
+- The little frog is always called Pip; Eulentour's changing frog names and their pattern are left out.
+- The pads go from 0 to 5 when the visit is about numbers up to 3 or 5, and from 0 to 10 when it is about
+  numbers up to 10. For that the playground's range now goes up to 10; the slide and the ice-cream van keep
+  their small numbers.
+- Before each scene Pip is called to a pad where the scene works ("Pip, hop onto the two!"), or back ("Pip,
+  come back to the six!") when he is already too far along.
+- "Did the bear count right?" is a claim: the friend counts the pads while Pip hops and sometimes skips one.
+- For "How many hops to the fly?" Pip hops as many hops as the child says, and a friend counts them; if he
+  falls short he hops on, if he hops too far he hops back.
+- "How many hops are still missing to get home?" is the last scene; then Pip hops home with the hops counted.

@@ -17,10 +17,11 @@ import mendRailing from '../src/stations/brook/mend-railing.js';
 import mendFloor from '../src/stations/brook/mend-floor.js';
 import queueSlide from '../src/stations/playground/queue-slide.js';
 import iceCreamVan from '../src/stations/playground/ice-cream-van.js';
+import frogPond from '../src/stations/playground/frog-pond.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS = { 'feed-ducks': pond, 'share-snack': shareSnack, 'pour-juice': pourJuice, 'who-comes-along': whoComesAlong, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan };
+const SCRIPTS = { 'feed-ducks': pond, 'share-snack': shareSnack, 'pour-juice': pourJuice, 'who-comes-along': whoComesAlong, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond };
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {

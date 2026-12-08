@@ -1,12 +1,13 @@
 // The playground, after Eulentour (js/quer/kulissen/spielplatz.js), on the grid every backdrop shares. This file
 // does not touch the DOM. Each activity shows its part of the playground (docs/station-plans.md): the slide or
-// the ice-cream van; the frog pond, the seesaw and the sandpit come with their activities.
+// the ice-cream van or the frog pond; the seesaw and the sandpit come with their activities.
 //
 // The friends come from the left, over the bridge. The slide stands on the right: a ladder up to a platform and
 // a red chute down to the sand. Whoever waits stands in a line on the path, from the ladder to the left, so the
 // first in the line is the one at the ladder. The ice-cream van stands on the right too: the seller looks out
 // of its window, the cones stand in holders on the counter, the chain of rings hangs on its side, and the queue
-// goes from the window to the left. On the left is a bench to eat on.
+// goes from the window to the left. On the left is a bench to eat on. The frog pond lies behind the path, with
+// a row of lily pads from left to right, each with a number: a number track from 0 to 10 (or 0 to 5, wider apart).
 import { Q, WIDTH, views, sky, flowers } from './grid.js';
 
 const GROUND = 6.3, HORIZON = 1.6;
@@ -25,6 +26,11 @@ export const VAN = { from: 14.2, to: 19.8, roof: 2.0, window: [14.6, 19.2, 2.8, 
 // The queue at the van: place 0 at the window, the others to the left. The bench on the left.
 export const QUEUE = { front: 13.4, step: 1.45, places: 8 };
 const BENCH = { x: 2.6, y: 5.3 };
+// The frog pond: the water, and the lily pads in a gentle wave from left to right. TEN: 11 pads (0 to 10), FIVE:
+// 6 pads (0 to 5), further apart.
+export const POND = { x: 5.0, y: 2.5, w: 14.8, h: 3.0 };
+const PADS = { from: 6.0, to: 19.0, y: 4.15, wave: 0.35 };
+const padAt = (i, n) => ({ x: PADS.from + (i * (PADS.to - PADS.from)) / (n - 1), y: PADS.y + (i % 2 ? -PADS.wave : PADS.wave) });
 
 export function layout() {
   const y = GROUND * Q;
@@ -45,8 +51,10 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'hook:0', 'hook:1'  the chain's ends                'loose:1'  a spare ring on the counter
 //   'bench:2'   in front of the bench                   'treat:2'  the ice cream of whoever stands there
 //   'bin'       the bin by the bench
+//   'pad:4'     the lily pad with the 4 (of 0 to 10)       'pad5:4'   the same when the pads go from 0 to 5
+//   'buzz'      where a fly comes from (top right)          'wind:0', 'wind:1'  where a leaf blows from, and to
 //   'left', 'right'   outside the picture
-export const PLACES = ['line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'left', 'right'];
+export const PLACES = ['line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'left', 'right'];
 export const RINGS = 7;
 export function place(name, L) {
   const [a, b] = String(name).split(':'), i = Number(b);
@@ -66,6 +74,10 @@ export function place(name, L) {
   if (a === 'bench' && one(3)) return field(BENCH.x - 1.3 + i * 1.3, GROUND, 0.6, 0.4);
   if (a === 'treat' && one(3)) return field(BENCH.x - 1.3 + i * 1.3 + 0.45, BENCH.y - 0.2, 0.3, 0.55);
   if (a === 'bin' && b === undefined) return field(BENCH.x + 2.6, GROUND - 0.4, 0.4, 0.5);
+  if (a === 'pad' && one(11)) { const p = padAt(i, 11); return field(p.x, p.y, 0.5, 0.32); }
+  if (a === 'pad5' && one(6)) { const p = padAt(i, 6); return field(p.x, p.y, 0.5, 0.32); }
+  if (a === 'buzz' && b === undefined) return field(21.5, 0.8, 0.3, 0.3);
+  if (a === 'wind' && one(2)) return i ? field(23, 1.5, 0.4, 0.4) : field(-2, 1.0, 0.4, 0.4);
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: GROUND * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: GROUND * Q, rx: 40, ry: 20 };
   return null;
@@ -112,6 +124,20 @@ const bench = () => `<g transform="translate(${BENCH.x * Q} ${BENCH.y * Q})"><el
 
 const tree = () => `<g transform="translate(${2.2 * Q} ${2.4 * Q})"><rect x="-10" y="0" width="20" height="${1.6 * Q}" fill="#8a6248"/><circle cx="0" cy="-10" r="52" fill="#5fa84a"/><circle cx="-34" cy="14" r="36" fill="#6dbb55"/><circle cx="34" cy="12" r="38" fill="#6dbb55"/></g>`;
 
+// The frog pond: water with a sandy rim, ripples, reeds at the far end. The pads are things (src/stage/things.js),
+// so the scripts can point at them and the child can tap them.
+function pond() {
+  const P = POND, x = P.x * Q, y = P.y * Q, w = P.w * Q, h = P.h * Q;
+  let reeds = '';
+  for (let i = 0; i < 6; i += 1) {
+    const rx = (P.x + P.w - 0.3 - (i % 3) * 0.35) * Q, ry = (P.y + 0.4 + Math.floor(i / 3) * 0.5) * Q;
+    reeds += `<path d="M${rx} ${ry} q-6 -40 4 -70" stroke="#4f8f3a" stroke-width="5" fill="none"/><ellipse cx="${rx + 4}" cy="${ry - 64}" rx="5" ry="14" fill="#8a5a3a"/>`;
+  }
+  return `<rect x="${x - 12}" y="${y - 12}" width="${w + 24}" height="${h + 24}" rx="${1.3 * Q}" fill="#e8d5b5"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${1.2 * Q}" fill="#8fcbe6"/>
+  <path d="M${x + 80} ${y + 40} h60 M${x + 420} ${y + 150} h70 M${x + 700} ${y + 30} h50 M${x + 260} ${y + 120} h40" stroke="#fff" stroke-width="5" opacity=".5" stroke-linecap="round"/>${reeds}`;
+}
+
 // The background as SVG text. Flowers grow on the meadow, never on the path or under the slide or the van.
 export function paint(L, part = 'slide') {
   const y = GROUND * Q;
@@ -124,13 +150,19 @@ export function paint(L, part = 'slide') {
   ${bench()}${v.world}`;
     return { world, ground: '', front: v.front };
   }
+  if (part === 'pond') {
+    const world = `${sky(L.horizon)}${path}
+  ${flowers(67, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > POND.x - 0.6 && x < POND.x + POND.w + 0.6 && fy < POND.y + POND.h + 0.5), 1, 80, L.horizon)}
+  ${tree()}${pond()}`;
+    return { world, ground: '', front: '' };
+  }
   const world = `${sky(L.horizon)}${path}
   ${flowers(53, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > SLIDE.ladder - 1 && x < SLIDE.end + 1.5), 1, 80, L.horizon)}
   ${tree()}${slide()}`;
   return { world, ground: '', front: '' };
 }
 
-// The backdrop for a visit. part: 'slide' or 'van'.
+// The backdrop for a visit. part: 'slide', 'van' or 'pond'.
 export function playgroundBackdrop(part = 'slide') {
   return { id: 'playground', layout: layout(), paint: (L) => paint(L, part), place, LAYER, views, part };
 }

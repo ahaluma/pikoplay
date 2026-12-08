@@ -105,6 +105,9 @@ front of the seller. Places: the queue on the path (`queue:i`, the first at the 
 counter (`holder:0` to `holder:3`), scoops on the counter (`counter:0` to `counter:8`), the chain of rings under
 the roof (`chain:0` to `chain:6`, with `hook:0` and `hook:1`), spare rings (`loose:0` to `loose:2`), the bench
 (`bench:i`, with the cones at `treat:i`) and the `bin`. The things `ring`, `ring-gap`, `hook`, `cone` (the
-flavour times ten plus the scoops) and `scoop` are in `src/stage/things.js`. The frog pond, the seesaw and the
-sandpit come with their activities.
+flavour times ten plus the scoops) and `scoop` are in `src/stage/things.js`. The pond part has the frog pond
+behind the path; its lily pads are things (`lily-pad`, with the number as variant) at `pad:0` to `pad:10`, or
+at `pad5:0` to `pad5:5` when they go only to 5, further apart. Flies come from `buzz`, a leaf blows from
+`wind:0` to `wind:1`. The things `frog` (1 with the mouth open), `frog-mum`, `fly` and `leaf` are in
+`src/stage/things.js`. The seesaw and the sandpit come with their activities.
 

@@ -47,3 +47,24 @@ export const VAN_PICTURES = {
   napkin: () => thingPicture('crumpled'),
 };
 export const VAN_SIZE = { ring: THING_SIZE.ring, gap: THING_SIZE['ring-gap'], hook: THING_SIZE.hook, cone: THING_SIZE.cone, scoop: THING_SIZE.scoop, napkin: THING_SIZE.crumpled };
+
+// ---------- The frog pond
+
+// The lily pads from 0 to home (5 or 10): where each lies. Pip sits a little above the middle of a pad, his
+// mum on the pad with the highest number; at home Pip sits beside her.
+export const PAD = (i, home) => at(home > 5 ? `pad:${i}` : `pad5:${i}`);
+export const PIP_AT = (i, home) => { const p = PAD(i, home); return i === home ? { x: p.x - 14, y: p.y - 12 } : { x: p.x, y: p.y - 12 }; };
+export const MUM_AT = (home) => { const p = PAD(home, home); return { x: p.x + 12, y: p.y - 18 }; };
+// A fly sits on the pad's rim; above it when it only buzzes there. A leaf covers the number.
+export const FLY_AT = (i, home, high = false) => { const p = PAD(i, home); return { x: p.x + 14, y: p.y - (high ? 70 : 20) }; };
+export const NUMBER_AT = (i, home) => { const p = PAD(i, home); return { x: p.x, y: p.y + 2 }; };
+export const BUZZ = at('buzz');
+export const WIND = [at('wind:0'), at('wind:1')];
+// Where the frogs dive: just under the water at their pad.
+export const UNDER = (home) => { const p = PAD(home, home); return { x: p.x, y: p.y + 40 }; };
+
+export const POND_PICTURES = {
+  pad: (i) => thingPicture('lily-pad', i), frog: (open = false) => thingPicture('frog', open ? 1 : 0), mum: () => thingPicture('frog-mum'),
+  fly: () => thingPicture('fly'), leaf: () => thingPicture('leaf'),
+};
+export const POND_SIZE = { pad: THING_SIZE['lily-pad'], frog: THING_SIZE.frog, mum: THING_SIZE['frog-mum'], fly: THING_SIZE.fly, leaf: THING_SIZE.leaf };
