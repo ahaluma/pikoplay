@@ -102,7 +102,9 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // The station's words in the language that holds (script.words).
     words: () => script.words[language()] ?? script.words[SOURCE],
     // The station's own wording of a question type in the language that holds, or null (script.phrasings).
-    own: (type) => script.phrasings?.[language()]?.[type] ?? null,
+    // script.eventPhrasings: { eventId: { language: { type: ... } } }, for an event that asks the same type as
+    // another event of the script in other words (the slide: who is first, which place are you in now).
+    own: (type) => script.eventPhrasings?.[ctx.event]?.[language()]?.[type] ?? script.phrasings?.[language()]?.[type] ?? null,
     talk: {},
     // Who brought what lately (the memory entry "brought"); ctx.brings() adds to it.
     brought,

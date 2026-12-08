@@ -2,6 +2,7 @@
 import brook from './brook.js';
 import crossroads from './crossroads.js';
 import picnic from './picnic.js';
+import playground from './playground.js';
 import pond from './pond.js';
 
-export default [...pond, ...crossroads, ...picnic, ...brook];
+export default [...pond, ...crossroads, ...picnic, ...brook, ...playground];

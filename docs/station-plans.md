@@ -327,7 +327,7 @@ activity, so the controller alternates between the two and one part is broken pe
 - The hole is two or three boards wide, up to five later (the knob `hole`).
 
 
-## Playground: slide, ice-cream van, frog pond, seesaw and sandpit (plan, waiting for a yes)
+## Playground: slide, ice-cream van, frog pond, seesaw and sandpit (approved 8 December 2026)
 
 From Eulentour S1 to S4 (`js/stationen/spielplatz/`). Four activities, one per visit (the controller chooses,
 as at the picnic), at most 3 questions per visit. The playground is reached by the playground sign, over the
@@ -478,3 +478,17 @@ measuring stick, the see-through buckets and mould with a line for each part, th
 - The frog pond starts at 0 to 5 with home on the five.
 - After every answer a friend agrees, or somebody says "Let's check." and somebody else checks: counting from
   the ladder, saying the chain ring by ring, counting Pip's hops, counting the pours.
+
+**Built in the first step: the slide** (the activity "Queueing at the slide")
+
+- The children of the playground stand far apart at first; moving closer is the second scene, and the line
+  closes up anyway before anybody comes or we join.
+- More children come and some go home before we join, so "how many are waiting" counts only the children of
+  the playground (two to five).
+- Somebody makes room at a place up to the fifth; for the youngest it is at the front ("in front of the
+  fox"), otherwise between two. A place the child taps that is taken: the child's character stands beside it,
+  and after "Let's check." somebody counts from the ladder to the room.
+- Who stands in front of you or behind you, and the claim about it, are asked only to the child ("you").
+- "Which place are you in now?" is the same question type as "who is first", with its own wording for that
+  scene (a station may now word a question per event).
+- How many are still waiting is said with "still waiting", not "left over".

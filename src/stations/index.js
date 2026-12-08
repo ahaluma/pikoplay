@@ -21,6 +21,7 @@ export const STATIONS = [
   { id: 'pond', load: () => import('./pond/index.js') },
   { id: 'picnic', load: () => import('./picnic/index.js') },
   { id: 'brook', load: () => import('./brook/index.js') },
+  { id: 'playground', load: () => import('./playground/index.js') },
 ];
 
 export const STATION_IDS = STATIONS.map((s) => s.id);

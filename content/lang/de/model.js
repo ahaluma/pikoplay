@@ -120,6 +120,11 @@ export const activities = {
     why: 'Messen fängt mit der Frage an: Wie viele davon passen hinein? Und ein Brett hält nur, wenn es lang genug ist.',
     tip: 'Messen Sie den Tisch mit Löffeln oder ein Zimmer mit Schritten: Wie viele passen? Erst schätzen, dann probieren.',
   },
+  'queue-slide': {
+    name: 'Anstellen an der Rutsche',
+    why: 'Eine Reihe hat ein Vorne: Erster, Zweiter, Dritter. Wer vor dir und wer hinter dir steht, ist dieselbe Reihe, von dir aus gesehen.',
+    tip: 'Fragen Sie in der Schlange beim Bäcker oder an der Rutsche: An welcher Stelle stehen wir? Wer steht vor uns?',
+  },
   'who-comes-along': {
     name: 'Wer kommt mit?',
     why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',
@@ -137,4 +142,5 @@ export const stations = {
   pond: 'Teich',
   picnic: 'Picknick',
   brook: 'Bach',
+  playground: 'Spielplatz',
 };

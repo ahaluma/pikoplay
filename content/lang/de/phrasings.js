@@ -442,4 +442,36 @@ export default {
     big: ['Zähl vom Anfang. Gehst du auf {place}?', 'Findest du {place}? Geh dorthin.'],
     school: ['Vom Anfang gezählt: Stellst du dich auf {place}?', 'Such {place}, vom Anfang gezählt, und geh dorthin.'],
   },
+  // N11 Ordnungszahlen: machen und prüfen (die Reihe an der Rutsche, Eulentour r.stell, r.ichStelle)
+  'N11:do': {
+    little: ['Stell dich bitte {place}.', 'Stellst du dich {place}?'],
+    middle: ['Da ist Platz. Stellst du dich {place}?', 'Gehst du {place}?'],
+    big: ['Zähl von vorne. Stellst du dich {place}?', 'Da ist Platz. Gehst du {place}?'],
+    school: ['Von vorne gezählt: Stellst du dich {place}?', 'Zähl von vorne und stell dich {place}.'],
+  },
+  'N11:check': {
+    little: ['{who} nennt die Stelle. Stimmt das?', '{who} hat die Stelle gezählt. Stimmt das?'],
+    middle: ['{who} sagt, welche Stelle das ist. Stimmt das?', '{who} hat die Stelle in der Reihe gezählt. Stimmt das?'],
+    big: ['{who} hat von vorne gezählt und nennt die Stelle. Stimmt das?', '{who} ist sich bei der Stelle in der Reihe sicher. Stimmt das?'],
+    school: ['{who} hat von vorne gezählt. Stimmt die Stelle?', '{who} behauptet, die Stelle in der Reihe zu kennen. Stimmt das?'],
+  },
+  // S2 vor, hinter, zwischen (Eulentour r.zwischen, r.vor, r.werVor, r.stehtVor)
+  'S2:do': {
+    little: ['Stellst du dich {place}?', 'Stell dich bitte {place}.'],
+    middle: ['Da ist Platz. Stellst du dich {place}?', 'Gehst du {place}?'],
+    big: ['Schau dir die Reihe an. Stellst du dich {place}?', 'Da ist Platz für dich. Stellst du dich {place}?'],
+    school: ['Schau, wer wo steht. Stellst du dich {place}?', 'In der Reihe ist Platz. Gehst du {place}?'],
+  },
+  'S2:recognize': {
+    little: ['Wer steht {place}?', 'Wer ist {place}?'],
+    middle: ['Wer steht {place}?', 'Schau dich um. Wer steht {place}?'],
+    big: ['Schau dir die Reihe an. Wer steht {place}?', 'Wer steht direkt {place}?'],
+    school: ['Schau die Reihe entlang. Wer steht direkt {place}?', 'Du stehst in der Reihe. Wer steht {place}?'],
+  },
+  'S2:check': {
+    little: ['{who} sagt, wer da steht. Stimmt das?', 'Das sagt {who}. Stimmt das?'],
+    middle: ['{who} sagt, wer da steht. Stimmt das?', '{who} hat gesagt, wer da steht. Stimmt das?'],
+    big: ['{who} hat sich die Reihe angeschaut und gesagt, wer da steht. Stimmt das?', '{who} ist sich sicher, wer da steht. Stimmt das?'],
+    school: ['{who} behauptet zu wissen, wer da steht. Stimmt das?', '{who} hat die Reihe entlanggeschaut und es gesagt. Stimmt das?'],
+  },
 };
