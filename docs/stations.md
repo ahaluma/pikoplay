@@ -17,6 +17,8 @@ export default {
     en: { things: 'ducks', singular: { ducks: '1 duck' }, figure: 'the ducks' },
     de: { things: 'Enten', singular: { Enten: 'eine Ente' }, figure: { nom: 'die Enten', acc: 'die Enten', dat: 'den Enten' } },
   },
+  phrasings: { en: { 'N11:recognize': { little: [...], middle: [...], big: [...], school: [...] } }, de: { ... } },
+                                         // optional: the station's own wording of a question (see below)
   unstaged: { 'N15:apply': 'why not' },  // question types the activity lists but the script cannot stage
   begin(ctx), end(ctx),                  // arriving and leaving
   events: {
@@ -39,8 +41,13 @@ A question spec says what the child does and what fits:
 | `answer` | `{ kind, ... }`: `number` (three cards, `dots` for dot pictures), `words`, `yesno` (thumbs), `side` (tap a bay), `pick` (tap a thing), `tapEach` (tap each once, the asker counts along), `putOut` (tap the supply, or move a piece from the supply `from` to `to`, then done), `split` (move things between two areas by tap or drag, then done). Moving always works by tap and by drag, onto magnetic destinations ([the stage](stage.md)) |
 | `correct` or `check(value)` | what fits |
 | `say(value)` | how a friend says the answer when the question goes to the group |
-| `who` | the role who did what the question is about (who put out the bread) |
+| `who` | the role who did what the question is about (who put out the bread); that role does not ask the question, so nobody names themselves |
+| `pointAt(value)` | what the friend who answers a group question points at while saying it (a duck in the bay with more), so "this bay" is clear |
 | `before()` | what happens between the question and the answer (ducks dive, fly away) |
+
+**Question wording that fits the scene.** The shared phrasings (`content/model/phrasings.js`) are written for any station. Where they describe another scene (friends arriving, things pushed under a cloth, a row led by its first one), the station gives the question its own wording in `phrasings.js`, for every language and age group. The same rules hold as for the shared ones (`checkOwnPhrasings` in `content/model/index.js`, tested in `test/pond-wording.test.mjs`). The pond does this for nine question types.
+
+**Who says what.** The player's character only asks, or says "Let's check." to an answer somebody else gave (`content/lang/talk.js`); anything else it says comes from the child's own interaction ([concept](concept.md)). So `ctx.friend()` and `ctx.anyone()` never pick it: bringing, showing and counting are done by the other friends.
 
 **Languages.** Everything a script says comes from its `lines.js`, one table per language with the same keys ([languages](languages.md)). The German lines come from Eulentour wherever it has them. A new station brings its lines in English and German.
 

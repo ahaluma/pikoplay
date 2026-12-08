@@ -37,7 +37,7 @@ export default [
     twins: [],
     guests: [0, 1],
     ranges: [3, 5, 10],
-    occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'Look, the ducks are swimming over. I brought bread.'],
+    occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'I brought bread. I bet the ducks are hungry.'],
     orders: [
       ['feed-ducks.how-many', 'feed-ducks.bread', 'feed-ducks.dive', 'feed-ducks.land', 'feed-ducks.reeds', 'feed-ducks.bays', 'feed-ducks.more', 'feed-ducks.split', 'feed-ducks.ducklings', 'feed-ducks.apart', 'feed-ducks.flock'],
       ['feed-ducks.reeds', 'feed-ducks.how-many', 'feed-ducks.land', 'feed-ducks.bread', 'feed-ducks.ducklings', 'feed-ducks.apart', 'feed-ducks.more', 'feed-ducks.bays', 'feed-ducks.split', 'feed-ducks.dive', 'feed-ducks.flock'],

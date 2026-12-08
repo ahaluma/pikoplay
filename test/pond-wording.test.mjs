@@ -1,0 +1,31 @@
+// The pond's own question wording (src/stations/pond/phrasings.js): the same rules as the shared phrasings,
+// and a visit really speaks it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { model, checkOwnPhrasings, phrasingsFor } from '../content/model/index.js';
+import PHRASINGS from '../src/stations/pond/phrasings.js';
+import script from '../src/stations/pond/feed-ducks.js';
+import TALK from '../content/lang/talk.js';
+
+test('the pond wording follows the rules of the shared phrasings in every language', () => {
+  assert.deepEqual(checkOwnPhrasings(model, PHRASINGS, 'pond'), []);
+  assert.equal(script.phrasings, PHRASINGS);
+});
+
+test('the check catches wording that breaks the rules', () => {
+  const bad = { en: { 'N11:recognize': { little: ['Which duckling is in front?', 'Which one?'] } } };
+  const errors = checkOwnPhrasings(model, bad, 'test');
+  assert.ok(errors.some((e) => /terms \[\] instead of \[first\]/.test(e)), errors.join('\n'));
+  assert.ok(errors.some((e) => /\(middle\): at least two/.test(e)), errors.join('\n'));
+  assert.ok(errors.some((e) => /no wording in de/.test(e)), errors.join('\n'));
+});
+
+test('the station wording replaces the shared one; the shared one stays for everything else', () => {
+  const q = Object.values(model.question).find((x) => x.type === 'N11:recognize');
+  assert.deepEqual(phrasingsFor(q, 'little', 'en', PHRASINGS.en['N11:recognize']), PHRASINGS.en['N11:recognize'].little);
+  assert.notDeepEqual(phrasingsFor(q, 'little', 'en'), PHRASINGS.en['N11:recognize'].little);
+});
+
+test('"Let\'s check." is there in every language', () => {
+  for (const l of Object.values(TALK)) assert.ok(l.letsCheck);
+});

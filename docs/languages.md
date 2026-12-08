@@ -31,6 +31,8 @@ A German text is not a translation of the English one. A sentence for a child of
 | Character names | `content/lang/<code>/names.js` | German with its cases: `nom` (der Bär), `acc` (den Bären), `dat` (dem Bären) and the pronoun |
 | Question phrasings | `content/lang/<code>/phrasings.js` | same question types and age groups as `content/model/phrasings.js`; `phrasingsFor(question, group, code)` picks |
 | Terms | `content/lang/<code>/terms.js` | the same term ids, found in that language ("three more" is "drei dazu") |
+| A station's own question wording | `src/stations/<id>/phrasings.js` | optional; one table per language with the same question types and every age group; `checkOwnPhrasings` holds it to the same rules |
+| What the friends say in every station | `content/lang/talk.js` | one table per language, same keys ("Let's check.") |
 | Number words | `content/lang/numbers.js` | up to twenty; `word(n)` in `src/play/visit.js` |
 | What the characters say in a station | `src/stations/<id>/lines.js` | one table per language, same keys; `words` holds what the questions fill in (things, the singular, the figure with its cases, place, hideout) |
 

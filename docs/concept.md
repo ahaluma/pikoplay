@@ -53,10 +53,12 @@ The child picks one of thirteen characters: Smiley and twelve animals. Nine anim
 Piko has no special role any more. For all characters in a scene (player, Piko, guest, side characters with a speaking part):
 
 - **Bringing things rotates.** Sometimes Piko brings the juice, sometimes the guest the blanket, sometimes the player the biscuits. It changes and does not repeat right away.
-- **Equal share of talk.** Every character speaks roughly 1 / (number of characters in the scene). With player, Piko and a guest, about a third each.
+- **Equal share of talk.** Every character other than the player's speaks roughly 1 / (number of characters in the scene). With Piko and a guest, they share what is said about equally.
 - **Everyone asks.** The player's character asks questions on its own, without the child doing anything. Questions go to the child or to another character.
-- **Everyone may be wrong, everyone checks.** A wrong claim to check can come from any character. Checking ("Let's check.") also rotates.
-- **Showing how** is done by whoever's turn it is.
+- **What the player's character says.** It asks questions, or says "Let's check." to an answer somebody else gave. Anything else it says comes from the child's own interaction. It never announces, explains, counts or comments on its own. This holds for the whole game (decided 8 December 2026).
+- **Everyone may be wrong, everyone checks.** A wrong claim to check can come from any character other than the player's. "Let's check." is the player's character's own line; the others check by counting or showing.
+- **Showing how** is done by whoever's turn it is among the other characters.
+- **Words that fit the scene.** A station may give its questions its own wording, so that the question speaks of what the child sees (ducks landing behind the reeds, not someone pushing things under a cloth). The shared wording is the fallback.
 - **The treehouse** is still Piko's. She invites because it is her house, not because she leads.
 
 Technically this is one rule in one place (the *cast* of a scene), not special cases in every station.

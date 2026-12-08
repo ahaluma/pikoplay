@@ -3,13 +3,16 @@
 // outside (src/stage/stage.js in the browser, a fake in the tests).
 //
 // Who asks, who claims, who answers group questions: the rotating cast (src/core/cast.js), so that everybody
-// present speaks about the same share. The player's character asks group questions too.
+// present speaks about the same share. The player's character asks group questions too, and says "Let's check."
+// to an answer somebody else gave; it says nothing else on its own (docs/concept.md).
 //
 //   model       the data model (content/model/index.js)
 //   sm          the activity's state model
 //   plan        from controller.plan(): setup, questions to the child, limit, age group
-//   script      the station script: { words, begin, end, events: { eventId: scene } }; words: per language
-//               { things, singular, figure } (the defaults for the placeholders, see fill)
+//   script      the station script: { words, phrasings, begin, end, events: { eventId: scene } }; words: per
+//               language { things, singular, figure } (the defaults for the placeholders, see fill);
+//               phrasings: optional, per language { questionType: { group: [sentences] } }, the station's own
+//               wording of its questions (content/model/index.js, checkOwnPhrasings)
 //   stage       the stage as scripts see it (src/stage/script-stage.js; a fake in the tests)
 //   cast        { player, guest }: the characters chosen for the player and the guest (null without guest)
 //   state       the child's stored state; returned updated with the answers
@@ -31,7 +34,10 @@
 //   correct  the right value, or check(value) => bool
 //   claim    check questions: the claimed value, shown by the claimant
 //   say      (value) => text: how somebody in the group says the answer
-//   who      the role who did what the question is about (claims, puts out bread); default: chosen by the cast
+//   who      the role who did what the question is about (claims, puts out bread); default: chosen by the cast.
+//            That role does not ask the question: nobody names themselves.
+//   pointAt  (value) => id: what a friend points at while saying the answer of a group question (a duck in the
+//            bay with more), so that "here" and "there" are clear
 //   before   () => promise: what happens between the question and the answer (ducks dive, fly away)
 import { situation, successors } from '../core/state-tree.js';
 import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
@@ -40,6 +46,7 @@ import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
 import NUMBERS from '../../content/lang/numbers.js';
 import DE_NAMES from '../../content/lang/de/names.js';
+import TALK from '../../content/lang/talk.js';
 import { language } from '../core/languages.js';
 
 // Without an answer for this long the scene goes on, and nothing is recorded.
@@ -95,6 +102,8 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
     name: (role) => characterName(character[role] ?? role),
     // The station's words in the language that holds (script.words).
     words: () => script.words[language()] ?? script.words.en,
+    // The station's own wording of a question type in the language that holds, or null (script.phrasings).
+    own: (type) => script.phrasings?.[language()]?.[type] ?? null,
     talk: {},
     asked: [],
     facts: {},
@@ -104,16 +113,17 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
       ctx.talk = said(ctx.talk, role);
       await stage.say(character[role], text);
     },
-    // Whoever has spoken least says it (of the given roles, default all present).
+    // Whoever has spoken least says it (of the given roles, default all present). Never the player's
+    // character: it only asks, or says "Let's check." (docs/concept.md).
     async anyone(text, among = roles) {
-      const who = pickSpeaker(among.filter((r) => roles.includes(r)), ctx.talk, random);
+      const who = pickSpeaker(among.filter((r) => roles.includes(r) && r !== 'player'), ctx.talk, random) ?? 'piko';
       await ctx.say(who, text);
       return who;
     },
-    // Somebody who shows or counts: the least talkative one. After a question to the child, never the player's
-    // character (it would show the child's own answer); otherwise the player's character takes turns too.
+    // Somebody who brings, shows or counts: the least talkative one. Never the player's character: it only
+    // asks, or says "Let's check." (docs/concept.md).
     friend(except = null) {
-      return pickSpeaker(roles.filter((r) => r !== except && !(r === 'player' && ctx.childTurn)), ctx.talk, random) ?? 'piko';
+      return pickSpeaker(roles.filter((r) => r !== except && r !== 'player'), ctx.talk, random) ?? 'piko';
     },
     // Counts things aloud, pointing at each.
     // Counting is one turn of talk, however long it is.
@@ -137,7 +147,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
     ctx.childTurn = true;
     const type = model.question[q].type;
     const spec = scene.questions[type](ctx);
-    const p = phrase(model, q, { group: plan.group, present: ctx.roles, talk: ctx.talk, last: ctx.lastSentence?.[type], random, language: language() });
+    const p = phrase(model, q, { group: plan.group, present: ctx.roles, talk: ctx.talk, last: ctx.lastSentence?.[type], random, language: language(), own: ctx.own(type), notAsking: spec.who });
     ctx.lastSentence = { ...ctx.lastSentence, [type]: p.sentence };
     const who = spec.who ?? p.claims ?? ctx.friend(p.asks);
     const text = fill(p.sentence, { ...vars, ...spec.vars, who: ctx.name(who) }, w.singular);
@@ -164,14 +174,32 @@ async function ask(ctx, scene, { q, types, day, state }) {
   if (!fitting.length) return { state, result: null };
   const [type, spec] = fitting[Math.floor(random() * fitting.length)];
   const question = Object.values(model.question).find((x) => x.type === type);
-  const sentence = ctx.pick(phrasingsFor(question, plan.group, language()));
-  const { asks, answers } = groupQuestion(ctx.roles, ctx.talk, random);
+  const sentence = ctx.pick(phrasingsFor(question, plan.group, language(), ctx.own(type)));
+  // The player's character either asks, or (when two friends are there to ask and answer) says "Let's check."
+  // to the answer afterwards. Those are the only two things it says on its own (docs/concept.md).
+  const friends = ctx.roles.filter((r) => r !== 'player');
+  const check = ctx.roles.includes('player') && friends.length >= 2 && random() < 0.5;
+  let { asks, answers } = check ? groupQuestion(friends, ctx.talk, random) : groupQuestion(ctx.roles, ctx.talk, random);
+  // Nobody names themselves: the one the question is about answers instead of asking. And if somebody else
+  // can answer, nobody judges their own claim either.
+  if (spec.who && asks === spec.who && answers !== 'player') [asks, answers] = [answers, asks];
+  if (spec.who && answers === spec.who) {
+    const other = pickSpeaker(friends.filter((r) => r !== asks && r !== spec.who), ctx.talk, random);
+    if (other) answers = other;
+  }
   // Who claims something in a check question: neither the one who asks nor the one who answers, if possible.
   const claimant = spec.who ?? pickSpeaker(ctx.roles.filter((r) => r !== asks && r !== answers && r !== 'player'), ctx.talk, random) ?? ctx.friend(asks);
   await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular));
   await spec.before?.();
   await stage.think?.(ctx.character(answers));
+  const at = spec.pointAt?.(spec.correct);
+  if (at) stage.point?.(at);
   await ctx.say(answers, spec.say(spec.correct));
+  // The player's character may answer somebody else's answer with "Let's check."; then the scene shows it.
+  if (check) {
+    await ctx.say('player', (TALK[language()] ?? TALK.en).letsCheck);
+    ctx.checking = true;
+  }
   return { state, result: { mine: false, value: spec.correct, correct: true, type, spec } };
 }
 
@@ -196,6 +224,7 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       ctx.world = s.world;
       ctx.next = chosen.state.world;
       ctx.childTurn = false;
+      ctx.checking = false;
       ctx.facts = (await scene.show?.(ctx)) ?? {};
       // The questions of this event that the situation allows and the scene can stage right now.
       const eventQuestions = model.activity[sm.activity].events.find((e) => e.id === event).questions;

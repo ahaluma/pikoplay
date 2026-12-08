@@ -53,12 +53,25 @@ test('200 visits end, stay within the limit and record every answer', async () =
   assert.ok(asked.size >= 5, `only ${[...asked].join(', ')} were asked`);
 });
 
-test('nobody leads: everybody present speaks about the same share', async () => {
+test('nobody leads: the friends other than the player\'s character speak about the same share', async () => {
   for (let seed = 1; seed <= 60; seed++) {
-    const { talk } = await run(seed);
+    const { talk: all } = await run(seed);
+    const talk = Object.fromEntries(Object.entries(all).filter(([who]) => who !== 'player'));
     const values = Object.values(talk), mean = values.reduce((a, b) => a + b, 0) / values.length;
-    for (const [who, n] of Object.entries(talk)) assert.ok(n <= mean * 1.5 + 2, `seed ${seed}: ${who} speaks ${n} of ${JSON.stringify(talk)}`);
+    for (const [who, n] of Object.entries(talk)) assert.ok(n <= mean * 1.5 + 2, `seed ${seed}: ${who} speaks ${n} of ${JSON.stringify(all)}`);
   }
+});
+
+test('the player\'s character only asks questions or says "Let\'s check." (docs/concept.md)', async () => {
+  let asked = 0, checked = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const { stage } = await run(seed);
+    for (const l of stage.log.filter((x) => x.text && x.character === 'fox')) {
+      assert.ok(/\?$/.test(l.text) || l.text === "Let's check.", `seed ${seed}: the player's character said "${l.text}"`);
+      if (l.text === "Let's check.") checked += 1; else asked += 1;
+    }
+  }
+  assert.ok(asked > 0 && checked > 0, `asked ${asked}, checked ${checked}`);
 });
 
 test('the player\'s character never answers a group question in the child\'s place', async () => {

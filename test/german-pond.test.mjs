@@ -61,7 +61,8 @@ test('German lines say one duck and count in German', () => {
   assert.equal(de.ducks(3), 'Drei Enten.');
   assert.equal(de.missing(1), 'Ein Brotstück fehlt.');
   assert.equal(de.missing(2), 'Zwei Brotstücke fehlen.');
-  assert.equal(de.inBays(1, 3), 'Hier ist eine, dort drei.');
+  assert.equal(de.here(1), 'Hier ist eine.');
+  assert.equal(de.there(3), 'Dort sind drei.');
   assert.equal(de.split(4, 1, 5), 'Vier und eine sind zusammen fünf.');
   assert.equal(de.breadAndDucks(1, 4), 'Ein Brotstück und vier Enten.');
 });
