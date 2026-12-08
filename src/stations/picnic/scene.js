@@ -1,0 +1,42 @@
+// The picnic as the script sees it: places in script units, a frame of 1600 × 900. The stage shows them on the
+// picnic backdrop taken over from Eulentour (src/stage/backdrops/picnic.js); one script unit is three quarters
+// of a stage unit, as at the crossroads. The pictures come from src/stage/things.js.
+import { layout, plateAt, BLANKET as B, TRAY_AT, BIN_AT } from '../../stage/backdrops/picnic.js';
+import { Q } from '../../stage/backdrops/grid.js';
+import { thingPicture, THING_SIZE, SNACK_PLACE, SNACKS } from '../../stage/things.js';
+
+export const SCALE = 0.75;
+export const toStage = (p) => ({ x: p.x * SCALE, y: p.y * SCALE });
+export const fromStage = (p) => ({ x: p.x / SCALE, y: p.y / SCALE });
+const field = (x, y) => fromStage({ x: x * Q, y: y * Q });
+
+const L = layout();
+export const STAND = Object.fromEntries(Object.entries(L.seats).map(([role, p]) => [role, fromStage(p)]));
+export const OFF = { left: fromStage({ x: L.offLeft, y: L.ground }), right: fromStage({ x: L.offRight, y: L.ground }) };
+
+export const BLANKET = field(B.x, B.y);
+export const TRAY = field(TRAY_AT.x, TRAY_AT.y);
+export const BIN = field(BIN_AT.x, BIN_AT.y);
+// The box with the snack, on the blanket right of the tray.
+export const BOX = { x: TRAY.x + 192, y: TRAY.y - 60 };
+// Each friend's plate lies in front of them; the napkin lies below the plate.
+export const PLATE = Object.fromEntries(['piko', 'guest', 'player'].map((r) => [r, fromStage(plateAt(r))]));
+export const NAPKIN = Object.fromEntries(Object.entries(PLATE).map(([r, p]) => [r, { x: p.x + 170, y: p.y + 100 }]));
+
+// A place on the tray (five by four, 0 to 19) and on a plate (five by two, 0 to 9), in script units. The
+// pictures are scaled with the stage, so a place is SNACK_PLACE wide.
+const slot = (c, cols, rows, i) => ({ x: c.x + ((i % cols) - (cols - 1) / 2) * SNACK_PLACE, y: c.y + (Math.floor(i / cols) - (rows - 1) / 2) * SNACK_PLACE });
+export const trayPlace = (i) => slot(TRAY, 5, 4, i);
+// On a plate the pieces lie close together in the upper row from the left: 0, 1, 2, ... A spread-out plate
+// uses every other place in both rows (spreadPlace).
+export const platePlace = (role, i) => slot(PLATE[role], 5, 2, i);
+export const SPREAD = [0, 7, 4, 2, 9, 5];
+export const spreadPlace = (role, i) => platePlace(role, SPREAD[i % SPREAD.length]);
+
+export { SNACKS };
+const KIND = { tray: 'tray', plate: 'plate', box: 'box', boxOpen: 'box-open', napkin: 'napkin', crumpled: 'crumpled', bin: 'bin', blanket: 'blanket' };
+export const PICTURES = {
+  ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
+  snack: (kind) => thingPicture(kind),
+};
+export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])), snack: THING_SIZE.grape };

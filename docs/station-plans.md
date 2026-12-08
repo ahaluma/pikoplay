@@ -99,6 +99,15 @@ question a skill needs to become secure.
 - Moved: the greeting riddle (to the patterns step); choosing the next place at the signpost, getting tired,
   going home and the treehouse invitation (to "the day").
 
+**Changed while building** (8 December 2026)
+
+- Spreading out: the claim says a number, as many as before or one more ("Now I have four."), so the answer
+  is sometimes yes and sometimes no; only level 3, because a plate never holds more than three or four.
+- Who has more: asked after somebody gave the child one more, so the two plates really differ. Afterwards the
+  others take one more from the box too, so it is fair again.
+- "How many on your plate", "who has more" and "if I give you one more" are only asked to the child, never
+  among the friends, because "you" is the child.
+
 **Kept from Eulentour:** the guest on the bench, the visitor joining and greeting, asking the way, everybody
 turning round so their left is the child's left, the child tapping the left or right end of the path, "one
 came, one went: as many as before".
@@ -113,7 +122,7 @@ came, one went: as many as before".
 
 ---
 
-## Picnic: sharing (planned, waiting for approval)
+## Picnic: sharing (approved and built 8 December 2026)
 
 From Eulentour PK "Picknick", the picnic that runs in Eulentour's day. Eulentour's older picnic scripts P1
 (laying the table) and P2a to P2d (biscuit games) never ran in the day; they are not carried over. The juice in
@@ -141,7 +150,7 @@ nine with three friends. Only counting to twenty and estimating get a full tray 
 | After sharing | N8 the same number (check) | *"I think we all have the same."* Is that right? | *„Ich glaube, wir haben alle gleich viele."* Stimmt das? | 3, 5 |
 | After sharing | N12 share fairly (apply) | Everybody has 2. How many are left over? | Jeder hat zwei. Wie viele bleiben übrig? | up to 3 each |
 | Sorting it out | N9 one more (predict) | If I give you one more, how many will you have? | Wenn ich dir noch einen gebe, wie viele hast du dann? | 3, 5 |
-| Spread out | N7 amount stays the same (check) | *"I spread mine out. Now I have more."* Is that right? | *„Ich habe meine anders hingelegt. Jetzt habe ich mehr."* Stimmt das? | 3, 5 |
+| Spread out | N7 amount stays the same (check) | *"I spread mine out. Now I have four."* Is that right? | *„Ich habe meine anders hingelegt. Jetzt habe ich vier."* Stimmt das? | 3 |
 
 The German comes from Eulentour's `js/stationen/picknick/saetze.js` (frage.*, verteilen.*, 6a to 6f).
 

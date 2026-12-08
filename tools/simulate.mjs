@@ -19,8 +19,9 @@ export function seeded(seed = 1) {
 
 // One visit: walks one path of the activity's state tree and answers the questions the controller chooses.
 //   answer(question) => true | false   how the child answers
-export function visit(state, memory, { day, now, answer, random }) {
-  const p = plan(model, { ...childFrom(state) }, { memory, now, random });
+// stations: the stations the controller may choose from (default: every place).
+export function visit(state, memory, { day, now, answer, random, stations = null }) {
+  const p = plan(model, { ...childFrom(state) }, { memory, now, random, stations });
   const model_ = sm[p.activity];
   let s = model_.start(p.setup);
   const asked = [];
@@ -36,7 +37,7 @@ export function visit(state, memory, { day, now, answer, random }) {
 const childFrom = (state) => ({ age: state.profile.age, anchors: state.anchors ?? {}, knowledge: state.knowledge ?? {} });
 
 // Plays `days` days with `visits` visits each. skill: how likely the child answers correctly (0 to 1).
-export function simulate({ age, skill = 0.9, days = 20, visits = 2, seed = 1 }) {
+export function simulate({ age, skill = 0.9, days = 20, visits = 2, seed = 1, stations = null }) {
   const random = seeded(seed);
   let state = { profile: { age } }, memory = {};
   let questions = 0;
@@ -44,7 +45,7 @@ export function simulate({ age, skill = 0.9, days = 20, visits = 2, seed = 1 }) 
     const day = new Date(Date.UTC(2027, 0, 1 + d)).toISOString().slice(0, 10);
     memory = { ...memory, today: [] };
     for (let v = 0; v < visits; v++) {
-      const r = visit(state, memory, { day, now: Date.parse(day) + v, answer: () => random() < skill, random });
+      const r = visit(state, memory, { day, now: Date.parse(day) + v, answer: () => random() < skill, random, stations });
       ({ state, memory } = r);
       questions += r.asked.length;
     }

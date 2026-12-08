@@ -4,11 +4,18 @@ import { simulate } from '../tools/simulate.mjs';
 
 test('simulated children of every age get questions and secure skills at the pond', () => {
   for (const age of [3, 4, 5, 6]) {
-    const r = simulate({ age, days: 20 });
+    const r = simulate({ age, days: 20, stations: ['pond'] });
     // The pond is kept simple: a three-year-old has done most of it within the first week or two.
     assert.ok(r.questions > 10, `age ${age}: ${r.questions} questions`);
     assert.ok(r.secure.length >= 1, `age ${age}: nothing secure`);
     assert.ok(r.anchorsDone.includes('count'), `age ${age}: counting border not found`);
+  }
+});
+
+test('simulated children from four get questions at the picnic', () => {
+  for (const age of [4, 5, 6]) {
+    const r = simulate({ age, days: 20, stations: ['picnic'] });
+    assert.ok(r.questions > 10, `age ${age}: ${r.questions} questions`);
   }
 });
 
