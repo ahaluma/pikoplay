@@ -3,7 +3,7 @@
 // do in plain sentences with an idea for everyday life, a backup file, and deleting everything.
 import { model } from '../../content/model/index.js';
 import { load, update, save, clearAll, backupText, backupName, readBackup, emptyData } from './storage.js';
-import { AGES, MINUTES, COUNTS_TO, NAME_LENGTH, MAX_CHILDREN, cleanName, newChild, addChild, editChild, removeChild,
+import { SEXES, AGES, MINUTES, COUNTS_TO, NAME_LENGTH, MAX_CHILDREN, cleanName, newChild, addChild, editChild, removeChild,
   resetLearning, restartToday, childById, canAdd, timeLeft, playedToday } from './children.js';
 import { report, summaryLine } from './report.js';
 import { gateTask, solves, isOpen, open } from './gate.js';
@@ -13,6 +13,7 @@ import { registerOffline } from './offline.js';
 const main = document.getElementById('parents');
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const countsText = (v) => (v ? `up to ${v}` : 'Not sure');
+const SEX_TEXT = { girl: 'Girl', boy: 'Boy', none: 'Not given' };
 const minutesText = (ms) => Math.round(ms / 60000);
 
 // ---------- The gate
@@ -67,6 +68,8 @@ function form(child = null) {
     <form class="child-form" autocomplete="off">
       <label for="name">Name</label><input id="name" name="name" maxlength="${NAME_LENGTH}" autocapitalize="words" spellcheck="false" value="${esc(child?.name ?? '')}" required>
       <p class="note">The friends in the game call the child by this name.</p>
+      <fieldset><legend>Sex</legend>${choice('sex', [...SEXES, 'none'], p.sex ?? 'none', (v) => SEX_TEXT[v])}
+        <p class="note">Optional. The child's character then speaks with a girl's or a boy's voice.</p></fieldset>
       <fieldset><legend>Age</legend>${choice('age', AGES, p.age)}</fieldset>
       <fieldset><legend>Play time per day, in minutes</legend>${choice('minutes', MINUTES, child?.minutes ?? data.settings.minutes)}
         <p class="note">When it is over, the friends get tired and say goodbye until tomorrow.</p></fieldset>
@@ -79,7 +82,7 @@ function form(child = null) {
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(f));
-    const fields = { name: v.name, age: Number(v.age), minutes: Number(v.minutes), countsTo: Number(v.countsTo), character: v.character };
+    const fields = { name: v.name, age: Number(v.age), minutes: Number(v.minutes), countsTo: Number(v.countsTo), character: v.character, sex: v.sex === 'none' ? null : v.sex };
     if (!cleanName(fields.name)) { f.name.focus(); return; }
     if (child) {
       update((d) => editChild(d, child.id, fields));
@@ -102,7 +105,7 @@ function childPage(id) {
   const left = timeLeft(child);
   main.innerHTML = `<p><a href="#">All children</a></p>
     <section class="panel"><div class="child-head">${face(p.character, { label: '' })}<div><h1>${esc(child.name)}</h1>
-      <p>${p.age} years, plays as ${esc(nameOf(p.character))}, ${child.minutes} minutes a day</p></div></div>
+      <p>${p.sex ? `${SEX_TEXT[p.sex]}, ` : ''}${p.age} years, plays as ${esc(nameOf(p.character))}, ${child.minutes} minutes a day</p></div></div>
       <div class="buttons"><a class="secondary" href="#edit/${esc(child.id)}">Edit</a>
       ${left > 0 ? '' : '<button class="secondary" data-act="again">Play again today</button>'}</div></section>
     <section class="panel"><h2>For everyday life</h2><p>${esc(r.tip)}</p></section>

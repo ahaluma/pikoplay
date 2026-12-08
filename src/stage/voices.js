@@ -44,3 +44,40 @@ export function chooseDeviceVoice(voices, code = 'en', preferred = []) {
   const list = inLanguage(voices, code, preferred);
   return list.find((v) => v.localService) ?? list[0] ?? null;
 }
+
+// ---------- The player's character speaks like a girl or a boy (the sex in the child's profile)
+//
+// Where the device has an English voice that sounds female or male (known by its name), the player's character
+// takes it, with OWN_PITCH. Otherwise the one device voice stays and only the pitch makes the difference:
+// PLAYER_PITCH, high for a girl, low for a boy. The rate stays the character's own. Without a sex in the
+// profile the player's character speaks with its own voice like everybody else.
+export const SEXES = ['girl', 'boy'];
+export const PLAYER_PITCH = { girl: 1.65, boy: 0.5 };
+export const OWN_PITCH = { girl: 1.2, boy: 0.95 };
+
+// Known voices (Apple, Microsoft, Google) and words for the sex in their names.
+const VOICE_NAMES = {
+  girl: /(^|[^a-z])(female|woman|samantha|karen|moira|tessa|serena|kate|susan|zira|hazel|libby|sonia|jenny|aria|martha|emma|fiona|victoria|allison|ava|joanna|salli|kimberly|ivy|amy|veena|catherine|natasha|clara|michelle|heera)([^a-z]|$)/i,
+  boy: /(^|[^a-z])(male|man|daniel|alex|fred|arthur|oliver|thomas|guy|ryan|george|david|mark|james|aaron|rishi|tom|lee|gordon|matthew|joey|justin|brian|william|ravi|liam|eric|christopher|roger|steffan)([^a-z]|$)/i,
+};
+
+// A device voice in the language that sounds like a girl or a boy, or null. Local voices first. "female"
+// contains "male": a boy's voice must not say female.
+export function choosePlayerVoice(voices, sex, code = 'en', preferred = []) {
+  const pattern = VOICE_NAMES[sex];
+  if (!pattern) return null;
+  const name = (v) => `${v.name ?? ''} ${v.voiceURI ?? ''}`;
+  const fits = inLanguage(voices, code, preferred).filter((v) => pattern.test(name(v)) && !(sex === 'boy' && VOICE_NAMES.girl.test(name(v))));
+  return fits.find((v) => v.localService) ?? fits[0] ?? null;
+}
+
+// Pitch and rate of the player's character: its own rate; the pitch of a girl or a boy when the sex is known.
+//   ownVoice: whether a fitting device voice was found (then the pitch is OWN_PITCH).
+export function playerVoice(figure, sex, ownVoice = false) {
+  const v = voiceOf(figure);
+  if (!PLAYER_PITCH[sex]) return v;
+  return { ...v, pitch: ownVoice ? OWN_PITCH[sex] : PLAYER_PITCH[sex] };
+}
+
+// Guests keep their distance in pitch from the child's voice too, so the two never sound alike.
+export const soundsUnlikeChild = (figure, sex) => !PLAYER_PITCH[sex] || far(voiceOf(figure).pitch, PLAYER_PITCH[sex], PITCH_GAP);

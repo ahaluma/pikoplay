@@ -1,6 +1,6 @@
 // Speech output: every character with its own voice (src/stage/voices.js), all with the same device voice.
 // Everything the game says is spoken; children do not read (docs/concept.md).
-import { voiceOf, SPEECH_SPEED, PACE, chooseDeviceVoice } from './voices.js';
+import { voiceOf, SPEECH_SPEED, PACE, chooseDeviceVoice, choosePlayerVoice, playerVoice } from './voices.js';
 
 export const LANGUAGE = { code: 'en', bcp: 'en-GB' };
 
@@ -12,8 +12,23 @@ export const speakingTime = (text) => Math.max(800, text.length * 62 + 400);
 
 export class Speaker {
   // synth: window.speechSynthesis or a fake. tempo: 1, or 0.03 in a fast run. mute: never use the engine.
-  constructor({ synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, mute = false, tempo = 1, group = 'middle' } = {}) {
-    Object.assign(this, { synth, Utterance, mute, tempo, group, on: true, voice: undefined, log: [] });
+  // player: the drawing of the player's character; sex: 'girl', 'boy' or null, from the child's profile. With
+  // both, the player's character speaks like a girl or a boy (playerVoice in src/stage/voices.js).
+  constructor({ synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, mute = false, tempo = 1, group = 'middle', player = null, sex = null } = {}) {
+    Object.assign(this, { synth, Utterance, mute, tempo, group, player, sex, on: true, voice: undefined, childVoice: undefined, log: [] });
+  }
+
+  // The device voice for the player's character when it sounds like a girl or a boy, chosen once; else null.
+  playerDeviceVoice() {
+    if (this.childVoice === undefined) this.childVoice = choosePlayerVoice(this.synth?.getVoices?.() ?? [], this.sex, LANGUAGE.code, globalThis.navigator?.languages ?? []);
+    return this.childVoice;
+  }
+
+  // Which device voice and which pitch and rate a character speaks with.
+  voiceFor(who) {
+    if (who !== this.player || !this.sex) return { voice: this.deviceVoice(), ...voiceOf(who) };
+    const own = this.playerDeviceVoice();
+    return { voice: own ?? this.deviceVoice(), ...playerVoice(who, this.sex, Boolean(own)) };
   }
 
   get audible() {
@@ -52,9 +67,9 @@ export class Speaker {
   // Speaks the sentence in the character's voice. Without a character it is an error. Ends when the sentence
   // has ended. The age group makes all voices equally slower or faster and leaves its pause after a sentence.
   speak(who, text) {
-    const pace = PACE[this.group] ?? PACE.middle, { pitch, rate: own } = voiceOf(who);
+    const pace = PACE[this.group] ?? PACE.middle, { voice, pitch, rate: own } = this.voiceFor(who);
     const rate = Math.round(own * pace.rate * SPEECH_SPEED * 100) / 100;
-    const sentence = forEar(text), voice = this.deviceVoice();
+    const sentence = forEar(text);
     this.log.push({ who, text: sentence, pitch, rate });
     if (this.log.length > 200) this.log.shift();
     const ms = speakingTime(sentence) / pace.rate / SPEECH_SPEED;

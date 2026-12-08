@@ -38,6 +38,8 @@ A backdrop's layout has one seat per key. Asking for a seat that does not exist,
 
 Everything the game says is spoken; children do not read. Every character has its own pitch and rate on top of the one English device voice, and any two characters sound different (tested). The child's age group sets the pace: the little ones hear everybody a bit slower, with a pause after each sentence. Without sound (`?mute`), the sentence shows in a small caption at the bottom.
 
+**The child's voice.** When the child's profile gives a sex, the player's character speaks like a girl or a boy (`new Speaker({ player, sex })`, `playerVoice` in `src/stage/voices.js`): with a female or male English device voice where the device has one (found by its name), otherwise with the one device voice at a high pitch for a girl (`PLAYER_PITCH`) or a low one for a boy. The rate stays the character's own. Without a sex it keeps its character's voice. The pond's guest is always far enough in pitch from the child's voice (`soundsUnlikeChild`).
+
 A bubble next to a head shows a picture only when a character answers a maths question (`say(key, text, { answer })`): the number or the thumb it chose. Otherwise there is no bubble.
 
 ## Input and tap help
