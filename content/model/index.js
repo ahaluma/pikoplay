@@ -17,12 +17,12 @@ import anchors from './anchors.js';
 import phrasingsByType from './phrasings.js';
 import terms, { termsIn } from './terms.js';
 import { BY_PERSPECTIVE, CHARACTERS } from './figures.js';
-import phrasingsDe from '../lang/de/phrasings.js';
-import termsDe from '../lang/de/terms.js';
+import { PACKS } from '../lang/index.js';
 
 // Phrasings and terms in the other languages (docs/languages.md). Same keys as the English ones; the
 // sentences are written in the language, not translated word for word.
-export const TRANSLATIONS = { de: { phrasings: phrasingsDe, terms: termsDe } };
+// The question wordings and terms of every language but English, from the language packs.
+export const TRANSLATIONS = Object.fromEntries(Object.entries(PACKS).filter(([, p]) => p.phrasings).map(([code, p]) => [code, { phrasings: p.phrasings, terms: p.terms }]));
 
 export const EVENT_KINDS = ['action', 'question', 'answer'];
 const TYPES = ['concept', 'routine', 'glance'];
@@ -105,21 +105,6 @@ export const placeholdersIn = (sentence) => [...new Set((sentence.match(/\{[^}]*
 
 // What a sentence must not do, per language. German: no "oder?" at the end, no "Ist das nicht …?", no
 // sounds the speech engine spells or that judge, no words on how to operate the game.
-const RULES = {
-  en: {
-    tag: /, (right|okay|isn't it)\?$/i,
-    negative: (t) => /^(Aren't|Isn't|Don't|Doesn't|Can't|Haven't|Hasn't)\b/.test(t) || /\b(Are|Is|Do|Does|Can|Has|Have) [^?]*\bnot\b[^?]*\?/.test(t),
-    verdict: /\b(Oh|Aha|Hm+|Yay|Wow|Great|Super|Well done|Good job|Correct|Wrong)\b/,
-    operate: /\b(tap|taps|tapping|drag|click|press|touch|swipe|button)\b/i,
-  },
-  de: {
-    tag: /, (oder|ne|gell|nicht wahr)\?$/i,
-    negative: (t) => /(^|[.:!] )(Ist|Sind|Hat|Haben|Kann|Können|Gibt|Stimmt|Reicht|Reichen)\b[^?]*\bnicht\b[^?]*\?/.test(t),
-    verdict: /\b(Oh|Oha|Aha|Ah|Hm+|Mhm|Juhu|Hurra|Wow|Super|Toll|Prima|Klasse|Gut gemacht|Richtig|Falsch|Ups|Hoppla)\b/,
-    operate: /\b(tipp\w*|antipp\w*|drück\w*|klick\w*|wisch\w*|zieh\w*|Knopf|Taste|berühr\w*)\b/i,
-  },
-};
-
 export function checkSentence(sentence, group, code = 'en') {
   const errors = [];
   const g = LIMITS[group];
@@ -129,7 +114,7 @@ export function checkSentence(sentence, group, code = 'en') {
     const n = t.split(/\s+/).filter((w) => /[\p{L}\d{]/u.test(w)).length;
     if (g && n > g.words) errors.push(`${n} words in one sentence (at most ${g.words}).`);
   }
-  const r = RULES[code];
+  const r = PACKS[code]?.grammar?.sentence;
   if (!r) return [`no sentence rules for ${code}.`];
   for (const p of sentence.match(/\{[^}]*\}/g) ?? []) if (!placeholderBase(p)) errors.push(`unknown placeholder ${p}.`);
   if (r.tag.test(sentence)) errors.push('question tag at the end.');

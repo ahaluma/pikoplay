@@ -44,10 +44,8 @@ import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
 import { groupQuestion, said, pickSpeaker, whoBrings } from '../core/cast.js';
 import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
-import NUMBERS from '../../content/lang/numbers.js';
-import DE_NAMES from '../../content/lang/de/names.js';
-import TALK from '../../content/lang/talk.js';
-import { language } from '../core/languages.js';
+import { PACKS, table } from '../../content/lang/index.js';
+import { language, SOURCE } from '../core/languages.js';
 
 // Without an answer for this long the scene goes on, and nothing is recorded.
 export const WAIT_MS = 30000;
@@ -55,29 +53,21 @@ export const WAIT_MS = 30000;
 export const SLOW_MS = 12000;
 
 // The number word in the language that holds ("three", "drei"); above twenty the digits.
-export const word = (n, code = language()) => NUMBERS[code]?.[n] ?? String(n);
+export const word = (n, code = language()) => PACKS[code]?.numbers?.[n] ?? String(n);
 export const Word = (n, code = language()) => capital(word(n, code));
 const capital = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
-// A character's name as a sentence uses it, in the language that holds. German has cases ("der Bär",
-// "den Bären", "dem Bären"); English says "the bear" in each. String(name) is who does something.
+const TALK = table('talk');
+
+// A character's name as a sentence uses it, in the language that holds. A language with cases brings them in
+// its names ("der Bär", "den Bären", "dem Bären"); without them the name stands in every case, as in English
+// ("the bear"). String(name) is who does something.
 export function characterName(c, code = language()) {
-  const de = code === 'de' ? DE_NAMES[c] : null;
-  const en = CHARACTERS[c]?.name ?? c;
-  const n = de ? { nom: de.nom, acc: de.acc, dat: de.dat } : { nom: en, acc: en, dat: en };
+  const own = PACKS[code]?.names?.[c];
+  const plain = own?.nom ?? own?.name ?? CHARACTERS[c]?.name ?? c;
+  const n = { ...own, nom: plain, acc: own?.acc ?? plain, dat: own?.dat ?? plain };
   return { ...n, toString: () => n.nom };
 }
-
-// After the number 1 the verb becomes singular ("1 is hidden", "1 ist versteckt", "dort ist 1 versteckt").
-const ONE = {
-  en: [[/\b1 are\b/g, '1 is'], [/\b1 (more )?come\b/g, '1 $1comes'], [/\b1 fly\b/g, '1 flies'], [/\b1 go\b/g, '1 goes']],
-  de: [[/(?<![\p{L}\d])1 sind\b/gu, '1 ist'], [/\bsind 1 (?!\p{L}+e?n\b)/gu, 'ist 1 '], [/(?<![\p{L}\d])1 waren\b/gu, '1 war'],
-    [/(?<![\p{L}\d])1 kommen\b/gu, '1 kommt'], [/(?<![\p{L}\d])1 fliegen\b/gu, '1 fliegt'], [/(?<![\p{L}\d])1 gehen\b/gu, '1 geht'],
-    [/(?<![\p{L}\d])1 landen\b/gu, '1 landet'], [/(?<![\p{L}\d])1 haben\b/gu, '1 hat'], [/(?<![\p{L}\d])1 kamen\b/gu, '1 kam'],
-    // The verb before the number: "Da fliegen 1 weg" becomes "Da fliegt 1 weg".
-    [/\b(landen|kommen|kamen|fliegen|gehen)( noch)? 1(?!\d)/gu, (_, v, noch = '') => `${{ landen: 'landet', kommen: 'kommt', kamen: 'kam', fliegen: 'fliegt', gehen: 'geht' }[v]}${noch} 1`],
-    [/\bsind( noch)? 1 (dazugekommen|weggeflogen|weggeschwommen)\b/gu, 'ist$1 1 $2']],
-};
 
 // Fills the placeholders of a sentence. {figure.dat} takes the case of a value that has cases (a name, the
 // station's figure); {figure} is who does something. Numbers are written as digits. After the number 1 a
@@ -91,7 +81,8 @@ export function fill(sentence, vars = {}, singular = {}, code = language()) {
   });
   if (/\{[\w.]+\}/.test(out)) throw new Error(`Missing placeholder in: ${out}`);
   for (const [plural, one] of Object.entries(singular)) out = out.replaceAll(`1 ${plural}`, one);
-  for (const [pattern, to] of ONE[code] ?? ONE.en) out = out.replace(pattern, to);
+  // After the number 1 the verb becomes singular: the language's own rules (content/lang/<code>/grammar.js).
+  for (const [pattern, to] of PACKS[code]?.grammar?.one ?? []) out = out.replace(pattern, to);
   // A name filled in after a full stop starts the sentence: "… dazu. Der Fuchs sagt: 5."
   return capital(out).replace(/([.!?] )(\p{Ll})/gu, (_, end, c) => end + c.toUpperCase());
 }
@@ -105,7 +96,7 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     character: (role) => character[role] ?? role,
     name: (role) => characterName(character[role] ?? role),
     // The station's words in the language that holds (script.words).
-    words: () => script.words[language()] ?? script.words.en,
+    words: () => script.words[language()] ?? script.words[SOURCE],
     // The station's own wording of a question type in the language that holds, or null (script.phrasings).
     own: (type) => script.phrasings?.[language()]?.[type] ?? null,
     talk: {},
@@ -169,7 +160,7 @@ async function react(ctx, spec, got, correct) {
   const at = spec.pointAt?.(got);
   if (at) stage.point?.(at);
   await ctx.say('player', spec.say(got));
-  const talk = TALK[language()] ?? TALK.en;
+  const talk = TALK[language()] ?? TALK[SOURCE];
   const friends = ctx.roles.filter((r) => r !== 'player');
   if (correct) {
     await ctx.say(pickSpeaker(friends, ctx.talk, random) ?? 'piko', talk.agree);
@@ -249,7 +240,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
   await ctx.say(answers, spec.say(spec.correct));
   // The player's character may answer somebody else's answer with "Let's check."; then the scene shows it.
   if (check) {
-    await ctx.say('player', (TALK[language()] ?? TALK.en).letsCheck);
+    await ctx.say('player', (TALK[language()] ?? TALK[SOURCE]).letsCheck);
     ctx.checking = true;
   }
   return { state, result: { mine: false, value: spec.correct, correct: true, type, spec } };

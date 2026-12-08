@@ -4,7 +4,8 @@
 //
 // Handling is shown, never said (docs/concept.md): whatever the child may tap pulses gently with a golden
 // glow or ring. If the child does nothing, it grows stronger, and then a pointing hand shows the movement.
-import { language } from '../core/languages.js';
+import { language, SOURCE } from '../core/languages.js';
+import { PACKS } from '../../content/lang/index.js';
 import { svg, place, positionOf, fly, beat, duration, thinkTime } from './tools.js';
 import { dotPicture, thumbButton, nextButton } from './things.js';
 
@@ -25,8 +26,7 @@ const HAND_PX = 64; // this tall the hand stands on screen, however close the vi
 export const HAND = `<path d="M-7 2 Q-7 -6 0 -6 Q7 -6 7 2 V28 Q8 23 14 23 Q20 23 20 30 Q21 26 26 26 Q32 26 32 33 Q33 30 37 30 Q43 30 43 37 V54 Q43 70 30 74 H6 Q-6 72 -11 60 L-21 40 Q-24 33 -18 31 Q-13 30 -9 36 L-7 40 Z"
   fill="#fff" stroke="#2b1a10" stroke-width="4" stroke-linejoin="round"/>`;
 // Labels for screen readers only; the child never reads them. In the language that holds (Eulentour's words).
-const LABELS = { en: { yes: 'Yes', no: 'No', next: 'Next' }, de: { yes: 'Ja', no: 'Nein', next: 'Weiter' } };
-const label = (k) => (LABELS[language()] ?? LABELS.en)[k];
+const label = (k) => (PACKS[language()] ?? PACKS[SOURCE]).talk.labels[k];
 const calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 // Which destination pulls a point: the nearest one whose pull reaches it. pull: in scene units, added to the

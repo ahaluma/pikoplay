@@ -1,0 +1,7 @@
+// What the friends say in every station. "Das prüfen wir." comes from Eulentour; "Das glaube ich auch." is
+// written in German.
+export default {
+  letsCheck: 'Das prüfen wir.',
+  agree: 'Das glaube ich auch.',
+  labels: { scene: 'Die Szene', yes: 'Ja', no: 'Nein', next: 'Weiter' },
+};

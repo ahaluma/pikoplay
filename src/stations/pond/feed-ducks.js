@@ -8,7 +8,7 @@
 //
 // Nobody judges an answer. Every answer plays out, and afterwards somebody shows how it is (docs/concept.md,
 // "Every answer counts").
-import { language } from '../../core/languages.js';
+import { language, SOURCE } from '../../core/languages.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { PICTURES, SIZE, BAG, BOARD, STAND, OFFSTAGE, water, farOut, boardPlace } from './scene.js';
@@ -16,7 +16,7 @@ import { PICTURES, SIZE, BAG, BOARD, STAND, OFFSTAGE, water, farOut, boardPlace 
 const SWIM = 900, FLY = 1100;
 
 // What the friends say, in the language that holds (lines.js).
-const L = () => LINES[language()] ?? LINES.en;
+const L = () => LINES[language()] ?? LINES[SOURCE];
 
 // ---------- Helpers
 
