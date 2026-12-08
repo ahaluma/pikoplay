@@ -125,6 +125,11 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
     friend(except = null) {
       return pickSpeaker(roles.filter((r) => r !== except && r !== 'player'), ctx.talk, random) ?? 'piko';
     },
+    // Who shows how it is after an answer: the one whose turn it is to check (after "Let's check."), otherwise
+    // the least talkative friend.
+    shower(except = null) {
+      return ctx.checker && ctx.checker !== except ? ctx.checker : ctx.friend(except);
+    },
     // Counts things aloud, pointing at each.
     // Counting is one turn of talk, however long it is.
     async count(role, ids, { from = 1 } = {}) {
@@ -136,6 +141,32 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
     },
   };
   return ctx;
+}
+
+// Answers that are said aloud. Doing something (tapping each, putting out, splitting) speaks for itself.
+const SPOKEN = ['number', 'words', 'yesno', 'side', 'pick'];
+
+// After the child's answer (docs/concept.md, "Every answer counts"): the player's character says it, pointing
+// where it points. Right: a friend agrees, and the scene goes on with it. Wrong: somebody says "Let's check."
+// and somebody else checks (ctx.checker): with two friends, one says it and the other checks; with Piko
+// alone, the player's character says it and Piko checks. Nobody says right or wrong.
+async function react(ctx, spec, got, correct) {
+  if (!SPOKEN.includes(spec.answer.kind) || !spec.say) return;
+  const { stage, random } = ctx;
+  const at = spec.pointAt?.(got);
+  if (at) stage.point?.(at);
+  await ctx.say('player', spec.say(got));
+  const talk = TALK[language()] ?? TALK.en;
+  const friends = ctx.roles.filter((r) => r !== 'player');
+  if (correct) {
+    await ctx.say(pickSpeaker(friends, ctx.talk, random) ?? 'piko', talk.agree);
+    ctx.agreed = true;
+    return;
+  }
+  const says = friends.length >= 2 ? pickSpeaker(friends, ctx.talk, random) : 'player';
+  ctx.checker = friends.find((r) => r !== says) ?? 'piko';
+  await ctx.say(says, talk.letsCheck);
+  ctx.checking = true;
 }
 
 // Asks one question in the current scene. q: the model question id for the child, or null for the group.
@@ -167,6 +198,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
     if (got == null) return { state, result: { mine: true, value: null, correct: false, none: true, question: q, type, spec } };
     const correct = spec.check ? spec.check(got) : got === spec.correct;
     const next = recordAnswer(model, state, { question: q, correct, day, slow: ms > SLOW_MS });
+    await react(ctx, spec, got, correct);
     return { state: next, result: { mine: true, value: got, correct, question: q, type, spec } };
   }
   // Group question: anybody may ask it, the player's character too; somebody else answers.
@@ -225,6 +257,8 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       ctx.next = chosen.state.world;
       ctx.childTurn = false;
       ctx.checking = false;
+      ctx.agreed = false;
+      ctx.checker = null;
       ctx.facts = (await scene.show?.(ctx)) ?? {};
       // The questions of this event that the situation allows and the scene can stage right now.
       const eventQuestions = model.activity[sm.activity].events.find((e) => e.id === event).questions;
