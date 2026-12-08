@@ -8,7 +8,8 @@
 //   model       the data model (content/model/index.js)
 //   sm          the activity's state model
 //   plan        from controller.plan(): setup, questions to the child, limit, age group
-//   script      the station script: { things, words, begin, end, events: { eventId: scene } }
+//   script      the station script: { words, begin, end, events: { eventId: scene } }; words: per language
+//               { things, singular, figure } (the defaults for the placeholders, see fill)
 //   stage       the stage as scripts see it (src/stage/script-stage.js; a fake in the tests)
 //   cast        { player, guest }: the characters chosen for the player and the guest (null without guest)
 //   state       the child's stored state; returned updated with the answers
@@ -37,25 +38,51 @@ import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
 import { groupQuestion, said, pickSpeaker } from '../core/cast.js';
 import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
+import NUMBERS from '../../content/lang/numbers.js';
+import DE_NAMES from '../../content/lang/de/names.js';
+import { language } from '../core/languages.js';
 
 // Without an answer for this long the scene goes on, and nothing is recorded.
 export const WAIT_MS = 30000;
 // An answer slower than this counts as slow (it still counts, but not toward secure).
 export const SLOW_MS = 12000;
 
-const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
-  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-export const word = (n) => WORDS[n] ?? String(n);
-export const Word = (n) => word(n).charAt(0).toUpperCase() + word(n).slice(1);
+// The number word in the language that holds ("three", "drei"); above twenty the digits.
+export const word = (n, code = language()) => NUMBERS[code]?.[n] ?? String(n);
+export const Word = (n, code = language()) => capital(word(n, code));
+const capital = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
-// Fills the placeholders of a sentence. Numbers are written as digits. After the number 1 a plural becomes
-// singular ("1 duck", "1 is hidden"); singular: { plural: singular } of the station's things.
-export function fill(sentence, vars = {}, singular = {}) {
-  let out = sentence.replace(/\{(\w+)\}/g, (_, k) => (vars[k] === undefined ? `{${k}}` : String(vars[k])));
-  if (/\{\w+\}/.test(out)) throw new Error(`Missing placeholder in: ${out}`);
-  out = out.replace(/\b1 are\b/g, '1 is');
-  for (const [plural, one] of Object.entries(singular)) out = out.replaceAll(`1 ${plural}`, `1 ${one}`);
-  return out.charAt(0).toUpperCase() + out.slice(1);
+// A character's name as a sentence uses it, in the language that holds. German has cases ("der Bär",
+// "den Bären", "dem Bären"); English says "the bear" in each. String(name) is who does something.
+export function characterName(c, code = language()) {
+  const de = code === 'de' ? DE_NAMES[c] : null;
+  const en = CHARACTERS[c]?.name ?? c;
+  const n = de ? { nom: de.nom, acc: de.acc, dat: de.dat } : { nom: en, acc: en, dat: en };
+  return { ...n, toString: () => n.nom };
+}
+
+// After the number 1 the verb becomes singular ("1 is hidden", "1 ist versteckt", "dort ist 1 versteckt").
+const ONE = {
+  en: [[/\b1 are\b/g, '1 is'], [/\b1 (more )?come\b/g, '1 $1comes'], [/\b1 fly\b/g, '1 flies'], [/\b1 go\b/g, '1 goes']],
+  de: [[/(?<![\p{L}\d])1 sind\b/gu, '1 ist'], [/\bsind 1 (?!\p{L}+e?n\b)/gu, 'ist 1 '], [/(?<![\p{L}\d])1 waren\b/gu, '1 war'],
+    [/(?<![\p{L}\d])1 kommen\b/gu, '1 kommt'], [/(?<![\p{L}\d])1 fliegen\b/gu, '1 fliegt'], [/(?<![\p{L}\d])1 gehen\b/gu, '1 geht']],
+};
+
+// Fills the placeholders of a sentence. {figure.dat} takes the case of a value that has cases (a name, the
+// station's figure); {figure} is who does something. Numbers are written as digits. After the number 1 a
+// plural becomes singular; singular: { plural: what "1 <plural>" becomes } of the station's things, like
+// { ducks: '1 duck' } or { Enten: 'eine Ente' }.
+export function fill(sentence, vars = {}, singular = {}, code = language()) {
+  let out = sentence.replace(/\{(\w+)(?:\.(\w+))?\}/g, (all, k, c) => {
+    const v = vars[k];
+    if (v === undefined) return all;
+    return String(typeof v === 'object' && v !== null ? v[c ?? 'nom'] ?? v.nom : v);
+  });
+  if (/\{[\w.]+\}/.test(out)) throw new Error(`Missing placeholder in: ${out}`);
+  for (const [plural, one] of Object.entries(singular)) out = out.replaceAll(`1 ${plural}`, one);
+  for (const [pattern, to] of ONE[code] ?? ONE.en) out = out.replace(pattern, to);
+  // A name filled in after a full stop starts the sentence: "… dazu. Der Fuchs sagt: 5."
+  return capital(out).replace(/([.!?] )(\p{Ll})/gu, (_, end, c) => end + c.toUpperCase());
 }
 
 // The scene context the scripts work with.
@@ -65,7 +92,9 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
   const ctx = {
     model, plan, stage, random, script, roles,
     character: (role) => character[role] ?? role,
-    name: (role) => CHARACTERS[character[role] ?? role]?.name ?? role,
+    name: (role) => characterName(character[role] ?? role),
+    // The station's words in the language that holds (script.words).
+    words: () => script.words[language()] ?? script.words.en,
     talk: {},
     asked: [],
     facts: {},
@@ -102,15 +131,16 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
 // Asks one question in the current scene. q: the model question id for the child, or null for the group.
 async function ask(ctx, scene, { q, types, day, state }) {
   const { model, plan, stage, random } = ctx;
-  const vars = { things: ctx.script.things, ...ctx.facts.vars };
+  const w = ctx.words();
+  const vars = { things: w.things, figure: w.figure, ...ctx.facts.vars };
   if (q) {
     ctx.childTurn = true;
     const type = model.question[q].type;
     const spec = scene.questions[type](ctx);
-    const p = phrase(model, q, { group: plan.group, present: ctx.roles, talk: ctx.talk, last: ctx.lastSentence?.[type], random });
+    const p = phrase(model, q, { group: plan.group, present: ctx.roles, talk: ctx.talk, last: ctx.lastSentence?.[type], random, language: language() });
     ctx.lastSentence = { ...ctx.lastSentence, [type]: p.sentence };
     const who = spec.who ?? p.claims ?? ctx.friend(p.asks);
-    const text = fill(p.sentence, { ...vars, ...spec.vars, who: ctx.name(who), figure: spec.vars?.figure ?? 'the ducks' }, ctx.script.singular);
+    const text = fill(p.sentence, { ...vars, ...spec.vars, who: ctx.name(who) }, w.singular);
     await stage.look?.(ctx.character(p.asks), 'player');
     await ctx.say(p.asks, text);
     await spec.before?.();
@@ -134,11 +164,11 @@ async function ask(ctx, scene, { q, types, day, state }) {
   if (!fitting.length) return { state, result: null };
   const [type, spec] = fitting[Math.floor(random() * fitting.length)];
   const question = Object.values(model.question).find((x) => x.type === type);
-  const sentence = ctx.pick(phrasingsFor(question, plan.group));
+  const sentence = ctx.pick(phrasingsFor(question, plan.group, language()));
   const { asks, answers } = groupQuestion(ctx.roles, ctx.talk, random);
   // Who claims something in a check question: neither the one who asks nor the one who answers, if possible.
   const claimant = spec.who ?? pickSpeaker(ctx.roles.filter((r) => r !== asks && r !== answers && r !== 'player'), ctx.talk, random) ?? ctx.friend(asks);
-  await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant), figure: spec.vars?.figure ?? 'the ducks' }, ctx.script.singular));
+  await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular));
   await spec.before?.();
   await stage.think?.(ctx.character(answers));
   await ctx.say(answers, spec.say(spec.correct));

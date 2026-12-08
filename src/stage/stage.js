@@ -9,6 +9,7 @@ import { DRAWING, BACK, HEAD_H, HALF_WIDTH, SCALE, stamp } from './figures.js';
 import { thingPicture, THING_SIZE, SIDEWAYS, threeDots } from './things.js';
 import { Input } from './input.js';
 import { Speaker } from './speech.js';
+import { language } from '../core/languages.js';
 
 // From back to front.
 export const LAYERS = ['world', 'ground', 'water', 'figures', 'front', 'things', 'bubbles', 'hints', 'rings'];
@@ -31,8 +32,10 @@ const DEFS = `<defs>
   <clipPath id="circle"><circle r="27"/></clipPath>
 </defs>`;
 
+// The scene's label for screen readers, in the language that holds.
+const SCENE_LABEL = { en: 'The scene', de: 'Die Szene' };
 // The stage as HTML: the scene, the caption (only without sound) and the answer bar.
-export const SCAFFOLD = `<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The scene">${DEFS}${LAYERS.map((l) => `<g id="${l}"></g>`).join('')}</svg>
+export const scaffold = () => `<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${SCENE_LABEL[language()] ?? SCENE_LABEL.en}">${DEFS}${LAYERS.map((l) => `<g id="${l}"></g>`).join('')}</svg>
 <div id="caption" role="status" aria-live="polite"><div class="who"><svg viewBox="-30 -30 60 60"></svg></div><div class="text"></div></div>
 <div id="bar"><div id="answers"></div></div>`;
 
@@ -62,7 +65,7 @@ export function namedPlace(name, layout, backdrop, present = {}) {
 export class Stage {
   // root: the element the stage stands in. speaker: replaceable for tests.
   constructor(root, { speaker = new Speaker({ tempo: beat.tempo }), patient = false } = {}) {
-    root.innerHTML = SCAFFOLD;
+    root.innerHTML = scaffold();
     this.root = root;
     this.scene = root.querySelector('#scene');
     this.layer = Object.fromEntries(LAYERS.map((id) => [id, root.querySelector(`#${id}`)]));

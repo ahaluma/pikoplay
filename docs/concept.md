@@ -117,7 +117,7 @@ Every step is its own pull request, is playable or testable, and is accepted bef
 5. **The day:** crossroads, taking turns at the signpost, guests, getting tired, going home.
 6. **The other stations**, one by one: picnic (with cups), brook, playground (slide, ice-cream van, frog pond, seesaw and sandpit), home (cake, dinner, bedroom with the staircase), the ditch.
 7. **Treehouse and patterns:** treehouse with its three games, greetings, baby frog.
-8. **German and Nepali.** German was pulled forward on request and comes right after the pond: first the language infrastructure and the German website, then the German pond. From then on every new station comes in English and German. Nepali stays here.
+8. **German and Nepali.** German was pulled forward on request and came right after the pond (done: the language infrastructure, the German website and the German pond). From now on every new station comes in English and German. Nepali stays here.
 9. **Test with 3 to 5 children:** before, right after, after a week. Then corrections.
 10. **Version 1.**
 
