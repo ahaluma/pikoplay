@@ -1,6 +1,6 @@
 // Speech output: every character with its own voice (src/stage/voices.js), all with the same device voice.
 // Everything the game says is spoken; children do not read (docs/concept.md).
-import { voiceOf, SPEECH_SPEED, PACE, chooseDeviceVoice, choosePlayerVoice, playerVoice } from './voices.js';
+import { voiceOf, SPEECH_SPEED, PACE, speakingRate, chooseDeviceVoice, choosePlayerVoice, playerVoice } from './voices.js';
 
 export const LANGUAGE = { code: 'en', bcp: 'en-GB' };
 
@@ -68,7 +68,7 @@ export class Speaker {
   // has ended. The age group makes all voices equally slower or faster and leaves its pause after a sentence.
   speak(who, text) {
     const pace = PACE[this.group] ?? PACE.middle, { voice, pitch, rate: own } = this.voiceFor(who);
-    const rate = Math.round(own * pace.rate * SPEECH_SPEED * 100) / 100;
+    const rate = speakingRate(own, this.group);
     const sentence = forEar(text);
     this.log.push({ who, text: sentence, pitch, rate });
     if (this.log.length > 200) this.log.shift();

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { CHARACTERS, PICKABLE, PIKO } from '../content/characters.js';
 import { CHARACTERS as ROLES } from '../content/model/figures.js';
 import { DRAWING, BACK, FIGURES, HEAD_Y, HEAD_H, HALF_WIDTH, SCALE, stamp } from '../src/stage/figures.js';
-import { voiceOf, distinct, chooseDeviceVoice, PACE } from '../src/stage/voices.js';
+import { voiceOf, distinct, chooseDeviceVoice, PACE, speakingRate, MIN_RATE } from '../src/stage/voices.js';
 import { Speaker, forEar } from '../src/stage/speech.js';
 import { THINGS, THING_SIZE, thingPicture, dotPicture, SIDEWAYS } from '../src/stage/things.js';
 import { hits, tapRadius, handMove, MIN_TARGET } from '../src/stage/input.js';
@@ -37,6 +37,12 @@ test('every two characters sound different, and an unknown character has no voic
   assert.throws(() => voiceOf('queen'), /No voice for the character: queen/);
   assert.throws(() => voiceOf(undefined), /No voice/);
   for (const g of GROUPS) assert.ok(PACE[g], g);
+});
+
+test('everybody speaks slower than a device voice normally does, the little ones slowest, never too slow', () => {
+  for (const g of GROUPS) assert.ok(speakingRate(1, g) < 1, `a plain voice is not slower for ${g}`);
+  assert.ok(speakingRate(1, 'little') < speakingRate(1, 'middle'));
+  for (const g of GROUPS) for (const c of FIGURES) assert.ok(speakingRate(voiceOf(c).rate, g) >= MIN_RATE, `${c} drags for ${g}`);
 });
 
 test('the device voice: English, regional first, local first', () => {
