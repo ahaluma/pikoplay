@@ -60,6 +60,8 @@ export const LINES = {
     countThem: 'I count them.',
     moreFewerSame: { more: 'more', fewer: 'fewer', same: 'the same' },
     sameNumber: 'The same number.',
+    moreNow: 'There are more now.',
+    fewerNow: 'There are fewer now.',
     still: (n) => `Close together or far apart: still ${en(n, 'duck', 'ducks')}.`,
     flockComing: 'Look up! A big flock is coming.',
     twenty: 'Twenty ducks on the pond!',
@@ -118,6 +120,9 @@ export const LINES = {
     countThem: 'Ich zähle sie.',
     moreFewerSame: { more: 'mehr', fewer: 'weniger', same: 'gleich viele' },
     sameNumber: 'Gleich viele.',
+    // Eulentour kueken.mehr: "Jetzt sind es mehr."
+    moreNow: 'Jetzt sind es mehr.',
+    fewerNow: 'Jetzt sind es weniger.',
     still: (n) => `${De(n, 'eine Ente', 'Enten')}. Es sind gleich viele geblieben.`,
     flockComing: 'Schaut nach oben! Da kommen ganz viele Enten.',
     twenty: 'Zwanzig Enten sind es. So viele habe ich noch nie gesehen.',

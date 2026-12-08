@@ -48,6 +48,17 @@ The child picks one of thirteen characters: Smiley and twelve animals. Nine anim
 
 **The child's voice.** Parents can give the child's sex in the profile (girl, boy, or not given). It decides the voice of the player's character: with a sex, it speaks like a girl or a boy (a fitting device voice where there is one, otherwise a high or low pitch); without, it speaks with its character's own voice. Guests always sound different from the child.
 
+### Every answer counts: mistakes are allowed
+
+**The most important rule of the game, for every station** (decided 8 December 2026, as in Eulentour). Mistakes are allowed. Every answer, right or wrong, becomes part of the scene: the friends act on it, the situation changes, and what follows shows whether it fits, which may bring new questions. Nobody says "right" or "wrong". For example: Piko asks how many pieces of bread we need, and the child answers 7. Seven pieces go on the board, and the feeding begins. If there are more ducks than 7, some are still waiting; if there are fewer, bread is left on the board.
+
+How the friends react to an answer of the child, the same in every station:
+
+1. **The child answers, and the player's character says the answer** ("Seven ducks.", pointing where the child pointed). Doing something (putting bread out, moving ducks) speaks for itself.
+2. **If the answer fits,** another character may simply agree: "I think so too." Then the scene goes on with it.
+3. **If it does not fit,** somebody says "Let's check." and somebody else checks, by counting, showing or simply going on (the feeding shows whether the bread was enough). With three characters, Piko or the guest says it and the other one checks; with two, the player's character says it and Piko checks.
+4. **The answer still counts** for the skill in the background (the controller), never visible to the child.
+
 ### The group: everyone takes turns
 
 Piko has no special role any more. For all characters in a scene (player, Piko, guest, side characters with a speaking part):
@@ -55,7 +66,7 @@ Piko has no special role any more. For all characters in a scene (player, Piko, 
 - **Bringing things rotates.** Sometimes Piko brings the juice, sometimes the guest the blanket, sometimes the player the biscuits. It changes and does not repeat right away.
 - **Equal share of talk.** Every character other than the player's speaks roughly 1 / (number of characters in the scene). With Piko and a guest, they share what is said about equally.
 - **Everyone asks.** The player's character asks questions on its own, without the child doing anything. Questions go to the child or to another character.
-- **What the player's character says.** It asks questions, or says "Let's check." to an answer somebody else gave. Anything else it says comes from the child's own interaction. It never announces, explains, counts or comments on its own. This holds for the whole game (decided 8 December 2026).
+- **What the player's character says.** It asks questions, or says "Let's check." to an answer somebody else gave. Anything else it says comes from the child's own interaction: when the child answers, the player's character says the answer. It never announces, explains, counts or comments on its own. This holds for the whole game (decided 8 December 2026).
 - **Everyone may be wrong, everyone checks.** A wrong claim to check can come from any character other than the player's. "Let's check." is the player's character's own line; the others check by counting or showing.
 - **Showing how** is done by whoever's turn it is among the other characters.
 - **Words that fit the scene.** A station may give its questions its own wording, so that the question speaks of what the child sees (ducks landing behind the reeds, not someone pushing things under a cloth). The shared wording is the fallback.

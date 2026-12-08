@@ -84,15 +84,17 @@ const inside = (p, a) => p && p.x >= a.x && p.x <= a.x + a.w && p.y >= a.y && p.
 
 const hungry = (ctx) => ctx.pond.ducks.filter((d) => !ctx.pond.fed.has(d));
 
-// "That is right" or counting it out, without judging the child.
+// After an answer, how it is: nothing more when a friend already agreed with the child; otherwise the one
+// whose turn it is to check counts it out. Nobody says right or wrong (docs/concept.md, "Every answer counts").
 async function confirmOrCount(ctx, result, ids, text) {
-  const who = ctx.friend();
+  if (ctx.agreed) return;
+  const who = ctx.shower();
   if (result?.mine && result.correct) {
     ctx.stage.nod?.(ctx.character(who));
     await ctx.say(who, text);
     return;
   }
-  // After the player's character said "Let's check.", the counting is the check itself.
+  // After "Let's check.", the counting is the check itself.
   if (!ctx.checking) await ctx.say(who, L().letUsCount);
   await ctx.count(who, ids);
   await ctx.say(who, text);
@@ -117,7 +119,7 @@ events['feed-ducks.how-many'] = {
   async reveal(ctx, result) {
     // "Each one tapped once" only when it is true; otherwise somebody counts.
     if (result?.mine && result.type === 'N4:do' && result.correct) {
-      const who = ctx.friend();
+      const who = ctx.shower();
       await ctx.say(who, L().eachTappedOnce(ctx.facts.n));
       return;
     }
@@ -157,23 +159,28 @@ events['feed-ducks.bread'] = {
     if (result?.type === 'N5:apply') ctx.facts.bread = p.board.length;
     if (!p.board.length) await breadOnBoard(ctx, ctx.facts.bread);
     // Somebody claimed how many pieces there are: now they are counted.
-    if (result?.type === 'N5:check' && !(result.mine && result.correct)) {
-      const who = ctx.friend(ctx.facts.bringer);
+    if (result?.type === 'N5:check' && !ctx.agreed) {
+      const who = ctx.shower(ctx.facts.bringer);
       await ctx.say(who, L().countBread);
       await ctx.count(who, p.board);
       await ctx.say(who, L().breadAndDucks(p.board.length, ctx.facts.n));
     }
-    const feeder = ctx.friend();
+    // The child's answer changes the bread: "not enough" brings one more piece, the missing pieces they named
+    // are fetched. Feeding then shows how it fits: ducks still waiting, or bread left over.
+    if (result?.mine && result.value != null) {
+      const more = result.type === 'N8-same:apply' && result.value === false ? 1 : result.type === 'N19:apply' ? result.value : 0;
+      if (more) {
+        await ctx.say(ctx.shower(), L().getMore(more));
+        await breadOnBoard(ctx, Math.min(10, p.board.length + more));
+      }
+    }
+    const feeder = ctx.shower();
     await ctx.say(feeder, L().feedNow);
     await ctx.stage.answer({ kind: 'tapEach', ids: [...p.ducks], free: true, wait: 15000, onTap: (d) => feed(ctx, d), until: () => !p.board.length || !hungry(ctx).length });
     // Nobody tapped for a while: the friends feed the ducks that are still waiting.
     for (const d of hungry(ctx)) if (p.board.length) await feed(ctx, d);
     if (p.board.length) {
-      const left = p.board.length;
-      const who = ctx.friend();
-      await ctx.say(who, L().leftOver(left));
-      await ctx.say(ctx.friend(who), L().keepIt);
-      await breadOnBoard(ctx, 0);
+      await leftOver(ctx);
     } else if (!hungry(ctx).length) {
       await ctx.anyone(L().justEnough);
     }
@@ -181,6 +188,14 @@ events['feed-ducks.bread'] = {
   // The follow-up comes exactly when ducks are still waiting.
   next: (ctx, options) => options.find((o) => (o.state.part === 'follow-up') === (hungry(ctx).length > 0)),
 };
+
+// Bread is left on the board: somebody says so, and it is kept for later.
+async function leftOver(ctx) {
+  const who = ctx.shower();
+  await ctx.say(who, L().leftOver(ctx.pond.board.length));
+  await ctx.say(ctx.friend(who), L().keepIt);
+  await breadOnBoard(ctx, 0);
+}
 
 events['feed-ducks.missing'] = {
   async show(ctx) {
@@ -192,11 +207,23 @@ events['feed-ducks.missing'] = {
   questions: {
     'N19:apply': ({ facts: f }) => ({ vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: numberCards(f.k, 1, { min: 1 }) }, correct: f.k, say: (k) => L().missing(k) }),
   },
-  async reveal(ctx) {
-    const k = ctx.facts.k, who = ctx.friend();
-    await ctx.say(who, L().getMore(k));
-    await breadOnBoard(ctx, k);
-    for (const d of hungry(ctx)) await feed(ctx, d);
+  // The pieces the child named are fetched, and the ducks are fed: then it shows whether that was right.
+  async reveal(ctx, result) {
+    const named = result?.mine && result.value != null ? result.value : ctx.facts.k;
+    await ctx.say(ctx.shower(), L().getMore(named));
+    await breadOnBoard(ctx, Math.min(10, named));
+    for (const d of hungry(ctx)) if (ctx.pond.board.length) await feed(ctx, d);
+    if (ctx.pond.board.length) await leftOver(ctx);
+    const waiting = hungry(ctx);
+    if (waiting.length) {
+      // Still some waiting: somebody fetches the rest.
+      for (const d of waiting) ctx.stage.point?.(d);
+      const who = ctx.shower();
+      await ctx.say(who, L().gotNothing(waiting.length));
+      await ctx.say(who, L().getMore(waiting.length));
+      await breadOnBoard(ctx, waiting.length);
+      for (const d of waiting) await feed(ctx, d);
+    }
   },
 };
 
@@ -228,7 +255,7 @@ events['feed-ducks.dive'] = {
     const f = ctx.facts;
     // First the ones that dived come up, and somebody says how many; then the others swim back into view.
     for (const id of f.ids) { ctx.stage.change(id, PICTURES.duck()); ctx.stage.show(id, true); }
-    if (f.dived) await ctx.anyone(L().upAgain(f.ids.length));
+    if (f.dived && !ctx.agreed) await ctx.say(ctx.shower(), L().upAgain(f.ids.length));
     for (const id of ctx.pond.ducks) { ctx.stage.change(id, PICTURES.duck()); ctx.stage.show(id, true); }
   },
 };
@@ -253,7 +280,7 @@ events['feed-ducks.land'] = {
   async reveal(ctx, result) {
     if (!ctx.facts.done) await change(ctx);
     if (ctx.facts.hidden) {
-      await ctx.anyone(L().comeOut);
+      await ctx.say(ctx.shower(), L().comeOut);
       await ducksOnPond(ctx, ctx.facts.total);
     }
     await confirmOrCount(ctx, result, ctx.pond.ducks, pluralDucks(ctx.facts.total));
@@ -299,7 +326,7 @@ events['feed-ducks.reeds'] = {
   },
   async reveal(ctx, result) {
     const f = ctx.facts;
-    await ctx.anyone(L().hereTheyCome);
+    await ctx.say(ctx.shower(), L().hereTheyCome);
     for (const id of f.hidden) ctx.stage.show(id, true);
     await swimTo(ctx, f.hidden, spread(f.h, BAYS.right, f.n + 1));
     await confirmOrCount(ctx, result, f.hidden, L().wereHidden(f.h));
@@ -322,8 +349,9 @@ events['feed-ducks.more'] = {
     const f = ctx.facts, p = ctx.pond;
     if (f.flying) await settle(ctx);
     if (!f.settled) await bays(ctx);
+    if (ctx.agreed) return;
     // "Here" and "there" with a pointing hand on each bay.
-    const who = ctx.friend();
+    const who = ctx.shower();
     ctx.stage.point?.(p.ducks[0]);
     await ctx.say(who, L().here(f.many));
     ctx.stage.point?.(p.ducks[f.many]);
@@ -337,8 +365,9 @@ function sideSpec(ctx, which, predict = false) {
   return {
     answer: { kind: 'side', areas: BAYS }, correct: f[which],
     say: () => L().side(which),
+    // Said with a pointing hand on the bay that was chosen.
     // The one who answers points into that bay (the first duck of the bigger group, or of the smaller one).
-    pointAt: () => ctx.pond.ducks[which === 'more' ? 0 : f.many],
+    pointAt: (side) => ctx.pond.ducks[side === f.more ? 0 : f.many],
     before: () => (predict ? bays(ctx, { flying: true }) : bays(ctx)),
   };
 }
@@ -406,12 +435,14 @@ events['feed-ducks.ducklings'] = {
     return { mother, ids };
   },
   questions: {
-    'N11:recognize': ({ facts: f }) => ({ answer: { kind: 'pick', ids: f.ids }, correct: f.ids[0], say: () => L().behindMother }),
+    'N11:recognize': ({ facts: f }) => ({ answer: { kind: 'pick', ids: f.ids }, correct: f.ids[0], say: () => L().behindMother, pointAt: (id) => id }),
   },
   async reveal(ctx) {
     const f = ctx.facts;
-    ctx.stage.point?.(f.ids[0]);
-    await ctx.anyone(L().firstOne);
+    if (!ctx.agreed) {
+      ctx.stage.point?.(f.ids[0]);
+      await ctx.say(ctx.shower(), L().firstOne);
+    }
     await Promise.all([f.mother, ...f.ids].map((id, i) => ctx.stage.move(id, { x: -150 - i * 70, y: 690 }, 2200)));
     for (const id of [f.mother, ...f.ids]) ctx.stage.remove(id);
   },
@@ -435,7 +466,7 @@ events['feed-ducks.apart'] = {
   },
   questions: {
     'N7:recognize': (ctx) => (ctx.facts.n <= 10
-      ? { answer: { kind: 'words', options: ['more', 'fewer', 'same'].map((value) => ({ value, label: L().moreFewerSame[value] })) }, correct: 'same', say: () => L().sameNumber }
+      ? { answer: { kind: 'words', options: ['more', 'fewer', 'same'].map((value) => ({ value, label: L().moreFewerSame[value] })) }, correct: 'same', say: (v) => ({ same: L().sameNumber, more: L().moreNow, fewer: L().fewerNow })[v] }
       : null),
     'N7:predict': (ctx) => (ctx.facts.n <= 10
       ? { answer: { kind: 'number', options: numberCards(ctx.facts.n, 1, { min: 1 }) }, correct: ctx.facts.n, say: pluralDucks }
@@ -444,7 +475,7 @@ events['feed-ducks.apart'] = {
   async reveal(ctx) {
     const n = ctx.facts.n;
     await swimTo(ctx, ctx.pond.ducks, cluster(n), 1200);
-    await ctx.anyone(L().still(n));
+    if (!ctx.agreed) await ctx.say(ctx.shower(), L().still(n));
   },
 };
 
@@ -483,10 +514,12 @@ events['feed-ducks.estimate'] = {
   async reveal(ctx) {
     const f = ctx.facts;
     if (f.ids.length < f.flock) await addFar(ctx, f.flock - f.ids.length);
-    const who = ctx.friend();
-    await ctx.say(who, L().letUsCount);
-    await ctx.count(who, f.ids);
-    await ctx.say(who, L().flockCount(f.flock));
+    if (!ctx.agreed) {
+      const who = ctx.shower();
+      if (!ctx.checking) await ctx.say(who, L().letUsCount);
+      await ctx.count(who, f.ids);
+      await ctx.say(who, L().flockCount(f.flock));
+    }
     await flyAway(ctx, f.ids);
   },
 };
