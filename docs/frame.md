@@ -1,0 +1,92 @@
+# The frame
+
+The website around the game: the landing page, the game page with the children of the device, the parents' area, the install page, offline play, and the station registry that lets new stations plug in. The code is in `src/frame/` and `src/stations/index.js`; it is taken over from Eulentour (`js/quer/rahmen.js`, `startseite.js`, `elternsperre.js`, `elternblick.js`, `elterndaten.js`, `wachbleiben.js`, `js/speicher.js`, `js/kinder.js`, `sw.js`) and translated. No data is imported from Eulentour: every child starts fresh.
+
+The concept puts the frame at step 4, after the pond. It was pulled forward on request, so that the pond and every later station run inside the real site from the start.
+
+## Pages
+
+| Page | What it is | Script |
+| --- | --- | --- |
+| `index.html` | landing page for parents: what PikoPlay is, the characters, the places (ready and coming), links to play, install and the parents' area | `src/frame/landing.js` |
+| `play.html` | the game: one card per child, then the stations, full screen and in landscape. Start address of the installed app | `src/frame/game.js` |
+| `parents.html` | the parents' area, behind the gate | `src/frame/parents.js` |
+| `install.html` | installing on the home screen, with steps per platform | `src/frame/install.js` |
+| `preview.html` | the stage preview for development ([stage](stage.md)) | `src/preview.js` |
+
+`css/site.css` styles the website pages, `css/frame.css` the game page around the stage (`css/stage.css`).
+
+## The game
+
+`play.html` shows only the children of this device: one big card each, with the face of the child's character and the name. Children know their face; the name is for the adults. A small house in the top left goes to the website, a small "Parents" button in the top right to the parents' area. Without a child, the page asks the parents to add one.
+
+A tap on a card:
+
+1. asks for full screen and locks landscape (both only work inside a tap, see below),
+2. keeps the screen on (Screen Wake Lock),
+3. plays visits until the play time is over.
+
+A visit: the frame makes the plan with the controller, among the registered stations only (`plan(model, childOf(state), { stations: STATION_IDS, memory })`), loads that station's module and calls `play`. When the visit ends, the frame remembers it (`rememberVisit`), adds the play time and saves. Between two visits a big round arrow starts the next one; there is nothing to read. The house goes back to the cards at any time: the time played so far counts, the answers of a visit that was left in the middle are not kept, and the page loads fresh so no voice or timer of the old visit runs on.
+
+**Play time.** Each child has minutes per day (5, 10, 15, 20). When they are used up, the friends get tired: Piko and the child's character with closed eyes, and Piko says goodbye until tomorrow. A station can ask `timeLeft()` to wind down on its own; the tired group inside a station comes with the day (step 5). "Play again today" in the parents' area gives the day's time again.
+
+## Full screen and landscape
+
+The game is landscape only; there is no portrait layout.
+
+- **Installed app:** the manifest asks for `display: fullscreen` and `orientation: landscape`.
+- **In the browser:** the first tap on a child's card calls `requestFullscreen` and `screen.orientation.lock('landscape')` (`src/frame/screen.js`). Android Chrome allows both. iPhone and iPad allow neither; there the game fills the window.
+- **Held upright anyway:** `css/stage.css` turns `#app` by 90 degrees in portrait, so the scene is still landscape.
+
+## Stations
+
+`src/stations/index.js` lists the stations that have a playable script. The data model (`content/model/stations.js`) says what a station is; the registry says which ones the browser can play. The controller is only asked among registered stations, so a station that exists only as data is never planned.
+
+**Adding a station:** build `src/stations/<id>/index.js`, add one line to `STATIONS`, run `node tools/offline-files.mjs`. The landing page lists it as "Play now" by itself, and the game plans it. Nothing else in the frame changes.
+
+A station module exports `async play(ctx)` and resolves to `{ state }`:
+
+| ctx | |
+| --- | --- |
+| `root` | an empty element that fills the screen (`id="stage"`) |
+| `child` | `{ id, name, state, memory }`; `state.profile` is `{ age, character, countsTo }`; `memory.today` is reset per day |
+| `model` | the data model |
+| `plan` | the controller's plan for this visit |
+| `speed` | 1, or 0.03 with `?fast` |
+| `mute` | captions instead of speech, with `?mute` |
+| `timeLeft()` | milliseconds of play time left today |
+
+`state` is the child's state after the visit, with every scored answer recorded by `recordAnswer`. If a station's module is missing or broken, the game shows a calm "still being built" card instead of failing.
+
+## Children
+
+Up to six children per device (`MAX_CHILDREN`, `src/frame/children.js`). Each has:
+
+| Field | Values | Effect |
+| --- | --- | --- |
+| Name | required, at most 20 characters, letters, hyphen, space | the friends call the child by it |
+| Age | 3, 4, 5, 6 | starting point for the controller, speech pace |
+| Play time | 5, 10, 15, 20 minutes per day | then the friends get tired |
+| Counts safely up to | not sure, 3, 5, 10, 20 | optional; where the counting probe starts |
+| Character | Smiley or one of the animals (`PICKABLE`) | the child's own character |
+
+Changing the age keeps what the child has shown. New characters (kangaroo, penguin, unicorn) appear in the picker as soon as they are in `content/characters.js`.
+
+## Parents' area
+
+`parents.html`. Behind the **parents' gate**: a written multiplication of two numbers from 3 to 9 ("What is 7 times 6?"), which small children neither read nor solve. A wrong answer brings a new task. Once solved, the area stays open for five minutes in this browser session (`src/frame/gate.js`).
+
+- **Your children:** a card per child with age, a line about what it practises, and today's play time. Add a child.
+- **A child:** an idea for everyday life (the `parents.tip` of the activity that practises what comes now), what the child is practising, what comes next (up to three skills), and what it has shown securely, all from the controller (`src/frame/report.js`), as skill names, never as scores. Edit, play again today, start learning from scratch, remove.
+- **Data on this device:** whether the browser keeps the data permanently (and a button to ask for it), download a backup file, load a backup (replaces everything, after asking), delete everything. Every deletion asks once, in place.
+- **Help:** how it works, good to know, privacy, install and offline.
+
+## Storage
+
+One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings }`. Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
+
+## Offline and install
+
+`sw.js` keeps every file listed in `offline-files.json` on the first visit. With internet each file comes fresh and the kept copy is renewed; without internet, or after three seconds of waiting, the kept copy is used. `node tools/offline-files.mjs` writes the list; a test fails while it is stale.
+
+`manifest.webmanifest` starts the installed app on `play.html`. `install.html` offers the browser's own install prompt where there is one (Chrome, Edge, Samsung Internet) and shows the steps for the device otherwise (iPhone and iPad: Share, Add to Home Screen). The icons are drawn from Piko by `node tools/icons.mjs --png`.

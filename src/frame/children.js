@@ -1,0 +1,114 @@
+// The children of this device (docs/frame.md#children): up to six, each with a name, an age, a character,
+// a play time and its own knowledge state. Pure: no DOM, no storage.
+//
+// A child:
+//   id        never changes; made when the child is added
+//   name      how the friends call the child
+//   minutes   play time per day; after it the group gets tired
+//   state     what the controller reads (childOf in src/core/controller.js): profile, knowledge, anchors
+//             profile: { age, character, countsTo }
+//   memory    what the world remembers (rememberVisit): stations visited, knobs
+//   today     { day, ms }: how long the child played today
+import { PICKABLE } from '../../content/characters.js';
+
+export const MAX_CHILDREN = 6;
+export const AGES = [3, 4, 5, 6];
+export const MINUTES = [5, 10, 15, 20];
+// "Counts safely up to": optional, only where the counting probe starts (0: do not know).
+export const COUNTS_TO = [0, 3, 5, 10, 20];
+export const NAME_LENGTH = 20;
+
+// The name as the friends say it: no space at the edges, at most 20 characters, only letters (with their
+// marks, so names in other scripts stay whole), hyphen and space. Empty means: not valid.
+export function cleanName(text) {
+  return String(text ?? '').replace(/[^\p{L}\p{M}\- ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, NAME_LENGTH).trim();
+}
+
+export const today = (now = new Date()) => {
+  const d = new Date(now);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+
+// A new child. Throws when there is no valid name: the form never sends one without.
+export function newChild({ name, age = 4, character = 'smiley', minutes = 10, countsTo = 0 }, { id, now = Date.now() } = {}) {
+  const clean = cleanName(name);
+  if (!clean) throw new Error('A child needs a name');
+  return {
+    id: id ?? `c${now.toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`,
+    name: clean,
+    minutes: pick(minutes, MINUTES, 10),
+    created: now,
+    state: { profile: profileOf({ age, character, countsTo }), knowledge: {}, anchors: {} },
+    memory: {},
+    today: null,
+  };
+}
+
+function profileOf({ age, character, countsTo }) {
+  return {
+    age: pick(age, AGES, 4),
+    character: pick(character, PICKABLE, 'smiley'),
+    countsTo: countsTo ? pick(countsTo, COUNTS_TO, null) : null,
+  };
+}
+
+// What is usable of a child read from storage or a backup, or null.
+export function cleanChild(c) {
+  if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !cleanName(c.name) || !c.state?.profile) return null;
+  const s = c.state;
+  return {
+    id: c.id,
+    name: cleanName(c.name),
+    minutes: pick(c.minutes, MINUTES, 10),
+    created: Number(c.created) || 0,
+    state: { ...s, profile: profileOf(s.profile), knowledge: s.knowledge ?? {}, anchors: s.anchors ?? {} },
+    memory: c.memory ?? {},
+    today: c.today?.day ? { day: String(c.today.day), ms: Number(c.today.ms) || 0 } : null,
+  };
+}
+
+export const childById = (data, id) => data.children.find((c) => c.id === id) ?? null;
+export const canAdd = (data) => data.children.length < MAX_CHILDREN;
+
+export function addChild(data, child) {
+  if (!canAdd(data)) throw new Error(`At most ${MAX_CHILDREN} children per device`);
+  return { ...data, children: [...data.children, child] };
+}
+
+const replace = (data, id, f) => ({ ...data, children: data.children.map((c) => (c.id === id ? f(c) : c)) });
+
+// Changes name, age, character, play time or "counts to". What the child has shown stays: the controller
+// reads the new age as a new starting point, its knowledge state wins over the age anyway.
+export function editChild(data, id, { name, age, character, minutes, countsTo }) {
+  return replace(data, id, (c) => ({
+    ...c,
+    name: cleanName(name) || c.name,
+    minutes: pick(minutes, MINUTES, c.minutes),
+    state: { ...c.state, profile: profileOf({ ...c.state.profile, ...defined({ age, character, countsTo }) }) },
+  }));
+}
+
+const defined = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+
+// Starts the knowledge state from nothing, as when the child was added. Name, age, character and play
+// time stay.
+export const resetLearning = (data, id) => replace(data, id, (c) => ({ ...c, state: { profile: c.state.profile, knowledge: {}, anchors: {} }, memory: {} }));
+
+export const removeChild = (data, id) => ({ ...data, children: data.children.filter((c) => c.id !== id) });
+
+// ---------- Play time per day
+
+// How long the child played today, in milliseconds.
+export const playedToday = (child, now = new Date()) => (child.today?.day === today(now) ? child.today.ms : 0);
+
+// Milliseconds left today; 0 or less: the group is tired.
+export const timeLeft = (child, now = new Date()) => child.minutes * 60000 - playedToday(child, now);
+
+export function addPlayTime(data, id, ms, now = new Date()) {
+  return replace(data, id, (c) => ({ ...c, today: { day: today(now), ms: playedToday(c, now) + Math.max(0, ms) } }));
+}
+
+// "Play again today", from the parents' area: today's time starts again. The knowledge state stays.
+export const restartToday = (data, id) => replace(data, id, (c) => ({ ...c, today: null }));

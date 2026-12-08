@@ -55,9 +55,9 @@ Every input can also return `{ figure: key }` when the child taps a character, a
 
 ## The preview
 
-`index.html` shows the pond with Piko, the player's character (Smiley) and a guest. The round button starts it. Everybody comes, the ducks swim over, whoever has spoken least says the next line (`pickSpeaker`), the bread comes from whoever's turn it is (`whoBrings`), and the child can tap the ducks. There is no maths yet: the pond station (next step) adds the questions, and the frame (step 4) replaces the preview.
+`preview.html` shows the pond with Piko, the player's character (Smiley) and a guest. The round button starts it. Everybody comes, the ducks swim over, whoever has spoken least says the next line (`pickSpeaker`), the bread comes from whoever's turn it is (`whoBrings`), and the child can tap the ducks. There is no maths yet: the pond station (next step) adds the questions, and the game itself is `play.html` ([the frame](frame.md)).
 
-Serve the folder with any static server and open `index.html`. Switches in the address:
+Serve the folder with any static server and open `preview.html`. Switches in the address:
 
 | Switch | Effect |
 | --- | --- |

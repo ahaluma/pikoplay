@@ -1,0 +1,138 @@
+// The game page (play.html, docs/frame.md#the-game): the children of this device, then the game itself, full
+// screen and in landscape. Which station comes next is the controller's choice among the stations that are
+// built (src/stations/index.js); the frame loads that station, lets it play one visit, and saves.
+//
+//   ?fast  everything at 3 % of the time    ?mute  captions instead of speech
+import { model } from '../../content/model/index.js';
+import { plan, rememberVisit, childOf } from '../core/controller.js';
+import { ageGroup } from '../core/age-group.js';
+import { Speaker } from '../stage/speech.js';
+import { nextButton } from '../stage/things.js';
+import { DRAWING } from '../stage/figures.js';
+import { STATION_IDS, loadStation } from '../stations/index.js';
+import { load, update } from './storage.js';
+import { childById, timeLeft, addPlayTime, today } from './children.js';
+import { face } from './faces.js';
+import { enterFullscreen, KeepAwake } from './screen.js';
+import { registerOffline } from './offline.js';
+
+const params = new URLSearchParams(location.search);
+const speed = params.has('fast') ? 0.03 : 1;
+const mute = params.has('mute');
+const app = document.getElementById('app');
+const awake = new KeepAwake();
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+const HOUSE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 24 10l16 14" fill="none" stroke="#5a3a22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 22v16h8v-9h6v9h8V22" fill="#fff1c7" stroke="#5a3a22" stroke-width="4" stroke-linejoin="round"/></svg>';
+const PARENTS = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#5a3a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="14" r="6"/><path d="M6 40c0-8 5-14 11-14s11 6 11 14"/><circle cx="33" cy="17" r="5"/><path d="M27 29c2-2 4-3 6-3 5 0 9 5 9 12"/></svg>';
+
+// ---------- Home: one big card per child, and "Parents"
+
+function home() {
+  awake.off();
+  const { children } = load();
+  app.className = 'frame home';
+  app.innerHTML = children.length
+    ? `<div class="pick-child">${children.map((c) => `<button class="child" data-id="${esc(c.id)}">${face(c.state.profile.character, { label: '' })}<b>${esc(c.name)}</b></button>`).join('')}</div>
+       <a class="corner parents" href="parents.html" aria-label="For parents">${PARENTS}<span>Parents</span></a>
+       <a class="corner site" href="./" aria-label="PikoPlay website">${HOUSE}</a>`
+    : `<div class="empty">${face('piko', { label: 'Piko' })}<h1>PikoPlay</h1><p>Parents: add a child first. It takes a minute.</p>
+       <a class="big" href="parents.html#add">Add a child</a><a class="small" href="./">About PikoPlay</a></div>`;
+  for (const b of app.querySelectorAll('.child')) b.addEventListener('click', () => start(b.dataset.id));
+}
+
+// ---------- Playing
+
+async function start(id) {
+  // Both only work inside a tap, so they come first.
+  await enterFullscreen();
+  awake.on();
+  const speaker = new Speaker({ mute, tempo: speed });
+  speaker.wake();
+  visit(id);
+}
+
+// The game screen: the house to go home, and an empty stage for the station.
+function gameScreen() {
+  app.className = 'frame game';
+  app.innerHTML = `<div id="stage"></div><button class="corner home-button" aria-label="Home">${HOUSE}</button>`;
+  app.querySelector('.home-button').addEventListener('click', goHome);
+  return app.querySelector('#stage');
+}
+
+let running = null; // { id, started }
+
+// Home in the middle of a visit: the time played so far counts, the visit's answers are not kept, and the
+// page loads fresh, so nothing of the running visit is left behind (no voice, no timer).
+function goHome() {
+  try { speechSynthesis.cancel(); } catch { /* no speech */ }
+  if (running) update((d) => addPlayTime(d, running.id, Date.now() - running.started));
+  running = null;
+  location.replace(location.pathname + location.search);
+}
+
+async function visit(id) {
+  const data = load();
+  const child = childById(data, id);
+  if (!child) return home();
+  if (timeLeft(child) <= 0) return tired(child);
+  const day = today();
+  const memory = { ...child.memory, today: child.memory.day === day ? child.memory.today ?? [] : [], day };
+  const now = Date.now();
+  const p = plan(model, childOf(child.state), { stations: STATION_IDS, memory, now });
+  const root = gameScreen();
+  const station = p && (await loadStation(p.station));
+  if (!station) return notReady(child);
+  running = { id, started: Date.now() };
+  let state = child.state;
+  try {
+    const result = await station.play({
+      root, child: { ...child, memory }, model, plan: p, speed, mute,
+      timeLeft: () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now())),
+    });
+    state = result?.state ?? state;
+  } catch (e) {
+    console.error(e); // a broken visit must not lose what was played before
+  }
+  const played = Date.now() - running.started;
+  running = null;
+  const saved = update((d) => {
+    const next = addPlayTime(d, id, played);
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, memory, p, Date.now()) } : c)) };
+  });
+  const after = childById(saved, id);
+  if (!after || timeLeft(after) <= 0) return tired(after ?? child);
+  between(id);
+}
+
+// Between two visits: a big round arrow for the next one. Nothing to read.
+function between(id) {
+  app.className = 'frame game between';
+  app.innerHTML = `<div class="again"><button class="round" aria-label="Play on">${nextButton()}</button></div><button class="corner home-button" aria-label="Home">${HOUSE}</button>`;
+  app.querySelector('.again .round').addEventListener('click', () => visit(id));
+  app.querySelector('.home-button').addEventListener('click', home);
+}
+
+// The play time is over: the friends get tired and say goodbye. Parents can give more time in their area.
+async function tired(child) {
+  awake.off();
+  app.className = 'frame game tired-screen';
+  const me = child.state.profile.character;
+  const who = ['piko', me].filter((c, i, a) => a.indexOf(c) === i && DRAWING[c]);
+  app.innerHTML = `<div class="sleepy">${who.map((c) => `<svg viewBox="-130 -265 260 275" class="tired yawns" aria-hidden="true">${DRAWING[c]()}</svg>`).join('')}</div>
+    <button class="corner home-button" aria-label="Home">${HOUSE}</button>`;
+  app.querySelector('.home-button').addEventListener('click', home);
+  const speaker = new Speaker({ mute, tempo: speed, group: ageGroup(child.state.profile.age) });
+  await speaker.speak('piko', `We are tired now, ${child.name}. Let us play again tomorrow.`);
+}
+
+// The controller chose a station whose script is not there yet.
+function notReady(child) {
+  app.className = 'frame game';
+  app.innerHTML = `<div class="empty">${face('piko', { label: 'Piko' })}<p>This station is still being built.</p><button class="big">Back</button></div>`;
+  app.querySelector('.big').addEventListener('click', home);
+  console.warn(`No playable station for ${child.name}; registered: ${STATION_IDS.join(', ')}`);
+}
+
+registerOffline();
+home();

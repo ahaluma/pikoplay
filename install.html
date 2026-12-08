@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9fd8ff">
+<title>Install PikoPlay</title>
+<meta name="description" content="Install PikoPlay on the home screen of a phone, tablet or computer. It then opens full screen and works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/piko.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/piko-180.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+<header class="top"><a class="brand" href="./"><img src="icons/piko.svg" alt="" width="36" height="36">PikoPlay</a>
+<nav><a href="parents.html">Parents</a><a href="play.html" class="play">Play</a></nav></header>
+
+<main class="narrow">
+<section class="panel">
+  <h1>Install PikoPlay</h1>
+  <p>Installed, PikoPlay opens from the home screen like an app: full screen, sideways, and without internet. Nothing is downloaded from an app store and nothing about your child leaves the device.</p>
+  <p class="installed-note">PikoPlay is already installed on this device. Open it from your home screen.</p>
+  <button class="primary" data-install hidden>Install now</button>
+</section>
+
+<section class="panel steps" data-for="ios">
+  <h2>iPhone and iPad (Safari)</h2>
+  <ol><li>Open this page in Safari.</li><li>Tap the Share button (the square with the arrow).</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open PikoPlay from the home screen. Hold the device sideways.</li></ol>
+</section>
+
+<section class="panel steps" data-for="android">
+  <h2>Android (Chrome)</h2>
+  <ol><li>Tap <b>Install now</b> above, if it is shown.</li><li>Otherwise open the menu (three dots) and choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open PikoPlay from the home screen. It turns sideways by itself.</li></ol>
+</section>
+
+<section class="panel steps" data-for="desktop">
+  <h2>Computer (Chrome or Edge)</h2>
+  <ol><li>Click <b>Install now</b> above, or the install icon at the right of the address bar.</li><li>PikoPlay opens in its own window. Press F11 for full screen.</li></ol>
+  <p class="note">Firefox and Safari on a computer play PikoPlay in the browser tab without installing.</p>
+</section>
+
+<section class="panel">
+  <h2>Offline</h2>
+  <p>After the first visit, PikoPlay keeps all its files on the device and plays without internet. With internet, it picks up updates by itself.</p>
+  <p><a class="primary" href="play.html">Start playing</a></p>
+</section>
+</main>
+<footer><p><a href="./">PikoPlay</a> · <a href="parents.html">Parents</a></p></footer>
+<script type="module">
+import { wireInstall } from './src/frame/install.js';
+import { registerOffline } from './src/frame/offline.js';
+wireInstall();
+registerOffline();
+</script>
+</body>
+</html>

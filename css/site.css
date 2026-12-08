@@ -1,0 +1,98 @@
+/* The website around the game: landing page, parents' area, install page. Calm, warm, readable for adults.
+   The game itself is styled by css/stage.css and css/frame.css. */
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:light;--ink:#2b1a10;--soft:#6b5443;--sky:#9fd8ff;--sky-2:#e9f7ff;--meadow:#78c460;--card:#fffaf0;--rim:#e7d6b8;--green:#3d8f5a;--green-d:#2a6a40;--red:#c4472f;--gold:#f2b23a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body.site{margin:0;background:var(--sky-2);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.brand,.primary,.secondary,.danger,nav a{font-family:Fredoka,ui-rounded,system-ui,sans-serif}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 4px}
+a{color:var(--green-d)}
+main{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+main.narrow{max-width:760px}
+main>section{margin:36px 0}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(20px,env(safe-area-inset-left,0px));background:#fff;border-bottom:3px solid var(--rim);position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:600;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a:hover{background:var(--sky-2)}
+nav a.play{background:var(--green);color:#fff}
+
+.primary,.secondary,.danger{display:inline-block;appearance:none;border:0;border-radius:999px;padding:11px 24px;font-size:18px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.2}
+.primary{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+.secondary{background:#fff;color:var(--ink);border:3px solid var(--rim);padding:8px 21px}
+.danger{background:var(--red);color:#fff}
+.primary:active,.secondary:active,.danger:active{transform:translateY(2px)}
+.link{appearance:none;border:0;background:none;padding:0;color:var(--green-d);text-decoration:underline;font:inherit;cursor:pointer}
+.note{color:var(--soft);font-size:15px}
+.buttons,.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+
+/* Landing */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-top:20px}
+.hero-pic{display:flex;align-items:flex-end;justify-content:center;gap:0;min-height:260px;background:linear-gradient(#9fd8ff,#e9f7ff 72%,#9fd27f 72%,#78c460);border-radius:28px;padding:20px 10px 30px}
+.hero>*{min-width:0}
+.hero-pic svg{height:clamp(120px,20vw,240px);width:auto;max-width:28%;margin:0 -10px;flex:1 1 0}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.features article,.panel,.places li{background:var(--card);border:3px solid var(--rim);border-radius:22px;padding:18px 20px}
+.features h2{font-size:22px}
+.features p{margin:0}
+.band{text-align:center}
+.cast{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cast li{display:flex;flex-direction:column;align-items:center;font-size:15px}
+.cast .face{width:72px;height:72px}
+.places{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.places li{display:flex;flex-direction:column;gap:4px}
+.places b{font:600 21px Fredoka,ui-rounded,system-ui,sans-serif}
+.places em{font-style:normal;font-size:14px;font-weight:600;color:var(--green-d)}
+.places li.coming{opacity:.65;border-style:dashed}
+.places li.coming em{color:var(--soft)}
+.parents-band{background:#fff;border-radius:28px;padding:24px 28px}
+footer{text-align:center;color:var(--soft);padding:20px;font-size:15px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero-pic{order:-1}}
+
+/* Install */
+.steps{display:none}
+html[data-platform=ios] .steps[data-for=ios],html[data-platform=android] .steps[data-for=android],html[data-platform=desktop] .steps[data-for=desktop]{display:block}
+.installed-note{display:none;font-weight:600;color:var(--green-d)}
+html[data-installed=yes] .installed-note{display:block}
+
+/* Parents */
+.panel{margin:18px 0}
+.gate form{margin-top:10px}
+.gate label{font-weight:600;font-size:20px}
+.row{display:flex;gap:10px;margin-top:8px}
+input[type=text],input:not([type]),input[inputmode]{font:inherit;font-size:20px;padding:9px 14px;border:3px solid var(--rim);border-radius:14px;background:#fff;min-width:0;width:100%;max-width:340px}
+.kids{display:grid;gap:10px;margin:12px 0 16px}
+.kid{display:flex;gap:14px;align-items:center;padding:10px 12px;border:3px solid var(--rim);border-radius:18px;background:#fff;color:var(--ink);text-decoration:none}
+.kid .face{width:64px;height:64px;flex:none}
+.kid small{color:var(--soft)}
+.child-head{display:flex;gap:16px;align-items:center}
+.child-head .face{width:88px;height:88px;flex:none}
+.child-head h1{margin:0}
+.child-head p{margin:0;color:var(--soft)}
+.child-form label[for]{display:block;font-weight:600;margin-top:6px}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-weight:600;padding:0;margin-bottom:6px}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice label{cursor:pointer}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:inline-flex;flex-direction:column;align-items:center;min-width:52px;padding:8px 14px;border:3px solid var(--rim);border-radius:14px;background:#fff;font-weight:600}
+.choice input:checked+span{border-color:var(--gold);background:#fff1c7}
+.choice input:focus-visible+span{outline:3px solid var(--green)}
+.characters span{padding:6px 6px 4px;min-width:0}
+.characters .face{width:58px;height:58px}
+.characters small{font-size:13px;font-weight:500}
+.confirm{margin-top:14px;padding:12px 16px;border-radius:14px;background:#fff1ec;border:3px solid #f0c4b8}
+.confirm p{margin:0}
+.file input{display:none}
+details{border-top:2px solid var(--rim);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+
+/* The characters' eyelids: open, with a blink now and then (as on the stage, css/stage.css). */
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.lid{animation:none}}
+@media (max-width:480px){nav a{padding:6px 8px}.brand{font-size:20px}.top{padding:10px 12px}}

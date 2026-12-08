@@ -2,16 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#9fd8ff">
-<meta name="robots" content="noindex">
-<title>PikoPlay – pond preview</title>
-<link rel="stylesheet" href="css/stage.css">
+<title>PikoPlay – maths with friends for children aged 3 to 6</title>
+<meta name="description" content="A free maths game in the browser for children aged 3 to 6: count, share, compare and measure in everyday situations together with Piko the owl and friends. No points, no ads, no account. Works offline; data stays on the device.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/piko.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/piko-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PikoPlay">
+<meta property="og:title" content="PikoPlay – maths with friends for children aged 3 to 6">
+<meta property="og:description" content="Count, share, compare and measure in everyday situations. No points, no ads, no account. Works offline.">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-<!-- The pond preview (docs/stage.md). The frame with start page and parents' area replaces it in step 4. -->
-<noscript>PikoPlay needs JavaScript.</noscript>
-<div id="app"><div id="stage"></div></div>
-<script type="module" src="src/preview.js"></script>
+<body class="site">
+<header class="top"><a class="brand" href="./"><img src="icons/piko.svg" alt="" width="36" height="36">PikoPlay</a>
+<nav><a href="parents.html">Parents</a><a href="install.html">Install</a><a href="play.html" class="play">Play</a></nav></header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <h1>Maths with friends, for children aged 3 to 6</h1>
+    <p>Your child walks through a small world as its own character, together with Piko the owl and other friends. Feeding the ducks, sharing a picnic, building a bridge: maths is simply what the situation needs.</p>
+    <div class="cta"><a class="primary" href="play.html">Start playing</a><button class="secondary" data-install hidden>Install the app</button><a class="secondary" href="install.html">How to install</a></div>
+    <p class="note">Free. No ads, no account. Works offline once opened.</p>
+  </div>
+  <div class="hero-pic" id="friends" aria-label="Piko and friends"></div>
+</section>
+
+<section class="features">
+  <article><h2>Nothing to read</h2><p>Everything is spoken. The pictures explain the situation; a gentle glow and a pointing hand show what to tap.</p></article>
+  <article><h2>No points, no pressure</h2><p>No stars, no streaks, no praise as a verdict. Doing nothing is never a mistake, and your child can go home at any time.</p></article>
+  <article><h2>Everyone takes turns</h2><p>Piko is a friend, not a teacher. The friends bring things, ask, make mistakes and check, in turns. Your child's character asks questions too.</p></article>
+  <article><h2>Grows with your child</h2><p>The game keeps track of what your child understands from different sides and chooses what comes next. Children who are further along get first-grade content.</p></article>
+</section>
+
+<section class="band">
+  <h2>Pick a friend</h2>
+  <p>Every child plays as their own character: Smiley or one of the animals.</p>
+  <ul class="cast" id="cast"></ul>
+</section>
+
+<section>
+  <h2>Places to play</h2>
+  <p>PikoPlay grows place by place. New places appear here as soon as they are ready.</p>
+  <ul class="places" id="places"></ul>
+</section>
+
+<section class="parents-band">
+  <h2>For parents</h2>
+  <ul>
+    <li>Up to six children per device, each with their own character and play time.</li>
+    <li>When the play time is over, the friends get tired and say goodbye until tomorrow.</li>
+    <li>See in plain words what your child is practising, with ideas for everyday life.</li>
+    <li>Everything stays on this device. Download a backup file whenever you like.</li>
+  </ul>
+  <a class="primary" href="parents.html">Open the parents' area</a>
+</section>
+</main>
+
+<footer><p>PikoPlay is open source. <a href="https://github.com/ahaluma/pikoplay">Source code</a> · <a href="install.html">Install</a> · <a href="parents.html">Parents</a></p></footer>
+<script type="module" src="src/frame/landing.js"></script>
 </body>
 </html>
