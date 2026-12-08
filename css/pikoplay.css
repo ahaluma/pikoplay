@@ -1,0 +1,57 @@
+/* PikoPlay: the stage fills the screen; answers sit in a bar at the bottom. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #e9f7ff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2b1a10; }
+#app { height: 100%; }
+.stage { position: relative; height: 100%; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.scene { width: 100%; height: 100%; display: block; }
+
+.bubble { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); max-width: min(92vw, 900px); display: flex; align-items: center; gap: 12px;
+  background: #fffdf8; border-radius: 22px; padding: 10px 20px 10px 10px; box-shadow: 0 4px 16px #0002; font-size: clamp(18px, 2.6vw, 30px); line-height: 1.25; }
+.bubble .who { width: 56px; height: 56px; flex: none; }
+
+.answers { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 18px; pointer-events: none; }
+.answers .card { pointer-events: auto; min-width: 110px; min-height: 96px; padding: 8px 16px; border: 4px solid #2f7f78; border-radius: 20px; background: #fffdf8;
+  font: inherit; font-size: 48px; font-weight: 700; color: #2b1a10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: 0 5px 0 #2f7f78; cursor: pointer; animation: pop .25s ease-out; }
+.answers .card:active { transform: translateY(4px); box-shadow: 0 1px 0 #2f7f78; }
+.answers .card .word { font-size: 34px; }
+.answers .card .dots { width: 96px; }
+.answers .card.done { border-color: #5fae3a; box-shadow: 0 5px 0 #3f7f25; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+
+.thing { transform-box: view-box; }
+.thing.can-tap { cursor: pointer; }
+.thing.can-tap .pic { animation: wiggle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wiggle { 50% { transform: rotate(-3deg) scale(1.04); } }
+.layer-rings .flash { fill: none; stroke: #ffd23f; stroke-width: 6; animation: flash .7s ease-out forwards; }
+@keyframes flash { from { opacity: 1; } to { opacity: 0; stroke-width: 14; } }
+.layer-rings .mark { fill: none; stroke: #5fae3a; stroke-width: 5; pointer-events: none; }
+.layer-rings .area { fill: #ffffff22; stroke: #fff; stroke-width: 6; stroke-dasharray: 18 12; cursor: pointer; animation: area 1.6s ease-in-out infinite; }
+@keyframes area { 50% { fill: #ffffff55; } }
+
+.breathe { animation: breathe 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes breathe { 50% { transform: scaleY(1.025); } }
+.lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: blink 5s infinite; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(0); } 97% { transform: scaleY(1); } }
+.head { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s; }
+.nods .head { animation: nod .25s ease-in-out 4 alternate; }
+@keyframes nod { to { transform: rotate(6deg) translateY(4px); } }
+.thinks .head { transform: rotate(-9deg); }
+.mouth { transform-box: fill-box; transform-origin: 50% 0; }
+.speaking .mouth { animation: talk .22s ease-in-out infinite alternate; }
+@keyframes talk { to { transform: scaleY(1.55) translateY(1px); } }
+
+/* Start screen */
+.start { max-width: 860px; margin: 0 auto; padding: 24px; text-align: center; }
+.start h1 { font-size: 44px; margin: 8px 0 4px; }
+.start p { font-size: 20px; margin: 6px 0 16px; }
+.start .choices { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 20px; }
+.start button { font: inherit; font-size: 20px; border: 3px solid #c9dfe9; background: #fff; border-radius: 18px; padding: 8px 14px; cursor: pointer; }
+.start button[aria-pressed="true"] { border-color: #2f7f78; background: #cdeee6; }
+.start .pick svg { width: 84px; height: 84px; display: block; margin: 0 auto 4px; }
+.start .go { font-size: 28px; padding: 14px 40px; background: #5fae3a; color: #fff; border-color: #3f7f25; }
+.start .small { font-size: 15px; color: #5a6b73; }
+.again { position: absolute; inset: auto 0 30px 0; display: flex; justify-content: center; gap: 16px; }
+.again button { font: inherit; font-size: 26px; padding: 12px 30px; border-radius: 18px; border: 3px solid #3f7f25; background: #5fae3a; color: #fff; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { .breathe, .lid, .can-tap .pic, .layer-rings .area { animation: none; } }

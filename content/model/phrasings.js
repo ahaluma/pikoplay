@@ -64,9 +64,9 @@ export default {
   },
   'N5:check': {
     little: ['{who} gives {figure} {n} {things}. Is that right?', '{who} says: {n} {things}. Is that right?'],
-    middle: ['{who} gave {figure} {n} {things}. Is that right?', '{who} says {figure} now has {n} {things}. Is that right?'],
-    big: ['{who} gave {figure} some {things} and says: that makes {n}. Is that right?', '{who} thinks {figure} has {n} {things} now. Is that right?'],
-    school: ['{who} put down {things} for {figure} and says: exactly {n}. Is that right?', '{who} claims {figure} now has exactly {n} {things}. Is that right?'],
+    middle: ['{who} gave {figure} {n} {things}. Is that right?', '{who} says there are {n} {things} for {figure}. Is that right?'],
+    big: ['{who} gave {figure} some {things} and says: that makes {n}. Is that right?', '{who} thinks there are {n} {things} for {figure} now. Is that right?'],
+    school: ['{who} put down {things} for {figure} and says: exactly {n}. Is that right?', '{who} claims there are exactly {n} {things} for {figure}. Is that right?'],
   },
   // N6 find how many
   'N6:recognize': {

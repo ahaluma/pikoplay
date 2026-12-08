@@ -8,6 +8,16 @@ PikoPlay is the clean rebuild of *Eulentour Vorschule* (`ahaluma/eulentour-vs`).
 
 The project language is English.
 
+## Play
+
+Serve the folder with any static web server and open it in a browser, for example:
+
+```sh
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+For now there is only the pond, in English. `?speed=0.2` plays five times faster, `?mute` turns the voices off.
+
 ## Check and test
 
 Needs Node.js 22, no packages.
@@ -23,6 +33,10 @@ node tools/simulate.mjs   # simulated children play through the controller
 ```
 content/model/   the data model: skills, questions, phrasings, stations, activities, state models, memory, anchors
 src/core/        the controller, the rotating cast, state trees, the anchor probe; pure, no DOM
+src/play/        plays one visit: walks the state model, asks the controller's questions; no DOM
+src/stage/       the stage in the browser, the characters, voices
+src/stations/    one folder per station: its pictures and the script for each activity
+src/app.js       start screen and visits (the real frame comes later)
 tools/           model check and simulation
 test/            node --test
 docs/            concept, data model, controller
@@ -35,4 +49,5 @@ docs/            concept, data model, controller
 | [Concept](docs/concept.md) | what PikoPlay is, what stays, what changes, the road to Version 1 |
 | [Data model](docs/model.md) | skills, questions, phrasings, stations, activities, state models, memory, anchors |
 | [Controller](docs/controller.md) | how the next activity, setup, question and phrasing are chosen; the rotating cast |
+| [Stations](docs/stations.md) | how a visit is played, the stage, and how to build a station |
 | [Contributing](CONTRIBUTING.md) | rules for working on the code |
