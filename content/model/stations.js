@@ -17,6 +17,21 @@ const guests = (from, to) => ({ id: 'guests', what: 'guests who come along', fro
 
 export default [
   {
+    // Where the day begins (docs/concept.md, the road to Version 1, step 5). The friends meet at the signpost,
+    // see who comes along, and somebody passing by asks the way.
+    id: 'crossroads', name: 'Crossroads', kind: 'crossroads',
+    wish: ['Let us meet at the signpost.', 'Good morning! I will wait at the signpost.'],
+    limit: { questions: 2 },
+    setup: {
+      id: 'crossroads', name: 'Bench and signpost',
+      knobs: [
+        range([3, 5]),
+        guests(0, 1),
+      ],
+      activities: ['who-comes-along'],
+    },
+  },
+  {
     id: 'pond', name: 'Pond', kind: 'place',
     wish: ['I would like to go to the pond. The ducks are waiting.', 'Let us go to the pond. I brought bread.'],
     limit: { questions: 3 },

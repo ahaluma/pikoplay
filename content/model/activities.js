@@ -66,4 +66,42 @@ export default [
         questions: [...ranged('N16:apply'), ...ranged('N17:apply'), ...ranged('N16:check'), ...ranged('N17:check')], layout: 'spread', arriving: true },
     ],
   },
+  {
+    // The morning at the signpost (Eulentour K1 "Wer kommt mit?"), kept simple: how many we are, one more when
+    // somebody passing by joins us, one fewer when they go on, and (from five) which way is left or right.
+    // Everybody present is counted: the player's character, Piko and the guest, two to four in all.
+    id: 'who-comes-along',
+    name: 'Who comes along?',
+    station: 'crossroads',
+    setting: 'who-comes-along',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5],
+    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody is already waiting on the bench.'],
+    orders: [
+      // We count ourselves first. Somebody passes by, asks the way and goes on the way the signpost shows:
+      // they come before they ask, and they leave after. Somebody counting us fits before they come or while
+      // they are with us.
+      ['who-comes-along.how-many', 'who-comes-along.arrives', 'who-comes-along.miscount', 'who-comes-along.way', 'who-comes-along.leaves'],
+      ['who-comes-along.how-many', 'who-comes-along.miscount', 'who-comes-along.arrives', 'who-comes-along.way', 'who-comes-along.leaves'],
+    ],
+    parents: {
+      why: 'When friends meet, your child counts who is there, and sees that one more or one fewer changes the number.',
+      tip: 'When you set off together, ask: How many are we today? And how many when somebody joins us?',
+    },
+    open: [{ id: 'who-comes-along.wave', what: 'The friends greet whoever comes by and wave goodbye.' }],
+    end: 'setting off',
+    events: [
+      { id: 'who-comes-along.how-many', what: 'How many are we today?',
+        questions: ranged('N6:recognize', [3]), layout: 'row', required: true },
+      { id: 'who-comes-along.arrives', what: 'Somebody passing by joins us. How many are we now?',
+        questions: [...ranged('N9-more:recognize', [3, 5]), ...ranged('N16:apply', [3, 5])], layout: 'row', required: true, arriving: true },
+      { id: 'who-comes-along.miscount', what: 'Somebody counts us and may forget themselves. Is that right?',
+        questions: ranged('N4:check', [3, 5]), layout: 'row' },
+      { id: 'who-comes-along.way', what: 'The one passing by asks the way. The signpost shows the side; which way is it?',
+        questions: ['S3:apply'], layout: 'row' },
+      { id: 'who-comes-along.leaves', what: 'The one passing by goes on. How many will we be then, and how many are we now?',
+        questions: [...ranged('N17:predict', [3]), ...ranged('N17:apply', [3]), ...ranged('N9-fewer:recognize', [3])], layout: 'row', required: true, arriving: true },
+    ],
+  },
 ];

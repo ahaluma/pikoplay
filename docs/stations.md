@@ -55,6 +55,10 @@ A question spec says what the child does and what fits:
 
 **Who says what.** The player's character only asks, or says "Let's check." to an answer somebody else gave (`content/lang/talk.js`); anything else it says comes from the child's own interaction ([concept](concept.md)). So `ctx.friend()` and `ctx.anyone()` never pick it: showing and counting are done by the other friends. Bringing is different: `ctx.brings(item)` rotates through everybody present, the player's character too (`whoBrings` in `src/core/cast.js`, remembered in the memory entry `brought`). When the player's character brought something, a friend says so and it only asks.
 
+**Somebody passing by.** `ctx.join(role, character)` brings a character into the scene for a while (the crossroads' visitor, on the backdrop's `visitor` seat); they talk, show and count like the other friends and are counted. `ctx.leave(role)` lets them go. `src/stations/story.js` has the helpers for story lines (lines by age group, conversations with slots, number cards) that new stations share.
+
+**Before a station is built** its plan is agreed: skills, every question with an English and a German example, its levels, and what is removed or new compared with Eulentour ([station plans](station-plans.md)).
+
 **Languages.** Everything a script says comes from its `lines.js`, one table per language with the same keys ([languages](languages.md)). The German lines come from Eulentour wherever it has them. A new station brings its lines in English and German.
 
 The tests (`test/visit.test.mjs`) play many visits with a fake stage and check that every event has a scene, every question type is staged or explained, the limit holds, answers are recorded, and the talk is shared fairly.
@@ -71,4 +75,5 @@ Scripts draw in their own frame of 1600 × 900 script units and only use the met
 
 | Station | Activity | Events staged |
 | --- | --- | --- |
+| Crossroads | Who comes along? | all 5, kept simple (agreed 8 December 2026, [station plans](station-plans.md)): how many we are; somebody passing by joins (one more, add to); somebody counts us and may forget themselves (count each once); which way is left or right (the friends turn round to look the child's way); the visitor goes on (how many will we be, how many are left, one fewer). Everybody present is counted, two to four. The day begins here: the frame plans the crossroads first each day (`stationsNow` in `src/stations/index.js`) |
 | Pond | Feeding the ducks | all 4, kept simple (decided 8 December 2026): how many ducks (and counting each once); bread (how many pieces do we need, the child puts it out, feeds the ducks and fetches more from the bag); diving (how many dived, how many are under the water, how many in all, more on top or under, claims); ducks landing or flying away (from five; left out for younger children). The order follows the story: diving only after the feeding, flying away only when fed. Ages 3 and 4 only get "how many dived" of the diving questions |

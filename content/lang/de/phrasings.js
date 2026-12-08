@@ -231,4 +231,36 @@ export default {
     big: ['{who} hat nur einen Moment hingeschaut und sagt: {n}. Stimmt das?', '{who} ist sicher, es waren {n}. Stimmt das?'],
     school: ['{who} hat sie nur kurz gesehen und sagt: {n}. Stimmt das?', '{who} behauptet, es waren genau {n}. Stimmt das?'],
   },
+  // Zuerst an der Kreuzung gefragt (who-comes-along). Eulentour inhalt/modell/formulierungen: Z4·Pr,
+  // Z9-mehr·Er, Z9-weniger·Er, Z17·Vo, R3·An; die Kreuzung hat ihre eigene Fassung.
+  'N4:check': {
+    little: ['{who} zählt. Jedes einmal?', '{who} hat gezählt. Jedes einmal?'],
+    middle: ['{who} zählt. Hat {who} jedes einmal gezählt?', 'Schau, wie {who} zählt. Hat {who} jedes einmal gezählt?'],
+    big: ['Schau genau, wie {who} zählt. Hat {who} jedes einmal gezählt?', '{who} zeigt beim Zählen auf sie. Hat {who} jedes einmal gezählt?'],
+    school: ['Schau {who} beim Zählen genau zu. Hat {who} jedes genau einmal gezählt?', '{who} zählt und zeigt dabei auf sie. Hat {who} jedes genau einmal gezählt?'],
+  },
+  'N9-more:recognize': {
+    little: ['{n} {things}. Einer kommt dazu. Wie viele jetzt?', 'Noch einer dazu. Wie viele sind es jetzt?'],
+    middle: ['{n} {things}. Einer kommt dazu. Wie viele sind es jetzt?', 'Hier sind {n} {things}, einer kommt dazu. Wie viele sind es jetzt?'],
+    big: ['Hier sind {n} {things}, und einer kommt dazu. Wie viele sind es jetzt?', 'Zu den {n} {things} kommt einer dazu. Wie viele sind es jetzt?'],
+    school: ['Es waren {n} {things}. Dann kam einer dazu. Wie viele sind es jetzt?', 'Zu {n} {things} kommt einer dazu. Wie viele sind es jetzt?'],
+  },
+  'N9-fewer:recognize': {
+    little: ['{n} {things}. Einer geht weg. Wie viele jetzt?', 'Einer ist weg. Wie viele sind es jetzt?'],
+    middle: ['{n} {things}. Einer geht weg. Wie viele sind es jetzt?', 'Hier sind {n} {things}, einer geht weg. Wie viele sind es jetzt?'],
+    big: ['Hier sind {n} {things}, und einer geht weg. Wie viele sind es jetzt?', 'Von den {n} {things} geht einer weg. Wie viele sind es jetzt?'],
+    school: ['Es waren {n} {things}. Dann ging einer weg. Wie viele sind es jetzt?', 'Von {n} {things} geht einer weg. Wie viele sind es jetzt?'],
+  },
+  'N17:predict': {
+    little: ['{n} {things}. {k} gehen gleich. Wie viele übrig?', 'Gleich gehen {k}. Wie viele sind dann übrig?'],
+    middle: ['Es sind {n} {things}. Gleich gehen {k} weg. Wie viele sind dann übrig?', '{n} {things} sind da, und {k} gehen gleich. Wie viele sind dann übrig?'],
+    big: ['Es sind {n} {things}, und gleich gehen {k} weg. Wie viele sind dann übrig?', 'Bevor sie gehen: {n} {things}, und {k} gehen weg. Wie viele sind dann übrig?'],
+    school: ['Es sind {n} {things}. Gleich gehen {k} davon weg. Wie viele sind dann übrig?', 'Ohne nachzuschauen: {n} {things}, und {k} gehen gleich. Wie viele sind dann übrig?'],
+  },
+  'S3:apply': {
+    little: ['Wo ist {place}?', 'Welcher Weg führt nach {place}?'],
+    middle: ['Hier teilt sich der Weg. Wo ist {place}?', 'Der Weg teilt sich. Welcher Weg führt nach {place}?'],
+    big: ['Hier teilt sich der Weg. Wo ist {place}, wenn wir weitergehen?', 'Der Weg teilt sich hier in zwei. Wo ist {place}?'],
+    school: ['Hier teilt sich der Weg. In Laufrichtung gesehen: Wo ist {place}?', 'Der Weg teilt sich hier in zwei. Welcher Weg führt nach {place}?'],
+  },
 };

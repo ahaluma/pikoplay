@@ -11,7 +11,7 @@ import { stationName } from './model-text.js';
 
 // The places of Version 1 (docs/concept.md, the road to Version 1), in the order they come. Their names
 // are in content/lang/ui.js (place.<id> and place.<id>.what).
-export const ROADMAP = ['pond', 'picnic', 'brook', 'playground', 'home', 'treehouse'];
+export const ROADMAP = ['crossroads', 'pond', 'picnic', 'brook', 'playground', 'home', 'treehouse'];
 
 translatePage();
 

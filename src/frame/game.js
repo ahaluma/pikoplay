@@ -12,7 +12,7 @@ import { ageGroup } from '../core/age-group.js';
 import { Speaker } from '../stage/speech.js';
 import { nextButton } from '../stage/things.js';
 import { DRAWING } from '../stage/figures.js';
-import { STATION_IDS, loadStation } from '../stations/index.js';
+import { STATION_IDS, loadStation, stationsNow } from '../stations/index.js';
 import { load, update } from './storage.js';
 import { childById, timeLeft, addPlayTime, today } from './children.js';
 import { face } from './faces.js';
@@ -87,7 +87,7 @@ async function visit(id) {
   const day = today();
   const memory = { ...child.memory, today: child.memory.day === day ? child.memory.today ?? [] : [], day };
   const now = Date.now();
-  const p = plan(model, childOf(child.state), { stations: STATION_IDS, memory, now });
+  const p = plan(model, childOf(child.state), { stations: stationsNow(memory), memory, now });
   const root = gameScreen();
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);
