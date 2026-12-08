@@ -420,4 +420,29 @@ export default {
     big: ['{who} points at a part and says: this comes again and again. Is that right?', '{who} is sure that part repeats. Is that right?'],
     school: ['{who} claims the row is made of that part again and again. Is that right?', '{who} says that part keeps coming again. Is that right?'],
   },
+  // The floor of the bridge: M1 compare length, M5 measure with units, N18 count on, N11 ordinal numbers.
+  'M1:predict': {
+    little: ['Which one is long enough?', 'Which one reaches across?'],
+    middle: ['Which one is long enough to reach across?', 'Look at both. Which one reaches across?'],
+    big: ['Look at both closely. Which one reaches all the way across?', 'Which of the two is long enough to reach across?'],
+    school: ['Before we try: which of the two reaches all the way across?', 'Compare both. Which one is long enough to reach across?'],
+  },
+  'M5:predict': {
+    little: ['How many fit in?', 'How many will fit?'],
+    middle: ['One is this wide. How many fit in?', 'How many will fit into the gap?'],
+    big: ['One is this wide. How many will fit into the gap?', 'Before we lay them: how many will fit in?'],
+    school: ['One of them is this wide. How many will fit into the gap?', 'Think before we lay them. How many will fit in?'],
+  },
+  'N18:predict': {
+    little: ['{n} are there. {k} come. How many?', 'Already {n}. Then {k}. How many?'],
+    middle: ['{n} are there already. {k} come. How many then?', 'There are {n}, and {k} come. How many then?'],
+    big: ['{n} are there already, and {k} come. How many then?', 'Count on from {n}: {k} come. How many then?'],
+    school: ['There are {n} already. Count on: {k} come. How many then?', 'Start at {n} and count on {k}. How many is that?'],
+  },
+  'N11:apply': {
+    little: ['Go to {place}, please.', 'Can you go to {place}?'],
+    middle: ['Can you go and stand on {place}?', 'Where is {place}? Can you go there?'],
+    big: ['Count from the start. Can you go to {place}?', 'Can you find {place} and go there?'],
+    school: ['Counting from the start, can you go and stand on {place}?', 'Find {place}, counted from the start, and go there.'],
+  },
 };

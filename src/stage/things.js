@@ -129,6 +129,7 @@ const bridgeBox = (open) => {
     : `<rect x="${-b - 4}" y="${-h - 12}" width="${2 * b + 8}" height="16" rx="6" fill="#8a6248" stroke="#5f3f25" stroke-width="4"/>`;
   return `<ellipse cx="0" cy="3" rx="${b + 8}" ry="9" fill="#0002"/>${lid}<rect x="${-b}" y="${-h}" width="${2 * b}" height="${h}" rx="6" fill="#a9743c" stroke="#5f3f25" stroke-width="4"/><path d="M${-b + 30} ${-h} V0 M${b - 30} ${-h} V0" stroke="#5f3f25" stroke-width="4" opacity=".6"/><rect x="-14" y="${-h + 8}" width="28" height="14" rx="4" fill="#e9c58f" stroke="#5f3f25" stroke-width="3"/>`;
 };
+const plank = (b, h) => `<rect x="${-b / 2}" y="${-h / 2}" width="${b}" height="${h}" rx="4" fill="#c9955c" stroke="#8a6248" stroke-width="3"/><path d="M${-b / 4} ${-h / 2 + 6} V${h / 2 - 8} M${b / 5} ${-h / 2 + 8} V${h / 2 - 5}" stroke="#a9743c" stroke-width="2" opacity=".7"/>`;
 Object.assign(PICTURE, {
   slat: (i = 0) => slat(i),
   // Small, on the plan and on the cloths.
@@ -148,6 +149,11 @@ Object.assign(PICTURE, {
     const cs = String(i).split('').map((d) => Number(d) - 1), w = cs.length * 26 + 14;
     return `<rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="10" fill="#fffaf0" stroke="#e7d6b8" stroke-width="3"/>${cs.map((c, k) => `<g transform="translate(${(k - (cs.length - 1) / 2) * 26} 0) scale(.5)">${slat(c)}</g>`).join('')}`;
   },
+  // A board of the bridge floor lies across both beams (Eulentour bohle); the short one does not reach.
+  board: () => plank(54, 56),
+  'board-short': () => plank(54, 26),
+  // Where a board is missing one sees the water under the bridge.
+  'deck-hole': () => '<rect x="-30" y="-27" width="60" height="54" fill="#8fcbe6"/><path d="M-18 -8 h14 M2 10 h16" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round"/>',
   // A mark above what the child tapped.
   mark: () => '<path d="M0 12 L-12 -8 H12Z" fill="#ffd23f" stroke="#2b1a10" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>',
 });
@@ -170,7 +176,7 @@ export const THING_SIZE = {
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
   napkin: [30, 30], crumpled: [26, 26], bin: [34, 40], blanket: [740, 140],
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
-  slat: [26, 50], 'slat-small': [22, 28], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36],
+  slat: [26, 50], 'slat-small': [22, 28], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

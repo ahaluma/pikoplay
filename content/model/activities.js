@@ -219,5 +219,39 @@ export default [
         questions: ['N11:recognize'], layout: 'row' },
     ],
   },
+  {
+    // Mending the floor at the brook (Eulentour W1, the floor; docs/station-plans.md, the brook). The flood took
+    // boards out of the floor. Which board reaches across both beams? How many boards fit into the hole? Up to the
+    // hole there are some already: how many with the new ones? Then everybody walks across, board by board.
+    id: 'mend-floor',
+    name: 'Mending the floor',
+    station: 'brook',
+    setting: 'mend-floor',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5],
+    occasions: ['The flood broke the bridge. Let us mend it.', 'There is a hole in the bridge. We can fix it.'],
+    orders: [
+      ['mend-floor.board', 'mend-floor.measure', 'mend-floor.count-on', 'mend-floor.cross'],
+    ],
+    parents: {
+      why: 'Measuring starts with the question: how many of these fit? And a board only holds if it is long enough.',
+      tip: 'Measure the table with spoons or a room with steps: how many fit? Guess first, then try.',
+    },
+    open: [
+      { id: 'mend-floor.lay', what: 'The child lays the boards into the hole.' },
+    ],
+    end: 'mended and across',
+    events: [
+      { id: 'mend-floor.board', what: 'A long and a short board. Which one reaches across both beams? The chosen one is tried.',
+        questions: ['M1:predict'], layout: 'side-by-side' },
+      { id: 'mend-floor.measure', what: 'One board is this wide. How many fit into the hole? As many go in as the child says.',
+        questions: ['M5:predict'], layout: 'row', required: true },
+      { id: 'mend-floor.count-on', what: 'Up to the hole there are some boards already. With the new ones, how many?',
+        questions: ['N18:predict'], layout: 'row' },
+      { id: 'mend-floor.cross', what: 'On the mended bridge: a friend stands on one board. Can you go to the fourth?',
+        questions: ['N11:apply'], layout: 'row' },
+    ],
+  },
 ];
 

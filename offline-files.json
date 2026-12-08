@@ -87,6 +87,7 @@
  "src/stations/brook/lines.js",
  "src/stations/brook/lines/de.js",
  "src/stations/brook/lines/en.js",
+ "src/stations/brook/mend-floor.js",
  "src/stations/brook/mend-railing.js",
  "src/stations/brook/phrasings.js",
  "src/stations/brook/phrasings/de.js",
