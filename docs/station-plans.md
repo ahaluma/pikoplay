@@ -326,3 +326,155 @@ activity, so the controller alternates between the two and one part is broken pe
   there; then somebody counts from the first board if it was another one.
 - The hole is two or three boards wide, up to five later (the knob `hole`).
 
+
+## Playground: slide, ice-cream van, frog pond, seesaw and sandpit (plan, waiting for a yes)
+
+From Eulentour S1 to S4 (`js/stationen/spielplatz/`). Four activities, one per visit (the controller chooses,
+as at the picnic), at most 3 questions per visit. The playground is reached by the playground sign, over the
+brook: when the bridge is broken, the visit is the brook; otherwise the friends cross and play at the
+playground, and at the end they go back over the bridge. Children of the playground are side characters:
+animals that are neither the player's character nor the guest, others each time.
+
+Built in this order, each in its own small pull requests: slide, ice-cream van, frog pond, seesaw and
+sandpit. The German comes from Eulentour's `js/stationen/spielplatz/saetze.js` (r.*, e.*, f.*, w.*); new
+sentences are written in German.
+
+### Slide: queueing up (S1)
+
+**Story.** "Look, there is the slide. Some are waiting already." Two to four playground children stand in line
+at the ladder. The friends join at the back; somebody makes room, children come and go, the line moves up.
+Then everybody slides, the player's character too.
+
+**Skills:** N11 ordinal numbers, S2 in front of, behind, between, N7 amount stays the same, N16 add to, N17
+take away.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Arriving | N11 ordinal numbers (recognize) | Who is at the front of the line? | Wer steht vorne in der Reihe? | first to fifth |
+| Joining | N11 ordinal numbers (check) | *"I am in the third place."* Is that right? | *„Ich stehe an dritter Stelle."* Stimmt das? | first to fifth |
+| Somebody makes room | N11 ordinal numbers (do) | Here is room. Can you stand in the third place? | Komm, hier ist Platz. Stellst du dich an die dritte Stelle? | first to fifth |
+| Somebody makes room | S2 in front of, between (do) | Can you stand between the fox and the hedgehog? | Stellst du dich zwischen den Fuchs und den Igel? | in front of, then between |
+| Waiting | S2 in front of, behind (recognize) | Who is standing in front of you? | Wer steht vor dir? | in front of, behind |
+| Waiting | S2 in front of, behind (check) | *"The fox is behind you."* Is that right? | *„Der Fuchs steht hinter dir."* Stimmt das? | in front of, behind |
+| Moving closer | N7 amount stays the same (recognize) | We all move closer together. Are there still as many? | Jetzt stehen wir enger. Sind es noch gleich viele? | 3, 5 |
+| Children come | N16 add to (apply) | Three are waiting. Two more come. How many are waiting now? | Drei warten. Zwei kommen dazu. Wie viele warten jetzt? | 3, 5 |
+| Children go home | N17 take away (apply) | Four were waiting, two go home. How many are still waiting? | Zwei gehen nach Hause. Wie viele warten noch? | 3, 5 |
+| The line moved up | N11 ordinal numbers (recognize) | Which place are you in now? | An welcher Stelle stehst du jetzt? | first to fifth |
+
+Every answer counts: the child taps a place, and the child's character goes there. If it is not the third
+place, somebody counts from the ladder ("first, second, third") and the child's character moves on one. A
+wrong count plays out: somebody counts the waiting children aloud, tapping along.
+
+### Ice-cream van (S2)
+
+**Story.** "It is so hot today." The ice-cream van comes; the bear sells (if the bear is the player's character
+or the guest, the hedgehog, otherwise the fox). The friends queue up. At the front the seller says: "My chain
+is broken. Whoever mends it gets ice cream." Piko: "We'll do it. We'll mend it together." After the chain,
+everybody picks a flavour, the scoops are shared, and the friends eat on the bench.
+
+**Skills:** N11 ordinal numbers, N6 find how many, P3 continue a pattern, P5 longer patterns, P4 gaps and
+mistakes, N8 the same number, N12 share fairly, N19 difference.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| In the queue | N11 ordinal numbers (recognize) | Who is the last in the queue? | Wer ist der Letzte in der Schlange? | first to fifth |
+| In the queue | N6 find how many (recognize) | How many are in front of us? | Wie viele stehen vor uns? | 3, 5 |
+| The chain, short | P3 continue a pattern (predict) | Which ring comes next? | Welcher Ring kommt als nächster? | red, blue, red, blue |
+| The chain, long | P5 longer patterns (predict) | Which ring comes next? | Welcher Ring kommt als nächster? | AAB, ABB, ABC |
+| A ring is missing | P4 gaps and mistakes (do) | One ring is missing. Can you put the right one into the gap? | In meiner Kette fehlt ein Ring. Legst du den passenden in die Lücke? | AB, then longer |
+| The seller mended it | P4 gaps and mistakes (recognize) | Something is wrong in the chain. Which ring is swapped? | In der Kette stimmt etwas nicht. Welcher Ring ist vertauscht? | AB, then longer |
+| Cones | N8 the same number (recognize) | Are there enough cones for everybody? | Reichen die Waffeln für alle? | 3 |
+| Scoops | N12 share fairly (do) | I have six scoops left. Can you give everybody the same? | Ich habe noch sechs Kugeln übrig. Gibst du jedem gleich viele? | 2 or 3 each |
+| Scoops | N12 share fairly (apply) | Six scoops for three. How many does each get? | Sechs Kugeln für drei. Wie viele bekommt jeder? | 2 or 3 each |
+| On the bench | N19 difference (recognize) | How many more scoops do you have than the fox? | Wie viele Kugeln hast du mehr als der Fuchs? | 3, from age 6 |
+
+Every answer counts: the ring the child picks or drags is hung in; then the seller says the pattern ring by ring
+and swaps it if needed. The ice cream is a gift either way: we mended it together. If the child says the cones
+are enough and one is missing, one friend has none, and the seller gets one more. Scoops the child shares stay
+where they are until somebody notices one cone has more and passes one over.
+
+### Frog pond (S3)
+
+**Story.** "Do you hear that? Somebody is croaking." A very small frog, Pip, sits on a lily pad and cannot find
+home. On every lily pad there is a number. Pip lives on the biggest one, where his mum waits, but he does not
+know the numbers yet. The friends help him hop there, and flies land on the pads on the way. At home Pip and
+his mum dive into the water: "Three, two, one! Splash!"
+
+**Small numbers.** For younger children the pads go from 0 to 5 and home is the five; from 0 to 10 later,
+home is the ten.
+
+**Skills:** N20 numerals, N10 number track, N3 number word sequence, N16 add to, N17 take away, N15 missing
+part.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Pip is lost | N20 numerals (do) | Where is the lily pad with the four? | Wo ist die Seerose mit der Vier? | 0 to 5, 0 to 10 |
+| A fly lures him | N20 numerals (recognize) | Which lily pad is Pip on now? | Auf welcher Seerose sitzt Pip jetzt? | 0 to 5, 0 to 10 |
+| One pad at a time | N10 number track (predict) | Pip hops one pad further. Where does he hop now? | Pip hüpft immer ein Blatt weiter. Wohin hüpft er jetzt? | 0 to 5, 0 to 10 |
+| A friend counts along | N3 number word sequence (check) | *The bear counts and skips a number.* Did the bear count right? | Hat der Bär richtig gezählt? | 5, 10 |
+| Flies at the front | N10 number track (do) | Pip wants to go forward. Where is a number bigger than three? | Wo ist eine Zahl, die größer ist als drei? | 0 to 5, 0 to 10 |
+| A leaf blows onto the pond | N10 number track (recognize) | Which number is under the leaf? | Welche Zahl ist unter dem Blatt? | 0 to 5, 0 to 10 |
+| Hopping forward | N16 add to (predict) | "Pip, hop two pads forward!" Where will he land? | „Pip, hüpf zwei Blätter nach vorne!" Wo landet Pip? | 5, 10 |
+| Hopping back | N17 take away (predict) | "Pip, hop two pads back!" Where will he land? | „Pip, hüpf zwei Blätter zurück!" Wo landet Pip? | 5, 10 |
+| The fly | N15 missing part (recognize) | The fly sits on the six. How many hops does Pip need to the fly? | Die Fliege sitzt auf der Sechs. Wie viele Sprünge braucht Pip bis zur Fliege? | 5, 10 |
+| Pip is tired | N15 missing part (apply) | How many hops are still missing to get home? | Wie viele Sprünge fehlen Pip noch bis nach Hause? | 5, 10 |
+
+Every answer counts: Pip hops where the child says or taps, and lands there. Somebody reads the pad ("This is
+the five.") and Pip hops on to the right one; a number of hops is hopped, with a friend counting the hops, so
+it shows whether he reached the fly. There are no plus or minus signs: "two pads forward".
+
+### Seesaw and sandpit (S4)
+
+**Story.** "The seesaw is free." The guest and the player's character sit on it (the guest invites a
+playground child if there is no guest). One side goes down, and it does not go up and down; Piko sits on the
+light side, and now it seesaws. At the measuring stick by the big slide: "Am I big enough for the big slide?"
+In the sandpit, whoever's turn it is fetches the buckets and the mould (the player's character too: "Shall I
+get the buckets?"). Buckets and mould are see-through, so you see how high the sand is; the mould has a line
+for each part. The full mould makes sand cakes, which are shared.
+
+**Skills:** M3 compare weight, M1 compare length, M5 measure with units, N12 share fairly.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Before sitting down | M3 compare weight (predict) | Which side will go down? | Welche Seite geht hinunter? | two of clearly different weight |
+| On the seesaw | M3 compare weight (recognize) | Who is heavier? | Wer ist schwerer? | two |
+| On the seesaw | M3 compare weight (check) | *"I am heavier than you."* Is that right? | *„Ich bin schwerer als du."* Stimmt das? | two |
+| Measuring stick | M1 compare length (recognize) | Does the head reach the line? | Reicht der Kopf bis an den Strich? | clearly, then nearly |
+| Two buckets | M5 measure with units (predict) | Which bucket fills the mould faster? | Mit welchem Eimer geht es schneller? | small fills 1 part, big 2 |
+| One part is full | M5 measure with units (apply) | One bucket, one part is full. How many more times must the small bucket pour? | Ein Eimer, ein Teil ist voll. Wie oft muss der kleine Eimer noch schütten? | mould of 3 or 4 parts |
+| Small into big | M5 measure with units (recognize) | How many times does the small bucket fit into the big one? | Wie oft passt der kleine Eimer in den großen? | 2 to 4 |
+| Sand cakes | N12 share fairly (do) | Can you share out the sand cakes? | Verteilst du die Sandkuchen? | 4 or 6 cakes |
+
+Every answer counts: the bucket the child picks fills the mould, and a friend counts each pour. If the child
+says the small bucket must pour two more times, it pours twice and a part is still empty, so it pours once
+more. The seesaw tips to the heavier side whatever was said, and somebody says who sits down there. Cakes the
+child shares stay; if one has more, a friend pushes one across.
+
+### Removed compared with Eulentour
+
+- First grade extras (may come back later, as at the picnic): butterflies on the fence, what rolls down the
+  slide and the tally chart (E7, E8, E12); doubling, even and odd, groups, sharing with a remainder, paying
+  and the bubble-gum jar at the ice-cream van (E5, E6, E10, E13 to E16); the stones up to twenty by the pond
+  (E3, E4); the tower of blocks and the beetle on the stepping stones in the sandpit (E8, E9).
+- The ice-cream queue of five to nine animals: now at most three in front of us and one or two behind, so the
+  numbers stay small. Which place somebody is in is asked mostly at the slide, not twice.
+- Pip's changing names and the friends guessing the pattern: they come with the patterns step (concept: the
+  baby frog with its names). Pip keeps one name for now.
+- Piko flying onto the slide tower, up the line and onto the measuring stick: nobody has a special role
+  (concept); Piko walks and slides like the others.
+- Two or three playground parts per visit: now one activity per visit, so a visit stays short.
+
+**Kept from Eulentour:** the line at the slide with children coming and going, the ice-cream van with the
+seller and the broken chain (the ice cream as a gift for mending it), choosing a flavour, eating on the bench,
+the napkins into the bin, Pip and the lily pads with numbers, the fly, the leaf on a number, "two pads
+forward" without signs, diving home, the seesaw tipping by weight and Piko sitting on the light side, the
+measuring stick, the see-through buckets and mould with a line for each part, the sand cakes left behind.
+
+**New**
+
+- The child taps or drags: the place in the line, the ring into the chain, the scoops onto the cones, the lily
+  pad for Pip, the bucket, the sand cakes onto everybody's spot.
+- Fetching the buckets rotates, the player's character too.
+- The frog pond starts at 0 to 5 with home on the five.
+- After every answer a friend agrees, or somebody says "Let's check." and somebody else checks: counting from
+  the ladder, saying the chain ring by ring, counting Pip's hops, counting the pours.
