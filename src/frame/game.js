@@ -3,6 +3,8 @@
 // built (src/stations/index.js); the frame loads that station, lets it play one visit, and saves.
 //
 //   ?fast  everything at 3 % of the time    ?mute  captions instead of speech    ?lang=de  in that language
+//   ?run=<id>  a parent plays a thorough run (src/core/thorough.js) instead of a child: every question once,
+//              no play time, nothing counts for any child; the report is in the parents' area
 //
 // The cards are in the device's language; while a child plays, the child's own language holds
 // (docs/languages.md).
@@ -13,7 +15,8 @@ import { Speaker } from '../stage/speech.js';
 import { nextButton } from '../stage/things.js';
 import { DRAWING } from '../stage/figures.js';
 import { STATION_IDS, loadStation, stationsNow } from '../stations/index.js';
-import { load, update } from './storage.js';
+import { load, update, runById, keepRun } from './storage.js';
+import { thoroughPlan, afterVisit, openCount } from '../core/thorough.js';
 import { childById, timeLeft, addPlayTime, today } from './children.js';
 import { face } from './faces.js';
 import { enterFullscreen, KeepAwake } from './screen.js';
@@ -144,6 +147,67 @@ function notReady(child) {
   console.warn(`No playable station for ${child.name}; registered: ${STATION_IDS.join(', ')}`);
 }
 
+// ---------- A parent plays it themselves (docs/frame.md#playing-it-yourself)
+
+const reportLink = (run) => `parents.html#run/${encodeURIComponent(run.id)}`;
+
+// Before the first visit and between visits: the round arrow plays on, a small line says how many questions
+// are still open, and the report can be opened at any time.
+function runScreen(id) {
+  awake.off();
+  setLanguage(deviceLanguage());
+  const run = runById(load(), id);
+  if (!run) return home();
+  const left = openCount(run);
+  app.className = 'frame game between';
+  app.innerHTML = left
+    ? `<div class="again run"><button class="round" aria-label="${t('game.playOn')}">${nextButton()}</button>
+        <p>${t('run.open', { n: left })}</p><a class="small" href="${reportLink(run)}">${t('run.toReport')}</a></div>
+       <a class="corner home-button" href="parents.html" aria-label="${t('game.forParents')}">${HOUSE}</a>`
+    : `<div class="empty">${face('piko', { label: 'Piko' })}<p>${t('run.done')}</p><a class="big" href="${reportLink(run)}">${t('run.toReport')}</a></div>`;
+  keepAddressLanguage(app);
+  app.querySelector('.again .round')?.addEventListener('click', async () => {
+    await enterFullscreen();
+    awake.on();
+    new Speaker({ mute, tempo: speed }).wake();
+    runVisit(id);
+  });
+}
+
+async function runVisit(id) {
+  const run = runById(load(), id);
+  if (!run) return home();
+  setLanguage(deviceLanguage());
+  const p = thoroughPlan(model, run, { memory: run.memory ?? {}, now: Date.now() });
+  if (!p) return runScreen(id);
+  const root = gameScreen();
+  const station = await loadStation(p.station);
+  if (!station) return runScreen(id);
+  // The parent plays as Smiley, in the language of this device, with a fresh state: nothing is kept but the run.
+  const profile = { age: run.age, character: 'smiley', countsTo: null, sex: null, language: deviceLanguage() };
+  const memory = run.memory ?? {};
+  running = null; // no play time: going home simply leaves the visit
+  let visit = { answers: [], events: [] }, brought = memory.brought;
+  try {
+    const result = await station.play({
+      root, child: { id: run.id, name: '', state: { profile, knowledge: {}, anchors: {} }, memory }, model, plan: p, speed, mute,
+      timeLeft: () => Infinity,
+    });
+    visit = { answers: result?.state?.answers ?? [], events: result?.state?.events ?? [] };
+    brought = result?.brought ?? brought;
+  } catch (e) {
+    console.error(e);
+  }
+  update((d) => {
+    const now = runById(d, id);
+    if (!now) return d;
+    const next = afterVisit(model, now, p, visit, Date.now());
+    return keepRun(d, { ...next, memory: { ...memory, ...(brought ? { brought } : {}) } });
+  });
+  runScreen(id);
+}
+
 translatePage();
 registerOffline();
-home();
+if (params.get('run')) runScreen(params.get('run'));
+else home();

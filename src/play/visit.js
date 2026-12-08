@@ -107,6 +107,8 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // Who brought what lately (the memory entry "brought"); ctx.brings() adds to it.
     brought,
     asked: [],
+    // Every answer of the child in this visit: { question, event, text, day, value, expected, none, correct, slow }.
+    answers: [],
     facts: {},
     pick: (list) => list[Math.floor(random() * list.length)],
     // Somebody says a sentence. role: 'player' | 'piko' | 'guest'.
@@ -252,8 +254,16 @@ async function ask(ctx, scene, { q, types, day, state }) {
     const got = await stage.answer({ ...answer, asker: ctx.character(p.asks), wait: WAIT_MS });
     const ms = (stage.now?.() ?? Date.now()) - started;
     ctx.asked.push(q);
-    if (got == null) return { state, result: { mine: true, value: null, correct: false, none: true, question: q, type, spec } };
+    // What was asked and answered, for the report of a thorough run (src/core/thorough.js). Only plain values
+    // (numbers, yes or no) are kept; a tapped thing or a sharing speaks only through whether it fitted.
+    const plain = (v) => (typeof v === 'number' || typeof v === 'boolean' ? v : null);
+    const entry = { question: q, event: ctx.event, text, day, value: plain(got), expected: plain(spec.correct), none: got == null };
+    if (got == null) {
+      ctx.answers.push({ ...entry, correct: false, slow: false });
+      return { state, result: { mine: true, value: null, correct: false, none: true, question: q, type, spec } };
+    }
     const correct = spec.check ? spec.check(got) : got === spec.correct;
+    ctx.answers.push({ ...entry, correct, slow: ms > SLOW_MS });
     const next = recordAnswer(model, state, { question: q, correct, day, slow: ms > SLOW_MS });
     await react(ctx, spec, got, correct);
     return { state: next, result: { mine: true, value: got, correct, question: q, type, spec } };
@@ -307,7 +317,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
   return { state, result: { mine: false, value: spec.correct, correct: true, type, spec } };
 }
 
-// Plays the visit. Returns { state, asked, events }.
+// Plays the visit. Returns { state, asked, answers, events, talk, brought }.
 export async function playVisit({ model, sm, plan, script, stage, cast, state, day, random = Math.random, brought = [] }) {
   const ctx = makeContext({ model, plan, stage, cast, random, script, brought });
   let s = sm.start(plan.setup);
@@ -321,12 +331,20 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
     const options = kept.length ? kept : all;
     // Skipping is less likely than playing, so a visit has some events (at most the state model's limit).
     const play = options.filter((o) => !o.event.endsWith('.skip'));
-    const pool = play.length && random() < 0.6 ? play : options;
+    let pool = play.length && random() < 0.6 ? play : options;
+    // A thorough run (src/core/thorough.js) plays every event that can still ask a question it wants.
+    if (plan.thorough) {
+      const open = new Set(plan.questions.filter((q) => !ctx.asked.includes(q)));
+      const asks = (o) => model.activity[sm.activity].events.find((e) => e.id === o.event)?.questions.some((q) => open.has(q));
+      const wanted = options.filter(asks);
+      pool = wanted.length ? wanted : play.length ? play : options;
+    }
     let chosen = pool[Math.floor(random() * pool.length)];
     const scene = script.events[chosen.event];
     if (scene) {
       const event = chosen.event;
       events.push(event);
+      ctx.event = event;
       // Which way the world goes (ducks land or fly away) is decided before the scene, so it can show it.
       ctx.world = s.world;
       ctx.next = chosen.state.world;
@@ -355,5 +373,8 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
   }
   ctx.world = s.world;
   await script.end?.(ctx);
-  return { state, asked: ctx.asked, events, talk: ctx.talk, brought: ctx.brought };
+  // A thorough run reads the answers from the state the station returns, so every station passes them on
+  // without knowing about it.
+  if (plan.thorough) state = { ...state, answers: [...(state.answers ?? []), ...ctx.answers], events: [...(state.events ?? []), ...events] };
+  return { state, asked: ctx.asked, answers: ctx.answers, events, talk: ctx.talk, brought: ctx.brought };
 }

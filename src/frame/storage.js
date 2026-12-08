@@ -1,5 +1,5 @@
 // Everything PikoPlay keeps, on this device only (docs/frame.md#storage). One entry in localStorage under
-// KEY. Nothing is imported from Eulentour: every child starts fresh.
+// KEY: { version, children, settings, runs }. Nothing is imported from Eulentour: every child starts fresh.
 //
 // Pure apart from the store, which comes in as an argument (localStorage in the browser, a fake in tests).
 import { cleanChild, MAX_CHILDREN } from './children.js';
@@ -11,9 +11,31 @@ export const BACKUP_KIND = 'pikoplay-backup';
 // language: the website and the parents' area on this device (src/frame/i18n.js); null: the browser's.
 export const DEFAULT_SETTINGS = { minutes: 10, language: null };
 
+// The thorough runs parents played themselves (src/core/thorough.js), the latest MAX_RUNS, oldest first.
+export const MAX_RUNS = 5;
+
 export function emptyData() {
-  return { version: VERSION, children: [], settings: { ...DEFAULT_SETTINGS } };
+  return { version: VERSION, children: [], settings: { ...DEFAULT_SETTINGS }, runs: [] };
 }
+
+// A run as stored, or null if it is not one.
+export function cleanRun(r) {
+  if (!r || typeof r !== 'object' || typeof r.id !== 'string' || typeof r.age !== 'number') return null;
+  if (!Array.isArray(r.todo) || !Array.isArray(r.answers) || !Array.isArray(r.stations)) return null;
+  return r;
+}
+
+// The data with a run added or replaced (by id); only the latest MAX_RUNS stay.
+export function keepRun(data, run) {
+  const others = (data.runs ?? []).filter((r) => r.id !== run.id);
+  return { ...data, runs: [...others, run].slice(-MAX_RUNS) };
+}
+
+export function removeRun(data, id) {
+  return { ...data, runs: (data.runs ?? []).filter((r) => r.id !== id) };
+}
+
+export const runById = (data, id) => (data.runs ?? []).find((r) => r.id === id) ?? null;
 
 // What is usable in data read from somewhere (storage or a backup file), or null if it is not PikoPlay data.
 export function cleanData(data) {
@@ -22,6 +44,7 @@ export function cleanData(data) {
     ...emptyData(),
     children: data.children.map(cleanChild).filter(Boolean).slice(0, MAX_CHILDREN),
     settings: { ...DEFAULT_SETTINGS, ...(data.settings ?? {}) },
+    runs: (Array.isArray(data.runs) ? data.runs : []).map(cleanRun).filter(Boolean).slice(-MAX_RUNS),
   };
 }
 
