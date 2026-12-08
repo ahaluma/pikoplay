@@ -12,6 +12,10 @@ export const WAITING = 15000; // cards, thumbs, next, tap
 export const WAITING_DRAG = 12000;
 export const MIN_TARGET = 60; // pixels, even if the picture is smaller
 const DRAG_THRESHOLD = 15; // this far in scene units, and it is a drag, not a tap
+// Destinations are magnetic: a thing that comes this many screen pixels near a target's edge is pulled in,
+// and a tap this near a target counts as a tap on it. Small fingers rarely hit a spot exactly.
+export const MAGNET_PX = 110;
+const SETTLE = 0.85; // a thing pulled into a free area lands at most this far out (share of its radius)
 // Help in stages when the child does nothing (shares of the waiting time): first rings and things glow
 // stronger, then a hand shows the movement. After that the characters help.
 export const STAGE_BRIGHTER = 0.35;
@@ -25,12 +29,28 @@ const LABELS = { en: { yes: 'Yes', no: 'No', next: 'Next' }, de: { yes: 'Ja', no
 const label = (k) => (LABELS[language()] ?? LABELS.en)[k];
 const calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-// Which target does a point hit? The nearest one, measured generously. Pure.
-export function hits(targets, p) {
+// Which destination pulls a point: the nearest one whose pull reaches it. pull: in scene units, added to the
+// target's own radius. Pure.
+export function magnet(targets, p, pull) {
   return targets
-    .map((t) => ({ t, d: ((p.x - t.x) / (t.rx + 30)) ** 2 + ((p.y - t.y) / (t.ry + 34)) ** 2 }))
+    .map((t) => ({ t, d: ((p.x - t.x) / (t.rx + pull)) ** 2 + ((p.y - t.y) / (t.ry + pull)) ** 2 }))
     .filter((h) => h.d <= 1)
     .sort((a, b) => a.d - b.d)[0]?.t ?? null;
+}
+
+// Where a moved thing shows while a destination pulls it. A spot (the board, a plate) draws it toward its
+// middle, with a small jump when the pull catches it and fully in the middle near the centre. A free area
+// (t.free: a bay where things may lie anywhere) only draws it inside its edge. Pure.
+export function pulled(t, p, pull) {
+  if (!t) return p;
+  const dx = p.x - t.x, dy = p.y - t.y;
+  if (t.free) {
+    const e = Math.hypot(dx / t.rx, dy / t.ry);
+    return e <= SETTLE ? p : { x: t.x + (dx * SETTLE) / e, y: t.y + (dy * SETTLE) / e };
+  }
+  const d = Math.min(1, Math.hypot(dx / (t.rx + pull), dy / (t.ry + pull)));
+  const k = Math.min(1, 0.4 + 0.9 * (1 - d));
+  return { x: p.x - dx * k, y: p.y - dy * k };
 }
 
 // Half the size of a tap area in scene units: never smaller than 60 pixels on screen, but at most rmax, so
@@ -54,17 +74,24 @@ export function handMove(from, to = []) {
 export class Input {
   // scene: the SVG; rings: the top layer; bar: the answer bar (HTML); patient: never shorten waiting.
   constructor({ scene, rings, bar, patient = false }) {
-    Object.assign(this, { scene, rings, bar, patient, waiter: null, hand: null, newGesture: null });
+    Object.assign(this, { scene, rings, bar, patient, waiter: null, hand: null, newGesture: null, dropTap: null });
     scene.addEventListener('click', (e) => this.tapInScene(e));
     // The finger drags things, it does not scroll the page: older browsers only listen to preventDefault.
     scene.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   }
 
-  // A tap in the scene that hits no target: on a character, or beside.
+  // A tap in the scene that hits no target area: on a character, near a magnetic destination, or beside.
   tapInScene(e) {
     if (!this.waiter || e.target.closest?.('.tap')) return;
     const figure = e.target.closest?.('.figure');
-    this.waiter(figure ? { figure: figure.dataset.key } : { miss: true });
+    if (figure) return this.waiter({ figure: figure.dataset.key });
+    if (this.dropTap?.(this.point(e))) return;
+    this.waiter({ miss: true });
+  }
+
+  // The pull of the destinations in scene units.
+  pull() {
+    return MAGNET_PX / this.pxPerUnit();
   }
 
   clear() {
@@ -99,6 +126,7 @@ export class Input {
         this.hand?.remove();
         this.hand = null;
         this.waiter = null;
+        this.dropTap = null;
         resolve(value);
       };
       const limit = ms * (this.patient ? 1 : beat.tempo === 1 ? beat.waiting : 0.02);
@@ -248,13 +276,16 @@ export class Input {
     window.addEventListener('pointercancel', end);
   }
 
-  // Bring things to targets: drag or tap, both count the same.
+  // Bring things to targets. Both ways always work and count the same (docs/concept.md, "Moving things"):
+  //   tap:  tap the thing, then tap the destination. With one thing, a tap on the destination is enough;
+  //         with one destination, a tap on the thing is enough.
+  //   drag: put a finger on the thing and move it to the destination.
+  // Destinations are magnetic (MAGNET_PX): near is enough, for the finger and for the tap.
   //   things:  [{ x, y, rx, ry, value, el?, picture? }]  el: a thing already in the scene that moves along.
   //                                                      picture: SVG text for a new thing from a store.
-  //   targets: [{ x, y, rx, ry, value }]
-  // Returns { thing, target, at } with the values. at: where it was let go (the thing starts from there).
-  // Tapping: with one thing, a tap on the target is enough. With one target, a tap on the thing is enough.
-  // Otherwise first the thing, then the target.
+  //   targets: [{ x, y, rx, ry, value, free? }]          free: an area where the thing may lie anywhere.
+  // Returns { thing, target, at } with the values. at: where the thing was let go, after the pull (the thing
+  // starts from there); null after a tap.
   async drag(things, targets, { ms = WAITING_DRAG, next = false } = {}) {
     this.clear();
     if (next) {
@@ -265,8 +296,13 @@ export class Input {
     }
     let chosen = things.length === 1 ? things[0] : null;
     const done = (thing, target, at = null) => this.waiter?.({ thing: thing.value, target: target.value, at });
+    const choose = (d) => {
+      chosen = d;
+      for (const [x, m] of marks) m.classList.toggle('chosen', x === d);
+    };
+    const rings = new Map();
     const targetAreas = targets.map((t) => {
-      this.ring(t);
+      rings.set(t, this.ring(t));
       const a = this.area(t);
       a.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -283,15 +319,19 @@ export class Input {
       grip.addEventListener('click', (e) => {
         e.stopPropagation();
         if (targets.length === 1) done(d, targets[0]);
-        else {
-          chosen = d;
-          for (const [x, m] of marks) m.classList.toggle('chosen', x === d);
-        }
+        else choose(d);
       });
-      grip.addEventListener('pointerdown', (e) => this.startDrag(e, d, targets, done));
+      grip.addEventListener('pointerdown', (e) => this.startDrag(e, d, { targets, rings, done, choose: () => choose(d) }));
     }
     const help = this.helpFor('drag', things, targets, { ms, next, limit: WAITING_DRAG });
-    const value = await this.waitFor([], ms, help);
+    const waiting = this.waitFor([], ms, help);
+    // A tap near a destination counts as a tap on it, once a thing is chosen.
+    this.dropTap = (p) => {
+      const t = chosen && magnet(targets, p, this.pull());
+      if (t) done(chosen, t);
+      return !!t;
+    };
+    const value = await waiting;
     for (const a of targetAreas) a.remove();
     for (const d of things) d.el?.classList.remove('lures', 'chosen');
     this.rings.innerHTML = '';
@@ -299,31 +339,47 @@ export class Input {
     return value;
   }
 
-  startDrag(e, d, targets, done) {
-    const p0 = this.point(e);
-    let far = 0, ghost = null;
+  // The finger takes the thing along. Near a destination the thing is pulled in and the destination's ring
+  // lights up; letting go there brings it home. Beside, it slides back.
+  startDrag(e, d, { targets, rings, done, choose }) {
+    const p0 = this.point(e), pull = this.pull();
+    let far = 0, ghost = null, near = null;
     const home = d.el ? positionOf(d.el) : null;
-    const move = (p) => {
-      far = Math.max(far, Math.hypot(p.x - p0.x, p.y - p0.y));
+    // The thing rides a little above the finger, so the child sees it. Then the nearest destination pulls.
+    const carried = (finger) => {
+      const lifted = { x: finger.x, y: finger.y - (d.el ? 20 : 30) };
+      const t = magnet(targets, lifted, pull);
+      return { t, at: pulled(t, lifted, pull) };
+    };
+    const move = (finger) => {
+      far = Math.max(far, Math.hypot(finger.x - p0.x, finger.y - p0.y));
       if (far < DRAG_THRESHOLD) return;
+      choose();
+      const { t, at } = carried(finger);
+      if (t !== near) {
+        rings.get(near)?.classList.remove('chosen');
+        rings.get(t)?.classList.add('chosen');
+        near = t;
+      }
       if (d.el) {
         d.el.dataset.home = JSON.stringify(home); // it slides back there if it does not fit
-        place(d.el, p.x, p.y - 20, home.s * 1.1);
+        place(d.el, at.x, at.y, home.s * 1.1);
       } else {
         if (!ghost) {
           ghost = svg('g', { 'pointer-events': 'none' }, d.picture ?? '');
           this.rings.append(ghost);
         }
-        ghost.setAttribute('transform', `translate(${p.x} ${p.y - 30})`);
+        ghost.setAttribute('transform', `translate(${at.x} ${at.y})`);
       }
     };
-    const release = async (p) => {
+    const release = async (finger) => {
       if (far < DRAG_THRESHOLD) return; // only tapped: the tap handles it
-      const t = hits(targets, p);
+      rings.get(near)?.classList.remove('chosen');
+      const { t, at } = carried(finger);
       if (t && this.waiter) {
         ghost?.remove();
         if (d.el) d.el.dataset.s = home.s;
-        done(d, t, { x: p.x, y: p.y - (d.el ? 20 : 30) });
+        done(d, t, at);
         return;
       }
       // Beside is not a mistake: the thing slides back to its place.
@@ -333,7 +389,7 @@ export class Input {
         await fly(d.el, home.x, home.y, 300, 10);
       } else if (ghost) {
         try {
-          await ghost.animate([{ transform: `translate(${p.x}px,${p.y - 30}px)` }, { transform: `translate(${d.x}px,${d.y - 16}px)` }], { duration: duration(300), easing: 'ease-in' }).finished;
+          await ghost.animate([{ transform: `translate(${at.x}px,${at.y}px)` }, { transform: `translate(${d.x}px,${d.y - 16}px)` }], { duration: duration(300), easing: 'ease-in' }).finished;
         } catch {
           // cancelled
         }

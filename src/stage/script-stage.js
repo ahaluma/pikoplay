@@ -11,8 +11,11 @@ export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show',
 // characters), and in front of everything.
 const LAYER = { back: 'ground', things: 'water', front: 'things' };
 const inside = (p, a) => p.x >= a.x && p.x <= a.x + a.w && p.y >= a.y && p.y <= a.y + a.h;
-// A tap beside the targets or on a character is not an answer: the question waits on.
-const isAnswer = (v) => v === null || typeof v !== 'object' || v.next;
+// A point moved inside an area, a little away from its edge.
+const within = (p, a, m = 30) => ({ x: Math.min(a.x + a.w - m, Math.max(a.x + m, p.x)), y: Math.min(a.y + a.h - m, Math.max(a.y + m, p.y)) });
+// A tap beside the targets or on a character is not an answer: the question waits on. A thing brought to a
+// destination ({ thing, target }) is.
+export const isAnswer = (v) => v === null || typeof v !== 'object' || v.next || 'target' in v;
 
 export class ScriptStage {
   // stage: a Stage. backdrop: what stage.showStation() shows. toStage: script units to stage units, with one
@@ -43,6 +46,23 @@ export class ScriptStage {
     const t = this.things.get(id);
     if (!t) throw new Error(`No thing ${id}`);
     return t;
+  }
+
+  // Stage units back to script units (toStage is one uniform scale and a shift).
+  fromStage(p) {
+    const o = this.toStage({ x: 0, y: 0 });
+    return { x: (p.x - o.x) / this.unit, y: (p.y - o.y) / this.unit };
+  }
+
+  // An area { x, y, w, h } in script units as a place on the stage.
+  region(a) {
+    const c = this.toStage({ x: a.x + a.w / 2, y: a.y + a.h / 2 });
+    return { ...c, rx: (a.w / 2) * this.unit, ry: (a.h / 2) * this.unit };
+  }
+
+  // A thing as something the child can move: its place, its picture to take along, its id.
+  grip(id) {
+    return { ...this.spot(id), el: this.get(id).g, value: id };
   }
 
   // Where a thing is on the stage, as a place to tap or ring.
@@ -154,36 +174,42 @@ export class ScriptStage {
         case 'words': return await this.until(() => s.input.words(spec.options, { ms }));
         case 'yesno': return await this.until(() => s.thumbs({ ms }));
         case 'side': {
-          const areas = Object.entries(spec.areas).map(([side, a]) => {
-            const c = this.toStage({ x: a.x + a.w / 2, y: a.y + a.h / 2 });
-            return { at: { ...c, rx: (a.w / 2) * this.unit, ry: (a.h / 2) * this.unit }, value: side };
-          });
+          const areas = Object.entries(spec.areas).map(([side, a]) => ({ at: this.region(a), value: side }));
           return await this.until(() => s.tap(areas, { ms }));
         }
         case 'pick': return await this.until(() => s.tap(things(spec.ids), { ms }));
         case 'tapEach': return await this.tapEach(spec, ms);
+        // Things are moved by tap or by drag, both always (docs/concept.md, "Moving things"); the stage's
+        // input (src/stage/input.js) makes the destinations magnetic.
         case 'putOut': {
+          // spec.to: where the things go (a thing's id); without it, a tap on the supply puts one out.
+          // spec.picture: what the finger takes out of the supply. onPut(at): at is where it was let go.
+          const store = [{ ...this.spot(spec.from), value: spec.from, picture: spec.picture && `<g transform="scale(${this.unit})">${spec.picture}</g>` }];
+          const goal = spec.to ? [{ ...this.spot(spec.to), value: spec.to }] : null;
           let count = 0;
           for (;;) {
-            const v = await this.until(() => s.tap(things([spec.from]), { ms, next: true }));
+            const v = await this.until(() => (goal ? s.input.drag(store, goal, { ms, next: true }) : s.tap(things([spec.from]), { ms, next: true })));
             if (v === null) return null;
             if (v.next) return count;
             if (count < (spec.max ?? 10)) {
               count += 1;
-              await spec.onPut?.();
+              await spec.onPut?.(v.at ? this.fromStage(v.at) : null);
             }
           }
         }
         case 'split': {
+          // Tap a thing and then an area, or drag it there. It lies where it was let go.
+          const areas = Object.entries(spec.areas).map(([side, a]) => ({ ...this.region(a), value: side, free: true }));
           for (;;) {
-            const v = await this.until(() => s.tap(things(spec.ids), { ms, next: true }));
+            const v = await this.until(() => s.input.drag(spec.ids.map((id) => this.grip(id)), areas, { ms, next: true }));
             if (v === null) return null;
             if (v.next) {
               const left = spec.ids.filter((id) => inside(this.get(id).at, spec.areas.left)).length;
               return { left, right: spec.ids.length - left };
             }
-            const t = this.get(v), a = spec.areas[inside(t.at, spec.areas.left) ? 'right' : 'left'];
-            await this.move(v, { x: a.x + 40 + Math.random() * (a.w - 80), y: a.y + 30 + Math.random() * (a.h - 60) }, 500);
+            const a = spec.areas[v.target];
+            const at = v.at ? within(this.fromStage(v.at), a) : { x: a.x + 40 + Math.random() * (a.w - 80), y: a.y + 30 + Math.random() * (a.h - 60) };
+            await this.move(v.thing, at, v.at ? 200 : 500);
           }
         }
         default: throw new Error(`Unknown answer kind ${spec.kind}`);

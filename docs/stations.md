@@ -36,7 +36,7 @@ A question spec says what the child does and what fits:
 | Field | Meaning |
 | --- | --- |
 | `vars` | values for the phrasing's placeholders: `n`, `m`, `k`, `place`, `hideout`, `figure` |
-| `answer` | `{ kind, ... }`: `number` (three cards, `dots` for dot pictures), `words`, `yesno` (thumbs), `side` (tap a bay), `pick` (tap a thing), `tapEach` (tap each once, the asker counts along), `putOut` (tap the supply, then done), `split` (move things between two areas, then done) |
+| `answer` | `{ kind, ... }`: `number` (three cards, `dots` for dot pictures), `words`, `yesno` (thumbs), `side` (tap a bay), `pick` (tap a thing), `tapEach` (tap each once, the asker counts along), `putOut` (tap the supply, or move a piece from the supply `from` to `to`, then done), `split` (move things between two areas by tap or drag, then done). Moving always works by tap and by drag, onto magnetic destinations ([the stage](stage.md)) |
 | `correct` or `check(value)` | what fits |
 | `say(value)` | how a friend says the answer when the question goes to the group |
 | `who` | the role who did what the question is about (who put out the bread) |

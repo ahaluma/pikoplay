@@ -54,13 +54,14 @@ async function ducksOnPond(ctx, n) {
   for (const id of p.ducks) ctx.stage.show(id, true);
 }
 
-// Bread on the board: puts pieces from the bag until there are n.
-async function breadOnBoard(ctx, n) {
+// Bread on the board: puts pieces from the bag until there are n. from: where a new piece starts (the bag, or
+// where the child let it go).
+async function breadOnBoard(ctx, n, from = BAG) {
   const p = ctx.pond;
   while (p.board.length > n) { const id = p.board.pop(); await ctx.stage.move(id, BAG, 300); ctx.stage.remove(id); }
   while (p.board.length < n) {
     const id = newId(ctx, 'bread');
-    await ctx.stage.add(id, PICTURES.bread(), BAG, { size: SIZE.bread, layer: 'front' });
+    await ctx.stage.add(id, PICTURES.bread(), from, { size: SIZE.bread, layer: 'front' });
     await ctx.stage.move(id, boardPlace(p.board.length), 320);
     p.board.push(id);
   }
@@ -136,7 +137,7 @@ events['feed-ducks.bread'] = {
     await breadOnBoard(ctx, f.bread);
   },
   questions: {
-    'N5:apply': (ctx) => ({ vars: { n: ctx.facts.n }, answer: { kind: 'putOut', from: 'bag', max: 10, onPut: () => breadOnBoard(ctx, ctx.pond.board.length + 1) }, check: (v) => v === ctx.facts.n }),
+    'N5:apply': (ctx) => ({ vars: { n: ctx.facts.n }, answer: { kind: 'putOut', from: 'bag', to: 'board', picture: PICTURES.bread(), max: 10, onPut: (at) => breadOnBoard(ctx, ctx.pond.board.length + 1, at ?? BAG) }, check: (v) => v === ctx.facts.n }),
     'N8-same:apply': ({ facts: f }) => ({ answer: { kind: 'yesno' }, correct: f.bread >= f.n, say: (v) => L().enough(v) }),
     'N19:apply': ({ facts: f }) => (f.bread < f.n
       ? { vars: { n: f.n, m: f.bread }, answer: { kind: 'number', options: numberCards(f.n - f.bread, 1, { min: 1 }) }, correct: f.n - f.bread, say: (k) => L().missing(k) }
