@@ -38,3 +38,23 @@
 /* Tired: the friends with half-closed eyes. */
 .sleepy{display:flex;gap:4vmin;align-items:flex-end;height:60%}
 .sleepy svg{height:100%;width:auto}
+
+/* After the goodbye (src/stage/backdrops/evening.js): Piko at home, the child's character at home, the starry
+   sky. Each picture fills the screen and fades in over the one before. */
+.evening{position:absolute;inset:0;z-index:2;pointer-events:none}
+.evening svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease-in-out}
+.evening svg.shown{opacity:1}
+.ball-roll{animation:roll 5s ease-in-out infinite}
+.ball-spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin 5s ease-in-out infinite}
+@keyframes roll{0%,8%,100%{transform:translateX(0)}50%,56%{transform:translateX(var(--roll))}}
+@keyframes spin{0%,8%,100%{transform:rotate(0)}50%,56%{transform:rotate(var(--spin))}}
+.ball-play{animation:push 5s ease-in-out infinite}
+@keyframes push{0%,12%,90%,100%{transform:translateY(0)}4%{transform:translateY(-14px) rotate(3deg)}94%{transform:translateY(0) rotate(-2deg)}}
+.twinkle{animation:twinkle 3.5s ease-in-out infinite}
+.twinkle.big{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.85)}}
+.shooting{opacity:0;animation:shooting 9s ease-in 2s infinite}
+@keyframes shooting{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}12%{opacity:0;transform:translate(520px,170px)}100%{opacity:0;transform:translate(520px,170px)}}
+.firefly{animation:firefly 6s ease-in-out infinite}
+@keyframes firefly{0%,100%{transform:translate(0,0);opacity:.2}30%{opacity:1}50%{transform:translate(18px,-26px);opacity:.9}80%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.ball-roll,.ball-spin,.ball-play,.twinkle,.firefly{animation:none}.shooting{display:none}}

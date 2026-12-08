@@ -28,7 +28,7 @@ A tap on a card:
 
 A visit: the frame makes the plan with the controller, among the registered stations only (`plan(model, childOf(state), { stations: STATION_IDS, memory })`), loads that station's module and calls `play`. When the visit ends, the frame remembers it (`rememberVisit`), adds the play time and saves. Between two visits a big round arrow starts the next one; there is nothing to read. The house goes back to the cards at any time: the time played so far counts, the answers of a visit that was left in the middle are not kept, and the page loads fresh so no voice or timer of the old visit runs on.
 
-**Play time.** Each child has minutes per day (5, 10, 15, 20). When they are used up, the friends get tired: Piko and the child's character with closed eyes, and Piko says goodbye until tomorrow. A station can ask `timeLeft()` to wind down on its own; the tired group inside a station comes with the day (step 5). "Play again today" in the parents' area gives the day's time again.
+**Play time.** Each child has minutes per day (5, 10, 15, 20). When they are used up, the friends get tired: Piko and the child's character with closed eyes, and Piko says goodbye until tomorrow. After the goodbye, three quiet pictures close the day, each fading in over the one before (`src/stage/backdrops/evening.js`): Piko at home in the treehouse, playing on the floor with a big gym ball; the child's character at home, playing with its own ball; and the starry sky over the treehouse and the child's house. The sky stays until the house is tapped. A station can ask `timeLeft()` to wind down on its own; the tired group inside a station comes with the day (step 5). "Play again today" in the parents' area gives the day's time again.
 
 ## Full screen and landscape
 

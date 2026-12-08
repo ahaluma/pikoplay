@@ -72,6 +72,7 @@
  "src/preview.js",
  "src/stage/backdrops/brook.js",
  "src/stage/backdrops/crossroads.js",
+ "src/stage/backdrops/evening.js",
  "src/stage/backdrops/grid.js",
  "src/stage/backdrops/picnic.js",
  "src/stage/backdrops/pond.js",
