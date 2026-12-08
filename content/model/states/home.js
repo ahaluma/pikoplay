@@ -35,4 +35,33 @@ export default [
       'bake-cake.carry': () => null,
     },
   }),
+  // Eating at home. World: how many of us are at home (the player's character, Piko and the guest), how many sit
+  // at the table in the end, and whether the doorbell has rung. The table is laid for everybody expected (the
+  // visitors, maybe none); at the door one more came along. Plates, chairs, spoons and pieces of cake are the
+  // script's business.
+  sequence({
+    activity: 'lay-table',
+    start: ({ guests, table }) => {
+      const people = 2 + guests, total = Math.max(table, people + 1);
+      return { people, total, visitors: total - people - 1, arrived: false };
+    },
+    samples: [{ guests: 0, table: 3 }, { guests: 0, table: 5 }, { guests: 1, table: 4 }],
+    numberOf: (w) => (w.arrived ? w.total : w.total - 1),
+    when: {
+      'lay-table.chairs': (w) => !w.arrived,
+      'lay-table.spoons': (w) => !w.arrived,
+      'lay-table.napkins': (w) => !w.arrived,
+      'lay-table.sitting': (w) => w.arrived,
+      'lay-table.cake': (w) => w.arrived,
+    },
+    then: {
+      'lay-table.doorbell': (w) => withChange(w, { arrived: true }),
+    },
+    number: {
+      'lay-table.doorbell': (w) => w.total,
+      'lay-table.spoons': () => null,
+      'lay-table.napkins': () => null,
+      'lay-table.cake': () => null,
+    },
+  }),
 ];

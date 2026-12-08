@@ -610,4 +610,35 @@ export default {
     big: ['{who} ist sich bei der Reihenfolge sicher. Stimmt das?', '{who} erklärt die Reihenfolge so. Stimmt das?'],
     school: ['{who} erklärt die Reihenfolge genau so. Stimmt das?', 'Stimmt die Reihenfolge so, wie {who} sie sagt?'],
   },
+  // Tischdecken zu Hause (N6 vorhersagen, N9 anwenden, S3 machen und prüfen, S4 erkennen).
+  'N6:predict': {
+    little: ['Wie viele {things} brauchen wir?', 'Wie viele {things} brauchen wir wohl?'],
+    middle: ['Überleg erst. Wie viele {things} brauchen wir?', 'Bevor wir sie holen: Wie viele {things} brauchen wir?'],
+    big: ['Bevor wir sie holen, überleg mal: Wie viele {things} brauchen wir?', 'Was meinst du, wie viele {things} brauchen wir?'],
+    school: ['Überleg, bevor wir sie holen: Wie viele {things} werden wir brauchen?', 'Bevor sie jemand holt: Wie viele {things} brauchen wir?'],
+  },
+  'N9-more:apply': {
+    little: ['Einer mehr ist da. Wie viele jetzt?', 'Einer mehr. Wie viele {things} jetzt?'],
+    middle: ['Jetzt ist einer mehr da. Wie viele {things} brauchen wir jetzt?', 'Einer mehr ist gekommen. Wie viele {things} brauchen wir?'],
+    big: ['Da ist einer mehr mitgekommen. Wie viele {things} brauchen wir jetzt?', 'Jetzt sind wir einer mehr. Wie viele {things} brauchen wir?'],
+    school: ['Da ist noch einer mehr mitgekommen. Wie viele {things} brauchen wir jetzt?', 'Jetzt sind wir einer mehr als vorher. Wie viele {things} brauchen wir?'],
+  },
+  'S3:do': {
+    little: ['Leg die {things} rechts hin.', 'Die {things} kommen nach rechts.'],
+    middle: ['Legst du die {things} rechts hin?', 'Die {things} kommen nach rechts. Legst du sie hin?'],
+    big: ['Die {things} gehören auf die rechte Seite. Legst du sie hin?', 'Legst du die {things} auf die rechte Seite?'],
+    school: ['Die {things} gehören auf die rechte Seite. Legst du sie dorthin?', 'Legst du die {things} rechts hin, so wie du es siehst?'],
+  },
+  'S3:check': {
+    little: ['{who} sagt: alle rechts. Stimmt das?', 'Alle rechts, sagt {who}. Stimmt das?'],
+    middle: ['{who} sagt, alle {things} liegen rechts. Stimmt das?', '{who} meint, alle {things} liegen rechts. Stimmt das?'],
+    big: ['{who} hat die {things} hingelegt und sagt: alle rechts. Stimmt das?', '{who} ist sicher, dass alle {things} rechts liegen. Stimmt das?'],
+    school: ['{who} hat die {things} hingelegt und sagt, alle liegen rechts. Stimmt das?', '{who} ist sicher, dass alle {things} auf der rechten Seite liegen. Stimmt das?'],
+  },
+  'S4:recognize': {
+    little: ['Was ist {place}?', 'Zeig mir etwas, das {place} ist.'],
+    middle: ['Was hier ist {place}?', 'Findest du etwas, das {place} ist?'],
+    big: ['Schau genau hin. Welches Ding ist {place}?', 'Findest du hier etwas, das {place} ist?'],
+    school: ['Schau dir die Formen genau an. Welches Ding ist {place}?', 'Welches von den Dingen ist {place}? Achte auf die Form.'],
+  },
 };
