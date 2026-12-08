@@ -95,7 +95,7 @@ export default {
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
   countBread: 'Ich zähle das Brot.',
   breadAndDucks: (b, n) => `${De(b, 'ein Brotstück', 'Brotstücke')} und ${de(n, 'eine Ente', 'Enten')}.`,
-  feedNow: 'Jetzt füttern wir sie.',
+  feedNow: '{Schau|Schaut}, sie kommen ans Ufer. Jetzt füttern wir sie.',
   leftOver: (k) => (k === 1 ? 'Ein Brotstück ist noch da.' : `${W(k)} Brotstücke sind noch da.`),
   keepIt: 'Das heben wir auf.',
   justEnough: 'Jede Ente hat ein Brotstück bekommen.',

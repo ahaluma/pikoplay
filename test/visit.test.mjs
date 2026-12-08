@@ -203,7 +203,7 @@ test('the order follows the story: crumbs to dive for only after the feeding, an
     const { events, stage } = await run(seed, { age: 5 + (seed % 2) });
     const at = (id) => events.indexOf(`feed-ducks.${id}`);
     if (at('dive') >= 0) assert.ok(at('bread') >= 0 && at('bread') < at('dive'), `seed ${seed}: ${events.join(' ')}`);
-    const texts = stage.log.map((l) => l.text ?? (l.answer === 'tapEach' ? '<feeding>' : ''));
+    const texts = stage.log.map((l) => l.text ?? (l.answer === 'feed' ? '<feeding>' : ''));
     const fed = texts.lastIndexOf('<feeding>');
     texts.forEach((t, i) => { if (/fl(ew|y|ies|ying) (away|off)|look full|had enough/.test(t)) assert.ok(fed >= 0 && i > fed, `seed ${seed}: "${t}" before the feeding`); });
     texts.forEach((t, i) => { if (/enough bread\.$|want bread too/.test(t)) assert.ok(fed < 0 || i < texts.indexOf('<feeding>'), `seed ${seed}: "${t}" after the feeding`); });
