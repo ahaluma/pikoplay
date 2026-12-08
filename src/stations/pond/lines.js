@@ -48,9 +48,6 @@ export const LINES = {
     intoReeds: 'Look, some ducks swim behind the reeds.',
     hidden: (n) => `${W(n, 'en')} ${n === 1 ? 'is' : 'are'} hidden.`,
     wereHidden: (n) => `${W(n, 'en')} ${n === 1 ? 'was' : 'were'} hidden.`,
-    breadInBays: 'The bread should be shared fairly between both bays.',
-    thatHeap: 'That heap, with four pieces.',
-    fourPieces: 'Four pieces: two for this bay and two for that bay.',
     // Said while pointing into one bay, then into the other.
     here: (n) => (n === 1 ? 'Here is one.' : `Here are ${word(n, 'en')}.`),
     there: (n) => ({ 0: 'There are none.', 1: 'There is one.' })[n] ?? `There are ${word(n, 'en')}.`,
@@ -109,9 +106,6 @@ export const LINES = {
     intoReeds: 'Schaut, ein paar Enten schwimmen ins Schilf.',
     hidden: (n) => (n === 1 ? 'Eine ist im Schilf.' : `${W(n, 'de')} sind im Schilf.`),
     wereHidden: (n) => (n === 1 ? 'Eine war im Schilf.' : `${W(n, 'de')} waren im Schilf.`),
-    breadInBays: 'Das Brot soll gerecht für beide Buchten reichen.',
-    thatHeap: 'Der Haufen da, mit vier Stücken.',
-    fourPieces: 'Vier Stücke: zwei für diese Bucht und zwei für die andere.',
     // Eulentour buchten.hier, buchten.dort, buchten.hier1, buchten.dort1.
     here: (n) => (n === 1 ? 'Hier ist eine.' : `Hier sind ${word(n, 'de')}.`),
     there: (n) => ({ 0: 'Dort ist keine.', 1: 'Dort ist eine.' })[n] ?? `Dort sind ${word(n, 'de')}.`,

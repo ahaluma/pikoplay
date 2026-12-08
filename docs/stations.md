@@ -45,7 +45,7 @@ A question spec says what the child does and what fits:
 | `pointAt(value)` | what the friend who answers a group question points at while saying it (a duck in the bay with more), so "this bay" is clear |
 | `before()` | what happens between the question and the answer (ducks dive, fly away) |
 
-**Question wording that fits the scene.** The shared phrasings (`content/model/phrasings.js`) are written for any station. Where they describe another scene (friends arriving, things pushed under a cloth, a row led by its first one), the station gives the question its own wording in `phrasings.js`, for every language and age group. The same rules hold as for the shared ones (`checkOwnPhrasings` in `content/model/index.js`, tested in `test/pond-wording.test.mjs`). The pond does this for nine question types.
+**Question wording that fits the scene.** The shared phrasings (`content/model/phrasings.js`) are written for any station. Where they describe another scene (friends arriving, things pushed under a cloth, a row led by its first one), the station gives the question its own wording in `phrasings.js`, for every language and age group. The same rules hold as for the shared ones (`checkOwnPhrasings` in `content/model/index.js`, tested in `test/pond-wording.test.mjs`). The pond does this for eight question types.
 
 **Who says what.** The player's character only asks, or says "Let's check." to an answer somebody else gave (`content/lang/talk.js`); anything else it says comes from the child's own interaction ([concept](concept.md)). So `ctx.friend()` and `ctx.anyone()` never pick it: bringing, showing and counting are done by the other friends.
 
@@ -65,4 +65,4 @@ Scripts draw in their own frame of 1600 × 900 script units and only use the met
 
 | Station | Activity | Events staged |
 | --- | --- | --- |
-| Pond | Feeding the ducks | all 13: how many, bread (with the missing pieces), dive, land, reeds, bays, more, split, ducklings, apart, flock, estimate |
+| Pond | Feeding the ducks | all 12: how many, bread (with the missing pieces), dive, land, reeds, more, split, ducklings, apart, flock, estimate (sharing bread fairly between two heaps was removed: too complicated) |

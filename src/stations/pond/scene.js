@@ -66,15 +66,12 @@ export const behindReeds = (n) => [...Array(n).keys()].map((i) => ({ x: REEDS.x 
 // Places on the bread board: ten places in two rows of five.
 export const boardPlace = (i) => ({ x: BOARD.x - 96 + (i % 5) * 48, y: BOARD.y - 24 + Math.floor(i / 5) * 48 });
 
-const heap = (n) => [...Array(n).keys()].map((i) => `<g transform="translate(${(i % 3) * 26 - 26} ${-Math.floor(i / 3) * 18})">${thingPicture('bread')}</g>`).join('');
-
 const KIND = { duck: 'duck', mother: 'mother-duck', duckling: 'duckling', diving: 'duck-diving', flying: 'duck-flying', bread: 'bread', board: 'bread-board', bag: 'bag' };
 export const PICTURES = {
   ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
-  heap3: () => heap(3), heap4: () => heap(4), heap5: () => heap(5),
 };
 // Half width and height of each picture, for tap areas and rings.
-export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])), heap3: [60, 40], heap4: [60, 50], heap5: [60, 50] };
+export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])) };
 
 // The tap areas of the two bays, for "which side" answers.
 export const bayArea = (side) => BAYS[side];

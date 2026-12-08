@@ -39,13 +39,6 @@ export default {
       big: ['{m} ducks are hiding behind {hideout}, and {k} more come. How many are there now?', 'You can hardly see them: {m} behind {hideout}, {k} more come. How many now?'],
       school: ['Behind {hideout} are {m} ducks. Then {k} more come. How many are there now?', 'Without looking: {m} ducks behind {hideout}, and {k} more come. How many are there now?'],
     },
-    // The bread is for two bays (not two friends).
-    'N12:apply': {
-      little: ['Both bays get a fair share. Which heap?', 'Which heap splits fairly in two?'],
-      middle: ['The two bays should get a fair share. Which heap works?', 'Which heap can be shared fairly between the two bays?'],
-      big: ['The bread should go fairly to both bays. Which heap works out fairly?', 'Which heap can we share fairly between the two bays?'],
-      school: ['Both bays should get exactly the same share. Which heap shares out exactly?', 'Which heap can be split fairly between the two bays, with none remaining?'],
-    },
     // One way into the two bays (only one way is taken and shown, so no "another way").
     'N14:apply': {
       little: ['{n} ducks, two bays. Show a way.', 'Share {n} ducks between both bays.'],
@@ -105,13 +98,6 @@ export default {
       middle: ['{m} Enten sind {hideout}. {k} kommen dazu. Wie viele sind es jetzt?', '{hideout} sind {m} Enten versteckt. {k} kommen dazu. Wie viele sind es jetzt?'],
       big: ['{m} Enten verstecken sich {hideout}, und {k} kommen dazu. Wie viele sind es jetzt?', 'Man sieht sie kaum: {m} {hideout}, und {k} kommen dazu. Wie viele jetzt?'],
       school: ['{hideout} sind {m} Enten. {k} kommen noch dazu. Wie viele sind jetzt dort?', 'Ohne hinzuschauen: {m} Enten {hideout}, {k} kommen dazu. Wie viele sind es jetzt?'],
-    },
-    // The pond's line before it: "Das Brot soll gerecht für beide Buchten reichen."
-    'N12:apply': {
-      little: ['Gerecht für beide Buchten. Welcher Haufen?', 'Welchen Haufen kann man gerecht teilen?'],
-      middle: ['Beide Buchten sollen gerecht etwas bekommen. Welcher Haufen geht?', 'Welchen Haufen kann man gerecht auf zwei Buchten verteilen?'],
-      big: ['Beide Buchten sollen gerecht etwas abbekommen. Welcher Haufen geht genau auf?', 'Welchen Haufen können wir gerecht auf beide Buchten verteilen?'],
-      school: ['Beide Buchten sollen genau gleich viel bekommen. Welcher Haufen geht ohne Rest auf?', 'Welchen Haufen kann man ohne Rest auf beide Buchten verteilen?'],
     },
     // Eulentour buchten.schaut: "Die einen schwimmen hierhin, die anderen dorthin."
     'N14:apply': {

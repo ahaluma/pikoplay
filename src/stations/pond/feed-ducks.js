@@ -306,30 +306,6 @@ events['feed-ducks.reeds'] = {
   },
 };
 
-events['feed-ducks.bays'] = {
-  async show(ctx) {
-    const at = [{ x: 1040, y: 360 }, { x: 1200, y: 360 }, { x: 1360, y: 360 }];
-    const sizes = [3, 4, 5].sort(() => ctx.random() - 0.5);
-    const ids = [];
-    for (const [i, s] of sizes.entries()) {
-      const id = newId(ctx, 'heap');
-      await ctx.stage.add(id, PICTURES[`heap${s}`](), at[i], { size: SIZE[`heap${s}`], layer: 'front' });
-      ids.push(id);
-    }
-    await ctx.anyone(L().breadInBays);
-    return { ids, fair: ids[sizes.indexOf(4)] };
-  },
-  questions: {
-    'N12:apply': ({ facts: f }) => ({ answer: { kind: 'pick', ids: f.ids }, correct: f.fair, say: () => L().thatHeap }),
-  },
-  async reveal(ctx) {
-    const f = ctx.facts, who = ctx.friend();
-    ctx.stage.point?.(f.fair);
-    await ctx.say(who, L().fourPieces);
-    for (const id of f.ids) ctx.stage.remove(id);
-  },
-};
-
 events['feed-ducks.more'] = {
   async show(ctx) {
     const n = ctx.pond.ducks.length, few = Math.floor(n / 3);
