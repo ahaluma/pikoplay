@@ -72,3 +72,8 @@ Serve the folder with any static server and open `preview.html`. Switches in the
 | `?fast` | everything at 3 % of the time |
 | `?seed=7` | fixed chance |
 | `?patient` | in a fast run, waiting for the child is not shortened |
+
+## The crossroads
+
+`src/stage/backdrops/crossroads.js` is Eulentour's crossroads: the path across the picture, the bench, and the signpost with four signs (home and the pond to the left, the picnic meadow and the playground to the right). A sign is grey while its place cannot be played yet. Seats: Piko, the player's character, the guest and a visitor stand in a row on the path. Scripts can turn a character round (`turn` in `STAGE_API`), so that it looks the way the child looks and its left is the child's left, and `point` rings a character as well as a thing.
+

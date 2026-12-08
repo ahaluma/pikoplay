@@ -39,6 +39,7 @@ export function fakeStage({ answer = null } = {}) {
     think() {},
     async addCharacter(c, at, role) { if (!role) throw new Error(`No role for ${c}`); things.set(`fig:${c}`, { at }); },
     async walk(c, at) { things.get(`fig:${c}`).at = at; },
+    async turn() {},
     async say(character, text) { log.push({ character, text }); },
     async wait(ms) { clock += ms; },
     now: () => clock,

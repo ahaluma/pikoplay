@@ -17,10 +17,22 @@
 //   state: the child's state after the visit (recordAnswer for every scored answer)
 // The frame remembers the visit (rememberVisit), adds the play time and saves.
 export const STATIONS = [
+  { id: 'crossroads', load: () => import('./crossroads/index.js') },
   { id: 'pond', load: () => import('./pond/index.js') },
 ];
 
 export const STATION_IDS = STATIONS.map((s) => s.id);
+
+// The day begins at the crossroads (docs/concept.md, the road to Version 1, step 5): the first visit of a day
+// is there, every later one at a place. memory.today: the stations visited today. Returns the stations the
+// controller may choose from now.
+export const DAY_START = 'crossroads';
+export function stationsNow(memory = {}, ids = STATION_IDS) {
+  const begun = (memory.today ?? []).includes(DAY_START);
+  if (ids.includes(DAY_START) && !begun) return [DAY_START];
+  const places = ids.filter((id) => id !== DAY_START);
+  return places.length ? places : ids;
+}
 
 export const stationEntry = (id) => STATIONS.find((s) => s.id === id) ?? null;
 

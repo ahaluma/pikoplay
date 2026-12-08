@@ -68,7 +68,7 @@ between 2 and 4.
 
 | Scene | Skill (perspective) | Example EN | Example DE | Levels |
 | --- | --- | --- | --- | --- |
-| Meeting | N6 find how many (recognize) | How many are we today? | Wie viele sind wir heute? | 3 (2 or 3 of us), 5 (4 of us) |
+| Meeting | N6 find how many (recognize) | How many are we today? | Wie viele sind wir heute? | 3 (2 or 3 of us) |
 | Somebody joins | N9 one more (recognize) | One more came. How many are we now? | Einer kommt dazu. Wie viele sind wir jetzt? | 3 (2 + 1), 5 (3 + 1) |
 | Somebody joins | N16 add to (apply) | We were 3, and 1 more came. How many are we now? | Wir waren drei, und einer kam dazu. Wie viele sind wir jetzt? | 3, 5 |
 | Counting ourselves | N4 count each once (check) | *Piko counts "one, two" and says "We are two."* Did Piko count each of us once? | Hat Piko jeden von uns einmal gezählt? | 3, 5 |
@@ -84,7 +84,8 @@ Every answer counts: if the child says 5 when we are 3, somebody says "Let's che
 the one who counted forgot themselves and the child says yes, the check shows it, and they say "Oh, I forgot
 myself."
 
-Only one ever joins, so "one more" and "add to" sound alike; both stay, because "add to" is the apply
+We always count ourselves first, before anybody joins, so "how many are we" stays up to 3. Only one ever
+joins, so "one more" and "add to" sound alike; both stay, because "add to" is the apply
 question a skill needs to become secure.
 
 **Removed compared with Eulentour K1**

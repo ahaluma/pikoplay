@@ -133,8 +133,23 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // the least talkative friend.
     shower(except = ctx.claimant ?? null) {
       if (ctx.checker && ctx.checker !== except) return ctx.checker;
+      // Whoever said "Let's check." does not check themselves, if somebody else is there.
+      const others = roles.filter((r) => r !== 'player' && r !== except && r !== ctx.checkSaidBy);
+      if (ctx.checkSaidBy && others.length) return pickSpeaker(others, ctx.talk, random);
       // Whoever claimed something does not check it themselves, if somebody else is there.
       return roles.some((r) => r !== 'player' && r !== except) ? ctx.friend(except) : ctx.friend();
+    },
+    // Somebody passing by joins the scene for a while (role: a seat of the backdrop, such as 'visitor';
+    // c: the drawing). While there, they talk, show and count like the other friends, and are counted.
+    join(role, c) {
+      if (roles.includes(role)) throw new Error(`${role} is already in the scene`);
+      character[role] = c;
+      roles.push(role);
+    },
+    leave(role) {
+      const i = roles.indexOf(role);
+      if (i >= 0) roles.splice(i, 1);
+      if (ctx.checker === role) ctx.checker = null;
     },
     // Counts things aloud, pointing at each.
     // Counting is one turn of talk, however long it is.
@@ -179,6 +194,7 @@ async function react(ctx, spec, got, correct) {
     ctx.checker = pickSpeaker(free.length ? free : friends, ctx.talk, random);
   } else ctx.checker = friends[0] ?? 'piko';
   const says = friends.length >= 2 ? friends.find((r) => r !== ctx.checker) : 'player';
+  ctx.checkSaidBy = says;
   await ctx.say(says, talk.letsCheck);
   ctx.checking = true;
 }
@@ -301,6 +317,7 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       ctx.checking = false;
       ctx.agreed = false;
       ctx.checker = null;
+      ctx.checkSaidBy = null;
       ctx.claimant = null;
       ctx.facts = (await scene.show?.(ctx)) ?? {};
       // The questions of this event that the situation allows and the scene can stage right now.

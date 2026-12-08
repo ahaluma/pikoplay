@@ -5,7 +5,7 @@
 import { svg, place, positionOf, hop } from './tools.js';
 
 export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'look', 'think',
-  'addCharacter', 'walk', 'say', 'wait', 'now', 'answer'];
+  'addCharacter', 'walk', 'turn', 'say', 'wait', 'now', 'answer'];
 
 // The script's layers on the stage's layers: on the ground, on the water (behind the reeds and under the
 // characters), and in front of everything.
@@ -101,18 +101,25 @@ export class ScriptStage {
     return { ...this.get(id).at };
   }
 
-  // A ring flashes around a thing, so everybody looks there.
+  // A ring flashes around a thing or a character (by its drawing), so everybody looks there.
   point(id) {
     if (this.things.has(id)) this.stage.showTap(this.spot(id), 600);
+    else if (this.role[id]) this.stage.showTap(this.stage.place(this.role[id]), 600);
   }
 
   // ---------- Characters
 
-  // c: the drawing ('fox'); role: 'player', 'piko' or 'guest', the key the stage and the cast use.
-  async addCharacter(c, at, role) {
+  // c: the drawing ('fox'); role: 'player', 'piko', 'guest' (or another seat of the backdrop, such as
+  // 'visitor'), the key the stage and the cast use. The character waits outside the picture on the right and
+  // walks in with walk(); with { standing: true } it already stands at `at` (the guest on the bench).
+  async addCharacter(c, at, role, { standing = false } = {}) {
     if (!role) throw new Error(`No role for the character ${c}`);
     this.role[c] = role;
-    this.stage.addCharacter(role, c, { outside: 'right' });
+    const g = this.stage.addCharacter(role, c, { outside: 'right' });
+    if (standing && at) {
+      const p = this.toStage(at);
+      place(g, p.x, p.y, positionOf(g).s);
+    }
   }
 
   key(c) {
@@ -123,6 +130,12 @@ export class ScriptStage {
 
   walk(c, at) {
     return this.stage.walkTo(this.key(c), this.toStage(at));
+  }
+
+  // The character turns round and looks the way the child looks (back = false: it faces us again). Then its
+  // left is the child's left.
+  turn(c, back = true) {
+    return this.stage.turnAround(this.key(c), back);
   }
 
   nod(c) {
