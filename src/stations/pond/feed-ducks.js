@@ -154,7 +154,7 @@ events['feed-ducks.bread'] = {
       await ctx.say(who, `${Word(p.board.length)} ${p.board.length === 1 ? 'piece' : 'pieces'}, and ${pluralDucks(ctx.facts.n).toLowerCase()}`);
     }
     const feeder = ctx.friend();
-    await ctx.say(feeder, 'Now we feed them. Tap a duck to give it bread.');
+    await ctx.say(feeder, 'Now we feed them.');
     await ctx.stage.answer({ kind: 'tapEach', ids: [...p.ducks], free: true, wait: 15000, onTap: (d) => feed(ctx, d), until: () => !p.board.length || !hungry(ctx).length });
     // Nobody tapped for a while: the friends feed the ducks that are still waiting.
     for (const d of hungry(ctx)) if (p.board.length) await feed(ctx, d);
