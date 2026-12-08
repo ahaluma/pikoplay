@@ -99,6 +99,8 @@ export function checkSentence(sentence, group) {
   if (/^(Aren't|Isn't|Don't|Doesn't|Can't|Haven't|Hasn't)\b/.test(sentence) || /\b(Are|Is|Do|Does|Can|Has|Have) [^?]*\bnot\b[^?]*\?/.test(sentence)) errors.push('negative question.');
   if (/\b(Oh|Aha|Hm+|Yay|Wow|Great|Super|Well done|Good job|Correct|Wrong)\b/.test(sentence)) errors.push('interjection or verdict.');
   if (/["“”]/.test(sentence)) errors.push('quotation marks.');
+  // Handling is shown by gaze, a pointing hand and a glow, never said (docs/concept.md).
+  if (/\b(tap|taps|tapping|drag|click|press|touch|swipe|button)\b/i.test(sentence)) errors.push('says how to operate the game.');
   return errors;
 }
 

@@ -40,6 +40,7 @@ test('sentence rules', () => {
   assert.match(checkSentence('Tap every single one of the many many ducks now.', 'little')[0], /words/);
   assert.match(checkSentence('Aren\'t there five?', 'middle')[0], /negative/);
   assert.match(checkSentence('Great, how many now?', 'middle')[0], /verdict/);
+  assert.match(checkSentence('Tap each duck once.', 'middle')[0], /operate/);
   assert.match(checkSentence('How many {dogs}?', 'middle')[0], /placeholder/);
 });
 

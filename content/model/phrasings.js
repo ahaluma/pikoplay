@@ -43,17 +43,17 @@ export default {
   },
   // N3 number word sequence
   'N3:do': {
-    little: ['We count. Tap at each number.', 'Count along! Tap at every number.'],
-    middle: ['We count together. At each number, tap one of the {things}.', 'Count with me. At every number you tap one.'],
-    big: ['We count together, and you tap one at each number.', 'I count, you tap along: one at every number.'],
-    school: ['We count together. Tap exactly one of the {things} at each number.', 'I say the numbers, and you tap exactly one at each number.'],
+    little: ['We count. One at each number.', 'Count with me! One at each number.'],
+    middle: ['We count the {things} together. One at each number.', 'Count with me. One of the {things} at every number.'],
+    big: ['We count the {things} together, one at each number.', 'I say the numbers, and you count along: one at every number.'],
+    school: ['We count together. Exactly one of the {things} at each number.', 'I say the numbers, and you count along, exactly one at each number.'],
   },
   // N4 one-to-one counting
   'N4:do': {
-    little: ['Tap each one once.', 'Tap every one once.'],
-    middle: ['Tap each of the {things} once. I count along.', 'Tap every one of the {things} once. I count.'],
-    big: ['Tap each of the {things} just once, and I count along.', 'You tap the {things}, each one only once. I count.'],
-    school: ['Tap each of the {things} exactly once, none twice. I count along.', 'Tap the {things} one after another, each exactly once. I count along.'],
+    little: ['Count each one once.', 'Count every one once.'],
+    middle: ['Count each of the {things} once. I count along.', 'Count every one of the {things} once, with me.'],
+    big: ['Count each of the {things} just once, and I count along.', 'You count the {things}, each one only once. I count along.'],
+    school: ['Count each of the {things} exactly once, none twice. I count along.', 'Count the {things} one after another, each exactly once. I count along.'],
   },
   // N5 give an amount
   'N5:apply': {
@@ -182,10 +182,10 @@ export default {
   },
   // N21 count to 20
   'N21:do': {
-    little: ['Tap each one once.', 'Tap every one once.'],
-    middle: ['Tap each of the {things} once. I count along.', 'Tap every one of the {things} once. I count.'],
-    big: ['That is a lot. Tap each of the {things} once, I count along.', 'You tap the {things}, each one only once. I count.'],
-    school: ['That is a lot of {things}. Tap each exactly once, I count along.', 'Tap the {things} one after another, each exactly once. I count along.'],
+    little: ['Count each one once.', 'Count every one once.'],
+    middle: ['Count each of the {things} once. I count along.', 'Count every one of the {things} once, with me.'],
+    big: ['That is a lot. Count each of the {things} once, I count along.', 'You count the {things}, each one only once. I count along.'],
+    school: ['That is a lot of {things}. Count each exactly once, I count along.', 'Count the {things} one after another, each exactly once. I count along.'],
   },
   // N22 estimate roughly
   'N22:recognize': {
