@@ -518,4 +518,35 @@ export default [
         questions: ['S1:recognize', 'S2:recognize', 'S2:check'], layout: 'spread' },
     ],
   },
+  {
+    id: 'build-stairs',
+    name: 'The staircase to the loft bed',
+    station: 'home',
+    setting: 'build-stairs',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5],
+    occasions: ['The staircase up to the loft bed has fallen apart.', 'The steps up to the bed lie all over the floor.'],
+    orders: [
+      // The steps in order, two steps compared, the top step wobbles and loses blocks, then up to the bed.
+      ['build-stairs.order', 'build-stairs.compare', 'build-stairs.short', 'build-stairs.climb'],
+      ['build-stairs.order', 'build-stairs.short', 'build-stairs.compare', 'build-stairs.climb'],
+    ],
+    parents: {
+      why: 'Stairs are towers from small to big: every step one block higher than the one before.',
+      tip: 'Build towers with your child and ask: Which one is higher? Which one comes next?',
+    },
+    open: [],
+    end: 'the staircase stands, and everybody climbs up to the bed',
+    events: [
+      { id: 'build-stairs.order', what: 'The steps are towers of soft blocks. Put them in order, from the smallest to the biggest. Which step goes here?',
+        questions: ['M2:do', 'M2:recognize'], layout: 'row', required: true },
+      { id: 'build-stairs.compare', what: 'Somebody says: this step is higher than that one. Is that right?',
+        questions: ['M1:check'], layout: 'row' },
+      { id: 'build-stairs.short', what: 'The top step wobbles, and blocks roll under the bed. It needs one more than the step before. How many are missing?',
+        questions: [...ranged('N9-more:predict', [3, 5]), ...ranged('N15:recognize', [3, 5])], layout: 'row' },
+      { id: 'build-stairs.climb', what: 'The staircase stands. How many steps up to the bed?',
+        questions: ranged('N6:recognize', [3, 5]), layout: 'row', required: true },
+    ],
+  },
 ];

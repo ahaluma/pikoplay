@@ -724,3 +724,34 @@ under the bed and the teddy between the pillows, hide and seek, the guest going 
   carton and at least three eggs left.
 - The way with a nearly empty carton always starts with "Are there enough?" and the answer is no.
 - The guest does not go home after baking; everybody walks on to the crossroads together.
+
+**Built in the second step: laying the table** (the activity "Eating at home", PR 37). Changed while building:
+
+- The knob is "places at the table in the end" (3 to 5) instead of the number of visitors. When we are only two
+  and the table has three places, one surprise visitor comes with the doorbell.
+- "How many are there now?" with two groups (N16) only with five places.
+- The visitors join the scene when they come in and talk like the friends, but only the hosts fetch things.
+- The spoon goes on the right as the child sees the table; the napkin lies on the left.
+- The cake: two pieces each up to three at the table, otherwise one or two each.
+- Before the doorbell rings, whatever was not laid yet is laid quietly.
+
+**Built in the third step: tidying up** (the activity "Tidying up the bedroom", PR 38). Changed while building:
+
+- The hiding places are the wardrobe, the long curtain and the curtain under the loft bed instead of the box and
+  the tent.
+- Balls and cuddly toys are not toy kinds of the boxes: the ball and the teddy have their own places.
+- With Piko alone, Piko hides and giggles "Not there!" when the child points to the wrong place.
+- When the child puts many toys into the wrong boxes, the friend names two of them and moves the rest quietly.
+
+**Built in the fourth step: the staircase** (the activity "The staircase to the loft bed"). Changed while
+building:
+
+- The top step is the one that wobbles, so "How many are missing?" and "one more" always count up to the number
+  of steps (3, or 4 or 5), never more.
+- The fallen steps lie on the floor as rows of blocks; the child stands them up by tap or drag into the places
+  left of the bed. From four steps on, a friend stands the smallest one up before "Which step goes here?", so
+  three are left to choose from.
+- When the order is wrong, the one who checks climbs up and says once "This one is too high" and "This one is
+  smaller. It goes further forward."; further wrong steps are moved quietly.
+- At the staircase the friends are drawn a little smaller, so they stay in the picture up in the bed, and the long
+  window curtain is drawn back.

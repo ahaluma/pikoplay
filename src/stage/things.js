@@ -351,6 +351,29 @@ const TEDDY = '<circle cx="-11" cy="-20" r="6" fill="#a86b3c"/><circle cx="11" c
 const WIGGLE = '<g fill="none" stroke="#2b1a10" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M-10 -14 q8 14 0 28"/><path d="M0 -20 q11 20 0 40"/><path d="M10 -14 q8 14 0 28"/></g>';
 Object.assign(PICTURE, { wiggle: () => WIGGLE, toy: (i = 0) => toy(i), toybox: (i = 0) => toybox(i), shapebox: () => shapebox(), block: (i = 0) => block(i), ball: () => BALL, teddy: () => TEDDY });
 
+// ---------- Home: the staircase to the loft bed
+
+// A step is a tower of soft blocks, all of one colour. i: colour times ten plus the number of blocks; plus 100
+// when the tower has fallen over and lies on its side. Origin in the middle of the tower. A block is STAIR_BLOCK
+// wide and high (standing); a script scales the tower so that the top step reaches the bed.
+export const STAIR_BLOCK = { w: 64, h: 40 };
+export const STAIR_COLOURS = ['#e0524a', '#f2c230', '#3d8bd3', '#4caf50', '#f59ab4'];
+const STAIR_DARK = ['#a8322b', '#b58a14', '#2b6aa6', '#2f7f3a', '#c4648a'];
+function stair(i) {
+  const lying = i >= 100, c = Math.floor((i % 100) / 10) % STAIR_COLOURS.length, k = Math.max(1, i % 10);
+  const { w, h } = STAIR_BLOCK;
+  // A soft block: rounded, with a light top and a seam.
+  const one = (x, y, bw, bh) => `<rect x="${x + 1.5}" y="${y + 1.5}" width="${bw - 3}" height="${bh - 3}" rx="9" fill="${STAIR_COLOURS[c]}" stroke="${STAIR_DARK[c]}" stroke-width="3"/>`
+    + `<rect x="${x + 7}" y="${y + 6}" width="${bw - 14}" height="${Math.min(bw, bh) * 0.22}" rx="4" fill="#fff" opacity=".35"/>`;
+  let out = '';
+  if (lying) for (let j = 0; j < k; j++) out += one(-k * h / 2 + j * h, -w / 2, h, w);
+  else for (let j = 0; j < k; j++) out += one(-w / 2, k * h / 2 - (j + 1) * h, w, h);
+  return out;
+}
+// Half width and height of a step with k blocks, standing or lying, in the picture's own units.
+export const stairSize = (k, lying = false) => (lying ? [k * STAIR_BLOCK.h / 2, STAIR_BLOCK.w / 2] : [STAIR_BLOCK.w / 2, k * STAIR_BLOCK.h / 2]);
+Object.assign(PICTURE, { stair: (i = 1) => stair(i) });
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -375,7 +398,7 @@ export const THING_SIZE = {
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
-  dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
+  stair: [32, 20], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

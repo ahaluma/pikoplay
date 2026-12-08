@@ -12,7 +12,8 @@ Where the port of the Eulentour stations (`ahaluma/eulentour-vs`) into PikoPlay 
 
 1. **Home (Eulentour H1 to H3).** The plan is in [station plans](station-plans.md#home-baking-laying-the-table-tidying-up-and-the-staircase-to-the-loft-bed-approved-8-december-2026):
    baking, laying the table, tidying up, and the new staircase to the loft bed (concept). Approved on 8 December 2026;
-   built in this order, one pull request each. Baking is built (PR 35); laying the table is next.
+   built in this order, one pull request each. Baking (PR 36), laying the table (PR 37) and tidying up (PR 38) are
+   merged; the staircase is the last pull request.
 2. **Ditch (Eulentour T2).** Not planned yet.
 
 ## How the work is done

@@ -9,7 +9,7 @@
 import { Q, WIDTH, views } from './grid.js';
 
 const WALL = 4.3, GROUND = 4.6;
-const SCALE = 0.7;
+const SCALE = 0.7, LOFT_SCALE = 0.5;
 // Where the friends stand behind the table, in fields.
 const ROW = { piko: 5.0, player: 9.4, guest: 13.6 };
 // The table top (seen from above, a little), its front edge and the legs, in fields.
@@ -48,12 +48,13 @@ const DINING_SPOTS = {
   'by:door': { x: (DOOR.from + DOOR.to) / 2, y: GROUND }, 'by:dresser': { x: 16.4, y: GROUND }, 'by:wall': { x: 16.2, y: GROUND },
 };
 
-export function layout() {
+export function layout(part = 'kitchen') {
   const y = GROUND * Q;
   const seats = Object.fromEntries(Object.entries(ROW).map(([k, f]) => [k, { x: f * Q, y }]));
   // Visitors at the dining table (they come in through the door).
   for (let i = 0; i < 3; i++) seats[`visitor${i}`] = { x: (DOOR.from - 3) * Q, y };
-  return { id: 'home', scale: SCALE, width: WIDTH * Q, ground: y, horizon: WALL * Q, bubbleScale: 0.5, seats, offLeft: -9 * Q, offRight: 29 * Q };
+  // On the staircase the friends climb up to the loft bed, so they are drawn smaller there, and stay in the picture.
+  return { id: 'home', scale: part === 'loft' ? LOFT_SCALE : SCALE, width: WIDTH * Q, ground: y, horizon: WALL * Q, bubbleScale: 0.5, seats, offLeft: -9 * Q, offRight: 29 * Q };
 }
 
 const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, ry: ry * Q });
@@ -80,9 +81,13 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'teddy:between', 'teddy:front', 'teddy:end'   between the pillows, in front of them, at the end of the bed
 //   'hide:wardrobe', 'hide:curtain', 'hide:bed'   hiding in the wardrobe, behind the curtain, under the loft bed
 //   'by:wardrobe', 'by:curtain', 'by:bed'   standing there
+//
+// At the staircase (the bedroom without the long curtain; the steps themselves: STAIRS, src/stations/home/scene.js):
+//   'lie:0' to 'lie:4'   a fallen step lying on the floor     'sit:piko'   sitting up in the loft bed
+//   'under:bed'          under the loft bed, where blocks roll
 export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right',
   'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door',
-  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide'];
+  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'lie', 'sit', 'under'];
 export function place(name, L) {
   const parts = String(name).split(':');
   const [a, b, c] = parts, i = Number(b), j = Number(c);
@@ -98,6 +103,8 @@ export function place(name, L) {
   if (a === 'box') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < 3 ? field(1.6 + 2.0 * i, 6.25, 0.8, 0.55) : null;
   if (a === 'toy') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < TOYS.length ? field(TOYS[i][0], TOYS[i][1], 0.35, 0.3) : null;
   if (a === 'block') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < 4 ? field(13.4 + 0.75 * i, 6.95, 0.3, 0.3) : null;
+  if (a === 'lie') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < LIE.length ? field(LIE[i][0], LIE[i][1], 1.2, 0.5) : null;
+  if (a === 'sit') return parts.length === 2 && SIT[b] !== undefined ? field(SIT[b], LOFT.frame, 0.5, 0.4) : null;
   if (a === 'room') return parts.length === 2 && ROOM_WAIT[b] !== undefined ? field(ROOM_WAIT[b], GROUND, 0.6, 0.4) : null;
   if (BEDROOM_SPOTS[name]) return field(BEDROOM_SPOTS[name].x, BEDROOM_SPOTS[name].y);
   if (a === 'spare') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < SPARE.length ? field(SPARE[i], 3.95, 0.38, 0.6) : null;
@@ -165,15 +172,21 @@ function table() {
 // them is hidden. The toy boxes stand in front on the left, the toys lie on the floor, the shape box on the right.
 export const WARDROBE = { from: 0.2, to: 2.8, top: 0.9, bottom: 4.75 };
 export const CURTAIN = { from: 11.2, to: 13.0, top: 0.45, bottom: 4.75 };
-export const LOFT = { from: 13.4, to: 19.8, top: 1.75, frame: 2.2, hang: 15.6, bottom: 4.75 };
+const LOFT_FROM = 13.4;
+export const LOFT = { from: LOFT_FROM, to: 19.8, top: 1.75, frame: 2.2, hang: 15.6, bottom: 4.75 };
 const ROOM_WAIT = { piko: 4.0, player: 5.6, guest: 7.2 };
+// At the staircase: where the fallen steps lie on the floor, in front, and where the friends sit up in the bed.
+const LIE = [[3.4, 5.9], [7.0, 5.9], [10.6, 6.0], [5.2, 6.95], [8.8, 6.95]];
+const SIT = { piko: 16.8, player: 17.9, guest: 19.0 };
+// The steps stand on the floor left of the loft bed and reach up to the bed frame (src/stations/home/scene.js).
+export const STAIRS = { right: LOFT_FROM, floor: 4.75, top: 2.2, span: 4.1 };
 const TOYS = [[7.2, 5.5], [8.6, 6.4], [10.0, 5.6], [11.3, 6.6], [12.4, 5.5], [7.9, 6.9], [9.4, 6.9], [10.9, 5.3], [12.0, 7.0]];
 const BEDROOM_SPOTS = {
   shapes: { x: 15.2, y: 6.0 }, ball: { x: 17.6, y: 6.6 }, teddy: { x: 19.0, y: 6.4 },
   'ball:under': { x: 14.5, y: 4.45 }, 'ball:on': { x: 18.0, y: 1.5 }, 'ball:next': { x: 12.9, y: 5.0 },
   'teddy:between': { x: 15.1, y: 1.45 }, 'teddy:front': { x: 15.1, y: 2.0 }, 'teddy:end': { x: 18.7, y: 1.45 },
   'hide:wardrobe': { x: (WARDROBE.from + WARDROBE.to) / 2, y: GROUND }, 'hide:curtain': { x: (CURTAIN.from + CURTAIN.to) / 2, y: GROUND },
-  'hide:bed': { x: 17.6, y: GROUND }, 'by:wardrobe': { x: 3.4, y: GROUND }, 'by:curtain': { x: 10.4, y: GROUND }, 'by:bed': { x: 14.6, y: GROUND },
+  'hide:bed': { x: 17.6, y: GROUND }, 'under:bed': { x: 16.4, y: 4.5 }, 'by:wardrobe': { x: 3.4, y: GROUND }, 'by:curtain': { x: 10.4, y: GROUND }, 'by:bed': { x: 14.6, y: GROUND },
 };
 
 // The wall's window with a short curtain on the left (the long one is in front), a rug and a lamp.
@@ -186,7 +199,7 @@ function bedroom() {
 }
 
 // The wardrobe, the long curtain and the loft bed with the curtain under it: in front of the characters.
-function bedroomFront() {
+function bedroomFront(curtain = true) {
   const w = WARDROBE, c = CURTAIN, b = LOFT;
   let folds = '';
   for (let x = c.from + 0.3; x < c.to; x += 0.45) folds += `<path d="M${x * Q} ${c.top * Q + 10} V${c.bottom * Q}" stroke="#5a3690" stroke-width="3" opacity=".35"/>`;
@@ -195,8 +208,8 @@ function bedroomFront() {
   return `<g><rect x="${w.from * Q}" y="${w.top * Q}" width="${(w.to - w.from) * Q}" height="${(w.bottom - w.top) * Q}" rx="8" fill="#d8a46a" stroke="#8a5a2b" stroke-width="5"/>
     <path d="M${((w.from + w.to) / 2) * Q} ${w.top * Q} V${w.bottom * Q}" stroke="#8a5a2b" stroke-width="4"/>
     <g fill="#f2c230">${[-0.18, 0.18].map((d) => `<circle cx="${((w.from + w.to) / 2 + d) * Q}" cy="${2.8 * Q}" r="6"/>`).join('')}</g></g>
-  <g><rect x="${c.from * Q}" y="${(c.top - 0.12) * Q}" width="${(c.to - c.from + 0.3) * Q}" height="8" rx="4" fill="#8a5a2b"/>
-    <path d="M${c.from * Q} ${c.top * Q} H${c.to * Q} Q${(c.to + 0.15) * Q} ${2.6 * Q} ${c.to * Q} ${c.bottom * Q} H${c.from * Q} Q${(c.from - 0.15) * Q} ${2.6 * Q} ${c.from * Q} ${c.top * Q}Z" fill="#7b4fb5" stroke="#5a3690" stroke-width="3"/>${folds}</g>
+  ${curtain ? `<g><rect x="${c.from * Q}" y="${(c.top - 0.12) * Q}" width="${(c.to - c.from + 0.3) * Q}" height="8" rx="4" fill="#8a5a2b"/>
+    <path d="M${c.from * Q} ${c.top * Q} H${c.to * Q} Q${(c.to + 0.15) * Q} ${2.6 * Q} ${c.to * Q} ${c.bottom * Q} H${c.from * Q} Q${(c.from - 0.15) * Q} ${2.6 * Q} ${c.from * Q} ${c.top * Q}Z" fill="#7b4fb5" stroke="#5a3690" stroke-width="3"/>${folds}</g>` : ''}
   <g><rect x="${b.from * Q}" y="${(b.top - 0.15) * Q}" width="18" height="${(b.bottom - b.top + 0.15) * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
     <rect x="${b.to * Q - 18}" y="${(b.top - 0.15) * Q}" width="18" height="${(b.bottom - b.top + 0.15) * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
     <rect x="${b.hang * Q}" y="${b.frame * Q}" width="${(b.to - b.hang) * Q - 18}" height="${(b.bottom - b.frame) * Q}" fill="#5fb3a6" stroke="#2f7f78" stroke-width="3"/>${hang}
@@ -237,9 +250,11 @@ export function paint(L, part = 'kitchen') {
   if (part === 'kitchen') return { world: `${room()}${kitchen()}`, ground: '', front: table() };
   if (part === 'dining') return { world: `${room()}${dining()}`, ground: '', front: diningTable() };
   if (part === 'bedroom') return { world: `${room(false)}${bedroom()}`, ground: '', front: bedroomFront() };
+  // The staircase: the bedroom with the window curtain drawn back, so the steps stand free left of the loft bed.
+  if (part === 'loft') return { world: `${room(false)}${bedroom()}`, ground: '', front: bedroomFront(false) };
   throw new Error(`No room ${part} at home yet`);
 }
 
 export function homeBackdrop(part = 'kitchen') {
-  return { id: 'home', layout: layout(), paint: (L) => paint(L, part), place, LAYER, views, part };
+  return { id: 'home', layout: layout(part), paint: (L) => paint(L, part), place, LAYER, views, part };
 }

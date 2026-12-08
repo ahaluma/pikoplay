@@ -666,4 +666,23 @@ export default {
     big: ['Schau dir die Form an. Passt er, wenn wir ihn drehen?', 'Wenn wir ihn drehen, passt er dann?'],
     school: ['Schau dir die Form genau an. Passt er, wenn wir ihn drehen?', 'Wenn wir ihn drehen, passt er dann ins Loch?'],
   },
+  // Die Treppe zum Hochbett (M2 machen und erkennen, M1 prüfen). Nach Eulentour G2 und G1·Pr.
+  'M2:do': {
+    little: ['Erst klein, dann groß.', 'Stell sie der Größe nach auf.'],
+    middle: ['Stell die {things} der Größe nach auf.', 'Ordne die {things}: vom kleinsten zum größten.'],
+    big: ['Ordne die {things} der Größe nach, vom kleinsten zum größten.', 'Stell die {things} in eine Reihe, vom kleinsten bis zum größten.'],
+    school: ['Ordne alle {things} der Größe nach, angefangen beim kleinsten.', 'Bring die {things} in eine Reihe, vom kleinsten bis zum größten.'],
+  },
+  'M2:recognize': {
+    little: ['Was kommt als Nächstes?', 'Was kommt hierhin?'],
+    middle: ['Was kommt als Nächstes in die Reihe?', 'Schau dir die Reihe an. Was kommt hierhin?'],
+    big: ['Schau dir die Reihe genau an. Was kommt als Nächstes?', 'Von klein nach groß: Was kommt hierhin?'],
+    school: ['Die Reihe geht von klein nach groß. Was kommt als Nächstes?', 'Schau dir die Reihe an. Was gehört an diese Stelle?'],
+  },
+  'M1:check': {
+    little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
+    middle: ['{who} sagt: Der ist länger. Stimmt das?', 'Hat {who} recht, welcher länger ist?'],
+    big: ['{who} schaut beide an und sagt: Der ist länger. Stimmt das?', '{who} ist sich sicher: Der ist länger. Stimmt das?'],
+    school: ['{who} vergleicht beide und sagt: Der ist länger. Stimmt das?', '{who} behauptet: Der hier ist länger. Stimmt das?'],
+  },
 };

@@ -160,6 +160,11 @@ export const activities = {
     why: 'Aufräumen ist Sortieren: Jedes Ding hat seine Kiste. Wörter wie unter, zwischen und hinter sagen, wo etwas ist.',
     tip: 'Räumen Sie gemeinsam auf und fragen Sie: In welche Kiste gehört das? Wohin gehört der Ball?',
   },
+  'build-stairs': {
+    name: 'Die Treppe zum Hochbett',
+    why: 'Eine Treppe sind Türme von klein nach groß: Jede Stufe ist einen Klotz höher als die davor.',
+    tip: 'Bauen Sie mit Ihrem Kind Türme und fragen Sie: Welcher ist höher? Welcher kommt als nächster?',
+  },
   'feed-ducks': {
     name: 'Enten füttern',
     why: 'Beim Spazierengehen ist überall Mathematik: Wie viele Enten? Reicht das Brot?',

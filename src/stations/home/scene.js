@@ -1,7 +1,8 @@
 // Home as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/home.js).
-import { layout, place, EGGS, PILE, SEATS as SEAT_X } from '../../stage/backdrops/home.js';
-import { thingPicture, THING_SIZE } from '../../stage/things.js';
+import { layout, place, EGGS, PILE, SEATS as SEAT_X, STAIRS, LOFT } from '../../stage/backdrops/home.js';
+import { Q } from '../../stage/backdrops/grid.js';
+import { thingPicture, THING_SIZE, STAIR_BLOCK, stairSize } from '../../stage/things.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -93,3 +94,34 @@ export const ROOM_SIZE = {
   toy: THING_SIZE.toy, toybox: THING_SIZE.toybox, shapebox: THING_SIZE.shapebox, block: THING_SIZE.block, ball: THING_SIZE.ball, teddy: THING_SIZE.teddy,
   hide: [70, 110], spot: [26, 22],
 };
+
+// ---------- The staircase to the loft bed
+
+// Where the fallen steps lie, where the friends sit up in the bed, where the blocks roll to.
+export const LIE = Array.from({ length: 5 }, (_, i) => at(`lie:${i}`));
+export const SIT = { piko: at('sit:piko'), player: at('sit:player'), guest: at('sit:guest') };
+export const UNDER_BED = at('under:bed');
+export const BY_BED = at('by:bed');
+
+// The staircase with n steps: the top step reaches the bed frame, so a block is 1/n of the height; the steps are
+// drawn bigger or smaller (scale s) to fit. All in script units.
+//   tower(i, k)  the middle of a tower of k blocks standing at place i (0 at the bottom, by the wall)
+//   on(i, k)     where somebody stands on top of it          block(i, j)   the middle of its block j (0 at the bottom)
+//   slot(i)      the place i as a target, the whole height    foot          in front of the lowest step
+export function stairsFor(n) {
+  const h = ((STAIRS.floor - STAIRS.top) / n) * Q, s = h / STAIR_BLOCK.h, w = STAIR_BLOCK.w * s;
+  const x = (i) => STAIRS.right * Q - (n - i - 0.5) * w, floor = STAIRS.floor * Q;
+  return {
+    n, s, h, w,
+    tower: (i, k) => ({ x: x(i), y: floor - (k * h) / 2 }),
+    on: (i, k) => ({ x: x(i), y: floor - k * h }),
+    block: (i, j) => ({ x: x(i), y: floor - (j + 0.5) * h }),
+    slot: (i) => ({ x: x(i), y: floor - (STAIRS.floor - STAIRS.top) * Q / 2 }),
+    slotSize: [w / 2, ((STAIRS.floor - STAIRS.top) * Q) / 2],
+    foot: { x: x(0) - w, y: STAND.player.y },
+    bed: { x: (LOFT.from + 0.7) * Q, y: LOFT.frame * Q },
+  };
+}
+
+export const STAIR_PICTURES = { stair: (colour, k, lying = false) => thingPicture('stair', (lying ? 100 : 0) + colour * 10 + k) };
+export const STAIR_SIZE = { stair: stairSize, mark: (s) => [STAIR_BLOCK.w * s / 2, STAIR_BLOCK.h * s / 2] };
