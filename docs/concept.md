@@ -1,0 +1,117 @@
+# PikoPlay – Concept for Version 1
+
+PikoPlay is the clean rebuild of the preschool maths game that grew up as *Eulentour Vorschule* (repository `ahaluma/eulentour-vs`, state of 6 December 2026). Most ideas and a lot of code come from there. This document says what PikoPlay is, what stays, what changes, and how we get to Version 1.
+
+Where this document and the code disagree, the code wins and this document is fixed.
+
+## In one sentence
+
+PikoPlay is a maths game for children aged 3 to 6: the child walks through a small world as its own character, together with friends, meets everyday situations and does maths along the way, without it ever feeling like a test.
+
+## Project language
+
+The project language is **English**: code, identifiers, comments, documentation, commit messages and pull requests. Developers anywhere in the world should be able to read and extend it. The game itself is built in English first; German and Nepali follow once the game runs (translations only touch what is spoken or written, never the logic).
+
+## What is different from Eulentour
+
+1. **A group of friends instead of a leading owl.** The owl is called **Piko**. She is one friend among others, not the teacher. Who brings things, who asks, who makes a mistake and who checks rotates. The player's own character also asks questions on its own.
+2. **The code does what the model promises.** The gaps the review found are not carried over (see below).
+3. **One way to build a station.** One station format, no leftovers from the first prototype.
+
+## Who it is for
+
+- **Children aged 3 to 6.** Children who are further along get first-grade content. Age is only the starting point.
+- **Parents** set up to six children per device, set the play time, see in the parents' view what their child can do and get ideas for everyday life.
+
+## What stays
+
+- **Voluntary.** No points and no rewards for correct answers, no praise as a verdict, no tricks that keep a child at the screen. The stars on the chalkboards in the treehouse and the bedroom stay: they belong to games played against each other and have nothing to do with learning.
+- **A natural end.** The child can go home at any time. When the play time is over, the group gets tired.
+- **Maths lives in everyday life.** Picnic, pond, playground, home, brook. Maths is never a separate game, it is what the situation needs anyway. When a number changes, you see why.
+- **Do, answer, watch.** Doing nothing is never a mistake. There is no "Do you want to join?".
+- **Five perspectives** on every skill: do, recognize, predict, check, apply.
+- **No arithmetic symbols** in preschool.
+- **Everything is spoken.** Children do not read: the picture explains the situation, speech carries the request. Handling is shown by gaze, a pointing hand and a glow; the maths question is said.
+- **Tap help:** golden rings, glowing things, after a pause the pointing hand.
+- **Patterns to discover:** the changing greetings and the baby frog with its names.
+- **The secret treehouse** with its three games.
+- **Technology:** static HTML, CSS and JavaScript, no server, no build step, no third-party packages. Works offline. Data stays on the device.
+
+## What is new
+
+### Characters: Smiley and twelve animals
+
+The child picks one of thirteen characters: Smiley and twelve animals. Nine animals exist already (bear, dino, fox, hare, cat, squirrel, hedgehog, frog, mouse). New are **kangaroo, penguin and unicorn**, each with its own nature, greeting and voice. The other nine smileys of Eulentour (queen, cook, wizard, …) are gone.
+
+### The group: everyone takes turns
+
+Piko has no special role any more. For all characters in a scene (player, Piko, guest, side characters with a speaking part):
+
+- **Bringing things rotates.** Sometimes Piko brings the juice, sometimes the guest the blanket, sometimes the player the biscuits. It changes and does not repeat right away.
+- **Equal share of talk.** Every character speaks roughly 1 / (number of characters in the scene). With player, Piko and a guest, about a third each.
+- **Everyone asks.** The player's character asks questions on its own, without the child doing anything. Questions go to the child or to another character.
+- **Everyone may be wrong, everyone checks.** A wrong claim to check can come from any character. Checking ("Let's check.") also rotates.
+- **Showing how** is done by whoever's turn it is.
+- **The treehouse** is still Piko's. She invites because it is her house, not because she leads.
+
+Technically this is one rule in one place (the *cast* of a scene), not special cases in every station.
+
+### Stations: what changes in content
+
+- **Bedroom:** "books by size onto the shelf" is gone. New is the **staircase to the loft bed**: it is made of blocks like the bridge at the brook, but of different material and colours, and it is broken. The player's character asks Piko and the guest (if there is one) for help. Together they build it.
+- **Picnic:** **see-through cups**, sometimes with different widths. Comparisons are practised there: where is more in it? How high does the juice stand in the wide cup?
+- **Ice-cream van:** the broken chain (Eulentour PR 11), as built.
+- **Sandpit:** the reworked flow (Eulentour PR 5), as built.
+- **Changing objects** (PR 6), estimating and "what comes first?" (PR 8) stay.
+
+## What the review asked for, and PikoPlay does from the start
+
+The reviews (ChatGPT, Gemini, checked against the code on 8 December 2026) found one real gap: the model was well described, but the game only used part of it. In PikoPlay:
+
+1. **Every answer lands on the right skill.** Stations report the model's question directly (for example `N8-fewer-5:recognize`). There are no old keys and no guessing from the spoken sentence, so a "fewer" answer never counts for "more".
+2. **"Secure" means understood, not only correct.** A skill is secure only when it succeeded from at least two perspectives, one of them predict, check or apply, on two different days. With yes/no answers it takes four out of five; slow answers do not count.
+3. **The controller really controls.** What is set up (amounts, guests, sizes) is chosen by the controller (`chooseSetup`). How a question sounds depends on the child's age (`phrase`).
+4. **One cycle, one format.** Every station is a sequence of events: state, situation, event, new state. A question and an answer are events too, whoever asks.
+5. **No leftovers.** Not carried over: the first prototype's places, the version 2 learning state, the story generator, the old selection and the biscuit placement test.
+6. **Simulation is not proof.** The simulation checks the rules. Whether children actually learn is shown by a small test with real children before Version 1.
+
+## What is reused
+
+The rebuild does not copy everything at once. It takes over one part at a time, checks it and adapts it:
+
+| Part | From Eulentour | How |
+| --- | --- | --- |
+| Data model (skills, questions, setup knobs, anchors) | `inhalt/modell/` | take over in English, adapt who asks |
+| Controller and knowledge state | `js/steuerung.js` | take over in English, new rule for "secure" |
+| Stage, characters, input, tap help | `js/quer/` | take over, only Smiley and animals |
+| Voices, speech, languages | `js/stimmen.js`, `js/sprache*.js` | take over, English first |
+| Stations | `js/stationen/` | one at a time into the one format, with the rotating cast |
+| Frame, start page, parents' area, storage | `js/quer/rahmen.js`, `startseite.js`, `eltern*` | take over, storage key `pikoplay`; no data is imported from Eulentour, every child starts fresh |
+| Tests and content checks | `test/`, `werkzeuge/` | come along with each part |
+
+## The road to Version 1
+
+Every step is its own pull request, is playable or testable, and is accepted before the next one starts.
+
+1. **Concept** (this document).
+2. **Data model and controller:** skills, questions, phrasing by age, setup knobs, memory, anchors, state trees, the controller with the review fixes, the rotating cast. Tests and checks in GitHub Actions.
+3. **First station, in English:** the pond (feeding the ducks), from start to end, in the one station format, with the rotating cast and the real controller. This fixes the station format.
+4. **Frame:** start page, parents' area, storage, offline.
+5. **The day:** crossroads, taking turns at the signpost, guests, getting tired, going home.
+6. **The other stations**, one by one: picnic (with cups), brook, playground (slide, ice-cream van, frog pond, seesaw and sandpit), home (cake, dinner, bedroom with the staircase), the ditch.
+7. **Treehouse and patterns:** treehouse with its three games, greetings, baby frog.
+8. **German and Nepali.**
+9. **Test with 3 to 5 children:** before, right after, after a week. Then corrections.
+10. **Version 1.**
+
+## What Version 1 contains
+
+- All stations that run in Eulentour's day today (14 activities and the treehouse), with the changes above.
+- English, German and Nepali; up to six children per device; parents' area with backup.
+- First-grade content for children who are further along.
+
+Not in Version 1: questions on the way between stations, new places, activities that exist only as data in Eulentour.
+
+## Open question
+
+- **What happens to `eulentour-vs`?** Proposal: it stays online until PikoPlay Version 1 is done and only gets bug fixes until then.
