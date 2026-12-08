@@ -569,4 +569,47 @@ export default {
     big: ['{who} looked at the line and said who stands there. Is that right?', '{who} is sure who is standing there. Is that right?'],
     school: ['{who} claims to know who is standing there. Is that right?', '{who} looked along the line and said it. Is that right?'],
   },
+  // Added with home, baking (docs/station-plans.md): N5 do, N13 recognize, N14 do, N20 apply, M6.
+  'N5:do': {
+    little: ['Can you get {n} {things}?', 'Get {n} {things}, please.'],
+    middle: ['Can you get {n} {things} for us?', 'We need {n} {things}. Can you get them?'],
+    big: ['We need exactly {n} {things}. Can you get them?', 'Can you put out {n} {things} for us?'],
+    school: ['We need exactly {n} {things}. Can you get them out?', 'Can you get exactly {n} {things} out for us?'],
+  },
+  'N13:recognize': {
+    little: ['How many are there?', 'Look quickly. How many?'],
+    middle: ['Look at the rows. How many {things} are there?', 'How many {things} can you see in the rows?'],
+    big: ['Look at the rows closely. How many {things} are there?', 'The {things} stand in rows. How many are there?'],
+    school: ['Look at the rows without counting. How many {things} are there?', 'The {things} stand in rows. How many are there altogether?'],
+  },
+  'N14:do': {
+    little: ['Split the {n} another way.', 'Put the {n} another way.'],
+    middle: ['Can you split the {n} {things} another way?', 'Put the {n} {things} in two groups, another way.'],
+    big: ['Can you split the {n} {things} into two parts another way?', 'Find another way to split the {n} {things} in two.'],
+    school: ['Can you split the {n} {things} into two parts in another way?', 'Find a different way to split the {n} {things} into two parts.'],
+  },
+  'N20:apply': {
+    little: ['Look. How many is that?', 'How many does it say?'],
+    middle: ['Look at the number. How many {things} is that?', 'There is a number. How many {things} do we need?'],
+    big: ['Look at the number closely. How many {things} do we need?', 'There is a number on it. How many {things} does it say?'],
+    school: ['Look closely at the number on it. How many {things} do we need?', 'The number tells us something. How many {things} do we need?'],
+  },
+  'M6:recognize': {
+    little: ['What do we do first?', 'What comes first?'],
+    middle: ['What do we do first?', 'Look at the things. What comes first?'],
+    big: ['Everything is mixed up. What do we do first?', 'Look at the three things. Which comes first?'],
+    school: ['It is all mixed up. Which step comes first?', 'Think about the order. What do we do first of all?'],
+  },
+  'M6:predict': {
+    little: ['That is done. What next?', 'And what comes next?'],
+    middle: ['We did that already. What comes next?', 'That is done. What do we do next?'],
+    big: ['We have done that already. What comes next now?', 'The start is done. What do we do next?'],
+    school: ['We have done the start. What comes next now?', 'That is finished. Which step comes next?'],
+  },
+  'M6:check': {
+    little: ['{who} says so. Is that right?', 'Is {who} right about that?'],
+    middle: ['{who} says that order. Is that right?', 'Is the order right that {who} says?'],
+    big: ['{who} is sure about the order. Is that right?', 'Listen to the order {who} says. Is that right?'],
+    school: ['{who} explains the order like that. Is that right?', 'Is the order right, the way {who} says it?'],
+  },
 };

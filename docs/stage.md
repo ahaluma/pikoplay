@@ -118,3 +118,16 @@ to `cake:5` on the rim and `share:r:j` in front of whoever stands at `sand:r`). 
 times ten plus the parts it holds), `mould` (parts times ten plus the full ones) and `sand-cake` are in
 `src/stage/things.js`.
 
+
+## Home
+
+`src/stage/backdrops/home.js` is the house of the player's character on the shared grid. `homeBackdrop(room)`
+paints one room; for now `'kitchen'` (the dining table and the bedroom come with their activities). The kitchen
+has a wall with a window, a shelf and a clock, the fridge on the left (`fridge`, and `by:fridge` to stand at), the
+counter with the sink and the oven on the right (`oven`, `in:oven` for the tin while it bakes, `by:oven`). In
+front stands the kitchen table, painted in the front layer, so the friends behind it show only their upper half.
+Things lie on it in two rows: at the back `recipe`, `carton:0`, `carton:1`, `bowl` and `tin`; in front the eggs
+taken out (`egg:0` to `egg:9`), or two heaps in front of the cartons (`pile:0:j`, `pile:1:j`, j up to 6). The
+things `egg`, `carton` (places times a hundred plus the eggs in it, 99 for the closed lid; `cartonPlace` says
+where each place lies), `bowl` (the yolks on the dough, 99 when stirred), `recipe` (the eggs it needs, plus 100
+for a numeral) and `tin` (0 empty, 1 with dough, 2 baked) are in `src/stage/things.js`.
