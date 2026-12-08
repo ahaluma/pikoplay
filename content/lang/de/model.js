@@ -135,6 +135,11 @@ export const activities = {
     why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, die nächste liegt eins weiter, und eine größere Zahl liegt weiter vorne. Vor- und Zurückhüpfen ist Dazutun und Wegnehmen, noch ganz ohne Plus und Minus.',
     tip: 'Hüpfen Sie über Pflastersteine oder Treppenstufen und zählen Sie mit: Wo bist du nach zwei weiteren? Wie viele fehlen noch bis oben?',
   },
+  'seesaw-sandpit': {
+    name: 'An der Wippe und im Sandkasten',
+    why: 'Eine Wippe ist eine Waage: Die schwerere Seite geht hinunter. Mit Eimern messen heißt zählen, wie oft eine kleine Einheit hineinpasst; mit einer größeren braucht man weniger.',
+    tip: 'Füllen Sie gemeinsam einen großen Krug mit einem Becher und zählen Sie mit: Wie viele Becher passen hinein? Und mit einem größeren Becher?',
+  },
   'who-comes-along': {
     name: 'Wer kommt mit?',
     why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',

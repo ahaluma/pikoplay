@@ -521,3 +521,19 @@ measuring stick, the see-through buckets and mould with a line for each part, th
 - For "How many hops to the fly?" Pip hops as many hops as the child says, and a friend counts them; if he
   falls short he hops on, if he hops too far he hops back.
 - "How many hops are still missing to get home?" is the last scene; then Pip hops home with the hops counted.
+- A visit plays at most five scenes, so there are two orders: from counting along to the leaf and the bigger
+  number, or straight to hopping (find a number, forward, the fly, back, home).
+
+**Built in the fourth step: the seesaw and the sandpit** (the activity "At the seesaw and in the sandpit")
+
+- Who is heavier comes from the characters' heights (content/characters.js): the taller one is heavier. Without
+  a guest a child of the playground rides with the player's character, one clearly taller or smaller, and says
+  goodbye before the sandpit. "I am heavier than you." is said only by a guest.
+- The line on the measuring stick is clearly above or below the partner's head for the youngest, and only a
+  little above or below for older children.
+- The question at the buckets decides how they are filled: which bucket is faster (the small one fills one
+  part, the big one two, of a mould of four), how often the small one must still pour (a mould of three or
+  four), or how often the small one fits into the big one (two to four; the mould has as many parts). Without
+  a question to the child, by age.
+- There are two sand cakes for each of us (four or six), shared out by tap or drag onto each friend's place.
+- The tower of blocks and the beetle on the stepping stones (first grade) are left out, as planned.

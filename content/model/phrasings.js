@@ -488,6 +488,43 @@ export default {
     big: ['One is this wide. How many will fit into the gap?', 'Before we lay them: how many will fit in?'],
     school: ['One of them is this wide. How many will fit into the gap?', 'Think before we lay them. How many will fit in?'],
   },
+  // Asked at the seesaw and the sandpit: M3 compare weight, M1 compare length, M5 measure with units.
+  'M3:predict': {
+    little: ['Which side will go down?', 'Which side goes down?'],
+    middle: ['Which side will go down?', 'Look at both. Which side goes down?'],
+    big: ['Before anybody sits down: which side will go down?', 'Look at both of them. Which side will go down?'],
+    school: ['Think before anybody sits down. Which side will go down?', 'Compare both of them. Which side will go down?'],
+  },
+  'M3:recognize': {
+    little: ['Who is heavier?', 'Which one is heavier?'],
+    middle: ['Look at both. Who is heavier?', 'Who is heavier, do you think?'],
+    big: ['Look at both sides closely. Who is heavier?', 'One side is down. Who is heavier?'],
+    school: ['Look at how the two sides hang. Who is heavier?', 'One side is down, one is up. Who is heavier?'],
+  },
+  'M3:check': {
+    little: ['{who} says: I am heavier. Is that right?', '{who} feels heavier. Is that right?'],
+    middle: ['{who} says: I am the heavier one. Is that right?', '{who} thinks: I am heavier. Is that right?'],
+    big: ['{who} looks at both sides and says: I am heavier. Is that right?', '{who} is sure: I am the heavier one. Is that right?'],
+    school: ['{who} claims: I am the heavier of the two. Is that right?', '{who} says: I am heavier than you. Is that right?'],
+  },
+  'M1:recognize': {
+    little: ['Does it reach the line?', 'Is it up to the line?'],
+    middle: ['Does it reach up to the line?', 'Look at the line. Does it reach it?'],
+    big: ['Look at the line closely. Does it reach up to it?', 'Does it reach all the way up to the line?'],
+    school: ['Look closely at the top and the line. Does it reach it?', 'Does it reach all the way up to the line, do you think?'],
+  },
+  'M5:apply': {
+    little: ['How often must it still pour?', 'How often again?'],
+    middle: ['One part is full. How often must it pour again?', 'How often must the small one pour again?'],
+    big: ['One part is full already. How often must the small one pour again?', 'How often must the small one still pour until it is full?'],
+    school: ['One part is full already. How often must the small one pour until it is full?', 'How often must the small one still pour to fill it up?'],
+  },
+  'M5:recognize': {
+    little: ['How often does it fit in?', 'How often does it go in?'],
+    middle: ['How often does the small one fit in?', 'How often does it fit into the big one?'],
+    big: ['Look at both. How often does the small one fit into the big one?', 'How often does the small one go into the big one?'],
+    school: ['Compare both. How often does the small one fit into the big one?', 'How often must the small one pour until the big one is full?'],
+  },
   'N18:predict': {
     little: ['{n} are there. {k} come. How many?', 'Already {n}. Then {k}. How many?'],
     middle: ['{n} are there already. {k} come. How many then?', 'There are {n}, and {k} come. How many then?'],

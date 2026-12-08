@@ -195,6 +195,45 @@ Object.assign(PICTURE, {
   leaf: () => '<path d="M-22 4 Q-10 -20 18 -14 Q26 -4 18 8 Q0 20 -22 4Z" fill="#e0a43a" stroke="#a8742a" stroke-width="2.5"/><path d="M-20 4 Q0 -2 20 -10" stroke="#a8742a" stroke-width="2" fill="none"/>',
 });
 
+// ---------- The seesaw and the sandpit (Eulentour S4)
+
+// The seesaw's board around its pivot. i: 0 level, 1 the left end down, 2 the right end down. Arm and tilt as in
+// the playground backdrop (SEESAW): 2.3 fields long, 0.42 fields up or down at the end.
+const BOARD = { arm: 138, tilt: 25 };
+// The see-through sand things: a bucket holds 1 to 4 parts of the mould (its capacity), the mould has 3 or 4
+// parts with a line for each; the sand shows how full each is.
+const sandIn = (x0, x1, yBottom, h) => (h > 0 ? `<rect x="${x0}" y="${yBottom - h}" width="${x1 - x0}" height="${h}" fill="#dcbf7a"/>` : '');
+Object.assign(PICTURE, {
+  seesaw: (i = 0) => {
+    const d = i === 1 ? BOARD.tilt : i === 2 ? -BOARD.tilt : 0;
+    return `<path d="M${-BOARD.arm} ${d} L${BOARD.arm} ${-d}" stroke="#a8742a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M${-BOARD.arm + 18} ${d * 0.87 - 4} v-22 M${BOARD.arm - 18} ${-d * 0.87 - 4} v-22" stroke="#c23b38" stroke-width="7" stroke-linecap="round"/><circle r="9" fill="#5a6f80"/>`;
+  },
+  // The red line on the measuring stick, at a height in character units (src/stage/figures.js, SCALE): drawn
+  // from the ground up, so its origin is at the foot of the stick. The backdrop scale (0.62) is applied here.
+  'stick-line': (i = 177) => {
+    const y = -i * 0.62;
+    let marks = '';
+    for (let h = 20; h < 180; h += 20) marks += `<path d="M-9 ${-h} h8" stroke="#8a7a66" stroke-width="2"/>`;
+    return `${marks}<path d="M-16 ${y} H16" stroke="#e0524a" stroke-width="5" stroke-linecap="round"/>`;
+  },
+  // i: capacity times ten plus how many parts of sand it holds now.
+  bucket: (i = 10) => {
+    const cap = Math.floor(i / 10), n = i % 10, w = 10 + cap * 5, h = 14 + cap * 7;
+    return `<path d="M${-w} ${-h} L${-w + 4} ${h} H${w - 4} L${w} ${-h}Z" fill="#bfe3f5" fill-opacity=".55" stroke="#3d8bd3" stroke-width="3"/>
+    <clipPath id="b${i}"><path d="M${-w} ${-h} L${-w + 4} ${h} H${w - 4} L${w} ${-h}Z"/></clipPath><g clip-path="url(#b${i})">${sandIn(-w, w, h, (2 * h * n) / cap)}</g>
+    <path d="M${-w} ${-h} Q0 ${-h - 18} ${w} ${-h}" fill="none" stroke="#3d8bd3" stroke-width="3"/>`;
+  },
+  // i: parts times ten plus how many parts are full.
+  mould: (i = 40) => {
+    const parts = Math.floor(i / 10), n = i % 10, h = 44, w = 26;
+    let lines = '';
+    for (let k = 1; k < parts; k++) lines += `<path d="M${-w} ${h / 2 - (h * k) / parts} h10 M${w} ${h / 2 - (h * k) / parts} h-10" stroke="#e0524a" stroke-width="2.5"/>`;
+    return `<rect x="${-w}" y="${-h / 2}" width="${2 * w}" height="${h}" rx="5" fill="#ffe4a8" fill-opacity=".5" stroke="#d6668a" stroke-width="3"/>${sandIn(-w + 2, w - 2, h / 2 - 2, ((h - 4) * n) / parts)}${lines}`;
+  },
+  'sand-cake': () => '<path d="M-18 10 L-14 -8 H14 L18 10Z" fill="#dcbf7a" stroke="#b08e4a" stroke-width="2.5"/><path d="M-14 -2 H14" stroke="#b08e4a" stroke-width="2" opacity=".6"/>',
+});
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -215,6 +254,7 @@ export const THING_SIZE = {
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
   slat: [26, 50], 'slat-small': [22, 28], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
+  seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
 };
 

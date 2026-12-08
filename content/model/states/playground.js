@@ -61,4 +61,13 @@ export default [
       'frog-pond.bigger': () => null,
     },
   }),
+  // At the seesaw and the sandpit. Comparing weight and length and measuring with buckets have no number range,
+  // nor has sharing the sand cakes (two for each of us). Who sits where, the buckets and the cakes are the
+  // script's business.
+  sequence({
+    activity: 'seesaw-sandpit',
+    start: ({ guests }) => ({ people: 2 + guests }),
+    samples: [{ guests: 0 }, { guests: 1 }],
+    numberOf: () => null,
+  }),
 ];
