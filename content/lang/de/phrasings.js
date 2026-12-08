@@ -96,10 +96,10 @@ export default {
   },
   // N8 compare amounts exactly
   'N8-same:apply': {
-    little: ['Jeder will ein Stück. Reicht das?', 'Ein Stück für jeden. Reicht das?'],
-    middle: ['Jeder will ein Stück. Reichen die Stücke?', 'Für jeden ein Stück. Reichen die Stücke?'],
-    big: ['Jeder bekommt ein Stück. Reichen die Stücke für alle?', 'Hier sind {things} und Stücke. Reicht es, wenn jeder eins bekommt?'],
-    school: ['Jeder möchte genau ein Stück. Reichen die Stücke für alle?', 'Für jeden soll ein Stück da sein. Reichen die Stücke?'],
+    little: ['Für jeden ein Stück. Wie viele Stücke?', 'Jeder bekommt ein Stück. Wie viele Stücke?'],
+    middle: ['Jeder bekommt ein Stück. Wie viele Stücke brauchen wir?', 'Für jeden ein Stück. Wie viele Stücke sind das?'],
+    big: ['Jeder von ihnen bekommt ein Stück. Wie viele Stücke brauchen wir?', 'Wir wollen für jeden ein Stück. Wie viele Stücke sind das?'],
+    school: ['Jeder soll genau ein Stück bekommen. Wie viele Stücke brauchen wir?', 'Genau ein Stück für jeden. Wie viele Stücke sind das?'],
   },
   // N11 ordinal numbers
   'N11:recognize': {
@@ -205,5 +205,30 @@ export default {
     middle: ['{who} sagt: Das sind ungefähr {n}. Stimmt das?', '{who} schaut kurz hin: ungefähr {n}. Stimmt das?'],
     big: ['{who} schaut nur kurz hin und sagt: ungefähr {n}. Stimmt das?', '{who} schätzt, ohne zu zählen: ungefähr {n}. Stimmt das?'],
     school: ['{who} schätzt, ohne zu zählen, und sagt: ungefähr {n}. Stimmt das?', '{who} behauptet: Das sind ungefähr {n} {things}. Stimmt das?'],
+  },
+  // Asked at the pond (diving, bread)
+  'N8-same:check': {
+    little: ['{who} sagt: Das reicht. Stimmt das?', '{who} meint, die Stücke reichen. Stimmt das?'],
+    middle: ['{who} sagt: Die Stücke reichen für alle. Stimmt das?', '{who} meint, die Stücke reichen für alle. Stimmt das?'],
+    big: ['{who} schaut die Stücke an und sagt: Das reicht für alle. Stimmt das?', '{who} ist sicher, die Stücke reichen für alle. Stimmt das?'],
+    school: ['{who} behauptet, die Stücke reichen für alle. Stimmt das?', '{who} sagt, die Stücke werden für alle reichen. Stimmt das?'],
+  },
+  'N7:check': {
+    little: ['{who} sagt: Jetzt {n}. Stimmt das?', '{who} meint, jetzt sind es {n}. Stimmt das?'],
+    middle: ['{who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} meint, jetzt sind es {n} {things}. Stimmt das?'],
+    big: ['{who} schaut hin und sagt: Jetzt sind es {n} {things}. Stimmt das?', '{who} ist sicher, jetzt sind es {n} {things}. Stimmt das?'],
+    school: ['{who} behauptet, jetzt sind es nur noch {n} {things}. Stimmt das?', '{who} sagt, jetzt sind es insgesamt {n} {things}. Stimmt das?'],
+  },
+  'N8-more:recognize': {
+    little: ['Wo sind mehr {things}?', 'Wo gibt es mehr {things}?'],
+    middle: ['Wo sind mehr {things}, hier oder dort?', 'Schau dir beide an. Wo sind mehr {things}?'],
+    big: ['Schau dir beide genau an. Wo sind mehr {things}?', 'Hier und dort sind {things}. Wo sind mehr?'],
+    school: ['Vergleiche beide Mengen. Wo sind mehr {things}?', 'Du kannst auch zählen. Wo sind mehr {things}?'],
+  },
+  'N2:check': {
+    little: ['{who} sagt: {n}. Stimmt das?', '{who} meint, es waren {n}. Stimmt das?'],
+    middle: ['{who} hat kurz hingeschaut und sagt: {n}. Stimmt das?', '{who} sagt, es waren {n}. Stimmt das?'],
+    big: ['{who} hat nur einen Moment hingeschaut und sagt: {n}. Stimmt das?', '{who} ist sicher, es waren {n}. Stimmt das?'],
+    school: ['{who} hat sie nur kurz gesehen und sagt: {n}. Stimmt das?', '{who} behauptet, es waren genau {n}. Stimmt das?'],
   },
 };

@@ -6,19 +6,16 @@ export default [
   sequence({
     activity: 'feed-ducks',
     start: ({ ducks, bread }) => ({ ducks, bread }),
-    samples: [{ ducks: 3, bread: 3 }, { ducks: 4, bread: 3 }, { ducks: 5, bread: 4 }, { ducks: 8, bread: 8 }, { ducks: 9, bread: 6 }, { ducks: 15, bread: 10 }],
+    samples: [{ ducks: 3, bread: 3 }, { ducks: 4, bread: 3 }, { ducks: 5, bread: 4 }, { ducks: 8, bread: 8 }, { ducks: 9, bread: 6 }],
     numberOf: (w) => w.ducks,
     when: {
       'feed-ducks.land': (w) => w.ducks >= 2 && w.ducks <= 9,
-      'feed-ducks.reeds': (w) => w.ducks >= 2 && w.ducks <= 10,
-      'feed-ducks.split': (w) => w.ducks >= 2 && w.ducks <= 10,
-      'feed-ducks.ducklings': (w) => w.ducks >= 3,
-      'feed-ducks.flock': (w) => w.ducks >= 11,
+      // Some dive and some stay on top.
+      'feed-ducks.dive': (w) => w.ducks >= 2 && w.ducks <= 10,
     },
     then: {
       // Ducks land or fly away; at least two stay.
       'feed-ducks.land': (w) => [-1, 1, 2].map((k) => withChange(w, { ducks: w.ducks + k })),
     },
-    number: { 'feed-ducks.flock': () => 20, 'feed-ducks.estimate': () => null },
   }),
 ];

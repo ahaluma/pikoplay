@@ -50,7 +50,7 @@ test('every pond line is there in every language', () => {
   const keys = Object.keys(LINES.en).filter((k) => k !== 'words');
   for (const [code, l] of Object.entries(LINES)) {
     for (const k of keys) assert.ok(l[k] !== undefined, `${code}: ${k} missing`);
-    for (const k of ['things', 'singular', 'figure', 'place', 'hideout', 'bread']) assert.ok(l.words[k], `${code}: words.${k}`);
+    for (const k of ['things', 'singular', 'figure', 'place', 'bread']) assert.ok(l.words[k], `${code}: words.${k}`);
   }
   assert.ok(LINES.de.occasions.length >= 2);
 });
@@ -59,11 +59,11 @@ test('German lines say one duck and count in German', () => {
   const de = LINES.de;
   assert.equal(de.ducks(1), 'Eine Ente.');
   assert.equal(de.ducks(3), 'Drei Enten.');
-  assert.equal(de.missing(1), 'Ein Brotstück fehlt.');
-  assert.equal(de.missing(2), 'Zwei Brotstücke fehlen.');
-  assert.equal(de.here(1), 'Hier ist eine.');
-  assert.equal(de.there(3), 'Dort sind drei.');
-  assert.equal(de.split(4, 1, 5), 'Vier und eine sind zusammen fünf.');
+  assert.equal(de.pieces(1), 'Ein Brotstück.');
+  assert.equal(de.putOutN(3), 'Ich lege drei Brotstücke hin.');
+  assert.equal(de.dived(1), 'Eine ist getaucht.');
+  assert.equal(de.dived(2), 'Zwei sind getaucht.');
+  assert.equal(de.onTopAndUnder(1, 2), 'Eine ist oben geblieben, zwei waren unter Wasser.');
   assert.equal(de.breadAndDucks(1, 4), 'Ein Brotstück und vier Enten.');
 });
 

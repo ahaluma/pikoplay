@@ -23,13 +23,3 @@ test('the situation offers questions only in the fitting number range', () => {
   assert.ok(!sit.questions.includes('N6-10:recognize'));
 });
 
-test('a follow-up leads straight back to the next position of the run', () => {
-  const t = tree(model, ducks, ducks.start({ ducks: 4, bread: 3 }));
-  const follow = t.edges.filter((e) => e.event === 'feed-ducks.missing');
-  assert.ok(follow.length > 0);
-  for (const e of follow) {
-    const to = t.nodes.get(e.to).example, from = t.nodes.get(e.from).example;
-    assert.equal(to.part, 'run');
-    assert.equal(to.pos, from.pos);
-  }
-});

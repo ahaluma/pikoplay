@@ -5,7 +5,8 @@ import { simulate } from '../tools/simulate.mjs';
 test('simulated children of every age get questions and secure skills at the pond', () => {
   for (const age of [3, 4, 5, 6]) {
     const r = simulate({ age, days: 20 });
-    assert.ok(r.questions > 20, `age ${age}: ${r.questions} questions`);
+    // The pond is kept simple: a three-year-old has done most of it within the first week or two.
+    assert.ok(r.questions > 10, `age ${age}: ${r.questions} questions`);
     assert.ok(r.secure.length >= 1, `age ${age}: nothing secure`);
     assert.ok(r.anchorsDone.includes('count'), `age ${age}: counting border not found`);
   }

@@ -76,6 +76,8 @@ Technically this is one rule in one place (the *cast* of a scene), not special c
 
 ### Stations: what changes in content
 
+- **Pond:** kept simple (decided 8 December 2026). It trains how many ducks there are, counting each one once, and one piece of bread for each duck: how many pieces do we need, is it enough? The child does the work with their own hands: puts the bread on the board, feeds the ducks, fetches more from the bag. While some ducks are under water: how many will come up, how many are under the water, how many are there in all, where are more, and is a claim right (one or two divers for ages 3 and 4). From five, ducks land or fly away. The reeds, the two bays, the ducklings in a row, ducks swimming apart, the big flock and estimating are gone from the pond; they may come back at stations where they fit better.
+
 - **Bedroom:** "books by size onto the shelf" is gone. New is the **staircase to the loft bed**: it is made of blocks like the bridge at the brook, but of different material and colours, and it is broken. The player's character asks Piko and the guest (if there is one) for help. Together they build it.
 - **Picnic:** **see-through cups**, sometimes with different widths. Comparisons are practised there: where is more in it? How high does the juice stand in the wide cup?
 - **Ice-cream van:** the broken chain (Eulentour PR 11), as built.
