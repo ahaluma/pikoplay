@@ -41,8 +41,8 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
         ? { ...e, reveal: async (ctx, result) => { await e.reveal(ctx, result); chain = { whole: ctx.v.chain.want.every((w, j) => ctx.v.colour[ctx.v.chain.have[j]] === w), mode: ctx.v.chain.mode }; } }
         : e])),
       end: async (ctx) => {
-        const cones = ctx.v.cones.map((c) => c.n);
         await script.end(ctx);
+        const cones = ctx.v.cones.map((c) => c.n);
         after = { cones, onBench: ctx.v.onBench, people: ctx.roles.length, seller: ctx.v.seller, ours: ctx.roles.map((r) => ctx.character(r)), kids: ctx.v.kids.length };
       },
     };

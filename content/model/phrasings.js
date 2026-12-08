@@ -198,6 +198,49 @@ export default {
     big: ['Compare yours with {who}. How many more {things} do you have?', 'How many more {things} do you have than {who} has?'],
     school: ['Compare your {things} with those of {who}. How many more do you have?', 'You and {who} both have some {things}. How many more do you have?'],
   },
+  // Asked at the frog pond: numerals, the number track, counting along, the missing part
+  'N20:do': {
+    little: ['Where is the {n}?', 'Find the {n}.'],
+    middle: ['Where is the {n}?', 'Look closely. Where is the {n}?'],
+    big: ['Look at the numbers. Where is the {n}?', 'Can you find the {n} among the numbers?'],
+    school: ['Look at all the numbers. Where is the {n}?', 'Which of these numbers is the {n}?'],
+  },
+  'N20:recognize': {
+    little: ['Which number is that?', 'What number is it?'],
+    middle: ['Which number is that?', 'Look closely. Which number is it?'],
+    big: ['Look at it closely. Which number is that?', 'Which number goes with it?'],
+    school: ['Look closely at the sign. Which number is that?', 'Which number goes with it, do you think?'],
+  },
+  'N10:do': {
+    little: ['A number bigger than {n}?', 'Where is one bigger than {n}?'],
+    middle: ['Where is a number bigger than {n}?', 'Find a number that is bigger than {n}.'],
+    big: ['Look along the track. Where is a number bigger than {n}?', 'Which number on the track is bigger than {n}?'],
+    school: ['Look along the track. Find a number that is bigger than {n}.', 'Where on the track is a number bigger than {n}?'],
+  },
+  'N10:recognize': {
+    little: ['Which number is hidden?', 'What is under there?'],
+    middle: ['Which number is hidden there?', 'Something covers a number. Which one?'],
+    big: ['Look at the numbers around it. Which one is hidden?', 'Something covers a number on the track. Which one?'],
+    school: ['Look at the numbers on both sides. Which one is hidden?', 'Which number on the track is covered up?'],
+  },
+  'N10:predict': {
+    little: ['One step further. Where then?', 'And the next step?'],
+    middle: ['One step further. Where does it go then?', 'Where does the next step go?'],
+    big: ['It always goes one step further. Where does it go now?', 'Think of the next step. Where does it go?'],
+    school: ['It always goes one step further along the track. Where now?', 'Think one step ahead. Where does it go next?'],
+  },
+  'N3:check': {
+    little: ['{who} counted. Is that right?', '{who} counted along. Is that right?'],
+    middle: ['{who} counted along. Is that right?', '{who} said the numbers. Is that right?'],
+    big: ['{who} counted along the whole time. Is that right?', '{who} said the numbers while counting. Is that right?'],
+    school: ['{who} counted along, number by number. Is that right?', '{who} said the numbers one after another. Is that right?'],
+  },
+  'N15:recognize': {
+    little: ['How many are missing to {n}?', 'How many missing up to {n}?'],
+    middle: ['How many are missing up to {n}?', 'It goes up to {n}. How many are missing?'],
+    big: ['Look how far it is to {n}. How many are missing?', 'Up to {n}: how many are missing?'],
+    school: ['Look at the gap up to {n}. How many are missing?', 'It should reach {n}. How many are missing?'],
+  },
   // N21 count to 20
   'N21:do': {
     little: ['Count each one once.', 'Count every one once.'],

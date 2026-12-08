@@ -45,4 +45,20 @@ export default [
       'ice-cream-van.bench': () => 3,
     },
   }),
+  // At the frog pond. World: Pip's home, the lily pad with the highest number (5 for the youngest, else 10). Where
+  // Pip sits is the script's business: it calls him to where each scene can be played. The numerals and the
+  // number track have no number range; counting along, hopping and the missing hops go up to his home.
+  sequence({
+    activity: 'frog-pond',
+    start: ({ range }) => ({ home: range >= 10 ? 10 : 5 }),
+    samples: [{ range: 3 }, { range: 5 }, { range: 10 }],
+    numberOf: (w) => w.home,
+    number: {
+      'frog-pond.further': () => null,
+      'frog-pond.find': () => null,
+      'frog-pond.read': () => null,
+      'frog-pond.leaf': () => null,
+      'frog-pond.bigger': () => null,
+    },
+  }),
 ];

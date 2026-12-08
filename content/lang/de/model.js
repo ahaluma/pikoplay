@@ -130,6 +130,11 @@ export const activities = {
     why: 'Ein Muster geht immer gleich weiter: Wer sieht, wie es geht, weiß den nächsten Ring und findet den falschen. Gerecht teilen heißt: Jeder bekommt gleich viele.',
     tip: 'Legen Sie zusammen eine Kette aus bunten Dingen (Wäscheklammern, Perlen), lassen Sie eines weg und fragen Sie: Welches fehlt?',
   },
+  'frog-pond': {
+    name: 'Dem kleinen Frosch nach Hause helfen',
+    why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, die nächste liegt eins weiter, und eine größere Zahl liegt weiter vorne. Vor- und Zurückhüpfen ist Dazutun und Wegnehmen, noch ganz ohne Plus und Minus.',
+    tip: 'Hüpfen Sie über Pflastersteine oder Treppenstufen und zählen Sie mit: Wo bist du nach zwei weiteren? Wie viele fehlen noch bis oben?',
+  },
   'who-comes-along': {
     name: 'Wer kommt mit?',
     why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',

@@ -198,6 +198,49 @@ export default {
     big: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hast du mehr?', 'Wie viele {things} hast du mehr, als {who} hat?'],
     school: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hast du mehr?', 'Du und {who} habt beide {things}. Wie viele hast du mehr?'],
   },
+  // Am Froschteich gefragt: Ziffern, der Zahlenstrahl, mitzählen, der fehlende Teil
+  'N20:do': {
+    little: ['Wo ist die {n}?', 'Finde die {n}.'],
+    middle: ['Wo ist die {n}?', 'Schau genau. Wo ist die {n}?'],
+    big: ['Schau dir die Zahlen an. Wo ist die {n}?', 'Findest du die {n} bei den Zahlen?'],
+    school: ['Schau dir alle Zahlen an. Wo ist die {n}?', 'Welche von diesen Zahlen ist die {n}?'],
+  },
+  'N20:recognize': {
+    little: ['Welche Zahl ist das?', 'Was für eine Zahl ist das?'],
+    middle: ['Welche Zahl ist das?', 'Schau genau. Welche Zahl ist es?'],
+    big: ['Schau genau hin. Welche Zahl ist das?', 'Welche Zahl siehst du da?'],
+    school: ['Schau dir das Schild genau an. Welche Zahl ist das?', 'Welche Zahl steht da, was meinst du?'],
+  },
+  'N10:do': {
+    little: ['Welche Zahl ist größer als {n}?', 'Wo ist eine größere Zahl?'],
+    middle: ['Wo ist eine Zahl, die größer ist als {n}?', 'Such eine Zahl, die größer ist als {n}.'],
+    big: ['Schau die Reihe entlang. Wo ist eine Zahl, die größer ist als {n}?', 'Welche Zahl in der Reihe ist größer als {n}?'],
+    school: ['Schau die Reihe entlang. Such eine Zahl, die größer ist als {n}.', 'Wo in der Reihe steht eine Zahl, die größer ist als {n}?'],
+  },
+  'N10:recognize': {
+    little: ['Welche Zahl ist versteckt?', 'Was ist darunter?'],
+    middle: ['Welche Zahl ist da versteckt?', 'Etwas deckt eine Zahl zu. Welche?'],
+    big: ['Schau die Zahlen daneben an. Welche ist versteckt?', 'Etwas deckt eine Zahl in der Reihe zu. Welche?'],
+    school: ['Schau dir die Zahlen auf beiden Seiten an. Welche ist versteckt?', 'Welche Zahl in der Reihe ist zugedeckt?'],
+  },
+  'N10:predict': {
+    little: ['Einen Schritt weiter. Wohin dann?', 'Und der nächste Schritt?'],
+    middle: ['Einen Schritt weiter. Wohin geht es dann?', 'Wohin geht der nächste Schritt?'],
+    big: ['Es geht immer einen Schritt weiter. Wohin geht es jetzt?', 'Denk an den nächsten Schritt. Wohin geht es?'],
+    school: ['Es geht immer einen Schritt weiter die Reihe entlang. Wohin jetzt?', 'Denk einen Schritt voraus. Wohin geht es als Nächstes?'],
+  },
+  'N3:check': {
+    little: ['{who} hat gezählt. Stimmt das?', '{who} hat mitgezählt. Stimmt das?'],
+    middle: ['{who} hat mitgezählt. Stimmt das?', '{who} hat die Zahlen gesagt. Stimmt das?'],
+    big: ['{who} hat die ganze Zeit mitgezählt. Stimmt das?', '{who} hat beim Zählen die Zahlen gesagt. Stimmt das?'],
+    school: ['{who} hat Zahl für Zahl mitgezählt. Stimmt das?', '{who} hat die Zahlen der Reihe nach gesagt. Stimmt das?'],
+  },
+  'N15:recognize': {
+    little: ['Wie viele fehlen bis {n}?', 'Bis {n}: Wie viele fehlen?'],
+    middle: ['Wie viele fehlen noch bis {n}?', 'Es geht bis {n}. Wie viele fehlen noch?'],
+    big: ['Schau, wie weit es bis {n} ist. Wie viele fehlen?', 'Bis {n}: Wie viele fehlen noch?'],
+    school: ['Schau dir die Lücke bis {n} an. Wie viele fehlen noch?', 'Es soll bis {n} reichen. Wie viele fehlen noch?'],
+  },
   // N21 count to 20
   'N21:do': {
     little: ['Zähl sie, jedes nur einmal.', 'Zähl alle, jedes einmal.'],

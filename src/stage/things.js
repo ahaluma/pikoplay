@@ -182,6 +182,19 @@ Object.assign(PICTURE, {
   scoop: (i = 0) => scoop(i),
 });
 
+// ---------- The frog pond: lily pads with numbers, the little frog and his mum, a fly, a leaf (Eulentour S3)
+
+Object.assign(PICTURE, {
+  // A lily pad with its number. i: the number.
+  'lily-pad': (i = 0) => `<ellipse rx="30" ry="17" fill="#4f9a3e" stroke="#3a7a2c" stroke-width="3"/><path d="M0 0 L22 -11 L27 -3Z" fill="#8fcbe6"/><text y="9" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#fffaf0">${i}</text>`,
+  // The little frog. i: 1 with his mouth open, snapping.
+  frog: (i = 0) => `<ellipse cy="4" rx="15" ry="11" fill="#7cc35a" stroke="#4f8f3a" stroke-width="2.5"/><circle cx="-7" cy="-7" r="6" fill="#7cc35a" stroke="#4f8f3a" stroke-width="2"/><circle cx="7" cy="-7" r="6" fill="#7cc35a" stroke="#4f8f3a" stroke-width="2"/><circle cx="-7" cy="-8" r="2.6" fill="#2b1a10"/><circle cx="7" cy="-8" r="2.6" fill="#2b1a10"/>${i ? '<ellipse cy="6" rx="7" ry="4" fill="#c94f5a"/>' : '<path d="M-6 5 Q0 9 6 5" stroke="#2b1a10" stroke-width="2" fill="none"/>'}`,
+  'frog-mum': () => `<ellipse cy="6" rx="24" ry="16" fill="#5fa84a" stroke="#3f7a32" stroke-width="3"/><circle cx="-11" cy="-10" r="9" fill="#5fa84a" stroke="#3f7a32" stroke-width="2.5"/><circle cx="11" cy="-10" r="9" fill="#5fa84a" stroke="#3f7a32" stroke-width="2.5"/><circle cx="-11" cy="-11" r="3.6" fill="#2b1a10"/><circle cx="11" cy="-11" r="3.6" fill="#2b1a10"/><path d="M-9 8 Q0 14 9 8" stroke="#2b1a10" stroke-width="2.5" fill="none"/>`,
+  fly: () => '<ellipse cx="-5" cy="-6" rx="6" ry="4" fill="#e8f4ff" opacity=".8"/><ellipse cx="5" cy="-6" rx="6" ry="4" fill="#e8f4ff" opacity=".8"/><ellipse rx="6" ry="4.5" fill="#3b3b3b"/>',
+  // A leaf the wind blows onto the pond, big enough to cover a number.
+  leaf: () => '<path d="M-22 4 Q-10 -20 18 -14 Q26 -4 18 8 Q0 20 -22 4Z" fill="#e0a43a" stroke="#a8742a" stroke-width="2.5"/><path d="M-20 4 Q0 -2 20 -10" stroke="#a8742a" stroke-width="2" fill="none"/>',
+});
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -202,6 +215,7 @@ export const THING_SIZE = {
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
   slat: [26, 50], 'slat-small': [22, 28], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
+  'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below
