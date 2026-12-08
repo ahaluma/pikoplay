@@ -87,7 +87,7 @@ test('questions for a skill: perspectives without a correct answer first', () =>
 });
 
 test('learning knobs take values of the target range', () => {
-  assert.deepEqual(valuesFor({ from: 1, to: 20 }, 5), [5, 4]);
+  assert.deepEqual(valuesFor({ from: 1, to: 20 }, 5), [4, 5]);
   assert.deepEqual(valuesFor({ from: 1, to: 10 }, 20), [10]);
   assert.deepEqual(valuesFor({ values: [3, 5, 10] }, 4), [5]);
 });

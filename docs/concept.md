@@ -59,6 +59,14 @@ How the friends react to an answer of the child, the same in every station:
 3. **If it does not fit,** somebody says "Let's check." and somebody else checks, by counting, showing or simply going on (the feeding shows whether the bread was enough). With three characters, Piko or the guest says it and the other one checks; with two, the player's character says it and Piko checks.
 4. **The answer still counts** for the skill in the background (the controller), never visible to the child.
 
+### Small numbers first
+
+**A rule for every station** (decided 8 December 2026). That a child counts to 20 does not mean every other skill is practised with large amounts. If an idea can be learnt with small numbers, the game uses small numbers: one piece of bread for each duck works with three ducks as well as with nine, and is easier to see. Large amounts come only where the skill itself is about them (counting further, finding how many up to 10, estimating). Technically: a skill with its own number range (spot more up to 5) is practised in that range, starting with the smallest amount in it; a skill without one (seeing at once, sorting, matching) is practised up to 3.
+
+### Questions: plain, and never twice the same
+
+**A rule for every station** (decided 8 December 2026). A question asks straight out what the child should find, in words a small child knows: "How many dived?" rather than "Which card shows as many?", above all when what is asked about is out of sight. Every question has several wordings of the same difficulty for each age group (at least two, better three), and the game picks one, so each visit sounds a little different.
+
 ### The group: everyone takes turns
 
 Piko has no special role any more. For all characters in a scene (player, Piko, guest, side characters with a speaking part):
@@ -76,7 +84,7 @@ Technically this is one rule in one place (the *cast* of a scene), not special c
 
 ### Stations: what changes in content
 
-- **Pond:** kept simple (decided 8 December 2026). It trains how many ducks there are, counting each one once, and one piece of bread for each duck: how many pieces do we need, is it enough? The child does the work with their own hands: puts the bread on the board, feeds the ducks, fetches more from the bag. While some ducks are under water: how many will come up, how many are under the water, how many are there in all, where are more, and is a claim right (one or two divers for ages 3 and 4). From five, ducks land or fly away. The reeds, the two bays, the ducklings in a row, ducks swimming apart, the big flock and estimating are gone from the pond; they may come back at stations where they fit better.
+- **Pond:** kept simple (decided 8 December 2026). It trains how many ducks there are, counting each one once, and one piece of bread for each duck: how many pieces do we need, is it enough? The child does the work with their own hands: puts the bread on the board, feeds the ducks, fetches more from the bag. While some ducks are under water: how many dived (asked straight out: "How many dived?"), how many are under the water, how many are there in all, where are more, and is a claim right (one or two divers for ages 3 and 4). From five, ducks land or fly away. The reeds, the two bays, the ducklings in a row, ducks swimming apart, the big flock and estimating are gone from the pond; they may come back at stations where they fit better.
 
 - **Bedroom:** "books by size onto the shelf" is gone. New is the **staircase to the loft bed**: it is made of blocks like the bridge at the brook, but of different material and colours, and it is broken. The player's character asks Piko and the guest (if there is one) for help. Together they build it.
 - **Picnic:** **see-through cups**, sometimes with different widths. Comparisons are practised there: where is more in it? How high does the juice stand in the wide cup?

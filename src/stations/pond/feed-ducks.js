@@ -213,7 +213,7 @@ async function leftOver(ctx) {
   await breadOnBoard(ctx, 0);
 }
 
-// Some ducks dive for crumbs. While they are under water: how many will come up again (ages 3 and 4: one or
+// Some ducks dive for crumbs. While they are under water: how many dived (ages 3 and 4: one or
 // two dive), how many are under water, how many are there in all, where are more, and is a claim right?
 events['feed-ducks.dive'] = {
   async show(ctx) {
@@ -232,7 +232,7 @@ events['feed-ducks.dive'] = {
     return { n, k, m, ids, claim, glance };
   },
   questions: {
-    'N2:recognize': ({ facts: f }) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true, digits: false }, correct: f.k, say: (v) => L().comeUp(v) }),
+    'N2:recognize': ({ facts: f }) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true, digits: false }, correct: f.k, say: (v) => L().dived(v) }),
     'N2:check': ({ facts: f }) => ({ vars: { n: f.glance }, answer: { kind: 'yesno' }, correct: f.glance === f.k, say: (v) => L().right(v) }),
     'N15:predict': ({ facts: f }) => ({ vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: numberCards(f.k, 1, { min: 1 }) }, correct: f.k, say: (v) => L().underWater(v) }),
     'N7:predict': ({ facts: f }) => ({ answer: { kind: 'number', options: numberCards(f.n, 1, { min: 1 }) }, correct: f.n, say: pluralDucks }),

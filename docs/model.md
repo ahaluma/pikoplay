@@ -79,13 +79,13 @@ There is no leading character. Any character present except the player may ask t
   setup: { id: 'pond', knobs: [
     { id: 'range', values: [3, 5, 10, 20], learning: true },
     { id: 'guests', from: 0, to: 1, memory: true },
-    { id: 'ducks', from: 1, to: 20, learning: true, memory: true },
+    { id: 'ducks', from: 3, to: 20, learning: true, memory: true },
     { id: 'bread', from: 1, to: 10, learning: true } ],
   activities: ['feed-ducks'] } }
 ```
 
 - The station gives the range of every knob (`from`/`to` or `values`).
-- `learning: true`: the knowledge state sets the knob so that fitting questions become possible.
+- `learning: true`: the knowledge state sets the knob so that fitting questions become possible, with the smallest amount that still fits (small numbers first, [concept](concept.md)). A skill with a range uses that range; a skill without one uses 3, except skills marked `large` (counting to 20, estimating).
 - `memory: true`: the world's memory keeps it believable; it does not jump from day to day.
 - `limit.questions`: at most this many scored questions to the child per visit.
 

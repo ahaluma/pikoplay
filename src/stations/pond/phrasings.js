@@ -10,6 +10,10 @@
 // The values each question gets come from feed-ducks.js (vars): N5:apply and N8-same:apply {n} ducks;
 // N5:check {who} who put the bread out, {n} {things} pieces of bread, {figure}; N8-same:check {who};
 // N15:predict {n} ducks in all, {m} on top; N7:check {who}, {n} the claim.
+//
+// Other terms than the shared wording, where the pond asks more simply (TERMS): the divers are out of sight,
+// so "Which card shows as many?" would compare with something the child no longer sees. The pond asks
+// "How many dived?" instead (decided 8 December 2026). All its phrasings of that question use the same terms.
 export default {
   en: {
     // Bread for the ducks on the water (not friends who are coming).
@@ -40,12 +44,12 @@ export default {
       big: ['{who} looks at the board and says: that is enough bread. Is that right?', '{who} is sure the bread is enough for all the ducks. Is that right?'],
       school: ['{who} claims the bread on the board is enough for all ducks. Is that right?', '{who} says there is enough bread for all the ducks. Is that right?'],
     },
-    // Some ducks just dived (one or two for the youngest): as many will come up again.
+    // Some ducks just dived (one or two for the youngest): how many dived? Asked straight out, with dot cards.
     'N2:recognize': {
-      little: ['Some dived. Which card has as many?', 'They are under water. Which has as many?'],
-      middle: ['Some ducks dived. Which card shows just as many?', 'As many will come up again. Which card shows as many?'],
-      big: ['Some ducks dived for crumbs. Which card shows just as many?', 'Just as many will come up again. Which card shows that?'],
-      school: ['Some ducks are under the water now. Which card shows just as many?', 'Just as many will come up again soon. Which card shows as many?'],
+      little: ['Splash! How many dived?', 'Some are under water. How many?', 'Look, they dived! How many?'],
+      middle: ['Some ducks dived. How many?', 'Splash! How many ducks are under the water?', 'How many ducks dived just now?'],
+      big: ['Some ducks dived for crumbs. How many dived?', 'Splash, they are gone! How many ducks are under the water?', 'Did you see them dive? How many were there?'],
+      school: ['Some ducks are under the water now. How many dived?', 'Splash, a few ducks went down for crumbs. How many?', 'You saw them dive just now. How many ducks was that?'],
     },
     // Somebody says how many dived.
     'N2:check': {
@@ -114,12 +118,12 @@ export default {
       big: ['{who} schaut aufs Brett und sagt: Das Brot reicht. Stimmt das?', '{who} ist sicher, das Brot reicht für alle Enten. Stimmt das?'],
       school: ['{who} behauptet, das Brot auf dem Brett reicht für alle Enten. Stimmt das?', '{who} sagt, es ist genug Brot für alle Enten da. Stimmt das?'],
     },
-    // Some ducks just dived (one or two for the youngest): as many will come up again.
+    // Ein, zwei oder drei Enten tauchen: wie viele sind getaucht? Direkt gefragt, mit Punktkarten.
     'N2:recognize': {
-      little: ['Ein paar sind getaucht. Wo sind genauso viele?', 'Sie sind unter Wasser. Wo sind genauso viele?'],
-      middle: ['Ein paar Enten sind getaucht. Welche Karte zeigt genauso viele?', 'Genauso viele kommen wieder hoch. Welche Karte zeigt so viele?'],
-      big: ['Ein paar Enten tauchen nach Krümeln. Welche Karte zeigt genauso viele?', 'Gleich kommen genauso viele wieder hoch. Welche Karte zeigt das?'],
-      school: ['Ein paar Enten sind jetzt unter Wasser. Welche Karte zeigt genauso viele?', 'Gleich kommen genauso viele wieder hoch. Welche Karte zeigt so viele?'],
+      little: ['Platsch! Wie viele sind getaucht?', 'Weg sind sie! Wie viele?', 'Ein paar sind unter Wasser. Wie viele?'],
+      middle: ['Ein paar Enten sind getaucht. Wie viele?', 'Platsch! Wie viele Enten sind unter Wasser?', 'Wie viele Enten sind gerade abgetaucht?'],
+      big: ['Ein paar Enten tauchen nach Krümeln. Wie viele sind getaucht?', 'Platsch, schon sind sie weg! Wie viele Enten sind unter Wasser?', 'Hast du sie tauchen sehen? Wie viele waren es?'],
+      school: ['Ein paar Enten sind jetzt unter Wasser. Wie viele sind getaucht?', 'Platsch, ein paar Enten suchen unten nach Krümeln. Wie viele?', 'Du hast sie eben abtauchen sehen. Wie viele Enten waren es?'],
     },
     // Somebody says how many dived.
     'N2:check': {
@@ -158,3 +162,6 @@ export default {
     },
   },
 };
+
+// Questions whose pond wording uses other terms than the shared wording (checked by checkOwnPhrasings).
+export const TERMS = { 'N2:recognize': ['how many'] };

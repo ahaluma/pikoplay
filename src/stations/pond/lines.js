@@ -45,7 +45,6 @@ export const LINES = {
     getMore: (k) => `I get ${word(k, 'en')} more from the bag.`,
     // Diving
     diveForCrumbs: 'Look, they dive for crumbs.',
-    comeUp: (n) => `${W(n, 'en')} will come up.`,
     underWater: (n) => `${W(n, 'en')} ${n === 1 ? 'is' : 'are'} under the water.`,
     onTop: 'On top',
     under: 'Under the water',
@@ -89,7 +88,6 @@ export const LINES = {
     getMore: () => 'Ich hole noch Brot aus der Tüte.',
     // Eulentour tauchen.kruemel, tauchen.sind, tauchen.ich1, tauchen.wieder
     diveForCrumbs: 'Schaut, sie tauchen nach den Krümeln.',
-    comeUp: (n) => (n === 1 ? 'Eine kommt wieder hoch.' : `${W(n, 'de')} kommen wieder hoch.`),
     underWater: (n) => (n === 1 ? 'Eine ist unter Wasser.' : `${W(n, 'de')} sind unter Wasser.`),
     onTop: 'Oben',
     under: 'Unter Wasser',
