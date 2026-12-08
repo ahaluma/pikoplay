@@ -103,5 +103,21 @@ export default [
       activities: ['queue-slide', 'ice-cream-van', 'frog-pond', 'seesaw-sandpit'],
     },
   },
+  {
+    // Home (Eulentour H1 to H3, docs/station-plans.md): the house of the player's character, reached by the home
+    // sign. Baking a cake first; laying the table, tidying the bedroom and the staircase to the loft bed follow.
+    id: 'home', name: 'Home', kind: 'place',
+    wish: ['Shall we play at my place?', 'Let us go to your place. We could bake a cake.'],
+    limit: { questions: 3 },
+    setup: {
+      id: 'home', name: 'The house of the player\'s character: the kitchen',
+      knobs: [
+        range([3, 5, 10]),
+        guests(0, 1),
+        // How many eggs the recipe needs: two or three, four or five, up to eight (docs/station-plans.md).
+        { id: 'eggs', what: 'eggs the recipe needs', from: 2, to: 8, learning: true },
+      ],
+      activities: ['bake-cake'],
+    },
+  },
 ];
-

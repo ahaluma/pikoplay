@@ -566,4 +566,48 @@ export default {
     big: ['{who} hat sich die Reihe angeschaut und gesagt, wer da steht. Stimmt das?', '{who} ist sich sicher, wer da steht. Stimmt das?'],
     school: ['{who} behauptet zu wissen, wer da steht. Stimmt das?', '{who} hat die Reihe entlanggeschaut und es gesagt. Stimmt das?'],
   },
+  // Dazugekommen mit dem Zuhause, Backen (docs/station-plans.md): N5 do, N13 recognize, N14 do, N20 apply, M6.
+  // M6 aus Eulentour (inhalt/modell/formulierungen/groessen.js, G6), die anderen auf Deutsch geschrieben.
+  'N5:do': {
+    little: ['Holst du {n} {things}?', 'Hol bitte {n} {things}.'],
+    middle: ['Holst du {n} {things} für uns?', 'Wir brauchen {n} {things}. Holst du sie?'],
+    big: ['Wir brauchen genau {n} {things}. Holst du sie?', 'Legst du {n} {things} für uns hin?'],
+    school: ['Wir brauchen genau {n} {things}. Holst du sie heraus?', 'Holst du genau {n} {things} für uns heraus?'],
+  },
+  'N13:recognize': {
+    little: ['Wie viele sind das?', 'Schau schnell. Wie viele?'],
+    middle: ['Schau auf die Reihen. Wie viele {things} sind das?', 'Wie viele {things} siehst du in den Reihen?'],
+    big: ['Schau dir die Reihen genau an. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind das?'],
+    school: ['Schau auf die Reihen, ohne zu zählen. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind es zusammen?'],
+  },
+  'N14:do': {
+    little: ['Teil die {n} anders auf.', 'Leg die {n} anders hin.'],
+    middle: ['Teilst du die {n} {things} anders auf?', 'Leg die {n} {things} anders in zwei Gruppen.'],
+    big: ['Teilst du die {n} {things} anders in zwei Teile?', 'Finde eine andere Art, die {n} {things} zu teilen.'],
+    school: ['Teilst du die {n} {things} auf eine andere Art in zwei Teile?', 'Finde eine andere Art, die {n} {things} in zwei Teile zu teilen.'],
+  },
+  'N20:apply': {
+    little: ['Schau. Wie viele sind das?', 'Wie viele braucht man?'],
+    middle: ['Schau auf die Zahl. Wie viele {things} sind das?', 'Da steht eine Zahl. Wie viele {things} brauchen wir?'],
+    big: ['Schau dir die Zahl genau an. Wie viele {things} brauchen wir?', 'Da steht eine Zahl drauf. Wie viele {things} sind das?'],
+    school: ['Schau dir die Zahl darauf genau an. Wie viele {things} brauchen wir?', 'Die Zahl sagt uns etwas. Wie viele {things} brauchen wir?'],
+  },
+  'M6:recognize': {
+    little: ['Was machen wir zuerst?', 'Was kommt zuerst?'],
+    middle: ['Was machen wir zuerst?', 'Schau dir die Sachen an. Was kommt zuerst?'],
+    big: ['Hier liegt alles durcheinander. Was machen wir zuerst?', 'Schau dir die drei Sachen an. Was kommt zuerst?'],
+    school: ['Alles liegt durcheinander. Was kommt zuerst?', 'Überleg dir die Reihenfolge. Was machen wir ganz zuerst?'],
+  },
+  'M6:predict': {
+    little: ['Das ist fertig. Was als Nächstes?', 'Und was kommt als Nächstes?'],
+    middle: ['Das haben wir schon gemacht. Was kommt als Nächstes?', 'Das ist fertig. Was machen wir als Nächstes?'],
+    big: ['Das haben wir schon gemacht. Was kommt jetzt als Nächstes?', 'Der Anfang ist geschafft. Was machen wir als Nächstes?'],
+    school: ['Den Anfang haben wir geschafft. Was kommt jetzt als Nächstes?', 'Das ist erledigt. Welcher Schritt kommt als Nächstes dran?'],
+  },
+  'M6:check': {
+    little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
+    middle: ['{who} sagt diese Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge, die {who} sagt?'],
+    big: ['{who} ist sich bei der Reihenfolge sicher. Stimmt das?', '{who} erklärt die Reihenfolge so. Stimmt das?'],
+    school: ['{who} erklärt die Reihenfolge genau so. Stimmt das?', 'Stimmt die Reihenfolge so, wie {who} sie sagt?'],
+  },
 };

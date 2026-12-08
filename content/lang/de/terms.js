@@ -13,6 +13,6 @@ export default [
   { id: 'left over', pattern: word('übrig') },
   { id: 'missing', pattern: word('fehlt|fehlen') },
   { id: 'each', pattern: word('jede[rsmn]?') },
-  { id: 'first', pattern: word('erste[rnms]?') },
+  { id: 'first', pattern: word('erste[rnms]?|zuerst') },
   { id: 'not', pattern: word('nicht|kein\\p{L}*') },
 ];

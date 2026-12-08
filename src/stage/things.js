@@ -234,6 +234,52 @@ Object.assign(PICTURE, {
   'sand-cake': () => '<path d="M-18 10 L-14 -8 H14 L18 10Z" fill="#dcbf7a" stroke="#b08e4a" stroke-width="2.5"/><path d="M-14 -2 H14" stroke="#b08e4a" stroke-width="2" opacity=".6"/>',
 });
 
+// ---------- Home: baking (Eulentour H3)
+
+// An egg, standing. The egg carton: two rows of places (three or five each), filled row by row from the back, so
+// "a full row and two" is seen at once. i: places times a hundred plus how many eggs are in it (99: closed).
+const EGG = '<ellipse cx="0" cy="1" rx="10" ry="13" fill="#fff6e6" stroke="#d9c3a0" stroke-width="2.4"/><ellipse cx="-3" cy="-5" rx="3" ry="4.4" fill="#fff" opacity=".75"/>';
+const eggAt = (x, y, s = 0.8) => `<g transform="translate(${x} ${y}) scale(${s})">${EGG}</g>`;
+const CARTON_Q = 26;
+// Where place k of a carton with cap places lies, from the carton's middle.
+export function cartonPlace(cap, k) {
+  const cols = cap / 2, w = cols * CARTON_Q + 14, h = 2 * CARTON_Q + 12;
+  return { x: -w / 2 + 7 + (k % cols + 0.5) * CARTON_Q, y: -h / 2 + 6 + (Math.floor(k / cols) + 0.5) * CARTON_Q };
+}
+function carton(i) {
+  const cap = Math.floor(i / 100) || 6, n = i % 100, cols = cap / 2, q = CARTON_Q, w = cols * q + 14, h = 2 * q + 12;
+  let places = '';
+  for (let k = 0; k < cap; k += 1) {
+    const { x, y } = cartonPlace(cap, k);
+    places += `<circle cx="${x}" cy="${y}" r="10" fill="#bba985"/>${k < n ? eggAt(x, y - 2) : ''}`;
+  }
+  // 99: the lid is still closed.
+  const lid = n === 99 ? `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="#cdbfa4" stroke="#a8977a" stroke-width="3"/>${eggAt(0, 0, 1.1)}` : '';
+  return `<rect x="${-w / 2}" y="${-h / 2 + 4}" width="${w}" height="${h}" rx="9" fill="#0002"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="#d8cbb3" stroke="#a8977a" stroke-width="3"/>${n === 99 ? lid : places}`;
+}
+// The mixing bowl with the dough. i: how many yolks lie on the dough (0 to 9), or 99 when it is stirred smooth.
+function bowl(i) {
+  const yolks = i === 99 ? 0 : Math.min(9, i);
+  let top = '';
+  for (let k = 0; k < yolks; k += 1) top += `<circle cx="${-26 + (k % 5) * 13}" cy="${-14 + Math.floor(k / 5) * 7}" r="6" fill="#f7b928" stroke="#e09a1a" stroke-width="1.5"/>`;
+  const swirl = i === 99 ? '<path d="M-24 -12 Q-8 -20 6 -12 T30 -12" fill="none" stroke="#e8cc8a" stroke-width="3"/>' : '<circle cx="-14" cy="-13" r="5" fill="#fff"/><circle cx="16" cy="-12" r="4" fill="#f4e7c4"/>';
+  return `<ellipse cx="0" cy="22" rx="34" ry="6" fill="#0002"/><path d="M-44 -12 Q-40 24 0 24 Q40 24 44 -12Z" fill="#3d8bd3" stroke="#2b6aa6" stroke-width="3"/>
+  <ellipse cx="0" cy="-12" rx="44" ry="11" fill="#f6e3b0" stroke="#2b6aa6" stroke-width="3"/>${swirl}${top}`;
+}
+// The recipe card: a cake, and how many eggs it needs, as eggs or as a numeral. i: the eggs, plus 100 for the numeral.
+function recipe(i) {
+  const n = i % 100, numeral = i >= 100;
+  let eggs = '';
+  if (!numeral) for (let k = 0; k < n; k += 1) eggs += eggAt(4 + (k % 4) * 11, -10 + Math.floor(k / 4) * 16, 0.55);
+  const amount = numeral ? `<text x="20" y="14" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="36" fill="#2b1a10">${n}</text>` : eggs;
+  return `<rect x="-38" y="-28" width="76" height="58" rx="6" fill="#0002"/><rect x="-38" y="-30" width="76" height="58" rx="6" fill="#fffdf8" stroke="#d9cbb3" stroke-width="2.5"/>
+  <g transform="translate(-20 4)"><path d="M-12 6 L-10 -6 H10 L12 6Z" fill="#d89a4a"/><path d="M-10 -6 Q0 -12 10 -6" fill="#ff8fb3"/><circle cx="0" cy="-12" r="3" fill="#e2393b"/></g>${amount}`;
+}
+// The cake tin: empty, with dough, or with the baked cake.
+const tin = (i) => `<ellipse cx="0" cy="12" rx="34" ry="6" fill="#0002"/><path d="M-32 -6 L-28 12 H28 L32 -6Z" fill="#c7d1da" stroke="#7d8b98" stroke-width="3"/>
+  ${i === 1 ? '<ellipse cx="0" cy="-6" rx="30" ry="6" fill="#f6e3b0"/>' : i === 2 ? '<path d="M-30 -6 Q-30 -26 0 -26 Q30 -26 30 -6Z" fill="#c98a45" stroke="#a9743c" stroke-width="2.5"/><path d="M-18 -16 Q0 -22 18 -16" stroke="#e9c58f" stroke-width="3" fill="none"/>' : '<ellipse cx="0" cy="-6" rx="30" ry="6" fill="#9aa8b5"/>'}`;
+Object.assign(PICTURE, { egg: () => EGG, carton: (i = 606) => carton(i), bowl: (i = 0) => bowl(i), recipe: (i = 2) => recipe(i), tin: (i = 0) => tin(i) });
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -256,6 +302,7 @@ export const THING_SIZE = {
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
+  egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below
