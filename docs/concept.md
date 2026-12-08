@@ -12,6 +12,8 @@ PikoPlay is a maths game for children aged 3 to 6: the child walks through a sma
 
 The project language is **English**: code, identifiers, comments, documentation, commit messages and pull requests. Developers anywhere in the world should be able to read and extend it. The game itself is built in English first. German comes now, pulled forward on request (8 December 2026); Nepali follows later. Other languages only touch what is spoken or written, never the logic, and are written in the language rather than translated word for word ([languages](languages.md)).
 
+**German texts come from Eulentour.** For every station, not only the pond, the German texts are imported from `eulentour-vs` as far as they exist there (phrasings, lines, names, parents' texts). Only what Eulentour does not have is written new, directly in German. One-to-one translations from English never carry the same meaning and cultural feel (decided 8 December 2026).
+
 ## What is different from Eulentour
 
 1. **A group of friends instead of a leading owl.** The owl is called **Piko**. She is one friend among others, not the teacher. Who brings things, who asks, who makes a mistake and who checks rotates. The player's own character also asks questions on its own.

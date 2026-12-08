@@ -6,7 +6,7 @@ PikoPlay speaks English and, soon, German; Nepali follows later. The design is t
 
 A German text is not a translation of the English one. A sentence for a child of four has to sound like something a German-speaking adult would actually say to that child, with the words German preschools use for the maths (`mehr`, `weniger`, `gleich viele`). One-to-one translations never carry the same meaning and cultural feel.
 
-- Where Eulentour has German wording for the same thing, it is taken from there: it was written in German and tested with children.
+- Where Eulentour has German wording for the same thing, it is taken from there, as much as possible and for every station: it was written in German and tested with children (decided 8 December 2026, [concept](concept.md#project-language)).
 - Where nothing exists yet, the German is written directly in German from the situation, not from the English sentence.
 - Keys stay the same in every language, so the game logic never knows which language it is in. What a key says may differ between languages; placeholders such as `{name}` stay the same.
 
