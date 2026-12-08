@@ -2,7 +2,7 @@
 // sets up or wants to know: the children (add, edit, remove, up to six), the play time, what each child can
 // do in plain sentences with an idea for everyday life, a backup file, and deleting everything.
 import { model } from '../../content/model/index.js';
-import { load, update, save, clearAll, backupText, backupName, readBackup, emptyData } from './storage.js';
+import { load, update, save, clearAll, backupText, backupName, readBackup, emptyData, keepRun, removeRun, runById } from './storage.js';
 import { SEXES, AGES, MINUTES, COUNTS_TO, NAME_LENGTH, MAX_CHILDREN, cleanName, newChild, addChild, editChild, removeChild,
   resetLearning, restartToday, childById, canAdd, timeLeft, playedToday } from './children.js';
 import { report, summaryLine } from './report.js';
@@ -10,7 +10,11 @@ import { gateTask, solves, isOpen, open } from './gate.js';
 import { face, nameOf, PICKABLE } from './faces.js';
 import { registerOffline } from './offline.js';
 import { translatePage, deviceLanguage, keepAddressLanguage, t, languageName } from './i18n.js';
-import { choosable, languageFromBrowser } from '../core/languages.js';
+import { choosable, languageFromBrowser, language, bcp } from '../core/languages.js';
+import { newRun } from '../core/thorough.js';
+import { runReport } from './run-report.js';
+import { stationName } from './model-text.js';
+import { STATION_IDS } from '../stations/index.js';
 
 const main = document.getElementById('parents');
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -57,11 +61,73 @@ function overview() {
     ${data.children.length ? `<div class="kids">${cards}</div>` : `<p>${t('overview.none')}</p>`}
     ${canAdd(data) ? `<a class="primary" href="#add">${t('overview.add')}</a>` : `<p class="note">${t('overview.most', { n: MAX_CHILDREN })}</p>`}
     </section>
+    ${runSection(data)}
     ${languageSection()}
     ${dataSection(data)}
     ${helpSection()}`;
   wireLanguage();
+  wireRun();
   wireData();
+}
+
+// ---------- Playing it yourself: a thorough run (src/core/thorough.js) and its report
+
+const dateText = (ms) => new Date(ms).toLocaleDateString(bcp(language()), { day: 'numeric', month: 'long' });
+const placesText = (run) => (run.stations.length === STATION_IDS.length ? t('run.all') : run.stations.map((s) => stationName(model, s)).join(', '));
+const playLink = (run) => `play.html?run=${encodeURIComponent(run.id)}`;
+
+function runSection(data) {
+  const runs = [...(data.runs ?? [])].reverse().map((r) => `<li>${t('run.item', { age: r.age, places: esc(placesText(r)), date: dateText(r.started) })},
+    ${r.finished ? t('run.finished') : t('run.unfinished')}: <a href="#run/${esc(r.id)}">${t('run.report')}</a>${r.finished ? '' : ` · <a href="${playLink(r)}">${t('run.continue')}</a>`}</li>`).join('');
+  return `<section class="panel"><h2>${t('run.h')}</h2><p>${t('run.p')}</p>
+    <form class="run-form">
+      <fieldset><legend>${t('run.age')}</legend>${choice('run-age', AGES, 4)}</fieldset>
+      <fieldset><legend>${t('run.places')}</legend>${choice('run-places', ['all', ...STATION_IDS], 'all', (v) => (v === 'all' ? t('run.all') : esc(stationName(model, v))))}</fieldset>
+      <div class="buttons"><button class="primary">${t('run.start')}</button></div>
+    </form>
+    ${runs ? `<h3>${t('run.list')}</h3><ul>${runs}</ul>` : ''}</section>`;
+}
+
+function wireRun() {
+  const f = main.querySelector('.run-form');
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    const run = newRun(model, { age: Number(v['run-age']), stations: v['run-places'] === 'all' ? STATION_IDS : [v['run-places']] });
+    update((d) => keepRun(d, run));
+    const shown = new URLSearchParams(location.search).get('lang');
+    location.href = playLink(run) + (shown ? `&lang=${encodeURIComponent(shown)}` : '');
+  });
+}
+
+function runPage(id) {
+  const run = runById(load(), id);
+  if (!run) { location.hash = ''; return; }
+  const r = runReport(model, run);
+  const shown = (v) => (typeof v === 'boolean' ? t(v ? 'run.yes' : 'run.no') : String(v));
+  const answer = (a) => {
+    if (a.none) return t('run.noAnswer');
+    const parts = [];
+    if (a.value !== null) parts.push(t('run.answer', { value: esc(shown(a.value)) }));
+    parts.push(a.correct ? t('run.fits') : t('run.notFits'));
+    if (!a.correct && a.expected !== null && a.value !== null) parts.push(t('run.expected', { value: esc(shown(a.expected)) }));
+    if (a.slow) parts.push(t('run.slow'));
+    return parts.join(', ');
+  };
+  const skills = r.skills.map((s) => `<li><b>${esc(s.name)}</b>: ${t(`run.how.${s.how}`)}
+    <ul>${s.answers.map((a) => `<li>${t('run.said', { text: esc(a.text) })} (${t(`run.p.${a.perspective}`)}): ${answer(a)}</li>`).join('')}</ul></li>`).join('');
+  const missing = r.notReached.map((s) => `<li>${esc(s.name)} (${s.perspectives.map((p) => t(`run.p.${p}`)).join(', ')})</li>`).join('');
+  const tips = [...new Map(r.places.map((p) => [p.tip, p])).values()].filter((p) => p.tip).map((p) => `<li><b>${esc(p.name)}</b>: ${esc(p.tip)}</li>`).join('');
+  main.innerHTML = `<p><a href="#">${t('run.back')}</a></p>
+    <section class="panel"><h1>${t('run.reportH', { age: r.age })}</h1>
+      <p>${t('run.reportP', { date: dateText(r.started), asked: r.asked })}</p>
+      ${r.finished ? '' : `<p class="note">${t('run.stillOpen')}</p><div class="buttons"><a class="primary" href="${playLink(run)}">${t('run.continue')}</a></div>`}</section>
+    <section class="panel"><h2>${t('run.skills')}</h2>${skills ? `<ul class="run-skills">${skills}</ul>` : `<p class="note">${t('run.nothing')}</p>`}
+      <p class="note">${t('run.note')}</p></section>
+    ${missing ? `<section class="panel"><h2>${t(r.finished ? 'run.notReachedH' : 'run.openH')}</h2>${r.finished ? `<p class="note">${t('run.notReachedP')}</p>` : ''}<ul>${missing}</ul></section>` : ''}
+    ${tips ? `<section class="panel"><h2>${t('run.everyday')}</h2><ul>${tips}</ul></section>` : ''}
+    <section class="panel"><div class="buttons"><button class="danger" data-act="remove-run">${t('run.remove')}</button></div><div class="confirm" hidden></div></section>`;
+  main.querySelector('[data-act=remove-run]').addEventListener('click', () => confirm(t('run.removeAsk'), t('run.removeYes'), () => { update((d) => removeRun(d, id)); location.hash = ''; }));
 }
 
 // ---------- The language of this device: the website and the parents' area
@@ -219,13 +285,14 @@ function helpSection() {
   </section>`;
 }
 
-// ---------- Routing by the address: #, #add, #child/<id>, #edit/<id>
+// ---------- Routing by the address: #, #add, #child/<id>, #edit/<id>, #run/<id>
 
 function route() {
   const [what, id] = location.hash.slice(1).split('/');
   if (what === 'add') form();
   else if (what === 'edit') form(childById(load(), id));
   else if (what === 'child') childPage(id);
+  else if (what === 'run') runPage(decodeURIComponent(id ?? ''));
   else overview();
   keepAddressLanguage(main);
   scrollTo(0, 0);

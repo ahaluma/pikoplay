@@ -24,6 +24,7 @@ The project language is **English**: code, identifiers, comments, documentation,
 
 - **Children aged 3 to 6.** Children who are further along get first-grade content. Age is only the starting point.
 - **Parents** set up to six children per device, set the play time, see in the parents' view what their child can do and get ideas for everyday life.
+- **Parents can play it themselves** (decided 8 December 2026): for an age they choose, every question that age can get comes up once, with no play time and no question limit, and nothing counts for any child. Afterwards they get a report built like a child's learning report, with every question, their answer and whether it fitted ([the frame](frame.md#playing-it-yourself)).
 
 ## What stays
 

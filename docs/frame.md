@@ -83,9 +83,22 @@ Changing the age keeps what the child has shown. New characters (kangaroo, pengu
 - **Data on this device:** whether the browser keeps the data permanently (and a button to ask for it), download a backup file, load a backup (replaces everything, after asking), delete everything. Every deletion asks once, in place.
 - **Help:** how it works, good to know, privacy, install and offline.
 
+## Playing it yourself
+
+Parents can play the stations themselves (decided 8 December 2026), to see everything the game asks a child of a given age. In the parents' area, "Play it yourself" takes an age (3 to 6) and all places or one, and opens `play.html?run=<id>`. The code is `src/core/thorough.js` (pure) and `src/frame/run-report.js`.
+
+- **Every question once.** A run wants every question of the chosen stations' activities whose skill starts at most a year above the age, every number range included (`wantedQuestions`). Each visit gets a plan in the controller's format (`thoroughPlan`) with no question limit (`most: Infinity`) and `thorough: true`, so the visit runner plays the events that can still ask a wanted question. The setup is aimed at the first wanted question some number range makes possible.
+- **Until it is through.** After each visit (`afterVisit`) the asked questions leave the list. A question that had its chance and did not come (its event did not come up, or the station leaves it out for this age, or it follows only an answer that did not fit) is given up after three such visits; an activity is done after fifteen visits at most. What was given up shows in the report as "did not come up".
+- **No play time, nothing counts.** The parent plays as Smiley in the language of the device. The visit starts from an empty state, so no child's knowledge, memory or play time changes.
+- **Generic.** The run reads the stations from the registry and the questions from the model; the visit runner writes the answers into the returned state (`state.answers`, `state.events`), which every station passes on anyway. A new station takes part without any change here.
+- **Between visits** the round arrow plays on, with how many questions are still open and a link to the report. Going home in the middle leaves the visit; the run goes on from there next time.
+- **The report** (`parents.html#run/<id>`) is built like a child's learning report, by skill: for each skill whether every answer fitted, some or none, and under it every sentence that was said, the answer (numbers and yes or no), whether it fitted, and whether it took long. Then what did not come up, and the everyday idea of each place. Single answers appear only here, for the parent who played; the child's own report stays without them.
+
+The latest five runs are kept in the stored data (`runs`) and go into the backup file.
+
 ## Storage
 
-One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings }`; `settings.language` is the language of the website on this device ([languages](languages.md)). Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
+One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings, runs }` (`runs`: the parents' own [runs](#playing-it-yourself)); `settings.language` is the language of the website on this device ([languages](languages.md)). Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
 
 ## Offline and install
 
