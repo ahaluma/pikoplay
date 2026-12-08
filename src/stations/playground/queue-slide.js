@@ -229,9 +229,9 @@ events['queue-slide.join'] = {
       await ctx.stage.walk(ctx.character('guest'), SPOT[q.line.length - 1], 1400);
     }
     // Where somebody would make room: a place with somebody in front, up to the fifth. The youngest are asked
-    // to stand in front of somebody, at the front of the line.
+    // to stand in front of somebody, at the front of the line; so is everybody when only one waits.
     const n = q.line.length;
-    const front = ctx.plan.group === 'little';
+    const front = ctx.plan.group === 'little' || n < 2;
     const gap = front ? 0 : 1 + Math.floor(ctx.random() * Math.min(MOST_PLACE, n - 1));
     // Without a gap: the player's character and Piko join at the back. Who could say their place?
     const after = [...q.line, me(ctx), ctx.character('piko')];

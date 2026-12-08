@@ -30,4 +30,19 @@ export default [
       'queue-slide.move-up': () => null,
     },
   }),
+  // At the ice-cream van. World: how many of us want an ice cream (the player's character, Piko and the guest)
+  // and how many children of the playground queue in front of us. The chain and the flavours have no number
+  // range; the bench compares at most three scoops.
+  sequence({
+    activity: 'ice-cream-van',
+    start: ({ guests, ahead }) => ({ people: 2 + guests, ahead }),
+    samples: [{ guests: 0, ahead: 1 }, { guests: 1, ahead: 2 }, { guests: 1, ahead: 3 }],
+    numberOf: (w) => w.people,
+    number: {
+      'ice-cream-van.queue': (w) => w.ahead,
+      'ice-cream-van.chain': () => null,
+      'ice-cream-van.scoops': () => null,
+      'ice-cream-van.bench': () => 3,
+    },
+  }),
 ];

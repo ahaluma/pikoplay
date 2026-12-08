@@ -158,6 +158,30 @@ Object.assign(PICTURE, {
   mark: () => '<path d="M0 12 L-12 -8 H12Z" fill="#ffd23f" stroke="#2b1a10" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>',
 });
 
+// ---------- The ice-cream van: the chain of rings, cones and scoops (Eulentour spielplatzdinge)
+
+// The rings of the chain: red, yellow, blue (Eulentour KETTE_FARBEN).
+export const RING_COLOURS = ['#e0524a', '#f2c12e', '#3d8bd3'];
+const RING_EDGES = ['#a8322c', '#b88a12', '#24639e'];
+// The flavours: strawberry, vanilla, chocolate (Eulentour SORTEN).
+export const FLAVOURS = ['#f59ab4', '#fff0c2', '#8a5a3a'];
+const FLAVOUR_EDGES = ['#d6668a', '#e2c98a', '#5f3a22'];
+const scoop = (f, y = 0) => `<circle cy="${y}" r="13" fill="${FLAVOURS[f % 3]}" stroke="${FLAVOUR_EDGES[f % 3]}" stroke-width="2.5"/><circle cx="-4" cy="${y - 4}" r="3.5" fill="#fff" opacity=".5"/>`;
+Object.assign(PICTURE, {
+  ring: (i = 0) => `<circle r="15" fill="none" stroke="${RING_EDGES[i % 3]}" stroke-width="10"/><circle r="15" fill="none" stroke="${RING_COLOURS[i % 3]}" stroke-width="6"/>`,
+  // Where a ring is missing: a dashed ring.
+  'ring-gap': () => '<circle r="15" fill="#fffaf0" fill-opacity=".3" stroke="#8a7a66" stroke-width="3" stroke-dasharray="6 5"/>',
+  hook: () => '<path d="M0 -14 V4 A7 7 0 1 1 -7 4" fill="none" stroke="#7d8b98" stroke-width="5" stroke-linecap="round"/>',
+  // A cone with scoops. i: the flavour times ten plus the number of scoops (0 to 5).
+  cone: (i = 0) => {
+    const f = Math.floor(i / 10), n = i % 10;
+    let top = '';
+    for (let k = 0; k < n; k++) top += scoop(f, -10 - k * 17);
+    return `<path d="M-13 -4 L0 30 L13 -4Z" fill="#e2a95a" stroke="#a9743c" stroke-width="2.5" stroke-linejoin="round"/><path d="M-8 4 L6 18 M8 4 L-4 22" stroke="#a9743c" stroke-width="2" opacity=".6"/>${top}`;
+  },
+  scoop: (i = 0) => scoop(i),
+});
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -177,6 +201,7 @@ export const THING_SIZE = {
   napkin: [30, 30], crumpled: [26, 26], bin: [34, 40], blanket: [740, 140],
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
   slat: [26, 50], 'slat-small': [22, 28], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
+  ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

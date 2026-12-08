@@ -13,8 +13,11 @@ import { playgroundBackdrop } from '../../stage/backdrops/playground.js';
 import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
 import queueSlide from './queue-slide.js';
+import iceCreamVan from './ice-cream-van.js';
 
-export const SCRIPTS = { 'queue-slide': queueSlide };
+export const SCRIPTS = { 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan };
+// Which part of the playground each activity plays in (src/stage/backdrops/playground.js).
+const PART = { 'queue-slide': 'slide', 'ice-cream-van': 'van' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -28,7 +31,7 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
   const stage = new Stage(root, { speaker });
   speaker.wake();
-  const scripted = new ScriptStage(stage, { backdrop: playgroundBackdrop(), toStage, scale: SCALE });
+  const scripted = new ScriptStage(stage, { backdrop: playgroundBackdrop(PART[plan.activity]), toStage, scale: SCALE });
   const result = await playVisit({
     model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],

@@ -1,10 +1,12 @@
 // The playground, after Eulentour (js/quer/kulissen/spielplatz.js), on the grid every backdrop shares. This file
-// does not touch the DOM. For now it shows the slide (docs/station-plans.md, the playground); the ice-cream van,
-// the frog pond, the seesaw and the sandpit come with their activities.
+// does not touch the DOM. Each activity shows its part of the playground (docs/station-plans.md): the slide or
+// the ice-cream van; the frog pond, the seesaw and the sandpit come with their activities.
 //
 // The friends come from the left, over the bridge. The slide stands on the right: a ladder up to a platform and
 // a red chute down to the sand. Whoever waits stands in a line on the path, from the ladder to the left, so the
-// first in the line is the one at the ladder.
+// first in the line is the one at the ladder. The ice-cream van stands on the right too: the seller looks out
+// of its window, the cones stand in holders on the counter, the chain of rings hangs on its side, and the queue
+// goes from the window to the left. On the left is a bench to eat on.
 import { Q, WIDTH, views, sky, flowers } from './grid.js';
 
 const GROUND = 6.3, HORIZON = 1.6;
@@ -18,11 +20,17 @@ export const SLIDE = { ladder: 16.3, top: 2.75, platform: 16.9, end: 19.6 };
 export const LINE = { front: 15.3, step: 1.45, wide: 2.1, places: 8 };
 // Seats for the children of the playground (side characters): they already stand in the line.
 export const KIDS = 6;
+// The ice-cream van: its body, the window with the counter, where the seller stands, the chain on its side.
+export const VAN = { from: 14.2, to: 19.8, roof: 2.0, window: [14.6, 19.2, 2.8, 4.4], body: 6.05, seller: 16.4, chain: 5.15 };
+// The queue at the van: place 0 at the window, the others to the left. The bench on the left.
+export const QUEUE = { front: 13.4, step: 1.45, places: 8 };
+const BENCH = { x: 2.6, y: 5.3 };
 
 export function layout() {
   const y = GROUND * Q;
   const seats = Object.fromEntries(Object.entries(ROW).map(([k, f]) => [k, { x: f * Q, y }]));
   for (let i = 0; i < KIDS; i++) seats[`kid${i}`] = { x: (LINE.front - i * LINE.step) * Q, y };
+  seats.seller = { x: VAN.seller * Q, y };
   return { id: 'playground', scale: SCALE, width: WIDTH * Q, ground: y, horizon: HORIZON * Q, bubbleScale: 0.5, seats, offLeft: -9 * Q, offRight: 29 * Q };
 }
 
@@ -32,8 +40,14 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'line:2'    the third place in the line           'wide:2'   the same, when the line stands far apart
 //   'ladder'    at the foot of the ladder             'top'      on the platform
 //   'bottom'    where the chute ends                  'away'     where whoever slid runs off to
+//   'queue:2'   the third place in the queue at the van 'holder:1'  the second cone holder on the counter
+//   'counter:4' a scoop on the seller's tray            'chain:3'  the fourth ring of the chain (of 7)
+//   'hook:0', 'hook:1'  the chain's ends                'loose:1'  a spare ring on the counter
+//   'bench:2'   in front of the bench                   'treat:2'  the ice cream of whoever stands there
+//   'bin'       the bin by the bench
 //   'left', 'right'   outside the picture
-export const PLACES = ['line', 'wide', 'ladder', 'top', 'bottom', 'away', 'left', 'right'];
+export const PLACES = ['line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'left', 'right'];
+export const RINGS = 7;
 export function place(name, L) {
   const [a, b] = String(name).split(':'), i = Number(b);
   const one = (n) => b !== undefined && Number.isInteger(i) && i >= 0 && i < n;
@@ -43,6 +57,15 @@ export function place(name, L) {
   if (a === 'top' && b === undefined) return field(SLIDE.platform, SLIDE.top, 0.5, 0.3);
   if (a === 'bottom' && b === undefined) return field(SLIDE.end, GROUND + 0.2, 0.5, 0.3);
   if (a === 'away' && b === undefined) return field(SLIDE.end + 2, GROUND + 1.6, 0.5, 0.3);
+  if (a === 'queue' && one(QUEUE.places)) return field(QUEUE.front - i * QUEUE.step, GROUND, 0.6, 0.4);
+  if (a === 'holder' && one(4)) return field(VAN.window[0] + 0.45 + i * 0.75, VAN.window[3] - 0.25, 0.3, 0.55);
+  if (a === 'counter' && one(9)) return field(VAN.window[1] - 1.6 + (i % 3) * 0.55, VAN.window[3] - 0.3 - Math.floor(i / 3) * 0.48, 0.25, 0.25);
+  if (a === 'chain' && one(RINGS)) return field(VAN.from + 0.95 + i * 0.62, VAN.chain, 0.3, 0.3);
+  if (a === 'hook' && one(2)) return field(i ? VAN.from + 0.95 + RINGS * 0.62 : VAN.from + 0.45, VAN.chain - 0.35, 0.15, 0.25);
+  if (a === 'loose' && one(3)) return field(VAN.window[0] + 0.6 + i * 0.85, VAN.window[3] - 0.3, 0.32, 0.32);
+  if (a === 'bench' && one(3)) return field(BENCH.x - 1.3 + i * 1.3, GROUND, 0.6, 0.4);
+  if (a === 'treat' && one(3)) return field(BENCH.x - 1.3 + i * 1.3 + 0.45, BENCH.y - 0.2, 0.3, 0.55);
+  if (a === 'bin' && b === undefined) return field(BENCH.x + 2.6, GROUND - 0.4, 0.4, 0.5);
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: GROUND * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: GROUND * Q, rx: 40, ry: 20 };
   return null;
@@ -64,18 +87,50 @@ function slide() {
   <path d="M${px + 30} ${top + 4} C${px + 120} ${top + 20} ${ex - 110} ${foot - 40} ${ex + 20} ${foot - 8}" fill="none" stroke="#f25f5c" stroke-width="20" stroke-linecap="round"/>`;
 }
 
-// The background as SVG text. Flowers grow on the meadow, never on the path or under the slide.
-export function paint(L) {
+// The ice-cream van. world: the van behind the seller; front: its lower body and the counter, in front of the
+// seller, so that only the seller's head and shoulders show in the window.
+function van() {
+  const V = VAN, x0 = V.from * Q, x1 = V.to * Q, [wx0, wx1, wy0, wy1] = V.window.map((f) => f * Q), roof = V.roof * Q, body = V.body * Q;
+  let stripes = '';
+  for (let x = wx0; x < wx1; x += 40) stripes += `<path d="M${x} ${wy0 - 26} h20 v26 h-20Z" fill="#f25f5c"/>`;
+  const world = `<rect x="${x0}" y="${roof}" width="${x1 - x0}" height="${body - roof}" rx="22" fill="#fdf6e8" stroke="#c9b48c" stroke-width="5"/>
+  <rect x="${wx0}" y="${wy0}" width="${wx1 - wx0}" height="${wy1 - wy0}" rx="8" fill="#5a6f80"/>
+  <path d="M${wx0 - 14} ${wy0 - 26} H${wx1 + 14} L${wx1} ${wy0} H${wx0}Z" fill="#fff"/>${stripes}
+  <g transform="translate(${(x0 + x1) / 2} ${roof - 34})"><path d="M-14 6 L0 40 L14 6Z" fill="#e2a95a" stroke="#a9743c" stroke-width="3"/><circle cy="-4" r="20" fill="#f59ab4" stroke="#d6668a" stroke-width="3"/></g>`;
+  const front = `<rect x="${x0}" y="${wy1}" width="${x1 - x0}" height="${body - wy1}" rx="14" fill="#fdf6e8" stroke="#c9b48c" stroke-width="5"/>
+  <rect x="${wx0 - 10}" y="${wy1 - 10}" width="${wx1 - wx0 + 20}" height="16" rx="5" fill="#c9955c" stroke="#8a6248" stroke-width="3"/>
+  <path d="M${x0 + 4} ${body - 24} H${x1 - 4}" stroke="#7fc4e8" stroke-width="10"/>
+  ${[x0 + 70, x1 - 70].map((x) => `<circle cx="${x}" cy="${body + 6}" r="26" fill="#3b3b3b"/><circle cx="${x}" cy="${body + 6}" r="10" fill="#bbb"/>`).join('')}`;
+  return { world, front };
+}
+
+// The bench on the left and the bin beside it.
+const bench = () => `<g transform="translate(${BENCH.x * Q} ${BENCH.y * Q})"><ellipse cy="40" rx="110" ry="10" fill="#0002"/>
+  <rect x="-100" y="0" width="200" height="16" rx="6" fill="#b07f4a"/><rect x="-100" y="-40" width="200" height="12" rx="5" fill="#c9955c"/>
+  <path d="M-84 16 V40 M84 16 V40 M-84 -28 V0 M84 -28 V0" stroke="#8a6248" stroke-width="10" stroke-linecap="round"/></g>
+  <g transform="translate(${(BENCH.x + 2.6) * Q} ${(GROUND - 0.1) * Q})"><path d="M-22 0 L-26 -54 H26 L22 0Z" fill="#6f7f8c" stroke="#4c5a66" stroke-width="3"/><ellipse cy="-54" rx="28" ry="7" fill="#2f3840"/></g>`;
+
+const tree = () => `<g transform="translate(${2.2 * Q} ${2.4 * Q})"><rect x="-10" y="0" width="20" height="${1.6 * Q}" fill="#8a6248"/><circle cx="0" cy="-10" r="52" fill="#5fa84a"/><circle cx="-34" cy="14" r="36" fill="#6dbb55"/><circle cx="34" cy="12" r="38" fill="#6dbb55"/></g>`;
+
+// The background as SVG text. Flowers grow on the meadow, never on the path or under the slide or the van.
+export function paint(L, part = 'slide') {
   const y = GROUND * Q;
-  const world = `${sky(L.horizon)}
-  <rect x="-6000" y="${y - 0.55 * Q}" width="12000" height="${1.1 * Q}" fill="#ead9b8"/>
-  <path d="M-6000 ${y - 0.55 * Q} H6000 M-6000 ${y + 0.55 * Q} H6000" stroke="#d9c49c" stroke-width="4"/>
+  const path = `<rect x="-6000" y="${y - 0.55 * Q}" width="12000" height="${1.1 * Q}" fill="#ead9b8"/>
+  <path d="M-6000 ${y - 0.55 * Q} H6000 M-6000 ${y + 0.55 * Q} H6000" stroke="#d9c49c" stroke-width="4"/>`;
+  if (part === 'van') {
+    const v = van();
+    const world = `${sky(L.horizon)}${path}
+  ${flowers(61, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > VAN.from - 0.5 && x < VAN.to + 0.5) && !(x < BENCH.x + 3.2 && fy < GROUND && fy > BENCH.y - 1.2), 1, 80, L.horizon)}
+  ${bench()}${v.world}`;
+    return { world, ground: '', front: v.front };
+  }
+  const world = `${sky(L.horizon)}${path}
   ${flowers(53, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > SLIDE.ladder - 1 && x < SLIDE.end + 1.5), 1, 80, L.horizon)}
-  <g transform="translate(${2.2 * Q} ${2.4 * Q})"><rect x="-10" y="0" width="20" height="${1.6 * Q}" fill="#8a6248"/><circle cx="0" cy="-10" r="52" fill="#5fa84a"/><circle cx="-34" cy="14" r="36" fill="#6dbb55"/><circle cx="34" cy="12" r="38" fill="#6dbb55"/></g>
-  ${slide()}`;
+  ${tree()}${slide()}`;
   return { world, ground: '', front: '' };
 }
 
-export function playgroundBackdrop() {
-  return { id: 'playground', layout: layout(), paint, place, LAYER, views };
+// The backdrop for a visit. part: 'slide' or 'van'.
+export function playgroundBackdrop(part = 'slide') {
+  return { id: 'playground', layout: layout(), paint: (L) => paint(L, part), place, LAYER, views, part };
 }

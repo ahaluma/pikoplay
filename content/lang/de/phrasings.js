@@ -101,6 +101,12 @@ export default {
     big: ['Jeder von ihnen bekommt ein Stück. Wie viele Stücke brauchen wir?', 'Wir wollen für jeden ein Stück. Wie viele Stücke sind das?'],
     school: ['Jeder soll genau ein Stück bekommen. Wie viele Stücke brauchen wir?', 'Genau ein Stück für jeden. Wie viele Stücke sind das?'],
   },
+  'N8-same:recognize': {
+    little: ['Reichen die {things} für alle?', 'Reichen die {things} für uns?'],
+    middle: ['Reichen die {things} für alle?', 'Schau die {things} an. Reichen sie für uns alle?'],
+    big: ['Schau dir die {things} genau an. Reichen sie für alle?', 'Reichen die {things} für uns alle?'],
+    school: ['Vergleiche die {things} mit uns allen. Reichen sie für alle?', 'Reichen die {things} für uns alle, für alle eine?'],
+  },
   // N11 ordinal numbers
   'N11:recognize': {
     little: ['Wer ist der Erste?', 'Wer schwimmt als Erster?'],
@@ -185,6 +191,12 @@ export default {
     middle: ['{n} {things}, aber nur {m} Stücke. Wie viele Stücke fehlen?', 'Es sind {n} {things} und {m} Stücke. Wie viele fehlen?'],
     big: ['Es sind {n} {things} da, und es gibt {m} Stücke. Wie viele Stücke fehlen?', 'Für {n} {things} gibt es nur {m} Stücke. Wie viele fehlen?'],
     school: ['{n} {things} warten, aber es sind nur {m} Stücke da. Wie viele fehlen?', 'Für {n} {things} liegen {m} Stücke bereit. Wie viele Stücke fehlen?'],
+  },
+  'N19:recognize': {
+    little: ['Wie viele {things} mehr als {who}?', 'Wie viele mehr als {who}?'],
+    middle: ['Wie viele {things} hast du mehr als {who}?', 'Schau deine und die von {who.dat} an. Wie viele {things} hast du mehr?'],
+    big: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hast du mehr?', 'Wie viele {things} hast du mehr, als {who} hat?'],
+    school: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hast du mehr?', 'Du und {who} habt beide {things}. Wie viele hast du mehr?'],
   },
   // N21 count to 20
   'N21:do': {
