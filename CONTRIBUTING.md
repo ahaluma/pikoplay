@@ -1,0 +1,8 @@
+# Contributing
+
+- **Language:** English for code, comments, docs, commits and pull requests.
+- **No dependencies, no build step.** Plain ES modules that run in the browser and in Node.js 22.
+- **The code is the truth.** Docs describe the code and change with it in the same pull request.
+- **Pure core.** `src/core/` and `content/` never touch the DOM or storage; everything comes in as arguments.
+- **Before a pull request:** `npm run check` and `npm test` must pass. They run in GitHub Actions too.
+- **Ids never change** once released (skills, questions, activities, events): the knowledge state hangs on them.
