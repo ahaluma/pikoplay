@@ -6,7 +6,7 @@ import { model } from '../content/model/index.js';
 import stateModels from '../content/model/states/index.js';
 import { plan } from '../src/core/controller.js';
 import { playVisit, fill } from '../src/play/visit.js';
-import { STAGE_API } from '../src/stage/stage.js';
+import { STAGE_API } from '../src/stage/script-stage.js';
 import script from '../src/stations/pond/feed-ducks.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';

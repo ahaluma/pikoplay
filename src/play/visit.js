@@ -9,7 +9,7 @@
 //   sm          the activity's state model
 //   plan        from controller.plan(): setup, questions to the child, limit, age group
 //   script      the station script: { things, words, begin, end, events: { eventId: scene } }
-//   stage       the stage (see docs/stage.md)
+//   stage       the stage as scripts see it (src/stage/script-stage.js; a fake in the tests)
 //   cast        { player, guest }: the characters chosen for the player and the guest (null without guest)
 //   state       the child's stored state; returned updated with the answers
 //   day         'YYYY-MM-DD'
@@ -36,7 +36,7 @@ import { situation, successors } from '../core/state-tree.js';
 import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
 import { groupQuestion, said, pickSpeaker } from '../core/cast.js';
 import { phrasingsFor } from '../../content/model/index.js';
-import { NAMES } from '../stage/figures.js';
+import { CHARACTERS } from '../../content/characters.js';
 
 // Without an answer for this long the scene goes on, and nothing is recorded.
 export const WAIT_MS = 30000;
@@ -65,7 +65,7 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
   const ctx = {
     model, plan, stage, random, script, roles,
     character: (role) => character[role] ?? role,
-    name: (role) => NAMES[character[role] ?? role] ?? role,
+    name: (role) => CHARACTERS[character[role] ?? role]?.name ?? role,
     talk: {},
     asked: [],
     facts: {},

@@ -1,19 +1,17 @@
-// PikoPlay in the browser, for now: choose a character and an age, then visit the pond. The real frame
-// (start page, parents' area, storage, offline) comes in its own step (docs/concept.md, road to Version 1).
+// dev.html: choose a character and an age, then visit the pond. A development stand-in: the frame (start
+// page, parents' area, storage, offline) replaces it in step 4 and plays src/stations/pond/index.js itself.
 import { model } from '../content/model/index.js';
-import stateModels from '../content/model/states/index.js';
 import { plan, rememberVisit, childOf } from './core/controller.js';
-import { playVisit } from './play/visit.js';
-import { Stage, badge } from './stage/stage.js';
-import { CHOICES, NAMES } from './stage/figures.js';
-import feedDucks from './stations/pond/feed-ducks.js';
+import { stamp } from './stage/figures.js';
+import { switches } from './stage/tools.js';
+import * as pond from './stations/pond/index.js';
+import { PICKABLE, CHARACTERS } from '../content/characters.js';
 
 const KEY = 'pikoplay.dev';
-const SCRIPTS = { 'feed-ducks': feedDucks };
+const label = (c) => CHARACTERS[c].name.replace(/^the /, '').replace(/^./, (a) => a.toUpperCase());
 const app = document.getElementById('app');
-const params = new URLSearchParams(location.search);
-// ?speed=0.2 plays five times faster (for trying things out); ?mute turns the voices off.
-const speed = Number(params.get('speed') ?? 1);
+// ?fast plays everything at 3 % of the time, ?mute shows captions instead of voices (src/stage/tools.js).
+const s = switches(location.search);
 
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
 const save = (data) => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* private mode: nothing kept */ } };
@@ -27,11 +25,11 @@ function startScreen() {
     <button class="go">Go to the pond</button>
     <p class="small">Development version: only the pond, only in English.</p></div>`;
   const chars = app.querySelector('.characters');
-  for (const c of CHOICES) {
+  for (const c of PICKABLE) {
     const b = document.createElement('button');
     b.className = 'pick';
     b.dataset.c = c;
-    b.innerHTML = `<svg viewBox="-30 -30 60 60">${badge(c)}</svg>${NAMES[c]}`;
+    b.innerHTML = `<svg viewBox="-30 -30 60 60"><defs><clipPath id="circle"><circle r="27"/></clipPath></defs>${stamp(c)}</svg>${label(c)}`;
     chars.append(b);
   }
   const ages = app.querySelector('.ages');
@@ -57,21 +55,16 @@ async function play() {
   let state = data.state;
   let memory = { ...(data.memory ?? {}), today: data.memory?.day === today() ? data.memory.today ?? [] : [], day: today() };
   const p = plan(model, childOf(state), { memory, now: Date.now() });
-  const sm = stateModels.find((s) => s.activity === p.activity);
-  const others = CHOICES.filter((c) => c !== state.profile.character);
-  const guest = p.setup.guests ? others[Math.floor(Math.random() * others.length)] : null;
-  app.innerHTML = '';
-  const stage = new Stage(app, { speed });
-  if (params.has('mute')) stage.speaker.on = false;
-  stage.speaker.wake();
-  const result = await playVisit({ model, sm, plan: p, script: SCRIPTS[p.activity], stage, cast: { player: state.profile.character, guest }, state, day: today() });
-  state = result.state;
+  app.innerHTML = '<div id="stage"></div>';
+  const root = app.querySelector('#stage');
+  const child = { name: 'dev', age: state.profile.age, character: state.profile.character, state, memory };
+  ({ state } = await pond.play({ root, child, model, plan: p, speed: s.tempo, mute: s.mute }));
   memory = rememberVisit(model, memory, p, Date.now());
   save({ ...load(), state, memory });
   const again = document.createElement('div');
   again.className = 'again';
   again.innerHTML = '<button class="more">Play again</button><button class="home">Start</button>';
-  app.querySelector('.stage').append(again);
+  root.append(again);
   again.querySelector('.more').addEventListener('click', play);
   again.querySelector('.home').addEventListener('click', startScreen);
 }

@@ -1,0 +1,70 @@
+# The stage
+
+How PikoPlay shows a station: one scene that fills the screen, with the characters, the things, speech and the child's input. The code is in `src/stage/`; it was taken over from Eulentour (`js/quer/`) and translated. The stage knows nothing about skills, questions or the child's knowledge: a station tells it what to show and gets back what the child did.
+
+## Files
+
+| File | Content | From Eulentour |
+| --- | --- | --- |
+| `content/characters.js` | Piko, and the Smiley and twelve animals a child can pick: name, height, nature, voice | `js/besetzung.js`, `js/stimmen.js` |
+| `src/stage/figures.js` | the drawings, from the front and from behind, head and body sizes, scale | `js/quer/figuren.js` |
+| `src/stage/voices.js` | a voice per character, the one device voice, speech pace by age group | `js/stimmen.js` |
+| `src/stage/speech.js` | the speaker: speaks a sentence in a character's voice | `js/quer/sprechen.js` |
+| `src/stage/things.js` | ducks, bread, the bread board, the bag; dot pictures, cards, round buttons | `js/quer/dinge.js`, `teichdinge.js` |
+| `src/stage/input.js` | cards, words, thumbs, next, tap, drag, and the tap help | `js/quer/eingabe.js` |
+| `src/stage/stage.js` | the stage: layers, seats, places, movement, gaze, speech, bubbles | `js/quer/buehne.js`, `blasen.js`, `tiere.js` |
+| `src/stage/script-stage.js` | the narrow API station scripts use, mapped onto the stage | new |
+| `src/stage/tools.js` | SVG, the beat, movement, address switches, seeded chance | `js/quer/werkzeug.js` |
+| `src/stage/backdrops/` | the grid and the pond | `js/quer/kulissen/` |
+| `css/stage.css` | the look of scene, bar, cards, buttons, rings and characters | `css/quer.css` |
+
+Left out on purpose: the nine other smileys (queen, cook, wizard, …), plates, cups, trays and the cookie tin (they come with the picnic), the greeting row, the ditch and the picture puzzle (they come with their stations).
+
+## Characters and seats
+
+Characters are addressed by their key in the scene, the same keys the cast uses (`src/core/cast.js`): `piko`, `player`, `guest`. Which drawing and voice stand behind a key is set once:
+
+```js
+stage.addCharacter('guest', 'fox', { outside: 'right' });
+await stage.walkTo('guest', 'seat:guest');
+await stage.say('guest', 'Look, the ducks are swimming over.');
+```
+
+Nobody leads: Piko, the guest and the player's character all speak through the same `say`. Only an owl flies.
+
+A backdrop's layout has one seat per key. Asking for a seat that does not exist, or for the seat of somebody who is not in the scene, is an error that names the key and who is there. Eulentour showed "Kein Sitz: undefined" at this point: a scene looked up the seat of a character that was not seated. In PikoPlay `seatOf` and `namedPlace` (`src/stage/stage.js`) check this, and `test/stage.test.mjs` covers it.
+
+## Speech
+
+Everything the game says is spoken; children do not read. Every character has its own pitch and rate on top of the one English device voice, and any two characters sound different (tested). The child's age group sets the pace: the little ones hear everybody a bit slower, with a pause after each sentence. Without sound (`?mute`), the sentence shows in a small caption at the bottom.
+
+A bubble next to a head shows a picture only when a character answers a maths question (`say(key, text, { answer })`): the number or the thumb it chose. Otherwise there is no bubble.
+
+## Input and tap help
+
+Handling is shown, never said. What the child may tap or move glows: a thing pulses with a golden glow, a place gets a golden ring, the buttons in the bar pulse. If the child does nothing, the glow grows stronger after 35 % of the waiting time, and after 60 % a pointing hand shows the movement. The hand never gives away an answer: with several targets it moves over all of them. Doing nothing is never a mistake; after the waiting time the input returns `null`.
+
+| Input | Returns |
+| --- | --- |
+| `cards(numbers)` | the number |
+| `words(options)` | the chosen option |
+| `thumbs()` | `true` (fits) or `false` (does not fit) |
+| `next()` | `true` |
+| `tap(targets)` | the target's value |
+| `drag(things, targets)` | `{ thing, target, at }` |
+
+Every input can also return `{ figure: key }` when the child taps a character, and `{ miss: true }` for a tap or a drop beside the goal.
+
+## The preview
+
+`index.html` shows the pond with Piko, the player's character (Smiley) and a guest. The round button starts it. Everybody comes, the ducks swim over, whoever has spoken least says the next line (`pickSpeaker`), the bread comes from whoever's turn it is (`whoBrings`), and the child can tap the ducks. It has no maths: `dev.html` plays the pond station with the questions, and the frame (step 4) replaces both.
+
+Serve the folder with any static server and open `index.html`. Switches in the address:
+
+| Switch | Effect |
+| --- | --- |
+| `?guest=fox`, `?guest=none` | the guest, or no guest |
+| `?mute` | captions instead of speech |
+| `?fast` | everything at 3 % of the time |
+| `?seed=7` | fixed chance |
+| `?patient` | in a fast run, waiting for the child is not shortened |

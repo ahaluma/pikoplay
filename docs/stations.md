@@ -44,9 +44,11 @@ The tests (`test/visit.test.mjs`) play many visits with a fake stage and check t
 
 ## The stage
 
-`src/stage/stage.js` is one SVG scene of 1600 × 900 with layers (scenery, back, things, reeds, figures, front, rings), a speech bubble with the speaker's face, and an answer bar. Scripts only use the methods in `STAGE_API`; `test/helpers/fake-stage.mjs` has exactly the same ones.
+Scripts draw in their own frame of 1600 × 900 script units and only use the methods in `STAGE_API` (`src/stage/script-stage.js`); `test/helpers/fake-stage.mjs` has exactly the same ones. `ScriptStage` maps that narrow API onto the real stage (`src/stage/stage.js`, see [the stage](stage.md)): it converts script units to the stage grid with the station's `toStage` and one uniform scale, and turns each `answer` spec into the stage's inputs (cards, words, thumbs, taps). Each station's `scene.js` holds its places in script units and its `toStage`.
 
-Characters (`src/stage/figures.js`): Piko, the Smiley and twelve animals, drawn as SVG with the parts `breathe`, `head`, `lid` and `mouth`. Voices (`src/stage/voices.js`): one per character, from pitch and rate only, so a single English voice on the device is enough.
+## Playing a station
+
+`src/stations/<station>/index.js` exports `play({ root, child, model, plan, speed, mute })`. It builds the stage in `root`, picks a guest, plays the visit from the controller's `plan`, and resolves to `{ state }`, the child's new state. The caller remembers the visit and saves it. `dev.html` (`src/app.js`) is a small start screen that does this for the pond until the frame (step 4) comes.
 
 ## Built so far
 

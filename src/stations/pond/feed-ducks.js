@@ -4,7 +4,7 @@
 //
 // Nobody judges an answer. Afterwards somebody shows how it is: counts, uncovers, lets the ducks come back.
 import { Word, word } from '../../play/visit.js';
-import { PICTURES, SIZE, BAYS, BAG, BOARD, STAND, OFFSTAGE, backdrop, spread, water, row, cluster, behindReeds, boardPlace } from './scene.js';
+import { PICTURES, SIZE, BAYS, BAG, BOARD, STAND, OFFSTAGE, spread, water, row, cluster, behindReeds, boardPlace } from './scene.js';
 
 const SWIM = 900, FLY = 1100;
 
@@ -388,16 +388,16 @@ events['feed-ducks.ducklings'] = {
   async show(ctx) {
     const k = 3 + Math.floor(ctx.random() * 2);
     const mother = newId(ctx, 'mother');
-    await ctx.stage.add(mother, PICTURES.mother(), { x: 1500, y: 700 }, { size: SIZE.mother });
+    await ctx.stage.add(mother, PICTURES.mother(), { x: 1500, y: 680 }, { size: SIZE.mother });
     const ids = [];
     for (let i = 0; i < k; i++) {
       const id = newId(ctx, 'duckling');
-      await ctx.stage.add(id, PICTURES.duckling(), { x: 1600 + i * 70, y: 712 }, { size: SIZE.duckling });
+      await ctx.stage.add(id, PICTURES.duckling(), { x: 1600 + i * 70, y: 690 }, { size: SIZE.duckling });
       ids.push(id);
     }
     await ctx.anyone('Look, a duck mother with her ducklings!');
-    const places = row(k, { x: 640, y: 712, gap: 80 });
-    await Promise.all([ctx.stage.move(mother, { x: 540, y: 700 }, 1600), ...ids.map((id, i) => ctx.stage.move(id, places[i], 1600))]);
+    const places = row(k, { x: 640, y: 690, gap: 80 });
+    await Promise.all([ctx.stage.move(mother, { x: 540, y: 680 }, 1600), ...ids.map((id, i) => ctx.stage.move(id, places[i], 1600))]);
     return { mother, ids };
   },
   questions: {
@@ -407,7 +407,7 @@ events['feed-ducks.ducklings'] = {
     const f = ctx.facts;
     ctx.stage.point?.(f.ids[0]);
     await ctx.anyone('The first one swims right behind its mother.');
-    await Promise.all([f.mother, ...f.ids].map((id, i) => ctx.stage.move(id, { x: -150 - i * 70, y: 712 }, 2200)));
+    await Promise.all([f.mother, ...f.ids].map((id, i) => ctx.stage.move(id, { x: -150 - i * 70, y: 690 }, 2200)));
     for (const id of [f.mother, ...f.ids]) ctx.stage.remove(id);
   },
 };
@@ -504,9 +504,9 @@ export default {
   async begin(ctx) {
     const { stage } = ctx;
     ctx.pond = { ducks: [], board: [], fed: new Set(), next: 0 };
-    stage.backdrop(backdrop());
+    stage.backdrop();
     const where = { player: STAND[0], piko: STAND[1], guest: STAND[2] };
-    for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFFSTAGE);
+    for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFFSTAGE, r);
     await stage.add('board', PICTURES.board(), BOARD, { size: SIZE.board, layer: 'back' });
     await stage.add('bag', PICTURES.bag(), BAG, { size: SIZE.bag, layer: 'back' });
     stage.show('board', false);
