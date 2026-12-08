@@ -13,6 +13,7 @@ import { playVisit } from '../../play/visit.js';
 import { Stage } from '../../stage/stage.js';
 import { ScriptStage } from '../../stage/script-stage.js';
 import { Speaker } from '../../stage/speech.js';
+import { soundsUnlikeChild } from '../../stage/voices.js';
 import { beat } from '../../stage/tools.js';
 import { pondBackdrop } from '../../stage/backdrops/pond.js';
 import { toStage, SCALE } from './scene.js';
@@ -22,10 +23,13 @@ export const SCRIPTS = { 'feed-ducks': feedDucks };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-// The guest: anybody but the player's character, by chance.
-export function chooseGuest(plan, player, random = Math.random) {
+// The guest: anybody but the player's character, by chance. When the child's sex is known, the guest also
+// sounds unlike the child's voice (soundsUnlikeChild), as long as somebody does.
+export function chooseGuest(plan, player, random = Math.random, sex = null) {
   if (!plan.setup?.guests) return null;
-  const others = PICKABLE.filter((c) => c !== player);
+  const all = PICKABLE.filter((c) => c !== player);
+  const unlike = all.filter((c) => soundsUnlikeChild(c, sex));
+  const others = unlike.length ? unlike : all;
   return others[Math.floor(random() * others.length)];
 }
 
@@ -36,12 +40,12 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const profile = child.state?.profile ?? { age: child.age, character: child.character };
   const player = profile.character ?? child.character ?? 'smiley';
   beat.tempo = speed;
-  const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age) });
+  const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
   const stage = new Stage(root, { speaker });
   speaker.wake();
   const scripted = new ScriptStage(stage, { backdrop: pondBackdrop(), toStage, scale: SCALE });
   const result = await playVisit({
-    model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random) },
+    model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random,
   });
   stage.hush();
