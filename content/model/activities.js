@@ -182,4 +182,42 @@ export default [
         questions: ['M4:apply'], layout: 'side-by-side' },
     ],
   },
+  {
+    // Mending the railing at the brook (Eulentour W1 "Brücke bauen", the railing; docs/station-plans.md, the
+    // brook). The flood took slats out of the railing. The slats in the box are sorted, the gaps are filled after
+    // the plan, or the plan stops and the row goes on, or one slat is swapped, or there are no red ones left; then
+    // which part comes again and again, and which slat wobbles. The child puts every slat in by tap or drag.
+    id: 'mend-railing',
+    name: 'Mending the railing',
+    station: 'brook',
+    setting: 'mend-railing',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3],
+    occasions: ['The flood broke the bridge. Let us mend it.', 'I want to cross the brook to the playground.'],
+    orders: [
+      ['mend-railing.sort', 'mend-railing.repair', 'mend-railing.core', 'mend-railing.wobble'],
+      ['mend-railing.sort', 'mend-railing.repair', 'mend-railing.wobble', 'mend-railing.core'],
+    ],
+    parents: {
+      why: 'Patterns are rules you can see: red, blue, red, blue. Whoever sees the rule can go on, find a mistake and build it with other colours.',
+      tip: 'Lay a pattern with spoons and forks or with coloured blocks. Stop in the middle and ask: what comes next?',
+    },
+    open: [
+      { id: 'mend-railing.cross', what: 'Everybody walks across the mended bridge.' },
+    ],
+    end: 'mended and across',
+    events: [
+      { id: 'mend-railing.sort', what: 'The slats in the box are all mixed up. Same colours together.',
+        questions: ['P1:do', 'P1:check'], layout: 'spread' },
+      { id: 'mend-railing.repair', what: 'Slats are missing. After the plan, or the plan stops, or one is swapped, or other colours.',
+        questions: ['P2:do', 'P2:check', 'P3:do', 'P3:recognize', 'P3:predict', 'P3:check', 'P4:do', 'P4:recognize', 'P4:check',
+          'P5:do', 'P5:recognize', 'P5:predict', 'P5:check', 'P6:do', 'P6:check'], layout: 'row', required: true },
+      { id: 'mend-railing.core', what: 'The railing is whole again. Which part comes again and again?',
+        questions: ['P7:recognize', 'P7:check'], layout: 'row' },
+      { id: 'mend-railing.wobble', what: 'One slat wobbles. Which one is it, counted from the start?',
+        questions: ['N11:recognize'], layout: 'row' },
+    ],
+  },
 ];
+

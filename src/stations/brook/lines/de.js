@@ -1,0 +1,80 @@
+// Was die Freunde am Bach sagen, auf Deutsch. Aus Eulentours Brücke (js/stationen/bach/saetze.js: ankommen.*,
+// schaden.*, kiste.*, sort.*, gel.*, hin.*, weiter.*), wo es dort einen Satz gibt, sonst auf Deutsch
+// geschrieben, nicht aus dem Englischen übersetzt. Dieselben Schlüssel wie lines/en.js.
+const F = ['rot', 'blau', 'gelb', 'grün'];
+const FE = ['rote', 'blaue', 'gelbe', 'grüne'];
+const FEN = ['roten', 'blauen', 'gelben', 'grünen'];
+const TE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte'];
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const list = (cs) => (cs.length === 2 ? `${cs[0]} und ${cs[1]}` : `${cs.slice(0, -1).join(', ')} und ${cs.at(-1)}`);
+
+export default {
+  words: { things: 'Latten', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'im Geländer', singular: { Latten: 'eine Latte' } },
+  colour: (c) => F[c],
+  ordinal: (i) => TE[i],
+
+  // ---------- Ankommen (Eulentour ankommen.*, schaden.*)
+  arrive: [
+    [['a', '{Schau|Schaut}, die Brücke ist kaputt.'], ['b?', 'Das Hochwasser war in der Nacht hier.'], ['p', 'Wie kommen wir jetzt hinüber?'], ['a', 'Wir reparieren sie. Dort steht die Brückenkiste.']],
+    [['a', 'Da fehlt etwas an der Brücke.'], ['b?', 'Das Wasser hat es mitgenommen.'], ['p', 'Können wir das reparieren?'], ['a', 'Ja. In der Kiste ist alles, was wir brauchen.']],
+  ],
+  damage: ['Im Geländer fehlen Latten.', 'Im Geländer sind Lücken.'],
+  get: ['Ich hole die Latten heraus.', 'Ich mache die Kiste auf.'],
+  getMine: [[['p', 'Soll ich die Latten herausholen?'], ['a', 'Ja, bitte. Da sind sie.']]],
+
+  // ---------- Sortieren (Eulentour sort.*)
+  muddled: ['In der Kiste liegt alles durcheinander. So finden wir keine.', 'So ein Durcheinander. So finden wir keine.'],
+  iSort: ['Ich lege gleiche Farben zusammen.', 'Ich sortiere sie.'],
+  sorted: (c) => `Jetzt liegt ${cap(F[c])} bei ${cap(F[c])}.`,
+  claimSorted: 'Alles sortiert.',
+  toItsOwn: (c) => `Die ${FE[c]} zu den ${FEN[c]}.`,
+
+  // ---------- Das Geländer (Eulentour gel.*)
+  plan: ['Hier ist der Bauplan.', 'Der Bauplan steckt im Deckel.'],
+  planStops: 'Der Plan hört hier auf.',
+  noPlan: 'Heute ist kein Plan in der Kiste.',
+  swapped: 'Eine Latte ist vertauscht.',
+  oneGap: 'In der Reihe fehlt eine Latte.',
+  noneLeft: (c) => `Es sind keine ${FEN[c]} mehr da.`,
+  takeOther: (c) => `Dann nehmen wir ${FE[c]}.`,
+  whereWas: (old, c) => `${cap(F[c])} kommt überall hin, wo ${F[old]} war.`,
+  planHere: (c) => `Auf dem Plan ist hier eine ${FE[c]}.`,
+  then: (c) => `Dann kommt ${F[c]}.`,
+  claimNext: (c) => `Als Nächstes kommt ${F[c]}.`,
+  claimWrong: 'Die hier ist falsch.',
+  claimLikePlan: 'Jetzt sieht es aus wie auf dem Plan.',
+  claimSame: (c) => `Es ist das gleiche Muster, nur mit ${FEN[c]}.`,
+  colourSay: (c) => `${cap(F[c])}.`,
+  thisOne: 'Die hier.',
+  fits: 'Die passt.',
+  takeAnother: 'Ich nehme eine andere.',
+  swapThis: 'Diese Latte tauschen wir aus.',
+  rest: 'Die anderen setze ich ein.',
+  goes: (cs) => `${cap(cs.map((c) => F[c]).join(', '))}.`,
+  likePlan: 'Jetzt sieht es aus wie auf dem Plan.',
+  whole: 'Das Geländer ist wieder ganz.',
+  iPutIn: 'Ich setze sie ein.',
+
+  // ---------- Immer wieder (Eulentour gel.kern2, gel.kern3)
+  coreSay: (cs) => `${cap(list(cs.map((c) => F[c])))}.`,
+  claimCore: (cs) => `${cap(list(cs.map((c) => F[c])))}, immer wieder.`,
+  core: (cs) => (cs.length === 2
+    ? `${cap(F[cs[0]])} und ${F[cs[1]]}. Dann wieder ${F[cs[0]]} und ${F[cs[1]]}.`
+    : `${cap(list(cs.map((c) => F[c])))}. Dann wieder von vorn.`),
+
+  // ---------- Die Latte wackelt (Eulentour gel.wackelt, gel.te, gel.locker)
+  wobbles: 'Da wackelt eine.',
+  ordinalSay: (i) => `Die ${TE[i]}.`,
+  ordinalLabel: (i) => `die ${TE[i]}`,
+  countOrdinal: (i) => `Die ${TE[i]}.`,
+  wasLoose: (i) => `Die ${TE[i]} war locker. Jetzt hält sie.`,
+
+  // ---------- Hinüber (Eulentour hin.*, weiter.*)
+  holds: ['Die Brücke hält.', 'Die Brücke wackelt gar nicht mehr.'],
+  moveOn: [
+    [['a', 'Das haben wir zusammen geschafft.'], ['b?', 'Ja. Die Brücke ist wieder heil.'], ['p', 'Gehen wir hinüber?'], ['a', 'Dann los.']],
+    [['a', 'Die Kiste bleibt hier. Für das nächste Mal.'], ['p', 'Können wir jetzt hinüber?'], ['a', 'Ja, komm.']],
+  ],
+
+  right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
+};

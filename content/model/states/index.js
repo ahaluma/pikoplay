@@ -1,6 +1,7 @@
 // All state models, one file per station.
+import brook from './brook.js';
 import crossroads from './crossroads.js';
 import picnic from './picnic.js';
 import pond from './pond.js';
 
-export default [...pond, ...crossroads, ...picnic];
+export default [...pond, ...crossroads, ...picnic, ...brook];

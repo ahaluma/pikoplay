@@ -233,7 +233,7 @@ does not pour, only answers and taps a cup), juice brought in turn.
 
 ---
 
-## Brook: mending the bridge (waiting for approval)
+## Brook: mending the bridge (approved 8 December 2026; the railing built, the floor next)
 
 From Eulentour W1 "Brücke bauen" (`js/stationen/bach/`). In Eulentour the brook lies on the way from the
 picnic to the playground. PikoPlay has no playground yet, so for now the brook is reached by the playground
@@ -303,3 +303,15 @@ walking across.
 - Getting the parts out of the box rotates, the player's character too.
 - Every answer is built in first, then checked.
 - Until the playground exists, the brook is reached by the playground sign.
+
+**Built in the first step: the railing** (the activity "Mending the railing"; the floor follows as its own
+activity, so the controller alternates between the two and one part is broken per visit)
+
+- The way the railing is broken comes from the question the child gets: after the plan (P2), the plan stops
+  (P3 with two colours, P5 with three-part patterns), one gap without a plan (P4 do), one swapped slat (P4
+  recognize and check), other colours (P6). Without a question to the child, by age: after the plan up to 3,
+  the plan stops at 4, a swapped slat at 5, other colours from 6; then the friends mend it themselves.
+- A slat the child puts in or picks goes in and stays; after "Let's check." somebody compares with the plan
+  and swaps it. The railing is always whole before everybody walks across.
+- The wobbling slat is the second to the fifth; the answer cards say "the second", "the third", ...
+

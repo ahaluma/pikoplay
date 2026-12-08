@@ -80,3 +80,14 @@ Serve the folder with any static server and open `preview.html`. Switches in the
 ## The picnic
 
 `src/stage/backdrops/picnic.js` is Eulentour's picnic meadow on the shared grid: a tree on the left, flowers that never grow where the blanket lies. Eulentour had a near view with the friends sitting; PikoPlay keeps one view, and the friends stand in a row behind the blanket (Piko, the guest, the player's character), each with a plate in front of them, the tray between the guest's plate and the player's. The blanket, the plates, the tray, the box, the napkins and the bin are things (`src/stage/things.js`), so the script can spread the blanket and clear it away again. The snacks are Eulentour's seven: biscuit, grape, strawberry, cherry, blueberry, and pieces of apple and mandarin. Plates and the tray are fields with places like the bread board at the pond, so the child sees the same kind of field everywhere. For the juice there are see-through cups, tall and wide, a bottle and a basket: a cup is drawn with the juice in sips (`thingPicture('cup', sips)`), and a wide cup is twice as wide, so the same sips stand half as high in it. Pouring changes the pictures sip by sip while the cup or bottle poured from stands above the other.
+
+## The brook
+
+`src/stage/backdrops/brook.js` is Eulentour's brook with the raised bridge on the shared grid: the friends stand
+up on the bank on the left, the bridge box on the grass in front of them, the brook runs down through the
+picture, and the bridge crosses it with steps up and down. The railing stands at the back of the bridge, so the
+friends walking across do not hide it. The slats (`slat`, small `slat-small`, grey `slat-grey` on the plan, the
+dashed `slat-gap`, and `slat-part` for a part of a pattern), the bridge box (closed and open, the plan in its
+lid) and the cloths for sorting are things (`src/stage/things.js`), taken over from Eulentour's bachdinge.
+Eulentour's staircase of posts is not a part to mend here; the steps are part of the picture.
+

@@ -111,6 +111,47 @@ Object.assign(PICTURE, {
   basket: () => '<ellipse cx="0" cy="34" rx="62" ry="8" fill="#0002"/><path d="M-44 -8 Q0 -70 44 -8" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M-56 -8 H56 L46 32 H-46Z" fill="#c98a45" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/><path d="M-50 6 H50 M-47 19 H47" stroke="#8a5a2b" stroke-width="3" opacity=".7"/><path d="M-30 -8 L-26 32 M-10 -8 L-9 32 M10 -8 L9 32 M30 -8 L26 32" stroke="#8a5a2b" stroke-width="2.5" opacity=".5"/>',
 });
 
+// The bridge at the brook (Eulentour js/quer/bachdinge.js): the slats of the railing, the bridge box with the
+// plan in its lid, and the cloths the slats are sorted onto. A slat is 44 wide and 96 high, origin in its
+// middle; i is its colour: 0 red, 1 blue, 2 yellow, 3 green.
+export const SLAT = { w: 44, h: 96 };
+export const SLAT_COLOURS = ['#d9534f', '#3d8bd3', '#f2c230', '#4caf50'];
+const SLAT_EDGES = ['#a93b38', '#2a68a6', '#c79a1e', '#35803a'];
+const slat = (i, fill = null) => {
+  const b = SLAT.w / 2, h = SLAT.h / 2, c = ((i % 4) + 4) % 4;
+  return `<path d="M${-b} ${h} V${-h + b} A${b} ${b} 0 0 1 ${b} ${-h + b} V${h}Z" fill="${fill ?? SLAT_COLOURS[c]}" stroke="${fill ? '#8a7a66' : SLAT_EDGES[c]}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 ${h - 8} V-18" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round"/>`;
+};
+export const BRIDGE_BOX = { w: 252, h: 40, lid: 96 };
+const bridgeBox = (open) => {
+  const b = BRIDGE_BOX.w / 2, h = BRIDGE_BOX.h, d = BRIDGE_BOX.lid;
+  const lid = open
+    ? `<rect x="${-b}" y="${-h - d}" width="${2 * b}" height="${d}" rx="8" fill="#8a6248" stroke="#5f3f25" stroke-width="4"/><rect x="${-b + 8}" y="${-h - d + 8}" width="${2 * b - 16}" height="${d - 16}" rx="4" fill="#fffaf0" stroke="#e7d6b8" stroke-width="3"/>`
+    : `<rect x="${-b - 4}" y="${-h - 12}" width="${2 * b + 8}" height="16" rx="6" fill="#8a6248" stroke="#5f3f25" stroke-width="4"/>`;
+  return `<ellipse cx="0" cy="3" rx="${b + 8}" ry="9" fill="#0002"/>${lid}<rect x="${-b}" y="${-h}" width="${2 * b}" height="${h}" rx="6" fill="#a9743c" stroke="#5f3f25" stroke-width="4"/><path d="M${-b + 30} ${-h} V0 M${b - 30} ${-h} V0" stroke="#5f3f25" stroke-width="4" opacity=".6"/><rect x="-14" y="${-h + 8}" width="28" height="14" rx="4" fill="#e9c58f" stroke="#5f3f25" stroke-width="3"/>`;
+};
+Object.assign(PICTURE, {
+  slat: (i = 0) => slat(i),
+  // Small, on the plan and on the cloths.
+  'slat-small': (i = 0) => `<g transform="scale(.55)">${slat(i)}</g>`,
+  // Grey on the plan where the plan shows nothing ("and so on").
+  'slat-grey': () => `<g transform="scale(.55)">${slat(0, '#d8d2c6')}</g>`,
+  // The box, origin at the bottom in its middle.
+  'bridge-box': () => bridgeBox(false),
+  'bridge-box-open': () => bridgeBox(true),
+  // A cloth in one colour: the slats of that colour go onto it when sorting.
+  mat: (i = 0) => `<rect x="-38" y="-26" width="76" height="52" rx="10" fill="${SLAT_COLOURS[i % 4]}" opacity=".35" stroke="${SLAT_EDGES[i % 4]}" stroke-width="4" stroke-dasharray="10 6"/>`,
+  // An empty place in the railing: a dashed outline where a slat belongs.
+  'slat-gap': () => `<path d="M-22 48 V-26 A22 22 0 0 1 22 -26 V48Z" fill="#fffaf0" fill-opacity=".35" stroke="#8a6248" stroke-width="3" stroke-dasharray="8 6"/>`,
+  // A part of a pattern as a choice: small slats side by side on a little board. i: each slat's colour plus
+  // one, as digits from left to right (12: red, then blue; 122: red, blue, blue).
+  'slat-part': (i = 12) => {
+    const cs = String(i).split('').map((d) => Number(d) - 1), w = cs.length * 26 + 14;
+    return `<rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="10" fill="#fffaf0" stroke="#e7d6b8" stroke-width="3"/>${cs.map((c, k) => `<g transform="translate(${(k - (cs.length - 1) / 2) * 26} 0) scale(.5)">${slat(c)}</g>`).join('')}`;
+  },
+  // A mark above what the child tapped.
+  mark: () => '<path d="M0 12 L-12 -8 H12Z" fill="#ffd23f" stroke="#2b1a10" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>',
+});
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -129,6 +170,7 @@ export const THING_SIZE = {
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
   napkin: [30, 30], crumpled: [26, 26], bin: [34, 40], blanket: [740, 140],
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
+  slat: [26, 50], 'slat-small': [22, 28], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below
