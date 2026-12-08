@@ -1,14 +1,15 @@
-// The pond's own wording of the questions whose shared wording describes another scene (content/model/
-// phrasings.js speaks of friends arriving, things pushed under a cloth, a row whose first one is the leader).
-// Here the question says what the child sees at the pond. Every other question keeps the shared wording.
+// The pond's own wording of its questions, where the shared wording (content/model/phrasings.js) would speak of
+// another scene. Here the question says what the child sees at the pond: ducks, one piece of bread for each,
+// ducks diving for crumbs. Every other question keeps the shared wording.
 //
 // Same rules as the shared phrasings (content/model/index.js, checkOwnPhrasings): every age group, at least
 // two each, the same terms, {who} in a check question. The German is written in German, with Eulentour's pond
-// sentences where it has one (js/stationen/teich/saetze.js: brot.jede, brot.genau, tauchen.kruemel,
-// kueken.welches, kueken.hinter, kueken.dann, buchten.schaut), not translated from the English.
+// sentences where it has one (js/stationen/teich/saetze.js: brot.jede, brot.genau, brot.frage,
+// tauchen.kruemel), not translated from the English.
 //
-// The values each question gets come from feed-ducks.js (vars): N5:apply {n} ducks; N5:check {who} who put the
-// bread out, {n} {things} pieces of bread, {figure}; N16:predict {m} {k} {hideout}; N14:apply {n}.
+// The values each question gets come from feed-ducks.js (vars): N5:apply and N8-same:apply {n} ducks;
+// N5:check {who} who put the bread out, {n} {things} pieces of bread, {figure}; N8-same:check {who};
+// N15:predict {n} ducks in all, {m} on top; N7:check {who}, {n} the claim.
 export default {
   en: {
     // Bread for the ducks on the water (not friends who are coming).
@@ -25,47 +26,61 @@ export default {
       big: ['{who} has put out some bread and says: {n} {things}. Is that right?', '{who} thinks there are {n} {things} for {figure} now. Is that right?'],
       school: ['{who} put the bread out and says: exactly {n} {things}. Is that right?', '{who} claims there are exactly {n} {things} for {figure}. Is that right?'],
     },
-    // The ducks come up for a moment, then dive (not a card that closes).
+    // One piece for each duck: how many pieces do we need? The number that is said goes on the board.
+    'N8-same:apply': {
+      little: ['One piece for each duck. How many pieces?', 'Every duck gets a piece. How many pieces?'],
+      middle: ['Each duck gets exactly one piece. How many pieces do we need?', 'One piece for every duck. How many pieces is that?'],
+      big: ['Each duck on the pond should get one piece. How many pieces do we need?', 'One piece of bread for every duck. How many pieces is that?'],
+      school: ['Every duck should get exactly one piece of bread. How many pieces do we need?', 'Exactly one piece for each duck on the pond. How many pieces is that?'],
+    },
+    // Somebody put bread out and says it is enough.
+    'N8-same:check': {
+      little: ['{who} says: that is enough bread. Is that right?', '{who} thinks the bread is enough. Is that right?'],
+      middle: ['{who} says the bread is enough for the ducks. Is that right?', '{who} thinks there is enough bread for all. Is that right?'],
+      big: ['{who} looks at the board and says: that is enough bread. Is that right?', '{who} is sure the bread is enough for all the ducks. Is that right?'],
+      school: ['{who} claims the bread on the board is enough for all ducks. Is that right?', '{who} says there is enough bread for all the ducks. Is that right?'],
+    },
+    // Some ducks just dived (one or two for the youngest): as many will come up again.
     'N2:recognize': {
-      little: ['Look quickly, they dive soon! Which has as many?', 'Watch the ducks before they dive. Which has as many?'],
-      middle: ['Watch closely, the ducks dive soon. Where are just as many?', 'The ducks are only up for a moment. Where are just as many?'],
-      big: ['Look closely, the ducks will dive in a moment. Where are just as many?', 'The ducks only stay up for a moment. Which picture shows just as many?'],
-      school: ['The {things} will dive in a moment, so look closely. Where are just as many?', 'Remember the ducks well, they dive soon. Where are just as many?'],
+      little: ['Some dived. Which card has as many?', 'They are under water. Which has as many?'],
+      middle: ['Some ducks dived. Which card shows just as many?', 'As many will come up again. Which card shows as many?'],
+      big: ['Some ducks dived for crumbs. Which card shows just as many?', 'Just as many will come up again. Which card shows that?'],
+      school: ['Some ducks are under the water now. Which card shows just as many?', 'Just as many will come up again soon. Which card shows as many?'],
     },
-    // The ducks are behind the reeds and more fly in by themselves (nobody pushes them under anything).
-    'N16:predict': {
-      little: ['{m} are behind {hideout}. {k} more come. How many?', '{m} are hidden there. {k} more come. How many now?'],
-      middle: ['{m} ducks are behind {hideout}. {k} more come. How many are there now?', 'Behind {hideout} are {m} ducks, and {k} more come. How many now?'],
-      big: ['{m} ducks are hiding behind {hideout}, and {k} more come. How many are there now?', 'You can hardly see them: {m} behind {hideout}, {k} more come. How many now?'],
-      school: ['Behind {hideout} are {m} ducks. Then {k} more come. How many are there now?', 'Without looking: {m} ducks behind {hideout}, and {k} more come. How many are there now?'],
+    // Somebody says how many dived.
+    'N2:check': {
+      little: ['{who} says: {n} dived. Is that right?', '{who} thinks {n} dived. Is that right?'],
+      middle: ['{who} says: {n} ducks dived. Is that right?', '{who} thinks {n} are under the water. Is that right?'],
+      big: ['{who} watched them dive and says: {n}. Is that right?', '{who} is sure {n} ducks dived for crumbs. Is that right?'],
+      school: ['{who} saw them dive and says: exactly {n} ducks. Is that right?', '{who} claims {n} dived for crumbs. Is that right?'],
     },
-    // One way into the two bays (only one way is taken and shown, so no "another way").
-    'N14:apply': {
-      little: ['{n} ducks, two bays. Show a way.', 'Share {n} ducks between both bays.'],
-      middle: ['{n} ducks want to swim in both bays. Show a way.', 'Share the {n} ducks between the two bays.'],
-      big: ['{n} ducks want to swim in the two bays. How can they split up?', 'Share the {n} ducks between both bays, so both bays have ducks.'],
-      school: ['{n} ducks split up between the two bays. Show one way they can do it.', 'Share the {n} ducks between the two bays. Some swim here, some there.'],
+    // The ones on top are visible; how many are under the water?
+    'N15:predict': {
+      little: ['{n} ducks, {m} on top. How many under water?', 'There were {n}. {m} are here. How many dived?'],
+      middle: ['There are {n} ducks, and you see {m}. How many are under the water?', '{n} ducks in all, {m} on top. How many dived?'],
+      big: ['There were {n} ducks, and {m} are still on top. How many are under the water?', '{n} ducks in all, but you only see {m}. How many dived?'],
+      school: ['{n} ducks were there, and {m} stayed on top. How many are under the water now?', 'Of {n} ducks, you can see {m}. How many dived for crumbs?'],
     },
-    // The mother leads the row; the question is about the ducklings behind her.
-    'N11:recognize': {
-      little: ['Which duckling is first?', 'Which duckling swims first?'],
-      middle: ['Look at the ducklings. Which one is first?', 'Which duckling swims first behind the mother?'],
-      big: ['The ducklings follow their mother. Which duckling is first?', 'Look at the ducklings behind the mother. Which one swims first?'],
-      school: ['The ducklings swim in a row behind their mother. Which duckling is first?', 'Look where the row of ducklings begins, right behind the mother. Who is first?'],
-    },
-    // The ducks have already swum apart when the question comes (nobody pushes them, there is no row).
-    'N7:recognize': {
-      little: ['Now far apart. More, fewer, or the same number?', 'They swam apart. More, fewer, or the same number?'],
-      middle: ['The ducks swam far apart. Are there more, fewer or the same number?', 'Now the ducks are far apart. More, fewer or the same number?'],
-      big: ['The ducks have swum far apart. Are there more, fewer or the same number now?', 'The ducks are spread over the pond now. More, fewer or the same number?'],
-      school: ['The ducks have spread out over the whole pond. Are there more, fewer or the same number?', 'The ducks swim differently now, far apart. Does that make more, fewer or the same number?'],
-    },
-    // The ducks will swim close together by themselves.
+    // The ones under the water still count: how many are there in all?
     'N7:predict': {
-      little: ['Soon they swim close. How many then?', 'Soon close together. How many then?'],
-      middle: ['Soon the ducks swim close together. How many are there then?', 'The ducks will swim close together. How many will there be?'],
-      big: ['In a moment the ducks swim close together. How many will there be?', 'What do you think? Once the ducks are close, how many are there?'],
-      school: ['The ducks are about to swim close together. How many will there be then?', 'Imagine the ducks swimming close together. How many are there then?'],
+      little: ['They come up soon. How many in all?', 'Soon they come up. How many then?'],
+      middle: ['When all come up again, how many ducks are there?', 'Soon the ducks come up. How many will there be in all?'],
+      big: ['In a moment they come up again. How many ducks will there be?', 'Think of the ones under the water too. How many ducks are there in all?'],
+      school: ['Some are under the water. When all are back up, how many ducks will there be?', 'Count the ones under the water too. How many ducks are there in all?'],
+    },
+    // A claim about all the ducks while some are under the water.
+    'N7:check': {
+      little: ['{who} says: only {n} ducks now. Is that right?', '{who} thinks there are {n} now. Is that right?'],
+      middle: ['{who} says: now there are only {n} ducks. Is that right?', '{who} thinks there are {n} ducks in all now. Is that right?'],
+      big: ['{who} looks at the water and says: now there are {n} ducks. Is that right?', '{who} is sure there are {n} ducks in all now. Is that right?'],
+      school: ['{who} claims the pond has {n} ducks now. Is that right?', '{who} says there are {n} ducks in all, with the ones under the water. Is that right?'],
+    },
+    // More on top, or more under the water?
+    'N8-more:recognize': {
+      little: ['More on top or under water?', 'Some dived. Where are more?'],
+      middle: ['Are more ducks on top or under the water?', 'Where are more ducks, on top or under the water?'],
+      big: ['Some are on top, some under the water. Where are more ducks?', 'Think of the ones that dived. Are more on top or under the water?'],
+      school: ['Compare the ducks on top with those under the water. Where are more?', 'Some stayed on top and some dived. Which group has more ducks?'],
     },
   },
 
@@ -85,47 +100,61 @@ export default {
       big: ['{who} hat Brot hingelegt und sagt: Das sind {n} {things}. Stimmt das?', '{who} meint, für {figure.acc} liegen jetzt {n} {things} da. Stimmt das?'],
       school: ['{who} hat das Brot hingelegt und sagt: Genau {n} {things}. Stimmt das?', '{who} behauptet, für {figure.acc} liegen genau {n} {things} bereit. Stimmt das?'],
     },
-    // Eulentour tauchen.kruemel: "Sie tauchen nach den Krümeln."
+    // One piece for each duck: how many pieces do we need? The number that is said goes on the board.
+    'N8-same:apply': {
+      little: ['Jede Ente bekommt ein Stück. Wie viele Stücke?', 'Ein Stück für jede Ente. Wie viele?'],
+      middle: ['Jede Ente soll genau ein Stück bekommen. Wie viele brauchen wir?', 'Für jede Ente ein Brotstück. Wie viele Stücke sind das?'],
+      big: ['Jede Ente soll ein Brotstück bekommen. Wie viele Brotstücke brauchen wir?', 'Ein Stück Brot für jede Ente. Wie viele Stücke sind das?'],
+      school: ['Jede Ente soll genau ein Brotstück bekommen. Wie viele Brotstücke brauchen wir?', 'Genau ein Stück für jede Ente auf dem Teich. Wie viele sind das?'],
+    },
+    // Somebody put bread out and says it is enough.
+    'N8-same:check': {
+      little: ['{who} sagt: Das Brot reicht. Stimmt das?', '{who} meint, das Brot reicht. Stimmt das?'],
+      middle: ['{who} sagt: Das Brot reicht für alle Enten. Stimmt das?', '{who} meint, das Brot reicht für alle. Stimmt das?'],
+      big: ['{who} schaut aufs Brett und sagt: Das Brot reicht. Stimmt das?', '{who} ist sicher, das Brot reicht für alle Enten. Stimmt das?'],
+      school: ['{who} behauptet, das Brot auf dem Brett reicht für alle Enten. Stimmt das?', '{who} sagt, es ist genug Brot für alle Enten da. Stimmt das?'],
+    },
+    // Some ducks just dived (one or two for the youngest): as many will come up again.
     'N2:recognize': {
-      little: ['Schnell schauen, gleich tauchen sie! Wo sind genauso viele?', 'Schau genau, gleich tauchen sie. Welche sind genauso viele?'],
-      middle: ['Schau genau hin, gleich tauchen die Enten. Wo sind genauso viele?', 'Die Enten sind nur kurz zu sehen. Wo sind genauso viele?'],
-      big: ['Schau ganz genau, gleich tauchen die Enten nach Krümeln. Wo sind genauso viele?', 'Die Enten bleiben nur einen Moment oben. Welches Bild zeigt genauso viele?'],
-      school: ['Gleich tauchen die {things} nach den Krümeln, also schau genau. Wo sind genauso viele?', 'Merk dir die Enten gut, gleich tauchen sie ab. Wo sind genauso viele?'],
+      little: ['Ein paar sind getaucht. Wo sind genauso viele?', 'Sie sind unter Wasser. Wo sind genauso viele?'],
+      middle: ['Ein paar Enten sind getaucht. Welche Karte zeigt genauso viele?', 'Genauso viele kommen wieder hoch. Welche Karte zeigt so viele?'],
+      big: ['Ein paar Enten tauchen nach Krümeln. Welche Karte zeigt genauso viele?', 'Gleich kommen genauso viele wieder hoch. Welche Karte zeigt das?'],
+      school: ['Ein paar Enten sind jetzt unter Wasser. Welche Karte zeigt genauso viele?', 'Gleich kommen genauso viele wieder hoch. Welche Karte zeigt so viele?'],
     },
-    // {hideout} is "im Schilf".
-    'N16:predict': {
-      little: ['{m} sind {hideout}. {k} kommen dazu. Wie viele?', 'Da drin sind {m}. {k} kommen dazu. Wie viele?'],
-      middle: ['{m} Enten sind {hideout}. {k} kommen dazu. Wie viele sind es jetzt?', '{hideout} sind {m} Enten versteckt. {k} kommen dazu. Wie viele sind es jetzt?'],
-      big: ['{m} Enten verstecken sich {hideout}, und {k} kommen dazu. Wie viele sind es jetzt?', 'Man sieht sie kaum: {m} {hideout}, und {k} kommen dazu. Wie viele jetzt?'],
-      school: ['{hideout} sind {m} Enten. {k} kommen noch dazu. Wie viele sind jetzt dort?', 'Ohne hinzuschauen: {m} Enten {hideout}, {k} kommen dazu. Wie viele sind es jetzt?'],
+    // Somebody says how many dived.
+    'N2:check': {
+      little: ['{who} sagt: {n} sind getaucht. Stimmt das?', '{who} meint, {n} sind getaucht. Stimmt das?'],
+      middle: ['{who} sagt: {n} sind getaucht. Stimmt das?', '{who} meint, {n} sind unter Wasser. Stimmt das?'],
+      big: ['{who} hat sie tauchen sehen und sagt: {n}. Stimmt das?', '{who} ist sicher, {n} sind nach Krümeln getaucht. Stimmt das?'],
+      school: ['{who} hat genau hingeschaut und sagt: {n}. Stimmt das?', '{who} behauptet, {n} sind jetzt unter Wasser. Stimmt das?'],
     },
-    // Eulentour buchten.schaut: "Die einen schwimmen hierhin, die anderen dorthin."
-    'N14:apply': {
-      little: ['{n} Enten, zwei Buchten. Zeig einen Weg.', 'Verteil {n} Enten auf beide Buchten.'],
-      middle: ['{n} Enten wollen in beiden Buchten schwimmen. Wie geht das?', 'Verteil die {n} Enten auf die zwei Buchten.'],
-      big: ['Die einen schwimmen hierhin, die anderen dorthin. Wie können sich {n} Enten verteilen?', 'Verteil die {n} Enten so, dass in beiden Buchten welche schwimmen.'],
-      school: ['{n} Enten teilen sich auf zwei Buchten auf. Zeig, wie das gehen kann.', 'Verteil die {n} Enten auf beide Buchten. Ein paar hierhin, ein paar dorthin.'],
+    // The ones on top are visible; how many are under the water?
+    'N15:predict': {
+      little: ['{n} Enten, {m} oben. Wie viele sind unter Wasser?', 'Es waren {n}. {m} sind hier. Wie viele sind getaucht?'],
+      middle: ['Es sind {n} Enten, du siehst {m}. Wie viele sind unter Wasser?', '{n} Enten insgesamt, {m} sind oben. Wie viele sind getaucht?'],
+      big: ['Es waren {n} Enten, {m} sind noch oben. Wie viele sind unter Wasser?', '{n} Enten sind es, aber du siehst nur {m}. Wie viele sind getaucht?'],
+      school: ['{n} Enten waren da, und {m} sind oben geblieben. Wie viele sind jetzt unter Wasser?', 'Von {n} Enten siehst du {m}. Wie viele tauchen gerade nach Krümeln?'],
     },
-    // Eulentour kueken.welches: "Welches Küken ist das erste?"; kueken.hinter: "Sie schwimmen alle hintereinander."
-    // (gross: "…, wie an einer Schnur."; schule: "Küken folgen der Ersten, wie bei einem Zug.")
-    'N11:recognize': {
-      little: ['Welches Küken ist das erste?', 'Welches Küken schwimmt als erstes?'],
-      middle: ['Sie schwimmen alle hintereinander. Welches Küken ist das erste?', 'Schau dir die Küken an. Welches schwimmt als erstes?'],
-      big: ['Sie schwimmen alle hintereinander, wie an einer Schnur. Welches Küken ist das erste?', 'Die Küken folgen ihrer Mutter. Welches schwimmt direkt hinter ihr als erstes?'],
-      school: ['Die Küken folgen ihrer Mutter wie bei einem Zug. Welches Küken ist das erste?', 'Schau, wo die Reihe der Küken hinter der Mutter beginnt. Welches ist das erste?'],
-    },
-    'N7:recognize': {
-      little: ['Jetzt sind sie weit auseinander. Mehr, weniger oder gleich viele?', 'Sie sind weit weggeschwommen. Mehr, weniger oder gleich viele?'],
-      middle: ['Die Enten sind weit auseinandergeschwommen. Sind es mehr, weniger oder gleich viele?', 'Jetzt sind die Enten weit verteilt. Mehr, weniger oder gleich viele?'],
-      big: ['Die Enten sind über den ganzen Teich geschwommen. Sind es jetzt mehr, weniger oder gleich viele?', 'Jetzt schwimmen die Enten weit verteilt. Sind es mehr, weniger oder gleich viele?'],
-      school: ['Die Enten haben sich über den ganzen Teich verteilt. Sind es jetzt mehr, weniger oder gleich viele?', 'Nur die Anordnung der Enten ist anders. Sind es mehr, weniger oder gleich viele?'],
-    },
-    // Eulentour kueken.dann: "Wie viele Küken sind es dann?"
+    // The ones under the water still count: how many are there in all?
     'N7:predict': {
-      little: ['Gleich schwimmen sie eng zusammen. Wie viele dann?', 'Gleich ganz nah beisammen. Wie viele sind es dann?'],
-      middle: ['Gleich schwimmen die Enten eng zusammen. Wie viele sind es dann?', 'Gleich sind die Enten ganz nah beisammen. Wie viele sind es dann?'],
-      big: ['Gleich schwimmen die Enten wieder eng zusammen. Wie viele sind es dann?', 'Was meinst du? Wenn die Enten eng beisammen sind, wie viele sind es dann?'],
-      school: ['Die Enten schwimmen gleich eng zusammen. Wie viele werden es dann sein?', 'Stell dir die Enten eng beisammen vor. Wie viele sind es dann?'],
+      little: ['Alle kommen hoch. Wie viele dann?', 'Gleich kommen sie hoch. Wie viele dann?'],
+      middle: ['Wenn alle wieder oben sind, wie viele Enten sind es?', 'Gleich kommen die Enten hoch. Wie viele sind es dann?'],
+      big: ['Gleich tauchen sie wieder auf. Wie viele Enten sind es dann?', 'Denk an die unter Wasser auch. Wie viele Enten sind es insgesamt?'],
+      school: ['Ein paar sind unter Wasser. Wenn alle wieder oben sind, wie viele Enten sind es?', 'Zähl die unter Wasser mit. Wie viele Enten sind es insgesamt?'],
+    },
+    // A claim about all the ducks while some are under the water.
+    'N7:check': {
+      little: ['{who} sagt: Nur noch {n} Enten. Stimmt das?', '{who} meint, jetzt sind es {n}. Stimmt das?'],
+      middle: ['{who} sagt: Jetzt sind es nur noch {n} Enten. Stimmt das?', '{who} meint, es sind jetzt {n} Enten insgesamt. Stimmt das?'],
+      big: ['{who} schaut aufs Wasser und sagt: Jetzt sind es {n} Enten. Stimmt das?', '{who} ist sicher, es sind jetzt {n} Enten insgesamt. Stimmt das?'],
+      school: ['{who} behauptet, auf dem Teich sind jetzt {n} Enten. Stimmt das?', '{who} sagt, mit denen unter Wasser sind es {n} Enten. Stimmt das?'],
+    },
+    // More on top, or more under the water?
+    'N8-more:recognize': {
+      little: ['Mehr oben oder unter Wasser?', 'Wo sind mehr, oben oder unten?'],
+      middle: ['Sind mehr Enten oben oder unter Wasser?', 'Wo sind mehr Enten, oben oder unter Wasser?'],
+      big: ['Ein paar sind oben, ein paar unter Wasser. Wo sind mehr Enten?', 'Denk an die getauchten. Sind mehr oben oder unter Wasser?'],
+      school: ['Vergleiche die Enten oben mit denen unter Wasser. Wo sind mehr?', 'Ein paar sind oben geblieben, ein paar getaucht. Welche Gruppe hat mehr Enten?'],
     },
   },
 };

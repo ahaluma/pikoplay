@@ -21,9 +21,9 @@ test('the check catches wording that breaks the rules', () => {
 });
 
 test('the station wording replaces the shared one; the shared one stays for everything else', () => {
-  const q = Object.values(model.question).find((x) => x.type === 'N11:recognize');
-  assert.deepEqual(phrasingsFor(q, 'little', 'en', PHRASINGS.en['N11:recognize']), PHRASINGS.en['N11:recognize'].little);
-  assert.notDeepEqual(phrasingsFor(q, 'little', 'en'), PHRASINGS.en['N11:recognize'].little);
+  const q = Object.values(model.question).find((x) => x.type === 'N8-same:apply');
+  assert.deepEqual(phrasingsFor(q, 'little', 'en', PHRASINGS.en['N8-same:apply']), PHRASINGS.en['N8-same:apply'].little);
+  assert.notDeepEqual(phrasingsFor(q, 'little', 'en'), PHRASINGS.en['N8-same:apply'].little);
 });
 
 test('"Let\'s check." is there in every language', () => {

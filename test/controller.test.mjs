@@ -68,7 +68,7 @@ test('the anchor probe starts near the age or the parents\' hint', () => {
   assert.equal(anchorStep(m, l, p, 3), 'N6-3');
   assert.equal(anchorStep(m, l, p, 4), 'N6-5');
   assert.equal(anchorStep(m, l, p, 3, 10), 'N6-10');
-  assert.equal(anchorStep(m, l, p, null), 'N6-10');
+  assert.equal(anchorStep(m, l, p, null), 'N6-5');
 });
 
 test('goals: practising first, then new close to the age; anchor questions alongside', () => {

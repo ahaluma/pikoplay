@@ -163,8 +163,12 @@ async function react(ctx, spec, got, correct) {
     ctx.agreed = true;
     return;
   }
-  const says = friends.length >= 2 ? pickSpeaker(friends, ctx.talk, random) : 'player';
-  ctx.checker = friends.find((r) => r !== says) ?? 'piko';
+  // The one who checks is not the one the question is about (who put the bread out), if possible.
+  if (friends.length >= 2) {
+    const free = friends.filter((r) => r !== spec.who);
+    ctx.checker = pickSpeaker(free.length ? free : friends, ctx.talk, random);
+  } else ctx.checker = friends[0] ?? 'piko';
+  const says = friends.length >= 2 ? friends.find((r) => r !== ctx.checker) : 'player';
   await ctx.say(says, talk.letsCheck);
   ctx.checking = true;
 }

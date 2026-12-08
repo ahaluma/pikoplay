@@ -7,8 +7,9 @@
 export default [
   {
     id: 'count', name: 'Counting: how many are there?',
-    steps: ['N6-3', 'N6-5', 'N6-10', 'N21'],
-    question: { 'N6-3': 'N6-3:recognize', 'N6-5': 'N6-5:recognize', 'N6-10': 'N6-10:recognize', N21: 'N21:do' },
+    // Counting to twenty (N21) joins the top again when a station asks it; the pond no longer does.
+    steps: ['N6-3', 'N6-5', 'N6-10'],
+    question: { 'N6-3': 'N6-3:recognize', 'N6-5': 'N6-5:recognize', 'N6-10': 'N6-10:recognize' },
   },
   {
     id: 'number-words', name: 'Number word sequence: keep counting',

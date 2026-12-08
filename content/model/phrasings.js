@@ -96,10 +96,10 @@ export default {
   },
   // N8 compare amounts exactly
   'N8-same:apply': {
-    little: ['Each one wants a piece. Is there enough?', 'A piece for each one. Is there enough?'],
-    middle: ['Each one wants a piece. Are there enough pieces?', 'One piece for each one. Is that enough?'],
-    big: ['Each of them gets one piece. Are there enough pieces for all?', 'Here are {things} and pieces. Are there enough if each gets one?'],
-    school: ['Each of them wants exactly one piece. Are there enough for all?', 'There should be one piece for each. Are there enough pieces?'],
+    little: ['One piece for each. How many pieces?', 'Each one gets a piece. How many pieces?'],
+    middle: ['Each one gets one piece. How many pieces do we need?', 'One piece for each of the {things}. How many pieces then?'],
+    big: ['Each of the {things} gets one piece. How many pieces do we need?', 'We want one piece for each. How many pieces is that?'],
+    school: ['Each of the {things} should get exactly one piece. How many pieces do we need?', 'Exactly one piece for each of the {things}. How many pieces is that?'],
   },
   // N11 ordinal numbers
   'N11:recognize': {
@@ -205,5 +205,30 @@ export default {
     middle: ['{who} says: that is about {n}. Is that right?', '{who} takes a quick look: about {n}. Is that right?'],
     big: ['{who} only looks quickly and says: about {n}. Is that right?', '{who} estimates without counting: about {n}. Is that right?'],
     school: ['{who} estimates without counting and says: about {n}. Is that right?', '{who} claims there are about {n} {things}. Is that right?'],
+  },
+  // Asked at the pond (diving, bread)
+  'N8-same:check': {
+    little: ['{who} says: that is enough. Is that right?', '{who} thinks the pieces are enough. Is that right?'],
+    middle: ['{who} says there are enough pieces for all. Is that right?', '{who} thinks the pieces are enough for all. Is that right?'],
+    big: ['{who} looks at the pieces and says: that is enough for all. Is that right?', '{who} is sure the pieces are enough for all. Is that right?'],
+    school: ['{who} claims there are enough pieces for all of them. Is that right?', '{who} says the pieces will be enough for all. Is that right?'],
+  },
+  'N7:check': {
+    little: ['{who} says: now {n}. Is that right?', '{who} thinks there are {n} now. Is that right?'],
+    middle: ['{who} says: now there are {n}. Is that right?', '{who} thinks there are {n} {things} now. Is that right?'],
+    big: ['{who} looks and says: now there are {n} {things}. Is that right?', '{who} is sure there are {n} {things} now. Is that right?'],
+    school: ['{who} claims there are only {n} {things} now. Is that right?', '{who} says that now there are {n} {things} in all. Is that right?'],
+  },
+  'N8-more:recognize': {
+    little: ['Where are more {things}?', 'Where are there more {things}?'],
+    middle: ['Where are more {things}, here or there?', 'Look at both. Where are there more {things}?'],
+    big: ['Look closely at both. Where are there more {things}?', 'Both have some {things}. Where are more?'],
+    school: ['Compare both amounts. Where are there more {things}?', 'Count if you like. Where are there more {things}?'],
+  },
+  'N2:check': {
+    little: ['{who} says: {n}. Is that right?', '{who} thinks it was {n}. Is that right?'],
+    middle: ['{who} had a quick look and says: {n}. Is that right?', '{who} says there were {n}. Is that right?'],
+    big: ['{who} only looked for a moment and says: {n}. Is that right?', '{who} is sure there were {n}. Is that right?'],
+    school: ['{who} saw them only for a moment and says: {n}. Is that right?', '{who} claims there were exactly {n}. Is that right?'],
   },
 };
