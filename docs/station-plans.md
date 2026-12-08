@@ -538,14 +538,21 @@ measuring stick, the see-through buckets and mould with a line for each part, th
 - There are two sand cakes for each of us (four or six), shared out by tap or drag onto each friend's place.
 - The tower of blocks and the beetle on the stepping stones (first grade) are left out, as planned.
 
-## Home: baking, laying the table, tidying up and the staircase to the loft bed (draft, not yet shown or agreed)
+## Home: baking, laying the table, tidying up and the staircase to the loft bed (approved 8 December 2026)
 
 From Eulentour H1 to H3 (`js/stationen/zuhause/`). Home is the house of the player's character, reached by the
-home sign at the crossroads ("Come, let's play at my place."). Four activities, one per visit (the controller
+home sign at the crossroads (the player's character asks: "Shall we play at my place?", a friend: "Oh yes,
+let's go to your place."). Four activities, one per visit (the controller
 chooses, as at the playground), at most 3 questions per visit and at most five scenes. Two rooms: the kitchen
 (baking, laying the table) and the bedroom (tidying up, the staircase). When the guest is there, the guest
-comes in too; at the end of a visit the guest goes home ("Komm gut nach Hause."). The player's character asks
-for help in its own house ("Will you help me tidy up?"), and Piko and the guest say yes.
+comes in too; at the end of a visit the guest goes home ("Komm gut nach Hause."). In its own house the
+player's character still only asks ("Will you help me tidy up?", "Can I stir?"); what has happened in its house
+is said by a friend ("Oh, you've started the cake already."). When the doorbell rings, the player's character
+goes to open the door without a word, and a friend says "Somebody is ringing."
+
+Every question has at least two wordings per age group (three where Eulentour has them), so visits sound
+different. Each activity has two orders of scenes, a long one and a shorter one, because a visit plays at most
+five scenes.
 
 Built in this order, each in its own small pull requests: baking, laying the table, tidying up, the staircase.
 The German comes from Eulentour's `js/stationen/zuhause/saetze.js` (z.*, b.*, t.*, a.*, v.*, ze.*); new
@@ -554,14 +561,15 @@ sentences, above all at the staircase, are written in German.
 ### Baking: eggs for the cake (H3)
 
 **Story.** "Today we're baking a cake." The player's character has started already: flour, sugar, butter and
-salt are in the bowl, only the eggs are missing. First the hands are washed. The recipe shows how many eggs
+salt are in the bowl, only the eggs are missing. A friend notices ("Du hast ja schon angefangen. Jetzt fehlen nur
+noch die Eier."), and the player's character asks "Will you help me?". First the hands are washed. The recipe shows how many eggs
 (dots for the youngest, a numeral later). Eggs are fetched from the carton, cracked into the bowl, the dough is
 stirred and the cake goes into the oven. While it bakes, the table is cleared: who carries what? The clock
 rings, the cake is done, and everybody gets a piece.
 
-**Small numbers.** The recipe needs two or three eggs (up to 3), three to five (up to 5), up to six (up to
-10). The carton holds six eggs in two rows of three for numbers up to 5, ten in two rows of five for numbers up
-to 10.
+**Small numbers.** The recipe needs two or three eggs (up to 3), four or five (up to 5), six to eight (up to
+10, only for a child already working at 10; Eulentour always used 10). The carton holds six eggs in two rows of
+three for numbers up to 5, ten in two rows of five for numbers up to 10.
 
 **Skills:** M6 first, then, N5 give an amount, N20 numerals, N6 find how many, N13 structured amounts, N8 the
 same number, N15 missing part, N16 add to, N17 take away, N14 split into parts, M3 compare weight.
@@ -571,7 +579,7 @@ same number, N15 missing part, N16 add to, N17 take away, N14 split into parts, 
 | Egg carton, bowl and oven | M6 first, then (recognize) | What do we do first? | Was machen wir zuerst? | three steps |
 | Egg carton, bowl and oven | M6 first, then (predict) | We get the eggs first. What comes next? | Die Eier holen wir zuerst. Was kommt als Nächstes? | three steps |
 | Egg carton, bowl and oven | M6 first, then (check) | *"First we bake, then we stir."* Is that right? | *„Zuerst backen wir, dann rühren wir."* Stimmt das? | three steps |
-| The recipe | N5 give an amount (do) | Can you take that many eggs out of the carton? | Holst du so viele Eier aus dem Karton? | 3, 5, then 6 |
+| The recipe | N5 give an amount (do) | Can you take that many eggs out of the carton? | Holst du so viele Eier aus dem Karton? | 3, 5, 10 |
 | The recipe | N20 numerals (recognize) | Which number is on the recipe? How many eggs do we need? | Welche Zahl steht da? Wie viele Eier brauchen wir? | 1 to 6 |
 | The carton | N6 find how many (recognize) | How many eggs are still in the carton? | Wie viele Eier sind noch im Karton? | 3, 5 |
 | The carton | N13 structured amounts (recognize) | How many eggs are still in the carton? *(a full row and two)* | Wie viele Eier sind noch im Karton? *(„Eine volle Reihe und zwei.")* | rows of 3 or 5 |
@@ -585,11 +593,14 @@ same number, N15 missing part, N16 add to, N17 take away, N14 split into parts, 
 Every answer counts: as many eggs as the child takes go on the table; then somebody counts them against the
 recipe and fetches the missing ones or puts some back ("Das sind zu viele. Ich lege welche zurück."). If the
 child says the eggs are enough and one is missing, the next egg is not there: we fetch the new carton. The
-order the child picks is tried: "First we bake?" The oven stays cold with an empty tin, so we stir first.
+order the child picks is tried: "First we bake?" The empty tin goes into the oven, but the dough is
+still in the bowl and the eggs are still in the carton, so somebody says "Let's check." and the friends lay
+out the three things in order: get the eggs, stir, bake.
 
 ### Laying the table and eating (H1)
 
-**Story.** "I'm hungry." There is soup or pasta, and visitors are coming. Hands are washed, then the table is
+**Story.** The player's character asks "What are we having today?". A friend: "Soup. And visitors are coming." (soup
+or pasta). Hands are washed, then the table is
 laid: plates from the cupboard, a chair for every plate, the spoons on the right, the napkins. The doorbell
 rings: one or two animals come in (side characters, others each time). Some sit down already. After the meal
 there is cake, and it is shared fairly. In the end the table is cleared and the visitors go home.
@@ -600,7 +611,7 @@ recognize shapes, N9 one more, N16 add to, N15 missing part, N12 share fairly.
 | Scene | Skill (perspective) | Example EN | Example DE | Levels |
 | --- | --- | --- | --- | --- |
 | Plates from the cupboard | N5 give an amount (do) | Can you get a plate for everybody? | Holst du für jeden einen Teller? | 3, 5 |
-| Plates from the cupboard | N6 find how many (predict) | We are three, and one is still coming. How many plates do we need? | Wir sind drei, und einer kommt noch. Wie viele Teller brauchen wir? | 3, 5 |
+| Plates from the cupboard | N6 find how many (predict) | We are three. Before we get them: how many plates do we need? | Wir sind drei. Wie viele Teller brauchen wir? | 3, 5 |
 | The chairs | N8 the same number (recognize) | Are there enough chairs for everybody? | Reichen die Stühle für alle? | 3, 5 |
 | The chairs | N19 difference (apply) | How many chairs are missing? | Wie viele Stühle fehlen? | 3, 5, from age 6 |
 | The spoons | S3 left and right (do) | The spoon goes to the right of the plate. Can you put the spoons down? | Der Löffel liegt rechts neben dem Teller. Legst du die Löffel hin? | 3 places |
@@ -620,8 +631,8 @@ stay where they are until somebody passes one over.
 
 ### Tidying up the bedroom (H2)
 
-**Story.** "Everything is lying on the floor. You can't play here at all." The player's character asks for
-help, Piko and the guest say yes. The toys go into their boxes by kind (each box shows its kind on the front),
+**Story.** A friend: "Everything is lying on the floor. You can't play here at all." The player's character
+asks "Will you help me tidy up?", and Piko and the guest say yes ("Klar. Zusammen geht das schnell."). The toys go into their boxes by kind (each box shows its kind on the front),
 the blocks into the shape box, the ball under the bed and the teddy between the pillows. When the floor is
 free: "Now we can play." The guest hides (without a guest, Piko), and the others look for them.
 
@@ -651,8 +662,9 @@ child taps: "Hier ist niemand." and they look on, until "Du hast mich gefunden."
 ### The staircase to the loft bed (new)
 
 **Story.** The player's character's bed is up high, a loft bed, and the staircase up to it is made of big soft
-blocks in colours (not wood like the bridge at the brook). "My staircase fell apart. Will you help me build it
-again?" Piko and the guest say yes. The steps are towers of blocks: the first step one block high, the next one
+blocks in colours (not wood like the bridge at the brook). A friend notices: "Oh, your staircase has fallen
+apart." The player's character asks "Will you help me build it again?", and Piko and the guest say yes. The
+blocks are handed out in turn (it rotates, the player's character too: "Shall I get the blocks?"). The steps are towers of blocks: the first step one block high, the next one
 block more. The towers are put in order, a missing block is fetched, and in the end everybody climbs up,
 counting the steps, and sits on the bed.
 
