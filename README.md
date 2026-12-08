@@ -18,11 +18,17 @@ npm test                  # all tests
 node tools/simulate.mjs   # simulated children play through the controller
 ```
 
+To see the stage, serve the folder with any static server (for example `python3 -m http.server`) and open `index.html`: the pond preview. See [the stage](docs/stage.md).
+
 ## Layout
 
 ```
 content/model/   the data model: skills, questions, phrasings, stations, activities, state models, memory, anchors
+content/         also the characters
 src/core/        the controller, the rotating cast, state trees, the anchor probe; pure, no DOM
+src/stage/       the stage: characters, things, speech, input, backdrops
+css/, fonts/     the look of the stage
+index.html       the pond preview, until the frame replaces it
 tools/           model check and simulation
 test/            node --test
 docs/            concept, data model, controller
@@ -35,4 +41,5 @@ docs/            concept, data model, controller
 | [Concept](docs/concept.md) | what PikoPlay is, what stays, what changes, the road to Version 1 |
 | [Data model](docs/model.md) | skills, questions, phrasings, stations, activities, state models, memory, anchors |
 | [Controller](docs/controller.md) | how the next activity, setup, question and phrasing are chosen; the rotating cast |
+| [Stage](docs/stage.md) | the scene, characters, speech, input and tap help; the pond preview |
 | [Contributing](CONTRIBUTING.md) | rules for working on the code |
