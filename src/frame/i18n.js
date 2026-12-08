@@ -4,9 +4,11 @@
 //   data-t="key"          the element's content (may hold a link or a <b>)
 //   data-t-label="key"    its aria-label
 //   data-t-content="key"  its content attribute (<meta>)
-import UI from '../../content/lang/ui.js';
+import { table } from '../../content/lang/index.js';
 import { LANGUAGES, SOURCE, language, setLanguage, bcp, cleanLanguage, languageFromAddress, languageFromBrowser, CHOOSABLE } from '../core/languages.js';
 import { load } from './storage.js';
+
+const UI = table('ui');
 
 export { language };
 

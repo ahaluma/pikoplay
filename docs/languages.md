@@ -24,17 +24,20 @@ A German text is not a translation of the English one. A sentence for a child of
 
 ## Where the texts are
 
+**One folder per language** (`content/lang/<code>/`), listed in one place (`content/lang/index.js`, `PACKS`). The game's code names no language: it asks the pack of the language that holds for the part it needs, and a test fails if a script names `en` or `de` or imports one language's files directly. A station does the same in small: one file per language in `lines/` and `phrasings/`, one line per language in its `lines.js` and `phrasings.js`.
+
 | What | File | |
 | --- | --- | --- |
-| Website texts (all pages) | `content/lang/ui.js` | one table per language, same keys. The static pages keep their English text, marked with `data-t="key"` (also `data-t-label`, `data-t-content`); a test checks it is the same as the table. `src/frame/i18n.js` writes the page's language in (`translatePage`) and gives `t(key, vars)` to the scripts |
+| Website texts (all pages) | `content/lang/<code>/ui.js` | one table per language, same keys. The static pages keep their English text, marked with `data-t="key"` (also `data-t-label`, `data-t-content`); a test checks it is the same as the table. `src/frame/i18n.js` writes the page's language in (`translatePage`) and gives `t(key, vars)` to the scripts |
 | Skill names, activity tips, station names for parents | `content/lang/<code>/model.js` | English comes from the model itself; `src/frame/model-text.js` picks |
 | Character names | `content/lang/<code>/names.js` | German with its cases: `nom` (der Bär), `acc` (den Bären), `dat` (dem Bären) and the pronoun |
 | Question phrasings | `content/lang/<code>/phrasings.js` | same question types and age groups as `content/model/phrasings.js`; `phrasingsFor(question, group, code)` picks |
 | Terms | `content/lang/<code>/terms.js` | the same term ids, found in that language ("three more" is "drei dazu") |
-| A station's own question wording | `src/stations/<id>/phrasings.js` | optional; one table per language with the same question types and every age group; `checkOwnPhrasings` holds it to the same rules |
-| What the friends say in every station | `content/lang/talk.js` | one table per language, same keys ("Let's check.") |
-| Number words | `content/lang/numbers.js` | up to twenty; `word(n)` in `src/play/visit.js` |
-| What the characters say in a station | `src/stations/<id>/lines.js` | one table per language, same keys; `words` holds what the questions fill in (things, the singular, the figure with its cases, place, hideout) |
+| A station's own question wording | `src/stations/<id>/phrasings/<code>.js` | optional; one file per language with the same question types and every age group; `checkOwnPhrasings` holds it to the same rules |
+| What the friends say in every station | `content/lang/<code>/talk.js` | same keys ("Let's check."), and the labels for screen readers |
+| Number words | `content/lang/<code>/numbers.js` | up to twenty; `word(n)` in `src/play/visit.js` |
+| Grammar | `content/lang/<code>/grammar.js` | what the game needs when it puts sentences together: the verb after the number 1 (`one`), and what a question must not do in this language (`sentence`: question tag, negative question, verdict, operating words) |
+| What the characters say in a station | `src/stations/<id>/lines/<code>.js` | one file per language, same keys; `words` holds what the questions fill in (things, the singular, the figure with its cases, place) |
 
 ## Sentences and checks
 
@@ -42,7 +45,7 @@ A German text is not a translation of the English one. A sentence for a child of
 
 **Cases.** A placeholder can name a case: `{figure.dat}` ("den Enten"), `{who.acc}`. `{who}` is always who does something ("der Bär"). Character names in German come with their cases (`content/lang/de/names.js`).
 
-**One, not "1 Enten".** `fill` turns "1 Enten" into "eine Ente" (the station's `singular`) and the verb after or before a 1 into the singular ("1 kommt dazu", "dort ist 1 versteckt"). A name after a full stop starts with a capital letter.
+**One, not "1 Enten".** `fill` turns "1 Enten" into "eine Ente" (the station's `singular`) and the verb after or before a 1 into the singular ("1 kommt dazu", "dort ist 1 versteckt"), with the rules of the language's own `grammar.js`. A language without such rules, or without cases in its names, needs none. A name after a full stop starts with a capital letter.
 
 `test/german-pond.test.mjs` plays 200 pond visits in German and fails on any English word, any unfilled placeholder and any "1 Enten".
 
@@ -52,7 +55,15 @@ The speaker takes a device voice in the language that holds when it is made (`ne
 
 ## Adding a language
 
-1. Add it to `LANGUAGES` with `ready: false`.
-2. Write its table in `content/lang/ui.js`, `content/lang/<code>/model.js` and `names.js`, and everything a station says. The tests list what is missing.
-3. Look at it with `?lang=<code>`.
-4. Set `ready: true` once nothing is missing. Then it is in the choice.
+1. Add it to `LANGUAGES` (`src/core/languages.js`) with `ready: false`.
+2. Copy a folder in `content/lang/` and write it in the language: `grammar.js`, `numbers.js`, `talk.js`, `ui.js`, `names.js`, `model.js`, `phrasings.js`, `terms.js`. Add the folder to `PACKS` in `content/lang/index.js`.
+3. For every station, add `lines/<code>.js` (and `phrasings/<code>.js` if the station has its own wording) and one line in the station's `lines.js` and `phrasings.js`.
+4. The tests list what is missing. Look at it with `?lang=<code>`.
+5. Set `ready: true` once nothing is missing. Then it is in the choice.
+
+**Not there yet, and needed for some languages:**
+
+- **Script and font.** The game's font (Fredoka) has Latin letters only. Nepali, Arabic or Chinese need a font of their own in `fonts/`. Children do not read, so this concerns the website, the parents' area and the captions.
+- **Right to left.** Arabic or Hebrew need the website mirrored (`dir="rtl"`); nothing does that yet.
+- **Voices.** Speech uses the device's voices. A language the device has no voice for stays silent; then the captions show. Known girl and boy voice names are listed in `src/stage/voices.js` and want names for the new language.
+- **Plural forms.** `singular` covers one and many. A language with more forms (Russian, Arabic) needs its own rule in its `grammar.js`.

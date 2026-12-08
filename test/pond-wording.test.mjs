@@ -5,7 +5,9 @@ import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings, phrasingsFor } from '../content/model/index.js';
 import PHRASINGS, { TERMS } from '../src/stations/pond/phrasings.js';
 import script from '../src/stations/pond/feed-ducks.js';
-import TALK from '../content/lang/talk.js';
+import { table } from '../content/lang/index.js';
+
+const TALK = table('talk');
 
 test('the pond wording follows the rules of the shared phrasings in every language', () => {
   assert.deepEqual(checkOwnPhrasings(model, PHRASINGS, 'pond', TERMS), []);

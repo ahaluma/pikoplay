@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { model } from '../content/model/index.js';
 import { CHARACTERS } from '../content/characters.js';
-import UI from '../content/lang/ui.js';
-import DE_NAMES from '../content/lang/de/names.js';
-import { LANGUAGES, CODES, TRANSLATED, setLanguage, language, inLanguage, languageFromBrowser, languageFromAddress, choosable, cleanLanguage } from '../src/core/languages.js';
+import { PACKS, PARTS, TRANSLATED_PARTS, table } from '../content/lang/index.js';
+
+const UI = table('ui');
+const DE_NAMES = PACKS.de.names;
+import { LANGUAGES, CODES, SOURCE, TRANSLATED, setLanguage, language, inLanguage, languageFromBrowser, languageFromAddress, choosable, cleanLanguage } from '../src/core/languages.js';
 import { t, deviceLanguage, childLanguage } from '../src/frame/i18n.js';
 import { MODEL_TEXT, skillName, activityTip, stationName } from '../src/frame/model-text.js';
 import { nameOf } from '../src/frame/faces.js';
@@ -160,4 +162,46 @@ test('translatePage writes the marked texts, labels and meta contents, and the l
   } finally {
     setLanguage('en');
   }
+});
+
+// ---------- Ready for many languages: one folder per language, and no language named in the game's code
+
+test('every language brings a complete pack, with the same keys as English', () => {
+  const same = (a, b, where) => {
+    assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort(), where);
+    for (const k of Object.keys(a)) if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) && !(a[k] instanceof RegExp)) same(a[k], b[k], `${where}.${k}`);
+  };
+  for (const code of CODES) {
+    const p = PACKS[code];
+    assert.ok(p, `no pack for ${code}`);
+    for (const part of PARTS) assert.ok(p[part], `${code}: ${part} missing`);
+    if (code !== SOURCE) for (const part of TRANSLATED_PARTS) assert.ok(p[part], `${code}: ${part} missing`);
+    same(PACKS[SOURCE].talk, p.talk, `${code} talk`);
+    same(PACKS[SOURCE].grammar.sentence, p.grammar.sentence, `${code} grammar.sentence`);
+    assert.ok(Array.isArray(p.grammar.one), `${code}: grammar.one`);
+    assert.equal(p.numbers.length, 21, `${code}: number words from zero to twenty`);
+  }
+  assert.deepEqual(Object.keys(PACKS).sort(), [...CODES].sort(), 'a pack for every language, and no pack without one');
+});
+
+test('the game\'s code names no language: grammar, names and labels come from the packs', async () => {
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const files = [];
+  const walk = (dir) => { for (const f of readdirSync(dir)) { const p = `${dir}/${f}`; if (statSync(p).isDirectory()) walk(p); else if (p.endsWith('.js')) files.push(p); } };
+  walk('src');
+  // The only places that may name one: the list of languages, and a station's one-line-per-language index.
+  const allowed = (p) => p === 'src/core/languages.js' || /\/(lines|phrasings)(\/[a-z]+)?\.js$/.test(p);
+  for (const p of files.filter((f) => !allowed(f))) {
+    const code = readFileSync(p, 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');
+    assert.doesNotMatch(code, /lang\/(en|de)\//, `${p} imports one language's files`);
+    assert.doesNotMatch(code, /(===|!==) '(en|de)'|\b(en|de): [{'[/]/, `${p} names a language`);
+  }
+});
+
+test('a language without grammar rules or cases still fills sentences, with nothing borrowed from English', async () => {
+  const { fill, characterName } = await import('../src/play/visit.js');
+  assert.equal(fill('{n} are here.', { n: 1 }, {}, 'xx'), '1 are here.');
+  assert.equal(fill('{n} are here.', { n: 1 }, {}, 'en'), '1 is here.');
+  const bear = characterName('bear', 'xx');
+  assert.equal(bear.dat, bear.nom);
 });

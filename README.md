@@ -36,7 +36,7 @@ Serve the folder with any static server (for example `python3 -m http.server`) a
 
 ```
 content/model/   the data model: skills, questions, phrasings, stations, activities, state models, memory, anchors
-content/         also the characters
+content/         also the characters, and one folder per language (content/lang/)
 src/core/        the controller, the rotating cast, state trees, the anchor probe; pure, no DOM
 src/play/        plays one visit: walks the state model, asks the controller's questions; no DOM
 src/stage/       the stage: characters, things, speech, input, backdrops

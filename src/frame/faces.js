@@ -3,14 +3,13 @@
 import { CHARACTERS, PICKABLE } from '../../content/characters.js';
 import { DRAWING, HEAD_Y } from '../stage/figures.js';
 import { language } from '../core/languages.js';
-import DE from '../../content/lang/de/names.js';
+import { PACKS } from '../../content/lang/index.js';
 
 export { PICKABLE };
 
 // How the website writes a character's name, in the language of the page: 'Bear', 'Bär'.
-const NAMES = { de: (c) => DE[c]?.name };
 export const nameOf = (c, code = language()) => {
-  const own = NAMES[code]?.(c);
+  const own = PACKS[code]?.names?.[c]?.name;
   if (own) return own;
   const n = CHARACTERS[c]?.name ?? c;
   return n.replace(/^the /, '').replace(/^./, (x) => x.toUpperCase());

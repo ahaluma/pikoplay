@@ -9,7 +9,8 @@ import { DRAWING, BACK, HEAD_H, HALF_WIDTH, SCALE, stamp } from './figures.js';
 import { thingPicture, THING_SIZE, SIDEWAYS, threeDots } from './things.js';
 import { Input } from './input.js';
 import { Speaker } from './speech.js';
-import { language } from '../core/languages.js';
+import { language, SOURCE } from '../core/languages.js';
+import { PACKS } from '../../content/lang/index.js';
 
 // From back to front.
 export const LAYERS = ['world', 'ground', 'water', 'figures', 'front', 'things', 'bubbles', 'hints', 'rings'];
@@ -33,9 +34,8 @@ const DEFS = `<defs>
 </defs>`;
 
 // The scene's label for screen readers, in the language that holds.
-const SCENE_LABEL = { en: 'The scene', de: 'Die Szene' };
 // The stage as HTML: the scene, the caption (only without sound) and the answer bar.
-export const scaffold = () => `<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${SCENE_LABEL[language()] ?? SCENE_LABEL.en}">${DEFS}${LAYERS.map((l) => `<g id="${l}"></g>`).join('')}</svg>
+export const scaffold = () => `<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${(PACKS[language()] ?? PACKS[SOURCE]).talk.labels.scene}">${DEFS}${LAYERS.map((l) => `<g id="${l}"></g>`).join('')}</svg>
 <div id="caption" role="status" aria-live="polite"><div class="who"><svg viewBox="-30 -30 60 60"></svg></div><div class="text"></div></div>
 <div id="bar"><div id="answers"></div></div>`;
 
