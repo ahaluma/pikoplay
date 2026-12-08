@@ -76,7 +76,7 @@ export default {
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
   about: (n) => `Ungefähr ${word(n, 'de')}.`,
   aboutIs: (n, near) => `${W(n)}. Das sind ungefähr ${word(near, 'de')}.`,
-  countedAll: (n) => `${W(n)}. Du hast jedes einmal gezählt.`,
+  countedAll: (n) => `${W(n)}. Wir haben alle gezählt.`,
 
   // ---------- Verteilen (Eulentour verteilen.*, 6a bis 6f, einigen.*)
   hungry: ['Mir läuft schon das Wasser im Mund zusammen.', 'Ich habe so einen Hunger.', 'Die sehen so lecker aus.'],
@@ -140,7 +140,5 @@ export default {
   ],
 
   letUsCount: 'Wir zählen nach.',
-  // Das Kind zählt mit dem Finger, der Freund zählt mit (Eulentour P2a.zaehl: „Ich zähle mit.“).
-  countTogether: ['Zähl du, ich zähle mit.', 'Wir zählen zusammen. Zeig mir jeden einzeln.'],
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 };

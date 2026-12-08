@@ -30,7 +30,7 @@
 //
 // A question spec:
 //   vars     values for the placeholders: { n, m, k, place, hideout, things, figure }
-//   answer   what the child does: { kind: 'number' | 'words' | 'yesno' | 'side' | 'pick' | 'tapEach' | 'putOut' | 'split', ... }
+//   answer   what the child does: { kind: 'number' | 'words' | 'yesno' | 'side' | 'pick' | 'countAlong' | 'tapEach' | 'putOut' | 'split', ... }
 //   correct  the right value, or check(value) => bool
 //   claim    check questions: the claimed value, shown by the claimant
 //   say      (value) => text: how somebody in the group says the answer
@@ -53,6 +53,8 @@ import { language, SOURCE } from '../core/languages.js';
 export const WAIT_MS = 30000;
 // An answer slower than this counts as slow (it still counts, but not toward secure).
 export const SLOW_MS = 12000;
+// Counting by hand after an answer that did not fit: without a tap for this long, the friend counts alone.
+export const HAND_WAIT_MS = 20000;
 
 // The number word in the language that holds ("three", "drei"); above twenty the digits.
 export const word = (n, code = language()) => PACKS[code]?.numbers?.[n] ?? String(n);
@@ -155,8 +157,19 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     },
     // Counts things aloud, pointing at each.
     // Counting is one turn of talk, however long it is.
+    // After the child's own answer did not fit (ctx.byHand), the child counts along: every tap anywhere lights
+    // up the next thing while `role` says the number (decided 8 December 2026, a rule for every counting task,
+    // docs/concept.md "Counting by hand"). If the child taps nothing for a while, `role` counts alone.
     async count(role, ids, { from = 1 } = {}) {
       ctx.talk = said(ctx.talk, role);
+      if (ctx.byHand && ids.length) {
+        if (!ctx.countAlongSaid) {
+          ctx.countAlongSaid = true;
+          await stage.say(character[role], (TALK[language()] ?? TALK[SOURCE]).countAlong);
+        }
+        const got = await stage.answer({ kind: 'countAlong', ids: [...ids], wait: HAND_WAIT_MS, onCount: (i) => stage.say(character[role], `${Word(from + i - 1)}.`) });
+        if (got !== null) return;
+      }
       for (const [i, id] of ids.entries()) {
         stage.point?.(id);
         await stage.say(character[role], `${Word(from + i)}.`);
@@ -199,6 +212,8 @@ async function react(ctx, spec, got, correct) {
   ctx.checkSaidBy = says;
   await ctx.say(says, talk.letsCheck);
   ctx.checking = true;
+  // Whatever is counted now, the child counts by hand (ctx.count).
+  ctx.byHand = true;
 }
 
 // Asks one question in the current scene. q: the model question id for the child, or null for the group.
@@ -247,7 +262,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
   const friends = ctx.roles.filter((r) => r !== 'player');
   // A claim needs three: one who says it, one who asks about it and one who answers. Nobody judges their own
   // claim, and the player's character neither claims nor answers; so with Piko alone a claim is left out.
-  const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !s.childOnly && !['tapEach', 'putOut', 'split'].includes(s.answer.kind)
+  const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !s.childOnly && !['countAlong', 'tapEach', 'putOut', 'split'].includes(s.answer.kind)
     && !(s.claim && friends.length < 2));
   if (!fitting.length) return { state, result: null };
   const [type, spec] = fitting[Math.floor(random() * fitting.length)];
@@ -321,6 +336,8 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       ctx.checker = null;
       ctx.checkSaidBy = null;
       ctx.claimant = null;
+      ctx.byHand = false;
+      ctx.countAlongSaid = false;
       ctx.facts = (await scene.show?.(ctx)) ?? {};
       // The questions of this event that the situation allows and the scene can stage right now.
       const eventQuestions = model.activity[sm.activity].events.find((e) => e.id === event).questions;

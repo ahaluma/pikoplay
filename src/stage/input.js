@@ -219,6 +219,17 @@ export class Input {
 
   // Tap targets in the scene. targets: [{ x, y, rx, ry, value, rmax? }]. Returns the target's value.
   // next: the next button stands there too; tapping it gives { next: true }.
+  // A tap anywhere on the scene: counting along, where every tap is the next number and nothing has to be hit
+  // (decided 8 December 2026: hitting small things is fine motor skill, not maths, and frustrates).
+  async tapAnywhere({ ms = WAITING } = {}) {
+    this.clear();
+    const a = svg('rect', { x: -6000, y: -6000, width: 12000, height: 12000, fill: '#fff', 'fill-opacity': '0.01', class: 'tap' });
+    this.rings.append(a);
+    const value = await this.waitFor([[a, 'tap']], ms);
+    this.rings.innerHTML = '';
+    return value;
+  }
+
   async tap(targets, { ms = WAITING, next = false, quiet = false } = {}) {
     this.clear();
     if (next) this.button('round', nextButton(), label('next')).addEventListener('click', (e) => { e.stopPropagation(); this.waiter?.({ next: true }); }, { once: true });

@@ -65,8 +65,10 @@ export class ScriptStage {
     return { ...this.spot(id), el: this.get(id).g, value: id };
   }
 
-  // Where a thing is on the stage, as a place to tap or ring.
+  // Where a thing is on the stage, as a place to tap or ring. A character (by its drawing) is a place too, so
+  // the child can count the friends by hand.
   spot(id) {
+    if (!this.things.has(id) && this.role[id]) return this.stage.place(this.role[id]);
     const t = this.get(id), p = positionOf(t.g);
     return { x: p.x, y: p.y, rx: t.size[0] * p.s, ry: t.size[1] * p.s };
   }
@@ -192,6 +194,7 @@ export class ScriptStage {
         }
         case 'pick': return await this.until(() => s.tap(things(spec.ids), { ms }));
         case 'tapEach': return await this.tapEach(spec, ms);
+        case 'countAlong': return await this.countAlong(spec, ms);
         // Things are moved by tap or by drag, both always (docs/concept.md, "Moving things"); the stage's
         // input (src/stage/input.js) makes the destinations magnetic.
         case 'putOut': {
@@ -246,6 +249,23 @@ export class ScriptStage {
       s.clearAnswers();
       this.stage.layer.hints.querySelectorAll('.mark').forEach((m) => m.remove());
     }
+  }
+
+  // Counting along: every tap anywhere on the scene makes the next thing light up and gets the next number
+  // (spec.onCount). The child sets the pace and hits nothing (docs/concept.md, "Counting by hand"). Resolves
+  // to { counted } when all are counted, or null when the child did nothing in time.
+  async countAlong(spec, ms) {
+    for (const [i, id] of spec.ids.entries()) {
+      if (spec.until?.()) break;
+      const v = await this.stage.input.tapAnywhere({ ms });
+      if (v === null) return null;
+      this.point(id);
+      const p = this.spot(id);
+      this.stage.layer.hints.append(svg('ellipse', { class: 'mark', cx: p.x, cy: p.y, rx: p.rx + 4, ry: p.ry + 4 }));
+      await spec.onCount?.(i + 1);
+      await spec.onTap?.(id);
+    }
+    return { counted: spec.ids.length };
   }
 
   // Tap each thing once. A thing tapped again flashes and counts as a double. Ends when all are tapped or

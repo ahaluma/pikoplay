@@ -184,7 +184,7 @@ test('after a number that does not fit, the child counts by hand and a friend sa
     const answer = (spec, first) => (spec.kind === 'number' ? spec.options.find((o) => o !== spec.options[1]) ?? spec.options[0] : first(spec));
     const { stage } = await run(seed, { answer, every: true });
     stage.log.forEach((l, i) => {
-      if (l.answer !== 'tapEach' || !/count along|count together/.test(stage.log[i - 1]?.text ?? '')) return;
+      if (l.answer !== 'countAlong' || !/count along|count together/.test(stage.log[i - 1]?.text ?? '')) return;
       byHand += 1;
       assert.equal(stage.log[i + 1].text, 'One.', `seed ${seed}`);
       assert.notEqual(stage.log[i + 1].character, 'fox', `seed ${seed}`);

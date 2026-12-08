@@ -69,7 +69,7 @@ export default {
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
   about: (n) => `About ${word(n, 'en')}.`,
   aboutIs: (n, near) => `${W(n)}. That is about ${word(near, 'en')}.`,
-  countedAll: (n) => `${W(n)}. You counted each one once.`,
+  countedAll: (n) => `${W(n)}. We counted them all.`,
 
   // ---------- Sharing (Eulentour verteilen.*, 6a to 6f, einigen.*)
   hungry: ['My mouth is watering.', 'I am so hungry.', 'They look so good.'],
@@ -125,7 +125,5 @@ export default {
   ],
 
   letUsCount: 'Let us count.',
-  // The child counts by hand, the friend says the numbers along.
-  countTogether: ['You count them, I will count along.', 'Let us count together. You show me each one.'],
   right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
 };
