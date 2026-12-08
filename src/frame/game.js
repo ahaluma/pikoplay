@@ -14,6 +14,7 @@ import { ageGroup } from '../core/age-group.js';
 import { Speaker } from '../stage/speech.js';
 import { nextButton } from '../stage/things.js';
 import { DRAWING } from '../stage/figures.js';
+import { pikoRoom, playerRoom, starrySky } from '../stage/backdrops/evening.js';
 import { STATION_IDS, loadStation, stationsNow } from '../stations/index.js';
 import { load, update, runById, keepRun } from './storage.js';
 import { thoroughPlan, afterVisit, openCount } from '../core/thorough.js';
@@ -125,7 +126,9 @@ function between(id) {
   app.querySelector('.home-button').addEventListener('click', home);
 }
 
-// The play time is over: the friends get tired and say goodbye. Parents can give more time in their area.
+// The play time is over: the friends get tired and say goodbye. Then three quiet pictures close the day: Piko
+// at home with a big ball, the child's character at home with a big ball, and the starry sky. The last one
+// stays until the house is tapped. Parents can give more time in their area.
 async function tired(child) {
   awake.off();
   app.className = 'frame game tired-screen';
@@ -137,6 +140,26 @@ async function tired(child) {
   setLanguage(childLanguage(child));
   const speaker = new Speaker({ mute, tempo: speed, group: ageGroup(child.state.profile.age) });
   await speaker.speak('piko', t('game.tired', { name: child.name }));
+  await evening(me);
+}
+
+// One picture after the other, each fading in over the one before.
+const EVENING_PAUSE = 1500, EVENING_PICTURE = 7000;
+async function evening(me) {
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms * speed));
+  const pictures = [pikoRoom(), ...(DRAWING[me] && me !== 'piko' ? [playerRoom(me)] : []), starrySky()];
+  await wait(EVENING_PAUSE);
+  if (!app.classList.contains('tired-screen')) return; // the child went home meanwhile
+  const box = document.createElement('div');
+  box.className = 'evening';
+  box.innerHTML = pictures.join('');
+  app.append(box);
+  const shown = [...box.children];
+  for (const [i, picture] of shown.entries()) {
+    if (!box.isConnected) return;
+    if (i) await wait(EVENING_PICTURE);
+    requestAnimationFrame(() => picture.classList.add('shown'));
+  }
 }
 
 // The controller chose a station whose script is not there yet.
