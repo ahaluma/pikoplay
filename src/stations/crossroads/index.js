@@ -17,6 +17,10 @@ import whoComesAlong from './who-comes-along.js';
 
 export const SCRIPTS = { 'who-comes-along': whoComesAlong };
 
+// The sign each built station is reached by.
+const SIGN_OF = { brook: 'playground' };
+export const signsOf = (ids) => ids.map((id) => SIGN_OF[id] ?? id);
+
 const today = () => new Date().toISOString().slice(0, 10);
 
 export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random }) {
@@ -29,8 +33,9 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
   const stage = new Stage(root, { speaker });
   speaker.wake();
-  // The signs of places that cannot be played yet are grey.
-  const scripted = new ScriptStage(stage, { backdrop: crossroadsBackdrop(STATION_IDS), toStage, scale: SCALE });
+  // The signs of places that cannot be played yet are grey. The brook is reached by the playground sign until
+  // the playground is built (docs/station-plans.md, the brook).
+  const scripted = new ScriptStage(stage, { backdrop: crossroadsBackdrop(signsOf(STATION_IDS)), toStage, scale: SCALE });
   const result = await playVisit({
     model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],

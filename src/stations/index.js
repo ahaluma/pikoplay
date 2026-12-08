@@ -20,6 +20,7 @@ export const STATIONS = [
   { id: 'crossroads', load: () => import('./crossroads/index.js') },
   { id: 'pond', load: () => import('./pond/index.js') },
   { id: 'picnic', load: () => import('./picnic/index.js') },
+  { id: 'brook', load: () => import('./brook/index.js') },
 ];
 
 export const STATION_IDS = STATIONS.map((s) => s.id);

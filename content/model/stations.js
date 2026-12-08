@@ -66,4 +66,20 @@ export default [
       activities: ['share-snack', 'pour-juice'],
     },
   },
+  {
+    // The brook (Eulentour W1, docs/station-plans.md): the flood broke the bridge to the playground, and the
+    // friends mend it. Until the playground is built, the brook is reached by the playground sign.
+    id: 'brook', name: 'Brook', kind: 'place',
+    wish: ['I want to cross the brook to the playground.', 'Let us go over the bridge to the playground.'],
+    limit: { questions: 3 },
+    setup: {
+      id: 'brook', name: 'Brook with a broken bridge',
+      knobs: [
+        range([3]),
+        guests(0, 1),
+      ],
+      activities: ['mend-railing'],
+    },
+  },
 ];
+

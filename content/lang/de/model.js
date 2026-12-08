@@ -109,6 +109,12 @@ export const activities = {
     why: 'Wo mehr drin ist, sieht man nicht nur an der Höhe: Im breiten Becher steht derselbe Saft niedriger.',
     tip: 'Gießen Sie denselben Saft in ein schmales und ein breites Glas. Fragen Sie: Wo ist mehr? Dann zurückgießen und nachsehen.',
   },
+  // Eulentour W1 „Brücke bauen“.
+  'mend-railing': {
+    name: 'Geländer reparieren',
+    why: 'Muster sind Regeln, die man sieht: rot, blau, rot, blau. Wer die Regel sieht, kann weitermachen, Fehler finden und sie mit anderen Farben legen.',
+    tip: 'Legen Sie ein Muster mit Löffeln und Gabeln oder bunten Klötzen. Hören Sie in der Mitte auf und fragen Sie: Was kommt als Nächstes?',
+  },
   'who-comes-along': {
     name: 'Wer kommt mit?',
     why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',
@@ -125,4 +131,5 @@ export const stations = {
   crossroads: 'Kreuzung',
   pond: 'Teich',
   picnic: 'Picknick',
+  brook: 'Bach',
 };
