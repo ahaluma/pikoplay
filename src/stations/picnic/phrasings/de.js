@@ -27,4 +27,36 @@ export default {
     big: ['Du hast {n}, und {who} gibt dir noch 1 dazu. Wie viele hast du dann?', 'Wenn {who} dir noch 1 dazu gibt, wie viele hast du dann?'],
     school: ['Du hast jetzt {n}. Wenn {who} dir 1 dazu gibt, wie viele hast du dann?', 'Denk voraus: {who} gibt dir 1 dazu. Wie viele hast du dann?'],
   },
+  // Der Saft (pour-juice.js): Becher, der breite Becher und die Flasche. Eulentour P1.becher.An: „Für jeden
+  // Teller ein Becher. Wie viele hole ich?“, saft.C2: „Jeder bekommt einen Becher voll.“
+  'N8-same:apply': {
+    little: ['Für jeden einen Becher. Wie viele?', 'Jeder kriegt einen Becher. Wie viele?'],
+    middle: ['Für jeden einen Becher. Wie viele Becher brauchen wir?', 'Jeder von uns bekommt einen Becher. Wie viele hole ich?'],
+    big: ['Jeder bekommt einen Becher voll. Wie viele Becher brauchen wir?', 'Für jeden von uns ein Becher. Wie viele Becher soll ich holen?'],
+    school: ['Jeder von uns soll genau einen Becher bekommen. Wie viele Becher brauchen wir?', 'Genau ein Becher für jeden von uns. Wie viele Becher sind das?'],
+  },
+  'M4:recognize': {
+    little: ['Wo ist mehr Saft drin?', 'Mehr Saft: welcher Becher?'],
+    middle: ['In welchem Becher ist mehr Saft?', 'Schau beide Becher an. Wo ist mehr Saft?'],
+    big: ['Schau dir beide Becher genau an. In welchem ist mehr Saft?', 'In welchem der beiden Becher ist mehr Saft drin?'],
+    school: ['Vergleiche die beiden Becher genau. In welchem ist mehr Saft?', 'Schau beide Becher gut an. Wo ist mehr Saft drin?'],
+  },
+  'M4:predict': {
+    little: ['{who} gießt in den breiten Becher. Wie hoch?', 'In den breiten Becher. Wie hoch dann?'],
+    middle: ['{who} gießt den Saft in den breiten Becher. Wie hoch steht er dann?', 'Der Saft kommt in den breiten Becher. Wie hoch steht er dann?'],
+    big: ['{who} gießt den ganzen Saft in den breiten Becher. Wie hoch steht er dann?', 'Bevor {who} umgießt: Wie hoch wird der Saft im breiten Becher stehen?'],
+    school: ['Denk voraus: {who} gießt alles in den breiten Becher. Wie hoch steht der Saft dann?', 'Wenn {who} den Saft in den breiten Becher gießt, wie hoch steht er dann?'],
+  },
+  'M4:check': {
+    little: ['{who} sagt: höher ist mehr. Stimmt das?', 'Höher heißt mehr, sagt {who}. Stimmt das?'],
+    middle: ['{who} meint, höherer Saft ist mehr Saft. Stimmt das?', '{who} sagt, wo der Saft höher steht, ist mehr. Stimmt das?'],
+    big: ['{who} sagt: Mein Saft steht höher, also habe ich mehr. Stimmt das?', '{who} ist sicher, wo es höher steht, ist mehr drin. Stimmt das?'],
+    school: ['{who} behauptet, wo der Saft höher steht, ist mehr drin. Stimmt das?', '{who} sagt, mehr Saft steht immer höher. Stimmt das?'],
+  },
+  'M4:apply': {
+    little: ['Saft für später. Flasche oder Becher?', 'Für später: Flasche oder Becher?'],
+    middle: ['Saft für uns alle, für später. Flasche oder Becher?', 'Wir nehmen Saft mit für später. Flasche oder Becher?'],
+    big: ['Wir wollen später Saft für alle. Nehmen wir die Flasche oder den Becher?', 'Später haben alle wieder Durst. Flasche oder Becher?'],
+    school: ['Wir wollen später Saft für uns alle. Nehmen wir die Flasche oder den Becher?', 'Denk an später, wenn alle Durst haben. Nehmen wir die Flasche oder den Becher?'],
+  },
 };

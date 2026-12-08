@@ -144,4 +144,42 @@ export default [
         questions: ranged('N7:check', [3]), layout: 'side-by-side' },
     ],
   },
+  {
+    // The juice at the picnic (docs/station-plans.md, "Picnic: juice in see-through cups"): one cup for each of
+    // us, then the friends pour, and the see-through cups show who has more. Higher is not always more: a wide
+    // cup holds more at the same height. Numbers stay small; the child answers and taps a cup, the friends pour.
+    id: 'pour-juice',
+    name: 'Pouring the juice',
+    station: 'picnic',
+    setting: 'pour-juice',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3],
+    occasions: ['I am thirsty. Let us have a picnic.', 'I brought juice for all of us.'],
+    orders: [
+      // The cups come out before anybody pours; the bottle with the rest comes last.
+      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.pour-over', 'pour-juice.tall-wide', 'pour-juice.bottle'],
+      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.tall-wide', 'pour-juice.pour-over', 'pour-juice.bottle'],
+    ],
+    parents: {
+      why: 'Which cup holds more is not only how high the juice stands: in a wide cup the same juice stands lower.',
+      tip: 'Pour the same juice into a tall glass and a wide one. Ask: where is more? Then pour it back and see.',
+    },
+    open: [
+      { id: 'pour-juice.drink', what: 'Everybody drinks, and the cups go back into the basket.' },
+    ],
+    end: 'drunk and tidied up',
+    events: [
+      { id: 'pour-juice.cups', what: 'One cup for each of us. How many cups do we need? As many cups come out as the child says.',
+        questions: ranged('N8-same:apply', [3]), layout: 'side-by-side', required: true },
+      { id: 'pour-juice.which-more', what: 'A friend pours, and one cup gets more. In which cup is more juice? Then it is poured fair.',
+        questions: ['M4:recognize'], layout: 'side-by-side' },
+      { id: 'pour-juice.pour-over', what: 'A friend pours their juice from the tall cup into the wide one. How high will it be?',
+        questions: ['M4:predict'], layout: 'side-by-side' },
+      { id: 'pour-juice.tall-wide', what: 'The same juice in a tall and a wide cup. A friend says: higher is more. Is that right?',
+        questions: ['M4:check'], layout: 'side-by-side' },
+      { id: 'pour-juice.bottle', what: 'We take the rest along for later, for all of us. The bottle or a cup?',
+        questions: ['M4:apply'], layout: 'side-by-side' },
+    ],
+  },
 ];

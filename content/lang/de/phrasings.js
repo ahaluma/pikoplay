@@ -275,4 +275,30 @@ export default {
     big: ['Hier teilt sich der Weg. Wo ist {place}, wenn wir weitergehen?', 'Der Weg teilt sich hier in zwei. Wo ist {place}?'],
     school: ['Hier teilt sich der Weg. In Laufrichtung gesehen: Wo ist {place}?', 'Der Weg teilt sich hier in zwei. Welcher Weg führt nach {place}?'],
   },
+  // M4 Fassungsvermögen vergleichen: zwei Gefäße, in die man hineinsehen kann (das Picknick hat eigene Sätze
+  // für Becher und Flasche). Höher heißt nicht immer mehr.
+  'M4:recognize': {
+    little: ['Wo ist mehr drin?', 'Mehr drin: wo?'],
+    middle: ['Schau beide an. Wo ist mehr drin?', 'In welchem von beiden ist mehr drin?'],
+    big: ['Schau dir beide genau an. Wo ist mehr drin?', 'In welchem von beiden ist gerade mehr drin?'],
+    school: ['Vergleiche die beiden genau. In welchem ist mehr drin?', 'Schau beide gut an. Wo ist mehr drin?'],
+  },
+  'M4:predict': {
+    little: ['Umgegossen. Wie hoch dann?', 'In den anderen. Wie hoch dann?'],
+    middle: ['Wir gießen es in den anderen. Wie hoch steht es dann?', 'Wenn wir es umgießen, wie hoch steht es dann?'],
+    big: ['Wir gießen alles in den anderen. Wie hoch steht es dort?', 'Bevor wir umgießen: Wie hoch wird es stehen?'],
+    school: ['Denk voraus: Wir gießen alles in den anderen. Wie hoch steht es dann?', 'Wenn wir alles umgießen, wie hoch wird es dann stehen?'],
+  },
+  'M4:check': {
+    little: ['{who} sagt: Da ist mehr drin. Stimmt das?', 'Hier mehr drin, sagt {who}. Stimmt das?'],
+    middle: ['{who} meint, in diesem ist mehr drin. Stimmt das?', '{who} sagt, hier ist mehr drin. Stimmt das?'],
+    big: ['{who} schaut hin und sagt: In diesem ist mehr drin. Stimmt das?', '{who} ist sicher, hier ist mehr drin. Stimmt das?'],
+    school: ['{who} sagt, im höheren ist mehr drin. Stimmt das?', '{who} behauptet, hier ist mehr drin, weil es höher steht. Stimmt das?'],
+  },
+  'M4:apply': {
+    little: ['Viel für später. Welches?', 'Welches für später?'],
+    middle: ['Wir brauchen viel für später. Welches nehmen wir?', 'Welches nehmen wir, damit wir reichlich haben?'],
+    big: ['Wir wollen reichlich für später. Welches nehmen wir mit?', 'Welches sollen wir füllen, damit es später reicht?'],
+    school: ['Wir wollen reichlich für später. Welches von beiden nehmen wir mit?', 'Denk an später: Mit welchem haben wir reichlich dabei?'],
+  },
 };

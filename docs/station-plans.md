@@ -180,7 +180,7 @@ by hand, the talk about who has how many, agreeing, eating, the paper napkins in
 
 ---
 
-## Picnic: juice in see-through cups (waiting for approval)
+## Picnic: juice in see-through cups (approved and built 8 December 2026)
 
 New in the concept ("Picnic: see-through cups, sometimes with different widths"). Eulentour poured juice only
 as story (saft.*); its cup counting belonged to P1 (laying the table), which never ran in Eulentour's day. A
@@ -219,3 +219,14 @@ question "how many cups do we need" comes back; plates, spoons left or right, an
 
 **New:** all four M4 questions, see-through cups of two widths, the bottle, pouring by the friends (the child
 does not pour, only answers and taps a cup), juice brought in turn.
+
+**Changed while building**
+
+- Who has more (M4 recognize) is asked only to the child: "I have more" is the child's answer, a friend would
+  speak of their own cup. Cups of the same shape up to age 4 (two against six sips, then two against four);
+  from age 5 the friend's cup is wide and the juice stands as high in both, so the wide one holds more.
+- Pouring over and the tall and wide cup are left out for the youngest (up to age 3).
+- The bottle for later: if the child picks the cup, the friends pour the rest into it; the cup is full and
+  juice is still in the bottle, so it goes back into the bottle.
+- Whoever brought the juice pours; when it was the player's character, a friend pours.
+
