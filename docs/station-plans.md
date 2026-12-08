@@ -715,3 +715,12 @@ under the bed and the teddy between the pillows, hide and seek, the guest going 
 - After every answer a friend agrees, or somebody says "Let's check." and somebody else checks: counting the
   eggs against the recipe, going round the table place by place, trying a block in the hole, walking up the
   steps.
+
+**Built in the first step: baking** (the activity "Eggs for the cake", 8 December 2026). Changed while building:
+
+- Fetching the eggs in the school group shows the recipe with a numeral and asks for the amount by applying
+  (N20 apply instead of recognize); the numeral is shown whenever that question is planned.
+- "How many are left in the carton?" counts the eggs left only up to five, so N13 is asked only with the small
+  carton and at least three eggs left.
+- The way with a nearly empty carton always starts with "Are there enough?" and the answer is no.
+- The guest does not go home after baking; everybody walks on to the crossroads together.
