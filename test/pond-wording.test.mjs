@@ -3,12 +3,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings, phrasingsFor } from '../content/model/index.js';
-import PHRASINGS from '../src/stations/pond/phrasings.js';
+import PHRASINGS, { TERMS } from '../src/stations/pond/phrasings.js';
 import script from '../src/stations/pond/feed-ducks.js';
 import TALK from '../content/lang/talk.js';
 
 test('the pond wording follows the rules of the shared phrasings in every language', () => {
-  assert.deepEqual(checkOwnPhrasings(model, PHRASINGS, 'pond'), []);
+  assert.deepEqual(checkOwnPhrasings(model, PHRASINGS, 'pond', TERMS), []);
   assert.equal(script.phrasings, PHRASINGS);
 });
 
@@ -18,6 +18,15 @@ test('the check catches wording that breaks the rules', () => {
   assert.ok(errors.some((e) => /terms \[\] instead of \[first\]/.test(e)), errors.join('\n'));
   assert.ok(errors.some((e) => /\(middle\): at least two/.test(e)), errors.join('\n'));
   assert.ok(errors.some((e) => /no wording in de/.test(e)), errors.join('\n'));
+});
+
+test('the diving question asks straight out how many dived, never "as many"', () => {
+  for (const per of [PHRASINGS.en['N2:recognize'], PHRASINGS.de['N2:recognize']]) {
+    for (const list of Object.values(per)) {
+      assert.ok(list.length >= 3, 'several wordings, so visits differ');
+      for (const s of list) assert.doesNotMatch(s, /as many|genauso viele|so viele/i, s);
+    }
+  }
 });
 
 test('the station wording replaces the shared one; the shared one stays for everything else', () => {

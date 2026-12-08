@@ -67,4 +67,4 @@ Scripts draw in their own frame of 1600 × 900 script units and only use the met
 
 | Station | Activity | Events staged |
 | --- | --- | --- |
-| Pond | Feeding the ducks | all 4, kept simple (decided 8 December 2026): how many ducks (and counting each once); bread (how many pieces do we need, the child puts it out, feeds the ducks and fetches more from the bag); diving (how many will come up, how many are under the water, how many in all, more on top or under, claims); ducks landing or flying away (from five) |
+| Pond | Feeding the ducks | all 4, kept simple (decided 8 December 2026): how many ducks (and counting each once); bread (how many pieces do we need, the child puts it out, feeds the ducks and fetches more from the bag); diving (how many dived, how many are under the water, how many in all, more on top or under, claims); ducks landing or flying away (from five) |

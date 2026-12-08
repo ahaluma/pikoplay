@@ -10,6 +10,8 @@
 //   requires     skills that must be known first
 //   core         preschool core: may be assumed from age (controller.js, AGE_GAP)
 //   grade        1 for first-grade content
+//   large        true: needs large amounts (counting to 20, estimating); otherwise a skill without a range is
+//                practised with small numbers (controller.js, targetRange)
 export default [
   {id: 'N1-more', name: 'Spot more (rough)', family: 'N1', range: null, type: 'concept', age: 3, perspectives: ['do','recognize','predict','check'], requires: [], core: true},
   {id: 'N1-fewer', name: 'Spot fewer (rough)', family: 'N1', range: null, type: 'concept', age: 3.5, perspectives: ['do','recognize','predict','check'], requires: [], core: true},
@@ -65,8 +67,8 @@ export default [
   {id: 'N19-5', name: 'Difference up to 5', family: 'N19', range: 5, type: 'concept', age: 6, perspectives: ['do','recognize','predict','check','apply'], requires: ['N19-3','N8-more-5','N8-fewer-5','N8-same-5','N15-5'], core: true},
   {id: 'N19-10', name: 'Difference up to 10', family: 'N19', range: 10, type: 'concept', age: 6, perspectives: ['do','recognize','predict','check','apply'], requires: ['N19-5','N8-more-10','N8-fewer-10','N8-same-10','N15-10'], core: true},
   {id: 'N20', name: 'Numerals', family: 'N20', range: null, type: 'concept', age: 5.5, perspectives: ['do','recognize','check','apply'], requires: ['N6-10']},
-  {id: 'N21', name: 'Count to 20', family: 'N21', range: null, type: 'routine', age: 6, perspectives: ['do','check'], requires: ['N3-10','N4-10','N5-10']},
-  {id: 'N22', name: 'Estimate roughly', family: 'N22', range: null, type: 'concept', age: 5, perspectives: ['recognize','predict','check'], requires: ['N1-more','N6-5']},
+  {id: 'N21', name: 'Count to 20', family: 'N21', range: null, type: 'routine', age: 6, perspectives: ['do','check'], requires: ['N3-10','N4-10','N5-10'], large: true},
+  {id: 'N22', name: 'Estimate roughly', family: 'N22', range: null, type: 'concept', age: 5, perspectives: ['recognize','predict','check'], requires: ['N1-more','N6-5'], large: true},
   {id: 'P1', name: 'Sort', family: 'P1', range: null, type: 'concept', age: 3, perspectives: ['do','recognize','check','apply'], requires: [], core: true},
   {id: 'P2', name: 'Copy a pattern', family: 'P2', range: null, type: 'routine', age: 3.5, perspectives: ['do','check'], requires: ['P1'], core: true},
   {id: 'P3', name: 'Continue an AB pattern', family: 'P3', range: null, type: 'concept', age: 4, perspectives: ['do','recognize','predict','check'], requires: ['P2'], core: true},

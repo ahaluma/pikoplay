@@ -242,29 +242,31 @@ export function rankActivities(m, g, { stations = null, memory = {}, random = Ma
 
 // ---------- 4. The setup
 
-// The range it should be about: that of the first anchor question or goal the activity asks, otherwise the
-// largest range in which the child already finds how many there are, at least 3.
+// The range it should be about: that of the first anchor question or goal the activity asks. Small numbers
+// first (docs/concept.md, "Small numbers first"): a goal without a range of its own (seeing at once, sorting,
+// …) is practised in the smallest range, 3, even if the child counts much further. Only a skill marked
+// `large` (counting to 20, estimating) takes the largest range in which the child already finds how many.
 export function targetRange(m, a, g) {
   const inside = questionsIn(a);
   for (const q of g.anchorQuestions) if (inside.has(q)) return m.skill[m.question[q].skill].range ?? 20;
+  const largest = () => [...RANGES].reverse().find((r) => g.knows.has(r === 20 ? 'N21' : `N6-${r}`)) ?? 3;
   for (const s of g.skills) {
     if (!questionsFor(m, s, g.knowledge).some((q) => inside.has(q))) continue;
-    const r = m.skill[s].range;
-    if (r) return r;
-    break;
+    const sk = m.skill[s];
+    return sk.range ?? (sk.large ? largest() : RANGES[0]);
   }
-  return [...RANGES].reverse().find((r) => g.knows.has(r === 20 ? 'N21' : `N6-${r}`)) ?? 3;
+  return RANGES[0];
 }
 
 // Possible values of a learning knob for a range: the numbers that belong to it (up to 5 means 4 or 5), inside
-// the station's range. If none fits, the nearest value at the edge.
+// the station's range, smallest first (small numbers first). If none fits, the nearest value at the edge.
 export function valuesFor(k, range) {
   if (k.values) return [k.values.find((v) => typeof v === 'number' && v >= range) ?? k.values.at(-1)];
   const below = RANGES[RANGES.indexOf(range) - 1] ?? 0;
   const from = Math.max(k.from, below + 1), to = Math.min(k.to, range);
   if (from > to) return [range < k.from ? k.from : k.to];
   const mid = Math.round((from + to) / 2);
-  return [...new Set([to, mid, from])];
+  return [...new Set([from, mid, to])];
 }
 
 // A value the memory still keeps: at most KEEP_DAYS old and inside the range.
@@ -304,7 +306,7 @@ export function chooseSetup(m, a, g, { memory = {}, now = 0, random = Math.rando
       fixed.guests = from + Math.floor(random() * (to - from + 1));
     } else fixed[k.id] = k.values ? pick(k.values, random) : k.from + Math.floor(random() * (k.to - k.from + 1));
   }
-  // All learning knobs move together: first the largest value in the range, then the middle, then the smallest.
+  // All learning knobs move together: first the smallest value in the range, then the middle, then the largest.
   const wanted = new Set([...g.anchorQuestions, ...g.skills.flatMap((s) => questionsFor(m, s, g.knowledge))]);
   let best = null;
   const n = Math.max(1, ...free.map((x) => x.values.length));

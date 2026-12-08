@@ -25,7 +25,7 @@ export default [
       knobs: [
         range([3, 5, 10, 20]),
         guests(0, 1),
-        { id: 'ducks', what: 'ducks on the pond', from: 1, to: 20, learning: true, memory: true },
+        { id: 'ducks', what: 'ducks on the pond', from: 3, to: 20, learning: true, memory: true },
         { id: 'bread', what: 'pieces of bread', from: 1, to: 10, learning: true },
       ],
       activities: ['feed-ducks'],

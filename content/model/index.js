@@ -144,7 +144,7 @@ export function checkSentence(sentence, group, code = 'en') {
 // Checks a station's own question wording: { en: { type: { group: [sentences] } }, de: { ... } }. The same rules
 // as the shared phrasings: every language and every age group, at least two each, the sentence rules of the
 // language, the same terms as the question (equally hard), and {who} in a check question. Returns errors.
-export function checkOwnPhrasings(m, own, name = 'station') {
+export function checkOwnPhrasings(m, own, name = 'station', ownTerms = {}) {
   const errors = [];
   const groups = AGE_GROUPS.map((g) => g.id);
   const termsOf = { en: m.terms, ...Object.fromEntries(Object.entries(TRANSLATIONS).map(([c, t]) => [c, t.terms])) };
@@ -165,8 +165,8 @@ export function checkOwnPhrasings(m, own, name = 'station') {
         if (!groups.includes(g)) { errors.push(`${name} ${code} ${t}: unknown age group ${g}.`); continue; }
         for (const sentence of list) {
           for (const e of checkSentence(sentence, g, code)) errors.push(`${name} ${code} ${t} (${g}): ${e} "${sentence}"`);
-          const found = termsIn(termsOf[code], sentence).join(', ');
-          if (found !== q.terms.join(', ')) errors.push(`${name} ${code} ${t} (${g}): terms [${found}] instead of [${q.terms.join(', ')}] "${sentence}"`);
+          const found = termsIn(termsOf[code], sentence).join(', '), wanted = (ownTerms[t] ?? q.terms).join(', ');
+          if (found !== wanted) errors.push(`${name} ${code} ${t} (${g}): terms [${found}] instead of [${wanted}] "${sentence}"`);
           if (q.perspective === 'check' && !sentence.includes('{who}')) errors.push(`${name} ${code} ${t} (${g}): a check question names {who}, who claims. "${sentence}"`);
         }
       }
