@@ -90,7 +90,7 @@ export default [
     wish: ['I want to go to the playground.', 'Let us go and slide.'],
     limit: { questions: 3 },
     setup: {
-      id: 'playground', name: 'Playground with the slide, the ice-cream van and the frog pond',
+      id: 'playground', name: 'Playground with the slide, the ice-cream van, the frog pond, the seesaw and the sandpit',
       knobs: [
         // Up to 10 only at the frog pond, where the lily pads go from 0 to 10.
         range([3, 5, 10]),
@@ -100,7 +100,7 @@ export default [
         // How many children of the playground queue in front of us at the ice-cream van: one, then up to three.
         { id: 'ahead', what: 'children in front of us at the ice-cream van', from: 1, to: 3, learning: true },
       ],
-      activities: ['queue-slide', 'ice-cream-van', 'frog-pond'],
+      activities: ['queue-slide', 'ice-cream-van', 'frog-pond', 'seesaw-sandpit'],
     },
   },
 ];

@@ -1,6 +1,6 @@
 // The playground, after Eulentour (js/quer/kulissen/spielplatz.js), on the grid every backdrop shares. This file
 // does not touch the DOM. Each activity shows its part of the playground (docs/station-plans.md): the slide or
-// the ice-cream van or the frog pond; the seesaw and the sandpit come with their activities.
+// the ice-cream van, the frog pond, or the seesaw with the sandpit.
 //
 // The friends come from the left, over the bridge. The slide stands on the right: a ladder up to a platform and
 // a red chute down to the sand. Whoever waits stands in a line on the path, from the ladder to the left, so the
@@ -8,6 +8,8 @@
 // of its window, the cones stand in holders on the counter, the chain of rings hangs on its side, and the queue
 // goes from the window to the left. On the left is a bench to eat on. The frog pond lies behind the path, with
 // a row of lily pads from left to right, each with a number: a number track from 0 to 10 (or 0 to 5, wider apart).
+// The seesaw stands left of the middle; beside the big slide on the right is a measuring stick, and in front of it
+// the sandpit with a heap of sand.
 import { Q, WIDTH, views, sky, flowers } from './grid.js';
 
 const GROUND = 6.3, HORIZON = 1.6;
@@ -30,6 +32,11 @@ const BENCH = { x: 2.6, y: 5.3 };
 // 6 pads (0 to 5), further apart.
 export const POND = { x: 5.0, y: 2.5, w: 14.8, h: 3.0 };
 const PADS = { from: 6.0, to: 19.0, y: 4.15, wave: 0.35 };
+// The seesaw: its pivot, how long each arm is and how far an end goes up or down, in fields. The measuring stick
+// by the big slide, and the sandpit with its heap.
+export const SEESAW = { x: 7.6, y: 5.95, arm: 2.3, tilt: 0.42 };
+export const STICK = { x: 11.6 };
+export const SANDPIT = { from: 13.4, to: 19.6, y: 6.9 };
 const padAt = (i, n) => ({ x: PADS.from + (i * (PADS.to - PADS.from)) / (n - 1), y: PADS.y + (i % 2 ? -PADS.wave : PADS.wave) });
 
 export function layout() {
@@ -53,11 +60,33 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'bin'       the bin by the bench
 //   'pad:4'     the lily pad with the 4 (of 0 to 10)       'pad5:4'   the same when the pads go from 0 to 5
 //   'buzz'      where a fly comes from (top right)          'wind:0', 'wind:1'  where a leaf blows from, and to
+//   'seesaw'    the seesaw's pivot                          'ride:0:down'  whoever sits on side 0 (left) when it is
+//               down ('up', 'level'); 'ride:1:in:up' a second rider on side 1, nearer the middle
+//   'by:0', 'by:1'  beside the seesaw, before sitting down    'stick'   at the measuring stick
+//   'sand:0'..'sand:2'  standing at the sandpit              'heap'    the heap of sand   'mould'  the mould
+//   'bucket:0', 'bucket:1'  the small and the big bucket      'over:mould', 'over:bucket'  pouring
+//   'cake:0'..'cake:5'  sand cakes on the rim                 'share:0:2'  the third cake in front of whoever stands at sand:0
 //   'left', 'right'   outside the picture
-export const PLACES = ['line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'left', 'right'];
+export const PLACES = ['line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
 export const RINGS = 7;
+const RIDE_Y = { level: 0, down: 1, up: -1 };
+function ride(parts) {
+  const [, side, ...rest] = parts, inner = rest[0] === 'in', how = inner ? rest[1] : rest[0];
+  if (!['0', '1'].includes(side) || !(how in RIDE_Y) || rest.length > (inner ? 2 : 1)) return null;
+  const dir = side === '0' ? -1 : 1, f = inner ? 0.5 : 0.88;
+  return field(SEESAW.x + dir * SEESAW.arm * f, SEESAW.y - 0.12 + RIDE_Y[how] * SEESAW.tilt * f, 0.5, 0.3);
+}
 export function place(name, L) {
-  const [a, b] = String(name).split(':'), i = Number(b);
+  const parts = String(name).split(':');
+  if (parts[0] === 'ride') return ride(parts);
+  if (parts[0] === 'share' && parts.length === 3) {
+    const r = Number(parts[1]), j = Number(parts[2]);
+    if (![0, 1, 2].includes(r) || !Number.isInteger(j) || j < 0 || j > 3) return null;
+    return field(SANDPIT.from + 1.0 + r * 1.9 + (j % 2) * 0.55, SANDPIT.y + 0.35 + Math.floor(j / 2) * 0.4, 0.28, 0.2);
+  }
+  if (parts[0] === 'over' && parts.length === 2) return parts[1] === 'mould' ? field(SANDPIT.to - 2.0, SANDPIT.y - 1.3, 0.3, 0.3) : parts[1] === 'bucket' ? field(SANDPIT.to - 0.9, SANDPIT.y - 1.3, 0.3, 0.3) : null;
+  const [a, b] = parts, i = Number(b);
+  if (parts.length > 2) return null;
   const one = (n) => b !== undefined && Number.isInteger(i) && i >= 0 && i < n;
   if (a === 'line' && one(LINE.places + 2)) return field(LINE.front - i * LINE.step, GROUND, 0.6, 0.4);
   if (a === 'wide' && one(LINE.places)) return field(LINE.front - i * LINE.wide, GROUND, 0.6, 0.4);
@@ -78,6 +107,14 @@ export function place(name, L) {
   if (a === 'pad5' && one(6)) { const p = padAt(i, 6); return field(p.x, p.y, 0.5, 0.32); }
   if (a === 'buzz' && b === undefined) return field(21.5, 0.8, 0.3, 0.3);
   if (a === 'wind' && one(2)) return i ? field(23, 1.5, 0.4, 0.4) : field(-2, 1.0, 0.4, 0.4);
+  if (a === 'seesaw' && b === undefined) return field(SEESAW.x, SEESAW.y, 0.4, 0.3);
+  if (a === 'by' && one(2)) return field(SEESAW.x + (i ? 1 : -1) * (SEESAW.arm + 0.9), GROUND, 0.5, 0.3);
+  if (a === 'stick' && b === undefined) return field(STICK.x - 0.55, GROUND, 0.5, 0.3);
+  if (a === 'sand' && one(3)) return field(SANDPIT.from + 1.0 + i * 1.9, GROUND - 0.15, 0.5, 0.3);
+  if (a === 'heap' && b === undefined) return field(SANDPIT.to - 0.8, SANDPIT.y - 0.25, 0.5, 0.3);
+  if (a === 'mould' && b === undefined) return field(SANDPIT.to - 2.0, SANDPIT.y - 0.3, 0.4, 0.4);
+  if (a === 'bucket' && one(2)) return field(SANDPIT.to - 3.2 + i * 0.75, SANDPIT.y - 0.3, 0.3, 0.4);
+  if (a === 'cake' && one(6)) return field(SANDPIT.from + 0.6 + i * 0.7, SANDPIT.y - 0.15, 0.28, 0.2);
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: GROUND * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: GROUND * Q, rx: 40, ry: 20 };
   return null;
@@ -138,6 +175,20 @@ function pond() {
   <path d="M${x + 80} ${y + 40} h60 M${x + 420} ${y + 150} h70 M${x + 700} ${y + 30} h50 M${x + 260} ${y + 120} h40" stroke="#fff" stroke-width="5" opacity=".5" stroke-linecap="round"/>${reeds}`;
 }
 
+// The playground with the seesaw: a frame for the seesaw (the seesaw itself is a thing, it tips), the big slide
+// on the right with the measuring stick beside it (its line is a thing, its height changes), and the sandpit.
+function seesawPart() {
+  const px = SEESAW.x * Q, py = SEESAW.y * Q, foot = (GROUND + 0.3) * Q, sx = STICK.x * Q;
+  const pit = `<rect x="${SANDPIT.from * Q}" y="${(SANDPIT.y - 0.9) * Q}" width="${(SANDPIT.to - SANDPIT.from) * Q}" height="${1.6 * Q}" rx="18" fill="#c9955c"/>
+  <rect x="${SANDPIT.from * Q + 12}" y="${(SANDPIT.y - 0.9) * Q + 12}" width="${(SANDPIT.to - SANDPIT.from) * Q - 24}" height="${1.6 * Q - 24}" rx="12" fill="#ecd59a"/>
+  <path d="M${(SANDPIT.to - 1.5) * Q} ${(SANDPIT.y) * Q} q40 -60 90 0Z" fill="#dcbf7a"/>`;
+  const big = `<g stroke="#7d8b98" stroke-width="10" stroke-linecap="round"><path d="M${sx + 50} ${GROUND * Q} V${1.4 * Q} M${sx + 110} ${GROUND * Q} V${1.4 * Q}"/></g>
+  <rect x="${sx + 40}" y="${1.3 * Q}" width="90" height="14" rx="5" fill="#5aa3e8"/>
+  <path d="M${sx + 125} ${1.4 * Q} C${sx + 200} ${1.5 * Q} ${sx + 160} ${4.3 * Q} ${sx + 220} ${4.6 * Q}" fill="none" stroke="#f2b23a" stroke-width="26" stroke-linecap="round"/>
+  <rect x="${sx - 9}" y="${1.9 * Q}" width="18" height="${GROUND * Q - 1.9 * Q}" rx="5" fill="#fffaf0" stroke="#c9b48c" stroke-width="3"/>`;
+  return `<path d="M${px - 26} ${foot} L${px} ${py} L${px + 26} ${foot}Z" fill="#7d8b98"/>${big}${pit}`;
+}
+
 // The background as SVG text. Flowers grow on the meadow, never on the path or under the slide or the van.
 export function paint(L, part = 'slide') {
   const y = GROUND * Q;
@@ -149,6 +200,12 @@ export function paint(L, part = 'slide') {
   ${flowers(61, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > VAN.from - 0.5 && x < VAN.to + 0.5) && !(x < BENCH.x + 3.2 && fy < GROUND && fy > BENCH.y - 1.2), 1, 80, L.horizon)}
   ${bench()}${v.world}`;
     return { world, ground: '', front: v.front };
+  }
+  if (part === 'seesaw') {
+    const world = `${sky(L.horizon)}${path}
+  ${flowers(79, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > STICK.x - 0.5 && fy < GROUND) && !(x > SANDPIT.from - 0.4 && fy > SANDPIT.y - 1.2), 1, 80, L.horizon)}
+  ${tree()}${seesawPart()}`;
+    return { world, ground: '', front: '' };
   }
   if (part === 'pond') {
     const world = `${sky(L.horizon)}${path}
@@ -162,7 +219,7 @@ export function paint(L, part = 'slide') {
   return { world, ground: '', front: '' };
 }
 
-// The backdrop for a visit. part: 'slide', 'van' or 'pond'.
+// The backdrop for a visit. part: 'slide', 'van', 'pond' or 'seesaw'.
 export function playgroundBackdrop(part = 'slide') {
   return { id: 'playground', layout: layout(), paint: (L) => paint(L, part), place, LAYER, views, part };
 }

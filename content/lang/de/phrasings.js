@@ -485,6 +485,43 @@ export default {
     big: ['Eins ist so breit. Wie viele passen in die Lücke?', 'Bevor wir sie legen: Wie viele passen hinein?'],
     school: ['Eins davon ist so breit. Wie viele passen in die Lücke?', 'Überleg, bevor wir sie legen. Wie viele passen hinein?'],
   },
+  // An Wippe und Sandkasten gefragt: M3 Gewichte vergleichen, M1 Längen vergleichen, M5 messen.
+  'M3:predict': {
+    little: ['Welche Seite geht hinunter?', 'Welche Seite geht runter?'],
+    middle: ['Welche Seite geht hinunter?', 'Schau beide an. Welche Seite geht hinunter?'],
+    big: ['Bevor sich jemand hinsetzt: Welche Seite geht hinunter?', 'Schau dir beide an. Welche Seite geht hinunter?'],
+    school: ['Überleg, bevor sich jemand hinsetzt. Welche Seite geht hinunter?', 'Vergleiche die beiden. Welche Seite geht hinunter?'],
+  },
+  'M3:recognize': {
+    little: ['Wer ist schwerer?', 'Wer von beiden ist schwerer?'],
+    middle: ['Schau beide an. Wer ist schwerer?', 'Wer ist schwerer, was meinst du?'],
+    big: ['Schau dir beide Seiten genau an. Wer ist schwerer?', 'Eine Seite ist unten. Wer ist schwerer?'],
+    school: ['Schau, wie die beiden Seiten hängen. Wer ist schwerer?', 'Eine Seite ist unten, eine oben. Wer ist schwerer?'],
+  },
+  'M3:check': {
+    little: ['{who} sagt: Ich bin schwerer. Stimmt das?', '{who} fühlt sich schwerer. Stimmt das?'],
+    middle: ['{who} meint: Ich bin schwerer. Stimmt das?', '{who} glaubt, schwerer zu sein. Stimmt das?'],
+    big: ['{who} schaut beide Seiten an und sagt: Ich bin schwerer. Stimmt das?', '{who} ist sicher, schwerer zu sein. Stimmt das?'],
+    school: ['{who} behauptet, von beiden schwerer zu sein. Stimmt das?', '{who} sagt: Ich bin schwerer als du. Stimmt das?'],
+  },
+  'M1:recognize': {
+    little: ['Reicht es bis an den Strich?', 'Geht es bis zum Strich?'],
+    middle: ['Reicht es bis an den Strich?', 'Schau auf den Strich. Reicht es bis dahin?'],
+    big: ['Schau dir den Strich genau an. Reicht es bis dahin?', 'Reicht es ganz bis an den Strich?'],
+    school: ['Schau genau auf die Spitze und den Strich. Reicht es bis dahin?', 'Reicht es ganz bis an den Strich, was meinst du?'],
+  },
+  'M5:apply': {
+    little: ['Wie oft muss er noch?', 'Wie oft noch?'],
+    middle: ['Ein Teil ist voll. Wie oft muss er noch schütten?', 'Wie oft muss der kleine noch schütten?'],
+    big: ['Ein Teil ist schon voll. Wie oft muss der kleine noch schütten?', 'Wie oft muss der kleine noch schütten, bis alles voll ist?'],
+    school: ['Ein Teil ist schon voll. Wie oft muss der kleine noch schütten, bis alles voll ist?', 'Wie oft muss der kleine noch schütten, damit es voll wird?'],
+  },
+  'M5:recognize': {
+    little: ['Wie oft passt der kleine hinein?', 'Wie oft passt er hinein?'],
+    middle: ['Wie oft passt der kleine in den großen?', 'Wie oft passt er in den großen?'],
+    big: ['Schau beide an. Wie oft passt der kleine in den großen?', 'Wie oft geht der kleine in den großen?'],
+    school: ['Vergleiche beide. Wie oft passt der kleine in den großen?', 'Wie oft muss der kleine schütten, bis der große voll ist?'],
+  },
   'N18:predict': {
     little: ['{n} sind da. {k} kommen. Wie viele?', 'Schon {n}. Dann {k}. Wie viele?'],
     middle: ['{n} sind schon da. {k} kommen. Wie viele dann?', 'Es sind {n}, und {k} kommen. Wie viele dann?'],

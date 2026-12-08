@@ -109,5 +109,12 @@ flavour times ten plus the scoops) and `scoop` are in `src/stage/things.js`. The
 behind the path; its lily pads are things (`lily-pad`, with the number as variant) at `pad:0` to `pad:10`, or
 at `pad5:0` to `pad5:5` when they go only to 5, further apart. Flies come from `buzz`, a leaf blows from
 `wind:0` to `wind:1`. The things `frog` (1 with the mouth open), `frog-mum`, `fly` and `leaf` are in
-`src/stage/things.js`. The seesaw and the sandpit come with their activities.
+`src/stage/things.js`. The seesaw part has the seesaw's frame (the board is the thing `seesaw`, 0 level, 1 the
+left end down, 2 the right end down; riders at `ride:0:down`, `ride:1:up`, `ride:1:in:up` for a second rider,
+and beside it `by:0` and `by:1`), the big slide with the measuring stick (`stick`; its red line is the thing
+`stick-line`, drawn from the ground up at a height in character units) and the sandpit (`sand:0` to `sand:2`
+to stand at, `heap`, `mould`, `bucket:0` and `bucket:1`, `over:mould` and `over:bucket` for pouring, `cake:0`
+to `cake:5` on the rim and `share:r:j` in front of whoever stands at `sand:r`). The things `bucket` (capacity
+times ten plus the parts it holds), `mould` (parts times ten plus the full ones) and `sand-cake` are in
+`src/stage/things.js`.
 

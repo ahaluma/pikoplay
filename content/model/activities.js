@@ -338,6 +338,9 @@ export default [
       // finding numbers, then hopping forward and back, and at last how many hops are still missing to get home.
       ['frog-pond.count', 'frog-pond.further', 'frog-pond.find', 'frog-pond.read', 'frog-pond.leaf', 'frog-pond.bigger',
         'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
+      // For the hopping (Eulentour's first-grade level): finding a number first, then forward, the fly, back and
+      // home, so a visit of five scenes reaches them.
+      ['frog-pond.find', 'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
     ],
     parents: {
       why: 'Lily pads with numbers are a number track: each number has its place, the next one is one further, and a bigger number lies further along. Hopping forward and back is adding and taking away before any plus or minus sign.',
@@ -366,6 +369,39 @@ export default [
         questions: ranged('N17:predict', [5, 10]), layout: 'row' },
       { id: 'frog-pond.tired', what: 'Pip is tired. How many hops are still missing to get home? Then he hops home.',
         questions: ranged('N15:apply', [5, 10]), layout: 'row' },
+    ],
+  },
+  {
+    id: 'seesaw-sandpit',
+    name: 'At the seesaw and in the sandpit',
+    station: 'playground',
+    setting: 'seesaw-sandpit',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5, 10],
+    occasions: ['The seesaw is free. We would like to seesaw.', 'Nobody is on the seesaw, and the sandpit is empty too.'],
+    orders: [
+      // On the seesaw first, then the measuring stick by the big slide, then the sandpit: fill the mould, share
+      // the sand cakes.
+      ['seesaw-sandpit.guess', 'seesaw-sandpit.ride', 'seesaw-sandpit.measure', 'seesaw-sandpit.fill', 'seesaw-sandpit.cakes'],
+    ],
+    parents: {
+      why: 'A seesaw is a pair of scales: the heavier side goes down. Measuring with buckets means counting how often a small unit fits; a bigger unit needs fewer pours.',
+      tip: 'Fill a big jug with a cup and count along: How many cups fit in? And with a bigger cup?',
+    },
+    open: [{ id: 'seesaw-sandpit.together', what: 'Piko sits on the light side, and the seesaw goes up and down.' }],
+    end: 'everybody seesawed, and the sand cakes are shared',
+    events: [
+      { id: 'seesaw-sandpit.guess', what: 'Before sitting down: which side of the seesaw will go down?',
+        questions: ['M3:predict'], layout: 'side-by-side' },
+      { id: 'seesaw-sandpit.ride', what: 'On the seesaw, one side is down: who is heavier? Or the guest says: I am heavier than you.',
+        questions: ['M3:recognize', 'M3:check'], layout: 'side-by-side' },
+      { id: 'seesaw-sandpit.measure', what: 'At the measuring stick by the big slide: does the head reach the line?',
+        questions: ['M1:recognize'], layout: 'side-by-side' },
+      { id: 'seesaw-sandpit.fill', what: 'The mould must be full: which bucket is faster, how often must the small one still pour, how often does it fit into the big one?',
+        questions: ['M5:predict', 'M5:apply', 'M5:recognize'], layout: 'row' },
+      { id: 'seesaw-sandpit.cakes', what: 'The full mould makes sand cakes, two for each of us. Share them out.',
+        questions: ['N12:do'], layout: 'side-by-side' },
     ],
   },
 ];

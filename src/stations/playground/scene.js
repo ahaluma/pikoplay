@@ -68,3 +68,26 @@ export const POND_PICTURES = {
   fly: () => thingPicture('fly'), leaf: () => thingPicture('leaf'),
 };
 export const POND_SIZE = { pad: THING_SIZE['lily-pad'], frog: THING_SIZE.frog, mum: THING_SIZE['frog-mum'], fly: THING_SIZE.fly, leaf: THING_SIZE.leaf };
+
+// ---------- The seesaw and the sandpit
+
+// Who sits on the seesaw: side 0 (left) or 1 (right), 'down', 'up' or 'level'; inner: a second rider.
+export const RIDE = (side, how, inner = false) => at(inner ? `ride:${side}:in:${how}` : `ride:${side}:${how}`);
+export const SEESAW_AT = at('seesaw');
+export const BY = [at('by:0'), at('by:1')];
+export const STICK_AT = at('stick');
+// The foot of the measuring stick, where its line thing stands (it is drawn from the ground up).
+export const STICK_FOOT = (() => { const p = at('stick'); return { x: p.x + 0.55 * 60, y: p.y }; })();
+export const SAND = [at('sand:0'), at('sand:1'), at('sand:2')];
+export const HEAP = at('heap');
+export const MOULD = at('mould');
+export const BUCKET = [at('bucket:0'), at('bucket:1')];
+export const OVER = { mould: at('over:mould'), bucket: at('over:bucket') };
+export const CAKE = Array.from({ length: 6 }, (_, i) => at(`cake:${i}`));
+export const SHARE = (r, j) => at(`share:${r}:${j}`);
+
+export const SEESAW_PICTURES = {
+  seesaw: (down = null) => thingPicture('seesaw', down === null ? 0 : down + 1), line: (h) => thingPicture('stick-line', h),
+  bucket: (cap, n) => thingPicture('bucket', cap * 10 + n), mould: (parts, n) => thingPicture('mould', parts * 10 + n), cake: () => thingPicture('sand-cake'),
+};
+export const SEESAW_SIZE = { seesaw: THING_SIZE.seesaw, line: THING_SIZE['stick-line'], bucket: THING_SIZE.bucket, mould: THING_SIZE.mould, cake: THING_SIZE['sand-cake'], spot: [60, 30] };
