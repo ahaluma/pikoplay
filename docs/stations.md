@@ -13,8 +13,10 @@ A visit puts three things together:
 ```js
 export default {
   activity: 'feed-ducks',
-  things: 'ducks',                       // fills {things}
-  singular: { ducks: 'duck' },           // "1 duck", not "1 ducks"
+  words: {                               // per language, from lines.js
+    en: { things: 'ducks', singular: { ducks: '1 duck' }, figure: 'the ducks' },
+    de: { things: 'Enten', singular: { Enten: 'eine Ente' }, figure: { nom: 'die Enten', acc: 'die Enten', dat: 'den Enten' } },
+  },
   unstaged: { 'N15:apply': 'why not' },  // question types the activity lists but the script cannot stage
   begin(ctx), end(ctx),                  // arriving and leaving
   events: {
@@ -39,6 +41,8 @@ A question spec says what the child does and what fits:
 | `say(value)` | how a friend says the answer when the question goes to the group |
 | `who` | the role who did what the question is about (who put out the bread) |
 | `before()` | what happens between the question and the answer (ducks dive, fly away) |
+
+**Languages.** Everything a script says comes from its `lines.js`, one table per language with the same keys ([languages](languages.md)). The German lines come from Eulentour wherever it has them. A new station brings its lines in English and German.
 
 The tests (`test/visit.test.mjs`) play many visits with a fake stage and check that every event has a scene, every question type is staged or explained, the limit holds, answers are recorded, and the talk is shared fairly.
 

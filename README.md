@@ -18,7 +18,7 @@ Serve the folder with any static web server and open it in a browser, for exampl
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-For now there is only the pond, in English; German is on its way ([languages](docs/languages.md)). `?fast` plays everything at 3 % of the time, `?mute` shows captions instead of voices, `?lang=de` shows the site and the game in German before German is ready.
+For now there is only the pond, in English and German ([languages](docs/languages.md)). `?fast` plays everything at 3 % of the time, `?mute` shows captions instead of voices, `?lang=de` shows the site and the game in German whatever is chosen.
 
 ## Check and test
 

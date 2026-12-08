@@ -4,6 +4,7 @@
 //
 // Handling is shown, never said (docs/concept.md): whatever the child may tap pulses gently with a golden
 // glow or ring. If the child does nothing, it grows stronger, and then a pointing hand shows the movement.
+import { language } from '../core/languages.js';
 import { svg, place, positionOf, fly, beat, duration, thinkTime } from './tools.js';
 import { dotPicture, thumbButton, nextButton } from './things.js';
 
@@ -23,8 +24,9 @@ const HAND_PX = 64; // this tall the hand stands on screen, however close the vi
 // A hand with a pointing finger; the fingertip is at 0,0, the hand is 80 units tall.
 export const HAND = `<path d="M-7 2 Q-7 -6 0 -6 Q7 -6 7 2 V28 Q8 23 14 23 Q20 23 20 30 Q21 26 26 26 Q32 26 32 33 Q33 30 37 30 Q43 30 43 37 V54 Q43 70 30 74 H6 Q-6 72 -11 60 L-21 40 Q-24 33 -18 31 Q-13 30 -9 36 L-7 40 Z"
   fill="#fff" stroke="#2b1a10" stroke-width="4" stroke-linejoin="round"/>`;
-// Labels for screen readers only; the child never reads them.
-const LABEL = { yes: 'Yes', no: 'No', next: 'Next' };
+// Labels for screen readers only; the child never reads them. In the language that holds (Eulentour's words).
+const LABELS = { en: { yes: 'Yes', no: 'No', next: 'Next' }, de: { yes: 'Ja', no: 'Nein', next: 'Weiter' } };
+const label = (k) => (LABELS[language()] ?? LABELS.en)[k];
 const calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 // Which destination pulls a point: the nearest one whose pull reaches it. pull: in scene units, added to the
@@ -185,13 +187,13 @@ export class Input {
   // Fits (left, true) or does not fit (right, false).
   thumbs({ ms = WAITING } = {}) {
     this.clear();
-    return this.choice([[this.button('round', thumbButton(true), LABEL.yes), true], [this.button('round', thumbButton(false), LABEL.no), false]], ms);
+    return this.choice([[this.button('round', thumbButton(true), label('yes')), true], [this.button('round', thumbButton(false), label('no')), false]], ms);
   }
 
   // Next stands where the thumbs stand. calls: after this many milliseconds the circle behind it lights up.
   async next({ ms = WAITING, calls = null } = {}) {
     this.clear();
-    const b = this.button('round', nextButton(), LABEL.next);
+    const b = this.button('round', nextButton(), label('next'));
     const clock = calls == null ? null : setTimeout(() => b.classList.add('calls'), thinkTime(calls));
     const value = await this.choice([[b, true]], ms);
     clearTimeout(clock);
@@ -219,7 +221,7 @@ export class Input {
   // next: the next button stands there too; tapping it gives { next: true }.
   async tap(targets, { ms = WAITING, next = false, quiet = false } = {}) {
     this.clear();
-    if (next) this.button('round', nextButton(), LABEL.next).addEventListener('click', (e) => { e.stopPropagation(); this.waiter?.({ next: true }); }, { once: true });
+    if (next) this.button('round', nextButton(), label('next')).addEventListener('click', (e) => { e.stopPropagation(); this.waiter?.({ next: true }); }, { once: true });
     const buttons = targets.map((t) => {
       this.ring(t, quiet);
       return [this.area(t), t.value];
@@ -287,7 +289,7 @@ export class Input {
   async drag(things, targets, { ms = WAITING_DRAG, next = false } = {}) {
     this.clear();
     if (next) {
-      this.button('round', nextButton(), LABEL.next).addEventListener('click', (e) => {
+      this.button('round', nextButton(), label('next')).addEventListener('click', (e) => {
         e.stopPropagation();
         this.waiter?.({ next: true });
       }, { once: true });

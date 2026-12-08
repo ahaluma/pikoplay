@@ -14,7 +14,7 @@
 //          Before that, ?lang=<code> shows it for checking.
 export const LANGUAGES = {
   en: { name: 'English', bcp: 'en-GB', ready: true },
-  de: { name: 'Deutsch', bcp: 'de-DE', ready: false },
+  de: { name: 'Deutsch', bcp: 'de-DE', ready: true },
 };
 export const CODES = Object.keys(LANGUAGES);
 export const SOURCE = 'en';

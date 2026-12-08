@@ -1,0 +1,209 @@
+// Phrasings in German: how a question sounds for each age group (content/model/phrasings.js has the English
+// ones). They are not translated from English: they come from Eulentour (inhalt/modell/formulierungen/) where
+// it has a fitting one, and are otherwise written directly in German (docs/languages.md). Changed is what
+// PikoPlay does differently: no words on how to operate the game ("tipp an"), and PikoPlay's scenes (the
+// ducks spread out instead of somebody emptying baskets).
+//
+// Per age group at least two equally hard phrasings with the same terms (content/lang/de/terms.js) as the
+// English ones. Placeholders as in English, and only those the English phrasings of the question have.
+// German has cases: {who} is who does something ("der Bär"), {figure.dat} to whom ("den Enten"),
+// {figure.acc} whom; {hideout} is a place ("im Schilf").
+export default {
+  // N1 compare amounts roughly
+  'N1-more:recognize': {
+    little: ['Wo sind mehr {things}?', 'Auf welcher Seite sind mehr {things}?'],
+    middle: ['Wo sind mehr {things}, hier oder dort?', 'Schau mal: Wo sind mehr {things}?'],
+    big: ['Hier sind {things} und dort auch. Wo sind mehr?', 'Schau dir beide Seiten an. Wo sind mehr {things}?'],
+    school: ['Vergleich die beiden Seiten. Wo sind mehr {things}?', 'Auf beiden Seiten sind {things}. Auf welcher Seite sind es mehr?'],
+  },
+  'N1-fewer:recognize': {
+    little: ['Wo sind weniger {things}?', 'Auf welcher Seite sind weniger {things}?'],
+    middle: ['Wo sind weniger {things}, hier oder dort?', 'Schau mal: Wo sind weniger {things}?'],
+    big: ['Hier sind {things} und dort auch. Wo sind weniger?', 'Schau dir beide Seiten an. Wo sind weniger {things}?'],
+    school: ['Vergleich die beiden Seiten. Wo sind weniger {things}?', 'Auf beiden Seiten sind {things}. Auf welcher Seite sind es weniger?'],
+  },
+  'N1-more:predict': {
+    little: ['Gleich verteilen sie sich. Wo sind dann mehr?', 'Gleich landen sie. Wo sind dann mehr?'],
+    middle: ['Gleich verteilen sich die {things}. Wo werden mehr sein?', 'Gleich landen die {things}. Wo werden dann mehr sein?'],
+    big: ['Gleich verteilen sich die {things}. Was meinst du, wo werden mehr sein?', 'Schau dir die {things} an. Wo werden nachher mehr sein?'],
+    school: ['Gleich verteilen sich die {things} auf beide Seiten. Wo werden mehr sein?', 'Bevor die {things} landen: Auf welcher Seite werden mehr sein?'],
+  },
+  'N1-fewer:predict': {
+    little: ['Gleich verteilen sie sich. Wo sind dann weniger?', 'Gleich landen sie. Wo sind dann weniger?'],
+    middle: ['Gleich verteilen sich die {things}. Wo werden weniger sein?', 'Gleich landen die {things}. Wo werden dann weniger sein?'],
+    big: ['Gleich verteilen sich die {things}. Was meinst du, wo werden weniger sein?', 'Schau dir die {things} an. Wo werden nachher weniger sein?'],
+    school: ['Gleich verteilen sich die {things} auf beide Seiten. Wo werden weniger sein?', 'Bevor die {things} landen: Auf welcher Seite werden weniger sein?'],
+  },
+  // N2 small amounts at a glance
+  'N2:recognize': {
+    little: ['Schau genau! Welche sind genauso viele?', 'Schnell geschaut! Welche sind genauso viele?'],
+    middle: ['Schau genau hin! Wo sind genauso viele?', 'Gleich ist es wieder weg. Wo sind genauso viele?'],
+    big: ['Schau ganz genau, es geht schnell! Wo sind genauso viele?', 'Das war nur kurz zu sehen. Wo sind genauso viele?'],
+    school: ['Die {things} sind nur einen Augenblick zu sehen. Wo sind genauso viele?', 'Merk dir das Bild, es verschwindet gleich. Wo sind genauso viele?'],
+  },
+  // N3 number word sequence
+  'N3:do': {
+    little: ['Wir zählen. Bei jeder Zahl eins.', 'Zähl mit! Bei jeder Zahl eins.'],
+    middle: ['Wir zählen die {things} zusammen. Bei jeder Zahl eins.', 'Zähl die {things} mit mir. Bei jeder Zahl eins.'],
+    big: ['Wir zählen die {things} gemeinsam, bei jeder Zahl eins.', 'Ich sage die Zahlen, und du zählst mit: bei jeder Zahl eins.'],
+    school: ['Wir zählen die {things} gemeinsam. Bei jeder Zahl genau eins.', 'Ich sage die Zahlen, und du zählst mit, bei jeder Zahl genau eins.'],
+  },
+  // N4 one-to-one counting
+  'N4:do': {
+    little: ['Zähl sie, jedes nur einmal.', 'Zähl alle, jedes einmal.'],
+    middle: ['Zähl die {things}, jedes nur einmal. Ich zähle mit.', 'Zähl die {things} mit mir, jedes einmal.'],
+    big: ['Zähl die {things}, jedes nur einmal, und ich zähle mit.', 'Du zählst die {things}, jedes nur einmal. Ich zähle dabei mit.'],
+    school: ['Zähl die {things} der Reihe nach, jedes genau einmal. Ich zähle mit.', 'Zähl alle {things}, jedes genau einmal. Ich zähle dabei mit.'],
+  },
+  // N5 give an amount
+  'N5:apply': {
+    little: ['{n} Freunde kommen. Leg für jeden eins hin.', 'Gleich kommen {n} Freunde. Jeder braucht eins.'],
+    middle: ['{n} Freunde kommen gleich. Leg für jeden eins hin.', 'Gleich sind {n} Freunde da. Leg für jeden eins bereit.'],
+    big: ['Gleich kommen {n} Freunde, und jeder braucht eins. Leg sie hin.', '{n} Freunde sind gleich da. Leg für jeden eins bereit.'],
+    school: ['Gleich kommen {n} Freunde. Leg für jeden genau eins bereit.', 'Es kommen {n} Freunde, und jeder bekommt eins. Leg für alle genau eins hin.'],
+  },
+  'N5:check': {
+    little: ['{who} gibt {figure.dat} {n} {things}. Stimmt das?', '{who} sagt: {n} {things}. Stimmt das?'],
+    middle: ['{who} hat {figure.dat} {n} {things} gegeben. Stimmt das?', '{who} sagt: Für {figure.acc} sind es {n} {things}. Stimmt das?'],
+    big: ['{who} hat {figure.dat} {things} gegeben und sagt: Es sind {n}. Stimmt das?', '{who} meint, für {figure.acc} sind es jetzt {n} {things}. Stimmt das?'],
+    school: ['{who} hat {figure.dat} {things} hingelegt und sagt: Genau {n}. Stimmt das?', '{who} behauptet, für {figure.acc} sind es genau {n} {things}. Stimmt das?'],
+  },
+  // N6 find how many
+  'N6:recognize': {
+    little: ['Wie viele {things} sind da?', 'Wie viele {things} siehst du?'],
+    middle: ['Wie viele {things} sind {place}?', 'Schau genau hin. Wie viele {things} sind {place}?'],
+    big: ['Schau mal genau hin. Wie viele {things} sind das {place}?', 'Wie viele {things} sind da {place}?'],
+    school: ['Wie viele {things} sind {place}?', 'Schau dir die {things} {place} an. Wie viele sind es?'],
+  },
+  'N6:apply': {
+    little: ['Welche Karte passt zu den {things}?', 'Welche Karte passt hier?'],
+    middle: ['Hier sind die {things}. Welche Karte passt zu ihnen?', 'Welche Karte passt zu diesen {things}?'],
+    big: ['Schau dir die {things} an. Welche Karte passt zu ihnen?', 'Hier sind {things}. Welche der Karten passt zu ihnen?'],
+    school: ['Welche Karte passt genau zu den {things} hier?', 'Hier sind {things}. Welche Karte passt genau zu ihnen?'],
+  },
+  // N7 amount stays the same
+  'N7:recognize': {
+    little: ['Jetzt sind sie weit auseinander. Mehr, weniger oder gleich viele?', 'Sie sind jetzt weit verteilt. Mehr, weniger oder gleich viele?'],
+    middle: ['Die {things} sind jetzt weit auseinander. Sind es mehr, weniger oder gleich viele?', 'Jetzt ist die Reihe lang. Sind es mehr, weniger oder gleich viele {things}?'],
+    big: ['Die Reihe ist jetzt lang. Sind es mehr, weniger oder gleich viele {things}?', 'Die {things} haben sich weit verteilt. Sind es jetzt mehr, weniger oder gleich viele?'],
+    school: ['Die {things} sind jetzt weit auseinander. Sind es dadurch mehr, weniger oder gleich viele?', 'Die {things} sind jetzt anders verteilt. Sind es mehr, weniger oder gleich viele wie vorher?'],
+  },
+  'N7:predict': {
+    little: ['Gleich ganz eng. Wie viele sind es dann?', 'Gleich sind sie ganz nah beisammen. Wie viele dann?'],
+    middle: ['Gleich sind die {things} ganz nah beisammen. Wie viele sind es dann?', 'Gleich sind die {things} ganz eng zusammen. Wie viele sind es dann?'],
+    big: ['Gleich rücken die {things} ganz eng zusammen. Wie viele sind es dann?', 'Was meinst du? Wenn die {things} eng beisammen sind, wie viele sind es?'],
+    school: ['Die {things} rücken gleich ganz eng aneinander. Wie viele sind es danach?', 'Stell dir vor, die {things} sind ganz eng beisammen. Wie viele sind es dann?'],
+  },
+  // N8 compare amounts exactly
+  'N8-same:apply': {
+    little: ['Jeder will ein Stück. Reicht das?', 'Ein Stück für jeden. Reicht das?'],
+    middle: ['Jeder will ein Stück. Reichen die Stücke?', 'Für jeden ein Stück. Reichen die Stücke?'],
+    big: ['Jeder bekommt ein Stück. Reichen die Stücke für alle?', 'Hier sind {things} und Stücke. Reicht es, wenn jeder eins bekommt?'],
+    school: ['Jeder möchte genau ein Stück. Reichen die Stücke für alle?', 'Für jeden soll ein Stück da sein. Reichen die Stücke?'],
+  },
+  // N11 ordinal numbers
+  'N11:recognize': {
+    little: ['Wer ist der Erste?', 'Wer schwimmt als Erster?'],
+    middle: ['Wer ist der Erste in der Reihe?', 'Schau dir die Reihe an. Wer ist der Erste?'],
+    big: ['Schau dir die Reihe an. Wer schwimmt als Erster?', 'Alle schwimmen hintereinander. Wer ist der Erste?'],
+    school: ['Alle schwimmen in einer Reihe. Wer ist der Erste?', 'Schau genau, wo die Reihe anfängt. Wer ist der Erste?'],
+  },
+  // N12 share fairly
+  'N12:apply': {
+    little: ['Zwei wollen gerecht teilen. Welcher Haufen?', 'Welchen Haufen können zwei gerecht teilen?'],
+    middle: ['Zwei Freunde wollen gerecht teilen. Welchen Haufen können sie teilen?', 'Welchen Haufen können zwei Freunde gerecht teilen?'],
+    big: ['Zwei Freunde möchten gerecht teilen. Welcher Haufen geht gerecht auf?', 'Welchen Haufen können sich zwei Freunde gerecht teilen?'],
+    school: ['Zwei Freunde wollen gerecht teilen. Bei welchem Haufen geht das genau auf?', 'Welchen Haufen können sich zwei Freunde gerecht teilen, ohne Rest?'],
+  },
+  // N14 split into parts
+  'N14:apply': {
+    little: ['{n} {things}, zwei Plätze. Wie geht das?', 'Verteil {n} {things} auf zwei Plätze.'],
+    middle: ['{n} {things} und zwei Plätze. Wie können sie sich verteilen?', 'Verteil {n} {things} auf zwei Plätze. Geht es noch anders?'],
+    big: ['{n} {things} sind an zwei Plätzen. Wie können sie sich verteilen?', 'Verteil {n} {things} auf zwei Plätze. Zeig noch eine andere Art.'],
+    school: ['{n} {things} verteilen sich auf zwei Plätze. Welche Möglichkeiten gibt es?', 'Verteil {n} {things} auf zwei Plätze und zeig danach eine andere Art.'],
+  },
+  // N15 missing part
+  'N15:predict': {
+    little: ['Es sind {n}. Du siehst {m}. Wie viele sind versteckt?', 'Es sind {n}, hier {m}. Wie viele sind versteckt?'],
+    middle: ['Es sind {n} {things}. Du siehst {m}. Wie viele sind versteckt?', 'Insgesamt sind es {n} {things}. {m} siehst du. Wie viele sind versteckt?'],
+    big: ['Es sind {n} {things}, aber du siehst nur {m}. Wie viele sind versteckt?', 'Insgesamt sind es {n}. Du siehst {m}. Wie viele sind versteckt?'],
+    school: ['Insgesamt sind es {n} {things}, sichtbar sind {m}. Wie viele sind versteckt?', 'Es sind {n} {things}, und {m} siehst du. Wie viele sind versteckt?'],
+  },
+  'N15:apply': {
+    little: ['{n} Plätze, {m} besetzt. Wie viele kommen noch?', '{m} sind schon da. Wie viele kommen noch?'],
+    middle: ['Es gibt {n} Plätze, {m} sind besetzt. Wie viele kommen noch?', '{n} Plätze sind bereit. {m} sind besetzt. Wie viele kommen noch?'],
+    big: ['Für {n} ist Platz, {m} sind schon da. Wie viele kommen noch?', 'Es sind {n} Plätze bereit, und {m} sind besetzt. Wie viele kommen noch?'],
+    school: ['Es ist Platz für {n}, und {m} sind schon da. Wie viele kommen noch?', 'Es gibt {n} Plätze, und {m} sind besetzt. Wie viele kommen noch?'],
+  },
+  'N15:check': {
+    little: ['{who} sagt: {k} sind versteckt. Stimmt das?', '{who} meint: {k} sind versteckt. Stimmt das?'],
+    middle: ['{who} sagt: Dort sind {k} versteckt. Stimmt das?', '{who} meint: {k} sind versteckt. Stimmt das?'],
+    big: ['{who} schaut genau und sagt: {k} sind versteckt. Stimmt das?', '{who} ist sich sicher: Dort sind {k} versteckt. Stimmt das?'],
+    school: ['{who} behauptet: Genau {k} sind versteckt. Stimmt das?', '{who} überlegt und sagt: {k} sind versteckt. Stimmt das?'],
+  },
+  // N16 add to
+  'N16:predict': {
+    little: ['{m} sind versteckt. {k} kommen dazu. Wie viele?', 'Da drin sind {m}. {k} dazu. Wie viele?'],
+    middle: ['{m} sind {hideout} versteckt. {k} kommen dazu. Wie viele sind es jetzt?', 'Versteckt sind {m}. {k} kommen dazu. Wie viele sind es jetzt?'],
+    big: ['{m} sind {hideout}, und {k} kommen dazu. Wie viele sind es jetzt?', 'Du siehst sie gerade kaum: {m} und {k} dazu. Wie viele sind es jetzt?'],
+    school: ['{m} sind {hideout}. {k} kommen noch dazu. Wie viele sind es jetzt dort?', 'Ohne nachzuschauen: {m} {things} und {k} dazu. Wie viele sind es jetzt?'],
+  },
+  'N16:check': {
+    little: ['{m} und {k} dazu. {who} sagt: {n}. Stimmt das?', '{k} kommen dazu. {who} sagt: {n}. Stimmt das?'],
+    middle: ['{m} und {k} dazu. {who} sagt: {n}. Stimmt das?', '{who} rechnet: {m} und {k} dazu sind {n}. Stimmt das?'],
+    big: ['Es waren {m}, und {k} kamen dazu. {who} sagt: {n}. Stimmt das?', '{who} rechnet laut: {m} und {k} dazu sind {n}. Stimmt das?'],
+    school: ['Zu {m} {things} kommen {k} dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} behauptet: {m} und {k} dazu ergeben {n}. Stimmt das?'],
+  },
+  'N16:apply': {
+    little: ['{m} sind da. {k} kommen dazu. Wie viele jetzt?', '{m} und {k} dazu. Wie viele jetzt?'],
+    middle: ['{m} {things} sind da, und {k} kommen dazu. Wie viele sind es jetzt?', 'Auf dem Wasser sind {m} {things}. {k} kommen dazu. Wie viele sind es jetzt?'],
+    big: ['Es sind {m} {things}, dann kommen {k} dazu. Wie viele sind es jetzt?', 'Es sind schon {m} {things} da, und {k} kommen dazu. Wie viele sind es jetzt?'],
+    school: ['Es sind {m} {things}. Dann kommen {k} dazu. Wie viele sind es jetzt?', 'Zu den {m} {things} kommen {k} dazu. Wie viele sind es jetzt?'],
+  },
+  // N17 take away
+  'N17:check': {
+    little: ['{n} und {k} weg. {who} sagt: {m} übrig. Stimmt das?', '{who} sagt: {m} übrig, {k} weg. Stimmt das?'],
+    middle: ['{n} und {k} weg. {who} sagt: {m} übrig. Stimmt das?', '{who} rechnet: {n} und {k} weg, {m} übrig. Stimmt das?'],
+    big: ['Es waren {n}, und {k} sind weg. {who} sagt: {m} sind übrig. Stimmt das?', '{who} rechnet laut: {n} und {k} weg, dann {m} übrig. Stimmt das?'],
+    school: ['Von {n} {things} gehen {k} weg. {who} sagt: {m} sind übrig. Stimmt das?', '{who} behauptet: {n} und {k} weg, dann sind {m} übrig. Stimmt das?'],
+  },
+  'N17:apply': {
+    little: ['{n} {things}, {k} fliegen weg. Wie viele übrig?', '{k} fliegen weg. Wie viele sind übrig?'],
+    middle: ['{n} {things} sind da, und {k} fliegen weg. Wie viele sind übrig?', 'Es sind {n} {things}. {k} fliegen weg. Wie viele sind übrig?'],
+    big: ['Es sind {n} {things}, dann fliegen {k} weg. Wie viele sind übrig?', '{n} {things} sind da, und {k} davon fliegen weg. Wie viele sind übrig?'],
+    school: ['Es sind {n} {things}. Dann fliegen {k} weg. Wie viele sind übrig?', 'Von den {n} {things} fliegen {k} weg. Wie viele sind übrig?'],
+  },
+  // N19 difference
+  'N19:apply': {
+    little: ['{n} {things}, {m} Stücke. Wie viele fehlen?', 'Zu wenig Stücke. Wie viele fehlen?'],
+    middle: ['{n} {things}, aber nur {m} Stücke. Wie viele Stücke fehlen?', 'Es sind {n} {things} und {m} Stücke. Wie viele fehlen?'],
+    big: ['Es sind {n} {things} da, und es gibt {m} Stücke. Wie viele Stücke fehlen?', 'Für {n} {things} gibt es nur {m} Stücke. Wie viele fehlen?'],
+    school: ['{n} {things} warten, aber es sind nur {m} Stücke da. Wie viele fehlen?', 'Für {n} {things} liegen {m} Stücke bereit. Wie viele Stücke fehlen?'],
+  },
+  // N21 count to 20
+  'N21:do': {
+    little: ['Zähl sie, jedes nur einmal.', 'Zähl alle, jedes einmal.'],
+    middle: ['Zähl die {things}, jedes nur einmal. Ich zähle mit.', 'Zähl die {things} mit mir, jedes einmal.'],
+    big: ['Das sind viele. Zähl die {things}, jedes einmal, ich zähle mit.', 'Du zählst die {things}, jedes nur einmal. Ich zähle dabei mit.'],
+    school: ['Das sind viele {things}. Zähl jedes genau einmal, ich zähle mit.', 'Zähl die {things} der Reihe nach, jedes genau einmal. Ich zähle mit.'],
+  },
+  // N22 estimate roughly
+  'N22:recognize': {
+    little: ['Wie viele {things} sind das ungefähr?', 'Ungefähr wie viele {things}?'],
+    middle: ['Wie viele {things} sind das ungefähr? Fünf, zehn oder zwanzig?', 'Nur schauen, ohne zählen: Wie viele sind das ungefähr?'],
+    big: ['Ohne zu zählen: Wie viele {things} sind das ungefähr?', 'Schau nur kurz hin. Wie viele {things} sind das ungefähr?'],
+    school: ['Schätz einmal, ohne zu zählen. Wie viele {things} sind das ungefähr?', 'Ohne zu zählen: Wie viele {things} sind das wohl ungefähr?'],
+  },
+  'N22:predict': {
+    little: ['Noch mal so viele. Wie viele ungefähr?', 'Gleich noch mal so viele. Wie viele ungefähr?'],
+    middle: ['Gleich kommen noch einmal so viele. Wie viele sind es dann ungefähr?', 'Noch einmal so viele kommen. Wie viele sind es dann ungefähr?'],
+    big: ['Gleich kommen noch einmal so viele {things}. Wie viele sind es dann ungefähr?', 'Noch einmal so viele {things} kommen. Wie viele sind es dann ungefähr?'],
+    school: ['Gleich landen noch einmal so viele {things}. Wie viele sind es dann ungefähr?', 'Stell dir vor, es kommen noch einmal so viele {things}. Wie viele sind es dann ungefähr?'],
+  },
+  'N22:check': {
+    little: ['{who} sagt: ungefähr {n}. Stimmt das?', '{who} meint: so {n}. Stimmt das?'],
+    middle: ['{who} sagt: Das sind ungefähr {n}. Stimmt das?', '{who} schaut kurz hin: ungefähr {n}. Stimmt das?'],
+    big: ['{who} schaut nur kurz hin und sagt: ungefähr {n}. Stimmt das?', '{who} schätzt, ohne zu zählen: ungefähr {n}. Stimmt das?'],
+    school: ['{who} schätzt, ohne zu zählen, und sagt: ungefähr {n}. Stimmt das?', '{who} behauptet: Das sind ungefähr {n} {things}. Stimmt das?'],
+  },
+};

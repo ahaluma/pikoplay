@@ -17,6 +17,12 @@ import anchors from './anchors.js';
 import phrasingsByType from './phrasings.js';
 import terms, { termsIn } from './terms.js';
 import { BY_PERSPECTIVE, CHARACTERS } from './figures.js';
+import phrasingsDe from '../lang/de/phrasings.js';
+import termsDe from '../lang/de/terms.js';
+
+// Phrasings and terms in the other languages (docs/languages.md). Same keys as the English ones; the
+// sentences are written in the language, not translated word for word.
+export const TRANSLATIONS = { de: { phrasings: phrasingsDe, terms: termsDe } };
 
 export const EVENT_KINDS = ['action', 'question', 'answer'];
 const TYPES = ['concept', 'routine', 'glance'];
@@ -67,12 +73,14 @@ export function buildModel(data) {
   return m;
 }
 
-// How a question sounds for an age group: the list of equally hard phrasings. A missing group uses its
+// How a question sounds for an age group, in a language: the list of equally hard phrasings. A missing group uses its
 // fallback (little → middle, big → middle, school → big → middle).
-export function phrasingsFor(question, group = 'middle') {
+export function phrasingsFor(question, group = 'middle', code = 'en') {
+  const table = code === 'en' ? question.phrasings : TRANSLATIONS[code]?.phrasings[question.type];
+  if (!table) throw new Error(`No phrasings in ${code} for ${question.type}`);
   const fallback = Object.fromEntries(AGE_GROUPS.map((g) => [g.id, g.fallback]));
-  for (let g = group; g; g = fallback[g]) if (question.phrasings[g]?.length) return question.phrasings[g];
-  return question.phrasings.middle ?? [];
+  for (let g = group; g; g = fallback[g]) if (table[g]?.length) return table[g];
+  return table.middle ?? [];
 }
 
 // All skills a skill requires, over any number of steps.
@@ -85,7 +93,32 @@ export function allRequired(m, id, seen = new Set()) {
 // A question may consist of a lead-in, the request and "Is that right?", hence one sentence more than talk.
 export const LIMITS = { little: { words: 6, sentences: 3 }, middle: { words: 10, sentences: 3 }, big: { words: 12, sentences: 4 }, school: { words: 14, sentences: 4 } };
 export const PLACEHOLDERS = ['things', 'figure', 'who', 'n', 'm', 'k', 'place', 'hideout'];
-export function checkSentence(sentence, group) {
+// A placeholder may name a case where the language has cases: {figure.dat}, {who.acc} (src/play/visit.js, fill).
+export const CASES = ['nom', 'acc', 'dat'];
+const placeholderBase = (p) => {
+  const [base, c] = p.slice(1, -1).split('.');
+  return PLACEHOLDERS.includes(base) && (c === undefined || CASES.includes(c)) ? base : null;
+};
+export const placeholdersIn = (sentence) => [...new Set((sentence.match(/\{[^}]*\}/g) ?? []).map((p) => p.slice(1, -1).split('.')[0]))];
+
+// What a sentence must not do, per language. German: no "oder?" at the end, no "Ist das nicht …?", no
+// sounds the speech engine spells or that judge, no words on how to operate the game.
+const RULES = {
+  en: {
+    tag: /, (right|okay|isn't it)\?$/i,
+    negative: (t) => /^(Aren't|Isn't|Don't|Doesn't|Can't|Haven't|Hasn't)\b/.test(t) || /\b(Are|Is|Do|Does|Can|Has|Have) [^?]*\bnot\b[^?]*\?/.test(t),
+    verdict: /\b(Oh|Aha|Hm+|Yay|Wow|Great|Super|Well done|Good job|Correct|Wrong)\b/,
+    operate: /\b(tap|taps|tapping|drag|click|press|touch|swipe|button)\b/i,
+  },
+  de: {
+    tag: /, (oder|ne|gell|nicht wahr)\?$/i,
+    negative: (t) => /(^|[.:!] )(Ist|Sind|Hat|Haben|Kann|Können|Gibt|Stimmt|Reicht|Reichen)\b[^?]*\bnicht\b[^?]*\?/.test(t),
+    verdict: /\b(Oh|Oha|Aha|Ah|Hm+|Mhm|Juhu|Hurra|Wow|Super|Toll|Prima|Klasse|Gut gemacht|Richtig|Falsch|Ups|Hoppla)\b/,
+    operate: /\b(tipp\w*|antipp\w*|drück\w*|klick\w*|wisch\w*|zieh\w*|Knopf|Taste|berühr\w*)\b/i,
+  },
+};
+
+export function checkSentence(sentence, group, code = 'en') {
   const errors = [];
   const g = LIMITS[group];
   const sentences = sentence.split(/(?<=[.!?])\s+/).filter(Boolean);
@@ -94,13 +127,15 @@ export function checkSentence(sentence, group) {
     const n = t.split(/\s+/).filter((w) => /[\p{L}\d{]/u.test(w)).length;
     if (g && n > g.words) errors.push(`${n} words in one sentence (at most ${g.words}).`);
   }
-  for (const p of sentence.match(/\{[^}]*\}/g) ?? []) if (!PLACEHOLDERS.includes(p.slice(1, -1))) errors.push(`unknown placeholder ${p}.`);
-  if (/, (right|okay|isn't it)\?$/i.test(sentence)) errors.push('question tag at the end.');
-  if (/^(Aren't|Isn't|Don't|Doesn't|Can't|Haven't|Hasn't)\b/.test(sentence) || /\b(Are|Is|Do|Does|Can|Has|Have) [^?]*\bnot\b[^?]*\?/.test(sentence)) errors.push('negative question.');
-  if (/\b(Oh|Aha|Hm+|Yay|Wow|Great|Super|Well done|Good job|Correct|Wrong)\b/.test(sentence)) errors.push('interjection or verdict.');
-  if (/["“”]/.test(sentence)) errors.push('quotation marks.');
+  const r = RULES[code];
+  if (!r) return [`no sentence rules for ${code}.`];
+  for (const p of sentence.match(/\{[^}]*\}/g) ?? []) if (!placeholderBase(p)) errors.push(`unknown placeholder ${p}.`);
+  if (r.tag.test(sentence)) errors.push('question tag at the end.');
+  if (r.negative(sentence)) errors.push('negative question.');
+  if (r.verdict.test(sentence)) errors.push('interjection or verdict.');
+  if (/["“”„]/.test(sentence)) errors.push('quotation marks.');
   // Handling is shown by gaze, a pointing hand and a glow, never said (docs/concept.md).
-  if (/\b(tap|taps|tapping|drag|click|press|touch|swipe|button)\b/i.test(sentence)) errors.push('says how to operate the game.');
+  if (r.operate.test(sentence)) errors.push('says how to operate the game.');
   return errors;
 }
 
@@ -167,6 +202,31 @@ export function validateModel(m) {
         const found = termsIn(m.terms, sentence).join(', ');
         if (found !== q.terms.join(', ')) errors.push(`Phrasing ${t} (${g}): terms [${found}] instead of [${q.terms.join(', ')}] "${sentence}"`);
         if (q.perspective === 'check' && !sentence.includes('{who}')) errors.push(`Phrasing ${t} (${g}): a check question names {who}, who claims. "${sentence}"`);
+      }
+    }
+  }
+
+  // Phrasings in the other languages: every type that has English phrasings has them in every group the
+  // English has, at least two; same terms as the question; the language's sentence rules; and only
+  // placeholders the English phrasings of the type use, since those are the values a station provides.
+  for (const [code, tr] of Object.entries(TRANSLATIONS)) {
+    for (const t of Object.keys(tr.phrasings)) if (!m.phrasingsByType[t]) errors.push(`Phrasings ${code} ${t}: no English phrasings for this type.`);
+    for (const [t, per] of Object.entries(m.phrasingsByType)) {
+      const q = m.questions.find((x) => x.type === t);
+      if (!q) continue;
+      const own = tr.phrasings[t];
+      if (!own) { errors.push(`Phrasings ${code} ${t}: missing.`); continue; }
+      const allowed = new Set(Object.values(per).flat().flatMap(placeholdersIn));
+      for (const g of Object.keys(per)) if ((own[g]?.length ?? 0) < 2) errors.push(`Phrasings ${code} ${t} (${g}): at least two.`);
+      for (const [g, list] of Object.entries(own)) {
+        if (!groups.includes(g)) { errors.push(`Phrasings ${code} ${t}: unknown age group ${g}.`); continue; }
+        for (const sentence of list) {
+          for (const e of checkSentence(sentence, g, code)) errors.push(`Phrasing ${code} ${t} (${g}): ${e} "${sentence}"`);
+          const found = termsIn(tr.terms, sentence).join(', ');
+          if (found !== q.terms.join(', ')) errors.push(`Phrasing ${code} ${t} (${g}): terms [${found}] instead of [${q.terms.join(', ')}] "${sentence}"`);
+          for (const p of placeholdersIn(sentence)) if (!allowed.has(p)) errors.push(`Phrasing ${code} ${t} (${g}): {${p}} is not given by the stations. "${sentence}"`);
+          if (q.perspective === 'check' && !sentence.includes('{who}')) errors.push(`Phrasing ${code} ${t} (${g}): a check question names {who}, who claims. "${sentence}"`);
+        }
       }
     }
   }
