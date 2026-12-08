@@ -28,10 +28,13 @@ export const said = (talk, who, units = 1) => ({ ...talk, [who]: (talk[who] ?? 0
 // A question that is not the child's goes to the group: anybody present may ask it, the player's character
 // too, and somebody else answers. Returns { asks, answers }.
 export function groupQuestion(present, talk = {}, random = Math.random) {
-  const asks = pickSpeaker(GROUP_ASKS.filter((c) => present.includes(c)), talk, random);
   // The player's character never answers for the child in a group question: the answer is not the child's.
-  const answers = pickSpeaker(present.filter((c) => c !== asks && c !== 'player'), talk, random)
-    ?? pickSpeaker(present.filter((c) => c !== asks), talk, random);
+  // So somebody asks who leaves an answerer other than the player (with two present, the player asks).
+  const answerers = (asks) => present.filter((c) => c !== asks && c !== 'player');
+  const askers = GROUP_ASKS.filter((c) => present.includes(c));
+  const fitting = askers.filter((c) => answerers(c).length);
+  const asks = pickSpeaker(fitting.length ? fitting : askers, talk, random);
+  const answers = pickSpeaker(answerers(asks), talk, random) ?? pickSpeaker(present.filter((c) => c !== asks), talk, random);
   return { asks, answers };
 }
 

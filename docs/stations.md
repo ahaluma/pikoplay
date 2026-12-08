@@ -1,0 +1,57 @@
+# Stations: how a visit is played
+
+A visit puts three things together:
+
+1. **The plan** from the controller (`src/core/controller.js`): activity, setup (how many ducks, how much bread, a guest or not), the questions the child should get, and the limit.
+2. **The state model** of the activity (`content/model/states/`): which events can come in which order. The visit walks one path through it.
+3. **The station script** (`src/stations/<station>/<activity>.js`): how each event looks and sounds.
+
+`src/play/visit.js` runs it. At each event it asks the script to show the situation, asks the controller which question (if any) goes to the child, and otherwise hands a fitting question to the group. Who asks, who claims and who shows comes from the rotating cast (`src/core/cast.js`): nobody leads, Piko is one friend among others, and the player's character asks group questions too. It never answers one: that would be answering for the child.
+
+## The script of an activity
+
+```js
+export default {
+  activity: 'feed-ducks',
+  things: 'ducks',                       // fills {things}
+  singular: { ducks: 'duck' },           // "1 duck", not "1 ducks"
+  unstaged: { 'N15:apply': 'why not' },  // question types the activity lists but the script cannot stage
+  begin(ctx), end(ctx),                  // arriving and leaving
+  events: {
+    'feed-ducks.how-many': {
+      show(ctx),                         // the situation appears; returns the facts (all chance is drawn here)
+      prepare(ctx, type),                // optional: after the question is chosen, before it is asked
+      questions: { 'N6:recognize': (ctx) => spec | null },   // null: does not fit this situation
+      reveal(ctx, result),               // afterwards somebody shows how it is; never judges
+      next(ctx, options),                // optional: which way the state model goes on
+    },
+  },
+};
+```
+
+A question spec says what the child does and what fits:
+
+| Field | Meaning |
+| --- | --- |
+| `vars` | values for the phrasing's placeholders: `n`, `m`, `k`, `place`, `hideout`, `figure` |
+| `answer` | `{ kind, ... }`: `number` (three cards, `dots` for dot pictures), `words`, `yesno` (thumbs), `side` (tap a bay), `pick` (tap a thing), `tapEach` (tap each once, the asker counts along), `putOut` (tap the supply, then done), `split` (move things between two areas, then done) |
+| `correct` or `check(value)` | what fits |
+| `say(value)` | how a friend says the answer when the question goes to the group |
+| `who` | the role who did what the question is about (who put out the bread) |
+| `before()` | what happens between the question and the answer (ducks dive, fly away) |
+
+The tests (`test/visit.test.mjs`) play many visits with a fake stage and check that every event has a scene, every question type is staged or explained, the limit holds, answers are recorded, and the talk is shared fairly.
+
+## The stage
+
+Scripts draw in their own frame of 1600 × 900 script units and only use the methods in `STAGE_API` (`src/stage/script-stage.js`); `test/helpers/fake-stage.mjs` has exactly the same ones. `ScriptStage` maps that narrow API onto the real stage (`src/stage/stage.js`, see [the stage](stage.md)): it converts script units to the stage grid with the station's `toStage` and one uniform scale, and turns each `answer` spec into the stage's inputs (cards, words, thumbs, taps). Each station's `scene.js` holds its places in script units and its `toStage`.
+
+## Playing a station
+
+`src/stations/<station>/index.js` exports `play({ root, child, model, plan, speed, mute })`. It builds the stage in `root`, picks a guest, plays the visit from the controller's `plan`, and resolves to `{ state }`, the child's new state. The caller remembers the visit and saves it. The frame does this (`src/frame/game.js`, [the frame](frame.md)); a new station is registered in `src/stations/index.js`.
+
+## Built so far
+
+| Station | Activity | Events staged |
+| --- | --- | --- |
+| Pond | Feeding the ducks | all 13: how many, bread (with the missing pieces), dive, land, reeds, bays, more, split, ducklings, apart, flock, estimate |

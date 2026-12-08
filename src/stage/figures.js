@@ -1,4 +1,5 @@
-// The drawings of the characters (content/characters.js) as SVG text, taken over from Eulentour. Each has the
+// The drawings of the characters (content/characters.js) as SVG text, taken over from Eulentour; kangaroo,
+// penguin and unicorn are new. Each has the
 // parts breathe, head, lid and mouth; Piko also has wings. The origin is the ground under the character.
 // This file does not touch the DOM: it only returns SVG as text.
 import { CHARACTERS } from '../../content/characters.js';
@@ -116,6 +117,38 @@ DRAWING.smiley = () => `<g class="breathe"><path d="M-18 -42 L-21 -10 M18 -42 L2
     <path d="M-27 -83 Q0 -79 27 -83 L25 -77 Q0 -74 -25 -77Z" fill="#fff"/><ellipse cx="0" cy="-63" rx="12" ry="5" fill="#f08a8a"/></g></g></g>`;
 
 
+// Kangaroo: tall, with big feet, a long tail and a pouch.
+DRAWING.kangaroo = () => `<g class="breathe"><path d="M34 -24 Q120 -10 150 -2 Q118 -36 44 -60Z" fill="#b7763f"/>
+    <ellipse cx="-30" cy="-6" rx="38" ry="10" fill="#9a5f30"/><ellipse cx="30" cy="-6" rx="38" ry="10" fill="#9a5f30"/>
+    <ellipse cx="0" cy="-76" rx="54" ry="76" fill="#c98b55"/><ellipse cx="0" cy="-62" rx="32" ry="54" fill="#efd3b0"/>
+    <path d="M-24 -54 Q0 -34 24 -54 Q22 -20 0 -18 Q-22 -20 -24 -54Z" fill="#dcb88e" stroke="#b7763f" stroke-width="3"/>
+    <ellipse cx="-36" cy="-112" rx="9" ry="20" transform="rotate(25 -36 -112)" fill="#b7763f"/><ellipse cx="36" cy="-112" rx="9" ry="20" transform="rotate(-25 36 -112)" fill="#b7763f"/>
+    <g class="head"><ellipse cx="-22" cy="-212" rx="11" ry="30" transform="rotate(-14 -22 -212)" fill="#c98b55"/><ellipse cx="22" cy="-212" rx="11" ry="30" transform="rotate(14 22 -212)" fill="#c98b55"/>
+    <ellipse cx="-22" cy="-210" rx="5" ry="20" transform="rotate(-14 -22 -210)" fill="${PINK}"/><ellipse cx="22" cy="-210" rx="5" ry="20" transform="rotate(14 22 -210)" fill="${PINK}"/>
+    <ellipse cx="0" cy="-170" rx="38" ry="36" fill="#c98b55"/><ellipse cx="0" cy="-150" rx="22" ry="16" fill="#efd3b0"/>${eyes(15, -178)}${lids(15, -178, 14, '#c98b55')}
+    <ellipse cx="0" cy="-158" rx="6" ry="4" fill="#3b2416"/><path class="mouth" d="M-8 -146 Q0 -138 8 -146" fill="none" stroke="#3b2416" stroke-width="3" stroke-linecap="round"/>${cheeks(26, -156)}</g></g>`;
+// Penguin: a black oval with a white belly, orange feet and beak, small flippers.
+DRAWING.penguin = () => `<g class="breathe"><ellipse cx="-20" cy="-4" rx="18" ry="8" fill="#f2a23a"/><ellipse cx="20" cy="-4" rx="18" ry="8" fill="#f2a23a"/>
+    <path d="M-50 -90 Q-78 -60 -70 -30 Q-54 -54 -46 -70Z M50 -90 Q78 -60 70 -30 Q54 -54 46 -70Z" fill="#1f2933"/>
+    <ellipse cx="0" cy="-62" rx="52" ry="62" fill="#1f2933"/><ellipse cx="0" cy="-52" rx="36" ry="48" fill="#fbfbf7"/>
+    <g class="head"><circle cx="0" cy="-122" r="40" fill="#1f2933"/><ellipse cx="0" cy="-114" rx="28" ry="24" fill="#fbfbf7"/>
+    ${eyes(12, -124, 5)}${lids(12, -124, 12, '#fbfbf7')}<path class="mouth" d="M-10 -110 L10 -110 L0 -98Z" fill="#f2a23a"/>${cheeks(22, -108)}</g></g>`;
+// Unicorn: white with a golden horn and a colourful mane.
+DRAWING.unicorn = () => `<g class="breathe"><path d="M38 -30 Q96 -20 98 -70 Q104 -100 86 -110 Q88 -60 42 -54Z" fill="#c58be0"/>
+    <ellipse cx="-24" cy="-6" rx="18" ry="9" fill="#9a8fb0"/><ellipse cx="24" cy="-6" rx="18" ry="9" fill="#9a8fb0"/>
+    <ellipse cx="0" cy="-62" rx="50" ry="62" fill="#fbf7ff"/><ellipse cx="0" cy="-54" rx="28" ry="40" fill="#f1e6fb"/>
+    <ellipse cx="-44" cy="-70" rx="11" ry="22" transform="rotate(18 -44 -70)" fill="#efe6f7"/><ellipse cx="44" cy="-70" rx="11" ry="22" transform="rotate(-18 44 -70)" fill="#efe6f7"/>
+    <g class="head"><path d="M-12 -186 L0 -246 L12 -186Z" fill="#ffd23f" stroke="#e0a81c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-8 -200 L8 -206 M-6 -216 L6 -222 M-4 -232 L4 -236" stroke="#e0a81c" stroke-width="3"/>
+    <path d="M-36 -176 L-30 -204 L-14 -182Z M36 -176 L30 -204 L14 -182Z" fill="#fbf7ff" stroke="#e5d8f2" stroke-width="2"/>
+    <ellipse cx="0" cy="-146" rx="44" ry="42" fill="#fbf7ff"/><ellipse cx="0" cy="-124" rx="26" ry="16" fill="#f6d6e6"/>
+    <path d="M34 -182 Q62 -160 54 -120 Q70 -140 66 -170 Q58 -190 34 -182Z" fill="#ff8fc7"/><path d="M40 -160 Q60 -140 50 -110" fill="none" stroke="#7cc6ff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-24 -186 Q0 -200 30 -184 Q6 -176 -24 -186Z" fill="#ff8fc7"/>
+    ${eyes(16, -152)}${lids(16, -152, 14, '#fbf7ff')}<circle cx="-7" cy="-126" r="3" fill="#b07a9a"/><circle cx="7" cy="-126" r="3" fill="#b07a9a"/>
+    <path class="mouth" d="M-10 -116 Q0 -108 10 -116" fill="none" stroke="#8a4a6a" stroke-width="3" stroke-linecap="round"/>${cheeks(30, -134)}</g></g>`;
+
+
+
 // The same characters from behind: what lies over the drawing covers face and belly. They stand like this when
 // they look the same way as the player, for example at the signpost. Then their left is the player's left.
 const feather = (x, y) => `<path d="M${x - 8} ${y} q8 8 16 0"/>`;
@@ -145,6 +178,9 @@ export const BACK = {
     <g fill="#5fae3a"><circle cx="-18" cy="-60" r="7"/><circle cx="14" cy="-70" r="6"/><circle cx="4" cy="-38" r="8"/><circle cx="-24" cy="-30" r="5"/><circle cx="26" cy="-40" r="5"/></g>`,
   mouse: () => `<ellipse cx="0" cy="-36" rx="34" ry="36" fill="#b9b4b0"/><circle cx="-27" cy="-102" r="21" fill="#b9b4b0"/><circle cx="27" cy="-102" r="21" fill="#b9b4b0"/><circle cx="0" cy="-76" r="30" fill="#b9b4b0"/>
     <path d="M0 -8 Q40 0 40 -34 Q40 -52 54 -58" fill="none" stroke="#e7a9b6" stroke-width="5" stroke-linecap="round"/>`,
+  kangaroo: () => '<path d="M34 -24 Q120 -10 150 -2 Q118 -36 44 -60Z" fill="#b7763f"/><ellipse cx="0" cy="-76" rx="54" ry="76" fill="#c98b55"/><ellipse cx="0" cy="-170" rx="38" ry="36" fill="#c98b55"/><ellipse cx="-24" cy="-214" rx="10" ry="26" fill="#b7763f"/><ellipse cx="24" cy="-214" rx="10" ry="26" fill="#b7763f"/>',
+  penguin: () => '<ellipse cx="0" cy="-62" rx="52" ry="62" fill="#1f2933"/><circle cx="0" cy="-122" r="40" fill="#1f2933"/><path d="M-50 -90 Q-78 -60 -70 -30 Q-54 -54 -46 -70Z M50 -90 Q78 -60 70 -30 Q54 -54 46 -70Z" fill="#1f2933"/>',
+  unicorn: () => '<path d="M38 -30 Q96 -20 98 -70 Q104 -100 86 -110 Q88 -60 42 -54Z" fill="#c58be0"/><ellipse cx="0" cy="-62" rx="50" ry="62" fill="#fbf7ff"/><ellipse cx="0" cy="-146" rx="44" ry="42" fill="#fbf7ff"/><path d="M-36 -176 L-30 -204 L-14 -182Z M36 -176 L30 -204 L14 -182Z" fill="#fbf7ff"/><path d="M-30 -180 Q0 -200 30 -184 Q50 -150 40 -80 Q10 -120 -30 -180Z" fill="#ff8fc7"/>',
   // From behind: the yellow head and the band of the sunglasses.
   smiley: () => `<circle cx="0" cy="-96" r="58" fill="${YELLOW}" stroke="${RIM}" stroke-width="4"/>
     <path d="M-56 -116 Q0 -104 56 -116" fill="none" stroke="${GLASSES}" stroke-width="6" stroke-linecap="round"/>`,
@@ -153,11 +189,11 @@ export const FIGURES = Object.keys(DRAWING);
 
 // Where the head sits (for the stamp), how tall the character is with ears (for bubbles) and half the width of
 // the body (for tap areas and rings), in drawing units.
-export const HEAD_Y = { piko: 168, dino: 146, hare: 128, bear: 140, hedgehog: 64, fox: 132, cat: 124, squirrel: 108, frog: 100, mouse: 80, smiley: 96 };
-export const HEAD_H = { piko: 250, dino: 232, hare: 150, bear: 175, hedgehog: 100, fox: 160, cat: 170, squirrel: 150, frog: 140, mouse: 124, smiley: 154 };
-export const HALF_WIDTH = { piko: 92, dino: 60, hare: 52, bear: 62, hedgehog: 80, fox: 60, cat: 50, squirrel: 46, frog: 66, mouse: 40, smiley: 62 };
+export const HEAD_Y = { kangaroo: 168, unicorn: 146, penguin: 118, piko: 168, dino: 146, hare: 128, bear: 140, hedgehog: 64, fox: 132, cat: 124, squirrel: 108, frog: 100, mouse: 80, smiley: 96 };
+export const HEAD_H = { kangaroo: 242, unicorn: 250, penguin: 162, piko: 250, dino: 232, hare: 150, bear: 175, hedgehog: 100, fox: 160, cat: 170, squirrel: 150, frog: 140, mouse: 124, smiley: 154 };
+export const HALF_WIDTH = { kangaroo: 56, unicorn: 52, penguin: 56, piko: 92, dino: 60, hare: 52, bear: 62, hedgehog: 80, fox: 60, cat: 50, squirrel: 46, frog: 66, mouse: 40, smiley: 62 };
 // How tall the drawing really is, with ears and spines.
-const DRAWN = { piko: 250, bear: 197, dino: 232, fox: 204, hare: 252, cat: 186, squirrel: 170, hedgehog: 156, frog: 140, mouse: 124, smiley: 154 };
+const DRAWN = { kangaroo: 242, unicorn: 246, penguin: 162, piko: 250, bear: 197, dino: 232, fox: 204, hare: 252, cat: 186, squirrel: 170, hedgehog: 156, frog: 140, mouse: 124, smiley: 154 };
 // The scale of each character, so that they stand in the order of their height (content/characters.js): the
 // bear tallest, Smiley smallest. A backdrop multiplies its own scale with this one.
 export const SCALE = Object.fromEntries(FIGURES.map((f) => [f, CHARACTERS[f].height / DRAWN[f]]));

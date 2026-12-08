@@ -126,6 +126,6 @@ Every step is its own pull request, is playable or testable, and is accepted bef
 
 Not in Version 1: questions on the way between stations, new places, activities that exist only as data in Eulentour.
 
-## Open question
+## The old game
 
-- **What happens to `eulentour-vs`?** Proposal: it stays online until PikoPlay Version 1 is done and only gets bug fixes until then.
+`eulentour-vs` stays for now (decided 8 December 2026). PikoPlay takes ideas and code from it but no data.

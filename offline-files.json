@@ -47,15 +47,20 @@
  "src/frame/report.js",
  "src/frame/screen.js",
  "src/frame/storage.js",
+ "src/play/visit.js",
  "src/preview.js",
  "src/stage/backdrops/grid.js",
  "src/stage/backdrops/pond.js",
  "src/stage/figures.js",
  "src/stage/input.js",
+ "src/stage/script-stage.js",
  "src/stage/speech.js",
  "src/stage/stage.js",
  "src/stage/things.js",
  "src/stage/tools.js",
  "src/stage/voices.js",
- "src/stations/index.js"
+ "src/stations/index.js",
+ "src/stations/pond/feed-ducks.js",
+ "src/stations/pond/index.js",
+ "src/stations/pond/scene.js"
 ]
