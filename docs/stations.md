@@ -57,6 +57,8 @@ A question spec says what the child does and what fits:
 
 **Somebody passing by.** `ctx.join(role, character)` brings a character into the scene for a while (the crossroads' visitor, on the backdrop's `visitor` seat); they talk, show and count like the other friends and are counted. `ctx.leave(role)` lets them go. `src/stations/story.js` has the helpers for story lines (lines by age group, conversations with slots, number cards) that new stations share.
 
+**Counting by hand** ([concept](concept.md#what-stays)). `ctx.count(role, ids)` is the one way to count. After the child's own answer did not fit, the child counts along: the answer kind `countAlong` (`src/stage/script-stage.js`) takes every tap anywhere as the next thing, which lights up while `role` says the number; without taps for 20 seconds `role` counts alone. "Count them" questions (N4:do, N21:do) use `countAlong` too.
+
 **Only the child is asked.** A question spec with `childOnly: true` is never asked as a group question, because "you" in it is the child (the picnic's "How many are on your plate?", "Who has more, you or the bear?").
 
 **Before a station is built** its plan is agreed: skills, every question with an English and a German example, its levels, and what is removed or new compared with Eulentour ([station plans](station-plans.md)).

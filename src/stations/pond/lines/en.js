@@ -92,7 +92,7 @@ export default {
   moveOn: [[['a', 'That was lovely.'], ['p', 'Where shall we go now?']], [['a', 'Time to go.']], [['a', "I'll come back here soon."], ['b?', 'Me too. Come on.']]],
   ducks: (n) => `${En(n, 'duck', 'ducks')}.`,
   letUsCount: 'Let us count.',
-  eachTappedOnce: (n) => `${En(n, 'duck', 'ducks')}. Each one tapped once.`,
+  eachTappedOnce: (n) => `${En(n, 'duck', 'ducks')}. We counted every one.`,
   // Bread
   pieces: (n) => `${En(n, 'piece', 'pieces')}.`,
   putOutN: (n) => `I put out ${en(n, 'piece', 'pieces')}.`,
