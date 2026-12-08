@@ -230,3 +230,76 @@ does not pour, only answers and taps a cup), juice brought in turn.
   juice is still in the bottle, so it goes back into the bottle.
 - Whoever brought the juice pours; when it was the player's character, a friend pours.
 
+
+---
+
+## Brook: mending the bridge (waiting for approval)
+
+From Eulentour W1 "Brücke bauen" (`js/stationen/bach/`). In Eulentour the brook lies on the way from the
+picnic to the playground. PikoPlay has no playground yet, so for now the brook is reached by the playground
+sign: the bridge to the playground is broken. When the playground comes, the brook becomes the way there, and
+the bridge is only broken when it has something for the child.
+
+**Story.** The flood came in the night and took part of the bridge with it. "Look, the bridge is broken. We
+cannot get across like this." The bridge box stands on the bank with the plan and the parts. On each visit one
+part is broken, not the same as last time: the **railing** (slats are missing) or the **floor** (there is a hole).
+Whoever's turn it is gets the parts out of the box (it rotates, the player's character too: "Shall I get the
+slats out?"). The child puts the slats or boards in by tap or drag; the gaps pull them in. Then everybody walks
+across, and the bridge holds.
+
+**Skills:** P1 to P7 patterns (sort, copy, continue, gaps and mistakes, longer patterns, transfer, the core),
+M1 compare length, M5 measure with units, N18 count on, N11 ordinal numbers.
+
+**Questions** (at most 3 per visit)
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| The box: slats jumbled | P1 sort (do) | Can you put the same colours together? | Legst du gleiche Farben zusammen? | 2 colours, then 3 |
+| Railing with plan | P2 copy a pattern (do) | Which slat goes into the gap? | Welche Latte kommt in die Lücke? | AB with 1 gap, then 2 to 3 gaps |
+| Railing with plan | P2 copy a pattern (check) | *"Now it looks like the plan."* Is that right? | *„Jetzt sieht es aus wie auf dem Plan."* Stimmt das? | one difference or none |
+| The plan stops | P3 continue AB (do, predict) | The plan stops here. What comes next? | Der Plan hört hier auf. Wie geht es weiter? | red blue red blue … |
+| The plan stops | P5 longer patterns (do, predict) | What comes next? | Wie geht es weiter? | AAB, ABB, then ABC |
+| No plan today | P4 gaps and mistakes (recognize, check) | One slat is swapped. Which one do we change? | Eine Latte ist vertauscht. Welche tauschen wir aus? | AB, then longer patterns |
+| No red slats left | P6 transfer (do) | There are no red ones left. Where do the yellow ones go? | Es sind keine roten mehr da. Wo kommen die gelben hin? | AB, then AAB |
+| The finished railing | P7 the core (recognize) | Which piece comes again and again? | Welches Stück kommt immer wieder? | 2 slats, then 3 |
+| A slat wobbles | N11 ordinal numbers (recognize) | One wobbles. Which one is it? | Da wackelt eine. Die wievielte ist das? | first to fifth |
+| Hole in the floor | M5 measure with units (recognize) | One board is this wide. How many fit into the hole? | Ein Brett ist so breit. Wie viele passen in das Loch? | 2 to 3, then up to 5 |
+| A long board | M1 compare length (predict) | Does this board reach across both beams? | Reicht das Brett über beide Balken? | clearly short or long, then nearly |
+| Laying the boards | N18 count on (predict) | Four boards lie already, two more come. How many then? | Vier Bretter liegen schon, zwei kommen dazu. Wie viele sind es dann? | up to 10 |
+| Walking across | N11 ordinal numbers (apply) | I am on the second board. Can you go to the fourth? | Ich stehe auf dem zweiten Brett. Gehst du auf das vierte? | first to fifth |
+
+How it gets harder: patterns go from two colours taking turns (AB, from age 3 to 4) to three-part patterns
+(AAB, ABB, ABC, from 5), then without a plan, in other colours and finding the core (from 5½). Every number
+stays small: holes of two to five boards, count on within ten, places up to the fifth.
+
+The German comes from Eulentour's `js/stationen/bach/saetze.js` (ankommen.*, kiste.*, sort.*, boden.*, gel.*,
+hin.*, weiter.*); new sentences are written in German.
+
+Every answer counts: a slat the child puts in stays there, and the railing shows whether it fits the plan; then
+somebody compares with the plan, slat by slat, and swaps it. If the child says two boards fit but three are
+needed, two boards go in and a hole remains; one more is fetched. A board that is too short is laid across and
+falls between the beams; we take a longer one. A wobbling slat the child points at is tried and holds; then
+somebody counts from the start to the one that wobbles.
+
+**Removed compared with Eulentour**
+
+- The staircase of posts by height (G2): ordering by height comes with the staircase to the loft bed at home
+  (concept), so it is not done twice.
+- Slat heads by shape (R4), two pieces that make one slat (R5), the turned slat (R6): shapes are left out here
+  to keep the bridge small; they can come back at a station where they fit better.
+- Dots and numerals on the slats (Z13, Z20), comparing places on the bridge (Z10) and counting the long bridge
+  to twenty (Z21): counting to twenty is at the pond and the picnic already.
+- Piko working on the bridge because she can fly: nobody has a special role (concept).
+
+**Kept from Eulentour:** the flood, the bridge box with the plan, one broken part per visit (not the same as
+last time), sorting the slats, the railing patterns (copy, continue, gap or mistake, other colours, the core),
+the wobbling slat, measuring the hole in boards, the long board across the beams, counting on while laying,
+walking across.
+
+**New**
+
+- The child puts every slat and board in by tap or drag, with magnetic gaps; the friends never do it for the
+  child unless nothing happens for a while.
+- Getting the parts out of the box rotates, the player's character too.
+- Every answer is built in first, then checked.
+- Until the playground exists, the brook is reached by the playground sign.
