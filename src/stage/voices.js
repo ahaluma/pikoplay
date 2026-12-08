@@ -3,8 +3,15 @@
 // Pure: the device voices come in as an argument.
 import { CHARACTERS } from '../../content/characters.js';
 
-// All characters speak this much faster than the table (1.2 = 20 % faster). The gaps between voices stay.
-export const SPEECH_SPEED = 1.2;
+// All characters speak this much slower than the table (0.8 = 20 % slower). The gaps between voices stay.
+// Why so slow: device voices speak at about 4.5 to 5 syllables a second, an adult's normal pace. Children of 5
+// understand spoken sentences worse when the pace goes up and slightly better when it goes down (Haake et al.
+// 2014, normal pace 4.2 syllables a second); slowed test speech for children sits near 3 to 3.5. With 0.8, a
+// voice of rate 1 speaks at about 3.6 to 4 syllables a second, the little ones' pace (0.85) at about 3 to 3.4.
+export const SPEECH_SPEED = 0.8;
+
+// Below this, device voices drag and smear the words: no character in any group speaks slower.
+export const MIN_RATE = 0.5;
 
 // Eleven voices from one: any two characters are at least this far apart in pitch or in rate.
 export const PITCH_GAP = 0.25;
@@ -28,6 +35,9 @@ export const PACE = {
   big: { rate: 1.04, pause: 0 },
   school: { rate: 1.1, pause: 0 },
 };
+
+// The rate the speech engine gets for a character's own rate in an age group.
+export const speakingRate = (own, group) => Math.max(MIN_RATE, Math.round(own * (PACE[group] ?? PACE.middle).rate * SPEECH_SPEED * 100) / 100);
 
 // The device's voices in a language ('en'), regional ones first in the order the browser prefers.
 function inLanguage(voices, code, preferred = []) {
