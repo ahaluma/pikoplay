@@ -40,9 +40,11 @@ export default [
     ranges: [3, 5, 10],
     occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'I brought bread. I bet the ducks are hungry.'],
     orders: [
+      // The story decides the order: the ducks dive for crumbs only after the feeding, and they only fly
+      // away once they are full. More ducks may land before the feeding (is the bread still enough?) or after.
       ['feed-ducks.how-many', 'feed-ducks.bread', 'feed-ducks.dive', 'feed-ducks.land'],
-      ['feed-ducks.how-many', 'feed-ducks.dive', 'feed-ducks.bread', 'feed-ducks.land'],
       ['feed-ducks.how-many', 'feed-ducks.land', 'feed-ducks.bread', 'feed-ducks.dive'],
+      ['feed-ducks.how-many', 'feed-ducks.bread', 'feed-ducks.land', 'feed-ducks.dive'],
     ],
     parents: {
       why: 'There is maths everywhere on a walk: how many ducks? Is there enough bread?',

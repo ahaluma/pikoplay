@@ -184,15 +184,16 @@ events['feed-ducks.bread'] = {
     const bread = Math.max(1, Math.min(10, ctx.world.bread));
     // A friend other than the one who brought the bag puts the bread out.
     const bringer = ctx.friend(ctx.pond.broughtBag);
-    await tell(ctx, 'onePieceEach', host(ctx));
-    return { n, bread, bringer };
+    // What the one who puts the bread out will say, if a claim is asked about (drawn once, here).
+    return { n, bread, bringer, enough: text(ctx, 'claimEnough') };
   },
   async prepare(ctx, type) {
     const f = ctx.facts;
-    // Asked how many pieces we need, or putting them out: the board stays empty for the child.
-    if (type === 'N8-same:apply' || type === 'N5:apply') return;
-    if (type === 'N5:check') await ctx.say(f.bringer, L().putOutExact(f.n));
-    else await ctx.say(f.bringer, L().putOutSome);
+    // Asked how many pieces we need, or putting them out: the question itself says "one piece for each duck",
+    // so the lead-in only opens the bag; the board stays empty for the child.
+    if (type === 'N8-same:apply' || type === 'N5:apply') return tell(ctx, 'breadTime', host(ctx));
+    await tell(ctx, 'onePieceEach', host(ctx));
+    await ctx.say(f.bringer, L().putOutSome);
     await breadOnBoard(ctx, f.bread);
   },
   questions: {
@@ -201,9 +202,9 @@ events['feed-ducks.bread'] = {
     'N5:apply': (ctx) => (ctx.pond.board.length ? null
       : { vars: { n: ctx.facts.n }, answer: { kind: 'putOut', from: 'bag', to: 'board', picture: PICTURES.bread(), max: 10, onPut: (at) => breadOnBoard(ctx, ctx.pond.board.length + 1, at ?? BAG) }, check: (v) => v === ctx.facts.n }),
     'N5:check': ({ facts: f }) => (Math.abs(f.bread - f.n) <= 1
-      ? { who: f.bringer, vars: { n: f.n, things: L().words.bread(f.n) }, answer: { kind: 'yesno' }, correct: f.bread === f.n, say: (v) => L().right(v) }
+      ? { who: f.bringer, claim: L().claimPieces(f.n), vars: { n: f.n, things: L().words.bread(f.n) }, answer: { kind: 'yesno' }, correct: f.bread === f.n, say: (v) => L().right(v) }
       : null),
-    'N8-same:check': ({ facts: f }) => ({ who: f.bringer, answer: { kind: 'yesno' }, correct: f.bread >= f.n, say: (v) => L().right(v) }),
+    'N8-same:check': ({ facts: f }) => ({ who: f.bringer, claim: f.enough, answer: { kind: 'yesno' }, correct: f.bread >= f.n, say: (v) => L().right(v) }),
   },
   async reveal(ctx, result) {
     const p = ctx.pond, f = ctx.facts;
@@ -285,10 +286,10 @@ events['feed-ducks.dive'] = {
   },
   questions: {
     'N2:recognize': ({ facts: f }) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true, digits: false }, correct: f.k, say: (v) => L().dived(v) }),
-    'N2:check': ({ facts: f }) => ({ vars: { n: f.glance }, answer: { kind: 'yesno' }, correct: f.glance === f.k, say: (v) => L().right(v) }),
+    'N2:check': ({ facts: f }) => ({ claim: L().claimDived(f.glance), vars: { n: f.glance }, answer: { kind: 'yesno' }, correct: f.glance === f.k, say: (v) => L().right(v) }),
     'N15:predict': ({ facts: f }) => (f.young ? null : { vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: numberCards(f.k, 1, { min: 1 }) }, correct: f.k, say: (v) => L().underWater(v) }),
     'N7:predict': ({ facts: f }) => (f.young ? null : { answer: { kind: 'number', options: numberCards(f.n, 1, { min: 1 }) }, correct: f.n, say: pluralDucks }),
-    'N7:check': ({ facts: f }) => (f.young ? null : { vars: { n: f.claim }, answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (v) => L().right(v) }),
+    'N7:check': ({ facts: f }) => (f.young ? null : { claim: L().claimAll(f.claim, f.claim === f.n), vars: { n: f.claim }, answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (v) => L().right(v) }),
     'N8-more:recognize': ({ facts: f }) => (f.young || f.m === f.k ? null : {
       answer: { kind: 'words', options: [{ value: 'top', label: L().onTop }, { value: 'under', label: L().under }] },
       correct: f.m > f.k ? 'top' : 'under', say: (v) => (v === 'top' ? L().moreOnTop : L().moreUnder),
@@ -318,18 +319,21 @@ events['feed-ducks.land'] = {
   async show(ctx) {
     const n = ctx.world.ducks, delta = ctx.next.ducks - n, k = Math.abs(delta);
     // What is about to happen, so the question has a reason (docs/concept.md, "The story comes first").
-    await tell(ctx, delta > 0 ? 'landing' : 'leaving');
+    // Ducks only fly away once they are fed (the state model); newcomers come before or after the feeding.
+    await tell(ctx, delta < 0 ? 'leaving' : ctx.world.fed ? 'landingFed' : 'landing');
     const off = [0, 1, -1][Math.floor(ctx.random() * 3)];
-    return { n, k, up: delta > 0, total: ctx.next.ducks, claim: Math.max(0, ctx.next.ducks + off), done: false };
+    // The ducks land or fly away first, so every question and every claim is about what everybody just saw.
+    ctx.facts = { k, up: delta > 0, total: ctx.next.ducks };
+    await change(ctx);
+    return { n, k, up: delta > 0, total: ctx.next.ducks, claim: Math.max(1, ctx.next.ducks + off) };
   },
   questions: {
-    'N16:apply': (ctx) => (ctx.facts.up ? { vars: { m: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, ctx.facts.k % 3, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks, before: () => change(ctx) } : null),
-    'N16:check': (ctx) => (ctx.facts.up ? { vars: { m: ctx.facts.n, k: ctx.facts.k, n: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v), before: () => change(ctx) } : null),
-    'N17:apply': (ctx) => (!ctx.facts.up ? { vars: { n: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks, before: () => change(ctx) } : null),
-    'N17:check': (ctx) => (!ctx.facts.up ? { vars: { n: ctx.facts.n, k: ctx.facts.k, m: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v), before: () => change(ctx) } : null),
+    'N16:apply': (ctx) => (ctx.facts.up ? { vars: { m: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, ctx.facts.k % 3, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
+    'N16:check': (ctx) => (ctx.facts.up ? { claim: L().claimNow(ctx.facts.claim), vars: { m: ctx.facts.n, k: ctx.facts.k, n: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
+    'N17:apply': (ctx) => (!ctx.facts.up ? { vars: { n: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
+    'N17:check': (ctx) => (!ctx.facts.up ? { claim: L().claimNow(ctx.facts.claim), vars: { n: ctx.facts.n, k: ctx.facts.k, m: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
   },
   async reveal(ctx, result) {
-    if (!ctx.facts.done) await change(ctx);
     await confirmOrCount(ctx, result, ctx.pond.ducks, pluralDucks(ctx.facts.total));
   },
 };
@@ -337,7 +341,6 @@ events['feed-ducks.land'] = {
 // Ducks land or fly away.
 async function change(ctx) {
   const f = ctx.facts, p = ctx.pond;
-  f.done = true;
   if (f.up) {
     // New ducks land where there is room, away from the ones already there.
     for (const at of water(f.k, f.total + 5, placesOf(ctx, p.ducks))) p.ducks.push(await landDuck(ctx, at));

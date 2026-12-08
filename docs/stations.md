@@ -42,9 +42,10 @@ A question spec says what the child does and what fits:
 | `answer` | `{ kind, ... }`: `number` (three cards, `dots` for dot pictures), `words`, `yesno` (thumbs), `side` (tap a bay), `pick` (tap a thing), `tapEach` (tap each once, the asker counts along), `putOut` (tap the supply, or move a piece from the supply `from` to `to`, then done), `split` (move things between two areas by tap or drag, then done). Moving always works by tap and by drag, onto magnetic destinations ([the stage](stage.md)) |
 | `correct` or `check(value)` | what fits |
 | `say(value)` | how a friend says the answer when the question goes to the group |
+| `claim` | what the claimant says in their own words before a check question is asked ("I think that is enough."). Every check question has one: the runner lets the claimant say it first (after `before()`), then somebody else asks. In a question among the friends a claim needs two friends besides the player's character: one claims, the other answers, the player's character or a third friend asks |
 | `who` | the role who did what the question is about (who put out the bread); that role does not ask the question, so nobody names themselves |
 | `pointAt(value)` | what the one who says the answer points at while saying it (the child's choice, or the right one in a group question) |
-| `before()` | what happens between the question and the answer (ducks dive, fly away) |
+| `before()` | what happens between the question and the answer; with a `claim`, before the claim is said |
 
 **Question wording that fits the scene.** The shared phrasings (`content/model/phrasings.js`) are written for any station. Where they describe another scene (friends arriving, things pushed under a cloth, a card that closes), the station gives the question its own wording in `phrasings.js`, for every language and age group. The same rules hold as for the shared ones, except that a station may declare other terms for a question it asks more simply (`TERMS`; `checkOwnPhrasings` in `content/model/index.js`, tested in `test/pond-wording.test.mjs`). The pond does this for fourteen question types, including ducks landing and flying away, told as it happens at the pond rather than as a sum.
 
@@ -70,4 +71,4 @@ Scripts draw in their own frame of 1600 × 900 script units and only use the met
 
 | Station | Activity | Events staged |
 | --- | --- | --- |
-| Pond | Feeding the ducks | all 4, kept simple (decided 8 December 2026): how many ducks (and counting each once); bread (how many pieces do we need, the child puts it out, feeds the ducks and fetches more from the bag); diving (how many dived, how many are under the water, how many in all, more on top or under, claims); ducks landing or flying away (from five; left out for younger children). Ages 3 and 4 only get "how many dived" of the diving questions |
+| Pond | Feeding the ducks | all 4, kept simple (decided 8 December 2026): how many ducks (and counting each once); bread (how many pieces do we need, the child puts it out, feeds the ducks and fetches more from the bag); diving (how many dived, how many are under the water, how many in all, more on top or under, claims); ducks landing or flying away (from five; left out for younger children). The order follows the story: diving only after the feeding, flying away only when fed. Ages 3 and 4 only get "how many dived" of the diving questions |

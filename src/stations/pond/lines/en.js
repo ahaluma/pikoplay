@@ -56,11 +56,13 @@ export default {
     big: ['Each duck should get one piece, or they start squabbling.', 'One piece each. Otherwise the fast ones get it all.'],
     school: ['Each duck gets exactly one piece. Otherwise the fastest ducks gobble up everything.', 'One piece per duck, that is the rule.'],
   },
+  // Opening the bag, when the question itself says why (one piece for each duck).
+  breadTime: ['Now for the bread.', 'Time for the bread!', 'Let us open the bag.'],
   // After feeding.
   eaten: {
     little: ['Yum!', 'They like it!', 'All gone!'],
-    middle: ['Mmm, they like it.', 'Listen to them quacking!', 'That one gobbled it right up.'],
-    big: ['They like it. Listen to them quacking!', 'That one gobbled it up in one go.', 'Mmm. Now they are much happier.'],
+    middle: ['They like it.', 'Listen to them quacking!', 'That one gobbled it right up.'],
+    big: ['They like it. Listen to them quacking!', 'That one gobbled it up in one go.', 'Now they are much happier.'],
   },
   // Watching before something happens: no maths.
   watch: {
@@ -77,7 +79,9 @@ export default {
     big: ['I want to make sure they all come back up.', 'Let us keep watch until they are back.'],
   },
   // Just before ducks land or fly away: what is about to happen, without numbers (the question tells them).
-  landing: { little: ['Listen! More ducks!', 'Look up! Visitors!'], middle: ['Listen, more ducks are coming.', 'Look up, we are getting visitors!'], big: ['Listen, more ducks are coming. They must have smelled the bread.', 'Look up, we are getting visitors! I hope we have enough bread.'] },
+  // Before the feeding the newcomers are hungry too; after it they come for what is left.
+  landing: { little: ['Listen! More ducks!', 'Look up! Visitors!'], middle: ['Listen, more ducks are coming.', 'Look up, we are getting visitors!'], big: ['Listen, more ducks are coming. They want bread too.', 'Look up, we are getting visitors! I hope we have enough bread.'] },
+  landingFed: { little: ['Listen! More ducks!', 'Look up! Visitors!'], middle: ['Listen, more ducks are coming.', 'Look up, we are getting visitors!'], big: ['Listen, more ducks are coming. They must have smelled the bread.', 'Look up, we are getting visitors! They heard there was bread.'] },
   leaving: { little: ['Some are full.', 'Some want to go.'], middle: ['Some of them look full.', 'Some are flapping their wings.'], big: ['Some of them look full. They are flapping their wings.', 'Some have had enough. They are getting ready to fly.'] },
   // Saying goodbye, and moving on.
   goodbye: [
@@ -92,7 +96,13 @@ export default {
   // Bread
   pieces: (n) => `${En(n, 'piece', 'pieces')}.`,
   putOutN: (n) => `I put out ${en(n, 'piece', 'pieces')}.`,
-  putOutExact: (n) => `I put out ${en(n, 'piece', 'pieces')}, one for each duck.`,
+  // What somebody claims, said in their own words before anybody asks whether it is right (docs/concept.md,
+  // "The story comes first"). A claim may be wrong; nobody says so, the scene shows it.
+  claimPieces: (n) => `That makes ${en(n, 'piece', 'pieces')}, one for each duck.`,
+  claimEnough: { little: ['That is enough.', 'I think that is enough.'], middle: ['I think that is enough.', 'That should be enough for all of them.'], big: ['I think that is enough. I am not quite sure, though.', 'That should be enough for all of them.'] },
+  claimDived: (n) => `I think ${n === 1 ? 'one' : word(n, 'en')} dived.`,
+  claimAll: (n, all) => (all ? `There are still ${en(n, 'duck', 'ducks')}.` : `Now there are only ${en(n, 'duck', 'ducks')}.`),
+  claimNow: (n) => `Now there are ${en(n, 'duck', 'ducks')}.`,
   putOutSome: 'I put out some bread.',
   right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
   countBread: 'Let us count the bread.',
