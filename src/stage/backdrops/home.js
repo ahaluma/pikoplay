@@ -1,6 +1,6 @@
 // Home: the house of the player's character (docs/station-plans.md, home), on the grid every backdrop shares.
 // This file does not touch the DOM. Each activity shows its room: the kitchen, where the cake is baked, and the
-// dining room, where the table is laid (the bedroom comes with its activities).
+// dining room, where the table is laid, and the bedroom with the loft bed, where we tidy up.
 //
 // The kitchen: a warm wall with a window, a shelf and a clock; the fridge on the left, the counter with the sink
 // and the oven on the right. In front stands the big kitchen table, seen a little from above, so things lie on
@@ -72,8 +72,17 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'spare:1'   a spare chair against the wall (0 to 2)
 //   'dishes', 'spoons', 'cake'   on the dresser       'sandwiches', 'table'   on the table, the whole table
 //   'door', 'by:door', 'by:dresser', 'by:wall'
+//
+// In the bedroom:
+//   'room:piko'   standing in the room            'box:0' to 'box:2'   the toy boxes   'toy:0' to 'toy:8'   toys
+//   'shapes', 'block:0' to 'block:3'   the shape box and the blocks beside it          'ball', 'teddy'   on the floor
+//   'ball:under', 'ball:on', 'ball:next'   under, on and next to the loft bed
+//   'teddy:between', 'teddy:front', 'teddy:end'   between the pillows, in front of them, at the end of the bed
+//   'hide:wardrobe', 'hide:curtain', 'hide:bed'   hiding in the wardrobe, behind the curtain, under the loft bed
+//   'by:wardrobe', 'by:curtain', 'by:bed'   standing there
 export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right',
-  'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door'];
+  'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door',
+  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide'];
 export function place(name, L) {
   const parts = String(name).split(':');
   const [a, b, c] = parts, i = Number(b), j = Number(c);
@@ -86,6 +95,11 @@ export function place(name, L) {
     if (a === 'napkin') return field(SEATS[i] - SIDE, DISH_Y, 0.25, 0.25);
     return field(SEATS[i], 3.95, 0.38, 0.6);
   }
+  if (a === 'box') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < 3 ? field(1.6 + 2.0 * i, 6.25, 0.8, 0.55) : null;
+  if (a === 'toy') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < TOYS.length ? field(TOYS[i][0], TOYS[i][1], 0.35, 0.3) : null;
+  if (a === 'block') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < 4 ? field(13.4 + 0.75 * i, 6.95, 0.3, 0.3) : null;
+  if (a === 'room') return parts.length === 2 && ROOM_WAIT[b] !== undefined ? field(ROOM_WAIT[b], GROUND, 0.6, 0.4) : null;
+  if (BEDROOM_SPOTS[name]) return field(BEDROOM_SPOTS[name].x, BEDROOM_SPOTS[name].y);
   if (a === 'spare') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < SPARE.length ? field(SPARE[i], 3.95, 0.38, 0.6) : null;
   if (a === 'wait') return parts.length === 2 && WAIT[b] !== undefined ? field(WAIT[b], GROUND, 0.6, 0.4) : null;
   if (DINING_SPOTS[name]) return name === 'table' ? field(DINING_SPOTS.table.x, DINING_SPOTS.table.y, 4.6, 0.5) : field(DINING_SPOTS[name].x, DINING_SPOTS[name].y);
@@ -104,8 +118,8 @@ export function place(name, L) {
 
 export const LAYER = {};
 
-// The wall with a window, a shelf with jars and a clock; the floor.
-function room() {
+// The wall with a window, a shelf with jars and a clock (furnished: the kitchen and the dining room); the floor.
+function room(furnished = true) {
   const w = WALL * Q;
   let planks = '';
   for (let x = -600; x < 1800; x += 90) planks += `<path d="M${x} ${w} L${x - 260} ${9 * Q + 200}" stroke="#b98a55" stroke-width="3" opacity=".45"/>`;
@@ -113,14 +127,14 @@ function room() {
   for (let x = -600; x < 1800; x += 48) stripes += `<rect x="${x}" y="-600" width="18" height="${w + 600}" fill="#f2dfb5" opacity=".6"/>`;
   return `<rect x="-6000" y="-6000" width="12000" height="${w + 6000}" fill="#f8e8c4"/>${stripes}
   <rect x="-6000" y="${w}" width="12000" height="9000" fill="#d9a86c"/>${planks}
-  <rect x="-6000" y="${w - 10}" width="12000" height="14" fill="#c48d55"/>
+  <rect x="-6000" y="${w - 10}" width="12000" height="14" fill="#c48d55"/>${furnished ? `
   <g transform="translate(${8.3 * Q} ${0.55 * Q})"><rect x="0" y="0" width="${3.4 * Q}" height="${2.1 * Q}" rx="8" fill="#9fd8ff" stroke="#fffaf0" stroke-width="10"/>
     <path d="M${1.7 * Q} 0 V${2.1 * Q} M0 ${1.05 * Q} H${3.4 * Q}" stroke="#fffaf0" stroke-width="8"/>
     <path d="M-16 -8 Q20 ${1.1 * Q} -6 ${2.3 * Q} H-30 V-8Z M${3.4 * Q + 16} -8 Q${3.4 * Q - 20} ${1.1 * Q} ${3.4 * Q + 6} ${2.3 * Q} H${3.4 * Q + 30} V-8Z" fill="#e0524a" opacity=".85"/></g>
   <g transform="translate(${3.1 * Q} ${1.55 * Q})"><rect x="0" y="0" width="${3.6 * Q}" height="12" rx="4" fill="#a8742a"/>
     <rect x="14" y="-44" width="30" height="44" rx="6" fill="#bfe3f5" stroke="#3d8bd3" stroke-width="3"/><rect x="60" y="-36" width="34" height="36" rx="6" fill="#ffe4a8" stroke="#d6a84a" stroke-width="3"/>
     <rect x="112" y="-50" width="26" height="50" rx="6" fill="#ffd0d8" stroke="#d6668a" stroke-width="3"/><circle cx="174" cy="-18" r="18" fill="#7cc35a" stroke="#4f8f3a" stroke-width="3"/></g>
-  <g transform="translate(${13.6 * Q} ${1.25 * Q})"><circle r="30" fill="#fffaf0" stroke="#3d8bd3" stroke-width="6"/><path d="M0 0 V-20 M0 0 H14" stroke="#2b1a10" stroke-width="4" stroke-linecap="round"/></g>`;
+  <g transform="translate(${13.6 * Q} ${1.25 * Q})"><circle r="30" fill="#fffaf0" stroke="#3d8bd3" stroke-width="6"/><path d="M0 0 V-20 M0 0 H14" stroke="#2b1a10" stroke-width="4" stroke-linecap="round"/></g>` : ''}`;
 }
 
 // The fridge, the counter with the sink, and the oven with its window and knobs.
@@ -142,6 +156,54 @@ function table() {
   return `<path d="M${x0 + 40} ${t.top * Q} H${x1 - 40} L${x1} ${t.front * Q} H${x0}Z" fill="#e9c58f" stroke="#b9853f" stroke-width="4" stroke-linejoin="round"/>
   <rect x="${x0}" y="${t.front * Q}" width="${x1 - x0}" height="${(t.edge - t.front) * Q}" fill="#c9965a" stroke="#a9743c" stroke-width="4"/>
   <g fill="#b9853f">${[x0 + 24, x1 - 48].map((x) => `<rect x="${x}" y="${t.edge * Q}" width="24" height="${(t.legs - t.edge) * Q}" rx="6"/>`).join('')}</g>`;
+}
+
+// ---------- The bedroom
+
+// The wardrobe on the left, the window with a long curtain, the loft bed on the right with a curtain under it.
+// The wardrobe, the curtain and the loft bed are painted in front of the characters, so whoever hides behind
+// them is hidden. The toy boxes stand in front on the left, the toys lie on the floor, the shape box on the right.
+export const WARDROBE = { from: 0.2, to: 2.8, top: 0.9, bottom: 4.75 };
+export const CURTAIN = { from: 11.2, to: 13.0, top: 0.45, bottom: 4.75 };
+export const LOFT = { from: 13.4, to: 19.8, top: 1.75, frame: 2.2, hang: 15.6, bottom: 4.75 };
+const ROOM_WAIT = { piko: 4.0, player: 5.6, guest: 7.2 };
+const TOYS = [[7.2, 5.5], [8.6, 6.4], [10.0, 5.6], [11.3, 6.6], [12.4, 5.5], [7.9, 6.9], [9.4, 6.9], [10.9, 5.3], [12.0, 7.0]];
+const BEDROOM_SPOTS = {
+  shapes: { x: 15.2, y: 6.0 }, ball: { x: 17.6, y: 6.6 }, teddy: { x: 19.0, y: 6.4 },
+  'ball:under': { x: 14.5, y: 4.45 }, 'ball:on': { x: 18.0, y: 1.5 }, 'ball:next': { x: 12.9, y: 5.0 },
+  'teddy:between': { x: 15.1, y: 1.45 }, 'teddy:front': { x: 15.1, y: 2.0 }, 'teddy:end': { x: 18.7, y: 1.45 },
+  'hide:wardrobe': { x: (WARDROBE.from + WARDROBE.to) / 2, y: GROUND }, 'hide:curtain': { x: (CURTAIN.from + CURTAIN.to) / 2, y: GROUND },
+  'hide:bed': { x: 17.6, y: GROUND }, 'by:wardrobe': { x: 3.4, y: GROUND }, 'by:curtain': { x: 10.4, y: GROUND }, 'by:bed': { x: 14.6, y: GROUND },
+};
+
+// The wall's window with a short curtain on the left (the long one is in front), a rug and a lamp.
+function bedroom() {
+  return `<g transform="translate(${8.4 * Q} ${0.7 * Q})"><rect x="0" y="0" width="${3.0 * Q}" height="${1.9 * Q}" rx="8" fill="#9fd8ff" stroke="#fffaf0" stroke-width="10"/>
+    <path d="M${1.5 * Q} 0 V${1.9 * Q} M0 ${0.95 * Q} H${3.0 * Q}" stroke="#fffaf0" stroke-width="8"/>
+    <path d="M-16 -8 Q16 ${1.0 * Q} -6 ${2.1 * Q} H-30 V-8Z" fill="#7b4fb5" opacity=".85"/></g>
+  <ellipse cx="${9.6 * Q}" cy="${6.2 * Q}" rx="${4.2 * Q}" ry="${1.2 * Q}" fill="#9ecbe8" opacity=".55"/>
+  <g transform="translate(${5.0 * Q} ${0.9 * Q})"><path d="M-18 0 H18 L10 -22 H-10Z" fill="#f2c230" stroke="#a8742a" stroke-width="3"/><path d="M0 0 V40" stroke="#a8742a" stroke-width="3"/></g>`;
+}
+
+// The wardrobe, the long curtain and the loft bed with the curtain under it: in front of the characters.
+function bedroomFront() {
+  const w = WARDROBE, c = CURTAIN, b = LOFT;
+  let folds = '';
+  for (let x = c.from + 0.3; x < c.to; x += 0.45) folds += `<path d="M${x * Q} ${c.top * Q + 10} V${c.bottom * Q}" stroke="#5a3690" stroke-width="3" opacity=".35"/>`;
+  let hang = '';
+  for (let x = b.hang + 0.3; x < b.to - 0.2; x += 0.5) hang += `<path d="M${x * Q} ${b.frame * Q} V${b.bottom * Q}" stroke="#2f7f78" stroke-width="3" opacity=".35"/>`;
+  return `<g><rect x="${w.from * Q}" y="${w.top * Q}" width="${(w.to - w.from) * Q}" height="${(w.bottom - w.top) * Q}" rx="8" fill="#d8a46a" stroke="#8a5a2b" stroke-width="5"/>
+    <path d="M${((w.from + w.to) / 2) * Q} ${w.top * Q} V${w.bottom * Q}" stroke="#8a5a2b" stroke-width="4"/>
+    <g fill="#f2c230">${[-0.18, 0.18].map((d) => `<circle cx="${((w.from + w.to) / 2 + d) * Q}" cy="${2.8 * Q}" r="6"/>`).join('')}</g></g>
+  <g><rect x="${c.from * Q}" y="${(c.top - 0.12) * Q}" width="${(c.to - c.from + 0.3) * Q}" height="8" rx="4" fill="#8a5a2b"/>
+    <path d="M${c.from * Q} ${c.top * Q} H${c.to * Q} Q${(c.to + 0.15) * Q} ${2.6 * Q} ${c.to * Q} ${c.bottom * Q} H${c.from * Q} Q${(c.from - 0.15) * Q} ${2.6 * Q} ${c.from * Q} ${c.top * Q}Z" fill="#7b4fb5" stroke="#5a3690" stroke-width="3"/>${folds}</g>
+  <g><rect x="${b.from * Q}" y="${(b.top - 0.15) * Q}" width="18" height="${(b.bottom - b.top + 0.15) * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
+    <rect x="${b.to * Q - 18}" y="${(b.top - 0.15) * Q}" width="18" height="${(b.bottom - b.top + 0.15) * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
+    <rect x="${b.hang * Q}" y="${b.frame * Q}" width="${(b.to - b.hang) * Q - 18}" height="${(b.bottom - b.frame) * Q}" fill="#5fb3a6" stroke="#2f7f78" stroke-width="3"/>${hang}
+    <rect x="${b.from * Q}" y="${b.top * Q}" width="${(b.to - b.from) * Q}" height="${(b.frame - b.top) * Q}" rx="6" fill="#c9965a" stroke="#8a5a2b" stroke-width="4"/>
+    <path d="M${(b.from + 0.2) * Q} ${b.top * Q} V${(b.top - 0.55) * Q} H${(b.to - 0.2) * Q} V${b.top * Q}" fill="none" stroke="#8a5a2b" stroke-width="5"/>
+    <rect x="${(b.from + 0.3) * Q}" y="${(b.top - 0.22) * Q}" width="${(b.to - b.from - 0.6) * Q}" height="${0.22 * Q}" rx="6" fill="#fffdf8" stroke="#cdbfa6" stroke-width="2"/>
+    ${[14.4, 15.8].map((x) => `<ellipse cx="${x * Q}" cy="${(b.top - 0.32) * Q}" rx="${0.48 * Q}" ry="${0.26 * Q}" fill="#ffd0d8" stroke="#d6668a" stroke-width="2.5"/>`).join('')}</g>`;
 }
 
 // The door on the left and the dresser on the right, with cups behind glass at the top.
@@ -174,6 +236,7 @@ function diningTable() {
 export function paint(L, part = 'kitchen') {
   if (part === 'kitchen') return { world: `${room()}${kitchen()}`, ground: '', front: table() };
   if (part === 'dining') return { world: `${room()}${dining()}`, ground: '', front: diningTable() };
+  if (part === 'bedroom') return { world: `${room(false)}${bedroom()}`, ground: '', front: bedroomFront() };
   throw new Error(`No room ${part} at home yet`);
 }
 

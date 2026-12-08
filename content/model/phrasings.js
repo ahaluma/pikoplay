@@ -643,4 +643,29 @@ export default {
     big: ['Look closely. Which of these things is {place}?', 'Can you find something here that is {place}?'],
     school: ['Look at the shapes closely. Which thing is {place}?', 'Which of these things is {place}? Look at the shape.'],
   },
+  // Tidying up the bedroom (P1 recognize, S1 do and recognize, S6 predict).
+  'P1:recognize': {
+    little: ['Where does this go?', 'Which ones does it go with?'],
+    middle: ['Where does this one belong?', 'Which {things} does this go with?'],
+    big: ['Look closely. Which {things} does this belong with?', 'Where does this one belong, do you think?'],
+    school: ['Look at what it is. Which {things} does it belong with?', 'Which {things} does this one belong with?'],
+  },
+  'S1:do': {
+    little: ['Put it {place}.', 'Can you put it {place}?'],
+    middle: ['Can you put it {place}, please?', 'Put it {place}, please.'],
+    big: ['It belongs {place}. Can you put it there?', 'Can you put it {place} for us?'],
+    school: ['It belongs {place}. Can you put it exactly there?', 'Can you put it exactly {place}?'],
+  },
+  'S1:recognize': {
+    little: ['Where is {figure}?', 'Can you find {figure}?'],
+    middle: ['Where is {figure} hiding?', 'Do you know where {figure} is? Show me.'],
+    big: ['Where could {figure} be hiding? Show me.', 'Do you know where {figure} is hiding?'],
+    school: ['Look closely. Where is {figure} hiding?', 'Where could {figure} have hidden? Show me.'],
+  },
+  'S6:predict': {
+    little: ['Turned round, will it fit?', 'We turn it. Will it fit?'],
+    middle: ['Will it fit if we turn it round?', 'What if we turn it? Will it fit then?'],
+    big: ['Look at the shape. Will it fit if we turn it?', 'If we turn it round, will it fit then?'],
+    school: ['Look at the shape closely. Will it fit once we turn it?', 'If we turn it, will it fit into the hole?'],
+  },
 };

@@ -105,7 +105,7 @@ export default [
   },
   {
     // Home (Eulentour H1 to H3, docs/station-plans.md): the house of the player's character, reached by the home
-    // sign. Baking a cake, laying the table and eating; tidying the bedroom and the staircase to the loft bed follow.
+    // sign. Baking a cake, laying the table and eating, tidying the bedroom; the staircase to the loft bed follows.
     id: 'home', name: 'Home', kind: 'place',
     wish: ['Shall we play at my place?', 'Let us go to your place. We could bake a cake.'],
     limit: { questions: 3 },
@@ -119,7 +119,7 @@ export default [
         // How many sit at the table in the end, after the doorbell (at least one more than we are at home).
         { id: 'table', what: 'places at the table in the end', from: 3, to: 5, learning: true },
       ],
-      activities: ['bake-cake', 'lay-table'],
+      activities: ['bake-cake', 'lay-table', 'tidy-room'],
     },
   },
 ];

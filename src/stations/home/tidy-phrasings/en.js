@@ -1,0 +1,47 @@
+// Tidying up's own wording of its questions, in English: the toy boxes, the shape box, the teddy, hide and seek.
+// Eulentour's questions (saetze.en.js: a.raeumst, a.welcheKiste, a.welcherKlotz, a.drehen, a.teddy, v.wo) where
+// they fit the rules.
+export default {
+  'P1:do': {
+    little: ['Every toy has its box. Put them away?', 'Each toy in its box, please.'],
+    middle: ['Every toy has its box. Can you put them away?', 'Can you put each toy in its box?'],
+    big: ['Every toy has its own box. Can you put the toys away?', 'Can you put each toy into the box where it belongs?'],
+    school: ['Every toy has its own box. Can you put all the toys away?', 'Can you put each toy into the box with its kind?'],
+  },
+  'P1:recognize': {
+    little: ['Which box does this go in?', 'Where does this toy go?'],
+    middle: ['Which box does this toy go in?', 'Look at the boxes. Where does this go?'],
+    big: ['Look at the pictures on the boxes. Where does this go?', 'Which box does this toy belong in?'],
+    school: ['Look at the pictures on the boxes. Which box does this belong in?', 'Which of the boxes does this toy belong in?'],
+  },
+  'S4:recognize': {
+    little: ['Which block fits in here?', 'Which block fits this hole?'],
+    middle: ['Which block fits into this hole?', 'Look at the hole. Which block fits?'],
+    big: ['Look at the shape of the hole. Which block fits?', 'Which of the blocks fits into this hole?'],
+    school: ['Look at the shape of the hole. Which block fits into it?', 'Which of the blocks has the same shape as this hole?'],
+  },
+  'S6:predict': {
+    little: ['Turned round, will it fit?', 'We turn it. Will it fit?'],
+    middle: ['Will the block fit if we turn it?', 'What if we turn the block? Will it fit then?'],
+    big: ['Look at the block. Will it fit if we turn it?', 'If we turn the block round, will it fit then?'],
+    school: ['Look at the shape of the block. Will it fit once we turn it?', 'If we turn the block, will it fit into the hole?'],
+  },
+  'S2:do': {
+    little: ['Sit the teddy {place}.', 'Can the teddy sit {place}?'],
+    middle: ['Can you sit the teddy {place}?', 'The teddy sits {place}. Can you put it there?'],
+    big: ['The teddy belongs {place}. Can you sit it there?', 'Can you sit the teddy {place} for us?'],
+    school: ['The teddy belongs {place}. Can you sit it exactly there?', 'Can you sit the teddy exactly {place}?'],
+  },
+  'S2:recognize': {
+    little: ['Where is {figure}?', 'Can you find {figure}?'],
+    middle: ['Where is {figure} hiding?', 'Do you know where {figure} is? Show me.'],
+    big: ['Where could {figure} be hiding? Show me.', 'Do you know where {figure} is hiding?'],
+    school: ['Look closely. Where is {figure} hiding?', 'Where could {figure} have hidden? Show me.'],
+  },
+  'S2:check': {
+    little: ['{who} thinks so. Is that right?', 'Is {who} right?'],
+    middle: ['{who} thinks {figure} is there. Is that right?', 'Is {who} right about where {figure} is?'],
+    big: ['{who} is sure where {figure} is hiding. Is that right?', 'Is {who} right about the hiding place?'],
+    school: ['{who} is sure about the hiding place. Is that right?', 'Is {who} right about where {figure} is hiding?'],
+  },
+};

@@ -64,4 +64,11 @@ export default [
       'lay-table.cake': () => null,
     },
   }),
+  // Tidying up the bedroom: the toys come first; how many toys and kinds there are is the script's business (by
+  // age group), and nothing in it is about a number range.
+  sequence({
+    activity: 'tidy-room',
+    start: () => ({}),
+    samples: [{ guests: 0 }, { guests: 1 }],
+  }),
 ];

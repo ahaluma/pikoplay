@@ -641,4 +641,29 @@ export default {
     big: ['Schau genau hin. Welches Ding ist {place}?', 'Findest du hier etwas, das {place} ist?'],
     school: ['Schau dir die Formen genau an. Welches Ding ist {place}?', 'Welches von den Dingen ist {place}? Achte auf die Form.'],
   },
+  // Kinderzimmer aufräumen (P1 erkennen, S1 machen und erkennen, S6 vorhersagen).
+  'P1:recognize': {
+    little: ['Wohin gehört das?', 'Wozu gehört das?'],
+    middle: ['Wohin gehört das hier?', 'Zu welchen {things} gehört das?'],
+    big: ['Schau genau hin. Zu welchen {things} gehört das?', 'Was meinst du, wohin gehört das hier?'],
+    school: ['Schau, was es ist. Zu welchen {things} gehört es?', 'Zu welchen {things} gehört das hier?'],
+  },
+  'S1:do': {
+    little: ['Leg es {place}.', 'Legst du es {place}?'],
+    middle: ['Legst du es bitte {place}?', 'Leg es bitte {place}.'],
+    big: ['Es gehört {place}. Legst du es dorthin?', 'Legst du es für uns {place}?'],
+    school: ['Es gehört {place}. Legst du es genau dorthin?', 'Legst du es genau {place}?'],
+  },
+  'S1:recognize': {
+    little: ['Wo ist {figure}?', 'Findest du {figure}?'],
+    middle: ['Wo versteckt sich {figure}?', 'Weißt du, wo {figure} ist? Zeig es mir.'],
+    big: ['Wo könnte sich {figure} versteckt haben? Zeig es mir.', 'Weißt du, wo sich {figure} versteckt?'],
+    school: ['Schau genau hin. Wo versteckt sich {figure}?', 'Wo könnte sich {figure} versteckt haben? Zeig es mir.'],
+  },
+  'S6:predict': {
+    little: ['Passt er, wenn wir ihn drehen?', 'Gedreht, passt er dann?'],
+    middle: ['Passt der Klotz, wenn wir ihn drehen?', 'Und wenn wir ihn drehen? Passt er dann?'],
+    big: ['Schau dir die Form an. Passt er, wenn wir ihn drehen?', 'Wenn wir ihn drehen, passt er dann?'],
+    school: ['Schau dir die Form genau an. Passt er, wenn wir ihn drehen?', 'Wenn wir ihn drehen, passt er dann ins Loch?'],
+  },
 };

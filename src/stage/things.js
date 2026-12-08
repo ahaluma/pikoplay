@@ -322,6 +322,35 @@ Object.assign(PICTURE, {
   sandwiches: () => SANDWICHES, cake: (i = 0) => cake(i), piece: () => PIECE,
 });
 
+// ---------- Home: tidying up the bedroom (Eulentour H2)
+
+// The kinds of toys: each visit three (or two) of them lie on the floor. i of a toy: kind times ten plus a colour.
+export const TOY_KINDS = ['car', 'doll', 'dino', 'plane', 'top'];
+const TOY_COLOURS = ['#e0524a', '#3d8bd3', '#f2c230', '#4caf50'];
+const TOY = {
+  car: (c) => `<rect x="-18" y="-6" width="36" height="12" rx="4" fill="${c}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><path d="M-10 -6 L-6 -14 H6 L10 -6Z" fill="#bfe3f5" stroke="${c}" stroke-width="3"/><circle cx="-10" cy="7" r="5" fill="#2b1a10"/><circle cx="10" cy="7" r="5" fill="#2b1a10"/>`,
+  doll: (c) => `<path d="M-11 16 L-7 -2 H7 L11 16Z" fill="${c}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><circle cy="-9" r="8" fill="#f6d2b0" stroke="#c99a74" stroke-width="2"/><path d="M-9 -12 Q0 -22 9 -12 L10 -4 Q8 -12 0 -13 Q-8 -12 -10 -4Z" fill="#8a5a2b"/>`,
+  dino: (c) => `<path d="M-18 8 Q-16 -6 -2 -6 Q6 -6 10 -14 Q14 -18 18 -14 Q16 -8 12 -6 Q14 4 8 8Z" fill="${c}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><path d="M-12 -6 l3 -6 l3 6 l3 -6 l3 6" fill="${c}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><rect x="-12" y="6" width="5" height="8" fill="${c}"/><rect x="2" y="6" width="5" height="8" fill="${c}"/><circle cx="14" cy="-12" r="1.6" fill="#2b1a10"/>`,
+  plane: (c) => `<path d="M-18 0 Q-18 -5 -10 -5 H14 Q19 -3 18 2 H-14Z" fill="${c}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><path d="M-4 -4 L4 -18 H9 L6 -4Z M-4 1 L4 14 H9 L6 1Z M-16 -4 L-18 -14 H-13 L-10 -5Z" fill="${c}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/>`,
+  top: (c) => `<path d="M0 16 L-16 -2 Q-12 -10 0 -10 Q12 -10 16 -2Z" fill="${c}" stroke="#2b1a10" stroke-opacity=".4" stroke-width="2"/><path d="M-16 -2 Q0 4 16 -2" fill="none" stroke="#fff" stroke-width="3"/><rect x="-2" y="-18" width="4" height="9" rx="2" fill="#8a5a2b"/>`,
+};
+const toy = (i) => TOY[TOY_KINDS[Math.floor(i / 10) % TOY_KINDS.length]](TOY_COLOURS[i % 10 % TOY_COLOURS.length]);
+// A toy box with the picture of its kind on the front. i: the kind.
+const toybox = (i) => `<ellipse cx="0" cy="30" rx="46" ry="7" fill="#0002"/><path d="M-44 -18 H44 L40 28 H-40Z" fill="#f4d9a8" stroke="#a8742a" stroke-width="4" stroke-linejoin="round"/><path d="M-44 -18 L-36 -28 H36 L44 -18" fill="#e9c58f" stroke="#a8742a" stroke-width="4" stroke-linejoin="round"/><rect x="-20" y="-10" width="40" height="30" rx="6" fill="#fffdf8" stroke="#a8742a" stroke-width="2"/><g transform="translate(0 5) scale(.8)">${TOY[TOY_KINDS[i % TOY_KINDS.length]](TOY_COLOURS[(i + 1) % TOY_COLOURS.length])}</g>`;
+// The blocks: 0 round, 1 three corners, 2 four corners; plus 10 when it lies turned.
+export const BLOCK_SHAPES = ['round', 'three', 'four'];
+const BLOCK = ['<circle r="13" fill="#e0524a" stroke="#a8322b" stroke-width="2.5"/>', '<path d="M0 -14 L14 11 H-14Z" fill="#3d8bd3" stroke="#2b6aa6" stroke-width="2.5" stroke-linejoin="round"/>', '<rect x="-12" y="-12" width="24" height="24" rx="2" fill="#4caf50" stroke="#2f7f3a" stroke-width="2.5"/>'];
+const HOLE = ['<circle r="15" fill="#5a3a22"/>', '<path d="M0 -16 L16 12 H-16Z" fill="#5a3a22"/>', '<rect x="-14" y="-14" width="28" height="28" fill="#5a3a22"/>'];
+const block = (i) => `<g transform="rotate(${i >= 10 ? [0, 180, 45][i % 10] : 0})">${BLOCK[i % 10]}</g>`;
+// The shape box with three holes, seen from above a little: round, three corners, four corners.
+export const HOLE_AT = [-34, 0, 34];
+const shapebox = () => `<ellipse cx="0" cy="36" rx="58" ry="8" fill="#0002"/><rect x="-54" y="-24" width="108" height="58" rx="8" fill="#f2c230" stroke="#a8742a" stroke-width="4"/><rect x="-54" y="-24" width="108" height="20" rx="6" fill="#f7d65e" stroke="#a8742a" stroke-width="3"/>${HOLE.map((h, k) => `<g transform="translate(${HOLE_AT[k]} 10) scale(.8)">${h}</g>`).join('')}`;
+const BALL = '<circle r="16" fill="#e0524a" stroke="#a8322b" stroke-width="2.5"/><path d="M-16 0 Q0 8 16 0 M0 -16 Q-8 0 0 16" fill="none" stroke="#fff" stroke-width="3"/>';
+const TEDDY = '<circle cx="-11" cy="-20" r="6" fill="#a86b3c"/><circle cx="11" cy="-20" r="6" fill="#a86b3c"/><circle cy="-12" r="12" fill="#a86b3c"/><ellipse cy="-8" rx="5" ry="4" fill="#e3c193"/><circle cx="-4" cy="-14" r="1.8" fill="#2b1a10"/><circle cx="4" cy="-14" r="1.8" fill="#2b1a10"/><ellipse cy="10" rx="13" ry="13" fill="#a86b3c"/><ellipse cy="12" rx="7" ry="8" fill="#d9a877"/>';
+// Something moves where somebody hides: little lines beside the hiding place.
+const WIGGLE = '<g fill="none" stroke="#2b1a10" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M-10 -14 q8 14 0 28"/><path d="M0 -20 q11 20 0 40"/><path d="M10 -14 q8 14 0 28"/></g>';
+Object.assign(PICTURE, { wiggle: () => WIGGLE, toy: (i = 0) => toy(i), toybox: (i = 0) => toybox(i), shapebox: () => shapebox(), block: (i = 0) => block(i), ball: () => BALL, teddy: () => TEDDY });
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -345,6 +374,7 @@ export const THING_SIZE = {
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
+  wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
   dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 

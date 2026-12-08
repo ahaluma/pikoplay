@@ -155,6 +155,11 @@ export const activities = {
     why: 'Tischdecken ist Zuordnen: zu jedem Teller ein Stuhl. Wenn noch jemand kommt, braucht es einen mehr.',
     tip: 'Lassen Sie Ihr Kind den Tisch decken und fragen Sie: Reichen die Stühle für alle?',
   },
+  'tidy-room': {
+    name: 'Kinderzimmer aufräumen',
+    why: 'Aufräumen ist Sortieren: Jedes Ding hat seine Kiste. Wörter wie unter, zwischen und hinter sagen, wo etwas ist.',
+    tip: 'Räumen Sie gemeinsam auf und fragen Sie: In welche Kiste gehört das? Wohin gehört der Ball?',
+  },
   'feed-ducks': {
     name: 'Enten füttern',
     why: 'Beim Spazierengehen ist überall Mathematik: Wie viele Enten? Reicht das Brot?',

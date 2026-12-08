@@ -74,7 +74,7 @@ test('the kitchen has the friends\' places, the table with its things, the fridg
   for (const p of ['carton:2', 'egg:10', 'pile:2:0', 'pile:0:7', 'stand:visitor', 'sink']) assert.equal(b.place(p, b.layout), null, p);
   const { world, front } = b.paint(b.layout);
   assert.ok(world.length > 1000 && front.includes('path'));
-  assert.throws(() => homeBackdrop('bedroom').paint(b.layout));
+  assert.throws(() => homeBackdrop('attic').paint(b.layout));
   // The carton shows its eggs row by row, or its lid; the recipe shows eggs or a numeral.
   assert.equal((thingPicture('carton', 604).match(/ellipse/g) ?? []).length, 4 * 2);
   assert.ok(thingPicture('recipe', 105).includes('>5<'));
