@@ -97,6 +97,12 @@ export const skills = {
 };
 
 export const activities = {
+  // Eulentour K1 „Wer kommt mit?“: eltern.satz und eltern.vorschlag.
+  'who-comes-along': {
+    name: 'Wer kommt mit?',
+    why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',
+    tip: 'Fragen Sie beim Losgehen: „Wie viele sind wir heute?“ Und wenn jemand dazukommt: „Wie viele sind wir jetzt?“',
+  },
   'feed-ducks': {
     name: 'Enten füttern',
     why: 'Beim Spazierengehen ist überall Mathematik: Wie viele Enten? Reicht das Brot?',
@@ -105,5 +111,6 @@ export const activities = {
 };
 
 export const stations = {
+  crossroads: 'Kreuzung',
   pond: 'Teich',
 };

@@ -38,6 +38,8 @@ export default {
   'landing.footer': 'PikoPlay is open source. <a href="https://github.com/ahaluma/pikoplay">Source code</a> · <a href="install.html">Install</a> · <a href="parents.html">Parents</a>',
   'landing.playNow': 'Play now',
   'landing.comingSoon': 'Coming soon',
+  'place.crossroads': 'Signpost',
+  'place.crossroads.what': 'Who comes along today?',
   'place.pond': 'Pond',
   'place.pond.what': 'Feeding the ducks',
   'place.picnic': 'Picnic',

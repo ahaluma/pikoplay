@@ -231,4 +231,39 @@ export default {
     big: ['{who} only looked for a moment and says: {n}. Is that right?', '{who} is sure there were {n}. Is that right?'],
     school: ['{who} saw them only for a moment and says: {n}. Is that right?', '{who} claims there were exactly {n}. Is that right?'],
   },
+  // Asked first at the crossroads (who-comes-along). Generic wording; the crossroads has its own.
+  // N4 one-to-one counting: somebody counts, and may skip one
+  'N4:check': {
+    little: ['{who} counts. Each one once?', '{who} counted. Each one once?'],
+    middle: ['{who} counts. Did {who} count each one once?', 'Watch {who} count. Did {who} count each one once?'],
+    big: ['Watch closely how {who} counts. Did {who} count each one once?', '{who} points while counting. Did {who} count each one once?'],
+    school: ['Watch {who} count. Did {who} count each one exactly once?', '{who} counts and points at them. Did {who} count each one exactly once?'],
+  },
+  // N9 one more, one fewer
+  'N9-more:recognize': {
+    little: ['{n} {things}. One more comes. How many now?', 'One more. How many are there now?'],
+    middle: ['{n} {things}. One more comes. How many are there now?', 'Here are {n} {things}, and one more comes. How many now?'],
+    big: ['There are {n} {things}, and one more comes. How many are there now?', 'One more joins the {n} {things}. How many are there now?'],
+    school: ['There were {n} {things}. Then one more came. How many are there now?', 'One more comes to the {n} {things}. How many are there now?'],
+  },
+  'N9-fewer:recognize': {
+    little: ['{n} {things}. One goes away. How many now?', 'One is gone. How many are there now?'],
+    middle: ['{n} {things}. One goes away. How many are there now?', 'Here are {n} {things}, and one goes away. How many now?'],
+    big: ['There are {n} {things}, and one goes away. How many are there now?', 'One of the {n} {things} goes away. How many are there now?'],
+    school: ['There were {n} {things}. Then one went away. How many are there now?', 'One of the {n} {things} goes away. How many are there now?'],
+  },
+  // N17 take away, before it happens
+  'N17:predict': {
+    little: ['{n} {things}. {k} will go. How many are left?', '{k} will go soon. How many are left then?'],
+    middle: ['There are {n} {things}. Soon {k} will go. How many are left then?', '{n} {things} are here, and {k} will go soon. How many are left then?'],
+    big: ['There are {n} {things}, and soon {k} will go away. How many are left then?', 'Before they go: {n} {things}, and {k} will leave. How many are left then?'],
+    school: ['There are {n} {things}. In a moment {k} will go away. How many are left then?', 'Think ahead: {n} {things}, and {k} will leave soon. How many are left then?'],
+  },
+  // S3 left and right: the path splits, looking the way we walk
+  'S3:apply': {
+    little: ['Where is {place}?', 'Which way is {place}?'],
+    middle: ['The path splits here. Which way is {place}?', 'Here the path splits. Where is {place}?'],
+    big: ['The path splits here. Which way is {place} when we walk on?', 'Here the path splits in two. Which way is {place}?'],
+    school: ['The path splits here. Looking the way we walk, which way is {place}?', 'Here the path splits in two. Which way is {place} from where we stand?'],
+  },
 };
