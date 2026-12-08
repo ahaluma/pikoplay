@@ -39,8 +39,8 @@ export default [
     ranges: [3, 5, 10],
     occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'I brought bread. I bet the ducks are hungry.'],
     orders: [
-      ['feed-ducks.how-many', 'feed-ducks.bread', 'feed-ducks.dive', 'feed-ducks.land', 'feed-ducks.reeds', 'feed-ducks.bays', 'feed-ducks.more', 'feed-ducks.split', 'feed-ducks.ducklings', 'feed-ducks.apart', 'feed-ducks.flock'],
-      ['feed-ducks.reeds', 'feed-ducks.how-many', 'feed-ducks.land', 'feed-ducks.bread', 'feed-ducks.ducklings', 'feed-ducks.apart', 'feed-ducks.more', 'feed-ducks.bays', 'feed-ducks.split', 'feed-ducks.dive', 'feed-ducks.flock'],
+      ['feed-ducks.how-many', 'feed-ducks.bread', 'feed-ducks.dive', 'feed-ducks.land', 'feed-ducks.reeds', 'feed-ducks.more', 'feed-ducks.split', 'feed-ducks.ducklings', 'feed-ducks.apart', 'feed-ducks.flock'],
+      ['feed-ducks.reeds', 'feed-ducks.how-many', 'feed-ducks.land', 'feed-ducks.bread', 'feed-ducks.ducklings', 'feed-ducks.apart', 'feed-ducks.more', 'feed-ducks.split', 'feed-ducks.dive', 'feed-ducks.flock'],
     ],
     parents: {
       why: 'There is maths everywhere on a walk: how many ducks? Is there enough bread?',
@@ -60,7 +60,6 @@ export default [
         questions: [...ranged('N16:apply'), ...ranged('N17:apply'), ...ranged('N16:predict'), ...ranged('N16:check'), ...ranged('N17:check')], layout: 'spread', arriving: true },
       { id: 'feed-ducks.reeds', what: 'Some ducks swim behind the reeds. How many are there? Or: is what somebody guesses right?',
         questions: [...ranged('N15:predict'), ...ranged('N15:apply'), ...ranged('N15:check')], layout: 'spread', hidden: true },
-      { id: 'feed-ducks.bays', what: 'The bread should be fair for two bays.', questions: ['N12:apply'], layout: 'spread' },
       { id: 'feed-ducks.more', what: 'Which bay has more ducks? Or: the ducks fly over the bays, where will more land?',
         questions: ['N1-more:recognize', 'N1-fewer:recognize', 'N1-more:predict', 'N1-fewer:predict'], layout: 'spread' },
       { id: 'feed-ducks.split', what: 'The ducks spread over two bays. Can it be done another way?', questions: ranged('N14:apply'), layout: 'spread' },

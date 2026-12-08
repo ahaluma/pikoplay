@@ -12,7 +12,6 @@ export default [
       'feed-ducks.land': (w) => w.ducks >= 2 && w.ducks <= 9,
       'feed-ducks.reeds': (w) => w.ducks >= 2 && w.ducks <= 10,
       'feed-ducks.split': (w) => w.ducks >= 2 && w.ducks <= 10,
-      'feed-ducks.bays': (w) => w.bread >= 2,
       'feed-ducks.ducklings': (w) => w.ducks >= 3,
       'feed-ducks.flock': (w) => w.ducks >= 11,
     },

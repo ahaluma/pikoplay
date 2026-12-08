@@ -62,16 +62,44 @@ test('nobody leads: the friends other than the player\'s character speak about t
   }
 });
 
-test('the player\'s character only asks questions or says "Let\'s check." (docs/concept.md)', async () => {
-  let asked = 0, checked = 0;
+test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer (docs/concept.md)', async () => {
+  let asked = 0, checked = 0, answered = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const { stage } = await run(seed);
-    for (const l of stage.log.filter((x) => x.text && x.character === 'fox')) {
-      assert.ok(/\?$/.test(l.text) || l.text === "Let's check.", `seed ${seed}: the player's character said "${l.text}"`);
-      if (l.text === "Let's check.") checked += 1; else asked += 1;
+    stage.log.forEach((l, i) => {
+      if (!l.text || l.character !== 'fox') return;
+      const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
+      if (afterAnswer) answered += 1;
+      else if (l.text === "Let's check.") checked += 1;
+      else if (/\?$/.test(l.text)) asked += 1;
+      else assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
+    });
+  }
+  assert.ok(asked > 0 && checked > 0 && answered > 0, `asked ${asked}, checked ${checked}, answered ${answered}`);
+});
+
+test('after the child\'s answer: right, a friend agrees; wrong, "Let\'s check." and somebody else checks', async () => {
+  let agreed = 0, checks = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    for (const wrong of [false, true]) {
+      // The "child" answers the first option, or one that does not fit.
+      const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec)) : null;
+      const { stage } = await run(seed, { answer });
+      const said = stage.log.filter((l) => l.text);
+      said.forEach((l, i) => {
+        if (l.character !== 'fox' || /\?$/.test(l.text) || l.text === "Let's check.") return;
+        const next = said[i + 1];
+        if (!next) return;
+        if (next.text === 'I think so too.') { agreed += 1; assert.notEqual(next.character, 'fox'); }
+        if (next.text === "Let's check.") {
+          checks += 1;
+          const then = said[i + 2];
+          if (then) assert.notEqual(then.character, next.character, `seed ${seed}: the one who says "Let's check." checks too: "${then.text}"`);
+        }
+      });
     }
   }
-  assert.ok(asked > 0 && checked > 0, `asked ${asked}, checked ${checked}`);
+  assert.ok(agreed > 0 && checks > 0, `agreed ${agreed}, checks ${checks}`);
 });
 
 test('the player\'s character never answers a group question in the child\'s place', async () => {
