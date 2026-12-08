@@ -374,9 +374,9 @@ export function chooseQuestion(p, sit, { asked = [] } = {}) {
 //   present  characters in the scene, e.g. ['player', 'piko', 'guest']
 //   talk     how much each has spoken in this scene so far
 //   last     the phrasing of this question type said last (memory, variety)
-export function phrase(m, questionId, { group = 'middle', present = ['player', 'piko'], talk = {}, last = null, random = Math.random } = {}) {
+export function phrase(m, questionId, { group = 'middle', present = ['player', 'piko'], talk = {}, last = null, random = Math.random, language = 'en' } = {}) {
   const q = m.question[questionId];
-  const all = phrasingsFor(q, group);
+  const all = phrasingsFor(q, group, language);
   const others = all.filter((s) => s !== last);
   const out = { question: questionId, type: q.type, group, sentence: pick(others.length ? others : all, random) };
   out.asks = pickSpeaker(q.asks.filter((c) => present.includes(c)), talk, random);

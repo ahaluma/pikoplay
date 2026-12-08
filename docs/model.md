@@ -64,6 +64,7 @@ How a question sounds depends on the child's age group: `little` (under 4), `mid
 - **Equally hard** means the same terms (`terms.js`). The check compares the terms of every phrasing with those of the type.
 - **Sentence rules:** at most 6, 10, 12 or 14 words per sentence and 3 or 4 sentences, a placeholder counts as one word; no question tag, no negative question, no interjection or verdict, no quotation marks, and no words on how to operate the game (tap, drag, button…): handling is shown, never said.
 - **Placeholders:** `{things}`, `{figure}`, `{who}`, `{n}`, `{m}`, `{k}`, `{place}`, `{hideout}`. A check phrasing always names `{who}`, the one who makes the claim.
+- **Other languages** have their own phrasings with the same keys and the same rules, written in the language ([languages](languages.md)).
 - **Only what can be asked needs phrasings.** Every question a built event or an anchor ladder can ask must have them; the others get theirs with the station that asks them (the check lists the gaps as notes).
 
 ### Who asks

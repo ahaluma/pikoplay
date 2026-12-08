@@ -74,7 +74,7 @@ test('the player\'s character never answers a group question in the child\'s pla
 });
 
 test('fill puts in the values and speaks of one duck, not one ducks', () => {
-  assert.equal(fill('{n} {things} on the pond.', { n: 1, things: 'ducks' }, script.singular), '1 duck on the pond.');
+  assert.equal(fill('{n} {things} on the pond.', { n: 1, things: 'ducks' }, script.words.en.singular), '1 duck on the pond.');
   assert.equal(fill('{who} says: {k} are hidden.', { who: 'Piko', k: 1 }), 'Piko says: 1 is hidden.');
   assert.throws(() => fill('{n} and {m}', { n: 1 }), /Missing placeholder/);
 });
