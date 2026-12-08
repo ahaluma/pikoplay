@@ -486,4 +486,36 @@ export default [
         questions: ['N12:do', 'N12:apply'], layout: 'side-by-side' },
     ],
   },
+  {
+    id: 'tidy-room',
+    name: 'Tidying up the bedroom',
+    station: 'home',
+    setting: 'tidy-room',
+    twins: [],
+    guests: [0, 1],
+    occasions: ['Everything is lying on the floor in the bedroom. You cannot play like this.', 'We want to play, but the floor is full of toys.'],
+    orders: [
+      // The toys into their boxes, the blocks into the shape box, the ball and the teddy, then hide and seek.
+      ['tidy-room.toys', 'tidy-room.shapes', 'tidy-room.ball', 'tidy-room.teddy', 'tidy-room.hide'],
+      ['tidy-room.toys', 'tidy-room.teddy', 'tidy-room.shapes', 'tidy-room.ball', 'tidy-room.hide'],
+    ],
+    parents: {
+      why: 'Tidying up is sorting: every thing has its box. Words like under, between and behind tell where things are.',
+      tip: 'Tidy up together and ask: Which box does this go in? Where does the ball belong?',
+    },
+    open: [],
+    end: 'the floor is free, and we play hide and seek',
+    events: [
+      { id: 'tidy-room.toys', what: 'Every toy has its box: the cars to the cars. Which box does this go in?',
+        questions: ['P1:do', 'P1:recognize'], layout: 'spread', required: true },
+      { id: 'tidy-room.shapes', what: 'The blocks go into the shape box. Which block fits this hole? Will it fit if we turn it?',
+        questions: ['S4:recognize', 'S6:predict'], layout: 'row' },
+      { id: 'tidy-room.ball', what: 'The ball belongs under the bed (or on it, or next to it).',
+        questions: ['S1:do'], layout: 'spread' },
+      { id: 'tidy-room.teddy', what: 'The teddy sits between the pillows (or in front of them).',
+        questions: ['S2:do'], layout: 'spread' },
+      { id: 'tidy-room.hide', what: 'The floor is free. Somebody hides: behind the curtain, in the wardrobe, under the loft bed. Where?',
+        questions: ['S1:recognize', 'S2:recognize', 'S2:check'], layout: 'spread' },
+    ],
+  },
 ];

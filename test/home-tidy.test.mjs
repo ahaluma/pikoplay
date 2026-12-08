@@ -1,0 +1,150 @@
+// Tidying up the bedroom played through the visit runner with a fake stage: every event is staged, visits end with
+// every toy in the box of its kind, the blocks in the shape box, the ball and the teddy in their places and the one
+// who hid found again; every answer plays out, the player's character only asks, and the German is German.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { model, checkOwnPhrasings } from '../content/model/index.js';
+import stateModels from '../content/model/states/index.js';
+import { plan } from '../src/core/controller.js';
+import { playVisit } from '../src/play/visit.js';
+import { setLanguage } from '../src/core/languages.js';
+import script from '../src/stations/home/tidy-room.js';
+import { SCRIPTS } from '../src/stations/home/index.js';
+import PHRASINGS, { TERMS } from '../src/stations/home/tidy-phrasings.js';
+import { LINES } from '../src/stations/home/tidy-lines.js';
+import { homeBackdrop } from '../src/stage/backdrops/home.js';
+import { thingPicture, TOY_KINDS } from '../src/stage/things.js';
+import { fakeStage } from './helpers/fake-stage.mjs';
+import { seeded } from '../tools/simulate.mjs';
+
+const sm = stateModels.find((s) => s.activity === 'tidy-room');
+const activity = model.activity['tidy-room'];
+const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
+const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
+
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, player = PLAYERS[seed % 4] } = {}) {
+  setLanguage(lang);
+  try {
+    const random = seeded(seed);
+    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['home'], random });
+    const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
+    Object.assign(p, {
+      activity: 'tidy-room', group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests },
+      questions: first ? [first, ...all.filter((q) => q !== first)] : all,
+    });
+    const stage = fakeStage({ answer });
+    let after = null;
+    const watched = { ...script, end: async (ctx) => { await script.end(ctx); after = { ...ctx.v, roles: [...ctx.roles] }; } };
+    const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player, guest: guests ? (player === 'bear' ? 'hedgehog' : 'bear') : null }, state: { profile: { age } }, day: '2027-01-01', random });
+    return { ...r, plan: p, stage, after, player };
+  } finally {
+    setLanguage('en');
+  }
+}
+
+const said = (stage) => stage.log.filter((l) => l.text).map((l) => l.text);
+const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
+
+test('tidying up is a script of home, and every event stages its questions', () => {
+  assert.equal(SCRIPTS['tidy-room'], script);
+  for (const e of activity.events) {
+    const scene = script.events[e.id];
+    assert.ok(scene, `no scene for ${e.id}`);
+    for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
+  }
+});
+
+test('the own wording follows the rules, and every line is there in every language', () => {
+  assert.deepEqual(checkOwnPhrasings(model, PHRASINGS, 'tidy-room', TERMS), []);
+  const keys = Object.keys(LINES.en).sort();
+  for (const [code, lines] of Object.entries(LINES)) assert.deepEqual(Object.keys(lines).sort(), keys, code);
+});
+
+test('the bedroom has the toy boxes, the shape box, the loft bed and three hiding places', () => {
+  const b = homeBackdrop('bedroom');
+  for (const p of ['room:piko', 'room:guest', 'box:0', 'box:2', 'toy:0', 'toy:8', 'shapes', 'block:0', 'block:3', 'ball', 'teddy', 'ball:under', 'ball:on', 'ball:next',
+    'teddy:between', 'teddy:front', 'teddy:end', 'hide:wardrobe', 'hide:curtain', 'hide:bed', 'by:wardrobe', 'by:curtain', 'by:bed']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['box:3', 'toy:9', 'block:4', 'room:visitor0', 'ball:over', 'hide:door']) assert.equal(b.place(p, b.layout), null, p);
+  // The ball under the bed lies lower than the ball on it; the teddy in front of the pillows lower than between them.
+  assert.ok(b.place('ball:under', b.layout).y > b.place('ball:on', b.layout).y);
+  assert.ok(b.place('teddy:front', b.layout).y > b.place('teddy:between', b.layout).y);
+  const { world, front } = b.paint(b.layout);
+  assert.ok(world.length > 1000 && front.length > 1000);
+  for (const k of TOY_KINDS.keys()) assert.ok(thingPicture('toy', k * 10).length > 50 && thingPicture('toybox', k).length > 50);
+  assert.notEqual(thingPicture('block', 1), thingPicture('block', 11));
+});
+
+test('300 visits end with everything in its place and the one who hid found again', async () => {
+  const asked = new Set(), events = new Set();
+  let hid = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const r = await run(seed, { answer: seed % 3 === 0 ? WRONG : undefined });
+    assert.ok(r.asked.length <= r.plan.most);
+    for (const q of r.asked) asked.add(model.question[q].type);
+    for (const e of r.events) events.add(e);
+    const v = r.after;
+    assert.equal(v.toys.length, ['little', 'middle'].includes(r.plan.group) ? 6 : 9, `seed ${seed}: toys`);
+    for (const t of v.toys) assert.equal(v.kinds[t.box], t.kind, `seed ${seed}: a ${TOY_KINDS[t.kind]} in the wrong box`);
+    assert.ok(v.blocks.every((b) => b.in), `seed ${seed}: blocks`);
+    assert.notEqual(v.ball, 'floor', `seed ${seed}: ball`);
+    assert.notEqual(v.teddy, 'floor', `seed ${seed}: teddy`);
+    if (v.hider) { hid += 1; assert.ok(v.found && v.roles.includes(v.hider), `seed ${seed}: ${v.hider} still hidden`); }
+    assert.equal(r.events[0], 'tidy-room.toys');
+  }
+  assert.ok(hid > 30, `${hid} games of hide and seek`);
+  assert.equal(events.size, activity.events.length, [...events].join(', '));
+  assert.deepEqual([...asked].sort(), ['P1:do', 'P1:recognize', 'S1:do', 'S1:recognize', 'S2:check', 'S2:do', 'S2:recognize', 'S4:recognize', 'S6:predict']);
+});
+
+test('a toy in the wrong box stays there until somebody looks into the boxes', async () => {
+  let moved = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    // The fake child puts every toy into the first box.
+    const { stage, asked } = await run(seed, { first: 'P1:do' });
+    if (!asked.includes('P1:do')) continue;
+    const text = said(stage);
+    const i = text.findIndex((t) => / goes with the /.test(t));
+    assert.ok(i > 0 && text.slice(0, i).includes("Let's check."), `seed ${seed}`);
+    moved += 1;
+  }
+  assert.ok(moved > 0);
+});
+
+test('in hide and seek the friends look where the child points first', async () => {
+  let looked = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const { stage, asked, after } = await run(seed, { answer: WRONG, age: 5 });
+    const q = asked.find((x) => /^S[12]:recognize$/.test(x));
+    if (!q || !after.hider) continue;
+    const text = said(stage);
+    const pointed = stage.log.filter((l) => l.answer === 'pick').length;
+    if (text.includes('There is nobody here.') || text.includes('Hee hee. Not there!')) looked += 1;
+    assert.ok(pointed > 0);
+  }
+  assert.ok(looked > 0, 'nobody looked in the wrong place');
+});
+
+test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+  for (let seed = 1; seed <= 60; seed++) {
+    for (const lang of ['en', 'de']) {
+      const { stage, player } = await run(seed, { lang, answer: seed % 2 ? WRONG : undefined });
+      stage.log.forEach((l, i) => {
+        if (!l.text) return;
+        assert.ok(l.character, `seed ${seed}: nobody said "${l.text}"`);
+        if (l.character !== player) return;
+        const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
+        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
+      });
+    }
+  }
+});
+
+test('in German everything said is German, with no placeholder left', async () => {
+  for (let seed = 1; seed <= 90; seed++) {
+    const { stage } = await run(seed, { lang: 'de', answer: seed % 2 ? WRONG : undefined });
+    for (const l of stage.log.filter((x) => x.text)) {
+      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|are|Let us|box|toys?|block|ball|bed|under|behind)\b/, `seed ${seed}: "${l.text}"`);
+    }
+  }
+});

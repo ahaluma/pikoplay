@@ -70,3 +70,26 @@ export const TABLE_SIZE = {
   dish: THING_SIZE.dish, dishes: THING_SIZE.dishes, spoon: THING_SIZE.spoon, spoons: THING_SIZE.spoons, chair: THING_SIZE.chair,
   napkin: [16, 16], sandwiches: THING_SIZE.sandwiches, cake: THING_SIZE.cake, piece: THING_SIZE.piece, table: [276, 30],
 };
+
+// ---------- The bedroom
+
+export const ROOM_STAND = { piko: at('room:piko'), player: at('room:player'), guest: at('room:guest') };
+export const BOX = [0, 1, 2].map((j) => at(`box:${j}`));
+export const TOY_AT = Array.from({ length: 9 }, (_, i) => at(`toy:${i}`));
+export const SHAPES = at('shapes');
+export const BLOCK_AT = Array.from({ length: 4 }, (_, i) => at(`block:${i}`));
+export const BALL = { floor: at('ball'), under: at('ball:under'), on: at('ball:on'), next: at('ball:next') };
+export const TEDDY = { floor: at('teddy'), between: at('teddy:between'), front: at('teddy:front'), end: at('teddy:end') };
+export const HIDE = { wardrobe: at('hide:wardrobe'), curtain: at('hide:curtain'), bed: at('hide:bed') };
+export const BY_HIDE = { wardrobe: at('by:wardrobe'), curtain: at('by:curtain'), bed: at('by:bed') };
+// Where the hiding places are, for tapping: the wardrobe, the curtain, the curtain under the loft bed.
+export const HIDE_SPOT = { wardrobe: { x: HIDE.wardrobe.x, y: HIDE.wardrobe.y - 100 }, curtain: { x: HIDE.curtain.x, y: HIDE.curtain.y - 100 }, bed: { x: HIDE.bed.x, y: HIDE.bed.y - 70 } };
+
+export const ROOM_PICTURES = {
+  toy: (kind, colour) => thingPicture('toy', kind * 10 + colour), toybox: (kind) => thingPicture('toybox', kind), shapebox: () => thingPicture('shapebox'),
+  block: (shape, turned) => thingPicture('block', shape + (turned ? 10 : 0)), wiggle: () => thingPicture('wiggle'), ball: () => thingPicture('ball'), teddy: () => thingPicture('teddy'),
+};
+export const ROOM_SIZE = {
+  toy: THING_SIZE.toy, toybox: THING_SIZE.toybox, shapebox: THING_SIZE.shapebox, block: THING_SIZE.block, ball: THING_SIZE.ball, teddy: THING_SIZE.teddy,
+  hide: [70, 110], spot: [26, 22],
+};

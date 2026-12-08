@@ -5,7 +5,7 @@
 import { svg, place, positionOf, hop } from './tools.js';
 
 export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'look', 'think',
-  'addCharacter', 'walk', 'turn', 'say', 'wait', 'now', 'answer'];
+  'addCharacter', 'walk', 'put', 'turn', 'say', 'wait', 'now', 'answer'];
 
 // The script's layers on the stage's layers: on the ground, on the water (behind the reeds and under the
 // characters), and in front of everything.
@@ -132,6 +132,12 @@ export class ScriptStage {
 
   walk(c, at) {
     return this.stage.walkTo(this.key(c), this.toStage(at));
+  }
+
+  // The character is at `at` at once, without walking there (hide and seek: it hid while we looked away).
+  put(c, at) {
+    const g = this.stage.character(this.key(c)), p = this.toStage(at);
+    place(g, p.x, p.y, positionOf(g).s);
   }
 
   // The character turns round and looks the way the child looks (back = false: it faces us again). Then its

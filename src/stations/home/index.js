@@ -14,10 +14,11 @@ import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
 import bakeCake from './bake-cake.js';
 import layTable from './lay-table.js';
+import tidyRoom from './tidy-room.js';
 
-export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable };
+export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom };
 // Which room each activity plays in (src/stage/backdrops/home.js).
-const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining' };
+const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
