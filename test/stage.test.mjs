@@ -8,8 +8,9 @@ import { DRAWING, BACK, FIGURES, HEAD_Y, HEAD_H, HALF_WIDTH, SCALE, stamp } from
 import { voiceOf, distinct, chooseDeviceVoice, PACE, speakingRate, MIN_RATE } from '../src/stage/voices.js';
 import { Speaker, forEar } from '../src/stage/speech.js';
 import { THINGS, THING_SIZE, thingPicture, dotPicture, SIDEWAYS } from '../src/stage/things.js';
-import { hits, tapRadius, handMove, MIN_TARGET } from '../src/stage/input.js';
+import { magnet, pulled, tapRadius, handMove, MIN_TARGET } from '../src/stage/input.js';
 import { Stage, INTERFACE, seatOf, namedPlace } from '../src/stage/stage.js';
+import { isAnswer } from '../src/stage/script-stage.js';
 import { pondBackdrop, PLACES, LAYER } from '../src/stage/backdrops/pond.js';
 import { GROUPS } from '../src/core/age-group.js';
 import { seeded, switches } from '../src/stage/tools.js';
@@ -88,9 +89,9 @@ test('every thing has a picture and a size; dot pictures go to twenty', () => {
 
 test('tap help: generous targets, never smaller than 60 pixels, the hand never gives away an answer', () => {
   const a = { x: 0, y: 0, rx: 20, ry: 20, value: 'a' }, b = { x: 100, y: 0, rx: 20, ry: 20, value: 'b' };
-  assert.equal(hits([a, b], { x: 30, y: 10 }).value, 'a');
-  assert.equal(hits([a, b], { x: 80, y: 0 }).value, 'b');
-  assert.equal(hits([a, b], { x: 50, y: 200 }), null);
+  assert.equal(magnet([a, b], { x: 30, y: 10 }, 30).value, 'a');
+  assert.equal(magnet([a, b], { x: 80, y: 0 }, 30).value, 'b');
+  assert.equal(magnet([a, b], { x: 50, y: 200 }, 30), null);
   assert.equal(tapRadius(5, 1), MIN_TARGET / 2);
   assert.equal(tapRadius(5, 0.1, 40), 40);
   assert.equal(tapRadius(50, 1), 62);
@@ -99,6 +100,30 @@ test('tap help: generous targets, never smaller than 60 pixels, the hand never g
   // Several targets: the hand only lifts the thing or moves over all targets, so it never picks one.
   assert.equal(handMove([a], [a, b]).kind, 'lift');
   assert.deepEqual(handMove([a, b]).path, [a, b]);
+});
+
+test('moving things: destinations pull from far, spots draw the thing to their middle, areas only inside', () => {
+  const spot = { x: 0, y: 0, rx: 20, ry: 20, value: 'board' };
+  const pull = 100;
+  // Well beside the spot, but within its pull: it counts. Beyond the pull: it does not.
+  assert.equal(magnet([spot], { x: 110, y: 0 }, pull), spot);
+  assert.equal(magnet([spot], { x: 130, y: 0 }, pull), null);
+  // The pull catches the thing with a visible jump toward the middle, and holds it there near the centre.
+  const edge = pulled(spot, { x: 110, y: 0 }, pull);
+  assert.ok(edge.x < 110 * 0.7, String(edge.x));
+  assert.deepEqual(pulled(spot, { x: 20, y: 0 }, pull), { x: 0, y: 0 });
+  assert.deepEqual(pulled(null, { x: 300, y: 5 }, pull), { x: 300, y: 5 });
+  // A free area (a bay) keeps the thing where it was let go, only drawn inside the edge.
+  const bay = { x: 0, y: 0, rx: 200, ry: 100, free: true, value: 'left' };
+  assert.deepEqual(pulled(bay, { x: 50, y: 20 }, pull), { x: 50, y: 20 });
+  const out = pulled(bay, { x: 260, y: 0 }, pull);
+  assert.ok(Math.abs(out.x - 170) < 1e-9 && out.y === 0, JSON.stringify(out));
+  // A thing brought to a destination ends the question; a tap beside or on a character does not.
+  assert.ok(isAnswer({ thing: 'd1', target: 'right', at: null }));
+  assert.ok(!isAnswer({ miss: true }) && !isAnswer({ figure: 'piko' }));
+  // The nearest destination wins.
+  const far = { x: 400, y: 0, rx: 20, ry: 20, value: 'far' };
+  assert.equal(magnet([spot, far], { x: 260, y: 0 }, 200), far);
 });
 
 test('the stage offers every method of its interface', () => {

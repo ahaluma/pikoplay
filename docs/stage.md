@@ -55,6 +55,8 @@ Handling is shown, never said. What the child may tap or move glows: a thing pul
 | `tap(targets)` | the target's value |
 | `drag(things, targets)` | `{ thing, target, at }` |
 
+**Moving things** (`drag`) always allows both ways from the concept: tap the thing and then the destination, or drag it there with a finger. Destinations are magnetic (`MAGNET_PX`, 110 screen pixels beyond a target's edge, `magnet()`): while dragging, the nearest destination in reach pulls the thing toward its middle with a small jump and its ring lights up (`pulled()`); a free area (`free: true`, like a bay) only keeps the thing inside its edge. Letting go in reach lands the thing; a tap in reach, once a thing is chosen, counts as a tap on the destination.
+
 Every input can also return `{ figure: key }` when the child taps a character, and `{ miss: true }` for a tap or a drop beside the goal.
 
 ## The preview

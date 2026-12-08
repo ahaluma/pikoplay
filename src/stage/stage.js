@@ -480,7 +480,7 @@ export class Stage {
 
   target(t) {
     const has = t && typeof t === 'object' && !t.dataset && 'at' in t;
-    return { ...this.place(has ? t.at : t), value: has && 'value' in t ? t.value : has ? t.at : t };
+    return { ...this.place(has ? t.at : t), value: has && 'value' in t ? t.value : has ? t.at : t, ...(t?.free ? { free: true } : {}) };
   }
 }
 

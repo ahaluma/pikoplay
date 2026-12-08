@@ -35,6 +35,7 @@ The project language is **English**: code, identifiers, comments, documentation,
 - **No arithmetic symbols** in preschool.
 - **Everything is spoken.** Children do not read: the picture explains the situation, speech carries the request. Handling is shown by gaze, a pointing hand and a glow; the maths question is said.
 - **Tap help:** golden rings, glowing things, after a pause the pointing hand.
+- **Moving things: tap or drag, always both.** Wherever a child moves a thing from one place to another (bread to the board, a duck to the other bay), both ways work and count the same. *Tap:* tap the thing, then tap the destination (with only one thing, tapping the destination is enough; with only one destination, tapping the thing is enough). *Drag:* put a finger on the thing and move it there. Destinations are **magnetic** with a big radius (about 110 screen pixels beyond their edge): a thing that comes near is pulled in, the destination's ring lights up, and letting go there lands it; a tap that near counts as a tap on the destination. Let go far from any destination, the thing slides back, which is never a mistake. Every station follows this rule (decided 8 December 2026).
 - **Patterns to discover:** the changing greetings and the baby frog with its names.
 - **The secret treehouse** with its three games.
 - **Technology:** static HTML, CSS and JavaScript, no server, no build step, no third-party packages. Works offline. Data stays on the device.
