@@ -1,8 +1,7 @@
 // Speech output: every character with its own voice (src/stage/voices.js), all with the same device voice.
 // Everything the game says is spoken; children do not read (docs/concept.md).
 import { voiceOf, SPEECH_SPEED, PACE, speakingRate, chooseDeviceVoice, choosePlayerVoice, playerVoice } from './voices.js';
-
-export const LANGUAGE = { code: 'en', bcp: 'en-GB' };
+import { language as current, bcp } from '../core/languages.js';
 
 // What the speech engine gets: no quotation marks or ellipses, single spaces.
 export const forEar = (text) => String(text).replace(/[“”"…]/g, '').replace(/\s+([,.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
@@ -14,13 +13,15 @@ export class Speaker {
   // synth: window.speechSynthesis or a fake. tempo: 1, or 0.03 in a fast run. mute: never use the engine.
   // player: the drawing of the player's character; sex: 'girl', 'boy' or null, from the child's profile. With
   // both, the player's character speaks like a girl or a boy (playerVoice in src/stage/voices.js).
-  constructor({ synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, mute = false, tempo = 1, group = 'middle', player = null, sex = null } = {}) {
-    Object.assign(this, { synth, Utterance, mute, tempo, group, player, sex, on: true, voice: undefined, childVoice: undefined, log: [] });
+  // language: the code the voices speak ('en', 'de'); by default the language that holds when the speaker
+  // is made (src/core/languages.js), so the frame sets the child's language before a visit starts.
+  constructor({ synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, mute = false, tempo = 1, group = 'middle', player = null, sex = null, language = current() } = {}) {
+    Object.assign(this, { synth, Utterance, mute, tempo, group, player, sex, language, on: true, voice: undefined, childVoice: undefined, log: [] });
   }
 
   // The device voice for the player's character when it sounds like a girl or a boy, chosen once; else null.
   playerDeviceVoice() {
-    if (this.childVoice === undefined) this.childVoice = choosePlayerVoice(this.synth?.getVoices?.() ?? [], this.sex, LANGUAGE.code, globalThis.navigator?.languages ?? []);
+    if (this.childVoice === undefined) this.childVoice = choosePlayerVoice(this.synth?.getVoices?.() ?? [], this.sex, this.language, globalThis.navigator?.languages ?? []);
     return this.childVoice;
   }
 
@@ -37,7 +38,7 @@ export class Speaker {
 
   // The one device voice, chosen once per session.
   deviceVoice() {
-    if (this.voice === undefined) this.voice = chooseDeviceVoice(this.synth?.getVoices?.() ?? [], LANGUAGE.code, globalThis.navigator?.languages ?? []);
+    if (this.voice === undefined) this.voice = chooseDeviceVoice(this.synth?.getVoices?.() ?? [], this.language, globalThis.navigator?.languages ?? []);
     return this.voice;
   }
 
@@ -82,7 +83,7 @@ export class Speaker {
       }
       try {
         const u = new this.Utterance(sentence);
-        u.lang = voice?.lang ?? LANGUAGE.bcp;
+        u.lang = voice?.lang ?? bcp(this.language);
         if (voice) u.voice = voice;
         u.pitch = pitch;
         u.rate = rate;

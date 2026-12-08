@@ -49,7 +49,7 @@ A station module exports `async play(ctx)` and resolves to `{ state }`:
 | ctx | |
 | --- | --- |
 | `root` | an empty element that fills the screen (`id="stage"`) |
-| `child` | `{ id, name, state, memory }`; `state.profile` is `{ age, character, countsTo, sex }`; `memory.today` is reset per day |
+| `child` | `{ id, name, state, memory }`; `state.profile` is `{ age, character, countsTo, sex, language }`; `memory.today` is reset per day |
 | `model` | the data model |
 | `plan` | the controller's plan for this visit |
 | `speed` | 1, or 0.03 with `?fast` |
@@ -70,6 +70,7 @@ Up to six children per device (`MAX_CHILDREN`, `src/frame/children.js`). Each ha
 | Play time | 5, 10, 15, 20 minutes per day | then the friends get tired |
 | Counts safely up to | not sure, 3, 5, 10, 20 | optional; where the counting probe starts |
 | Character | Smiley or one of the animals (`PICKABLE`) | the child's own character |
+| Language of the game | the languages that are ready ([languages](languages.md)) | what the friends speak with the child; shown only when there is more than one |
 
 Changing the age keeps what the child has shown. New characters (kangaroo, penguin, unicorn) appear in the picker as soon as they are in `content/characters.js`.
 
@@ -84,7 +85,7 @@ Changing the age keeps what the child has shown. New characters (kangaroo, pengu
 
 ## Storage
 
-One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings }`. Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
+One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings }`; `settings.language` is the language of the website on this device ([languages](languages.md)). Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
 
 ## Offline and install
 
