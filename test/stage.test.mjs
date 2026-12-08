@@ -84,7 +84,7 @@ test('every thing has a picture and a size; dot pictures go to twenty', () => {
   for (const s of SIDEWAYS) assert.ok(THINGS.includes(s), s);
   for (let n = 0; n <= 20; n += 1) assert.ok(dotPicture(n).startsWith('<svg'), String(n));
   assert.throws(() => dotPicture(21), /No dot picture/);
-  assert.throws(() => thingPicture('plate'), /Unknown thing: plate/);
+  assert.throws(() => thingPicture('teapot'), /Unknown thing: teapot/);
 });
 
 test('tap help: generous targets, never smaller than 60 pixels, the hand never gives away an answer', () => {

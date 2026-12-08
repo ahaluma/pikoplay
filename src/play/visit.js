@@ -39,6 +39,8 @@
 //   pointAt  (value) => id: what a friend points at while saying the answer of a group question (a duck in the
 //            bay with more), so that "here" and "there" are clear
 //   before   () => promise: what happens between the question and the answer (ducks dive, fly away)
+//   childOnly  only the child is asked, never the group: "you" in the question is the child (the picnic's
+//            "How many are on your plate?")
 import { situation, successors } from '../core/state-tree.js';
 import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
 import { groupQuestion, said, pickSpeaker, whoBrings } from '../core/cast.js';
@@ -245,7 +247,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
   const friends = ctx.roles.filter((r) => r !== 'player');
   // A claim needs three: one who says it, one who asks about it and one who answers. Nobody judges their own
   // claim, and the player's character neither claims nor answers; so with Piko alone a claim is left out.
-  const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !['tapEach', 'putOut', 'split'].includes(s.answer.kind)
+  const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !s.childOnly && !['tapEach', 'putOut', 'split'].includes(s.answer.kind)
     && !(s.claim && friends.length < 2));
   if (!fitting.length) return { state, result: null };
   const [type, spec] = fitting[Math.floor(random() * fitting.length)];

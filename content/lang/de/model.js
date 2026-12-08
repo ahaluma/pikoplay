@@ -98,6 +98,11 @@ export const skills = {
 
 export const activities = {
   // Eulentour K1 „Wer kommt mit?“: eltern.satz und eltern.vorschlag.
+  'share-snack': {
+    name: 'Picknick teilen',
+    why: 'Gerecht teilen heißt: Jeder bekommt gleich viele. Und manchmal bleibt etwas übrig.',
+    tip: 'Lassen Sie Ihr Kind beim nächsten Snack austeilen: einer für dich, einer für mich. Wer hat mehr?',
+  },
   'who-comes-along': {
     name: 'Wer kommt mit?',
     why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',
@@ -113,4 +118,5 @@ export const activities = {
 export const stations = {
   crossroads: 'Kreuzung',
   pond: 'Teich',
+  picnic: 'Picknick',
 };

@@ -49,6 +49,44 @@ const PICTURE = {
   'bag-empty': () => '<path d="M-20 -4 L-16 -14 L16 -12 L20 -2 L14 4 L-16 5Z" fill="#d8b98a" stroke="#a9743c" stroke-width="3" stroke-linejoin="round"/><path d="M-10 -6 L8 -4" stroke="#a9743c" stroke-width="2" opacity=".6"/>',
 };
 
+// ---------- The picnic: snacks, plates, the tray, the box, napkins and the bin (Eulentour js/quer/picknickdinge.js)
+
+// One place on a plate or on the tray at the picnic.
+export const SNACK_PLACE = 56;
+// The plate: a field of five by two in the colours of a plate, so the pieces lie in places as on the tray.
+export const PLATE = { rim: '#b9ab95', light: '#fffdf8', dark: '#d9cfbf' };
+const big = (picture) => `<g transform="scale(1.5)">${picture}</g>`;
+// Every snack fits one place, like the biscuit and the grape in Eulentour.
+const SNACK = {
+  biscuit: '<circle r="13" fill="#d89a4a"/><circle r="13" fill="none" stroke="#b97a32" stroke-width="2"/><g fill="#5a3a22"><circle cx="-4" cy="-4" r="2.4"/><circle cx="5" cy="-1" r="2.4"/><circle cx="-1" cy="6" r="2.4"/></g>',
+  grape: '<path d="M0 -12 q3 -6 8 -6" fill="none" stroke="#5a7a2a" stroke-width="2.4" stroke-linecap="round"/><circle r="12.5" fill="#7b4fb5"/><circle r="12.5" fill="none" stroke="#5a3690" stroke-width="2"/><circle cx="-4" cy="-4" r="3.6" fill="#fff" opacity=".55"/>',
+  strawberry: '<path d="M0 14 Q-14 4 -13 -6 Q-12 -12 0 -11 Q12 -12 13 -6 Q14 4 0 14Z" fill="#e2393b" stroke="#b5262a" stroke-width="2" stroke-linejoin="round"/><path d="M-9 -11 L-4 -16 L0 -12 L4 -16 L9 -11 L0 -8Z" fill="#4f9a3a"/><g fill="#ffe08a"><circle cx="-5" cy="-3" r="1.3"/><circle cx="4" cy="-4" r="1.3"/><circle cx="-1" cy="3" r="1.3"/><circle cx="6" cy="3" r="1.3"/><circle cx="-6" cy="5" r="1.3"/></g>',
+  cherry: '<path d="M0 -2 Q2 -14 10 -18" fill="none" stroke="#5a7a2a" stroke-width="2.4" stroke-linecap="round"/><circle cy="4" r="11" fill="#b8202e" stroke="#87151f" stroke-width="2"/><circle cx="-4" cy="0" r="3" fill="#fff" opacity=".5"/>',
+  blueberry: '<circle r="11" fill="#3f4f9e" stroke="#2c3874" stroke-width="2"/><path d="M-3 -9 L0 -6 L3 -9 M0 -6 V-10" stroke="#2c3874" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="-4" cy="2" r="2.6" fill="#fff" opacity=".35"/>',
+  apple: '<path d="M-15 -5 Q0 -1 15 -5 Q12 12 0 13 Q-12 12 -15 -5Z" fill="#fff6d8" stroke="#e0c98f" stroke-width="1.5"/><path d="M15 -5 Q12 12 0 13 Q-12 12 -15 -5" fill="none" stroke="#d23a30" stroke-width="4" stroke-linecap="round"/><ellipse cx="-3" cy="-1" rx="1.6" ry="2.4" fill="#6b3d1c"/><ellipse cx="3" cy="-1" rx="1.6" ry="2.4" fill="#6b3d1c"/>',
+  mandarin: '<path d="M-13 4 Q-12 -12 2 -12 Q14 -10 13 4 Q0 -2 -13 4Z" fill="#f59a23" stroke="#d1761a" stroke-width="2" stroke-linejoin="round"/><path d="M-8 -4 Q0 -9 8 -5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>',
+};
+export const SNACKS = Object.keys(SNACK);
+Object.assign(PICTURE, Object.fromEntries(SNACKS.map((k) => [k, () => big(SNACK[k])])), {
+  plate: () => field(5, 2, SNACK_PLACE, PLATE),
+  tray: () => field(5, 4, SNACK_PLACE),
+  // The box the snack comes in, closed and open.
+  box: () => big('<ellipse cx="0" cy="20" rx="28" ry="5" fill="#0002"/><rect x="-25" y="-10" width="50" height="30" rx="6" fill="#2f7fd0"/><g fill="#fff" opacity=".9"><circle cx="-12" cy="6" r="3"/><circle cx="0" cy="9" r="3"/><circle cx="12" cy="6" r="3"/></g><ellipse cx="0" cy="-10" rx="27" ry="8" fill="#5aa3e8" stroke="#2f7fd0" stroke-width="3"/><ellipse cx="0" cy="-13" rx="8" ry="3" fill="#2f7fd0"/>'),
+  'box-open': () => big('<ellipse cx="0" cy="20" rx="28" ry="5" fill="#0002"/><g transform="translate(-30 12) rotate(-16)"><ellipse rx="24" ry="7" fill="#5aa3e8" stroke="#2f7fd0" stroke-width="3"/></g><rect x="-25" y="-10" width="50" height="30" rx="6" fill="#2f7fd0"/><g fill="#fff" opacity=".9"><circle cx="-12" cy="6" r="3"/><circle cx="0" cy="9" r="3"/><circle cx="12" cy="6" r="3"/></g><ellipse cx="0" cy="-10" rx="25" ry="7" fill="#1c4f86"/>'),
+  napkin: () => big('<g transform="rotate(-6)"><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#fffdf8" stroke="#d9cbb3" stroke-width="2.4"/><path d="M-17 -6 H17 M-17 6 H17" stroke="#9ecbe8" stroke-width="3" opacity=".8"/></g>'),
+  crumpled: () => big('<path d="M-14 2 L-10 -10 L-2 -14 L8 -11 L14 -3 L12 8 L3 13 L-8 11Z" fill="#fffdf8" stroke="#cdbfa6" stroke-width="2.4" stroke-linejoin="round"/><path d="M-8 -4 L0 0 L-3 8 M2 -9 L5 -1 L11 2" fill="none" stroke="#cdbfa6" stroke-width="2"/>'),
+  // The bin, origin in its middle.
+  bin: () => '<g transform="translate(0 34)"><ellipse cx="0" cy="2" rx="30" ry="8" fill="#0002"/><path d="M-24 0 L-30 -66 H30 L24 0Z" fill="#6f7f8c" stroke="#4c5a66" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -58 V-8 M0 -58 V-8 M12 -58 V-8" stroke="#4c5a66" stroke-width="3" opacity=".6"/><ellipse cx="0" cy="-66" rx="32" ry="8" fill="#2f3840"/><ellipse cx="0" cy="-66" rx="32" ry="8" fill="none" stroke="#4c5a66" stroke-width="3"/></g>',
+  // The picnic blanket, red and white like a tablecloth; origin in its middle.
+  blanket: () => {
+    const w = 740, h = 140;
+    let lines = '';
+    for (let x = -w + 40; x < w; x += 80) lines += `<rect x="${x}" y="${-h}" width="40" height="${2 * h}" fill="#fff" opacity=".28"/>`;
+    for (let y = -h + 30; y < h; y += 70) lines += `<rect x="${-w}" y="${y}" width="${2 * w}" height="35" fill="#fff" opacity=".28"/>`;
+    return `<rect x="${-w}" y="${-h + 8}" width="${2 * w}" height="${2 * h}" rx="22" fill="#0002"/><rect x="${-w}" y="${-h}" width="${2 * w}" height="${2 * h}" rx="22" fill="#d8453b"/>${lines}<rect x="${-w}" y="${-h}" width="${2 * w}" height="${2 * h}" rx="22" fill="none" stroke="#8f2a22" stroke-width="6"/>`;
+  },
+});
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -63,6 +101,9 @@ export const THINGS = Object.keys(PICTURE);
 export const THING_SIZE = {
   duck: [46, 42], 'mother-duck': [46, 42], duckling: [40, 38], 'duck-diving': [46, 42], 'duck-flying': [46, 42],
   bread: [30, 30], 'bread-board': [2.5 * PLACE, PLACE], bag: [22, 28], 'bag-empty': [22, 12],
+  ...Object.fromEntries(SNACKS.map((k) => [k, [24, 24]])),
+  plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
+  napkin: [30, 30], crumpled: [26, 26], bin: [34, 40], blanket: [740, 140],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

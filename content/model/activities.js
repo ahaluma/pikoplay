@@ -104,4 +104,44 @@ export default [
         questions: [...ranged('N17:predict', [3]), ...ranged('N17:apply', [3]), ...ranged('N9-fewer:recognize', [3])], layout: 'row', required: true, arriving: true },
     ],
   },
+  {
+    // The picnic (Eulentour PK "Picknick", docs/station-plans.md): the snack goes on the tray, the child shares
+    // it out onto the plates, and the friends talk about who has how many. Sharing stays small (up to three
+    // each); only counting to twenty and estimating get a full tray.
+    id: 'share-snack',
+    name: 'Sharing the snack',
+    station: 'picnic',
+    setting: 'share-snack',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5, 10, 20],
+    occasions: ['I am hungry. Let us have a picnic.', 'I brought a snack for all of us.'],
+    orders: [
+      // The snack is on the tray before anybody shares it; somebody gets one more after the sharing, and only
+      // then do we compare. Spreading out one's own pieces comes before or after.
+      ['share-snack.tray', 'share-snack.share', 'share-snack.one-more', 'share-snack.compare', 'share-snack.spread'],
+      ['share-snack.tray', 'share-snack.share', 'share-snack.spread', 'share-snack.one-more', 'share-snack.compare'],
+    ],
+    parents: {
+      why: 'Sharing fairly means giving everybody the same number, and seeing what is left over.',
+      tip: 'When you share a snack, let your child hand it out: one for you, one for me. Who has more?',
+    },
+    open: [
+      { id: 'share-snack.share-out', what: 'The child shares the snack out onto the plates.' },
+      { id: 'share-snack.tidy', what: 'The child puts the napkin into the bin.' },
+    ],
+    end: 'eaten and tidied up',
+    events: [
+      { id: 'share-snack.tray', what: 'The snack goes on the tray. How many are there? About how many? Count them all.',
+        questions: [...ranged('N6:recognize', [3, 5, 10]), 'N21:do', 'N22:recognize'], layout: 'spread', required: true },
+      { id: 'share-snack.share', what: 'Everybody should get the same number. The child shares them out; or the friends share them out and some are left over.',
+        questions: ['N12:do', 'N12:apply'], layout: 'side-by-side', required: true },
+      { id: 'share-snack.one-more', what: 'Somebody gives the child one more. How many will you have then?',
+        questions: ranged('N9-more:predict', [3, 5]), layout: 'side-by-side' },
+      { id: 'share-snack.compare', what: 'Who has more, you or a friend? Do we all have the same number? How many are on your plate?',
+        questions: [...ranged('N6:recognize', [3]), ...ranged('N8-more:recognize', [3, 5]), ...ranged('N8-same:check', [3, 5])], layout: 'side-by-side' },
+      { id: 'share-snack.spread', what: 'A friend spreads out their pieces and thinks they have more now.',
+        questions: ranged('N7:check', [3]), layout: 'side-by-side' },
+    ],
+  },
 ];

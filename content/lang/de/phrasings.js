@@ -109,6 +109,12 @@ export default {
     school: ['Alle schwimmen in einer Reihe. Wer ist der Erste?', 'Schau genau, wo die Reihe anfängt. Wer ist der Erste?'],
   },
   // N12 share fairly
+  'N12:do': {
+    little: ['Verteil sie. Alle gleich viele.', 'Alle sollen gleich viele haben.'],
+    middle: ['Verteilst du die {things}? Alle sollen gleich viele bekommen.', 'Teil die {things} aus, alle bekommen gleich viele.'],
+    big: ['Verteilst du die {things}? Wir sollen alle gleich viele bekommen.', 'Teil die {things} so aus, dass alle gleich viele haben.'],
+    school: ['Verteil die {things} gerecht, sodass alle gleich viele bekommen.', 'Teilst du die {things} so aus, dass wir alle gleich viele haben?'],
+  },
   'N12:apply': {
     little: ['Zwei wollen gerecht teilen. Welcher Haufen?', 'Welchen Haufen können zwei gerecht teilen?'],
     middle: ['Zwei Freunde wollen gerecht teilen. Welchen Haufen können sie teilen?', 'Welchen Haufen können zwei Freunde gerecht teilen?'],
@@ -244,6 +250,12 @@ export default {
     middle: ['{n} {things}. Einer kommt dazu. Wie viele sind es jetzt?', 'Hier sind {n} {things}, einer kommt dazu. Wie viele sind es jetzt?'],
     big: ['Hier sind {n} {things}, und einer kommt dazu. Wie viele sind es jetzt?', 'Zu den {n} {things} kommt einer dazu. Wie viele sind es jetzt?'],
     school: ['Es waren {n} {things}. Dann kam einer dazu. Wie viele sind es jetzt?', 'Zu {n} {things} kommt einer dazu. Wie viele sind es jetzt?'],
+  },
+  'N9-more:predict': {
+    little: ['{n} und einer dazu. Wie viele dann?', 'Gleich kommt einer dazu. Wie viele dann?'],
+    middle: ['Es sind {n}. Gleich kommt einer dazu. Wie viele sind es dann?', 'Kommt noch einer dazu, wie viele {things} sind es dann?'],
+    big: ['Es sind {n} {things}. Gleich kommt einer dazu. Wie viele sind es dann?', 'Zu den {n} kommt gleich einer dazu. Wie viele sind es dann?'],
+    school: ['Es sind {n} {things}. Gleich kommt noch einer dazu. Wie viele sind es dann?', 'Denk voraus: {n} {things} und einer dazu. Wie viele sind das?'],
   },
   'N9-fewer:recognize': {
     little: ['{n} {things}. Einer geht weg. Wie viele jetzt?', 'Einer ist weg. Wie viele sind es jetzt?'],

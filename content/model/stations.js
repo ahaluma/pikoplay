@@ -46,4 +46,23 @@ export default [
       activities: ['feed-ducks'],
     },
   },
+  {
+    // The picnic (Eulentour PK, docs/station-plans.md): the friends spread the blanket, the snack goes on the
+    // tray, the child shares it out onto the plates, and the friends talk about who has how many.
+    id: 'picnic', name: 'Picnic', kind: 'place',
+    wish: ['I am hungry. Let us have a picnic.', 'I would like a picnic on the meadow. I brought a snack.'],
+    limit: { questions: 3 },
+    setup: {
+      id: 'picnic', name: 'Meadow with blanket, plates and tray',
+      knobs: [
+        range([3, 5, 10, 20]),
+        guests(0, 1),
+        // How many pieces are on the tray at first. Everybody gets at most three when sharing; what is more
+        // goes back into the box (the state model). So a full tray (10 to 20) only comes for counting to
+        // twenty and estimating.
+        { id: 'snacks', what: 'pieces on the tray at first', from: 3, to: 20, learning: true },
+      ],
+      activities: ['share-snack'],
+    },
+  },
 ];

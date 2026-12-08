@@ -99,6 +99,15 @@ question a skill needs to become secure.
 - Moved: the greeting riddle (to the patterns step); choosing the next place at the signpost, getting tired,
   going home and the treehouse invitation (to "the day").
 
+**Changed while building** (8 December 2026)
+
+- Spreading out: the claim says a number, as many as before or one more ("Now I have four."), so the answer
+  is sometimes yes and sometimes no; only level 3, because a plate never holds more than three or four.
+- Who has more: asked after somebody gave the child one more, so the two plates really differ. Afterwards the
+  others take one more from the box too, so it is fair again.
+- "How many on your plate", "who has more" and "if I give you one more" are only asked to the child, never
+  among the friends, because "you" is the child.
+
 **Kept from Eulentour:** the guest on the bench, the visitor joining and greeting, asking the way, everybody
 turning round so their left is the child's left, the child tapping the left or right end of the path, "one
 came, one went: as many as before".
@@ -110,3 +119,58 @@ came, one went: as many as before".
   "Let's check." to a friend's answer.
 - After the child's answer a friend agrees, or somebody says "Let's check." and somebody else counts.
 - The visitor takes part in the talk while there and is counted.
+
+---
+
+## Picnic: sharing (approved and built 8 December 2026)
+
+From Eulentour PK "Picknick", the picnic that runs in Eulentour's day. Eulentour's older picnic scripts P1
+(laying the table) and P2a to P2d (biscuit games) never ran in the day; they are not carried over. The juice in
+see-through cups is new in the concept and comes as its own activity in the next step.
+
+**Story.** The friends find a nice spot, spread the blanket and unpack. Whoever's turn it is to bring the snack
+(it rotates, the player's character too) puts it on the tray: biscuits, grapes, strawberries, cherries,
+blueberries, apple or mandarin pieces, never the same as on the two visits before. We count them, because
+everybody should get some. The child shares them out onto the plates by hand (tap or drag). Then the friends
+talk about how it came out, sort it out, eat, and tidy up.
+
+**Small numbers.** Sharing is practised with small amounts: everybody gets up to three, so the tray has up to
+nine with three friends. Only counting to twenty and estimating get a full tray (10 to 20).
+
+**Questions** (at most 3 per visit)
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| The tray | N6 find how many (recognize) | How many strawberries are on the tray? | Wie viele Erdbeeren sind das? | 3, 5, 10 |
+| The tray | N21 count to 20 (do) | Count the grapes. I count along. | Zähl die Weintrauben. Ich zähle mit. | 20 |
+| The tray | N22 estimate (recognize) | Before we count: are these about 5, 10 or 20? | Bevor wir zählen: Sind das ungefähr fünf, zehn oder zwanzig? | about 5, 10, 20 |
+| Sharing out | N12 share fairly (do) | Can you share them out, so everybody gets the same? | Verteilst du sie? Jeder soll gleich viele bekommen. | up to 3 each |
+| After sharing | N6 find how many (recognize) | How many are on your plate? | Wie viele liegen auf deinem Teller? | 3 |
+| After sharing | N8 more (recognize) | Who has more, you or the bear? | Wer hat mehr, du oder der Bär? | 3, 5 |
+| After sharing | N8 the same number (check) | *"I think we all have the same."* Is that right? | *„Ich glaube, wir haben alle gleich viele."* Stimmt das? | 3, 5 |
+| After sharing | N12 share fairly (apply) | Everybody has 2. How many are left over? | Jeder hat zwei. Wie viele bleiben übrig? | up to 3 each |
+| Sorting it out | N9 one more (predict) | If I give you one more, how many will you have? | Wenn ich dir noch einen gebe, wie viele hast du dann? | 3, 5 |
+| Spread out | N7 amount stays the same (check) | *"I spread mine out. Now I have four."* Is that right? | *„Ich habe meine anders hingelegt. Jetzt habe ich vier."* Stimmt das? | 3 |
+
+The German comes from Eulentour's `js/stationen/picknick/saetze.js` (frage.*, verteilen.*, 6a to 6f).
+
+Every answer counts: the child's sharing is never wrong. If one plate has more, somebody says so ("You have
+more than me."), and the friends sort it out by passing one over, which leads to "How many do you have now?".
+A wrong count on the tray plays out: the friends share by that number and see what is left or missing.
+
+**Removed compared with Eulentour PK**
+
+- Questions: Z3 number word sequence; Z4 one-to-one on the tray (counting to twenty takes its place for the
+  full tray); Z1 rough more or fewer; Z8 fewer (more and the same stay); Z5 "give the bear two" and Z17 "one is
+  eaten" in the talk; E1 bundling tens (first grade, may come back later).
+- The tray of 10 to 20 for every child: now the tray is small unless counting to twenty or estimating is due.
+- Piko leading the talk: the questions rotate among the friends, and the player's character asks too.
+
+**Kept from Eulentour:** finding a spot, the blanket, unpacking, the seven snacks, the tray, the child sharing
+by hand, the talk about who has how many, agreeing, eating, the paper napkins into the bin, tidying up.
+
+**New**
+
+- Question: N12 share fairly (do), with the friends' reaction to the plates; the claims are said first.
+- Bringing the snack rotates through everybody.
+- Pouring the juice is only story here; comparing the see-through cups is the next activity.

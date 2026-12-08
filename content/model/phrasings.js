@@ -109,6 +109,12 @@ export default {
     school: ['They all swim in a row. Who is first?', 'Look where the row begins. Who is first?'],
   },
   // N12 share fairly
+  'N12:do': {
+    little: ['Share them: same number for all.', 'Give us all the same number.'],
+    middle: ['Share out the {things}, the same number for us all.', 'Can you share them out? All get the same number.'],
+    big: ['Share out the {things} so we all get the same number.', 'Can you share them out? Everybody should get the same number.'],
+    school: ['Share out the {things} fairly, so that everybody gets the same number.', 'Can you share the {things} out so we all get the same number?'],
+  },
   'N12:apply': {
     little: ['Two want to share fairly. Which heap?', 'Which heap can two share fairly?'],
     middle: ['Two friends want to share fairly. Which heap can they share?', 'Which heap can two friends share fairly?'],
@@ -245,6 +251,12 @@ export default {
     middle: ['{n} {things}. One more comes. How many are there now?', 'Here are {n} {things}, and one more comes. How many now?'],
     big: ['There are {n} {things}, and one more comes. How many are there now?', 'One more joins the {n} {things}. How many are there now?'],
     school: ['There were {n} {things}. Then one more came. How many are there now?', 'One more comes to the {n} {things}. How many are there now?'],
+  },
+  'N9-more:predict': {
+    little: ['{n} and one more. How many then?', 'One more comes. How many then?'],
+    middle: ['There are {n}. One more comes. How many will there be?', 'If one more comes, how many {things} will there be?'],
+    big: ['There are {n} {things}. If one more comes, how many will there be?', 'One more is coming to the {n}. How many will there be then?'],
+    school: ['There are {n} {things}. One more will come. How many will there be then?', 'Think ahead: {n} {things} and one more. How many will that make?'],
   },
   'N9-fewer:recognize': {
     little: ['{n} {things}. One goes away. How many now?', 'One is gone. How many are there now?'],
