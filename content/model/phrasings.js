@@ -1,0 +1,209 @@
+// Phrasings: how a question sounds for each age group (little, middle, big, school). Key: the question type
+// (family with part, and perspective), the same for every number range. Every group has at least two equally
+// hard phrasings with the same terms (terms.js), for variety.
+//
+// Only questions that a built activity or an anchor ladder can ask need phrasings; the others get theirs
+// with the station that asks them (index.js reports the gaps as notes).
+//
+// Placeholders: {things} the things (plural), {figure} a character, {who} who acts or claims, {n} {m} {k}
+// numbers, {place} where something is, {hideout} what hides something.
+// Sentence rules: see docs/model.md#phrasings (index.js, checkSentence).
+export default {
+  // N1 compare amounts roughly
+  'N1-more:recognize': {
+    little: ['Where are more {things}?', 'Which side has more {things}?'],
+    middle: ['Where are more {things}, here or there?', 'Look: where are there more {things}?'],
+    big: ['There are {things} here and there too. Where are more?', 'Look at both sides. Where are there more {things}?'],
+    school: ['Compare the two sides. Where are there more {things}?', 'There are {things} on both sides. Which side has more?'],
+  },
+  'N1-fewer:recognize': {
+    little: ['Where are fewer {things}?', 'Which side has fewer {things}?'],
+    middle: ['Where are fewer {things}, here or there?', 'Look: where are there fewer {things}?'],
+    big: ['There are {things} here and there too. Where are fewer?', 'Look at both sides. Where are there fewer {things}?'],
+    school: ['Compare the two sides. Where are there fewer {things}?', 'There are {things} on both sides. Which side has fewer?'],
+  },
+  'N1-more:predict': {
+    little: ['They will spread out. Where will more be?', 'Soon they settle. Where will more be?'],
+    middle: ['Soon the {things} spread out. Where will there be more?', 'The {things} are about to settle. Which side will have more?'],
+    big: ['In a moment the {things} spread out. Where will there be more?', 'Watch the {things}. Where will more of them end up?'],
+    school: ['In a moment the {things} spread over both sides. Where will there be more?', 'Before the {things} settle: which side will end up with more?'],
+  },
+  'N1-fewer:predict': {
+    little: ['They will spread out. Where will fewer be?', 'Soon they settle. Where will fewer be?'],
+    middle: ['Soon the {things} spread out. Where will there be fewer?', 'The {things} are about to settle. Which side will have fewer?'],
+    big: ['In a moment the {things} spread out. Where will there be fewer?', 'Watch the {things}. Where will fewer of them end up?'],
+    school: ['In a moment the {things} spread over both sides. Where will there be fewer?', 'Before the {things} settle: which side will end up with fewer?'],
+  },
+  // N2 small amounts at a glance
+  'N2:recognize': {
+    little: ['Look quickly! Which has just as many?', 'Quick look! Which shows as many?'],
+    middle: ['Look closely! Where are just as many?', 'It closes again soon. Where are just as many?'],
+    big: ['Look very closely, it is quick! Where are just as many?', 'That was only there for a moment. Where are just as many?'],
+    school: ['The {things} are only visible for a moment. Where are just as many?', 'Remember the picture, it disappears soon. Where are just as many?'],
+  },
+  // N3 number word sequence
+  'N3:do': {
+    little: ['We count. Tap at each number.', 'Count along! Tap at every number.'],
+    middle: ['We count together. At each number, tap one of the {things}.', 'Count with me. At every number you tap one.'],
+    big: ['We count together, and you tap one at each number.', 'I count, you tap along: one at every number.'],
+    school: ['We count together. Tap exactly one of the {things} at each number.', 'I say the numbers, and you tap exactly one at each number.'],
+  },
+  // N4 one-to-one counting
+  'N4:do': {
+    little: ['Tap each one once.', 'Tap every one once.'],
+    middle: ['Tap each of the {things} once. I count along.', 'Tap every one of the {things} once. I count.'],
+    big: ['Tap each of the {things} just once, and I count along.', 'You tap the {things}, each one only once. I count.'],
+    school: ['Tap each of the {things} exactly once, none twice. I count along.', 'Tap the {things} one after another, each exactly once. I count along.'],
+  },
+  // N5 give an amount
+  'N5:apply': {
+    little: ['{n} friends are coming. Put one out for each.', 'Soon {n} friends come. Each needs one.'],
+    middle: ['{n} friends are coming soon. Put out one for each.', 'Soon {n} friends will be here. Get one ready for each.'],
+    big: ['Soon {n} friends arrive, and each needs one of the {things}. Put them out.', '{n} friends will be here soon. Put out one for each.'],
+    school: ['Soon {n} friends arrive. Put out exactly one for each.', '{n} friends are coming, and each gets one. Put out just enough for them.'],
+  },
+  'N5:check': {
+    little: ['{who} gives {figure} {n} {things}. Is that right?', '{who} says: {n} {things}. Is that right?'],
+    middle: ['{who} gave {figure} {n} {things}. Is that right?', '{who} says {figure} now has {n} {things}. Is that right?'],
+    big: ['{who} gave {figure} some {things} and says: that makes {n}. Is that right?', '{who} thinks {figure} has {n} {things} now. Is that right?'],
+    school: ['{who} put down {things} for {figure} and says: exactly {n}. Is that right?', '{who} claims {figure} now has exactly {n} {things}. Is that right?'],
+  },
+  // N6 find how many
+  'N6:recognize': {
+    little: ['How many {things} are there?', 'How many {things} do you see?'],
+    middle: ['How many {things} are {place}?', 'Look {place}. How many {things} are there?'],
+    big: ['Look {place}. How many {things} can you see?', 'How many {things} are there {place}?'],
+    school: ['Look at the {things} {place}. How many are there?', 'How many {things} can you see {place}?'],
+  },
+  'N6:apply': {
+    little: ['Which card fits the {things}?', 'Which card shows these {things}?'],
+    middle: ['Here are the {things}. Which card fits them?', 'Which card fits these {things}?'],
+    big: ['Look at the {things}. Which card goes with them?', 'Here are some {things}. Which of the cards fits them?'],
+    school: ['Which card fits these {things} exactly?', 'Here are some {things}. Which card matches them exactly?'],
+  },
+  // N7 amount stays the same
+  'N7:recognize': {
+    little: ['Now far apart. More, fewer, or the same number?', 'They slide apart. More, fewer, or the same number?'],
+    middle: ['{who} pushes the {things} apart. Are there more, fewer or the same number?', 'The {things} are far apart now. Are there more, fewer or the same number?'],
+    big: ['{who} has pushed the {things} apart. Are there more, fewer or the same number now?', 'The row is long now. Are there more, fewer or the same number of {things}?'],
+    school: ['{who} pushes the {things} far apart. Does that make more, fewer or the same number?', 'The {things} lie differently now. Are there more, fewer or the same number as before?'],
+  },
+  'N7:predict': {
+    little: ['Soon close together. How many then?', '{who} pushes them close. How many then?'],
+    middle: ['{who} will push the {things} close together. How many are there then?', 'Soon the {things} are close together. How many are there then?'],
+    big: ['Soon {who} pushes the {things} close together. How many will there be?', 'What do you think? Once the {things} are close, how many are there?'],
+    school: ['{who} is about to push the {things} close together. How many will there be?', 'Imagine the {things} lying close together. How many are there then?'],
+  },
+  // N8 compare amounts exactly
+  'N8-same:apply': {
+    little: ['Each one wants a piece. Is there enough?', 'A piece for each one. Is there enough?'],
+    middle: ['Each one wants a piece. Are there enough pieces?', 'One piece for each one. Is that enough?'],
+    big: ['Each of them gets one piece. Are there enough pieces for all?', 'Here are {things} and pieces. Are there enough if each gets one?'],
+    school: ['Each of them wants exactly one piece. Are there enough for all?', 'There should be one piece for each. Are there enough pieces?'],
+  },
+  // N11 ordinal numbers
+  'N11:recognize': {
+    little: ['Who is first?', 'Which one is first?'],
+    middle: ['Who is first in the row?', 'Look at the row. Who is first?'],
+    big: ['Look at the row. Who is swimming first?', 'They are all one behind the other. Who is first?'],
+    school: ['They all swim in a row. Who is first?', 'Look where the row begins. Who is first?'],
+  },
+  // N12 share fairly
+  'N12:apply': {
+    little: ['Two want to share fairly. Which heap?', 'Which heap can two share fairly?'],
+    middle: ['Two friends want to share fairly. Which heap can they share?', 'Which heap can two friends share fairly?'],
+    big: ['Two friends would like to share fairly. Which heap works out fairly?', 'Which heap can two friends share fairly between them?'],
+    school: ['Two friends want to share fairly. Which heap shares out exactly?', 'Which heap can two friends share fairly, with none remaining?'],
+  },
+  // N14 split into parts
+  'N14:apply': {
+    little: ['{n} {things}, two places. Show a way.', 'Put {n} {things} in two places.'],
+    middle: ['{n} {things} and two places. How can they split up?', 'Put {n} {things} into two places. Is there another way?'],
+    big: ['{n} {things} swim in two places. How can they split up?', 'Put {n} {things} into two places. Show another way too.'],
+    school: ['{n} {things} split up between two places. Which ways are there?', 'Put {n} {things} into two places, then show another way.'],
+  },
+  // N15 missing part
+  'N15:predict': {
+    little: ['There are {n}. You see {m}. How many are hidden?', '{n} in all, {m} here. How many are hidden?'],
+    middle: ['There are {n} {things}. You see {m}. How many are hidden?', '{n} {things} in all. You can see {m}. How many are hidden?'],
+    big: ['There are {n} {things}, but you only see {m}. How many are hidden?', 'There are {n} in all. You see {m}. How many are hidden?'],
+    school: ['There are {n} {things} in all, and {m} are visible. How many are hidden?', '{n} {things} are there, and you can see {m}. How many are hidden?'],
+  },
+  'N15:apply': {
+    little: ['{n} places, {m} taken. How many still come?', '{m} are here already. How many still come?'],
+    middle: ['There are {n} places, and {m} are taken. How many are still coming?', '{n} places are ready. {m} are taken. How many are still coming?'],
+    big: ['There is room for {n}, and {m} are here. How many are still coming?', '{n} places are ready, and {m} are taken. How many are still coming?'],
+    school: ['There is room for {n}, and {m} are already here. How many are still coming?', 'There are {n} places, and {m} are taken. How many are still coming?'],
+  },
+  'N15:check': {
+    little: ['{who} says: {k} are hidden. Is that right?', '{who} thinks {k} are hidden. Is that right?'],
+    middle: ['{who} says: {k} are hiding there. Is that right?', '{who} thinks {k} are hidden. Is that right?'],
+    big: ['{who} looks closely and says: {k} are hidden. Is that right?', '{who} is sure: {k} are hiding there. Is that right?'],
+    school: ['{who} claims: exactly {k} are hidden. Is that right?', '{who} thinks it over and says: {k} are hidden. Is that right?'],
+  },
+  // N16 add to
+  'N16:predict': {
+    little: ['{m} are hidden. {k} more. How many?', 'In there are {m}. {k} more. How many?'],
+    middle: ['Under {hideout} are {m}. {who} adds {k} more. How many now?', '{m} are hidden. {k} more join them. How many now?'],
+    big: ['Under {hideout} are {m}, and {who} adds {k} more. How many are there now?', 'You can hardly see them: {m} and {k} more. How many now?'],
+    school: ['Under {hideout} are {m}. {who} pushes {k} more under. How many are under it now?', 'Without looking: {m} {things} and {k} more. How many are there now?'],
+  },
+  'N16:check': {
+    little: ['{m} and {k} more. {who} says {n}. Is that right?', '{who} adds {k} more: {n}. Is that right?'],
+    middle: ['{m} and {k} more. {who} says: {n}. Is that right?', '{who} works it out: {m} and {k} more make {n}. Is that right?'],
+    big: ['There were {m}, and {k} more came. {who} says: {n}. Is that right?', '{who} thinks aloud: {m} and {k} more make {n}. Is that right?'],
+    school: ['{k} more join {m} {things}. {who} says: now there are {n}. Is that right?', '{who} claims: {m} and {k} more make {n}. Is that right?'],
+  },
+  'N16:apply': {
+    little: ['{m} are here. {k} more come. How many now?', '{m} and {k} more. How many now?'],
+    middle: ['{m} {things} are here, and {k} more come. How many are there now?', '{m} {things} are on the water. {k} more come. How many now?'],
+    big: ['There are {m} {things}, then {k} more arrive. How many are there now?', '{m} {things} are already here, and {k} more come. How many now?'],
+    school: ['There are {m} {things}. Then {k} more arrive. How many are there now?', '{k} more join the {m} {things}. How many are there now?'],
+  },
+  // N17 take away
+  'N17:check': {
+    little: ['{n}, and {k} go. {who} says {m} are left. Is that right?', '{k} go. {who} says {m} are left. Is that right?'],
+    middle: ['{n}, and {k} go away. {who} says: {m} are left. Is that right?', '{who} works it out: {n}, {k} go, {m} are left. Is that right?'],
+    big: ['There were {n}, and {k} went away. {who} says: {m} are left. Is that right?', '{who} thinks aloud: {n} take away {k}, so {m} are left. Is that right?'],
+    school: ['{k} of the {n} {things} go away. {who} says: {m} are left. Is that right?', '{who} claims: {n} and {k} go, so {m} are left. Is that right?'],
+  },
+  'N17:apply': {
+    little: ['{n} {things}, {k} fly away. How many are left?', '{k} fly away. How many are left?'],
+    middle: ['{n} {things} are here, and {k} fly away. How many are left?', 'There are {n} {things}. {k} fly away. How many are left?'],
+    big: ['There are {n} {things}, then {k} fly away. How many are left?', '{n} {things} are here, and {k} of them leave. How many are left?'],
+    school: ['There are {n} {things}. Then {k} fly away. How many are left?', 'Of the {n} {things}, {k} fly away. How many are left?'],
+  },
+  // N19 difference
+  'N19:apply': {
+    little: ['{n} {things}, {m} pieces. How many are missing?', 'Too few pieces. How many are missing?'],
+    middle: ['{n} {things}, but only {m} pieces. How many pieces are missing?', 'There are {n} {things} and {m} pieces. How many are missing?'],
+    big: ['{n} {things} are here, and there are {m} pieces. How many pieces are missing?', 'For {n} {things} there are only {m} pieces. How many are missing?'],
+    school: ['{n} {things} are waiting, but only {m} pieces are here. How many are missing?', 'There are {m} pieces ready for {n} {things}. How many pieces are missing?'],
+  },
+  // N21 count to 20
+  'N21:do': {
+    little: ['Tap each one once.', 'Tap every one once.'],
+    middle: ['Tap each of the {things} once. I count along.', 'Tap every one of the {things} once. I count.'],
+    big: ['That is a lot. Tap each of the {things} once, I count along.', 'You tap the {things}, each one only once. I count.'],
+    school: ['That is a lot of {things}. Tap each exactly once, I count along.', 'Tap the {things} one after another, each exactly once. I count along.'],
+  },
+  // N22 estimate roughly
+  'N22:recognize': {
+    little: ['About how many {things}?', 'How many {things}, about?'],
+    middle: ['About how many {things} are there? Five, ten or twenty?', 'Just look, no counting: about how many are there?'],
+    big: ['Without counting: about how many {things} are there?', 'Just look quickly. About how many {things} are there?'],
+    school: ['Estimate without counting. About how many {things} are there?', 'Without counting: about how many {things} do you think there are?'],
+  },
+  'N22:predict': {
+    little: ['As many again come. About how many?', 'Just as many again. About how many?'],
+    middle: ['Just as many again are coming. About how many will there be?', 'As many again will come. About how many then?'],
+    big: ['Soon just as many {things} come again. About how many will there be?', 'Just as many {things} again are on their way. About how many then?'],
+    school: ['In a moment, just as many {things} land again. About how many will there be?', 'Imagine just as many {things} coming again. About how many are there then?'],
+  },
+  'N22:check': {
+    little: ['{who} says: about {n}. Is that right?', '{who} thinks: around {n}. Is that right?'],
+    middle: ['{who} says: that is about {n}. Is that right?', '{who} takes a quick look: about {n}. Is that right?'],
+    big: ['{who} only looks quickly and says: about {n}. Is that right?', '{who} estimates without counting: about {n}. Is that right?'],
+    school: ['{who} estimates without counting and says: about {n}. Is that right?', '{who} claims there are about {n} {things}. Is that right?'],
+  },
+};
