@@ -51,10 +51,11 @@ export default {
     big: ['Jede Ente soll ein Brotstück bekommen, sonst gibt es Streit.', 'Für jede ein Stück. Sonst schnappen die Schnellen alles weg.'],
     school: ['Jede Ente soll ein Brotstück bekommen. Ein Stück pro Ente, das ist die Regel.', 'Für jede Ente genau ein Stück. Sonst fressen die schnellsten alles allein.'],
   },
+  breadTime: ['Jetzt gibt es Brot!', 'So, jetzt kommt das Brot.', 'Ich mache die Tüte auf.'],
   eaten: {
     little: ['Lecker!', 'Das schmeckt ihnen!', 'Alles weg!'],
-    middle: ['Hm, das schmeckt ihnen.', '{Hör|Hört} mal, wie sie schnattern!', 'Die da hat ihr Stück ganz schnell verschluckt.'],
-    big: ['Das schmeckt ihnen. {Hör|Hört} mal, wie zufrieden sie schnattern!', 'Die da hat ihr Stück in einem Happs verschluckt.', 'Hm. Jetzt sind sie viel fröhlicher.'],
+    middle: ['Das schmeckt ihnen.', '{Hör|Hört} mal, wie sie schnattern!', 'Die da hat ihr Stück ganz schnell verschluckt.'],
+    big: ['Das schmeckt ihnen. {Hör|Hört} mal, wie zufrieden sie schnattern!', 'Die da hat ihr Stück in einem Happs verschluckt.', 'Jetzt sind sie viel fröhlicher.'],
   },
   watch: {
     little: ['Die schwimmen schnell!', 'Die kleine mag ich.', 'Das Wasser glitzert!'],
@@ -68,7 +69,8 @@ export default {
     middle: ['Hoffentlich kommen alle wieder hoch.', 'Ich passe auf, dass alle wiederkommen.'],
     big: ['Ich passe auf, dass alle wieder hochkommen.', 'Wir passen auf, bis alle wieder oben sind.'],
   },
-  landing: { little: ['{Hör|Hört} mal! Noch mehr Enten!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommen noch Enten.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommen noch Enten. Die haben das Brot gerochen.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Hoffentlich reicht das Brot.'] },
+  landing: { little: ['{Hör|Hört} mal! Noch mehr Enten!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommen noch Enten.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommen noch Enten. Die wollen auch Brot.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Hoffentlich reicht das Brot.'] },
+  landingFed: { little: ['{Hör|Hört} mal! Noch mehr Enten!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommen noch Enten.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommen noch Enten. Die haben das Brot gerochen.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Bei uns gab es Brot, das spricht sich herum.'] },
   leaving: { little: ['Ein paar sind satt.', 'Ein paar wollen los.'], middle: ['Ein paar sehen satt aus.', 'Ein paar schlagen schon mit den Flügeln.'], big: ['Ein paar sehen satt aus. Sie schlagen schon mit den Flügeln.', 'Ein paar haben genug. Gleich fliegen sie los.'] },
   goodbye: [
     [['a', 'Die Enten sind satt.'], ['b?', 'Tschüss, Enten!']],
@@ -82,7 +84,13 @@ export default {
   // Eulentour brot.sind, brot.lege, fuettern.*
   pieces: (n) => (n === 1 ? 'Ein Brotstück.' : `${W(n)} Brotstücke.`),
   putOutN: (n) => (n === 1 ? 'Ich lege ein Brotstück hin.' : `Ich lege ${word(n, 'de')} Brotstücke hin.`),
-  putOutExact: (n) => `Ich lege ${de(n, 'ein Brotstück', 'Brotstücke')} hin, für jede Ente eins.`,
+  // Was jemand behauptet, mit eigenen Worten gesagt, bevor jemand fragt, ob es stimmt. Eulentour: brot.glaube
+  // (mit KLEIN, GROSS und SCHULE), landen.jetzt, tauchen.sind.
+  claimPieces: (n) => (n === 1 ? 'Das ist ein Brotstück, für jede Ente eins.' : `Das sind ${word(n, 'de')} Brotstücke, für jede Ente eins.`),
+  claimEnough: { little: ['Das reicht, glaube ich.', 'Das reicht.'], middle: ['Ich glaube, das reicht.', 'Das reicht bestimmt für alle.'], big: ['Ich glaube, das reicht. Ganz sicher bin ich mir aber nicht.', 'Das reicht bestimmt für alle.'], school: ['Ich glaube, das reicht. Geschätzt ist aber nicht gezählt.', 'Das reicht bestimmt für alle.'] },
+  claimDived: (n) => (n === 1 ? 'Ich glaube, eine ist getaucht.' : `Ich glaube, ${word(n, 'de')} sind getaucht.`),
+  claimAll: (n, all) => (all ? `Es sind immer noch ${de(n, 'eine Ente', 'Enten')}.` : `Jetzt sind es nur noch ${de(n, 'eine Ente', 'Enten')}.`),
+  claimNow: (n) => (n === 1 ? 'Jetzt ist es eine Ente.' : `Jetzt sind es ${word(n, 'de')} Enten.`),
   putOutSome: 'Ich lege Brot hin.',
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
   countBread: 'Ich zähle das Brot.',

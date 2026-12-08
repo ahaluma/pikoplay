@@ -162,3 +162,50 @@ test('under five there is no landing scene, and only the easy diving question (d
     }
   }
 });
+
+test('a claim is said by the one who makes it before anybody asks about it, and nobody judges or checks their own', async () => {
+  let claims = 0, alone = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    for (const guest of ['penguin', null]) {
+      const { stage } = await run(seed, { guest });
+      const said = stage.log.filter((l) => l.text || l.answer);
+      said.forEach((l, i) => {
+        if (!/Is that right\?$/.test(l.text ?? '')) return;
+        claims += 1;
+        const claim = said[i - 1];
+        assert.ok(claim?.text && !/\?$/.test(claim.text), `seed ${seed}: no claim before "${l.text}"`);
+        assert.notEqual(claim.character, 'fox', `seed ${seed}: the player's character claimed "${claim.text}"`);
+        // Only the claimant alone may ask about their own words, and then with nothing but "Is that right?".
+        if (l.character === claim.character) { alone += 1; assert.equal(l.text, 'Is that right?', `seed ${seed}`); assert.equal(guest, null); }
+        else assert.match(l.text, /\b(says|thinks|claims|is sure|counts|looks|works|watched|saw|put|adds)\b/, `seed ${seed}: "${l.text}" does not name who`);
+        // Whoever answers, agrees, says "Let's check." or counts next is somebody else (unless Piko is alone).
+        const after = said.slice(i + 1, i + 5).filter((x) => x.text && !/\?$/.test(x.text));
+        if (guest) for (const x of after.slice(0, 3)) {
+          if (/^(Yes, that is right|Hmm, I do not think so|I think so too|Let us count)/.test(x.text)) assert.notEqual(x.character, claim.character, `seed ${seed}: ${x.character} judges their own claim "${claim.text}" with "${x.text}"`);
+        }
+      });
+    }
+  }
+  assert.ok(claims > 50 && alone > 0, `claims ${claims}, alone ${alone}`);
+});
+
+test('every check question of the pond comes with the claim somebody says first', () => {
+  for (const [id, scene] of Object.entries(script.events)) {
+    for (const type of Object.keys(scene.questions ?? {})) {
+      if (!type.endsWith(':check')) continue;
+      assert.match(scene.questions[type].toString(), /claim:/, `${id} ${type}: no claim`);
+    }
+  }
+});
+
+test('the order follows the story: crumbs to dive for only after the feeding, and no duck flies away hungry', async () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const { events, stage } = await run(seed, { age: 5 + (seed % 2) });
+    const at = (id) => events.indexOf(`feed-ducks.${id}`);
+    if (at('dive') >= 0) assert.ok(at('bread') >= 0 && at('bread') < at('dive'), `seed ${seed}: ${events.join(' ')}`);
+    const texts = stage.log.map((l) => l.text ?? (l.answer === 'tapEach' ? '<feeding>' : ''));
+    const fed = texts.lastIndexOf('<feeding>');
+    texts.forEach((t, i) => { if (/fl(ew|y|ies|ying) (away|off)|look full|had enough/.test(t)) assert.ok(fed >= 0 && i > fed, `seed ${seed}: "${t}" before the feeding`); });
+    texts.forEach((t, i) => { if (/enough bread\.$|want bread too/.test(t)) assert.ok(fed < 0 || i < texts.indexOf('<feeding>'), `seed ${seed}: "${t}" after the feeding`); });
+  }
+});
