@@ -3,7 +3,7 @@
 // of a stage unit, as at the crossroads. The pictures come from src/stage/things.js.
 import { layout, plateAt, BLANKET as B, TRAY_AT, BIN_AT } from '../../stage/backdrops/picnic.js';
 import { Q } from '../../stage/backdrops/grid.js';
-import { thingPicture, THING_SIZE, SNACK_PLACE, SNACKS } from '../../stage/things.js';
+import { thingPicture, THING_SIZE, SNACK_PLACE, SNACKS, JUICE } from '../../stage/things.js';
 
 export const SCALE = 0.75;
 export const toStage = (p) => ({ x: p.x * SCALE, y: p.y * SCALE });
@@ -33,10 +33,20 @@ export const platePlace = (role, i) => slot(PLATE[role], 5, 2, i);
 export const SPREAD = [0, 7, 4, 2, 9, 5];
 export const spreadPlace = (role, i) => platePlace(role, SPREAD[i % SPREAD.length]);
 
-export { SNACKS };
-const KIND = { tray: 'tray', plate: 'plate', box: 'box', boxOpen: 'box-open', napkin: 'napkin', crumpled: 'crumpled', bin: 'bin', blanket: 'blanket' };
+// The juice (pour-juice.js): each friend's cup stands where the plate would be; a second cup for pouring over
+// stands beside it. The basket with the cups and the bottle stand on the blanket.
+export const CUP = Object.fromEntries(Object.entries(PLATE).map(([r, p]) => [r, { x: p.x, y: p.y - 20 }]));
+export const BESIDE = Object.fromEntries(Object.entries(CUP).map(([r, p]) => [r, { x: p.x + 140, y: p.y + 10 }]));
+export const BASKET = { x: TRAY.x + 40, y: TRAY.y - 30 };
+export const BOTTLE = { x: TRAY.x - 160, y: TRAY.y - 70 };
+
+export { SNACKS, JUICE };
+const KIND = { tray: 'tray', plate: 'plate', box: 'box', boxOpen: 'box-open', napkin: 'napkin', crumpled: 'crumpled', bin: 'bin', blanket: 'blanket', basket: 'basket' };
 export const PICTURES = {
   ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
   snack: (kind) => thingPicture(kind),
+  cup: (wide, sips) => thingPicture(wide ? 'cup-wide' : 'cup', sips),
+  bottle: (sips) => thingPicture('bottle', sips),
 };
-export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])), snack: THING_SIZE.grape };
+export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])), snack: THING_SIZE.grape,
+  cup: (wide) => THING_SIZE[wide ? 'cup-wide' : 'cup'], bottle: THING_SIZE.bottle };

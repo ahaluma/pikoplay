@@ -177,3 +177,56 @@ by hand, the talk about who has how many, agreeing, eating, the paper napkins in
 - Question: N12 share fairly (do), with the friends' reaction to the plates; the claims are said first.
 - Bringing the snack rotates through everybody.
 - Pouring the juice is only story here; comparing the see-through cups is the next activity.
+
+---
+
+## Picnic: juice in see-through cups (approved and built 8 December 2026)
+
+New in the concept ("Picnic: see-through cups, sometimes with different widths"). Eulentour poured juice only
+as story (saft.*); its cup counting belonged to P1 (laying the table), which never ran in Eulentour's day. A
+second activity at the picnic, next to sharing the snack: the controller chooses one of the two per visit.
+
+**Story.** After unpacking, somebody is thirsty. Whoever's turn it is brought the juice (it rotates, the
+player's character too). How many cups do we need? The cups come out, the juice is poured, and the friends
+notice that not every cup looks the same. Who got more? Is that fair? A friend pours from one cup into
+another to show it. Then everybody drinks, and the cups go back into the basket.
+
+**Skills:** M4 compare capacity (all four perspectives), N8 the same number (one cup for each of us).
+
+**Questions** (at most 3 per visit)
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Cups out | N8 the same number (apply) | One cup for each of us. How many cups do we need? | Für jeden einen Becher. Wie viele Becher brauchen wir? | 3 |
+| Poured | M4 compare capacity (recognize) | In which cup is more juice? | In welchem Becher ist mehr Saft? | cups alike; later different widths |
+| Pouring over | M4 compare capacity (predict) | I pour my juice into the wide cup. How high will it be? | Ich gieße meinen Saft in den breiten Becher. Wie hoch steht er dann? | three cards: lower, as high, higher |
+| Tall and wide | M4 compare capacity (check) | *"The juice is higher in my cup, so I have more."* Is that right? | *„Bei mir steht der Saft höher. Also habe ich mehr."* Stimmt das? | same amount, tall and wide cup |
+| More for later | M4 compare capacity (apply) | We want juice for everybody later. Should we take the bottle or the cup? | Wir wollen später Saft für alle. Nehmen wir die Flasche oder den Becher? | two containers |
+
+How it gets harder for M4: first cups of the same shape (the higher juice is more), then a tall and a wide cup
+(higher is not always more), then pouring over and predicting. Numbers stay small: two or three cups.
+
+The German comes from Eulentour's `js/stationen/picknick/saetze.js` where it has the sentence (saft.*: "Wer
+hat Durst?", "Jeder bekommt einen Becher voll."; P1.becher.An: "Für jeden Teller ein Becher. Wie viele hole
+ich?"); the rest is written in German.
+
+Every answer counts: if the child says two cups for three friends, two cups come out and somebody has none,
+so we fetch one more. If the child picks the cup with less, the friends pour both into two equal cups side by
+side and everybody sees it. A claim about the tall cup is checked by pouring it into a cup like the other one.
+
+**Removed compared with Eulentour:** nothing; Eulentour never compared cups. From P1 (which never ran) only the
+question "how many cups do we need" comes back; plates, spoons left or right, and laying the table do not.
+
+**New:** all four M4 questions, see-through cups of two widths, the bottle, pouring by the friends (the child
+does not pour, only answers and taps a cup), juice brought in turn.
+
+**Changed while building**
+
+- Who has more (M4 recognize) is asked only to the child: "I have more" is the child's answer, a friend would
+  speak of their own cup. Cups of the same shape up to age 4 (two against six sips, then two against four);
+  from age 5 the friend's cup is wide and the juice stands as high in both, so the wide one holds more.
+- Pouring over and the tall and wide cup are left out for the youngest (up to age 3).
+- The bottle for later: if the child picks the cup, the friends pour the rest into it; the cup is full and
+  juice is still in the bottle, so it goes back into the bottle.
+- Whoever brought the juice pours; when it was the player's character, a friend pours.
+

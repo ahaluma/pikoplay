@@ -37,4 +37,14 @@ export default [
       'share-snack.spread': (w) => w.each,
     },
   }),
+  // Pouring the juice. World: how many drink (the player's character, Piko and the guest). The cups, how high
+  // the juice stands and what is poured where is the script's business; only the number of cups is a number.
+  sequence({
+    activity: 'pour-juice',
+    start: ({ guests }) => ({ people: 2 + guests }),
+    samples: [{ guests: 0, snacks: 3 }, { guests: 1, snacks: 3 }],
+    numberOf: () => null,
+    situation: (w) => `${w.people} drink`,
+    number: { 'pour-juice.cups': (w) => w.people },
+  }),
 ];

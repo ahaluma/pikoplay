@@ -48,7 +48,8 @@ export default [
   },
   {
     // The picnic (Eulentour PK, docs/station-plans.md): the friends spread the blanket, the snack goes on the
-    // tray, the child shares it out onto the plates, and the friends talk about who has how many.
+    // tray, the child shares it out onto the plates, and the friends talk about who has how many. Or the juice
+    // is poured into see-through cups, and the friends talk about who has more.
     id: 'picnic', name: 'Picnic', kind: 'place',
     wish: ['I am hungry. Let us have a picnic.', 'I would like a picnic on the meadow. I brought a snack.'],
     limit: { questions: 3 },
@@ -62,7 +63,7 @@ export default [
         // twenty and estimating.
         { id: 'snacks', what: 'pieces on the tray at first', from: 3, to: 20, learning: true },
       ],
-      activities: ['share-snack'],
+      activities: ['share-snack', 'pour-juice'],
     },
   },
 ];

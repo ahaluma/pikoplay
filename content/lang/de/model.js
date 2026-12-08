@@ -103,6 +103,12 @@ export const activities = {
     why: 'Gerecht teilen heißt: Jeder bekommt gleich viele. Und manchmal bleibt etwas übrig.',
     tip: 'Lassen Sie Ihr Kind beim nächsten Snack austeilen: einer für dich, einer für mich. Wer hat mehr?',
   },
+  // Eulentour saft.*: „Wer hat Durst?“, „Jeder bekommt einen Becher voll.“
+  'pour-juice': {
+    name: 'Saft einschenken',
+    why: 'Wo mehr drin ist, sieht man nicht nur an der Höhe: Im breiten Becher steht derselbe Saft niedriger.',
+    tip: 'Gießen Sie denselben Saft in ein schmales und ein breites Glas. Fragen Sie: Wo ist mehr? Dann zurückgießen und nachsehen.',
+  },
   'who-comes-along': {
     name: 'Wer kommt mit?',
     why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',

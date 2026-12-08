@@ -278,4 +278,30 @@ export default {
     big: ['The path splits here. Which way is {place} when we walk on?', 'Here the path splits in two. Which way is {place}?'],
     school: ['The path splits here. Looking the way we walk, which way is {place}?', 'Here the path splits in two. Which way is {place} from where we stand?'],
   },
+  // M4 compare capacity: two containers that can be seen into (the picnic's cups and bottle bring their own
+  // wording). Higher is not always more.
+  'M4:recognize': {
+    little: ['Which one has more in it?', 'More in which one?'],
+    middle: ['Look at both. Which one has more in it?', 'Which of the two has more in it?'],
+    big: ['Look closely at both. Which one has more in it?', 'Which of the two has more in it right now?'],
+    school: ['Compare the two closely. Which one has more in it?', 'Look at both carefully. Which one has more in it?'],
+  },
+  'M4:predict': {
+    little: ['Poured over. How high then?', 'Into the other one. How high then?'],
+    middle: ['We pour it into the other one. How high will it be?', 'If we pour it over, how high will it be?'],
+    big: ['We pour it all into the other one. How high will it be there?', 'Before we pour it over: how high will it be?'],
+    school: ['Think ahead: we pour it all into the other one. How high will it stand?', 'If we pour everything into the other one, how high will it stand?'],
+  },
+  'M4:check': {
+    little: ['{who} says: more in there. Is that right?', 'More in this one, says {who}. Is that right?'],
+    middle: ['{who} thinks there is more in this one. Is that right?', '{who} says this one has more in it. Is that right?'],
+    big: ['{who} looks at it and says: there is more in this one. Is that right?', '{who} is sure this one has more in it. Is that right?'],
+    school: ['{who} says the higher one has more in it. Is that right?', '{who} claims there is more in this one because it is higher. Is that right?'],
+  },
+  'M4:apply': {
+    little: ['A lot for later. Which one?', 'Which one for later?'],
+    middle: ['We need a lot for later. Which one do we take?', 'Which one do we take, so we have plenty?'],
+    big: ['We want plenty for later. Which one do we take along?', 'Which one should we fill, so there is plenty for later?'],
+    school: ['We want plenty for later. Which of the two do we take along?', 'Think about later: which one gives us plenty to take along?'],
+  },
 };

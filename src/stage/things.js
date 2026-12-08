@@ -87,6 +87,30 @@ Object.assign(PICTURE, Object.fromEntries(SNACKS.map((k) => [k, () => big(SNACK[
   },
 });
 
+// The see-through cups and the bottle at the picnic: how high the juice stands shows how much is in them. The
+// amount is in sips; a wide cup is twice as wide as a tall one, so the same sips stand half as high in it.
+// Origin in the middle of the cup.
+export const JUICE = { tall: 8, wide: 11, bottle: 24 };
+const JUICE_COLOUR = '#f4a12a';
+function cup(sips, wide) {
+  const w = wide ? 88 : 44, h = wide ? 70 : 100, per = wide ? 6 : 12;
+  const level = Math.min(h - 4, Math.max(0, sips) * per), b = h / 2;
+  const juice = level ? `<rect x="${-w / 2 + 2}" y="${b - level}" width="${w - 4}" height="${level}" fill="${JUICE_COLOUR}"/><ellipse cx="0" cy="${b - level}" rx="${w / 2 - 2}" ry="3" fill="#ffc25a"/>` : '';
+  return `<ellipse cx="0" cy="${b + 4}" rx="${w / 2 + 10}" ry="6" fill="#0002"/><path d="M${-w / 2 - 5} ${-b} L${-w / 2} ${b} H${w / 2} L${w / 2 + 5} ${-b}Z" fill="#eaf7ff" opacity=".45"/>${juice}<path d="M${-w / 2 - 5} ${-b} L${-w / 2} ${b} H${w / 2} L${w / 2 + 5} ${-b}" fill="none" stroke="#7fa9c4" stroke-width="3.5" stroke-linejoin="round"/><path d="M${-w / 2 + 6} ${-b + 10} V${b - 10}" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+}
+function bottle(sips) {
+  const level = Math.min(120, Math.max(0, sips) * 5);
+  const juice = level ? `<rect x="-24" y="${70 - level}" width="48" height="${level}" rx="${level > 110 ? 10 : 2}" fill="${JUICE_COLOUR}"/>` : '';
+  return `<ellipse cx="0" cy="74" rx="34" ry="6" fill="#0002"/><path d="M-12 -86 V-64 Q-12 -54 -26 -44 V64 Q-26 72 -18 72 H18 Q26 72 26 64 V-44 Q12 -54 12 -64 V-86Z" fill="#eaf7ff" opacity=".45"/>${juice}<path d="M-12 -86 V-64 Q-12 -54 -26 -44 V64 Q-26 72 -18 72 H18 Q26 72 26 64 V-44 Q12 -54 12 -64 V-86" fill="none" stroke="#6fa08a" stroke-width="3.5" stroke-linejoin="round"/><rect x="-14" y="-98" width="28" height="14" rx="4" fill="#d8453b"/><path d="M-16 -30 V50" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+}
+Object.assign(PICTURE, {
+  cup: (sips = 0) => cup(sips, false),
+  'cup-wide': (sips = 0) => cup(sips, true),
+  bottle: (sips = JUICE.bottle) => bottle(sips),
+  // The picnic basket the cups come in.
+  basket: () => '<ellipse cx="0" cy="34" rx="62" ry="8" fill="#0002"/><path d="M-44 -8 Q0 -70 44 -8" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M-56 -8 H56 L46 32 H-46Z" fill="#c98a45" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/><path d="M-50 6 H50 M-47 19 H47" stroke="#8a5a2b" stroke-width="3" opacity=".7"/><path d="M-30 -8 L-26 32 M-10 -8 L-9 32 M10 -8 L9 32 M30 -8 L26 32" stroke="#8a5a2b" stroke-width="2.5" opacity=".5"/>',
+});
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -104,6 +128,7 @@ export const THING_SIZE = {
   ...Object.fromEntries(SNACKS.map((k) => [k, [24, 24]])),
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
   napkin: [30, 30], crumpled: [26, 26], bin: [34, 40], blanket: [740, 140],
+  cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below
