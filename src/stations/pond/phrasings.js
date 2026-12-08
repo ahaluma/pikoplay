@@ -86,6 +86,31 @@ export default {
       big: ['Some are on top, some under the water. Where are more ducks?', 'Think of the ones that dived. Are more on top or under the water?'],
       school: ['Compare the ducks on top with those under the water. Where are more?', 'Some stayed on top and some dived. Which group has more ducks?'],
     },
+    // Ducks land or fly away (from five), told as it happens at the pond, not as a sum.
+    'N16:apply': {
+      little: ['{m} ducks. {k} more landed. How many now?', 'Splash, {k} more! How many ducks now?', '{k} more came for bread. How many now?'],
+      middle: ['We had {m} ducks, and {k} more just landed. How many are there now?', 'Look, {k} more landed next to the {m}. How many now?', '{k} more came for the bread. How many ducks are there now?'],
+      big: ['There were {m} ducks, and {k} more just landed. How many are there now?', '{k} more smelled the bread and joined the {m}. How many now?', 'We had {m} ducks. Now {k} more are here too. How many ducks is that?'],
+      school: ['There were {m} ducks on the pond, and {k} more just landed. How many are there now?', '{k} more joined the {m} ducks that were already here. How many ducks is that now?', 'We had {m} ducks, and {k} more came for our bread. How many ducks are there now?'],
+    },
+    'N16:check': {
+      little: ['{k} more landed. {who} says {n}. Is that right?', '{k} more came. {who} says {n} now. Is that right?'],
+      middle: ['{k} more just landed. {who} says there are {n} ducks now. Is that right?', 'With {k} more, {who} says there are {n}. Is that right?'],
+      big: ['There were {m}, and {k} more landed. {who} says: now there are {n}. Is that right?', 'With {k} more here, {who} says there are {n} ducks. Is that right?'],
+      school: ['There were {m} ducks, then {k} more landed. {who} says there are {n} now. Is that right?', 'With the {k} more that just landed, {who} counts {n}. Is that right?'],
+    },
+    'N17:apply': {
+      little: ['{k} flew away. How many are left?', '{n} ducks, {k} flew off. How many are left?', 'Bye, ducks! How many are left?'],
+      middle: ['{k} just flew away. How many ducks are left?', 'We had {n} ducks, and {k} flew off. How many are left?', '{k} had enough and flew away. How many are left?'],
+      big: ['There were {n} ducks, and {k} just flew away. How many are left?', '{k} had enough bread and flew off. How many ducks are left?', 'We had {n} ducks. {k} flew away. How many are left now?'],
+      school: ['There were {n} ducks on the pond, and {k} just flew away. How many are left?', '{k} of our {n} ducks had enough and flew off. How many are left?', 'Of the {n} ducks, {k} flew away full. How many are left on the water?'],
+    },
+    'N17:check': {
+      little: ['{k} flew away. {who} says {m} are left. Is that right?', '{who} says {m} are left now. Is that right?'],
+      middle: ['{k} flew off. {who} says {m} ducks are left. Is that right?', '{who} looks and says: {m} are left. Is that right?'],
+      big: ['There were {n}, and {k} flew away. {who} says {m} are left. Is that right?', '{who} is sure {m} ducks are left now. Is that right?'],
+      school: ['{k} of the {n} ducks flew off. {who} says {m} are left. Is that right?', '{who} counts what is left and says {m}. Is that right?'],
+    },
   },
 
   de: {
@@ -159,6 +184,31 @@ export default {
       middle: ['Sind mehr Enten oben oder unter Wasser?', 'Wo sind mehr Enten, oben oder unter Wasser?'],
       big: ['Ein paar sind oben, ein paar unter Wasser. Wo sind mehr Enten?', 'Denk an die getauchten. Sind mehr oben oder unter Wasser?'],
       school: ['Vergleiche die Enten oben mit denen unter Wasser. Wo sind mehr?', 'Ein paar sind oben geblieben, ein paar getaucht. Welche Gruppe hat mehr Enten?'],
+    },
+    // Enten landen oder fliegen weg (ab fünf), erzählt wie am Teich, nicht als Rechnung. Eulentour: landen.*.
+    'N16:apply': {
+      little: ['Noch {k} dazu! Wie viele jetzt?', '{m} Enten, {k} landen dazu. Wie viele jetzt?', 'Platsch, {k} dazu. Wie viele sind es?'],
+      middle: ['Da landen noch {k} dazu. Wie viele Enten sind es jetzt?', '{m} Enten waren da, {k} kamen dazu. Wie viele sind es jetzt?', 'Zu den {m} Enten kommen {k} dazu. Wie viele sind es jetzt?'],
+      big: ['{m} Enten waren schon da, und {k} kamen dazu. Wie viele sind es jetzt?', 'Die haben das Brot gerochen. Jetzt kommen noch {k} dazu. Wie viele Enten sind es?', 'Es waren {m} Enten. Jetzt kamen noch {k} dazu. Wie viele sind es?'],
+      school: ['Erst waren {m} Enten auf dem Teich, dann kamen {k} dazu. Wie viele sind es jetzt?', 'Zu unseren {m} Enten kommen noch {k} dazu. Wie viele Enten sind es jetzt?', 'Das Brot lockt noch mehr an: {k} kommen dazu. Wie viele sind es jetzt?'],
+    },
+    'N16:check': {
+      little: ['{k} dazu. {who} sagt: {n}. Stimmt das?', 'Noch {k} dazu. {who} meint: {n}. Stimmt das?'],
+      middle: ['{k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} zählt die neuen dazu und sagt: {n}. Stimmt das?'],
+      big: ['{m} waren da, {k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} zählt die neuen Enten dazu und sagt: {n}. Stimmt das?'],
+      school: ['Erst {m} Enten, dann kamen {k} dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} rechnet die neuen Enten dazu und kommt auf {n}. Stimmt das?'],
+    },
+    'N17:apply': {
+      little: ['{k} fliegen weg. Wie viele sind übrig?', 'Tschüss! Wie viele sind noch übrig?', '{n} Enten, {k} fliegen weg. Wie viele übrig?'],
+      middle: ['Da fliegen {k} weg. Wie viele Enten sind noch übrig?', '{n} Enten waren da, {k} sind weggeflogen. Wie viele sind übrig?', 'Da fliegen {k} weg, die haben genug. Wie viele sind übrig?'],
+      big: ['Es waren {n} Enten, und {k} sind weggeflogen. Wie viele sind übrig?', 'Da fliegen {k} davon. Wie viele Enten sind noch übrig?', 'Von unseren {n} Enten fliegen {k} weg. Wie viele sind übrig?'],
+      school: ['Erst waren {n} Enten da, dann sind {k} weggeflogen. Wie viele sind noch übrig?', 'Da fliegen {k} satt davon. Wie viele Enten bleiben übrig?', 'Von unseren {n} Enten sind {k} weggeflogen. Wie viele sind übrig?'],
+    },
+    'N17:check': {
+      little: ['{k} weg. {who} sagt: {m} übrig. Stimmt das?', '{who} meint, {m} sind übrig. Stimmt das?'],
+      middle: ['{k} sind weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut hin und sagt: {m} sind übrig. Stimmt das?'],
+      big: ['Es waren {n}, und {k} sind weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} ist sicher, dass {m} Enten übrig sind. Stimmt das?'],
+      school: ['Von {n} Enten sind {k} weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} zählt, was übrig ist, und sagt: {m}. Stimmt das?'],
     },
   },
 };

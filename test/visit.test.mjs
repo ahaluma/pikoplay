@@ -119,3 +119,18 @@ test('fill puts in the values and speaks of one duck, not one ducks', () => {
   assert.equal(fill('{who} says: {k} are hidden.', { who: 'Piko', k: 1 }), 'Piko says: 1 is hidden.');
   assert.throws(() => fill('{n} and {m}', { n: 1 }), /Missing placeholder/);
 });
+
+test('no question comes from nowhere: the story gives a reason before each question to the child (docs/concept.md)', async () => {
+  for (let seed = 1; seed <= 60; seed++) {
+    const { stage } = await run(seed);
+    let since = [];
+    for (const l of stage.log) {
+      if (l.answer && !['number', 'words', 'yesno', 'side', 'pick'].includes(l.answer)) since = [];
+      else if (l.answer) {
+        // The question itself, and before it something the friends said or did that leads to it.
+        assert.ok(since.length >= 2, `seed ${seed}: a question without a lead-in: ${JSON.stringify(since)}`);
+        since = [];
+      } else if (l.text) since.push(l.text);
+    }
+  }
+});

@@ -51,10 +51,48 @@ export function spread(n, region = BAYS.left, seed = n) {
   return out;
 }
 
-// n places over the whole water, both bays (never on the island).
-export function water(n, seed = n) {
-  const left = Math.round((n * BAYS.left.w) / (BAYS.left.w + BAYS.right.w));
-  return [...spread(left, BAYS.left, seed), ...spread(n - left, BAYS.right, seed + 1)];
+// Ducks keep this much space between their middles (script units; a duck is about 90 wide), so none covers
+// another and each one is easy to tap and to count.
+export const GAP = 150;
+
+// Where a duck's middle may be: the open water between the bank and the answer bar, left of the tall reeds,
+// and not on the little island in the middle.
+const SWIM = { x: 100, y: 470, w: 1330, h: 170 };
+const ISLAND = { x: 665, y: 585, w: 140 };
+
+// n places over the whole water (never on the island), as far from each other and from the places
+// already taken as the water allows, and at least GAP apart where it fits. Best-candidate sampling: for each
+// new place, many candidates are drawn and the one farthest from all others wins. Seeded, so the same visit
+// looks the same.
+export function water(n, seed = n, taken = []) {
+  const r = rng(seed * 7919 + 17), out = [], all = [...taken];
+  const candidate = () => {
+    for (;;) {
+      const c = { x: SWIM.x + r() * SWIM.w, y: SWIM.y + r() * SWIM.h };
+      if (!(c.x > ISLAND.x && c.x < ISLAND.x + ISLAND.w && c.y > ISLAND.y)) return c;
+    }
+  };
+  // Distance with the depth weighted a little more: rows of ducks one behind the other look crowded sooner.
+  const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 1.2);
+  for (let i = 0; i < n; i++) {
+    let best = null, bestD = -1;
+    for (let k = 0; k < 80; k++) {
+      const c = candidate();
+      const d = all.length ? Math.min(...all.map((p) => dist(p, c))) : 1e9;
+      if (d > bestD) { best = c; bestD = d; }
+      if (d >= GAP * 1.6) break;
+    }
+    out.push(best);
+    all.push(best);
+  }
+  // Left to right, so the friends count them in an order that is easy to follow.
+  return out.sort((a, b) => a.x - b.x);
+}
+
+// Where the ducks swim when they leave: two staggered rows far out on the water, side by side.
+export function farOut(n) {
+  const gap = Math.min(110, 1100 / Math.max(1, n));
+  return [...Array(n).keys()].map((i) => ({ x: 800 - ((n - 1) * gap) / 2 + i * gap, y: i % 2 ? 470 : 438 }));
 }
 
 // n places in a row, from x to the right (the first is at x).

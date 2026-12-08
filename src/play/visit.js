@@ -72,7 +72,11 @@ export function characterName(c, code = language()) {
 const ONE = {
   en: [[/\b1 are\b/g, '1 is'], [/\b1 (more )?come\b/g, '1 $1comes'], [/\b1 fly\b/g, '1 flies'], [/\b1 go\b/g, '1 goes']],
   de: [[/(?<![\p{L}\d])1 sind\b/gu, '1 ist'], [/\bsind 1 (?!\p{L}+e?n\b)/gu, 'ist 1 '], [/(?<![\p{L}\d])1 waren\b/gu, '1 war'],
-    [/(?<![\p{L}\d])1 kommen\b/gu, '1 kommt'], [/(?<![\p{L}\d])1 fliegen\b/gu, '1 fliegt'], [/(?<![\p{L}\d])1 gehen\b/gu, '1 geht']],
+    [/(?<![\p{L}\d])1 kommen\b/gu, '1 kommt'], [/(?<![\p{L}\d])1 fliegen\b/gu, '1 fliegt'], [/(?<![\p{L}\d])1 gehen\b/gu, '1 geht'],
+    [/(?<![\p{L}\d])1 landen\b/gu, '1 landet'], [/(?<![\p{L}\d])1 haben\b/gu, '1 hat'], [/(?<![\p{L}\d])1 kamen\b/gu, '1 kam'],
+    // The verb before the number: "Da fliegen 1 weg" becomes "Da fliegt 1 weg".
+    [/\b(landen|kommen|kamen|fliegen|gehen)( noch)? 1(?!\d)/gu, (_, v, noch = '') => `${{ landen: 'landet', kommen: 'kommt', kamen: 'kam', fliegen: 'fliegt', gehen: 'geht' }[v]}${noch} 1`],
+    [/\bsind( noch)? 1 (dazugekommen|weggeflogen|weggeschwommen)\b/gu, 'ist$1 1 $2']],
 };
 
 // Fills the placeholders of a sentence. {figure.dat} takes the case of a value that has cases (a name, the
@@ -206,7 +210,9 @@ async function ask(ctx, scene, { q, types, day, state }) {
     return { state: next, result: { mine: true, value: got, correct, question: q, type, spec } };
   }
   // Group question: anybody may ask it, the player's character too; somebody else answers.
-  const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !['tapEach', 'putOut', 'split'].includes(s.answer.kind));
+  // A claim needs somebody other than the claimant to answer it; with Piko alone it is left out.
+  const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !['tapEach', 'putOut', 'split'].includes(s.answer.kind)
+    && !(s.who && !ctx.roles.some((r) => r !== 'player' && r !== s.who)));
   if (!fitting.length) return { state, result: null };
   const [type, spec] = fitting[Math.floor(random() * fitting.length)];
   const question = Object.values(model.question).find((x) => x.type === type);
@@ -214,7 +220,8 @@ async function ask(ctx, scene, { q, types, day, state }) {
   // The player's character either asks, or (when two friends are there to ask and answer) says "Let's check."
   // to the answer afterwards. Those are the only two things it says on its own (docs/concept.md).
   const friends = ctx.roles.filter((r) => r !== 'player');
-  const check = ctx.roles.includes('player') && friends.length >= 2 && random() < 0.5;
+  // With a claim and only two friends, one of them would judge their own claim: the player's character asks.
+  const check = ctx.roles.includes('player') && friends.length >= 2 && !(spec.who && friends.length < 3) && random() < 0.5;
   let { asks, answers } = check ? groupQuestion(friends, ctx.talk, random) : groupQuestion(ctx.roles, ctx.talk, random);
   // Nobody names themselves: the one the question is about answers instead of asking. And if somebody else
   // can answer, nobody judges their own claim either.

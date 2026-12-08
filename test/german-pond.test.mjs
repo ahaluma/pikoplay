@@ -52,7 +52,16 @@ test('every pond line is there in every language', () => {
     for (const k of keys) assert.ok(l[k] !== undefined, `${code}: ${k} missing`);
     for (const k of ['things', 'singular', 'figure', 'place', 'bread']) assert.ok(l.words[k], `${code}: words.${k}`);
   }
-  assert.ok(LINES.de.occasions.length >= 2);
+});
+
+test('the story conversations have the same turns in every language, and the player\'s character only asks', () => {
+  for (const k of ['arrive', 'whatAreTheyDoing', 'goodbye', 'moveOn']) {
+    const shape = (l) => l[k].map((c) => c.map(([who]) => who).join(','));
+    for (const [code, l] of Object.entries(LINES)) {
+      assert.deepEqual(shape(l), shape(LINES.en), `${code} ${k}`);
+      for (const c of l[k]) for (const [who, t] of c) if (who === 'p') assert.match(t, /\?$/, `${code} ${k}: "${t}"`);
+    }
+  }
 });
 
 test('German lines say one duck and count in German', () => {
