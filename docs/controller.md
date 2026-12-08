@@ -45,7 +45,7 @@ Piko is one friend among others (see the [concept](concept.md#the-group-everyone
 
 - `pickSpeaker(candidates, talk)`: whoever has spoken least so far; ties by chance. Used for who asks the child and who makes a claim, so every character present speaks about 1 / (number of characters).
 - `groupQuestion(present, talk)`: a question that is not the child's. Anybody may ask, the player's character too, and somebody else answers.
-- `whoBrings(present, item, brought)`: bringing things rotates; never the same character twice in a row, and over time everybody brings the same amount.
+- `whoBrings(present, item, brought)`: bringing things rotates through everybody present, the player's character too; never the same character twice in a row, and over time everybody brings the same amount. A visit calls it through `ctx.brings(item)` (`src/play/visit.js`).
 
 ## Simulation
 

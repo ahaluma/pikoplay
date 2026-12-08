@@ -44,7 +44,7 @@ The game is landscape only; there is no portrait layout.
 
 **Adding a station:** build `src/stations/<id>/index.js`, add one line to `STATIONS`, run `node tools/offline-files.mjs`. The landing page lists it as "Play now" by itself, and the game plans it. Nothing else in the frame changes.
 
-A station module exports `async play(ctx)` and resolves to `{ state }`:
+A station module exports `async play(ctx)` and resolves to `{ state, brought }` (`brought` is optional: who brought what lately, kept in the child's memory so that bringing rotates):
 
 | ctx | |
 | --- | --- |

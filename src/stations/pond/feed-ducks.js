@@ -38,6 +38,10 @@ const listeners = (ctx, t) => t.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (_, one, mo
 // Somebody (the least talkative friend, or `who`) says a story line.
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, text(ctx, key)) : ctx.anyone(text(ctx, key)));
 
+// The friend who speaks for the bread: the one who brought it, or (when the player's character brought it,
+// which only asks) the friend who talked about it on arrival.
+const host = (ctx) => (ctx.pond.broughtBag === 'player' ? (ctx.pond.host ??= ctx.friend()) : ctx.pond.broughtBag);
+
 // A short conversation (lines.js): 'a' is `a`, 'b' another friend ('b?' is left out when there is none, and
 // 'b' is then `a` again), 'p' the player's character, which only asks.
 async function talk(ctx, key, a = ctx.friend()) {
@@ -153,7 +157,7 @@ events['feed-ducks.how-many'] = {
   async show(ctx) {
     await ducksOnPond(ctx, ctx.world.ducks);
     // Why we count: the bread (the question never comes from nowhere).
-    await tell(ctx, 'whyCount', ctx.pond.broughtBag);
+    await tell(ctx, 'whyCount', host(ctx));
     return { n: ctx.world.ducks, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -178,9 +182,9 @@ events['feed-ducks.bread'] = {
   async show(ctx) {
     const n = ctx.pond.ducks.length;
     const bread = Math.max(1, Math.min(10, ctx.world.bread));
-    // Somebody other than the one who brought the bag puts it out (src/core/cast.js rotates who brings things).
+    // A friend other than the one who brought the bag puts the bread out.
     const bringer = ctx.friend(ctx.pond.broughtBag);
-    await tell(ctx, 'onePieceEach', ctx.pond.broughtBag);
+    await tell(ctx, 'onePieceEach', host(ctx));
     return { n, bread, bringer };
   },
   async prepare(ctx, type) {
@@ -262,8 +266,8 @@ async function leftOver(ctx) {
 events['feed-ducks.dive'] = {
   async show(ctx) {
     const p = ctx.pond, n = p.ducks.length;
-    const young = ['little', 'middle'].includes(ctx.plan.group);
-    const k = Math.min(n - 1, 1 + Math.floor(ctx.random() * (young ? 2 : 3)));
+    const small = young(ctx);
+    const k = Math.min(n - 1, 1 + Math.floor(ctx.random() * (small ? 2 : 3)));
     const ids = p.ducks.slice(0, k), m = n - k;
     // The claim forgets the ones under the water, or counts them (never "1 ducks").
     const claim = m >= 2 && ctx.random() < 0.5 ? m : n;
@@ -276,15 +280,16 @@ events['feed-ducks.dive'] = {
     await tell(ctx, 'watchThem');
     // How many dived, as somebody claims it: right, or one off.
     const glance = Math.max(1, Math.min(3, k + [0, 1, -1][Math.floor(ctx.random() * 3)]));
-    return { n, k, m, ids, claim, glance };
+    // Ages 3 and 4 only get the easy question: how many dived.
+    return { n, k, m, ids, claim, glance, young: small };
   },
   questions: {
     'N2:recognize': ({ facts: f }) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true, digits: false }, correct: f.k, say: (v) => L().dived(v) }),
     'N2:check': ({ facts: f }) => ({ vars: { n: f.glance }, answer: { kind: 'yesno' }, correct: f.glance === f.k, say: (v) => L().right(v) }),
-    'N15:predict': ({ facts: f }) => ({ vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: numberCards(f.k, 1, { min: 1 }) }, correct: f.k, say: (v) => L().underWater(v) }),
-    'N7:predict': ({ facts: f }) => ({ answer: { kind: 'number', options: numberCards(f.n, 1, { min: 1 }) }, correct: f.n, say: pluralDucks }),
-    'N7:check': ({ facts: f }) => ({ vars: { n: f.claim }, answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (v) => L().right(v) }),
-    'N8-more:recognize': ({ facts: f }) => (f.m === f.k ? null : {
+    'N15:predict': ({ facts: f }) => (f.young ? null : { vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: numberCards(f.k, 1, { min: 1 }) }, correct: f.k, say: (v) => L().underWater(v) }),
+    'N7:predict': ({ facts: f }) => (f.young ? null : { answer: { kind: 'number', options: numberCards(f.n, 1, { min: 1 }) }, correct: f.n, say: pluralDucks }),
+    'N7:check': ({ facts: f }) => (f.young ? null : { vars: { n: f.claim }, answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (v) => L().right(v) }),
+    'N8-more:recognize': ({ facts: f }) => (f.young || f.m === f.k ? null : {
       answer: { kind: 'words', options: [{ value: 'top', label: L().onTop }, { value: 'under', label: L().under }] },
       correct: f.m > f.k ? 'top' : 'under', say: (v) => (v === 'top' ? L().moreOnTop : L().moreUnder),
     }),
@@ -341,8 +346,12 @@ async function change(ctx) {
 
 // ---------- Arriving and leaving
 
+const young = (ctx) => ['little', 'middle'].includes(ctx.plan.group);
+
 export default {
   activity: 'feed-ducks',
+  // From five: ducks land or fly away. Younger children do not get that scene at all.
+  leaveOut: (ctx, event) => event === 'feed-ducks.land' && young(ctx),
   // The words the questions fill in, per language: things, singular, figure (src/play/visit.js).
   words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
   // The pond's own wording of the questions whose shared wording fits another scene (phrasings.js).
@@ -362,12 +371,14 @@ export default {
     stage.show('bag', false);
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), where[r], 1400 + i * 250)));
     // Arriving: a real conversation first (Eulentour ankommen.*), then the ducks swim over and look hungry.
-    const brings = ctx.friend();
+    // Bringing the bread rotates through everybody, the player's character too. It only asks, so when it
+    // brought the bread, the friends say so and it asks ("Shall I get the bread out?").
+    const brings = ctx.brings('bread');
     ctx.pond.broughtBag = brings;
-    await talk(ctx, 'arrive', brings);
+    await talk(ctx, brings === 'player' ? 'arriveMine' : 'arrive', host(ctx));
     stage.show('board', true);
     stage.show('bag', true);
-    await tell(ctx, 'comeOver', ctx.friend(brings));
+    await tell(ctx, 'comeOver', ctx.friend(host(ctx)));
     await ducksSwimOver(ctx, ctx.world.ducks);
     await tell(ctx, 'hungry');
   },

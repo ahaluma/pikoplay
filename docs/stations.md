@@ -21,6 +21,7 @@ export default {
                                          // optional: the station's own wording of a question (see below)
   unstaged: { 'N15:apply': 'why not' },  // question types the activity lists but the script cannot stage
   begin(ctx), end(ctx),                  // arriving and leaving
+  leaveOut(ctx, event),                  // optional: an event this child does not get (ducks land only from five)
   events: {
     'feed-ducks.how-many': {
       show(ctx),                         // the situation appears; returns the facts (all chance is drawn here)
@@ -45,13 +46,13 @@ A question spec says what the child does and what fits:
 | `pointAt(value)` | what the one who says the answer points at while saying it (the child's choice, or the right one in a group question) |
 | `before()` | what happens between the question and the answer (ducks dive, fly away) |
 
-**Question wording that fits the scene.** The shared phrasings (`content/model/phrasings.js`) are written for any station. Where they describe another scene (friends arriving, things pushed under a cloth, a card that closes), the station gives the question its own wording in `phrasings.js`, for every language and age group. The same rules hold as for the shared ones (`checkOwnPhrasings` in `content/model/index.js`, tested in `test/pond-wording.test.mjs`). The pond does this for thirteen question types, including ducks landing and flying away, told as it happens at the pond rather than as a sum.
+**Question wording that fits the scene.** The shared phrasings (`content/model/phrasings.js`) are written for any station. Where they describe another scene (friends arriving, things pushed under a cloth, a card that closes), the station gives the question its own wording in `phrasings.js`, for every language and age group. The same rules hold as for the shared ones, except that a station may declare other terms for a question it asks more simply (`TERMS`; `checkOwnPhrasings` in `content/model/index.js`, tested in `test/pond-wording.test.mjs`). The pond does this for fourteen question types, including ducks landing and flying away, told as it happens at the pond rather than as a sum.
 
 **The story around the questions** ([concept](concept.md#the-story-comes-first)). A station's lines (`lines.js` at the pond) hold the conversation around the maths: arriving, the ducks swimming over, why we count, chat while watching, enjoying the feeding, saying goodbye. A line may be a list (one is picked) or a table by age group; a conversation is a list of turns (`a` the one who brought the bread, `b` another friend, `p` the player's character, which only asks). Every question gets a lead-in that gives its reason (tested in `test/visit.test.mjs`).
 
 **After the child's answer** (`react` in `src/play/visit.js`, [concept](concept.md#every-answer-counts-mistakes-are-allowed)): the player's character says the answer with the spec's `say(value)`, pointing at `pointAt(value)`. If it fits, a friend says "I think so too." and `ctx.agreed` is set: the reveal adds nothing. If not, somebody says "Let's check." and `ctx.checker` is the one who checks: the reveal uses `ctx.shower()` for whoever shows how it is. A reveal acts on the answer where the scene allows it: at the pond, the number of pieces the child says we need goes on the board, and feeding then shows how it fits.
 
-**Who says what.** The player's character only asks, or says "Let's check." to an answer somebody else gave (`content/lang/talk.js`); anything else it says comes from the child's own interaction ([concept](concept.md)). So `ctx.friend()` and `ctx.anyone()` never pick it: bringing, showing and counting are done by the other friends.
+**Who says what.** The player's character only asks, or says "Let's check." to an answer somebody else gave (`content/lang/talk.js`); anything else it says comes from the child's own interaction ([concept](concept.md)). So `ctx.friend()` and `ctx.anyone()` never pick it: showing and counting are done by the other friends. Bringing is different: `ctx.brings(item)` rotates through everybody present, the player's character too (`whoBrings` in `src/core/cast.js`, remembered in the memory entry `brought`). When the player's character brought something, a friend says so and it only asks.
 
 **Languages.** Everything a script says comes from its `lines.js`, one table per language with the same keys ([languages](languages.md)). The German lines come from Eulentour wherever it has them. A new station brings its lines in English and German.
 
@@ -63,10 +64,10 @@ Scripts draw in their own frame of 1600 × 900 script units and only use the met
 
 ## Playing a station
 
-`src/stations/<station>/index.js` exports `play({ root, child, model, plan, speed, mute })`. It builds the stage in `root`, picks a guest, plays the visit from the controller's `plan`, and resolves to `{ state }`, the child's new state. The caller remembers the visit and saves it. The frame does this (`src/frame/game.js`, [the frame](frame.md)); a new station is registered in `src/stations/index.js`.
+`src/stations/<station>/index.js` exports `play({ root, child, model, plan, speed, mute })`. It builds the stage in `root`, picks a guest, plays the visit from the controller's `plan`, and resolves to `{ state, brought }`: the child's new state, and who brought what lately. The caller remembers the visit and saves both. The frame does this (`src/frame/game.js`, [the frame](frame.md)); a new station is registered in `src/stations/index.js`.
 
 ## Built so far
 
 | Station | Activity | Events staged |
 | --- | --- | --- |
-| Pond | Feeding the ducks | all 4, kept simple (decided 8 December 2026): how many ducks (and counting each once); bread (how many pieces do we need, the child puts it out, feeds the ducks and fetches more from the bag); diving (how many dived, how many are under the water, how many in all, more on top or under, claims); ducks landing or flying away (from five) |
+| Pond | Feeding the ducks | all 4, kept simple (decided 8 December 2026): how many ducks (and counting each once); bread (how many pieces do we need, the child puts it out, feeds the ducks and fetches more from the bag); diving (how many dived, how many are under the water, how many in all, more on top or under, claims); ducks landing or flying away (from five; left out for younger children). Ages 3 and 4 only get "how many dived" of the diving questions |

@@ -65,7 +65,7 @@ How a question sounds depends on the child's age group: `little` (under 4), `mid
 - **Sentence rules:** at most 6, 10, 12 or 14 words per sentence and 3 or 4 sentences, a placeholder counts as one word; no question tag, no negative question, no interjection or verdict, no quotation marks, and no words on how to operate the game (tap, drag, button…): handling is shown, never said.
 - **Placeholders:** `{things}`, `{figure}`, `{who}`, `{n}`, `{m}`, `{k}`, `{place}`, `{hideout}`. A check phrasing always names `{who}`, the one who makes the claim.
 - **Other languages** have their own phrasings with the same keys and the same rules, written in the language ([languages](languages.md)).
-- **A station may use its own wording** for a question whose shared phrasings describe another scene ([stations](stations.md)). It follows the same rules: every age group, at least two each, the same terms.
+- **A station may use its own wording** for a question whose shared phrasings describe another scene ([stations](stations.md)). It follows the same rules: every age group, at least two each, the same terms. Where a station asks more simply on purpose, it declares the other terms (`TERMS` in its `phrasings.js`; the pond asks "How many dived?" instead of "Which card shows as many?"), and all its wordings of that question must then share those.
 - **Only what can be asked needs phrasings.** Every question a built event or an anchor ladder can ask must have them; the others get theirs with the station that asks them (the check lists the gaps as notes).
 
 ### Who asks
@@ -91,7 +91,7 @@ There is no leading character. Any character present except the player may ask t
 
 ## Activities and events
 
-An activity is a sequence of events in a setup, with occasions, orders, a sentence and a tip for parents, free parts and an end. An event lists in `questions` the model questions its situation allows, already resolved by number range.
+An activity is a sequence of events in a setup, with occasions (what it is about, for the model; what the friends actually say on arrival is the station's own conversation), orders, a sentence and a tip for parents, free parts and an end. An event lists in `questions` the model questions its situation allows, already resolved by number range.
 
 **Merge:** after an answer the activity continues at the next position of its order. A follow-up (`followUp` → an event with `followUpOnly`) has no follow-up of its own, so it always leads back to the same point.
 
@@ -113,10 +113,10 @@ A few entries, each with a purpose (`direction`, `believable`, `pattern`, `varie
 
 | Ladder | Steps |
 | --- | --- |
-| `count` | find how many up to 3, 5, 10; count to 20 |
+| `count` | find how many up to 3, 5, 10 |
 | `number-words` | number words up to 3, 5, 10; count to 20 |
 
-`src/core/anchor-probe.js` keeps for each ladder only `{ low, high }`: the highest known and the lowest unknown step. The controller starts near the child's age and moves one step up or down; with four steps, at most three questions are needed.
+`src/core/anchor-probe.js` keeps for each ladder only `{ low, high }`: the highest known and the lowest unknown step. The controller starts near the child's age and moves one step up or down; with three or four steps, at most three questions are needed.
 
 ## From Eulentour to PikoPlay
 

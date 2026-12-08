@@ -32,6 +32,12 @@ export const LINES = {
       [['p', 'Where are the ducks?'], ['a', "Way out there. Wait, I'll get the bread out."]],
       [['a', 'I love feeding the ducks.'], ['b?', "Me too. It's so peaceful here."], ['a', 'I brought a whole bag of bread.']],
     ],
+    // The player's character brought the bread. It only asks, so a friend says the rest.
+    arriveMine: [
+      [['a', "There's the pond."], ['p', 'Shall I get the bread out?'], ['a', 'Yes, please. The ducks are already waiting!']],
+      [['p', 'Where are the ducks?'], ['a', 'Way out there. Good thing you brought bread.']],
+      [['a', 'I love feeding the ducks.'], ['p', 'Did I bring enough bread?'], ['a', 'A whole bag! That will do.'], ['b?', 'The ducks will be happy.']],
+    ],
     comeOver: {
       little: ['Here they come!', 'They saw us!', 'Look, they are coming!'],
       middle: ['Here they come!', "They've spotted us!", 'Look, they are swimming over.'],
@@ -128,6 +134,11 @@ export const LINES = {
       [['a', 'Da ist der Teich.'], ['b', 'Oh, die Enten warten schon!'], ['a', 'Ich habe Brot dabei.']],
       [['p', 'Wo sind denn die Enten?'], ['a', 'Dort draußen. {Warte|Wartet}, ich hole das Brot.']],
       [['a', 'Ich mag Enten füttern.'], ['b?', 'Ich auch. Hier ist es so still.'], ['a', 'Ich habe eine ganze Tüte Brot dabei.']],
+    ],
+    arriveMine: [
+      [['a', 'Da ist der Teich.'], ['p', 'Soll ich das Brot auspacken?'], ['a', 'Ja, gern. Die Enten warten schon!']],
+      [['p', 'Wo sind denn die Enten?'], ['a', 'Dort draußen. Gut, dass du Brot dabeihast.']],
+      [['a', 'Ich mag Enten füttern.'], ['p', 'Habe ich genug Brot dabei?'], ['a', 'Eine ganze Tüte! Das reicht bestimmt.'], ['b?', 'Da freuen sich die Enten.']],
     ],
     comeOver: {
       little: ['Da kommen sie!', 'Sie haben uns gesehen!', '{Schau|Schaut}, sie kommen!'],

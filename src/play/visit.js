@@ -41,7 +41,7 @@
 //   before   () => promise: what happens between the question and the answer (ducks dive, fly away)
 import { situation, successors } from '../core/state-tree.js';
 import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
-import { groupQuestion, said, pickSpeaker } from '../core/cast.js';
+import { groupQuestion, said, pickSpeaker, whoBrings } from '../core/cast.js';
 import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
 import NUMBERS from '../../content/lang/numbers.js';
@@ -97,7 +97,7 @@ export function fill(sentence, vars = {}, singular = {}, code = language()) {
 }
 
 // The scene context the scripts work with.
-export function makeContext({ model, plan, stage, cast, random, script }) {
+export function makeContext({ model, plan, stage, cast, random, script, brought = [] }) {
   const roles = ['player', 'piko', ...(cast.guest ? ['guest'] : [])];
   const character = { player: cast.player, piko: 'piko', guest: cast.guest };
   const ctx = {
@@ -109,6 +109,8 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
     // The station's own wording of a question type in the language that holds, or null (script.phrasings).
     own: (type) => script.phrasings?.[language()]?.[type] ?? null,
     talk: {},
+    // Who brought what lately (the memory entry "brought"); ctx.brings() adds to it.
+    brought,
     asked: [],
     facts: {},
     pick: (list) => list[Math.floor(random() * list.length)],
@@ -124,7 +126,14 @@ export function makeContext({ model, plan, stage, cast, random, script }) {
       await ctx.say(who, text);
       return who;
     },
-    // Somebody who brings, shows or counts: the least talkative one. Never the player's character: it only
+    // Who brings an item today. Bringing rotates through everybody present, the player's character too
+    // (src/core/cast.js, whoBrings): never the one who brought last, and over time everybody the same amount.
+    brings(item) {
+      const r = whoBrings(roles, item, ctx.brought, { random });
+      ctx.brought = r.brought;
+      return r.who;
+    },
+    // Somebody who shows or counts: the least talkative one. Never the player's character: it only
     // asks, or says "Let's check." (docs/concept.md).
     friend(except = null) {
       return pickSpeaker(roles.filter((r) => r !== except && r !== 'player'), ctx.talk, random) ?? 'piko';
@@ -247,14 +256,17 @@ async function ask(ctx, scene, { q, types, day, state }) {
 }
 
 // Plays the visit. Returns { state, asked, events }.
-export async function playVisit({ model, sm, plan, script, stage, cast, state, day, random = Math.random }) {
-  const ctx = makeContext({ model, plan, stage, cast, random, script });
+export async function playVisit({ model, sm, plan, script, stage, cast, state, day, random = Math.random, brought = [] }) {
+  const ctx = makeContext({ model, plan, stage, cast, random, script, brought });
   let s = sm.start(plan.setup);
   ctx.world = s.world;
   await script.begin?.(ctx);
   const events = [];
   while (s.part !== 'end') {
-    const options = successors(sm, s);
+    // The script may leave an event out for this child (ducks land only from five), if the visit can go on without it.
+    const all = successors(sm, s);
+    const kept = all.filter((o) => !script.leaveOut?.(ctx, o.event));
+    const options = kept.length ? kept : all;
     // Skipping is less likely than playing, so a visit has some events (at most the state model's limit).
     const play = options.filter((o) => !o.event.endsWith('.skip'));
     const pool = play.length && random() < 0.6 ? play : options;
@@ -287,5 +299,5 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
   }
   ctx.world = s.world;
   await script.end?.(ctx);
-  return { state, asked: ctx.asked, events, talk: ctx.talk };
+  return { state, asked: ctx.asked, events, talk: ctx.talk, brought: ctx.brought };
 }

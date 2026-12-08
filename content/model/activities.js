@@ -6,7 +6,8 @@
 //   twins       activities that practise the same in another setting; never on the same day
 //   guests      [from, to]
 //   ranges      number ranges the activity can be played in
-//   occasions   why we do it today (at least two)
+//   occasions   why we do it today (at least two); for the model and the parents' view. What the friends say
+//               on arrival is the station's own conversation (its lines.js)
 //   orders      the orders events are played in; events no order names come after, in data order
 //   parents     why: why this is maths; tip: an idea for everyday life without extra time
 //   open        free parts without a wrong answer
@@ -57,7 +58,7 @@ export default [
         questions: [...ranged('N6:recognize'), ...ranged('N6:apply'), ...ranged('N4:do')], layout: 'spread', required: true },
       { id: 'feed-ducks.bread', what: 'Each duck gets one piece of bread. How many pieces do we need? Is it enough? The child puts the bread out, feeds the ducks and fetches more if some are still waiting.',
         questions: [...ranged('N8-same:apply'), ...ranged('N5:apply'), ...ranged('N5:check'), ...ranged('N8-same:check')], layout: 'spread', required: true },
-      { id: 'feed-ducks.dive', what: 'Some ducks dive for crumbs. Before they come up: how many will come up, how many are under water, how many are there in all, where are more, and is a claim right?',
+      { id: 'feed-ducks.dive', what: 'Some ducks dive for crumbs. Before they come up: how many dived, how many are under water, how many are there in all, where are more, and is a claim right?',
         questions: ['N2:recognize', 'N2:check', ...ranged('N15:predict'), ...ranged('N7:predict'), ...ranged('N7:check'), ...ranged('N8-more:recognize')], layout: 'spread', hidden: true },
       { id: 'feed-ducks.land', what: 'Ducks land, others fly away.',
         questions: [...ranged('N16:apply'), ...ranged('N17:apply'), ...ranged('N16:check'), ...ranged('N17:check')], layout: 'spread', arriving: true },

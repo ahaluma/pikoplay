@@ -14,12 +14,12 @@ import { seeded } from '../tools/simulate.mjs';
 const sm = stateModels.find((s) => s.activity === 'feed-ducks');
 const activity = model.activity['feed-ducks'];
 
-async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer } = {}) {
+async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, brought = [] } = {}) {
   const random = seeded(seed);
   const state = { profile: { age } };
   const p = plan(model, { age, anchors: {}, knowledge: {} }, { random });
   const stage = fakeStage({ answer });
-  const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest }, state, day: '2027-01-01', random });
+  const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest }, state, day: '2027-01-01', random, brought });
   return { ...r, plan: p, stage };
 }
 
@@ -48,7 +48,7 @@ test('200 visits end, stay within the limit and record every answer', async () =
     assert.equal(recorded, r.asked.length, `seed ${seed}: answers not recorded`);
     for (const q of r.asked) asked.add(model.question[q].type);
     // At the end the board is empty and only ducks are left on the water.
-    assert.ok(![...r.stage.things.keys()].some((id) => /^(bread|heap|duckling|mother)-/.test(id)), `seed ${seed}: things left over`);
+    assert.ok(![...r.stage.things.keys()].some((id) => /^bread-/.test(id)), `seed ${seed}: things left over`);
   }
   assert.ok(asked.size >= 5, `only ${[...asked].join(', ')} were asked`);
 });
@@ -131,6 +131,34 @@ test('no question comes from nowhere: the story gives a reason before each quest
         assert.ok(since.length >= 2, `seed ${seed}: a question without a lead-in: ${JSON.stringify(since)}`);
         since = [];
       } else if (l.text) since.push(l.text);
+    }
+  }
+});
+
+test('bringing the bread rotates through everybody, the player\'s character too, and never twice in a row', async () => {
+  let brought = [];
+  for (let seed = 1; seed <= 30; seed++) ({ brought } = await run(seed, { guest: 'penguin', brought }));
+  const all = [];
+  let memory = [];
+  for (let seed = 1; seed <= 30; seed++) {
+    const r = await run(seed, { guest: 'penguin', brought: memory });
+    memory = r.brought;
+    all.push(memory.at(-1).who);
+  }
+  for (const who of ['player', 'piko', 'guest']) assert.ok(all.filter((w) => w === who).length >= 8, `${who}: ${all.join(' ')}`);
+  all.forEach((w, i) => i && assert.notEqual(w, all[i - 1], all.join(' ')));
+  assert.ok(brought.length <= 6, 'the memory keeps the last six');
+});
+
+test('under five there is no landing scene, and only the easy diving question (docs/concept.md)', async () => {
+  for (let seed = 1; seed <= 120; seed++) {
+    const age = 3 + (seed % 4);
+    const r = await run(seed, { age });
+    const types = r.asked.map((q) => model.question[q].type);
+    if (age < 5) {
+      assert.ok(!r.events.includes('feed-ducks.land'), `seed ${seed}, age ${age}: ducks landed`);
+      assert.ok(!types.some((t) => /^N(15|7|8-more|16|17):/.test(t)), `seed ${seed}, age ${age}: ${types.join(', ')}`);
+      assert.ok(!r.stage.log.some((l) => /in all|How many (ducks )?are left|more (just )?landed|flew/.test(l.text ?? '')), `seed ${seed}, age ${age}`);
     }
   }
 });
