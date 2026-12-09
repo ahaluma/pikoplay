@@ -32,11 +32,12 @@ A visit: the frame makes the plan with the controller, among the registered stat
 
 ## Full screen and landscape
 
-The game is landscape only; there is no portrait layout.
+The game is landscape only; there is no portrait layout. The website pages (landing page, parents' area, install page) are the opposite: they follow the device and are upright when it is held upright.
 
-- **Installed app:** the manifest asks for `display: fullscreen` and `orientation: landscape`.
+- **Installed app:** the manifest asks for `display: fullscreen` but sets no `orientation`, because a manifest orientation would hold for every page of the app, the parents' area and landing page included. The game turns to landscape by itself, as in the browser.
 - **In the browser:** the first tap on a child's card calls `requestFullscreen` and `screen.orientation.lock('landscape')` (`src/frame/screen.js`). Android Chrome allows both. iPhone and iPad allow neither; there the game fills the window.
 - **Held upright anyway:** `css/stage.css` turns `#app` by 90 degrees in portrait, so the scene is still landscape.
+- **Back on a website page:** the landing page, parents' area and install page drop a landscape lock that may still be in place (`followDevice()` in `src/frame/screen.js`). Their layout is one column on a narrow screen.
 
 ## Stations
 

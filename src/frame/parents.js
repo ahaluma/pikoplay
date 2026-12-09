@@ -17,6 +17,9 @@ import { stationName } from './model-text.js';
 import { Speaker } from '../stage/speech.js';
 import { STATION_IDS } from '../stations/index.js';
 import { deviceCheck, deviceVoices, chromeLink } from './device.js';
+import { followDevice } from './screen.js';
+
+followDevice();
 
 const main = document.getElementById('parents');
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
