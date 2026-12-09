@@ -10,6 +10,9 @@ import { STAGE_API } from '../src/stage/script-stage.js';
 import script from '../src/stations/pond/feed-ducks.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import TALK_EN from '../content/lang/en/talk.js';
+import TALK_DE from '../content/lang/de/talk.js';
+const AGREE = TALK_EN.agree;
 
 const sm = stateModels.find((s) => s.activity === 'feed-ducks');
 const activity = model.activity['feed-ducks'];
@@ -80,6 +83,7 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
 
 test('after the child\'s answer: right, a friend agrees; wrong, "Let\'s check." and somebody else checks', async () => {
   let agreed = 0, checks = 0;
+  const ways = new Set();
   for (let seed = 1; seed <= 60; seed++) {
     for (const wrong of [false, true]) {
       // The "child" answers the first option, or one that does not fit.
@@ -90,7 +94,7 @@ test('after the child\'s answer: right, a friend agrees; wrong, "Let\'s check." 
         if (l.character !== 'fox' || /\?$/.test(l.text) || l.text === "Let's check.") return;
         const next = said[i + 1];
         if (!next) return;
-        if (next.text === 'I think so too.') { agreed += 1; assert.notEqual(next.character, 'fox'); }
+        if (AGREE.includes(next.text)) { agreed += 1; ways.add(next.text); assert.ok(!l.text.toLowerCase().includes(next.text.toLowerCase().replace(/\.$/, '')), `"${l.text}" answered with "${next.text}"`); assert.notEqual(next.character, 'fox'); }
         if (next.text === "Let's check.") {
           checks += 1;
           const then = said[i + 2];
@@ -100,6 +104,9 @@ test('after the child\'s answer: right, a friend agrees; wrong, "Let\'s check." 
     }
   }
   assert.ok(agreed > 0 && checks > 0, `agreed ${agreed}, checks ${checks}`);
+  // Agreeing sounds different from time to time, in both languages the same number of ways.
+  assert.ok(ways.size >= 3, [...ways].join(' '));
+  assert.equal(TALK_DE.agree.length, AGREE.length);
 });
 
 test('the player\'s character never answers a group question in the child\'s place', async () => {
