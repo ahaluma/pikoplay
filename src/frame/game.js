@@ -24,7 +24,9 @@ import { childById, timeLeft, addPlayTime, today } from './children.js';
 import { face } from './faces.js';
 import { enterFullscreen, KeepAwake } from './screen.js';
 import { registerOffline } from './offline.js';
-import { inAppBrowser, canSpeak, chromeLink } from './device.js';
+import { inAppBrowser, canSpeak, chromeLink, browserFor } from './device.js';
+import { platformOf } from './install.js';
+import { isStandalone } from './screen.js';
 import { translatePage, deviceLanguage, childLanguage, keepAddressLanguage, t } from './i18n.js';
 import { setLanguage } from '../core/languages.js';
 import { useGreetings, greetingsNow, clearGreetings } from '../core/greeting-pattern.js';
@@ -51,29 +53,37 @@ function home() {
        <a class="corner parents" href="parents.html" aria-label="${t('game.forParents')}">${PARENTS}<span>${t('nav.parents')}</span></a>
        <a class="corner site" href="./" aria-label="${t('game.website')}">${HOUSE}</a>`
     : `<div class="empty">${face('piko', { label: 'Piko' })}<h1>PikoPlay</h1><p>${t('game.empty')}</p>
-       <a class="big" href="parents.html#add">${t('game.add')}</a><a class="small" href="./">${t('game.about')}</a></div>`;
+       ${homeScreenTip()}<a class="big" href="parents.html#add">${t('game.add')}</a><a class="small" href="./">${t('game.about')}</a></div>`;
   app.insertAdjacentHTML('beforeend', silentNote());
   keepAddressLanguage(app);
   for (const b of app.querySelectorAll('.child')) b.addEventListener('click', () => start(b.dataset.id));
 }
 
 // A note for the parents where the game would stay silent: an app's built-in browser, or a browser without
-// speech output. On Android a button opens the page in Chrome (docs/frame.md#what-a-device-needs).
+// speech output. It names Safari on iPhone and iPad, Chrome elsewhere; on Android a button opens the page in
+// Chrome (docs/frame.md#what-a-device-needs).
 function silentNote() {
   const inApp = inAppBrowser();
   if (!inApp && canSpeak()) return '';
   const chrome = chromeLink();
-  return `<p class="silent-note" role="alert">${t(inApp ? 'game.inApp' : 'game.noVoice')}${chrome ? ` <a class="big" href="${esc(chrome)}">${t('game.openChrome')}</a>` : ''}</p>`;
+  return `<p class="silent-note" role="alert">${t(inApp ? 'game.inApp' : 'game.noVoice', { browser: browserFor() })}${chrome ? ` <a class="big" href="${esc(chrome)}">${t('game.openChrome')}</a>` : ''}</p>`;
+}
+
+// iPhone and iPad, in Safari, before the first child: the home screen first, because Safari and the home
+// screen keep separate data and Safari may clear it after a week without a visit.
+function homeScreenTip() {
+  if (platformOf(navigator.userAgent, navigator.maxTouchPoints) !== 'ios' || isStandalone()) return '';
+  return `<p class="tip">${t('game.homeScreenFirst')}</p>`;
 }
 
 // ---------- Playing
 
 async function start(id) {
-  // Both only work inside a tap, so they come first.
+  // Speech, full screen and the screen lock only work inside a tap, so they come first. Speech before
+  // anything is awaited: Safari lets a page speak only right inside the tap.
+  new Speaker({ mute, tempo: speed }).wake();
   await enterFullscreen();
   awake.on();
-  const speaker = new Speaker({ mute, tempo: speed });
-  speaker.wake();
   visit(id);
 }
 
@@ -301,9 +311,9 @@ function runScreen(id) {
     : `<div class="empty">${face('piko', { label: 'Piko' })}<p>${t('run.done')}</p><a class="big" href="${reportLink(run)}">${t('run.toReport')}</a></div>`;
   keepAddressLanguage(app);
   app.querySelector('.again .round')?.addEventListener('click', async () => {
+    new Speaker({ mute, tempo: speed }).wake();
     await enterFullscreen();
     awake.on();
-    new Speaker({ mute, tempo: speed }).wake();
     runVisit(id);
   });
 }

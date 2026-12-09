@@ -5,6 +5,8 @@
 //
 // Pure apart from the defaults (navigator, speechSynthesis), which tests replace.
 import { voicesIn } from '../stage/voices.js';
+import { platformOf } from './install.js';
+import { isStandalone } from './screen.js';
 
 // An app's built-in browser: Android WebView ("; wv)") or a known in-app browser by its name in the user
 // agent. Chrome Custom Tabs (WhatsApp, Gmail) are real Chrome and are not caught here.
@@ -17,6 +19,12 @@ export function chromeLink(href = globalThis.location?.href ?? '', ua = globalTh
   if (!/Android/.test(ua)) return null;
   const url = new URL(href);
   return `intent://${url.host}${url.pathname}${url.search}#Intent;scheme=${url.protocol.replace(':', '')};package=com.android.chrome;end`;
+}
+
+// The browser to recommend: Safari on iPhone and iPad (every browser there is Safari inside, and only Safari
+// installs on the home screen), Chrome elsewhere.
+export function browserFor(ua = globalThis.navigator?.userAgent ?? '', touchPoints = globalThis.navigator?.maxTouchPoints ?? 0) {
+  return platformOf(ua, touchPoints) === 'ios' ? 'Safari' : 'Chrome';
 }
 
 // Whether the browser has speech output at all.
@@ -39,7 +47,10 @@ export function deviceVoices(synth = globalThis.speechSynthesis, ms = 1500) {
 //   voices:  { code: 'ok' | 'missing' | 'unknown' }  unknown: the browser lists no voices at all (it may still
 //            speak with its default voice)
 //   offline: the service worker keeps the files, so the game plays without internet
-export function deviceCheck({ codes = [], voices = [], speech = canSpeak(), ua = globalThis.navigator?.userAgent ?? '', offline = false } = {}) {
+//   ios:     an iPhone or iPad
+//   app:     PikoPlay runs from the home screen (on iPhone and iPad: its own data, kept even without visits)
+export function deviceCheck({ codes = [], voices = [], speech = canSpeak(), ua = globalThis.navigator?.userAgent ?? '', touchPoints = globalThis.navigator?.maxTouchPoints ?? 0,
+  offline = false, app = Boolean(isStandalone()) } = {}) {
   const voiceState = (code) => {
     if (!speech) return 'missing';
     if (!voices.length) return 'unknown';
@@ -50,5 +61,7 @@ export function deviceCheck({ codes = [], voices = [], speech = canSpeak(), ua =
     inApp: inAppBrowser(ua),
     voices: Object.fromEntries(codes.map((c) => [c, voiceState(c)])),
     offline,
+    ios: platformOf(ua, touchPoints) === 'ios',
+    app,
   };
 }

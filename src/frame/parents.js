@@ -327,6 +327,10 @@ async function wireDevice(data) {
     if (Object.values(check.voices).some((v) => v !== 'ok')) rows.push(`<li class="hint">${t('device.voice.install')}</li>`);
   }
   rows.push(item(check.offline, t(check.offline ? 'device.offline.ok' : 'device.offline.no')));
+  if (check.ios && !check.inApp) {
+    rows.push(item(check.app, t(check.app ? 'device.ios.app' : 'device.ios.safari')));
+    if (check.speech === 'ok') rows.push(`<li class="hint">${t('device.ios.mute')}</li>`);
+  }
   // The page may have moved on while the voices were loading.
   if (!list.isConnected) return;
   list.innerHTML = rows.join('');
