@@ -1,0 +1,6 @@
+# Python wheels and caches from local tooling do not belong in the repository.
+*.whl
+__pycache__/
+.venv/
+node_modules/
+.DS_Store

@@ -17,6 +17,18 @@ Every station follows the [concept](concept.md): the story gives every question 
 out ("Let's check." or "I think so too."), small numbers first, tap or drag, and the player's character only
 asks or checks.
 
+The plans are the record of what was agreed, on the day it was agreed. Some rules came later and apply to every
+plan below, even where a plan still says otherwise:
+
+- **No fixed number of questions** (9 December 2026): "at most 3 questions per visit" is gone. Only what the
+  child is learning decides, but two questions never follow each other directly. A visit is kept short by the
+  state model's number of scenes.
+- **No word cards** (9 December 2026): the child answers by tapping things or picture cards, never cards with
+  words on them (see "Built: no word cards" at the end).
+- **The speaking rules** ([concept](concept.md), 9 December 2026): always a guest except in the treehouse,
+  the friends call the child by name, agreeing has several wordings, "Let's check." never follows the player's
+  own answer, and nobody says more than two sentences in a row.
+
 ---
 
 ## Pond: feeding the ducks (built)
