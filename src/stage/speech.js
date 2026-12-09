@@ -117,21 +117,41 @@ export class Speaker {
         if (voice) u.voice = voice;
         u.pitch = pitch;
         u.rate = rate;
-        let finished = false;
+        let finished = false, started = false, timer = null;
         const end = () => {
           if (finished) return;
           finished = true;
+          clearTimeout(timer);
+          if (this.current === u) this.current = null;
           done();
         };
-        u.onend = end;
+        // Some engines never report the end: go on after a generous time, counted again from the first word,
+        // because a voice that wakes slowly (Android after a restart) may start a second or two late.
+        const fallback = () => {
+          clearTimeout(timer);
+          timer = setTimeout(end, ms * 2.4);
+        };
+        const t0 = Date.now();
+        u.onstart = () => {
+          started = true;
+          fallback();
+        };
+        // An end that comes before the sentence started and long before it could be over is not believed: some
+        // engines report it at once when speak follows cancel, and the picture would run ahead of the voice.
+        u.onend = () => {
+          if (started || Date.now() - t0 >= ms * 0.5) end();
+        };
         // Stopped by the game (cancel) is no failure; anything else means the engine cannot speak here.
         u.onerror = (e) => {
           if (!['interrupted', 'canceled'].includes(e?.error)) this.failed = true;
           end();
         };
-        // Some engines never report the end: go on after a generous time.
-        setTimeout(end, ms * 2.4);
-        this.synth.cancel();
+        fallback();
+        // Kept, so the browser does not throw the sentence away while it speaks (Chrome then never reports its
+        // end). Only a sentence still speaking or waiting is stopped: cancel right before speak can swallow the
+        // new sentence on Android.
+        this.current = u;
+        if (this.synth.speaking || this.synth.pending) this.synth.cancel();
         this.synth.speak(u);
       } catch {
         setTimeout(done, ms);
