@@ -87,7 +87,7 @@ test('200 visits end with Pip at home and dived, and every question is asked som
     for (const p of r.positions) assert.ok(p >= 0 && p <= r.after.home, `seed ${seed}: Pip on ${p}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['N10:do', 'N10:predict', 'N10:recognize', 'N15:apply', 'N15:recognize', 'N16:predict', 'N17:predict', 'N20:do', 'N20:recognize', 'N3:check']);
+  assert.deepEqual([...asked].sort(), ['N10:do', 'N10:predict', 'N10:recognize', 'N15:apply', 'N15:recognize', 'N16:predict', 'N17:predict', 'N20:do', 'N20:recognize', 'N3:check', 'N9-fewer:predict', 'N9-more:predict']);
 });
 
 test('the numbers stay on the pads: up to 5 for the youngest, up to 10 later', async () => {
