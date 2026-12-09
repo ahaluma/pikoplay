@@ -82,4 +82,18 @@ export default [
       'build-stairs.compare': () => null,
     },
   }),
+  // Shapes in the jumping room: how many shapes of soft blocks there are (2 to 4) and how often we jump at the end
+  // (three, then five). Which blocks lie where is the script's business.
+  sequence({
+    activity: 'soft-shapes',
+    start: ({ shapes = 2, range = 3 }) => ({ shapes, jumps: range >= 5 ? 5 : 3 }),
+    samples: [{ guests: 0, shapes: 2, range: 3 }, { guests: 1, shapes: 4, range: 5 }, { guests: 0, shapes: 3, range: 5 }],
+    numberOf: (w) => w.jumps,
+    number: {
+      'soft-shapes.sort': () => null,
+      'soft-shapes.which': () => null,
+      'soft-shapes.roll': () => null,
+      'soft-shapes.stack': () => null,
+    },
+  }),
 ];

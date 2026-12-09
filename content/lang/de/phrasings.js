@@ -679,6 +679,31 @@ export default {
     big: ['Schau genau hin. Welches Ding ist {place}?', 'Findest du hier etwas, das {place} ist?'],
     school: ['Schau dir die Formen genau an. Welches Ding ist {place}?', 'Welches von den Dingen ist {place}? Achte auf die Form.'],
   },
+  // Formen und Körper im Hüpfzimmer (S4 prüfen, G8 erkennen, vorhersagen und prüfen).
+  'S4:check': {
+    little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
+    middle: ['{who} sagt, welche Form das ist. Stimmt das?', 'Hat {who} mit der Form recht?'],
+    big: ['{who} ist sich bei der Form sicher. Stimmt das?', 'Schau dir die Form an. Hat {who} recht?'],
+    school: ['{who} ist sich sicher, welche Form das ist. Stimmt das?', 'Schau dir die Form genau an. Hat {who} recht?'],
+  },
+  'G8:predict': {
+    little: ['Rollt er hinunter?', 'Rollt der Block?'],
+    middle: ['Rollt dieser Block die Schräge hinunter?', 'Schau dir den Block an. Rollt er?'],
+    big: ['Schau dir seine Form an. Rollt dieser Block die Schräge hinunter?', 'Was meinst du: Rollt dieser Block hinunter?'],
+    school: ['Schau dir die Form vom Block an. Rollt er die Schräge hinunter?', 'Rollt dieser Block die Schräge hinunter, oder bleibt er liegen?'],
+  },
+  'G8:recognize': {
+    little: ['Wo hält ein Block oben drauf?', 'Auf welchen passt ein Block?'],
+    middle: ['Auf welchen Block können wir noch einen stellen?', 'Auf welchem Block bleibt ein Block oben liegen?'],
+    big: ['Schau dir die Formen an. Auf welchen Block können wir einen stellen?', 'Auf welchem Block bleibt ein zweiter Block oben liegen?'],
+    school: ['Schau dir die Formen genau an. Auf welchen Block können wir noch einen stellen?', 'Auf welchem von diesen Blöcken bleibt ein zweiter Block oben liegen?'],
+  },
+  'G8:check': {
+    little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
+    middle: ['{who} sagt, da bleibt ein Block oben. Stimmt das?', 'Hat {who} mit dem Turm recht?'],
+    big: ['{who} ist sich sicher, dass dort ein Block oben bleibt. Stimmt das?', 'Schau dir die Form an. Hat {who} recht?'],
+    school: ['{who} ist sich sicher, dass dort noch ein Block oben bleibt. Stimmt das?', 'Schau dir die Form vom Block an. Hat {who} recht?'],
+  },
   // Kinderzimmer aufräumen (P1 erkennen, S1 machen und erkennen, S6 vorhersagen).
   'P1:recognize': {
     little: ['Wohin gehört das?', 'Wozu gehört das?'],

@@ -19,10 +19,11 @@ import bakeCake from './bake-cake.js';
 import layTable from './lay-table.js';
 import tidyRoom from './tidy-room.js';
 import buildStairs from './build-stairs.js';
+import softShapes from './soft-shapes.js';
 
-export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs };
+export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes };
 // Which room each activity plays in (src/stage/backdrops/home.js).
-const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom', 'build-stairs': 'jumping' };
+const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom', 'build-stairs': 'jumping', 'soft-shapes': 'jumping' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

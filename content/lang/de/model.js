@@ -165,6 +165,11 @@ export const activities = {
     why: 'Eine Treppe sind Türme von klein nach groß: Jede Stufe ist einen Klotz höher als die davor.',
     tip: 'Bauen Sie mit Ihrem Kind Türme und fragen Sie: Welcher ist höher? Welcher kommt als nächster?',
   },
+  'soft-shapes': {
+    name: 'Formen im Hüpfzimmer',
+    why: 'Kugeln rollen, Würfel bleiben stehen: Kinder lernen Körper kennen, indem sie sie anfassen, sortieren und ausprobieren.',
+    tip: 'Legen Sie einen Ball, eine Schachtel und eine Dose hin und fragen Sie: Was rollt? Worauf kann man etwas stellen?',
+  },
   meadow: {
     name: 'Auf der Wiese',
     why: 'Wenn Tiere kommen und gehen, sieht Ihr Kind: Eins mehr oder eins weniger ändert die Zahl, später auch mehrere.',
