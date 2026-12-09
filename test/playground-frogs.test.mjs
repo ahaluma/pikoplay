@@ -105,7 +105,7 @@ test('Pip hops to the pad the child taps; then somebody reads it and he hops on 
     if (!q.includes('N20:do')) continue;
     asked += 1;
     const text = said(stage);
-    if (text.includes("Let's check.") && text.some((t) => /^This is the \w+\.$/.test(t)) && text.some((t) => /^Here is the \w+\.$/.test(t))) shown += 1;
+    if (text.includes("Let's check.") && text.some((t) => /^This is the \w+\.$/.test(t)) && text.some((t) => /^Here(?: is|'s) the \w+\.$/.test(t))) shown += 1;
   }
   assert.ok(asked > 0, 'N20:do never asked');
   assert.ok(shown > 0, 'nobody read the pad');
@@ -117,7 +117,7 @@ test('as many hops as the child says: Pip falls short or hops too far, and then 
     const { stage, asked: q } = await run(seed, { answer: WRONG, first: 'N15-5:recognize', age: 6, range: 5 });
     if (!q.some((x) => model.question[x].type === 'N15:recognize')) continue;
     const text = said(stage);
-    if (text.some((t) => /^(He is not there yet|Oops, that was too far)/.test(t)) && text.some((t) => /^Snap!/.test(t))) played += 1;
+    if (text.some((t) => /^(He isn't there yet|Oops, that was too far)/.test(t)) && text.some((t) => /^Snap!/.test(t))) played += 1;
   }
   assert.ok(played > 0, 'the child\'s hops never played out');
 });
@@ -185,7 +185,7 @@ test('at the pond the name of the day is said, and in the guess phase the guest 
     assert.ok(text.some((t) => t.includes(today)), `seed ${seed}: today's name is said`);
     assert.ok(!text.some((t) => t.includes('{baby}')), `seed ${seed}`);
     if (r.answers.some((a) => a.question === 'P3:check')) asked += 1;
-    if (text.some((t) => /^One time \w+, the next time \w+\. That is what I call him\.$/.test(t))) checked += 1;
+    if (text.some((t) => /^One time \w+, the next time \w+\. That's what I call him\.$/.test(t))) checked += 1;
     assert.equal(r.plan.frogName.visits, e.visits + 1, 'the visit is counted');
   }
   assert.equal(asked, 40);

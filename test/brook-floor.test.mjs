@@ -71,11 +71,11 @@ test('as many boards come as the child says: a hole is left, or boards are left 
     const { stage, asked, plan: p } = await run(seed, { answer, hole: 3 });
     if (!asked.some((q) => q.startsWith('M5'))) continue;
     const text = said(stage);
-    const i = text.findIndex((t) => /^I will get (one|two|three|four|five|six|seven) boards?\.$/.test(t));
+    const i = text.findIndex((t) => /^I'll get (one|two|three|four|five|six|seven) boards?\.$/.test(t));
     assert.ok(i >= 0, `seed ${seed}: ${text.join(' | ')}`);
-    if (text.includes('There is still a hole.')) few += 1;
+    if (text.includes("There's still a hole.")) few += 1;
     if (text.some((t) => /left over\. (It goes|They go) back into the box\.$/.test(t))) many += 1;
-    assert.ok(text.includes('Three boards fit in.') || text[i] === 'I will get three boards.', `seed ${seed} (${p.setup.hole})`);
+    assert.ok(text.includes('Three boards fit in.') || text[i] === "I'll get three boards.", `seed ${seed} (${p.setup.hole})`);
   }
   assert.ok(few > 0 && many > 0, `few ${few}, many ${many}`);
 });

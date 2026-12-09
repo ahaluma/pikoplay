@@ -150,7 +150,7 @@ test('hidden animals come out again and are counted after an answer that did not
     const r = await run(seed, { only: seed % 2 ? 'N15-3:predict' : 'N15-5:predict', animals: seed % 2 ? 3 : 5, age: 6, answer: WRONG });
     if (!r.asked.some((q) => q.startsWith('N15'))) continue;
     const text = said(r.stage);
-    assert.ok(text.some((t) => /^(Here they come back|They are coming out again|They are hopping down again|Here it comes back|It is coming out again|It is hopping down again)\.$/.test(t)), `seed ${seed}`);
+    assert.ok(text.some((t) => /^(Here they come back|They are coming out again|They are hopping down again|Here it comes back|It's coming out again|It's hopping down again)\.$/.test(t)), `seed ${seed}`);
     if (text.some((t) => /(was|were) (behind the shed|in the tree)\.$/.test(t))) counted += 1;
   }
   assert.ok(counted > 0);

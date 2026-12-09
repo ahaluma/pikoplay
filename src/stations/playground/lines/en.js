@@ -25,7 +25,7 @@ export default {
   ],
 
   // ---------- Who is first (Eulentour r.vorne, r.vorneIst)
-  lineThere: ['{Look|Look} how many want to slide.', 'There is a line on the steps.'],
+  lineThere: ['{Look|Look} how many want to slide.', "There's a line on the steps."],
   frontIsTop: 'The one at the very top is first.',
   frontIs: (n) => `${cap(n)} is first.`,
 
@@ -50,8 +50,8 @@ export default {
   moreCome: ['{Look|Look}, more children are coming.', 'Here come more children.'],
   moreComeOne: ['{Look|Look}, one more child is coming.', 'Here comes one more child.'],
   nowWaiting: (n) => `Now ${NUMBER[n]} are waiting.`,
-  calledHome: ['Somebody is calling. Some have to go home.', 'It is time for some of them to go home.'],
-  calledHomeOne: ['Somebody is calling. One child has to go home.', 'It is time for one of them to go home.'],
+  calledHome: ['Somebody is calling. Some have to go home.', "It's time for some of them to go home."],
+  calledHomeOne: ['Somebody is calling. One child has to go home.', "It's time for one of them to go home."],
   bye: ['Bye!', 'See you tomorrow!'],
   stillWaiting: (n) => (n === 1 ? 'Now only one is waiting.' : `Now ${NUMBER[n]} are still waiting.`),
 
@@ -62,8 +62,8 @@ export default {
   placeName: (i) => `the ${ORDINAL[i]} place`,
   inFrontOf: (n) => `in front of ${n}`,
   between: (a, b) => `between ${a} and ${b}`,
-  claimPlace: (i) => `I am in the ${ORDINAL[i]} place.`,
-  hereIs: (i) => `Here is the ${ORDINAL[i]} place.`,
+  claimPlace: (i) => `I'm in the ${ORDINAL[i]} place.`,
+  hereIs: (i) => `Here's the ${ORDINAL[i]} place.`,
   roomBetween: (a, b) => `There's room here, between ${a} and ${b}.`,
   roomInFront: (n) => `There's room here, in front of ${n}.`,
   isInPlace: (n, i) => `${cap(n)} is in the ${ORDINAL[i]} place.`,
@@ -71,15 +71,15 @@ export default {
   // ---------- Waiting (Eulentour r.werVor, r.stehtVor, r.ichVor)
   waiting: ['Waiting is hard.', 'It will be our turn soon.'],
   relPlace: (dir) => side[dir],
-  iAm: (dir) => `I am standing ${side[dir]}.`,
+  iAm: (dir) => `I'm standing ${side[dir]}.`,
   isRel: (n, dir) => `${cap(n)} is standing ${side[dir]}.`,
 
   // ---------- Moving up (Eulentour r.wievielte, r.duJetzt)
   movesUp: ['{Look|Look}, the line is moving.', 'Now it goes faster.'],
-  youAreIn: (i) => `You are in the ${ORDINAL[i]} place now.`,
+  youAreIn: (i) => `You're in the ${ORDINAL[i]} place now.`,
 
   // ---------- Sliding and going on (Eulentour r.ichDran, r.duDran, r.weiter.*)
-  yourTurn: 'Now it is your turn.',
+  yourTurn: "Now it's your turn.",
   myTurn: 'My turn!',
   moveOn: [
     [['a', 'That was fast.'], ['b?', 'Again!'], ['p', 'Can we come back tomorrow?'], ['a', "Yes. Come on, let's go back over the bridge."]],

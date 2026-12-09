@@ -19,17 +19,17 @@ export default {
 
   // ---------- What somebody says about the number
   are: (n, kind) => `${W(n)} ${n === 1 ? ONE[kind] : MANY[kind]}.`,
-  now: (n) => (n === 1 ? 'Now there is one.' : `Now there are ${w(n)}.`),
+  now: (n) => (n === 1 ? "Now there's one." : `Now there are ${w(n)}.`),
   left: (n) => (n === 1 ? 'One is left.' : `${W(n)} are left.`),
   hidden: (n, kind) => `${W(n)} ${n === 1 ? 'was' : 'were'} ${PLACE[kind]}.`,
   came: (n) => `${W(n)} came.`,
-  then: (n) => (n === 1 ? 'Then there is one.' : `Then there are ${w(n)}.`),
+  then: (n) => (n === 1 ? "Then there's one." : `Then there are ${w(n)}.`),
   thenLeft: (n) => (n === 1 ? 'Then one is left.' : `Then ${w(n)} are left.`),
   before: (m) => (m === 1 ? 'Before, there was one.' : `Before, there were ${w(m)}.`),
   // Claims, in the claimant's own words.
-  claimNow: (n) => (n === 1 ? 'I think there is only one now.' : `I think there are ${w(n)} now.`),
+  claimNow: (n) => (n === 1 ? "I think there's only one now." : `I think there are ${w(n)} now.`),
   claimLeft: (n) => (n === 1 ? 'I think one is left.' : `I think ${w(n)} are left.`),
-  rightSay: (yes) => (yes ? 'Yes, that is right.' : 'No, that is not right.'),
+  rightSay: (yes) => (yes ? "Yes, that's right." : "No, that isn't right."),
   skipped: ['I skipped one.', 'I missed one out.'],
   // After the child brought animals onto the meadow.
   tooMany: (k, kind) => (kind === 'magpies'
@@ -42,14 +42,14 @@ export default {
   // ---------- The story around the maths (docs/concept.md, "The story comes first")
   arrive: {
     sheep: [
-      [['a', '{Look|Look}, sheep!'], ['p', 'Can we watch them for a bit?'], ['b?', 'Yes. Let us go to the fence.']],
+      [['a', '{Look|Look}, sheep!'], ['p', 'Can we watch them for a bit?'], ['b?', "Yes. Let's go to the fence."]],
       [['a', 'The sheep are out on the meadow today.'], ['p', 'Can I stroke them?'], ['a', 'Maybe one will come to the fence.']],
-      [['p', 'What is that on the meadow?'], ['a', 'Sheep! Let us watch them before we go.']],
+      [['p', "What's that on the meadow?"], ['a', "Sheep! Let's watch them before we go."]],
     ],
     cows: [
       [['a', 'The cows are on the meadow today.'], ['p', 'Can we watch them for a bit?'], ['b?', 'Yes, they are so calm.']],
       [['a', '{Look|Look}, cows!'], ['p', 'Are they eating grass?'], ['a', 'All day long.']],
-      [['p', 'What is that big one over there?'], ['a', 'A cow! There are cows on the meadow today.']],
+      [['p', "What's that big one over there?"], ['a', 'A cow! There are cows on the meadow today.']],
     ],
     magpies: [
       [['a', '{Look|Look}, magpies!'], ['p', 'Are they black and white?'], ['b?', 'Yes, with a long tail.']],
@@ -58,8 +58,8 @@ export default {
     ],
   },
   brought: {
-    sheep: ['I brought an apple for the sheep.', 'Here is an apple. Sheep love apples.'],
-    cows: ['I brought an apple for the cows.', 'Here is an apple. Cows love apples.'],
+    sheep: ['I brought an apple for the sheep.', "Here's an apple. Sheep love apples."],
+    cows: ['I brought an apple for the cows.', "Here's an apple. Cows love apples."],
     magpies: ['I have a shiny lid. Magpies love shiny things.', 'I brought something that glitters. Magpies are curious.'],
   },
   broughtMine: {
@@ -69,14 +69,14 @@ export default {
   },
   // Why we count.
   whyCount: {
-    sheep: { little: ['Hello, sheep!', 'Are they all here?'], middle: ['I want to say good morning to every sheep.', 'Are all the sheep out of the shed?'], big: ['I want to say good morning to every single sheep.', 'Let us see whether all the sheep are out of the shed.'] },
-    cows: { little: ['Hello, cows!', 'Are they all here?'], middle: ['I want to say good morning to every cow.', 'Are all the cows out of the shed?'], big: ['I want to say good morning to every single cow.', 'Let us see whether all the cows are out of the shed.'] },
-    magpies: { little: ['Hello, magpies!', 'So many birds.'], middle: ['Let us see how many came for the shiny lid.', 'I want to know how many magpies are here.'], big: ['Let us see how many magpies came to look at the shiny lid.', 'Magpies come in little groups. I wonder how many are here.'] },
+    sheep: { little: ['Hello, sheep!', 'Are they all here?'], middle: ['I want to say good morning to every sheep.', 'Are all the sheep out of the shed?'], big: ['I want to say good morning to every single sheep.', "Let's see whether all the sheep are out of the shed."] },
+    cows: { little: ['Hello, cows!', 'Are they all here?'], middle: ['I want to say good morning to every cow.', 'Are all the cows out of the shed?'], big: ['I want to say good morning to every single cow.', "Let's see whether all the cows are out of the shed."] },
+    magpies: { little: ['Hello, magpies!', 'So many birds.'], middle: ["Let's see how many came for the shiny lid.", 'I want to know how many magpies are here.'], big: ["Let's see how many magpies came to look at the shiny lid.", 'Magpies come in little groups. I wonder how many are here.'] },
   },
   // A few magpies fly past.
   lookUp: { little: ['{Look|Look} up!', 'Birds!'], middle: ['{Look|Look} up, quick!', 'Something is flying past.'], big: ['{Look|Look} up, quick! Something black and white is flying past.', 'Listen to the wings. Something is flying past.'] },
   inTheTree: ['Gone! Into the tree.', 'They are hiding in the leaves.'],
-  inTheTreeOne: ['Gone! Into the tree.', 'It is hiding in the leaves.'],
+  inTheTreeOne: ['Gone! Into the tree.', "It's hiding in the leaves."],
   flyOn: ['Now they fly on.', 'Off they go again.'],
   flyOnOne: ['Now it flies on.', 'Off it goes again.'],
   // One or several come.
@@ -129,12 +129,12 @@ export default {
     magpies: ['Here they come back.', 'They are hopping down again.'],
   },
   comesOut: {
-    sheep: ['Here it comes back.', 'It is coming out again.'],
-    cows: ['Here it comes back.', 'It is coming out again.'],
-    magpies: ['Here it comes back.', 'It is hopping down again.'],
+    sheep: ['Here it comes back.', "It's coming out again."],
+    cows: ['Here it comes back.', "It's coming out again."],
+    magpies: ['Here it comes back.', "It's hopping down again."],
   },
   // While the friends go over to the signpost, more come.
-  lookAtSignpost: ['Where shall we go today? Let us go and look at the signpost.', 'Let us go over to the signpost for a moment.'],
+  lookAtSignpost: ["Where shall we go today? Let's go and look at the signpost.", "Let's go over to the signpost for a moment."],
   moreNow: ['{Look|Look}, the meadow has changed!', 'Has something changed on the meadow?'],
   goodbye: {
     sheep: [[['a', 'Bye, sheep!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, sheep!']]],

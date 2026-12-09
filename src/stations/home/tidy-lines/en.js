@@ -8,8 +8,8 @@ export default {
 
   // ---------- Arriving (Eulentour a.an.*)
   arrive: [
-    [['a', 'Everything is lying on the floor here.'], ['a', 'You cannot play here at all.'], ['p', 'Will you help me tidy up?'], ['b', 'Sure. Together it goes quickly.']],
-    [['a', 'Your room is a bit messy.'], ['p', 'Will you help me tidy up?'], ['a', 'We will help you.'], ['b?', 'Then let us start.']],
+    [['a', 'Everything is lying on the floor here.'], ['a', "You can't play here at all."], ['p', 'Will you help me tidy up?'], ['b', 'Sure. Together it goes quickly.']],
+    [['a', 'Your room is a bit messy.'], ['p', 'Will you help me tidy up?'], ['a', "We'll help you."], ['b?', "Then let's start."]],
   ],
 
   // ---------- The toys (Eulentour a.jedes, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
@@ -17,14 +17,14 @@ export default {
   whereTo: ['Where does this go?', 'What about this one?'],
   toBox: { car: 'In the box with the cars.', doll: 'In the box with the dolls.', dino: 'In the box with the dinosaurs.', plane: 'In the box with the planes.', top: 'In the box with the spinning tops.' },
   belongs: {
-    car: ['That has wheels. It goes with the cars.', 'That is a car. It goes with the cars.'],
-    doll: ['That one has hair and a dress. It goes with the dolls.', 'That is a doll. It goes with the dolls.'],
-    dino: ['That has spikes on its back. It goes with the dinosaurs.', 'That is a dinosaur. It goes with the dinosaurs.'],
-    plane: ['That has wings. It goes with the planes.', 'That is a plane. It goes with the planes.'],
-    top: ['You can make that one spin. It goes with the tops.', 'That is a spinning top. It goes with the tops.'],
+    car: ['That has wheels. It goes with the cars.', "That's a car. It goes with the cars."],
+    doll: ['That one has hair and a dress. It goes with the dolls.', "That's a doll. It goes with the dolls."],
+    dino: ['That has spikes on its back. It goes with the dinosaurs.', "That's a dinosaur. It goes with the dinosaurs."],
+    plane: ['That has wings. It goes with the planes.', "That's a plane. It goes with the planes."],
+    top: ['You can make that one spin. It goes with the tops.', "That's a spinning top. It goes with the tops."],
   },
   kindTogether: { car: 'The cars go with the cars.', doll: 'The dolls go with the dolls.', dino: 'The dinosaurs go with the dinosaurs.', plane: 'The planes go with the planes.', top: 'The tops go with the tops.' },
-  rest: ['We will put the rest away together.', 'And now the rest, all together.'],
+  rest: ["We'll put the rest away together.", 'And now the rest, all together.'],
   allInBoxes: ['Every toy is in its box.', 'Now every toy is in the right box.'],
 
   // ---------- The shape box (Eulentour a.box, a.passtNicht, a.jetztPasst, a.form.*)
@@ -35,7 +35,7 @@ export default {
   turnSay: (yes) => (yes ? 'Yes, if we turn it.' : 'No, not even if we turn it.'),
   nowFits: ['If we turn it, it fits.', 'Now it fits. We only had to turn it.'],
   otherShape: "Even if we turn it, it doesn't fit. It's a different shape.",
-  notHere: 'It does not fit in here.',
+  notHere: "It doesn't fit in here.",
   holeIs: { round: 'The hole is round. The round block fits.', three: 'The hole has three corners. The triangle fits.', four: 'The hole has four corners. The square fits.' },
   restBlocks: ['The other blocks go in too.', 'In go the other blocks.'],
 
@@ -44,32 +44,32 @@ export default {
   ballPlace: { under: 'under the bed', on: 'on the bed', next: 'next to the bed' },
   ballIs: { under: 'Now the ball is under the bed.', on: 'Now the ball is on the bed.', next: 'Now the ball is next to the bed.' },
   ballBelongs: { under: 'It belongs under the bed.', on: 'It belongs on the bed.', next: 'It belongs next to the bed.' },
-  ballPut: ['The ball goes {place}.', 'I will put the ball {place}.'],
+  ballPut: ['The ball goes {place}.', "I'll put the ball {place}."],
   teddyLies: ['And the teddy is lying on the floor too.', 'Look, the teddy.'],
   teddyPlace: { between: 'between the pillows', front: 'in front of the pillows' },
   teddyIs: { between: 'Now the teddy sits between the pillows.', front: 'Now the teddy sits in front of the pillows.', end: 'Now the teddy sits at the end of the bed.' },
   teddyBelongs: { between: 'It belongs between the pillows.', front: 'It belongs in front of the pillows.' },
-  teddyPut: ['The teddy sits {place}.', 'I will sit the teddy {place}.'],
-  restTogether: ['We will put the rest away together.', 'The rest goes away quickly.'],
+  teddyPut: ['The teddy sits {place}.', "I'll sit the teddy {place}."],
+  restTogether: ["We'll put the rest away together.", 'The rest goes away quickly.'],
 
   // ---------- Hide and seek (Eulentour a.frei, a.spielen, v.spielen, v.zaehlen, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe)
-  floorFree: ['Now the floor is clear. Now we can play.', 'The floor is clear. Let us play!'],
-  iHide: ['We are playing hide and seek. I will hide.', 'Hide and seek! I will hide.'],
+  floorFree: ['Now the floor is clear. Now we can play.', "The floor is clear. Let's play!"],
+  iHide: ["We're playing hide and seek. I'll hide.", "Hide and seek! I'll hide."],
   lookAway: ['We count to three. No peeking!', 'No peeking. We count to three.'],
   countThree: ['One.', 'Two.', 'Three.'],
   hearSomething: ['Something is wiggling there.', 'Something moved over there.'],
   hidePlace: { curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' },
   hideSay: { curtain: 'Behind the curtain.', chest: 'In the chest.', tent: 'Behind the tent.', bed: 'Under the loft bed.' },
   iThink: (name, guess) => `I think ${name} is ${{ curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' }[guess]}.`,
-  rightSay: (yes) => (yes ? 'Yes, I think so.' : 'No, I do not think so.'),
-  nobody: 'There is nobody here.',
+  rightSay: (yes) => (yes ? 'Yes, I think so.' : "No, I don't think so."),
+  nobody: "There's nobody here.",
   notThere: 'Hee hee. Not there!',
   found: 'You found me.',
   iWas: { curtain: 'I was behind the curtain.', chest: 'I was in the chest.', tent: 'I was behind the tent.', bed: 'I was under the loft bed.' },
 
   // ---------- Going on (Eulentour a.ab.*, z.raus, z.rausJa)
   moveOn: [
-    [['a', 'The room is tidy.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Let us go back to the crossroads.']],
-    [['a', 'It is much nicer to play in a tidy room.'], ['p', 'Where are we going now?'], ['a', 'Out again, to the crossroads.']],
+    [['a', 'The room is tidy.'], ['p', 'Shall we go out again?'], ['a', "Yes. Let's go back to the crossroads."]],
+    [['a', "It's much nicer to play in a tidy room."], ['p', 'Where are we going now?'], ['a', 'Out again, to the crossroads.']],
   ],
 };

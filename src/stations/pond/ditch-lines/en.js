@@ -17,7 +17,7 @@ export default {
   carry: ["I'll carry one.", "I'll take one."],
   carryMine: [
     [['p', 'Shall I carry one?'], ['a', 'Yes, please.']],
-    [['p', 'Can I carry a board too?'], ['a', 'Yes. It is your turn.']],
+    [['p', 'Can I carry a board too?'], ['a', "Yes. It's your turn."]],
   ],
   mixedUp: ["When they're all mixed up, you can't see which one is the longest.", "Like this, you can't see which one is longer."],
 
@@ -25,9 +25,9 @@ export default {
   lookFlowers: ['Look at the flowers over there.', 'There are so many flowers over there.'],
   sideSay: { here: 'Here.', there: 'Over there.' },
   claimMore: { here: 'There are more here.', there: 'There are more over there.' },
-  rightSay: (yes) => (yes ? 'Yes, that is right.' : 'No, that is not right.'),
+  rightSay: (yes) => (yes ? "Yes, that's right." : "No, that isn't right."),
   fewHere: (h) => `There are only ${NUMBER[h]} here. Over there, there are lots.`,
-  goThere: ['That is where we want to go.', "Let's go over and smell them."],
+  goThere: ["That's where we want to go.", "Let's go over and smell them."],
 
   // ---------- Two boards (Eulentour ordnen.sehen, ordnen.gut)
   stickHere: ["Here's a stick. Let's push the boards right up to it.", 'With this stick we can compare them.'],
@@ -40,7 +40,7 @@ export default {
   // ---------- The row (Eulentour ordnen.kurz, ordnen.dann, ordnen.lang)
   iOrder: ["I'll put them in a row, from short to long.", "I'll put them in order."],
   rowClaim: ['Now they go from short to long.', 'There. From the shortest to the longest.'],
-  rowSay: (yes) => (yes ? 'Yes, the row is right.' : 'No, the row is not right.'),
+  rowSay: (yes) => (yes ? 'Yes, the row is right.' : "No, the row isn't right."),
   rowFits: ['Look: each board is longer than the one before.', 'Each board is a bit longer than the one before.'],
   swapped: 'These two are the wrong way round.',
   nowRow: ['Now the row is right.', 'Now you can see it well.'],
@@ -48,10 +48,10 @@ export default {
   // ---------- Across the ditch (Eulentour brett.*)
   claimShort: ['This one will reach for sure.', "This one will reach, I'm sure."],
   claimLong: ['This long one will reach across.', "This one will reach, I'm sure."],
-  reachSay: (yes) => (yes ? 'Yes, it reaches.' : 'No, it is too short.'),
+  reachSay: (yes) => (yes ? 'Yes, it reaches.' : "No, it's too short."),
   letsTry: ["Let's try it.", "Let's see."],
   splash: 'Splash!',
-  tooShort: ['It is too short.', 'It does not reach.'],
+  tooShort: ["It's too short.", "It doesn't reach."],
   fishOut: ["I'll fish it out.", "Quick, I'll get it out of the water."],
   longer: ["Let's take a longer one.", 'We need a longer one.'],
   longest: ["Let's take the longest one.", 'The longest one, then.'],
@@ -73,7 +73,7 @@ export default {
 
   // ---------- Over there (Eulentour drueben.*)
   moveOn: [
-    [['a', 'The flowers smell nice.'], ['b?', 'It is lovely here.'], ['p', 'Shall we leave the board here?'], ['a', 'Yes. Then others can come across too.']],
-    [['a', 'Now we are all across.'], ['p', 'Where does the path go?'], ['a', 'The path goes on here. Come on.']],
+    [['a', 'The flowers smell nice.'], ['b?', "It's lovely here."], ['p', 'Shall we leave the board here?'], ['a', 'Yes. Then others can come across too.']],
+    [['a', "Now we're all across."], ['p', 'Where does the path go?'], ['a', 'The path goes on here. Come on.']],
   ],
 };

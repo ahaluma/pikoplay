@@ -26,13 +26,13 @@ export default {
   mySide: 'My side.',
   sideOf: (n) => `${cap(n)}'s side.`,
   downIsHeavier: 'The side that goes down is the heavier one.',
-  meHeavier: 'I am heavier.',
+  meHeavier: "I'm heavier.",
   isHeavier: (n) => `${cap(n)} is heavier.`,
-  youAreHeavier: 'You are heavier.',
-  heavierThanYou: 'I am heavier than you.',
-  notLikeThis: 'It does not go up and down like this.',
-  stuck: (down) => (down ? 'Hey, I am stuck down here.' : 'Hey, I am stuck up here.'),
-  iJoin: ['I will sit with you.', 'Wait, I will help.'],
+  youAreHeavier: "You're heavier.",
+  heavierThanYou: "I'm heavier than you.",
+  notLikeThis: "It doesn't go up and down like this.",
+  stuck: (down) => (down ? "Hey, I'm stuck down here." : "Hey, I'm stuck up here."),
+  iJoin: ["I'll sit with you.", "Wait, I'll help."],
   nowItGoes: ['Now it seesaws!', 'Up and down, up and down!'],
 
   // ---------- The measuring stick (Eulentour w.gross, w.reicht, w.reichtNicht)
@@ -41,16 +41,16 @@ export default {
   reaches: 'The head reaches the line.',
   notQuite: "It doesn't quite reach the line yet.",
   hooray: ['Hooray! Then I can go on the big slide.', 'Yes! The big slide, here I come.'],
-  nextYear: ['Then next year.', 'I will grow a bit more first.'],
+  nextYear: ['Then next year.', "I'll grow a bit more first."],
   byeKid: 'Thank you. Bye!',
 
   // ---------- In the sand (Eulentour w.backen, w.voll, w.mal, w.einTeil, w.noch, w.einKleiner, w.grossVoll,
   // w.formVoll)
   bake: ["Let's bake a sand cake.", "Let's make sand cakes."],
-  getBuckets: ['I will get the buckets and the mould.', 'I will fetch the buckets.'],
+  getBuckets: ["I'll get the buckets and the mould.", "I'll fetch the buckets."],
   getBucketsMine: [
     [['p', 'Shall I get the buckets?'], ['a', 'Yes, please. And the mould too.']],
-    [['p', 'Can I fetch the buckets?'], ['a', 'Yes. It is your turn.']],
+    [['p', 'Can I fetch the buckets?'], ['a', "Yes. It's your turn."]],
   ],
   mustBeFull: ['The mould has to be full.', 'First the mould has to be full of sand.'],
   onePart: 'That was one bucket. One part of the mould is full.',
@@ -64,14 +64,14 @@ export default {
   stillEmpty: 'One part is still empty. We pour again.',
   alreadyFull: 'The mould is full already.',
   morePours: (n) => (n === 1 ? 'One more bucket. The mould is full.' : `${cap(NUMBER[n])} more buckets. The mould is full.`),
-  bigNotFull: 'The big one is not full yet.',
+  bigNotFull: "The big one isn't full yet.",
   bigAlreadyFull: 'The big one is full already.',
   smallInBig: (n) => `${cap(NUMBER[n])} small buckets. The big one is full.`,
   oneBigFull: 'One big bucket. The mould is full.',
 
   // ---------- The sand cakes (Eulentour w.jederGleich, w.schiebe, w.fuerDich)
   turnOut: ['Turn it over, lift it off. One sand cake after the other!', 'Upside down, and lift. Again and again.'],
-  pushAcross: 'This one has more. I will push one across.',
+  pushAcross: "This one has more. I'll push one across.",
   sameNow: 'Now everybody has the same number.',
   oneForYou: 'One for you, one for me.',
 

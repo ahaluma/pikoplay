@@ -120,7 +120,7 @@ test('without a tap Piko takes the game whose turn it is, never the one played l
     assert.ok(['cards', 'beads', 'colours'].includes(none.after.choice), `seed ${seed}`);
     const tap = await run(seed, { answer: (spec, first) => (spec.kind === 'pick' && spec.ids.includes('box-1') ? 'box-1' : first(spec)), last: 'cards' });
     assert.equal(tap.after.choice, 'cards', `seed ${seed}: the child's choice holds`);
-    assert.ok(said(tap.stage).some((l) => l.character === tap.player && l.text === 'I will take the cards.'));
+    assert.ok(said(tap.stage).some((l) => l.character === tap.player && l.text === "I'll take the cards."));
     // The ball box holds two games: the race or guessing the colour.
     const machine = await run(seed, { answer: (spec, first) => (spec.kind === 'pick' && spec.ids.includes('box-0') ? 'box-0' : spec.kind === 'pick' && spec.ids.includes('choice-colours') ? 'choice-colours' : first(spec)) });
     assert.equal(machine.after.choice, 'colours', `seed ${seed}: guessing the colour`);
@@ -201,7 +201,7 @@ test('guess the colour: seven rounds, a new mix each time, Piko guesses the most
     assert.equal(g.round, 7, `seed ${seed}: seven rounds`);
     assert.ok(g.me.length === 0 && g.piko.length === 0, 'put away');
     assert.equal(r.plan.colourGames, games + 1);
-    assert.ok(lines.includes(games ? 'I will start.' : 'You start.') || lines.includes(games ? 'Today I will start.' : 'You go first.'), `seed ${seed}: who starts`);
+    assert.ok(lines.includes(games ? "I'll start." : 'You start.') || lines.includes(games ? "Today I'll start." : 'You go first.'), `seed ${seed}: who starts`);
     assert.ok(lines.filter((t) => /^(Most of them are \w+\. I guess|I guess \w+\. Most of them are \w+\.)/.test(t)).length >= 3, `seed ${seed}: Piko guesses`);
     const b = r.plan.boards.colours;
     assert.equal(b.piko + b.me, g.winner === 'both' ? 2 : 1);
@@ -227,7 +227,7 @@ test('the stars stay over the days, and tidying ends with the game of the day', 
   assert.equal(r.plan.boards.beads.me, 1);
   for (let seed = 1; seed <= 20; seed++) {
     const t = await run(seed, { which: tidy, target: 5 });
-    const today = said(t.stage).find((l) => /Today we will (use the (balls|cards|beads)|guess colours)/.test(l.text));
+    const today = said(t.stage).find((l) => /Today we'll (use the (balls|cards|beads)|guess colours)/.test(l.text));
     assert.ok(today, `seed ${seed}: the game follows`);
     const g = ['balls', 'cards', 'beads', 'colours'].find((x) => today.text.includes(x)), b = t.plan.boards[g];
     assert.ok(b.piko + b.me >= 1);

@@ -18,7 +18,7 @@ export default {
   ],
 
   // ---------- The snake goes on
-  snakeStart: ['I will start.', 'Look, this is how the snake starts.'],
+  snakeStart: ["I'll start.", 'Look, this is how the snake starts.'],
   longStart: ["Now here's a trickier snake.", 'This snake goes a little differently.'],
   pattern: (kinds) => `${cap(kinds.map((k) => NAME[k]).join(', '))} …`,
   hereGoes: (k) => `${cap(A[k])} goes here.`,
@@ -29,14 +29,14 @@ export default {
   snakeDone: ['The snake is finished.', 'Look how long the snake is!'],
 
   // ---------- A block is wrong, a gap
-  wrongStart: ['I will build another snake.', 'Here is another snake.'],
+  wrongStart: ["I'll build another snake.", "Here's another snake."],
   mixedUp: ['Oops, something got mixed up.', 'Wait, something is wrong here.'],
-  gap: ['Oh, a block is missing.', 'Look, there is a gap.'],
+  gap: ['Oh, a block is missing.', "Look, there's a gap."],
   isRight: 'That one is right.',
   swapped: 'Now the snake is right again.',
 
   // ---------- Building it again
-  planStart: ['I will build a short snake first.', 'Look, this is my snake.'],
+  planStart: ["I'll build a short snake first.", 'Look, this is my snake.'],
   copyBelow: ["Let's build the same one below it.", 'And now we build the same one again below.'],
   copyFix: (k) => `At the top, there is ${A[k]} here. So ${A[k]} goes here too.`,
   same: ['Exactly the same!', 'The two snakes are the same.'],
@@ -44,6 +44,6 @@ export default {
   // ---------- Going on
   moveOn: [
     [['a', 'Those were great snakes.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
-    [['a', 'Phew, I am all out of breath.'], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
+    [['a', "Phew, I'm all out of breath."], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };

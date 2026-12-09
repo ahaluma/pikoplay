@@ -20,46 +20,46 @@ export default {
   ],
 
   // ---------- The blocks into their baskets
-  eachBasket: ['Every shape has its basket.', 'Look, there is a shape on every basket.'],
+  eachBasket: ['Every shape has its basket.', "Look, there's a shape on every basket."],
   whereTo: ['And this one?', 'Where does this block go?'],
   toBasket: { sphere: 'It goes with the spheres.', cube: 'It goes with the cubes.', cylinder: 'It goes with the cylinders.', cuboid: 'It goes with the cuboids.' },
   belongs: {
-    sphere: ['That is a sphere. It goes with the spheres.', 'It is round all over. It goes with the spheres.'],
-    cube: ['That is a cube. It goes with the cubes.', 'It has corners everywhere. It goes with the cubes.'],
-    cylinder: ['That is a cylinder. It goes with the cylinders.', 'It is round at the top and the bottom. It goes with the cylinders.'],
-    cuboid: ['That is a cuboid. It goes with the cuboids.', 'It is long and has corners. It goes with the cuboids.'],
+    sphere: ["That's a sphere. It goes with the spheres.", "It's round all over. It goes with the spheres."],
+    cube: ["That's a cube. It goes with the cubes.", 'It has corners everywhere. It goes with the cubes.'],
+    cylinder: ["That's a cylinder. It goes with the cylinders.", "It's round at the top and the bottom. It goes with the cylinders."],
+    cuboid: ["That's a cuboid. It goes with the cuboids.", "It's long and has corners. It goes with the cuboids."],
   },
   rollsOut: 'Oops! The sphere rolls out of the basket again.',
   kindTogether: { sphere: 'The spheres with the spheres.', cube: 'The cubes with the cubes.', cylinder: 'The cylinders with the cylinders.', cuboid: 'The cuboids with the cuboids.' },
-  rest: ['We will put the rest away together.', 'And now all together.'],
+  rest: ["We'll put the rest away together.", 'And now all together.'],
   allIn: ['Now every block is in its basket.', 'All the blocks are tidied away.'],
 
   // ---------- Which block is which?
-  takeOut: ['I will take one out of every basket.', 'Look, one of every shape.'],
+  takeOut: ["I'll take one out of every basket.", 'Look, one of every shape.'],
   thisOne: 'This one.',
   claim: (k) => `That is ${A[k]}.`,
   rightSay: (yes) => (yes ? 'Yes, I think so too.' : "No, I don't think so."),
   thatIs: (k) => `That is ${A[k]}.`,
   isHere: (k) => `The ${NAME[k]} is here.`,
   about: {
-    sphere: 'It is round all over.', cube: 'It has corners and edges everywhere.', cylinder: 'It is round at the top and the bottom.',
-    cuboid: 'It is long and has corners.', cone: 'It has a circle at the bottom and a point at the top.',
+    sphere: "It's round all over.", cube: 'It has corners and edges everywhere.', cylinder: "It's round at the top and the bottom.",
+    cuboid: "It's long and has corners.", cone: 'It has a circle at the bottom and a point at the top.',
   },
   backIn: ['And now we put them away again.', 'Now we tidy them away again.'],
 
   // ---------- Does it roll?
-  onSlope: ['I will put a block on top of the slope.', 'Look, I will put this one on top of the slope.'],
+  onSlope: ["I'll put a block on top of the slope.", "Look, I'll put this one on top of the slope."],
   rollSay: (yes) => (yes ? 'Yes, it rolls.' : 'No, it stays put.'),
-  letGo: ['Off it goes!', 'I will let go.'],
+  letGo: ['Off it goes!', "I'll let go."],
   rollsAway: (k) => `The ${NAME[k]} rolls down and on and on!`,
-  fetch: ['I will get the block back.', 'Stop, I will get the block!'],
+  fetch: ["I'll get the block back.", "Stop, I'll get the block!"],
   stays: (k) => `The ${NAME[k]} stays put. It has corners.`,
   standing: "The cylinder stands on its flat round bottom. Standing like that, it doesn't roll.",
   layDown: 'And if we lay it down?',
   nowRolls: 'Now it rolls!',
 
   // ---------- Can we put one on top?
-  tower: ['We are building a little tower.', 'I want to build a little tower.'],
+  tower: ["We're building a little tower.", 'I want to build a little tower.'],
   holdUp: ['I still have a little cube. Where shall it go?', 'Where shall I put this cube?'],
   onThis: 'On this one.',
   stackClaim: (k) => `We can put a block on the ${NAME[k]}.`,
@@ -80,6 +80,6 @@ export default {
   // ---------- Going on
   moveOn: [
     [['a', 'Phew, that was fun.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
-    [['a', 'I am all out of breath.'], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
+    [['a', "I'm all out of breath."], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };

@@ -128,7 +128,7 @@ test('cakes the child puts on one pile are pushed across until all have the same
   for (let seed = 1; seed <= 60; seed++) {
     const { stage, asked } = await run(seed, { first: 'N12:do', age: 5 });
     if (!asked.includes('N12:do')) continue;
-    if (said(stage).includes('This one has more. I will push one across.')) pushed += 1;
+    if (said(stage).includes("This one has more. I'll push one across.")) pushed += 1;
   }
   assert.ok(pushed > 0, 'nobody pushed a cake across');
 });
