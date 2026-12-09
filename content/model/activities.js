@@ -63,7 +63,7 @@ export default [
       { id: 'feed-ducks.dive', what: 'Some ducks dive for crumbs. Before they come up: how many dived, how many are under water, how many are there in all, where are more, and is a claim right?',
         questions: ['N2:recognize', 'N2:check', ...ranged('N15:predict'), ...ranged('N7:predict'), ...ranged('N7:check'), ...ranged('N8-more:recognize')], layout: 'spread', hidden: true },
       { id: 'feed-ducks.land', what: 'Ducks land, others fly away.',
-        questions: [...ranged('N9-more:recognize', [3, 5]), ...ranged('N9-fewer:recognize', [3, 5]), ...ranged('N16:apply'), ...ranged('N17:apply'), ...ranged('N16:check'), ...ranged('N17:check')], layout: 'spread', arriving: true },
+        questions: [...ranged('N9-more:recognize', [3, 5]), ...ranged('N9-more:apply', [3]), ...ranged('N9-fewer:recognize', [3, 5]), ...ranged('N16:apply'), ...ranged('N17:apply'), ...ranged('N16:check'), ...ranged('N17:check')], layout: 'spread', arriving: true },
     ],
   },
   {

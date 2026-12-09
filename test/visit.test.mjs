@@ -82,6 +82,29 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
   assert.ok(asked > 0 && checked > 0 && answered > 0, `asked ${asked}, checked ${checked}, answered ${answered}`);
 });
 
+test('a duck lands before the feeding: how many pieces now? The child\'s number is put out, and it is not asked again', async () => {
+  let asked = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    const random = seeded(seed);
+    const p = plan(model, { age: 6, anchors: {}, knowledge: {} }, { random, stations: ['pond'] });
+    if (p.activity !== 'feed-ducks') continue;
+    // Two ducks, and the child practises one more up to 3 by using it; the other bread questions are open too.
+    Object.assign(p, { anchorQuestions: [], questions: ['N9-more-3:apply', 'N8-same-3:apply', 'N5-3:apply'], setup: { ...p.setup, ducks: 2, bread: 2, range: 3 } });
+    // The "child" says the highest card: one piece too many.
+    const stage = fakeStage({ answer: (spec, first) => (spec.kind === 'number' ? spec.options.at(-1) : first(spec)) });
+    const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest: 'penguin' }, state: { profile: { age: 6 } }, day: '2027-01-01', random });
+    const at = r.asked.indexOf('N9-more-3:apply');
+    if (at < 0) continue;
+    asked += 1;
+    assert.ok(r.events.indexOf('feed-ducks.land') < r.events.indexOf('feed-ducks.bread'), `seed ${seed}: asked after the feeding`);
+    // How many pieces we need is not asked a second time in the bread scene.
+    assert.ok(!r.asked.slice(at + 1).some((q) => /^(N8-same|N5)-\d+:apply$/.test(q)), `seed ${seed}: ${r.asked}`);
+    // Four pieces for three ducks: one is left over, and somebody says so.
+    assert.ok(stage.log.some((l) => l.text === 'One piece is left over.'), `seed ${seed}: the child's number was not put out`);
+  }
+  assert.ok(asked > 5, `asked ${asked} times`);
+});
+
 test('no fixed number of questions to the child, and never one question straight after another', async () => {
   let most = 0;
   const all = activity.events.flatMap((e) => e.questions);

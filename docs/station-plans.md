@@ -42,10 +42,13 @@ crumbs; from five, ducks land or fly away.
 | Diving | N7 amount stays the same (predict) | When all come up again, how many ducks are there? | Wenn alle wieder oben sind, wie viele Enten sind es? | 3, 5, 10 |
 | Diving | N7 amount stays the same (check) | *"Now there are only 3 ducks."* Is that right? | *„Jetzt sind es nur noch drei Enten."* Stimmt das? | 3, 5, 10 |
 | Diving | N8 more (recognize) | Are more ducks on top or under the water? | Sind mehr Enten oben oder unter Wasser? | 3, 5, 10 |
+| Landing (from 5), before the feeding | N9 one more (apply) | One more duck has landed. How many pieces of bread do we need now? | Da ist eine Ente mehr gelandet. Wie viele Brotstücke brauchen wir jetzt? | 3 |
 | Landing (from 5) | N16 add to (apply) | We had 4 ducks, and 2 more just landed. How many are there now? | Da landen noch zwei dazu. Wie viele Enten sind es jetzt? | 3, 5, 10 |
 | Landing (from 5) | N16 add to (check) | *"Now there are 6 ducks."* Is that right? | *„Jetzt sind es sechs."* Stimmt das? | 3, 5, 10 |
 | Flying away (from 5) | N17 take away (apply) | 1 just flew away. How many ducks are left? | Da fliegt eine weg. Wie viele Enten sind noch übrig? | 3, 5, 10 |
 | Flying away (from 5) | N17 take away (check) | *"Now there are 3 ducks."* Is that right? | *„Jetzt sind es drei."* Stimmt das? | 3, 5, 10 |
+
+**One more duck, one more piece** (decided 9 December 2026). Two ducks are on the pond and a third lands before the feeding. The number the child says is the number of pieces put out in the bread scene ("how many pieces" is not asked again there), and the feeding shows whether it fits: a duck still waits, or a piece is left over. The pond can start with two ducks for this. It took over "one more up to 3, apply" from laying the table, where three friends already sit.
 
 Ages 3 and 4 only get "how many dived" (one or two divers) while ducks dive, and no landing or flying away.
 
