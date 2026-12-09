@@ -32,6 +32,7 @@
 .empty .face{width:110px;height:110px;margin:0 auto}
 .empty h1{margin:6px 0 0;font-size:34px}
 .empty p{margin:8px 0 16px}
+.empty p.tip{font-size:15px;color:#5a3a22;background:#fff3d6;border-radius:12px;padding:8px 12px}
 .big{display:inline-block;appearance:none;border:0;border-radius:999px;background:#3d8f5a;color:#fff;font:600 20px Fredoka,ui-rounded,system-ui,sans-serif;padding:12px 28px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #2a6a40}
 .small{display:block;margin-top:12px;color:#5a3a22}
 

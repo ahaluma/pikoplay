@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Speaker } from '../src/stage/speech.js';
-import { inAppBrowser, chromeLink, deviceCheck, deviceVoices } from '../src/frame/device.js';
+import { inAppBrowser, chromeLink, deviceCheck, deviceVoices, browserFor } from '../src/frame/device.js';
 
 class Utterance { constructor(text) { this.text = text; } }
 const GB = { name: 'English United Kingdom', lang: 'en-GB', localService: true };
@@ -62,10 +62,14 @@ test('an app\'s built-in browser is recognised, and Android gets a link to Chrom
 
 test('the device check names speech, a voice per language and offline', async () => {
   assert.deepEqual(deviceCheck({ codes: ['en', 'de'], voices: [GB], speech: true, ua: CHROME, offline: true }),
-    { speech: 'ok', inApp: false, voices: { en: 'ok', de: 'missing' }, offline: true });
+    { speech: 'ok', inApp: false, voices: { en: 'ok', de: 'missing' }, offline: true, ios: false, app: false });
   assert.deepEqual(deviceCheck({ codes: ['de'], voices: [], speech: true, ua: CHROME }).voices, { de: 'unknown' });
   assert.deepEqual(deviceCheck({ codes: ['de'], voices: [], speech: false, ua: WEBVIEW }),
-    { speech: 'none', inApp: true, voices: { de: 'missing' }, offline: false });
+    { speech: 'none', inApp: true, voices: { de: 'missing' }, offline: false, ios: false, app: false });
+  const phone = deviceCheck({ codes: ['de'], voices: [DE], speech: true, ua: IPHONE, app: true });
+  assert.equal(phone.ios, true);
+  assert.equal(phone.app, true);
+  assert.equal(deviceCheck({ ua: IPHONE, speech: true, app: false }).app, false);
 
   assert.deepEqual(await deviceVoices({ getVoices: () => [GB] }), [GB]);
   let list = [];
@@ -77,4 +81,20 @@ test('the device check names speech, a voice per language and offline', async ()
   assert.deepEqual(await waiting, [GB, DE]);
   assert.deepEqual(await deviceVoices({ getVoices: () => [], addEventListener() {}, removeEventListener() {} }, 5), []);
   assert.deepEqual(await deviceVoices(undefined), []);
+});
+
+test('iPhone and iPad are sent to Safari, everybody else to Chrome', () => {
+  assert.equal(browserFor(IPHONE), 'Safari');
+  assert.equal(browserFor(`${IPHONE} Instagram 312.0`), 'Safari', 'an app on the iPhone');
+  assert.equal(browserFor('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/17.5 Safari/605.1.15', 5), 'Safari', 'an iPad says it is a Mac');
+  assert.equal(browserFor(CHROME), 'Chrome');
+  assert.equal(browserFor(WEBVIEW), 'Chrome');
+  assert.equal(chromeLink('https://example.org/play.html', `${IPHONE} Instagram 312.0`), null, 'no Chrome button on the iPhone');
+});
+
+test('the game wakes speech before it waits for anything, so Safari lets it speak', async () => {
+  const { readFileSync } = await import('node:fs');
+  const game = readFileSync(new URL('../src/frame/game.js', import.meta.url), 'utf8');
+  assert.equal((game.match(/\.wake\(\);\s*\n\s*await enterFullscreen\(\);/g) ?? []).length, 2, 'both starts wake speech first');
+  assert.doesNotMatch(game, /await enterFullscreen\(\);[^}]*\.wake\(\)/, 'never after the await');
 });
