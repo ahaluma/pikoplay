@@ -2,6 +2,18 @@
 // Eulentour (saetze.js: e.letzter, e.vorUns, e.naechste, e.legstDu, e.wo, e.fuer, e.wieViele), wo sie zu den
 // Regeln passen; sonst auf Deutsch geschrieben.
 export default {
+  'N12:do': {
+    little: ['Verteil die {things}. Alle gleich viele.', 'Alle sollen gleich viele {things} haben.'],
+    middle: ['Verteilst du die {things}? Alle sollen gleich viele bekommen.', 'Teil die {things} aus, alle bekommen gleich viele.'],
+    big: ['Verteilst du die {things}? Wir sollen alle gleich viele bekommen.', 'Teil die {things} so aus, dass alle gleich viele haben.'],
+    school: ['Verteil die {things} gerecht, sodass alle gleich viele bekommen.', 'Teilst du die {things} so aus, dass wir alle gleich viele haben?'],
+  },
+  'N19:recognize': {
+    little: ['Wie viele {things} mehr als {who}?', 'Du hast mehr {things} als {who}. Wie viele mehr?'],
+    middle: ['Wie viele {things} hast du mehr als {who}?', 'Schau deine {things} und die von {who.dat} an. Wie viele hast du mehr?'],
+    big: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hast du mehr?', 'Wie viele {things} hast du mehr, als {who} hat?'],
+    school: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hast du mehr?', 'Du und {who} habt beide {things}. Wie viele hast du mehr?'],
+  },
   'N11:recognize': {
     little: ['Wer ist der Letzte?', 'Wer steht ganz hinten?'],
     middle: ['Wer ist der Letzte in der Schlange?', 'Schau die Schlange an. Wer steht ganz hinten?'],

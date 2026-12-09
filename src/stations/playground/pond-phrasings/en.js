@@ -45,19 +45,19 @@ export default {
     school: ['Look at the numbers on both sides. Which one is under the leaf?', 'The leaf hides a number on the track. Which one is it?'],
   },
   'N10:do': {
-    little: ['A number bigger than {n}?', 'Which pad is bigger than {n}?'],
+    little: ['Which number is bigger than {n}?', 'Find a number bigger than {n}.'],
     middle: ['Where is a number bigger than {n}?', '{figure} wants to go forward. Where is a number bigger than {n}?'],
     big: ['{figure} wants to go forward. Where is a number bigger than {n}?', 'Which lily pad has a number bigger than {n}?'],
     school: ['{figure} wants to go forward. Find a lily pad with a number bigger than {n}.', 'Where is a lily pad with a number bigger than {n}?'],
   },
   'N16:predict': {
-    little: ['{figure} is on the {m}. Where will he land?', 'He hops {k} forward. Where then?'],
+    little: ['{figure} is on the {m}. {k} pads forward. Where then?', 'He hops {k} pads forward. Where then?'],
     middle: ['{figure} is on the {m} and hops {k} pads forward. Where will he land?', '{figure} hops {k} pads forward. Where will he land?'],
     big: ['{figure} sits on the {m} and hops {k} pads forward. Where will he land?', 'From the {m}, {figure} hops {k} pads forward. Where will he land?'],
     school: ['{figure} sits on the {m}. He hops {k} pads forward. Which pad will he land on?', 'From the {m}, {figure} hops {k} pads forward. Where will he land?'],
   },
   'N17:predict': {
-    little: ['{figure} is on the {n}. Where will he land?', 'He hops {k} back. Where then?'],
+    little: ['{figure} is on the {n}. {k} pads back. Where then?', 'He hops {k} pads back. Where then?'],
     middle: ['{figure} is on the {n} and hops {k} pads back. Where will he land?', '{figure} hops {k} pads back. Where will he land?'],
     big: ['{figure} sits on the {n} and hops {k} pads back. Where will he land?', 'From the {n}, {figure} hops {k} pads back. Where will he land?'],
     school: ['{figure} sits on the {n}. He hops {k} pads back. Which pad will he land on?', 'From the {n}, {figure} hops {k} pads back. Where will he land?'],
@@ -82,7 +82,7 @@ export default {
     school: ['{figure} sits on the {m}, and the fly on the {n}. How many hops does he need?', 'How many hops does {figure} need from the {m} to the fly?'],
   },
   'N15:apply': {
-    little: ['How many hops are missing now?', 'How many hops are still missing?'],
+    little: ['How many hops home are missing?', 'How many hops are still missing?'],
     middle: ['How many hops are still missing to get home?', 'Home is the {n}. How many hops are still missing?'],
     big: ['{figure} is tired. How many hops are still missing to get home?', 'His home is the {n}. How many hops are still missing?'],
     school: ['{figure} is tired. How many hops are still missing to the {n}, his home?', 'His home is the {n}. How many hops are still missing for {figure}?'],

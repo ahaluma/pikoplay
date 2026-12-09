@@ -2,6 +2,12 @@
 // which speaks of ducks and a row of swimmers): the line on the steps of blocks up to the slide, the children
 // waiting in it.
 export default {
+  'S2:check': {
+    little: ['{who} says who stands where. Is that right?', '{who} tells us who stands where. Is that right?'],
+    middle: ['{who} says who stands where in the line. Is that right?', '{who} told us who stands where in the line. Is that right?'],
+    big: ['{who} looked at the line and said who stands where. Is that right?', '{who} is sure who stands where in the line. Is that right?'],
+    school: ['{who} claims to know who stands where in the line. Is that right?', '{who} looked along the line and said who stands where. Is that right?'],
+  },
   // Somebody says which place they have in the line; nobody counts it aloud before.
   'N11:check': {
     little: ['{who} says the place. Is that right?', '{who} names the place. Is that right?'],
@@ -10,21 +16,21 @@ export default {
     school: ['{who} names a place in the line. Is that place right?', '{who} claims to know the place in the line. Is that right?'],
   },
   'N11:recognize': {
-    little: ['Who is first in line?', 'Who is first?'],
+    little: ['Who is first in line?', 'Who is first, at the top?'],
     middle: ['Who is first in the line?', 'Look at the top of the steps. Who is first?'],
     big: ['They are waiting in a line. Who is first?', 'Look where the line starts. Who is first?'],
     school: ['Everybody waits in a line up the steps. Who is first?', 'Look where the line begins, at the top. Who is first?'],
   },
   'N16:apply': {
-    little: ['{m} are waiting. {k} more come. How many now?', '{m} wait, and {k} more come. How many now?'],
-    middle: ['{m} are waiting, and {k} more come. How many are waiting now?', '{m} {things} are in the line. {k} more come. How many now?'],
-    big: ['{m} {things} are waiting, then {k} more come along. How many are waiting now?', 'There were {m} in the line, and {k} more come. How many now?'],
+    little: ['{m} {things} are waiting. {k} more come. How many now?', '{m} {things} wait. {k} more come. How many now?'],
+    middle: ['{m} {things} are waiting, and {k} more come. How many are waiting now?', '{m} {things} are in the line. {k} more come. How many now?'],
+    big: ['{m} {things} are waiting, then {k} more come along. How many are waiting now?', 'There were {m} {things} in the line, and {k} more come. How many now?'],
     school: ['{m} {things} are waiting at the slide. Then {k} more come. How many are waiting now?', 'There are {m} {things} in the line, and {k} more come. How many are waiting now?'],
   },
   'N17:apply': {
-    little: ['{n} waited. {k} go home. How many still wait?', '{k} go home. How many still wait?'],
-    middle: ['{n} were waiting, and {k} go home. How many are still waiting?', '{n} {things} were in the line. {k} go home. How many still wait?'],
-    big: ['There were {n} {things} waiting, then {k} went home. How many are still waiting?', '{n} were in the line, and {k} go home. How many still wait?'],
+    little: ['{n} {things} waited. {k} go home. How many still wait?', '{k} {things} go home. How many still wait?'],
+    middle: ['{n} {things} were waiting, and {k} go home. How many are still waiting?', '{n} {things} were in the line. {k} go home. How many still wait?'],
+    big: ['There were {n} {things} waiting, then {k} went home. How many are still waiting?', '{n} {things} were in the line, and {k} go home. How many still wait?'],
     school: ['{n} {things} were waiting at the slide. Then {k} went home. How many are still waiting?', 'Of the {n} {things} in the line, {k} go home. How many are still waiting?'],
   },
 };
@@ -33,19 +39,19 @@ export default {
 // in other words (src/play/visit.js, eventPhrasings).
 export const MOVE_UP = {
   'N11:recognize': {
-    little: ['Which place are you in now?', 'Where are you in line now?'],
-    middle: ['The line moved up. Which place are you in now?', 'Count from the top. Which place are you in now?'],
-    big: ['Some have slid down already. Which place are you in now?', 'Count from the top. Which place are you in now?'],
-    school: ['The line has moved up. Counting from the top, which place are you in?', 'Some children have slid down. Which place are you in now?'],
+    little: ['Count from the top. Which place are you in?', 'Start at the top. Where are you in line?'],
+    middle: ['The line moved up. Counting from the top, which place are you in?', 'Count from the top. Which place are you in now?'],
+    big: ['Some have slid down already. Counting from the top, which place are you in?', 'Count from the top. Which place are you in now?'],
+    school: ['The line has moved up. Counting from the top, which place are you in?', 'Some children have slid down. Which place are you in, counting from the top?'],
   },
 };
 
 // Which step is somebody standing on, counted from the bottom ({place}: who)?
 export const WHICH_STEP = {
   'N11:recognize': {
-    little: ['Which step is {place} on?', 'On which step is {place}?'],
-    middle: ['Which step is {place} standing on?', 'Count the steps. Which step is {place} on?'],
-    big: ['{place} is waiting on the steps. Which step is it?', 'Count from the bottom. Which step is {place} standing on?'],
+    little: ['Count from the bottom. Which step is {place} on?', 'Start at the bottom. On which step is {place}?'],
+    middle: ['Counting from the bottom, which step is {place} on?', 'Count the steps from the bottom. Which step is {place} on?'],
+    big: ['{place} is waiting on the steps. Which step is it, from the bottom?', 'Count from the bottom. Which step is {place} standing on?'],
     school: ['Counting from the bottom, which step is {place} standing on?', '{place} is waiting on the steps. Which step is that, from the bottom?'],
   },
 };
@@ -73,17 +79,17 @@ export const NEXT_STEP = {
 // One more child comes, or one goes home: first one, later more (N16:apply, N17:apply above).
 export const COME_ONE = {
   'N9-more:recognize': {
-    little: ['{m} are waiting. One more comes. How many now?', '{m} wait, and one more comes. How many now?'],
-    middle: ['{m} are waiting, and one more comes. How many are waiting now?', '{m} {things} are in the line. One more comes. How many now?'],
-    big: ['{m} {things} are waiting, then one more comes along. How many are waiting now?', 'There were {m} in the line, and one more comes. How many now?'],
+    little: ['{m} {things} are waiting. One more comes. How many now?', '{m} {things} wait. One more comes. How many now?'],
+    middle: ['{m} {things} are waiting, and one more comes. How many are waiting now?', '{m} {things} are in the line. One more comes. How many now?'],
+    big: ['{m} {things} are waiting, then one more comes along. How many are waiting now?', 'There were {m} {things} in the line, and one more comes. How many now?'],
     school: ['{m} {things} are waiting at the slide. Then one more comes. How many are waiting now?', 'There are {m} {things} in the line, and one more comes. How many are waiting now?'],
   },
 };
 export const GO_ONE = {
   'N9-fewer:recognize': {
-    little: ['{n} waited. One goes home. How many still wait?', 'One goes home. How many still wait?'],
-    middle: ['{n} were waiting, and one goes home. How many are still waiting?', '{n} {things} were in the line. One goes home. How many still wait?'],
-    big: ['There were {n} {things} waiting, then one went home. How many are still waiting?', '{n} were in the line, and one goes home. How many still wait?'],
+    little: ['{n} {things} waited. One goes home. How many still wait?', 'One child goes home. How many still wait?'],
+    middle: ['{n} {things} were waiting, and one goes home. How many are still waiting?', '{n} {things} were in the line. One goes home. How many still wait?'],
+    big: ['There were {n} {things} waiting, then one went home. How many are still waiting?', '{n} {things} were in the line, and one goes home. How many still wait?'],
     school: ['{n} {things} were waiting at the slide. Then one went home. How many are still waiting?', 'Of the {n} {things} in the line, one goes home. How many are still waiting?'],
   },
 };
