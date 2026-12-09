@@ -2,6 +2,12 @@
 // baumhaus/saetze.en.js: ku.noch, d.legst, d.fehlen) where they fit the rules. Two questions have the same type
 // (how many are missing): at the machine (game) and afterwards in the track (left).
 export const machine = {
+  'N15:recognize': {
+    little: ['How many beads did I hide?', 'How many are in my bag?'],
+    middle: ['How many beads did I hide?', 'Look at the string. How many did I hide?'],
+    big: ['There were {n} on the string. How many did I hide?', 'Look at the empty places. How many beads did I hide?'],
+    school: ['There were exactly {n} beads on the string. How many did I hide?', 'Look at the empty places on the string. How many are in my bag?'],
+  },
   'N15:apply': {
     little: ['How many do you still need?', 'How many are still to come?'],
     middle: ['How many balls do you still need?', 'You have {m}. How many do you still need?'],

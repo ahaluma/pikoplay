@@ -1,10 +1,10 @@
 // Was Piko bei den Spielen im Baumhaus sagt, auf Deutsch (docs/languages.md). Aus Eulentours Baumhaus
-// (js/stationen/baumhaus/saetze.js und saetze-alter.js: heute.*, ku.*, ta.*, d.*); die Eule heißt hier Piko.
+// (js/stationen/baumhaus/saetze.js und saetze-alter.js: heute.*, ku.*, ta.*, d.*, me.*, w.*, pe.*); die Eule heißt hier Piko.
 // Dieselben Schlüssel wie game-lines/en.js. Im Baumhaus sind nur Piko und die Figur des Spielers; die Figur des
 // Spielers sagt nur, was das Kind antwortet.
 export default {
-  words: { things: 'Kugeln', singular: { Kugeln: 'Kugel' } },
-  things: { balls: 'Kugeln', pairs: 'Paare' },
+  words: { things: 'Kugeln', singular: { Kugeln: 'Kugel', Perlen: 'Perle' } },
+  things: { balls: 'Kugeln', pairs: 'Paare', beads: 'Perlen' },
   // ---------- Ein Spiel (Eulentour heute.*)
   today: { balls: 'Heute nehmen wir die Kugeln.', cards: 'Heute nehmen wir die Karten.', beads: 'Heute nehmen wir die Perlen.' },
   // ---------- Der Kugelautomat (Eulentour ku.*)
@@ -112,6 +112,39 @@ export default {
   longer: { me: 'Deine Reihe ist länger.', piko: 'Meine Reihe ist länger.' },
   longerSay: { me: 'Meine Reihe ist länger.', piko: 'Deine Reihe ist länger.' },
   morePairs: (n) => (n === 1 ? 'Ein Paar mehr.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][n] ?? n} Paare mehr.`),
+  // ---------- Perlen verstecken (Eulentour pe.*)
+  beadsOn: (n) => `An der Kette sind ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n} Perlen.`,
+  cover: {
+    little: ['Ich decke zu. Ich verstecke Perlen.'],
+    middle: ['Ich decke sie zu und verstecke welche.'],
+    big: ['Ich decke die Kette zu und verstecke ein paar Perlen im Beutel.'],
+    school: ['Ich decke die Kette zu und verstecke ein paar Perlen im Beutel. Wie viele, verrate ich nicht.'],
+  },
+  again: ['Ich verstecke wieder welche.', 'Jetzt verstecke ich noch einmal welche.'],
+  howMany: ['Wie viele Perlen habe ich versteckt?', 'Wie viele sind im Beutel verschwunden?'],
+  hiddenSay: (n) => (n === 1 ? 'Eine Perle.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun'][n] ?? n} Perlen.`),
+  wereIn: (n) => (n === 1 ? 'Eine Perle war im Beutel.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun'][n] ?? n} Perlen waren im Beutel.`),
+  starForYou: ['Der Stern ist für dich.'],
+  starForMe: ['Der Stern ist für mich.'],
+  turnAround: {
+    little: ['Jetzt drehe ich mich um.'],
+    middle: ['Jetzt drehe ich mich um und schaue nicht hin.'],
+    big: ['Jetzt drehe ich mich um und schaue nicht hin. Ehrenwort.'],
+    school: ['Jetzt drehe ich mich um. Ich könnte zwar über die Schulter schauen, aber ich tue es nicht.'],
+  },
+  youHide: ['Versteckst du welche?', 'Jetzt versteckst du welche in deinem Beutel.'],
+  guess: (n) => (n === 1 ? 'Hast du eine Perle versteckt?' : `Hast du ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'][n] ?? n} Perlen versteckt?`),
+  yes: 'Ja.',
+  no: 'Nein.',
+  allThere: ['Alle Perlen sind noch da.', 'Du hast keine versteckt. Alle sind noch da.'],
+  itWas: (n) => (n === 1 ? 'Es war eine Perle.' : `Es waren ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'][n] ?? n} Perlen.`),
+  beadScore: (me, piko) => `Du hast ${stars(me)}. Ich habe ${stars(piko)}.`,
+  beadsWon: {
+    me: { little: ['Du hast mehr Sterne.'], middle: ['Du hast mehr Sterne gesammelt.', 'Du hast genauer hingeschaut.'], big: ['Du hast mehr Sterne gesammelt. Du hast genau hingeschaut.', 'Du hast genauer hingeschaut als ich.'], school: ['Du hast mehr Sterne gesammelt. Du hast genau hingeschaut und nachgedacht.', 'Du hast genauer hingeschaut als ich.'] },
+    piko: { little: ['Ich habe mehr Sterne.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gesammelt.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Dieses Mal habe ich mehr gesammelt. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Raten.', 'Dieses Mal habe ich mehr gesammelt. Beim nächsten Mal sieht es vielleicht anders aus.'] },
+    both: ['Wir haben gleich viele Sterne.'],
+  },
 };
 
 const pairs = (n) => (n === 0 ? 'noch kein Paar' : n === 1 ? 'ein Paar' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] ?? n} Paare`);
+const stars = (n) => (n === 0 ? 'noch keinen Stern' : n === 1 ? 'einen Stern' : `${['', '', 'zwei'][n] ?? n} Sterne`);

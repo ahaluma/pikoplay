@@ -1216,3 +1216,17 @@ building:
 - The size of memory follows the same knob as the ball machine (5 balls and 3 pairs, or 10 and 6), instead of its
   own level.
 
+**Built in the fourth step** (9 December 2026): hiding beads (`src/stations/treehouse/beads-game.js`). A string of 4
+or 5 beads, or 10 with the station's `target` knob at 10; two bags on the rug. Each of the two rounds: Piko covers
+the string with a cloth and hides one or two beads in her bag (one to four of ten, `hidesAtMost`): how many did I
+hide (N15 recognize; the string shows the empty places)? Piko puts them back onto the string, and they are
+counted; a right answer gets the child a star beside its bag. Then Piko turns round, the child drags beads into its
+own bag (or taps the string), Piko turns back and guesses, right about every second time (`piksGuess`); the child
+says yes or no, the bag is opened, and a right guess gets Piko a star. Who has more stars gets a star on the
+chalkboard. All three games can now be chosen, and tidying can end with any of them. Changed while building:
+- Only the first "how many did I hide" is the event's question; the second round and the game after tidying ask it
+  in passing, as in Eulentour (`zaehlt` only in the first round).
+- After an answer that does not fit, the player's character says "Let's check." and the child counts the beads
+  back by hand.
+- The 10 after an easy win (Eulentour `merkePerlen`) is the station's `target` knob here, as for the other games.
+

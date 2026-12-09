@@ -1,6 +1,6 @@
 // What the three treehouse games share (Eulentour js/stationen/baumhaus/szene.js and js/baumhaus.js): the lines,
 // the stars on the chalkboards, Piko fetching a game box from the shelf and putting it back, and the choice of the
-// game. The games themselves: ball-machine.js (balls) and memory-game.js (cards); hiding beads comes later.
+// game. The games themselves: ball-machine.js (balls), memory-game.js (cards) and beads-game.js (beads).
 //
 // ctx.plan.boards: the stars on the three chalkboards ({ balls: { piko, me }, ... }), kept over the days;
 // ctx.plan.lastGame: the game played last time; ctx.plan.played: the game played now (both for the rotation).
@@ -14,8 +14,8 @@ const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 export const TURN_MS = 15000;
 // The game boxes on the shelf, in order: 0 balls, 1 cards, 2 beads. The chalkboard of a game has its number.
 export const GAMES = ['balls', 'cards', 'beads'];
-// The games that can be played so far.
-export const BUILT = ['balls', 'cards'];
+// The games that can be played (all three now).
+export const BUILT = ['balls', 'cards', 'beads'];
 
 // A line: a string, a list (one is picked) or a table by age group.
 export function line(ctx, v, vars = {}) {

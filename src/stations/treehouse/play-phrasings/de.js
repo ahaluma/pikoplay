@@ -2,6 +2,12 @@
 // ku.noch, d.legst, d.fehlen), wo sie zu den Regeln passen. Zwei Fragen haben denselben Typ (wie viele fehlen):
 // beim Automaten (game) und danach in der Bahn (left).
 export const machine = {
+  'N15:recognize': {
+    little: ['Wie viele Perlen habe ich versteckt?', 'Wie viele sind in meinem Beutel?'],
+    middle: ['Wie viele Perlen habe ich versteckt?', 'Schau die Kette an. Wie viele habe ich versteckt?'],
+    big: ['An der Kette waren {n}. Wie viele habe ich versteckt?', 'Schau die leeren Plätze an. Wie viele Perlen habe ich versteckt?'],
+    school: ['An der Kette waren genau {n} Perlen. Wie viele habe ich versteckt?', 'Schau die leeren Plätze an der Kette an. Wie viele sind in meinem Beutel?'],
+  },
   'N15:apply': {
     little: ['Wie viele Kugeln brauchst du noch?', 'Wie viele brauchst du noch?'],
     middle: ['Wie viele Kugeln brauchst du noch?', 'Du hast {m}. Wie viele brauchst du noch?'],

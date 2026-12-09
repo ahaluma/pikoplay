@@ -1,10 +1,10 @@
 // What Piko says at the treehouse games, in English (docs/languages.md). Taken from the English of Eulentour's
-// treehouse (js/stationen/baumhaus/saetze.en.js: heute.*, ku.*, ta.*, d.*) where there is a line; the owl is
+// treehouse (js/stationen/baumhaus/saetze.en.js: heute.*, ku.*, ta.*, d.*, me.*, w.*, pe.*) where there is a line; the owl is
 // Piko here. The same keys as game-lines/de.js. Only Piko and the player's character are in the treehouse; the
 // player's character only says what the child answers.
 export default {
-  words: { things: 'balls', singular: { balls: 'ball' } },
-  things: { balls: 'balls', pairs: 'pairs' },
+  words: { things: 'balls', singular: { balls: 'ball', beads: 'bead' } },
+  things: { balls: 'balls', pairs: 'pairs', beads: 'beads' },
   // ---------- A game (Eulentour heute.*)
   today: { balls: 'Today we will use the balls.', cards: 'Today we will use the cards.', beads: 'Today we will use the beads.' },
   // ---------- The ball machine (Eulentour ku.*)
@@ -110,6 +110,39 @@ export default {
   longer: { me: 'Your row is longer.', piko: 'My row is longer.' },
   longerSay: { me: 'My row is longer.', piko: 'Your row is longer.' },
   morePairs: (n) => (n === 1 ? 'One more pair.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six'][n] ?? n} more pairs.`),
+  // ---------- Hiding beads (Eulentour pe.*)
+  beadsOn: (n) => `There are ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? n} beads on the string.`,
+  cover: {
+    little: ['I will cover them. I will hide some.'],
+    middle: ['I will cover them and hide some.'],
+    big: ['I will cover the string and hide a few beads in my bag.'],
+    school: ['I will cover the string and hide a few beads in my bag. How many is my secret.'],
+  },
+  again: ['I will hide some again.', 'Now I will hide some once more.'],
+  howMany: ['How many beads did I hide?', 'How many went into my bag?'],
+  hiddenSay: (n) => (n === 1 ? 'One bead.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} beads.`),
+  wereIn: (n) => (n === 1 ? 'One bead was in the bag.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} beads were in the bag.`),
+  starForYou: ['The star is for you.'],
+  starForMe: ['The star is for me.'],
+  turnAround: {
+    little: ['Now I will turn around.'],
+    middle: ['Now I will turn around and not look.'],
+    big: ['Now I will turn around and not look. I promise.'],
+    school: ['Now I will turn around. I could peek over my shoulder, but I will not.'],
+  },
+  youHide: ['Will you hide some?', 'Now you hide some in your bag.'],
+  guess: (n) => (n === 1 ? 'Did you hide one bead?' : `Did you hide ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n} beads?`),
+  yes: 'Yes.',
+  no: 'No.',
+  allThere: ['All the beads are still here.', 'You did not hide any. They are all still here.'],
+  itWas: (n) => (n === 1 ? 'It was one bead.' : `It was ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n} beads.`),
+  beadScore: (me, piko) => `You have ${stars(me)}. I have ${stars(piko)}.`,
+  beadsWon: {
+    me: { little: ['You have more stars.'], middle: ['You collected more stars.', 'You looked more closely.'], big: ['You collected more stars. You looked closely.', 'You looked more closely than me.'], school: ['You collected more stars. You looked closely and thought about it.', 'You looked more closely than me.'] },
+    piko: { little: ['I have more stars.'], middle: ['This time I was lucky.', 'This time I collected more.'], big: ['This time I was lucky with my guesses.', 'This time I collected more. That can change quickly.'], school: ['This time I was lucky with my guesses.', 'This time I collected more. Next time it may be different.'] },
+    both: ['We have the same number of stars.'],
+  },
 };
 
 const pairs = (n) => (n === 0 ? 'no pair yet' : n === 1 ? 'one pair' : `${['', '', 'two', 'three', 'four', 'five', 'six'][n] ?? n} pairs`);
+const stars = (n) => (n === 0 ? 'no star yet' : n === 1 ? 'one star' : `${['', '', 'two'][n] ?? n} stars`);

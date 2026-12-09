@@ -2,8 +2,8 @@
 // the treehouse). Piko and the player's character climb up the ladder; the boxes stand on the shelf. Which game
 // shall we play? The child taps a box (open, not scored). The ball machine: during the game, how many balls do you
 // still need? Afterwards the balls go back into the track: put this many in, Piko adds hers, how many are still
-// missing? Memory: afterwards the pairs lie in two rows: who has more pairs, how many more? (Hiding beads comes
-// later.)
+// missing? Memory: afterwards the pairs lie in two rows: who has more pairs, how many more? Hiding beads: Piko
+// covers the string and hides some: how many did she hide? (beads-game.js)
 //
 // Nobody judges an answer. Every answer plays out: the game goes on whatever the child says, and Piko shows the
 // empty places in the tray; the balls the child puts into the track stay there until Piko says how many there are
@@ -19,6 +19,7 @@ import PHRASINGS, { EVENT_PHRASINGS } from './play-phrasings.js';
 import { L, piko, addBoards, chooseGame } from './games.js';
 import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
+import * as beads from './beads-game.js';
 import { STAND, BELOW, HATCH, SLOT, NEST, TRACK_HIGH, HOLLOW, BOX, IN_TRAY, ROW, PAIR, PICTURES as P, SIZE } from './scene.js';
 
 const TALK = table('talk');
@@ -62,10 +63,18 @@ async function playCards(ctx, target) {
   for (const side of ['piko', 'me']) await ctx.stage.add(`row-${side}`, '', ROW[side], { size: [180, 30], layer: 'front' });
   return { more: g.winner === 'both' ? null : g.winner, vars: { things: L().things.pairs, who: ctx.name('piko') } };
 }
+// Hiding beads: Piko covers the string and hides some in her bag. How many did she hide (N15 recognize)? Afterwards
+// the game goes on to the end of the second round. (Eulentour pe.*)
+async function playBeads(ctx, target) {
+  await beads.setUp(ctx, target);
+  const hidden = await beads.pikoHides(ctx);
+  const g = ctx.v.game;
+  return { hidden, vars: { n: g.n, things: L().things.beads } };
+}
 events['play-treehouse.game'] = {
   async show(ctx) {
     const target = ctx.world?.target ?? 5, game = ctx.v.choice;
-    return game === 'cards' ? playCards(ctx, target) : playBalls(ctx, target);
+    return game === 'cards' ? playCards(ctx, target) : game === 'beads' ? playBeads(ctx, target) : playBalls(ctx, target);
   },
   async prepare(ctx) {
     ctx.facts.shift = Math.floor(ctx.random() * 3);
@@ -80,8 +89,20 @@ events['play-treehouse.game'] = {
       answer: { kind: 'pick', ids: ['row-piko', 'row-me'] },
       correct: `row-${ctx.facts.more}`, say: (id) => L().longerSay[id.split('-')[1]], pointAt: (id) => id,
     } : null),
+    'N15:recognize': (ctx) => (ctx.v.choice === 'beads' && ctx.facts.hidden ? {
+      childOnly: true,
+      answer: { kind: 'number', options: beads.cardsFor(ctx, ctx.facts.shift ?? 1) },
+      correct: ctx.facts.hidden, say: (n) => L().hiddenSay(n), pointAt: () => 'bag-piko',
+    } : null),
   },
   async reveal(ctx, result) {
+    if (ctx.v.choice === 'beads') {
+      // Piko puts the beads back and counts them; without an answer to the question she asks it herself.
+      await beads.pikoShows(ctx, result ? result.value : await beads.askHidden(ctx));
+      await beads.play(ctx);
+      await beads.finish(ctx);
+      return;
+    }
     if (ctx.v.choice === 'cards') {
       if (ctx.facts.more && !(result && ctx.agreed)) {
         ctx.stage.point?.(`row-${ctx.facts.more}`);
@@ -239,7 +260,7 @@ export default {
   },
   async end(ctx) {
     const { stage } = ctx;
-    const game = ctx.v.choice === 'cards' ? cards : balls;
+    const game = ctx.v.choice === 'cards' ? cards : ctx.v.choice === 'beads' ? beads : balls;
     if (ctx.v.game && !ctx.v.game.winner) { await game.play(ctx); await game.finish(ctx); }
     for (const side of ['piko', 'me']) stage.remove(`row-${side}`);
     await game.putAway(ctx);

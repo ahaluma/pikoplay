@@ -1,5 +1,5 @@
 // Playing in the treehouse's own wording of its questions (content/model/phrasings.js has the shared wording):
-// putting balls back, and how many are missing at the machine and in the track. Same rules as the shared
+// putting balls back, how many are missing at the machine and in the track, and how many beads Piko hid. Same rules as the shared
 // phrasings (content/model/index.js, checkOwnPhrasings). One file per language.
 import en, { machine as enMachine, left as enLeft } from './play-phrasings/en.js';
 import de, { machine as deMachine, left as deLeft } from './play-phrasings/de.js';
@@ -13,4 +13,4 @@ export const EVENT_PHRASINGS = {
 
 // Questions whose wording here uses other terms than the shared wording.
 export const TERMS = {};
-export const EVENT_TERMS = { 'play-treehouse.game': {}, 'play-treehouse.left': { 'N15:apply': ['how many', 'missing'] } };
+export const EVENT_TERMS = { 'play-treehouse.game': { 'N15:recognize': ['how many'] }, 'play-treehouse.left': { 'N15:apply': ['how many', 'missing'] } };
