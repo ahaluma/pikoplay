@@ -113,7 +113,7 @@ test('the memory keeps knobs believable for a week', () => {
   assert.equal(after.knobs['pond.ducks'].value, p.setup.ducks);
 });
 
-test('at most the station limit of questions per visit, none twice, anchors first', () => {
+test('no question twice in a visit, anchors first; a plan made by hand may cap them', () => {
   const p = { most: 2, anchorQuestions: ['N6-5:recognize'], questions: ['N4-5:do', 'N6-5:apply'] };
   const sit = { questions: ['N4-5:do', 'N6-5:recognize', 'N6-5:apply'] };
   assert.equal(chooseQuestion(p, sit), 'N6-5:recognize');

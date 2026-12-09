@@ -6,7 +6,6 @@
 //   twins       activities that practise the same in another setting; never on the same day
 //   guests      [from, to]
 //   ranges      number ranges the activity can be played in
-//   limit       optional { questions }: at most this many to the child, instead of the station's limit
 //   occasions   why we do it today (at least two); for the model and the parents' view. What the friends say
 //               on arrival is the station's own conversation (its lines.js)
 //   orders      the orders events are played in; events no order names come after, in data order
@@ -121,7 +120,6 @@ export default [
     twins: [],
     guests: [1, 1],
     ranges: [3, 5, 10],
-    limit: { questions: 3 },
     occasions: ['Sheep, cows or magpies are on the meadow by the signpost today.', 'The friends watch the animals at the fence before they set off.'],
     orders: [
       // We count the animals first. Then they come and go, one or several at a time; which question the child

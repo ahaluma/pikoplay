@@ -1482,4 +1482,4 @@ German, tests. The other thread building in the same repository is not touched.
   sometimes before it (recognize, check).
 - Shared phrasings were added for N9 one more (check, do), N9 one fewer (predict, check) and N16 add to (do), in
   German from Eulentour Z9 and Z16.
-- An activity can now set its own `limit` (`limit.questions`), which wins over the station's.
+- An activity could set its own `limit` (`limit.questions`); the limit is gone since 9 December 2026.
