@@ -11,8 +11,8 @@ export default [
   // places are ordinal numbers without a number range.
   sequence({
     activity: 'queue-slide',
-    start: ({ guests, waiting }) => ({ people: 2 + guests, waiting }),
-    samples: [{ guests: 0, waiting: 2 }, { guests: 1, waiting: 3 }, { guests: 1, waiting: 4 }],
+    start: ({ guests, waiting, range = 3 }) => ({ people: 2 + guests, waiting, steps: range >= 10 ? 10 : range >= 5 ? 5 : 3 }),
+    samples: [{ guests: 0, waiting: 2, range: 3 }, { guests: 1, waiting: 3, range: 5 }, { guests: 1, waiting: 4, range: 10 }],
     numberOf: (w) => w.waiting,
     when: {
       'queue-slide.come': (w) => w.waiting + COME(w.waiting) <= 5,
@@ -25,6 +25,12 @@ export default [
     number: {
       'queue-slide.come': (w) => w.waiting + COME(w.waiting),
       'queue-slide.front': () => null,
+      'queue-slide.which-step': () => null,
+      'queue-slide.fallen': () => null,
+      // The steps: as many as the range (3, 5 or 10); the blocks of a step, one more, how many steps higher.
+      'queue-slide.blocks': (w) => w.steps,
+      'queue-slide.next-step': (w) => w.steps,
+      'queue-slide.higher': (w) => w.steps,
       'queue-slide.join': () => null,
       'queue-slide.neighbours': () => null,
       'queue-slide.move-up': () => null,

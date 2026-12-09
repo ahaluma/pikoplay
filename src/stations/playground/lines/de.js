@@ -1,8 +1,9 @@
 // Was die Freunde auf dem Spielplatz sagen, auf Deutsch. Aus Eulentours Rutsche (js/stationen/spielplatz/
 // saetze.js: r.*), wo es dort einen Satz gibt, sonst auf Deutsch geschrieben, nicht aus dem Englischen
 // übersetzt. Dieselben Schlüssel wie lines/en.js. Ein Name kommt mit seinen Fällen: nom, acc, dat.
-const TE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte', 'neunte'];
-const TER = ['erster', 'zweiter', 'dritter', 'vierter', 'fünfter', 'sechster', 'siebter', 'achter', 'neunter'];
+const TE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte', 'neunte', 'zehnte'];
+const TER = ['erster', 'zweiter', 'dritter', 'vierter', 'fünfter', 'sechster', 'siebter', 'achter', 'neunter', 'zehnter'];
+const TEN = TE.map((t) => `${t}n`);
 const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const seite = { front: 'vor dir', back: 'hinter dir' };
@@ -17,22 +18,32 @@ export default {
 
   // ---------- Ankommen (Eulentour r.ankommen.*)
   arrive: [
-    [['a', '{Schau|Schaut}, da ist die Rutsche.'], ['b?', 'Da warten schon welche.'], ['p', 'Dürfen wir auch rutschen?'], ['a', 'Ja. Dann stellen wir uns an.']],
-    [['a', 'Ich möchte rutschen.'], ['b?', 'Alle wollen rutschen.'], ['p', 'Müssen wir warten?'], ['a', 'Ja. Wir stellen uns hinten an.']],
+    [['a', '{Schau|Schaut}, die Rutsche hat eine neue Treppe aus Blöcken.'], ['b?', 'Da warten schon welche.'], ['p', 'Dürfen wir auch rutschen?'], ['a', 'Ja. Dann stellen wir uns an.']],
+    [['a', 'Ich möchte rutschen.'], ['b?', 'Die Stufen sind jetzt aus weichen Blöcken.'], ['p', 'Müssen wir warten?'], ['a', 'Ja. Wir stellen uns hinten an.']],
   ],
 
   // ---------- Wer ist vorne (Eulentour r.vorne, r.vorneIst)
-  lineThere: ['{Schau|Schaut} mal, wie viele rutschen wollen.', 'An der Leiter steht schon eine Reihe.'],
-  frontIsLadder: 'Vorne steht, wer an der Leiter ist.',
+  lineThere: ['{Schau|Schaut} mal, wie viele rutschen wollen.', 'Auf der Treppe steht schon eine Reihe.'],
+  frontIsTop: 'Vorne ist, wer ganz oben steht.',
   frontIs: (n) => `${cap(n.nom)} steht vorne.`,
 
-  // ---------- Zusammenrücken (Eulentour r.eng, r.gleich, r.immer)
-  farApart: ['Die stehen aber weit auseinander. Ich zähle sie.', 'Da sind große Lücken in der Reihe. Ich zähle mal.'],
-  waitingSay: (n) => `${cap(ZAHL[n])} warten.`,
-  moveCloser: ['Rückt ruhig näher zusammen!', 'Kommt mal näher, alle.'],
-  amountLabel: { more: 'mehr', fewer: 'weniger', same: 'gleich viele' },
-  amountSay: { more: 'Mehr.', fewer: 'Weniger.', same: 'Gleich viele.' },
-  stillN: (n) => `Es sind immer noch ${ZAHL[n]}.`,
+  // ---------- Die Treppe aus Blöcken (neu in PikoPlay, direkt auf Deutsch)
+  stepsLook: ['{Schau|Schaut}, die Stufen sind aus Blöcken.', 'Die Treppe ist aus weichen Blöcken gebaut.'],
+  stepSay: (k) => `Auf der ${TEN[k - 1]} Stufe.`,
+  onStep: (n, k) => `${cap(n.nom)} steht auf der ${TEN[k - 1]} Stufe.`,
+  blocksSay: (v) => (v === 1 ? 'Ein Block.' : `${cap(ZAHL[v])} Blöcke.`),
+  stepHas: (k) => (k === 1 ? 'Die erste Stufe hat einen Block.' : `Die ${TE[k - 1]} Stufe hat ${ZAHL[k]} Blöcke.`),
+  climbSoon: ['Gleich klettern wir hoch, Stufe für Stufe.', 'Eine Stufe nach der anderen geht es hinauf.'],
+  nextHas: (b) => `Die nächste Stufe hat ${ZAHL[b]} Blöcke.`,
+  blockFell: ['Hoppla! Da ist ein Block heruntergefallen.', '{Schau|Schaut}, ein Block ist runtergefallen.'],
+  belongsTo: (m) => `Der gehört auf die ${TE[m - 1]} Stufe.`,
+  tooMany: (k) => `Die ${TE[k - 1]} Stufe hat jetzt einen Block zu viel.`,
+  oneMissing: (m) => `Und der ${TEN[m - 1]} Stufe fehlt einer.`,
+  allRight: 'Jetzt stimmt jede Stufe wieder.',
+  waitingHigh: ['Ein paar stehen schon ganz schön hoch.', 'Von da oben sieht man weit.'],
+  stepsSay: (d) => (d === 1 ? 'Eine Stufe.' : `${cap(ZAHL[d])} Stufen.`),
+  higherThan: (a, b) => `${a.nom} als ${b.nom}`,
+  higherBy: (a, b, d) => `${cap(a.nom)} steht ${d === 1 ? 'eine Stufe' : `${ZAHL[d]} Stufen`} höher als ${b.nom}.`,
 
   // ---------- Welche kommen, welche gehen (Eulentour r.kommen*, r.gehen*, r.jetzt, r.noch)
   moreCome: ['{Schau|Schaut}, da kommen noch Kinder.', 'Da kommen noch mehr Kinder.'],

@@ -4,15 +4,9 @@
 export default {
   'N11:recognize': {
     little: ['Wer ist der Erste?', 'Wer steht als Erster an?'],
-    middle: ['Wer ist der Erste in der Reihe?', 'Schau zur Leiter. Wer ist der Erste?'],
+    middle: ['Wer ist der Erste in der Reihe?', 'Schau ganz nach oben. Wer ist der Erste?'],
     big: ['Alle warten in einer Reihe. Wer ist der Erste?', 'Schau, wo die Reihe anfängt. Wer ist der Erste?'],
-    school: ['Alle warten in einer Reihe bis zur Leiter. Wer ist der Erste?', 'Schau, wo die Reihe an der Leiter anfängt. Wer ist der Erste?'],
-  },
-  'N7:recognize': {
-    little: ['Jetzt eng beisammen. Mehr, weniger oder gleich viele?', 'Sie sind näher gerückt. Mehr, weniger oder gleich viele?'],
-    middle: ['Sie sind zusammengerückt. Sind es mehr, weniger oder gleich viele?', 'Die Reihe ist jetzt kurz. Sind es mehr, weniger oder gleich viele?'],
-    big: ['Alle sind näher zusammengerückt. Sind es jetzt mehr, weniger oder gleich viele?', 'Die Lücken sind weg. Sind es mehr, weniger oder gleich viele {things}?'],
-    school: ['Die {things} sind eng zusammengerückt. Sind es dadurch mehr, weniger oder gleich viele?', 'Die Reihe ist jetzt kürzer. Sind es mehr, weniger oder gleich viele wie vorher?'],
+    school: ['Alle warten in einer Reihe die Treppe hinauf. Wer ist der Erste?', 'Schau, wo die Reihe oben auf der Treppe anfängt. Wer ist der Erste?'],
   },
   'N16:apply': {
     little: ['{m} warten. {k} kommen dazu. Wie viele jetzt?', '{m} warten, {k} dazu. Wie viele jetzt?'],
@@ -31,8 +25,72 @@ export default {
 export const MOVE_UP = {
   'N11:recognize': {
     little: ['An welcher Stelle stehst du jetzt?', 'Wo stehst du in der Reihe?'],
-    middle: ['Die Reihe ist weitergerückt. An welcher Stelle stehst du jetzt?', 'Zähl von der Leiter. An welcher Stelle stehst du jetzt?'],
-    big: ['Ein paar sind schon gerutscht. An welcher Stelle stehst du jetzt?', 'Zähl von der Leiter her. An welcher Stelle stehst du jetzt?'],
-    school: ['Die Reihe ist vorgerückt. Von der Leiter gezählt: An welcher Stelle stehst du?', 'Ein paar Kinder sind schon gerutscht. An welcher Stelle stehst du jetzt?'],
+    middle: ['Die Reihe ist weitergerückt. An welcher Stelle stehst du jetzt?', 'Zähl von oben. An welcher Stelle stehst du jetzt?'],
+    big: ['Ein paar sind schon gerutscht. An welcher Stelle stehst du jetzt?', 'Zähl von oben her. An welcher Stelle stehst du jetzt?'],
+    school: ['Die Reihe ist vorgerückt. Von oben gezählt: An welcher Stelle stehst du?', 'Ein paar Kinder sind schon gerutscht. An welcher Stelle stehst du jetzt?'],
+  },
+};
+
+// Neu in PikoPlay, die Treppe aus Blöcken: direkt auf Deutsch geschrieben.
+export const WHICH_STEP = {
+  'N11:recognize': {
+    little: ['Auf welcher Stufe steht {place}?', 'Wo steht {place}? Auf welcher Stufe?'],
+    middle: ['Auf der wievielten Stufe steht {place}?', 'Zähl die Stufen. Auf der wievielten steht {place}?'],
+    big: ['{place} wartet auf der Treppe. Auf der wievielten Stufe?', 'Zähl von unten. Auf der wievielten Stufe steht {place}?'],
+    school: ['Von unten gezählt: Auf der wievielten Stufe steht {place}?', '{place} wartet auf der Treppe. Auf welcher Stufe, von unten gezählt?'],
+  },
+};
+
+export const BLOCKS = {
+  'N6:recognize': {
+    little: ['Wie viele Blöcke sind unter {place.dat}?', 'Wie viele Blöcke liegen unter {place.dat}?'],
+    middle: ['{place} steht auf einer Stufe. Wie viele Blöcke hat sie?', 'Wie viele Blöcke hat die Stufe unter {place.dat}?'],
+    big: ['Schau die Stufe unter {place.dat} an. Wie viele Blöcke hat sie?', 'Die Stufen sind aus Blöcken. Wie viele Blöcke sind unter {place.dat}?'],
+    school: ['Die Stufe, auf der {place} steht, ist aus Blöcken gebaut. Wie viele sind es?', 'Die Treppe ist aus weichen Blöcken gebaut. Wie viele Blöcke hat die Stufe unter {place.dat}?'],
+  },
+};
+
+export const NEXT_STEP = {
+  'N9-more:predict': {
+    little: ['Unter {place.dat} sind {n} Blöcke. Die nächste Stufe hat einen mehr. Wie viele?', '{place} steht auf {n} Blöcken. Die nächste hat einen mehr. Wie viele?'],
+    middle: ['{place} steht auf {n} Blöcken. Die nächste Stufe hat einen Block mehr. Wie viele Blöcke hat sie?', 'Die Stufe unter {place.dat} hat {n} Blöcke. Die nächste hat einen mehr. Wie viele sind das?'],
+    big: ['{place} steht auf einer Stufe mit {n} Blöcken. Die nächste Stufe hat einen Block mehr. Wie viele Blöcke hat sie?', 'Unter {place.dat} liegen {n} Blöcke. Die Stufe darüber hat einen Block mehr. Wie viele Blöcke sind das?'],
+    school: ['{place} steht auf einer Stufe mit {n} Blöcken. Die Stufe darüber hat einen Block mehr. Wie viele Blöcke hat diese Stufe?', 'Die Stufe unter {place.dat} ist {n} Blöcke hoch. Die nächste Stufe hat einen mehr. Wie viele Blöcke hat sie?'],
+  },
+};
+
+// Erst kommt eins dazu oder geht eins weg, später mehrere (N16:apply, N17:apply oben).
+export const COME_ONE = {
+  'N9-more:recognize': {
+    little: ['{m} warten. Eins mehr kommt. Wie viele jetzt?', '{m} warten, eins mehr dazu. Wie viele jetzt?'],
+    middle: ['{m} warten, und eins mehr kommt dazu. Wie viele warten jetzt?', '{m} {things} stehen in der Reihe. Eins mehr kommt. Wie viele jetzt?'],
+    big: ['{m} {things} warten, dann kommt eins mehr dazu. Wie viele warten jetzt?', 'In der Reihe waren {m}, und eins mehr kommt. Wie viele jetzt?'],
+    school: ['{m} {things} warten an der Rutsche. Dann kommt eins mehr dazu. Wie viele warten jetzt?', 'In der Reihe stehen {m} {things}. Dann kommt noch eins mehr dazu. Wie viele warten jetzt?'],
+  },
+};
+export const GO_ONE = {
+  'N9-fewer:recognize': {
+    little: ['{n} warten. Eins geht heim. Wie viele noch?', 'Eins geht nach Hause. Wie viele warten noch?'],
+    middle: ['{n} haben gewartet, und eins geht nach Hause. Wie viele warten noch?', '{n} {things} waren in der Reihe. Eins geht heim. Wie viele warten noch?'],
+    big: ['Es warteten {n} {things}, dann geht eins nach Hause. Wie viele warten noch?', '{n} standen in der Reihe, und eins geht heim. Wie viele warten noch?'],
+    school: ['{n} {things} haben an der Rutsche gewartet. Dann geht eins nach Hause. Wie viele warten noch?', 'In der Reihe standen {n} {things}. Eins geht heim. Wie viele warten noch?'],
+  },
+};
+
+export const FALLEN = {
+  'P4:recognize': {
+    little: ['Ein Block ist runtergefallen. Wo fehlt er?', 'Welcher Stufe fehlt ein Block?'],
+    middle: ['Ein Block ist heruntergefallen. Welcher Stufe fehlt jetzt ein Block?', 'Einer Stufe fehlt ein Block. Wo fehlt er?'],
+    big: ['Ein Block ist von der Treppe gefallen. Welcher Stufe fehlt er?', 'Schau die Stufen entlang. Einer fehlt ein Block. Welcher?'],
+    school: ['Ein Block ist von einer Stufe heruntergefallen. Welcher Stufe fehlt jetzt ein Block?', 'Schau die Stufen der Reihe nach an. Welcher Stufe fehlt ein Block?'],
+  },
+};
+
+export const HIGHER = {
+  'N19:recognize': {
+    little: ['Wie viele Stufen höher steht {place}?', 'Zähl die Stufen. Wie viele Stufen höher steht {place}?'],
+    middle: ['Schau die beiden an. Wie viele Stufen höher steht {place}?', 'Schau auf die Treppe. Wie viele Stufen höher steht {place}?'],
+    big: ['Beide warten auf der Treppe. Wie viele Stufen höher steht {place}?', 'Schau die Stufen dazwischen an. Wie viele Stufen höher steht {place}?'],
+    school: ['Zwei warten auf der Treppe. Wie viele Stufen höher steht {place}?', 'Zähl die Stufen zwischen den beiden. Wie viele Stufen höher steht {place}?'],
   },
 };
