@@ -33,6 +33,8 @@ const KIND = { box: 'bridge-box', boxOpen: 'bridge-box-open', gap: 'slat-gap', g
 export const PICTURES = {
   ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
   slat: (c) => thingPicture('slat', c),
+  // A new board from the box, lighter than the old ones of the floor.
+  fresh: () => thingPicture('board-new'),
   small: (c) => thingPicture('slat-small', c),
   mat: (c) => thingPicture('mat', c),
   // A part of a pattern, as colours: [0, 1] is red, then blue.
@@ -40,5 +42,5 @@ export const PICTURES = {
 };
 export const SIZE = {
   ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])),
-  slat: THING_SIZE.slat, small: THING_SIZE['slat-small'], mat: THING_SIZE.mat, part: THING_SIZE['slat-part'],
+  fresh: THING_SIZE.board, slat: THING_SIZE.slat, small: THING_SIZE['slat-small'], mat: THING_SIZE.mat, part: THING_SIZE['slat-part'],
 };

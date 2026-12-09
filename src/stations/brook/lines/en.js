@@ -18,15 +18,17 @@ export default {
   // ---------- Arriving (Eulentour ankommen.*, schaden.*)
   arrive: [
     [['a', '{Look|Look}, the bridge is broken.'], ['b?', 'The flood was here in the night.'], ['p', 'How do we get across now?'], ['a', 'We mend it. The bridge box is over there.']],
-    [['a', 'Something is missing on the bridge.'], ['b?', 'The water took it away.'], ['p', 'Can we mend it?'], ['a', 'Yes. Everything we need is in the box.']],
+    [['a', 'Something is wrong with the bridge.'], ['b?', 'The water took it away.'], ['p', 'Can we mend it?'], ['a', 'Yes. Everything we need is in the box.']],
   ],
   damage: ['Slats are missing in the railing.', 'There are gaps in the railing.'],
+  // No slat is missing, but one stands in the wrong place.
+  damageSwapped: ['The railing looks different from before.', 'The flood shook the railing.'],
   // Who gets the slats out of the box: it rotates. getMine: the player's character, which only asks.
   get: ['I will get the slats out.', 'I will open the box.'],
-  getMine: [[['p', 'Shall I get the slats out?'], ['a', 'Yes, please. Here they are.']]],
+  getMine: [[['p', 'Shall I get the slats out?'], ['a', 'Yes, please. Open the box.']]],
 
   // ---------- Sorting (Eulentour sort.*)
-  muddled: ['Everything is mixed up in the box. We will never find the right ones like this.', 'What a muddle. We cannot find any like this.'],
+  muddled: ['The slats are all mixed up. We will never find the right ones like this.', 'What a muddle. We cannot find any like this.'],
   iSort: ['I will put the same colours together.', 'I will sort them.'],
   sorted: (c) => `Now ${COLOUR[c]} lies with ${COLOUR[c]}.`,
   claimSorted: 'All sorted.',
@@ -75,7 +77,7 @@ export default {
   // ---------- The floor (Eulentour boden.*, hin.*)
   damageFloor: ['There is a hole in the floor.', 'Boards are missing in the floor.'],
   getBoards: ['I will get the boards out.', 'I will open the box.'],
-  getBoardsMine: [[['p', 'Shall I get the boards out?'], ['a', 'Yes, please. Here they are.']]],
+  getBoardsMine: [[['p', 'Shall I get the boards out?'], ['a', 'Yes, please. Open the box.']]],
   twoBoards: ['This one is long, and this one is short.', 'Here are two boards.'],
   boardSay: (long) => (long ? 'The long one.' : 'The short one.'),
   tryIt: 'I will try it.',
@@ -92,9 +94,9 @@ export default {
   leftOverBoards: (k) => (k === 1 ? 'One board is left over. It goes back into the box.' : `${cap(NUMBER[k])} boards are left over. They go back into the box.`),
   holeFits: (n) => `${cap(NUMBER[n])} boards fit in.`,
   floorWhole: 'Now the floor is whole again.',
-  upToHole: (n) => `Up to the hole, ${NUMBER[n]} boards were there already.`,
+  upToHole: (n) => (n === 1 ? 'Before the new boards, one old board was there already.' : `Before the new boards, ${NUMBER[n]} old boards were there already.`),
   numberSay: (n) => `${cap(NUMBER[n])}.`,
-  togetherIs: (t) => `Together there are ${NUMBER[t]} boards.`,
+  togetherIs: (t) => `With the new ones, that makes ${NUMBER[t]} boards.`,
   standOn: (i) => `I am standing on the ${ORDINAL[i]} board.`,
   placeBoard: (i) => `the ${ORDINAL[i]} board`,
   thisBoard: 'This one.',
@@ -104,8 +106,13 @@ export default {
   // ---------- Across (Eulentour hin.*, weiter.*)
   holds: ['The bridge holds.', 'It does not wobble any more.'],
   moveOn: [
-    [['a', 'We did it together.'], ['b?', 'Yes. The bridge is whole again.'], ['p', 'Shall we go across?'], ['a', 'Come on.']],
-    [['a', 'The box stays here, for next time.'], ['p', 'Can we go across now?'], ['a', 'Yes, come on.']],
+    [['a', 'We did it together.'], ['b?', 'Yes. The bridge is whole again.'], ['p', 'Shall we try it?'], ['a', 'Come on.']],
+    [['a', 'The box stays here, for next time.'], ['p', 'Can we step onto it now?'], ['a', 'Yes, come on.']],
+  ],
+  // The playground lies behind the bridge. Today they go back to the signpost.
+  goBack: [
+    [['p', 'Do we go on to the playground now?'], ['a', 'Mending took a long time. Let us go back to the signpost first.'], ['b?', 'The way to the playground is open again now.']],
+    [['a', 'Now everybody can get to the playground again.'], ['p', 'And where do we go?'], ['a', 'Back to the signpost. Then we will see.']],
   ],
 
   right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),

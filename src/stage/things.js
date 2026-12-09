@@ -153,7 +153,7 @@ const bridgeBox = (open) => {
     : `<rect x="${-b - 4}" y="${-h - 12}" width="${2 * b + 8}" height="16" rx="6" fill="#8a6248" stroke="#5f3f25" stroke-width="4"/>`;
   return `<ellipse cx="0" cy="3" rx="${b + 8}" ry="9" fill="#0002"/>${lid}<rect x="${-b}" y="${-h}" width="${2 * b}" height="${h}" rx="6" fill="#a9743c" stroke="#5f3f25" stroke-width="4"/><path d="M${-b + 30} ${-h} V0 M${b - 30} ${-h} V0" stroke="#5f3f25" stroke-width="4" opacity=".6"/><rect x="-14" y="${-h + 8}" width="28" height="14" rx="4" fill="#e9c58f" stroke="#5f3f25" stroke-width="3"/>`;
 };
-const plank = (b, h) => `<rect x="${-b / 2}" y="${-h / 2}" width="${b}" height="${h}" rx="4" fill="#c9955c" stroke="#8a6248" stroke-width="3"/><path d="M${-b / 4} ${-h / 2 + 6} V${h / 2 - 8} M${b / 5} ${-h / 2 + 8} V${h / 2 - 5}" stroke="#a9743c" stroke-width="2" opacity=".7"/>`;
+const plank = (b, h, wood = '#c9955c') => `<rect x="${-b / 2}" y="${-h / 2}" width="${b}" height="${h}" rx="4" fill="${wood}" stroke="#8a6248" stroke-width="3"/><path d="M${-b / 4} ${-h / 2 + 6} V${h / 2 - 8} M${b / 5} ${-h / 2 + 8} V${h / 2 - 5}" stroke="#a9743c" stroke-width="2" opacity=".7"/>`;
 Object.assign(PICTURE, {
   slat: (i = 0) => slat(i),
   // Small, on the plan and on the cloths.
@@ -176,6 +176,8 @@ Object.assign(PICTURE, {
   // A board of the bridge floor lies across both beams (Eulentour bohle); the short one does not reach.
   board: () => plank(54, 56),
   'board-short': () => plank(54, 26),
+  // A new board out of the bridge box: lighter wood, so one sees which boards were laid today.
+  'board-new': () => plank(54, 56, '#e8c48e'),
   // Where a board is missing one sees the water under the bridge.
   'deck-hole': () => '<rect x="-30" y="-27" width="60" height="54" fill="#8fcbe6"/><path d="M-18 -8 h14 M2 10 h16" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round"/>',
   // A mark above what the child tapped.
@@ -480,7 +482,7 @@ export const THING_SIZE = {
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
   napkin: [30, 30], crumpled: [26, 26], bin: [34, 40], blanket: [740, 140],
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
-  slat: [26, 50], 'slat-small': [22, 28], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
+  slat: [26, 50], 'slat-small': [22, 28], 'board-new': [54, 56], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],

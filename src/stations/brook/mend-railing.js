@@ -13,7 +13,7 @@ import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { SLATS, STAND, OFF, SLOT, PLAN, MAT, SHELF, BOX, DECK, ACROSS, PICTURES, SIZE, onMat, askew } from './scene.js';
+import { SLATS, STAND, OFF, SLOT, PLAN, MAT, SHELF, BOX, DECK, PICTURES, SIZE, onMat, askew } from './scene.js';
 
 const L = () => linesFor(LINES);
 const TALK = table('talk');
@@ -82,9 +82,11 @@ const wrongOnes = (ctx) => ctx.bridge.want.map((_, i) => i).filter((i) => ctx.br
 const empty = (ctx) => ctx.bridge.want.map((_, i) => i).filter((i) => !ctx.bridge.have[i]);
 const whole = (ctx) => ctx.bridge.want.every((_, i) => fits(ctx, i));
 
-// The slats lying on the grass to choose from.
+// The slats lying on the grass to choose from. When the slats were sorted, they come from their cloth, so the
+// sorting was good for something; otherwise out of the box.
+const sortedAt = (ctx, c) => { const m = ctx.bridge.sorting?.colours.indexOf(c) ?? -1; return m >= 0 ? MAT[m] : BOX; };
 async function lay(ctx, colours) {
-  for (const [k, c] of colours.entries()) ctx.bridge.supply.push(await newSlat(ctx, c, SHELF[k], { small: true }));
+  for (const [k, c] of colours.entries()) ctx.bridge.supply.push(await newSlat(ctx, c, SHELF[k], { small: true, from: sortedAt(ctx, c) }));
 }
 async function clearSupply(ctx) {
   for (const id of ctx.bridge.supply.splice(0)) await gone(ctx, id);
@@ -164,7 +166,8 @@ async function sortRailing(ctx, who = ctx.shower()) {
   }
   const left = empty(ctx);
   if (left.length) {
-    await ctx.say(who, L().rest);
+    // "The others" only when some are in already; otherwise nobody has put one in yet.
+    await ctx.say(who, talked || b.missing.some((i) => b.have[i]) ? L().rest : L().iPutIn);
     for (const i of left) await putIn(ctx, i, await newSlat(ctx, b.want[i], SLOT[i]));
   }
   await clearSupply(ctx);
@@ -484,7 +487,7 @@ export default {
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
     // The flood broke the bridge (Eulentour ankommen.*, schaden.*).
     await talk(ctx, 'arrive');
-    await tell(ctx, 'damage');
+    await tell(ctx, ctx.bridge.mode === 'swapped' ? 'damageSwapped' : 'damage');
     // Who gets the slats out: it rotates through everybody, the player's character too (it only asks).
     const getter = ctx.brings('slats');
     if (getter === 'player') await talk(ctx, 'getMine');
@@ -500,10 +503,12 @@ export default {
     for (const id of b.sorting?.mats ?? []) stage.remove(id);
     stage.change('box', PICTURES.box());
     await talk(ctx, 'moveOn');
-    // Everybody walks across; the bridge holds (Eulentour hin.haelt, weiter.*).
+    // Everybody tries the bridge: it holds (Eulentour hin.haelt). The playground behind it is for another
+    // outing, so they walk back the way they came, to the signpost.
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: DECK.middle.x - i * 70, y: DECK.middle.y }, 1600 + i * 250)));
     await tell(ctx, 'holds');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: ACROSS.x + 400 + i * 120, y: ACROSS.y })));
+    await talk(ctx, 'goBack');
+    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y })));
   },
   events,
 };
