@@ -41,7 +41,8 @@ export default {
   reaches: 'The head reaches the line.',
   notQuite: "It doesn't quite reach the line yet.",
   hooray: ['Hooray! Then I can go on the big slide.', 'Yes! The big slide, here I come.'],
-  nextYear: ['Then next year.', "I'll grow a bit more first."],
+  together: ["Then I'll go down with Piko. Two together is allowed.", "Then I'll slide with Piko, together."],
+  comeTogether: ["Come on, we'll go down together.", "Sit in front of me. Off we go!"],
   byeKid: 'Thank you. Bye!',
 
   // ---------- In the sand (Eulentour w.backen, w.voll, w.mal, w.einTeil, w.noch, w.einKleiner, w.grossVoll,

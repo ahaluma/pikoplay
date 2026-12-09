@@ -40,7 +40,8 @@ export default {
   reaches: 'Der Kopf reicht bis an den Strich.',
   notQuite: 'Bis zum Strich fehlt noch ein Stück.',
   hooray: ['Juhu! Dann darf ich auf die große Rutsche.', 'Ja! Große Rutsche, ich komme.'],
-  nextYear: ['Dann eben nächstes Jahr.', 'Ich wachse erst noch ein bisschen.'],
+  together: ['Dann rutsch ich mit Piko. Zu zweit darf man.', 'Dann rutschen Piko und ich zusammen.'],
+  comeTogether: ['Komm, wir rutschen zusammen.', 'Setz dich vor mich. Und los!'],
   byeKid: 'Danke. Tschüss!',
 
   // ---------- Im Sand (Eulentour w.backen, w.voll, w.mal, w.einTeil, w.noch, w.einKleiner, w.grossVoll,
