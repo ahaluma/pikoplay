@@ -50,7 +50,7 @@ export default {
     sphere: 'Sie ist ganz rund.', cube: 'Er hat überall Ecken und Kanten.', cylinder: 'Er ist oben und unten rund.',
     cuboid: 'Er ist lang und eckig.', cone: 'Er hat unten einen Kreis und oben eine Spitze.',
   },
-  backIn: ['Und wieder zurück in die Körbe.', 'Die kommen wieder in ihre Körbe.'],
+  backIn: ['Und wieder weg damit.', 'Die räumen wir wieder weg.'],
 
   // ---------- Rollt er?
   onSlope: ['Ich lege einen Block oben auf die Schräge.', 'Schau, ich lege den hier oben auf die Schräge.'],
@@ -64,7 +64,7 @@ export default {
   nowRolls: 'Jetzt rollt er!',
 
   // ---------- Können wir einen draufstellen?
-  tower: ['Wir bauen einen Turm.', 'Ich möchte einen Turm bauen.'],
+  tower: ['Wir bauen einen kleinen Turm.', 'Ich möchte einen kleinen Turm bauen.'],
   holdUp: ['Ich habe noch einen kleinen Würfel. Wohin damit?', 'Wo stelle ich diesen Würfel drauf?'],
   onThis: 'Auf den hier.',
   stackClaim: (k) => `Auf ${FORM[k].acc} können wir einen Block stellen.`,

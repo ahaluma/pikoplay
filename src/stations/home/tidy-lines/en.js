@@ -9,7 +9,7 @@ export default {
   // ---------- Arriving (Eulentour a.an.*)
   arrive: [
     [['a', 'Everything is lying on the floor here.'], ['a', 'You cannot play here at all.'], ['p', 'Will you help me tidy up?'], ['b', 'Sure. Together it is quick.']],
-    [['a', 'Your room is a bit messy.'], ['p', 'Will you help me tidy up?'], ['a', 'We will help you.'], ['b?', 'I will start over here.']],
+    [['a', 'Your room is a bit messy.'], ['p', 'Will you help me tidy up?'], ['a', 'We will help you.'], ['b?', 'Then let us start.']],
   ],
 
   // ---------- The toys (Eulentour a.jedes, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
@@ -29,7 +29,7 @@ export default {
 
   // ---------- The shape box (Eulentour a.box, a.passtNicht, a.jetztPasst, a.form.*)
   blocksBox: ['The blocks go into the shape box.', 'And the blocks go into the box with the holes.'],
-  thisHole: ['Look at this hole.', 'This hole is still empty.'],
+  thisHole: ['Look at this hole.', 'Now this hole.'],
   notFit: ['It does not fit.', 'Hmm. This block does not go in.'],
   blockSay: { round: 'The round one.', three: 'The one with three corners.', four: 'The one with four corners.' },
   turnSay: (yes) => (yes ? 'Yes, if we turn it.' : 'No, not even turned.'),
@@ -55,9 +55,9 @@ export default {
   // ---------- Hide and seek (Eulentour a.frei, a.spielen, v.spielen, v.zaehlen, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe)
   floorFree: ['Now the floor is clear. Now we can play.', 'The floor is clear. Let us play!'],
   iHide: ['We are playing hide and seek. I will hide.', 'Hide and seek! I will hide.'],
-  lookAway: ['We look away and count to three.', 'Eyes closed. We count to three.'],
+  lookAway: ['We count to three. No peeking!', 'No peeking. We count to three.'],
   countThree: ['One.', 'Two.', 'Three.'],
-  hearSomething: ['I can hear something.', 'Something moved over there.'],
+  hearSomething: ['Something is wiggling there.', 'Something moved over there.'],
   hidePlace: { curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' },
   hideSay: { curtain: 'Behind the curtain.', chest: 'In the chest.', tent: 'Behind the tent.', bed: 'Under the loft bed.' },
   iThink: (name, guess) => `I think ${name} is ${{ curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' }[guess]}.`,

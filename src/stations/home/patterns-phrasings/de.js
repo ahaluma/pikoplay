@@ -17,8 +17,8 @@ export default {
   'P3:predict': {
     little: ['Welcher Block kommt ans Ende?', 'Und ganz am Ende?'],
     middle: ['Denk voraus. Welcher Block kommt ans Ende?', 'Welcher Block kommt ganz ans Ende der Schlange?'],
-    big: ['Erst ist da eine Lücke. Welcher Block kommt ganz ans Ende?', 'Denk voraus: Welcher Block kommt ans Ende der Schlange?'],
-    school: ['Denk über die Lücke hinaus. Welcher Block kommt ganz ans Ende?', 'Welcher Block kommt ganz ans Ende, wenn die Schlange genauso weitergeht?'],
+    big: ['Erst kommen leere Plätze. Welcher Block kommt ganz ans Ende?', 'Denk voraus: Welcher Block kommt ans Ende der Schlange?'],
+    school: ['Denk über die leeren Plätze hinaus. Welcher Block kommt ganz ans Ende?', 'Welcher Block kommt ganz ans Ende, wenn die Schlange genauso weitergeht?'],
   },
   'P3:check': {
     little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
@@ -47,8 +47,8 @@ export default {
   'P5:predict': {
     little: ['Welcher Block kommt ans Ende?', 'Und ganz am Ende?'],
     middle: ['Denk voraus. Welcher Block kommt ans Ende?', 'Welcher Block kommt ganz ans Ende dieser Schlange?'],
-    big: ['Erst sind da Lücken. Welcher Block kommt ganz ans Ende?', 'Denk voraus: Welcher Block kommt ans Ende dieser Schlange?'],
-    school: ['Denk über die Lücken hinaus. Welcher Block kommt ganz ans Ende?', 'Welcher Block kommt ganz ans Ende, wenn diese Schlange genauso weitergeht?'],
+    big: ['Erst kommen leere Plätze. Welcher Block kommt ganz hinten hin?', 'Denk voraus: Welcher Block kommt ans Ende dieser Schlange?'],
+    school: ['Denk über die leeren Plätze hinaus. Welcher Block kommt ganz hinten hin?', 'Welcher Block kommt ganz ans Ende, wenn diese Schlange genauso weitergeht?'],
   },
   'P2:do': {
     little: ['Baust du die gleiche Schlange?', 'Die gleiche Schlange darunter, bitte.'],

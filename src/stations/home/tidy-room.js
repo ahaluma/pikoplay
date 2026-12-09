@@ -334,10 +334,11 @@ events['tidy-room.hide'] = {
     const counter = ctx.roles.find((r) => r !== 'player' && r !== v.hider) ?? 'player';
     v.counter = counter;
     if (counter !== 'player') await tell(ctx, 'lookAway', counter);
-    // While we look away and count, the hider hides (src/stage/script-stage.js, put).
-    await ctx.stage.walk(ctx.character(v.hider), OFF.right, 900);
+    // While they count, the hider is gone in a wink: nobody sees where to (src/stage/script-stage.js, put). The
+    // hider does not walk out of the room, because the hiding place is in it.
+    if (counter !== 'player') await ctx.say(counter, L().countThree[0]);
     ctx.stage.put(ctx.character(v.hider), HIDE[spot], { hidden: true });
-    if (counter !== 'player') for (const n of L().countThree) await ctx.say(counter, n);
+    if (counter !== 'player') for (const n of L().countThree.slice(1)) await ctx.say(counter, n);
     // Something moves where they hide (a hint, Eulentour v.sehe).
     await ctx.stage.add('wiggle', P.wiggle(), WIGGLE[spot], { size: [16, 22], layer: 'front' });
     if (counter !== 'player') await tell(ctx, 'hearSomething', counter);

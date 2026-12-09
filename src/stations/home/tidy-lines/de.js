@@ -8,7 +8,7 @@ export default {
   // ---------- Ankommen (Eulentour a.an.*)
   arrive: [
     [['a', 'Hier liegt alles auf dem Boden.'], ['a', 'Da kann man gar nicht spielen.'], ['p', '{Hilfst du|Helft ihr} mir beim Aufräumen?'], ['b', 'Klar. Zusammen geht das schnell.']],
-    [['a', 'Dein Zimmer ist ganz schön unordentlich.'], ['p', '{Hilfst du|Helft ihr} mir beim Aufräumen?'], ['a', 'Wir helfen dir.'], ['b?', 'Ich fange hier an.']],
+    [['a', 'Dein Zimmer ist ganz schön unordentlich.'], ['p', '{Hilfst du|Helft ihr} mir beim Aufräumen?'], ['a', 'Wir helfen dir.'], ['b?', 'Dann fangen wir an.']],
   ],
 
   // ---------- Die Spielsachen (Eulentour a.jedes, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
@@ -28,7 +28,7 @@ export default {
 
   // ---------- Die Formenbox (Eulentour a.box, a.passtNicht, a.jetztPasst, a.form.*)
   blocksBox: ['Die Klötze kommen in die Box.', 'Und die Klötze kommen in die Box mit den Löchern.'],
-  thisHole: ['Schau dir dieses Loch an.', 'Dieses Loch ist noch leer.'],
+  thisHole: ['Schau dir dieses Loch an.', 'Jetzt dieses Loch.'],
   notFit: ['Der passt nicht.', 'Hm. Der Klotz geht nicht hinein.'],
   blockSay: { round: 'Der runde.', three: 'Der mit drei Ecken.', four: 'Der mit vier Ecken.' },
   turnSay: (yes) => (yes ? 'Ja, wenn wir ihn drehen.' : 'Nein, auch gedreht nicht.'),
@@ -54,9 +54,9 @@ export default {
   // ---------- Verstecken (Eulentour a.frei, a.spielen, v.spielen, v.zaehlen, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe)
   floorFree: ['Jetzt ist der Boden frei. Jetzt können wir spielen.', 'Der Boden ist frei. Jetzt wird gespielt!'],
   iHide: ['Wir spielen Verstecken. Ich verstecke mich.', 'Verstecken! Ich verstecke mich.'],
-  lookAway: ['Wir schauen weg und zählen bis drei.', 'Augen zu. Wir zählen bis drei.'],
+  lookAway: ['Wir zählen bis drei. Nicht gucken!', 'Nicht gucken! Wir zählen bis drei.'],
   countThree: ['Eins.', 'Zwei.', 'Drei.'],
-  hearSomething: ['Ich höre etwas.', 'Da hat sich etwas bewegt.'],
+  hearSomething: ['Da wackelt etwas.', 'Da hat sich etwas bewegt.'],
   hidePlace: { curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' },
   hideSay: { curtain: 'Hinter dem Vorhang.', chest: 'In der Kiste.', tent: 'Hinter dem Zelt.', bed: 'Unter dem Hochbett.' },
   iThink: (name, guess) => `Ich glaube, ${name} ist ${{ curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' }[guess]}.`,

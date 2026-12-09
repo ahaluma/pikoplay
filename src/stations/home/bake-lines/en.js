@@ -20,7 +20,7 @@ export default {
   ],
   started: ['Oh, you have started already. Flour, sugar, butter and salt are in the bowl.', 'Look, the bowl is ready. Flour, sugar, butter and salt are in it.'],
   onlyEggs: ['Now we only need the eggs.', 'Only the eggs are still missing.'],
-  hands: ['First we wash our hands.', 'Hands first. Let us wash them.'],
+  hands: ['Our hands are washed. We can start.', 'Hands are clean. Off we go.'],
 
   // ---------- What comes first (Eulentour vs.h3.*)
   stepByStep: ['Baking goes step by step.', 'When we bake, everything comes in order.'],
@@ -86,7 +86,7 @@ export default {
   lyingSay: (n) => (n === 0 ? 'There are none there any more.' : n === 1 ? 'There is still one there.' : `There are still ${NUMBER[n]} there.`),
   allIn: ['All the eggs are in.', 'Now all the eggs are in the bowl.'],
   stir: [
-    [['p', 'May I stir?'], ['a', 'Yes. I will hold the bowl.']],
+    [['p', 'May I stir?'], ['a', 'Yes. Stir it well.']],
     [['p', 'Can I stir?'], ['a', 'Yes. Round and round.']],
   ],
   smooth: ['The batter is nice and smooth.', 'Look how smooth it is now.'],

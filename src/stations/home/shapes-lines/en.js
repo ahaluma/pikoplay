@@ -45,7 +45,7 @@ export default {
     sphere: 'It is round all over.', cube: 'It has corners and edges everywhere.', cylinder: 'It is round at the top and the bottom.',
     cuboid: 'It is long and has corners.', cone: 'It has a circle at the bottom and a point at the top.',
   },
-  backIn: ['And back into the baskets.', 'They go back into their baskets.'],
+  backIn: ['And away with them again.', 'Now we tidy them away again.'],
 
   // ---------- Does it roll?
   onSlope: ['I will put a block on top of the slope.', 'Look, I will put this one on top of the slope.'],
@@ -59,7 +59,7 @@ export default {
   nowRolls: 'Now it rolls!',
 
   // ---------- Can we put one on top?
-  tower: ['We are building a tower.', 'I want to build a tower.'],
+  tower: ['We are building a little tower.', 'I want to build a little tower.'],
   holdUp: ['I still have a little cube. Where shall it go?', 'Where shall I put this cube?'],
   onThis: 'On this one.',
   stackClaim: (k) => `We can put a block on the ${NAME[k]}.`,

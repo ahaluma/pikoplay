@@ -18,7 +18,7 @@ export default {
   ],
   started: ['Oh, du hast ja schon angefangen. Mehl, Zucker, Butter und Salz sind schon in der Schüssel.', 'Schau, die Schüssel ist schon fertig. Mehl, Zucker, Butter und Salz sind drin.'],
   onlyEggs: ['Jetzt fehlen nur noch die Eier.', 'Nur die Eier fehlen noch.'],
-  hands: ['Zuerst waschen wir uns die Hände.', 'Erst die Hände waschen.'],
+  hands: ['Die Hände sind gewaschen. Es kann losgehen.', 'Die Hände sind sauber. Dann los.'],
 
   // ---------- Was zuerst (Eulentour vs.h3.*)
   stepByStep: ['Beim Backen kommt alles der Reihe nach.', 'Backen geht der Reihe nach.'],
@@ -84,7 +84,7 @@ export default {
   lyingSay: (n) => (n === 0 ? 'Da liegt keins mehr.' : n === 1 ? 'Da liegt noch eins.' : `Da liegen noch ${ZAHL[n]}.`),
   allIn: ['Alle Eier sind drin.', 'Jetzt sind alle Eier in der Schüssel.'],
   stir: [
-    [['p', 'Darf ich rühren?'], ['a', 'Ja. Ich halte die Schüssel fest.']],
+    [['p', 'Darf ich rühren?'], ['a', 'Ja. Rühr schön kräftig.']],
     [['p', 'Kann ich rühren?'], ['a', 'Ja. Immer rundherum.']],
   ],
   smooth: ['Der Teig ist schön glatt.', 'Schau, wie glatt er jetzt ist.'],

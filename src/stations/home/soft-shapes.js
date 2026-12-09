@@ -76,8 +76,9 @@ async function putAway(ctx) {
 
 // Takes a block of this kind out of its basket for a while: a new thing, which goes back in with backIn.
 async function takeOut(ctx, id, kind, to, { lying = false, ms = 400 } = {}) {
-  const j = Math.max(0, ctx.v.kinds.indexOf(kind));
-  await ctx.stage.add(id, P.solid(kind, ctx.v.colour[kind] ?? 0, lying), BASKET[j], { size: SIZE.solid, layer: 'things' });
+  // A shape that has no basket today (the cone) is brought in from the side, and goes back there.
+  const j = ctx.v.kinds.indexOf(kind);
+  await ctx.stage.add(id, P.solid(kind, ctx.v.colour[kind] ?? 0, lying), j >= 0 ? BASKET[j] : OFF.left, { size: SIZE.solid, layer: 'things' });
   await ctx.stage.move(id, to, ms);
   ctx.v.out.set(id, kind);
 }
@@ -220,8 +221,8 @@ events['soft-shapes.roll'] = {
     if (v.kinds.includes(CYLINDER)) choices.push({ kind: CYLINDER, lying: true, rolls: true }, { kind: CYLINDER, lying: false, rolls: false });
     if (v.kinds.includes(CUBOID)) choices.push({ kind: CUBOID, rolls: false });
     const c = ctx.pick(choices), who = ctx.friend();
-    await takeOut(ctx, 'roller', c.kind, SLOPE.top, { lying: c.lying });
     await tell(ctx, 'onSlope', who);
+    await takeOut(ctx, 'roller', c.kind, SLOPE.top, { lying: c.lying });
     return { c, who };
   },
   questions: {
@@ -238,6 +239,10 @@ events['soft-shapes.roll'] = {
       await roll();
       await ctx.say(ctx.shower(who), L().rollsAway(name(c.kind)));
       await tell(ctx, 'fetch', who);
+      // Whoever let it go runs after it.
+      await ctx.stage.walk(ctx.character(who), { x: SLOPE.away.x, y: PLAY_STAND[who].y }, 700);
+      await backIn(ctx);
+      await ctx.stage.walk(ctx.character(who), PLAY_STAND[who], 700);
     } else if (c.kind === CYLINDER) {
       // Standing on its round bottom it stays; laid down, it rolls.
       await ctx.say(ctx.shower(who), L().standing);

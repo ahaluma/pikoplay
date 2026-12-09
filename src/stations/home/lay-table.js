@@ -580,8 +580,13 @@ events['lay-table.doorbell'] = {
     const v = ctx.v;
     // As many plates as the child said are put out; otherwise one more.
     const n = result?.mine && typeof result.value === 'number' ? result.value : v.total;
-    const who = await whoFetches(ctx, 'plates', 'getPlates');
-    await platesTo(ctx, n, who);
+    // Somebody fetches plates only when more are needed; with fewer, plates go back; with as many, nothing.
+    if (n > v.plates) await platesTo(ctx, n, await whoFetches(ctx, 'plates', 'getPlates'));
+    else if (n < v.plates) {
+      const back = hostFriend(ctx);
+      await ctx.say(back, L().platesBack(v.plates - n));
+      await platesTo(ctx, n, back);
+    }
     await tell(ctx, 'sitDown', hostFriend(ctx));
     await visitorsSit(ctx);
     if (v.plates !== v.total) {
@@ -724,7 +729,8 @@ export default {
       // The cake quietly: a piece for everyone (Eulentour t.ohneKuchen).
       await cutCake(ctx);
       await dealEach(ctx, v.cake.each);
-      await tell(ctx, 'cakeQuiet');
+      if (v.cake.each === 1) await tell(ctx, 'cakeQuiet');
+      else await sayLine(ctx, L().eachHasSay(v.cake.each));
     }
     // The visitors thank us and go home (Eulentour t.ab.*, z.bisMorgenGast).
     await tell(ctx, 'thanks', v.visitors[0]);
