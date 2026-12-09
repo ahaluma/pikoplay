@@ -7,6 +7,7 @@ import { load, save, update, clearAll, emptyData, backupText, readBackup, backup
 import { cleanName, newChild, addChild, editChild, removeChild, resetLearning, restartToday, addPlayTime, timeLeft, playedToday,
   canAdd, MAX_CHILDREN, today } from '../src/frame/children.js';
 import { gateTask, solves, isOpen, open, close } from '../src/frame/gate.js';
+import { followDevice } from '../src/frame/screen.js';
 import { report, summaryLine, tipFor } from '../src/frame/report.js';
 import { STATIONS, STATION_IDS, loadStation } from '../src/stations/index.js';
 import { platformOf } from '../src/frame/install.js';
@@ -150,4 +151,14 @@ test('the manifest opens the game full screen and does not fix the orientation f
   assert.equal(m.orientation, undefined);
   assert.equal(m.start_url, './play.html');
   for (const i of m.icons) assert.ok(existsSync(i.src), i.src);
+});
+
+test('the website pages ask for any orientation, and unlock where the lock is refused', async () => {
+  const calls = [];
+  await followDevice({ lock: async (o) => { calls.push(`lock ${o}`); }, unlock: () => calls.push('unlock') });
+  assert.deepEqual(calls, ['lock any']);
+  calls.length = 0;
+  await followDevice({ lock: async () => { throw new Error('not full screen'); }, unlock: () => calls.push('unlock') });
+  assert.deepEqual(calls, ['unlock']);
+  await followDevice(undefined);
 });

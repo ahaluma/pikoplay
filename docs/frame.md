@@ -37,7 +37,7 @@ The game is landscape only; there is no portrait layout. The website pages (land
 - **Installed app:** the manifest asks for `display: fullscreen` but sets no `orientation`, because a manifest orientation would hold for every page of the app, the parents' area and landing page included. The game turns to landscape by itself, as in the browser.
 - **In the browser:** the first tap on a child's card calls `requestFullscreen` and `screen.orientation.lock('landscape')` (`src/frame/screen.js`). Android Chrome allows both. iPhone and iPad allow neither; there the game fills the window.
 - **Held upright anyway:** `css/stage.css` turns `#app` by 90 degrees in portrait, so the scene is still landscape.
-- **Back on a website page:** the landing page, parents' area and install page drop a landscape lock that may still be in place (`followDevice()` in `src/frame/screen.js`). Their layout is one column on a narrow screen.
+- **Back on a website page:** the landing page, parents' area and install page ask for `screen.orientation.lock('any')` and unlock where that is refused (`followDevice()` in `src/frame/screen.js`). Unlocking alone is not enough on Android: an app installed while the manifest still said landscape falls back to landscape until Chrome renews the installed app. Their layout is one column on a narrow screen.
 
 ## Stations
 

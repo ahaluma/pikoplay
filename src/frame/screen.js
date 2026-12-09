@@ -27,9 +27,16 @@ export async function enterFullscreen(el = document.documentElement) {
 }
 
 // The website pages (landing page, parents' area, install page) follow the device: upright when it is held
-// upright. In case a landscape lock from the game is still in place, they drop it when they open.
-export function followDevice() {
-  try { globalThis.screen?.orientation?.unlock?.(); } catch { /* nothing locked */ }
+// upright. Unlocking alone is not enough on Android: an installed app falls back to the orientation it was
+// installed with, and an app installed before the manifest dropped "landscape" keeps that until Chrome
+// renews it. So the page asks for "any" orientation, which wins over that default. The lock only works full
+// screen (the installed app); in a browser tab it is refused and the page unlocks instead.
+export async function followDevice(orientation = globalThis.screen?.orientation) {
+  try {
+    await orientation.lock('any');
+  } catch {
+    try { orientation?.unlock?.(); } catch { /* nothing locked */ }
+  }
 }
 
 export async function leaveFullscreen() {
