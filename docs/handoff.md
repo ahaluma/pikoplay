@@ -26,6 +26,9 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   longer board tried first, the guest's row and board claims tried out, and the guest stepping in the footprints
   with the child's number of steps; the footprints counted together when it does not fit ("Four footprints, four
   steps.").
+- **On the meadow with Piko as teacher** (step 5, second part): an apple on the fence, one piece for each animal;
+  every number the child says goes on the fence, the animals eat, and the result is said after every answer
+  (counting, flying past, one or several coming and going). Hiding, what changed and bringing animals out next.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.

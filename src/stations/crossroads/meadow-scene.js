@@ -23,7 +23,7 @@ export const WAITING = (kind, i = 0) => (kind === 'blackbirds' ? { x: 1020 + i *
 // The places a script points at or the child moves things to (invisible things on the stage).
 export const MARKS = { door: area('door'), tree: area('tree'), meadow: area('meadow'), waiting: area('waiting') };
 // Where the apple or the blueberries somebody brought lies: on the top rail of the fence, nearest the friends.
-export const ON_FENCE = at('rail:0');
+export const ON_FENCE = { x: 5.3 * 60, y: at('rail:0').y };
 // Where the friends stand when they go over to the signpost at the left end of the path, in front of it.
 export const BY_SIGNPOST = { piko: at('post:piko'), player: at('post:player'), guest: at('post:guest') };
 
@@ -32,3 +32,17 @@ export const PICTURES = {
   gift: (kind) => thingPicture(kind === 'blackbirds' ? 'berries' : 'whole-apple'),
 };
 export const SIZE = { animal: (kind) => ANIMAL_SIZE[kind], gift: (kind) => THING_SIZE[kind === 'blackbirds' ? 'berries' : 'whole-apple'] };
+
+// ---------- Feeding at the fence (plans/crossroads-teacher-report.md, B)
+//
+// Every animal gets one piece of the apple (one berry on a blackbird day): the pieces lie on the top rail of the
+// fence, side by side, and the animals come up to the fence, each in front of a piece. Cows are big, so their
+// places are further apart.
+const RAIL_Y = place('rail:0', L).y;
+const GAP = { sheep: 1.35, cows: 1.85, blackbirds: 1.2 };
+const FIRST = 6.4;
+export const FEED_PLACES = (kind) => Math.floor((18.6 - FIRST) / (GAP[kind] ?? 1.35)) + 1;
+export const ON_RAIL = (kind, i) => ({ x: (FIRST + i * (GAP[kind] ?? 1.35)) * 60, y: RAIL_Y + 2 });
+export const AT_FENCE = (kind, i) => ({ x: (FIRST + i * (GAP[kind] ?? 1.35)) * 60, y: RAIL_Y + (kind === 'blackbirds' ? 44 : 58) });
+export const FOOD = (kind) => thingPicture(kind === 'blackbirds' ? 'blueberry' : 'apple');
+export const FOOD_SIZE = [16, 16];

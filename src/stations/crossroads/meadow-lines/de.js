@@ -14,6 +14,9 @@ const MANY = { sheep: 'Schafe', cows: 'Kühe', blackbirds: 'Amseln' };
 const PLACE = { sheep: 'hinter dem Stall', cows: 'hinter dem Stall', blackbirds: 'im Baum' };
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
+// One piece of the apple, or one berry on a blackbird day.
+const food = (n, kind) => (kind === 'blackbirds' ? (n === 1 ? 'eine Beere' : `${w(n)} Beeren`) : (n === 1 ? 'ein Stück' : `${w(n)} Stücke`));
+
 export default {
   words: { things: 'Tiere', singular: { Schafe: 'ein Schaf', Kühe: 'eine Kuh', Amseln: 'eine Amsel' }, figure: { nom: 'die Tiere', acc: 'die Tiere', dat: 'den Tieren' }, place: 'auf der Wiese' },
   things: MANY,
@@ -30,7 +33,7 @@ export default {
   before: (m, kind) => (m === 1 ? `Vorhin war es ${EINS[kind]}.` : `Vorhin waren es ${w(m)}.`),
   claimNow: (n, kind) => (n === 1 ? `Ich glaube, jetzt ist es nur noch ${EINS[kind]}.` : `Ich glaube, jetzt sind es ${w(n)}.`),
   claimLeft: (n, kind) => (n === 1 ? `Ich glaube, ${EINS[kind]} ist übrig.` : `Ich glaube, ${w(n)} sind übrig.`),
-  rightSay: (yes) => (yes ? 'Ja, das stimmt.' : 'Nein, das stimmt nicht.'),
+  rightSay: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
   skipped: ['Da habe ich eins ausgelassen.', 'Ich habe eins übersprungen.'],
   tooMany: (k, kind) => (kind === 'blackbirds'
     ? (k === 1 ? 'Eine fliegt wieder weg.' : `${W(k)} fliegen wieder weg.`)
@@ -66,11 +69,6 @@ export default {
     sheep: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, leg ihn auf den Zaun.']], [['p', 'Mögen Schafe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
     cows: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, leg ihn auf den Zaun.']], [['p', 'Mögen Kühe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
     blackbirds: [[['p', 'Mögen Amseln meine Heidelbeeren?'], ['a', 'Und wie! Amseln naschen gern Beeren.']], [['p', 'Kommen die Amseln zu meinen Beeren?'], ['a', 'Bestimmt. Beeren mögen sie sehr.']]],
-  },
-  whyCount: {
-    sheep: { little: ['Hallo, Schafe!', 'Sind alle da?'], middle: ['Ich sage jedem Schaf Guten Morgen.', 'Sind alle Schafe aus dem Stall?'], big: ['Ich möchte jedem einzelnen Schaf Guten Morgen sagen.', 'Mal sehen, ob alle Schafe aus dem Stall sind.'] },
-    cows: { little: ['Hallo, Kühe!', 'Sind alle da?'], middle: ['Ich sage jeder Kuh Guten Morgen.', 'Sind alle Kühe aus dem Stall?'], big: ['Ich möchte jeder einzelnen Kuh Guten Morgen sagen.', 'Mal sehen, ob alle Kühe aus dem Stall sind.'] },
-    blackbirds: { little: ['Hallo, Amseln!', 'So viele Vögel.'], middle: ['Mal sehen, wie viele zu den Beeren gekommen sind.', 'Ich will wissen, wie viele Amseln da sind.'], big: ['Mal sehen, wie viele Amseln zu den Heidelbeeren kommen.', 'So viele Amseln auf einmal! Wie viele es wohl sind?'] },
   },
   lookUp: { little: ['{Schau|Schaut} hoch!', 'Vögel!'], middle: ['{Schau|Schaut} schnell nach oben!', 'Da fliegt was vorbei.'], big: ['{Schau|Schaut} schnell nach oben! Da fliegt was Schwarzes vorbei.', '{Hör|Hört} mal, Flügel. Da fliegt was vorbei.'] },
   inTheTree: ['Weg sind sie! In den Baum.', 'Die verstecken sich im Laub.'],
@@ -135,4 +133,30 @@ export default {
     cows: [[['a', 'Tschüss, Kühe!'], ['p', 'Kommen wir morgen wieder?'], ['b?', 'Klar.']], [['a', 'Jetzt gehen wir los.'], ['b?', 'Tschüss, Kühe!']]],
     blackbirds: [[['a', 'Tschüss, Amseln!'], ['p', 'Kommen wir morgen wieder?'], ['b?', 'Klar.']], [['a', 'Jetzt gehen wir los.'], ['b?', 'Tschüss, Amseln!']]],
   },
+  // ---------- Füttern am Zaun (plans/crossroads-teacher-report.md, B): für jedes Tier ein Stück, eine Beere.
+  cutRule: {
+    sheep: ['Ich teile den Apfel in Stücke. Für jedes Schaf eins.', 'Jedes Schaf bekommt ein Stück Apfel.'],
+    cows: ['Ich teile den Apfel in Stücke. Für jede Kuh eins.', 'Jede Kuh bekommt ein Stück Apfel.'],
+    blackbirds: ['Ich lege die Beeren hin. Für jede Amsel eine.', 'Jede Amsel bekommt eine Beere.'],
+  },
+  berryEach: ['Jede bekommt eine Beere vom Strauch.', 'Ich pflücke für jede eine Beere.'],
+  newOnesToo: { sheep: 'Die Neuen wollen auch ein Stück.', cows: 'Die Neuen wollen auch ein Stück.', blackbirds: 'Die Neuen wollen auch eine Beere.' },
+  stayersGet: { sheep: 'Die, die bleiben, bekommen ein Stück.', cows: 'Die, die bleiben, bekommen ein Stück.', blackbirds: 'Die, die bleiben, bekommen eine Beere.' },
+  putOut: (n, kind) => `Dann lege ich ${food(n, kind)} hin.`,
+  soFood: (n, kind) => `Also ${food(n, kind)}.`,
+  comeEat: {
+    sheep: ['Kommt, Schafe, es gibt Apfel!', 'Hier, Schafe, für euch!'],
+    cows: ['Kommt, Kühe, es gibt Apfel!', 'Hier, Kühe, für euch!'],
+    blackbirds: ['Hier, Amseln, für euch!', 'Kommt, es gibt Beeren!'],
+  },
+  noticeWaiting: (k, kind) => (k === 1
+    ? { sheep: 'Das Schaf da hat noch nichts!', cows: 'Die Kuh da hat noch nichts!', blackbirds: 'Die Amsel da hat noch keine Beere!' }[kind]
+    : `${W(k)} ${MANY[kind]} haben noch ${kind === 'blackbirds' ? 'keine Beere' : 'nichts'}!`),
+  noticeLeft: (k, kind) => (k === 1 ? `Da liegt ja noch ${food(1, kind)} auf dem Zaun.` : `Da liegen ja noch ${food(k, kind)} auf dem Zaun.`),
+  keepIt: (k) => (k === 1 ? 'Das hebe ich für später auf.' : 'Die hebe ich für später auf.'),
+  more: (k, kind) => `Ich lege noch ${food(k, kind)} hin.`,
+  mistake: { miscounted: ['Ach, da habe ich mich verzählt.', 'Oh, falsch gezählt.'], skipped: ['Ach, da habe ich eins ausgelassen.', 'Oh, eins habe ich übersprungen.'], twice: ['Ach, eins habe ich doppelt gezählt.', 'Oh, eins habe ich zweimal gezählt.'] },
+  result: (n, kind) => (n === 1
+    ? { sheep: 'Ein Schaf, ein Stück.', cows: 'Eine Kuh, ein Stück.', blackbirds: 'Eine Amsel, eine Beere.' }[kind]
+    : `${W(n)} ${MANY[kind]}, ${food(n, kind)}. Für ${kind === 'sheep' ? 'jedes' : 'jede'} ${kind === 'blackbirds' ? 'eine' : 'eins'}.`),
 };
