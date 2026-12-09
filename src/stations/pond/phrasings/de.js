@@ -30,6 +30,13 @@ export default {
     school: ['{who} hat das Brot hingelegt und sagt: Genau {n} {things}. Stimmt das?', '{who} behauptet, für {figure.acc} liegen genau {n} {things} bereit. Stimmt das?'],
   },
   // One piece for each duck: how many pieces do we need? The number that is said goes on the board.
+  // Eine Ente landet vor dem Füttern: ein Stück mehr wird gebraucht.
+  'N9-more:apply': {
+    little: ['Eine Ente mehr. Wie viele Brotstücke jetzt?', 'Noch eine Ente mehr. Wie viele Stücke?'],
+    middle: ['Jetzt ist eine Ente mehr da. Wie viele Brotstücke brauchen wir?', 'Eine Ente mehr will Brot. Wie viele Stücke brauchen wir jetzt?'],
+    big: ['Da ist eine Ente mehr gelandet. Wie viele Brotstücke brauchen wir jetzt?', 'Jetzt ist eine Ente mehr auf dem Teich. Wie viele Stücke brauchen wir?'],
+    school: ['Jetzt ist eine Ente mehr da als vorher. Wie viele Brotstücke brauchen wir jetzt?', 'Eine Ente mehr ist auf dem Teich gelandet. Wie viele Brotstücke brauchen wir jetzt?'],
+  },
   'N8-same:apply': {
     little: ['Jede Ente bekommt ein Stück. Wie viele Stücke?', 'Ein Stück für jede Ente. Wie viele?'],
     middle: ['Jede Ente soll genau ein Stück bekommen. Wie viele brauchen wir?', 'Für jede Ente ein Brotstück. Wie viele Stücke sind das?'],

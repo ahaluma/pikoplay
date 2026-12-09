@@ -28,6 +28,13 @@ export default {
     school: ['{who} put the bread out and says: exactly {n} {things}. Is that right?', '{who} claims there are exactly {n} {things} for {figure}. Is that right?'],
   },
   // One piece for each duck: how many pieces do we need? The number that is said goes on the board.
+  // A duck lands before the feeding: one more piece is needed.
+  'N9-more:apply': {
+    little: ['One more duck. How many pieces now?', 'One more duck came. How many pieces?'],
+    middle: ['One more duck is here. How many pieces do we need now?', 'Now there is one more duck. How many pieces do we need?'],
+    big: ['One more duck has landed. How many pieces of bread do we need now?', 'There is one more duck on the pond. How many pieces do we need?'],
+    school: ['One more duck has landed on the pond. How many pieces of bread do we need now?', 'Now there is one more duck than before. How many pieces do we need?'],
+  },
   'N8-same:apply': {
     little: ['One piece for each duck. How many pieces?', 'Every duck gets a piece. How many pieces?'],
     middle: ['Each duck gets exactly one piece. How many pieces do we need?', 'One piece for every duck. How many pieces is that?'],

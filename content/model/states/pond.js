@@ -7,7 +7,7 @@ export default [
   sequence({
     activity: 'feed-ducks',
     start: ({ ducks, bread }) => ({ ducks, bread, fed: false }),
-    samples: [{ ducks: 3, bread: 3 }, { ducks: 4, bread: 3 }, { ducks: 5, bread: 4 }, { ducks: 8, bread: 8 }, { ducks: 9, bread: 6 }],
+    samples: [{ ducks: 2, bread: 2 }, { ducks: 3, bread: 3 }, { ducks: 4, bread: 3 }, { ducks: 5, bread: 4 }, { ducks: 8, bread: 8 }, { ducks: 9, bread: 6 }],
     numberOf: (w) => w.ducks,
     // Two worlds are the same situation when the number range and "fed or not" are the same.
     situation: (w) => `up to ${rangeOf(w.ducks)}${w.fed ? ', fed' : ''}`,
