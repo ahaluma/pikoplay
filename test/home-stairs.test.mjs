@@ -63,7 +63,7 @@ test('the own wording follows the rules, and every line is there in every langua
 
 test('the staircase stands left of the loft bed, and its top step reaches the bed', () => {
   const b = homeBackdrop('loft');
-  for (const p of ['lie:0', 'lie:4', 'sit:piko', 'sit:player', 'sit:guest', 'under:bed', 'by:bed', 'room:piko']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['lie:0', 'lie:4', 'sit:piko', 'sit:player', 'sit:guest', 'under:bed', 'by:bed', 'loft:piko', 'loft:guest']) assert.ok(b.place(p, b.layout), p);
   for (const p of ['lie:5', 'sit:visitor0']) assert.equal(b.place(p, b.layout), null, p);
   // Smaller friends here, so they stay in the picture up in the bed.
   assert.ok(b.layout.scale < homeBackdrop('bedroom').layout.scale);
@@ -72,6 +72,8 @@ test('the staircase stands left of the loft bed, and its top step reaches the be
   assert.ok(front.length < homeBackdrop('bedroom').paint(b.layout).front.length, 'no long curtain in front of the steps');
   for (const n of [3, 4, 5]) {
     const g = stairsFor(n);
+    // The friends wait left of the lowest step, not on the steps.
+    assert.ok(b.place('loft:guest', b.layout).x < g.foot.x, `${n} steps: the friends stand clear of the steps`);
     // Each step is one block higher than the one before, the top one reaches the bed, the bottom one the floor.
     for (let i = 1; i < n; i++) assert.ok(g.on(i, i + 1).y < g.on(i - 1, i).y && g.tower(i, 1).x > g.tower(i - 1, 1).x);
     assert.equal(Math.round(g.on(n - 1, n).y), Math.round(g.bed.y));

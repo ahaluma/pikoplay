@@ -14,7 +14,7 @@ import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../
 import { goOut, asks } from './go-out.js';
 import { LINES } from './stairs-lines.js';
 import PHRASINGS from './stairs-phrasings.js';
-import { OFF, ROOM_STAND, LIE, SIT, UNDER_BED, BY_BED, stairsFor, STAIR_PICTURES as P, STAIR_SIZE as SIZE } from './scene.js';
+import { OFF, LOFT_STAND as ROOM_STAND, LIE, SIT, UNDER_BED, BY_BED, stairsFor, STAIR_PICTURES as P, STAIR_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
 const TALK = table('talk');

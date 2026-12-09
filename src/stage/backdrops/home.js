@@ -86,11 +86,12 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'seek:chest'  where somebody looking there stands
 //
 // At the staircase (the old bedroom; the steps themselves: STAIRS, src/stations/home/scene.js):
+//   'loft:piko'          standing in the room, left of the steps
 //   'lie:0' to 'lie:4'   a fallen step lying on the floor     'sit:piko'   sitting up in the loft bed
 //   'under:bed'          under the loft bed, where blocks roll
 export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right',
   'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door',
-  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'lie', 'sit', 'under'];
+  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'loft', 'lie', 'sit', 'under'];
 export function place(name, L) {
   const parts = String(name).split(':');
   const [a, b, c] = parts, i = Number(b), j = Number(c);
@@ -114,6 +115,7 @@ export function place(name, L) {
   }
   if (a === 'lie') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < LIE.length ? field(LIE[i][0], LIE[i][1], 1.2, 0.5) : null;
   if (a === 'sit') return parts.length === 2 && SIT[b] !== undefined ? field(SIT[b], LOFT.frame, 0.5, 0.4) : null;
+  if (a === 'loft') return parts.length === 2 && LOFT_WAIT[b] !== undefined ? field(LOFT_WAIT[b], GROUND, 0.6, 0.4) : null;
   if (a === 'room') return parts.length === 2 && ROOM_WAIT[b] !== undefined ? field(ROOM_WAIT[b], ROOM_FLOOR, 0.6, 0.4) : null;
   const spot0 = BEDROOM_SPOTS[name] ?? STAIRS_SPOTS[name];
   if (spot0) return field(spot0.x, spot0.y);
@@ -198,6 +200,8 @@ export const LOFT = { from: LOFT_FROM, to: 19.8, top: 1.75, frame: 2.2, hang: 15
 // At the staircase: where the fallen steps lie on the floor, in front, and where the friends sit up in the bed.
 const LIE = [[3.4, 5.9], [7.0, 5.9], [10.6, 6.0], [5.2, 6.95], [8.8, 6.95]];
 const SIT = { piko: 16.8, player: 17.9, guest: 19.0 };
+// Where the friends stand at the staircase, left of the steps.
+const LOFT_WAIT = { piko: 4.0, player: 5.6, guest: 7.2 };
 // The steps stand on the floor left of the loft bed and reach up to the bed frame (src/stations/home/scene.js).
 export const STAIRS = { right: LOFT_FROM, floor: 4.75, top: 2.2, span: 4.1 };
 const STAIRS_SPOTS = { 'under:bed': { x: 16.4, y: 4.5 }, 'by:bed': { x: 14.6, y: GROUND } };

@@ -105,6 +105,8 @@ export const ROOM_SIZE = {
 // ---------- The staircase to the loft bed
 
 // Where the fallen steps lie, where the friends sit up in the bed, where the blocks roll to.
+// Where the friends stand at the staircase.
+export const LOFT_STAND = { piko: at('loft:piko'), player: at('loft:player'), guest: at('loft:guest') };
 export const LIE = Array.from({ length: 5 }, (_, i) => at(`lie:${i}`));
 export const SIT = { piko: at('sit:piko'), player: at('sit:player'), guest: at('sit:guest') };
 export const UNDER_BED = at('under:bed');
