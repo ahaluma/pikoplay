@@ -19,8 +19,8 @@ export default {
     [['a', 'The ice cream van is here!'], ['b?', 'It is so hot today.'], ['p', 'Can we have an ice cream?'], ['a', 'Yes. Then let us get one.']],
     [['a', '{Look|Look}, there is the ice cream van.'], ['b?', 'I would like an ice cream.'], ['p', 'Shall we go there?'], ['a', 'Yes. Let us go and join the queue.']],
   ],
-  longQueue: ['The queue is very long. We will go to the back.', 'Lots of children want ice cream. We go to the back.'],
-  moreBehind: ['{Look|Look}, more are coming behind us.', 'Now there are some behind us too.'],
+  longQueue: ['We are not the first. We will go to the back.', 'Others want ice cream too. We go to the back.'],
+  moreBehind: ['{Look|Look}, the queue goes on behind us.', 'Now we are not the last ones any more.'],
 
   // ---------- In the queue (Eulentour e.letzter, e.hintenSteht, e.vorUns, e.vorUnsSind)
   waitInQueue: ['Waiting is not so easy.', 'It will be our turn soon.'],
@@ -65,7 +65,7 @@ export default {
   // ---------- The scoops (Eulentour e.habe, e.jederHat, e.jederEine)
   scoopsLeft: (n) => `I still have ${NUMBER[n]} scoops left.`,
   thisHasMore: 'This one has more. I will pass one over.',
-  everyoneHas: (n) => (n === 1 ? 'Now everybody has one.' : `Now everybody has ${NUMBER[n]}.`),
+  eachGot: (k, n) => `${cap(NUMBER[k])} of these for each. With the first scoop, everybody has ${NUMBER[n]} now.`,
   enjoy: ['Enjoy your ice cream.', 'Enjoy!'],
 
   // ---------- On the bench (Eulentour e.hastMehr, e.eineMehr, e.nMehr)

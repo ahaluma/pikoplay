@@ -76,7 +76,8 @@ async function rideTogether(ctx) {
   if (v.rode) return;
   await sitDown(ctx);
   v.rode = true;
-  await partnerSay(ctx, ctx.pick(L().notLikeThis));
+  // The partner sits on the left: down there when heavier, up in the air when lighter.
+  await partnerSay(ctx, ctx.random() < 0.5 ? L().notLikeThis : L().stuck(v.heavy === 0));
   await ctx.say('piko', ctx.pick(L().iJoin));
   const light = 1 - v.heavy;
   await ctx.stage.walk('piko', RIDE(light, 'up', true), 900);
@@ -464,7 +465,7 @@ export default {
       await stage.walk(partner(ctx).c, OFF.right, 1500);
     }
     // Sand in the shoes; the cakes stay (Eulentour w.weiter.*).
-    await talk(ctx, v.cakes ? 'moveOnCakes' : 'moveOn');
+    await talk(ctx, v.cakes ? 'moveOnCakes' : v.inSand ? 'moveOnSand' : 'moveOn');
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
   },
   events,

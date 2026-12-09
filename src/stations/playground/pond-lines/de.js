@@ -52,7 +52,8 @@ export default {
   underIs: (n) => `Unter dem Blatt ist die ${NAME[n]}.`,
 
   // ---------- Größer (Eulentour f.vorne, f.istGroesser, f.istKleiner)
-  fliesAhead: ['Vorne summen Fliegen. {baby} will nach vorne.', 'Weiter vorne sind Fliegen. Da will {baby} hin.'],
+  fliesAhead: ['Vorne summt eine Fliege. {baby} will nach vorne.', 'Weiter vorne ist eine Fliege. Da will {baby} hin.'],
+  noFlyHere: ['Hier ist keine Fliege.', 'Hier hinten ist keine Fliege.'],
   isBigger: (a, b) => `Die ${NAME[a]} ist größer als die ${NAME[b]}.`,
   isSmaller: (a, b) => `Die ${NAME[a]} ist kleiner als die ${NAME[b]}.`,
 

@@ -2,6 +2,13 @@
 // which speaks of ducks and a row of swimmers): the line on the steps of blocks up to the slide, the children
 // waiting in it.
 export default {
+  // Somebody says which place they have in the line; nobody counts it aloud before.
+  'N11:check': {
+    little: ['{who} says the place. Is that right?', '{who} names the place. Is that right?'],
+    middle: ['{who} says which place that is. Is that right?', '{who} says the place in the line. Is that right?'],
+    big: ['{who} says the place in the line. Is that right?', '{who} is sure about the place in the line. Is that right?'],
+    school: ['{who} names a place in the line. Is that place right?', '{who} claims to know the place in the line. Is that right?'],
+  },
   'N11:recognize': {
     little: ['Who is first in line?', 'Who is first?'],
     middle: ['Who is first in the line?', 'Look at the top of the steps. Who is first?'],

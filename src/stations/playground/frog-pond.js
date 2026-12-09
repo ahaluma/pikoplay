@@ -37,8 +37,9 @@ const home = (ctx) => ctx.v.home;
 // ---------- Pip hops
 
 // Pip hops pad by pad to the pad `to`. say: 'numbers' (somebody names the number of each pad), 'hops'
-// (somebody counts the hops; after "Let's check." the child counts by hand), or null (quietly).
-async function hop(ctx, to, say = null, who = ctx.friend()) {
+// (somebody counts the hops; after "Let's check." the child counts by hand), or null (quietly). counted: the
+// hops made before, when the counting goes on instead of starting at one again.
+async function hop(ctx, to, say = null, who = ctx.friend(), counted = 0) {
   const v = ctx.v, step = to > v.pip ? 1 : -1, pads = [];
   for (let i = v.pip + step; step > 0 ? i <= to : i >= to; i += step) pads.push(i);
   if (!pads.length) return;
@@ -47,14 +48,14 @@ async function hop(ctx, to, say = null, who = ctx.friend()) {
     // The child taps for each hop; the friend says the number. After a while without a tap the friend goes on.
     let done = 0;
     if (!ctx.countAlongSaid) { ctx.countAlongSaid = true; await ctx.say(who, talkLines().countAlong); }
-    await ctx.stage.answer({ kind: 'countAlong', ids: pads.map(padId), wait: HAND_WAIT_MS, onCount: async (n) => { if (n > done) { done = n; await one(pads[n - 1]); await ctx.stage.say(ctx.character(who), L().numberSay(n)); } } });
-    for (let n = done + 1; n <= pads.length; n++) { await one(pads[n - 1]); await ctx.say(who, L().numberSay(n)); }
+    await ctx.stage.answer({ kind: 'countAlong', ids: pads.map(padId), wait: HAND_WAIT_MS, onCount: async (n) => { if (n > done) { done = n; await one(pads[n - 1]); await ctx.stage.say(ctx.character(who), L().numberSay(counted + n)); } } });
+    for (let n = done + 1; n <= pads.length; n++) { await one(pads[n - 1]); await ctx.say(who, L().numberSay(counted + n)); }
     return;
   }
   for (const [n, i] of pads.entries()) {
     await one(i);
     if (say === 'numbers') await ctx.say(who, L().numberSay(i));
-    else if (say === 'hops') await ctx.say(who, L().numberSay(n + 1));
+    else if (say === 'hops') await ctx.say(who, L().numberSay(counted + n + 1));
   }
 }
 
@@ -267,6 +268,8 @@ events['frog-pond.leaf'] = {
 events['frog-pond.bigger'] = {
   async show(ctx) {
     await bringInto(ctx, 'bigger');
+    // The fly buzzes above the pads in front of Pip, so everybody sees where "ahead" is.
+    await flyTo(ctx, Math.min(home(ctx) - 1, ctx.v.pip + 2), { high: true });
     await tell(ctx, 'fliesAhead');
     ctx.stage.point?.(padId(ctx.v.pip));
     return { p: ctx.v.pip, vars: { n: ctx.v.pip, things: L().things.pads } };
@@ -284,12 +287,14 @@ events['frog-pond.bigger'] = {
   async reveal(ctx, result) {
     const { p } = ctx.facts;
     const tapped = result?.value ? padOf(result.value) : p + 1;
-    // A fly lands where the child tapped, and Pip hops there and snaps it.
-    await flyTo(ctx, tapped);
+    // Pip hops where the child tapped. Ahead of him the fly lands there and he snaps it; behind him there is
+    // no fly: it is still buzzing ahead.
+    if (tapped > p) await flyTo(ctx, tapped);
     await hop(ctx, tapped, 'numbers');
-    await snap(ctx);
-    if (tapped <= p) {
+    if (tapped > p) await snap(ctx);
+    else {
       const who = ctx.shower();
+      await tell(ctx, 'noFlyHere', who);
       await ctx.say(who, L().isSmaller(tapped, p));
       await ctx.say(who, L().isBigger(p + 1, p));
       await flyTo(ctx, p + 1);
@@ -354,8 +359,9 @@ events['frog-pond.fly'] = {
     const who = ctx.shower();
     await hop(ctx, Math.min(home(ctx) - 1, p + said), 'hops', who);
     if (v.pip < q) {
+      // The counting goes on where it stopped, so the last number is the number of hops.
       await ctx.say(who, L().notThereYet);
-      await hop(ctx, q, 'hops', who);
+      await hop(ctx, q, 'hops', who, v.pip - p);
     } else if (v.pip > q) {
       await ctx.say(who, L().tooFar);
       await hop(ctx, q, null, who);

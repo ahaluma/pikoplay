@@ -47,8 +47,10 @@ export default {
 
   // ---------- Welche kommen, welche gehen (Eulentour r.kommen*, r.gehen*, r.jetzt, r.noch)
   moreCome: ['{Schau|Schaut}, da kommen noch Kinder.', 'Da kommen noch mehr Kinder.'],
+  moreComeOne: ['{Schau|Schaut}, da kommt noch ein Kind.', 'Da kommt noch ein Kind dazu.'],
   nowWaiting: (n) => `Jetzt warten ${ZAHL[n]}.`,
   calledHome: ['Da ruft jemand. Ein paar müssen nach Hause.', 'Für ein paar ist jetzt Schluss. Sie gehen nach Hause.'],
+  calledHomeOne: ['Da ruft jemand. Ein Kind muss nach Hause.', 'Für ein Kind ist jetzt Schluss. Es geht nach Hause.'],
   bye: ['Tschüss!', 'Bis morgen!'],
   stillWaiting: (n) => (n === 1 ? 'Jetzt wartet nur noch einer.' : `Jetzt warten noch ${ZAHL[n]}.`),
 
@@ -81,6 +83,6 @@ export default {
   myTurn: 'Jetzt bin ich dran.',
   moveOn: [
     [['a', 'Das war schnell.'], ['b?', 'Noch einmal!'], ['p', 'Kommen wir morgen wieder?'], ['a', 'Ja. {Komm|Kommt}, wir gehen zurück zur Brücke.']],
-    [['a', 'Jetzt sind die anderen dran.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. Zurück über die Brücke.']],
+    [['a', 'Jetzt war jeder einmal dran.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. Zurück über die Brücke.']],
   ],
 };
