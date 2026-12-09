@@ -26,7 +26,7 @@ export default [
       id: 'crossroads', name: 'Bench and signpost',
       knobs: [
         range([3, 5, 10]),
-        guests(0, 1),
+        guests(1, 1),
         // The meadow (docs/station-plans.md): how many animals are on it, and which kind today. Cows stay at
         // five or fewer (content/model/states/crossroads.js).
         { id: 'animals', what: 'animals on the meadow', from: 2, to: 8, learning: true },
@@ -43,7 +43,7 @@ export default [
       id: 'pond', name: 'Pond with two bays and reeds',
       knobs: [
         range([3, 5, 10, 20]),
-        guests(0, 1),
+        guests(1, 1),
         { id: 'ducks', what: 'ducks on the pond', from: 3, to: 20, learning: true, memory: true },
         { id: 'bread', what: 'pieces of bread', from: 1, to: 10, learning: true },
         // Over the ditch: how many steps the first one needs over the board (three, then four or five).
@@ -63,7 +63,7 @@ export default [
       id: 'picnic', name: 'Meadow with blanket, plates and tray',
       knobs: [
         range([3, 5, 10, 20]),
-        guests(0, 1),
+        guests(1, 1),
         // How many pieces are on the tray at first. Everybody gets at most three when sharing; what is more
         // goes back into the box (the state model). So a full tray (10 to 20) only comes for counting to
         // twenty and estimating.
@@ -82,7 +82,7 @@ export default [
       id: 'brook', name: 'Brook with a broken bridge',
       knobs: [
         range([3, 5]),
-        guests(0, 1),
+        guests(1, 1),
         // How many boards the hole in the floor is wide: two or three, then up to five.
         { id: 'hole', what: 'boards missing in the floor', from: 2, to: 5, learning: true },
       ],
@@ -100,7 +100,7 @@ export default [
       knobs: [
         // Up to 10 only at the frog pond, where the lily pads go from 0 to 10.
         range([3, 5, 10]),
-        guests(0, 1),
+        guests(1, 1),
         // How many children of the playground already wait at the slide: two or three, up to four.
         { id: 'waiting', what: 'children waiting at the slide', from: 2, to: 4, learning: true },
         // How many children of the playground queue in front of us at the ice-cream van: one, then up to three.
@@ -120,7 +120,7 @@ export default [
       id: 'home', name: 'The house of the player\'s character: the kitchen with its table',
       knobs: [
         range([3, 5, 10]),
-        guests(0, 1),
+        guests(1, 1),
         // How many eggs the recipe needs: two or three, four or five, up to eight (docs/station-plans.md).
         { id: 'eggs', what: 'eggs the recipe needs', from: 2, to: 8, learning: true },
         // How many sit at the table in the end, after the doorbell (at least one more than we are at home).

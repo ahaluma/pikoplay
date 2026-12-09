@@ -7,7 +7,7 @@ import { plan } from '../src/core/controller.js';
 import { setLanguage } from '../src/core/languages.js';
 import { atSignpost, tiredAtSignpost } from '../src/stations/crossroads/signpost.js';
 import { LINES } from '../src/stations/crossroads/signpost-lines.js';
-import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, NO_GUEST, isTired, MIN_PLACES, invites, INVITE_AGAIN } from '../src/frame/day.js';
+import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, MIN_PLACES, invites, INVITE_AGAIN } from '../src/frame/day.js';
 import { STATION_IDS, DAY_START } from '../src/stations/index.js';
 import { SIGNS } from '../src/stage/backdrops/crossroads.js';
 import { chooseGuest } from '../src/stations/pond/index.js';
@@ -126,16 +126,16 @@ test('no tap: the ask comes again, then Piko rests until a tap wakes her', async
   assert.ok(texts.some((t) => LINES.en.awake.includes(t)));
 });
 
-test('the outing: a guest for the whole day on most days, the child chooses first, turns alternate', () => {
+test('the outing: a guest for the whole day, every day, the child chooses first, turns alternate', () => {
   const random = seeded(7);
-  let without = 0;
   for (let i = 0; i < 400; i++) {
     const o = outingFor({}, `2027-01-${i}`, { player: 'fox', random });
     assert.equal(o.turn, 'child');
     assert.notEqual(o.guest, 'fox');
-    if (!o.guest) without += 1;
+    assert.ok(o.guest, 'somebody always comes along');
   }
-  assert.ok(Math.abs(without / 400 - NO_GUEST) < 0.08, `${without} days without a guest`);
+  // A day begun without a guest (before the rule) gets one.
+  assert.ok(outingFor({ outing: { day: 'd', guest: null, turn: 'child', chooser: 'piko', back: false } }, 'd', { player: 'fox', random }).guest);
   const kept = { day: 'd', guest: 'bear', turn: 'friend', chooser: 'guest', back: true };
   assert.equal(outingFor({ outing: kept }, 'd'), kept);
   assert.notEqual(outingFor({ outing: kept }, 'e'), kept);
@@ -151,14 +151,18 @@ test('the outing: a guest for the whole day on most days, the child chooses firs
   assert.equal(alone.chooser, 'piko');
 });
 
-test('the guest of the day comes along to every place, or nobody does', () => {
+test('the guest of the day comes along to every place, and somebody always comes', () => {
   const now = 1000;
-  for (const guest of ['bear', null]) {
-    const knobs = guestKnobs(model, {}, guest, now);
-    const p = plan(model, { age: 4 }, { stations: ['pond'], memory: { knobs }, now, random: seeded(2) });
-    assert.equal(p.setup.guests, guest ? 1 : 0);
-    assert.equal(chooseGuest({ ...p, guest }, 'fox', seeded(1)), guest);
-  }
+  const knobs = guestKnobs(model, {}, 'bear', now);
+  const p = plan(model, { age: 4 }, { stations: ['pond'], memory: { knobs }, now, random: seeded(2) });
+  assert.equal(p.setup.guests, 1);
+  assert.equal(chooseGuest({ ...p, guest: 'bear' }, 'fox', seeded(1)), 'bear');
+  // A knob remembered from a day without a guest no longer holds: a guest comes all the same.
+  const old = plan(model, { age: 4 }, { stations: ['pond'], memory: { knobs: guestKnobs(model, {}, null, now) }, now, random: seeded(2) });
+  assert.equal(old.setup.guests, 1);
+  assert.ok(chooseGuest(old, 'fox', seeded(1)));
+  // Every place has a guest; only the treehouse is Piko and the child on their own.
+  for (const a of model.activities) assert.deepEqual(a.guests, a.station === 'treehouse' ? [0, 0] : [1, 1], a.id);
 });
 
 test('the friend wishes for a place where the child\'s goals can come up, not one visited today', () => {

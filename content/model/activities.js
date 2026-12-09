@@ -37,7 +37,7 @@ export default [
     station: 'pond',
     setting: 'feed-ducks',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'I brought bread. I bet the ducks are hungry.'],
     orders: [
@@ -76,7 +76,7 @@ export default [
     station: 'crossroads',
     setting: 'who-comes-along',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5],
     occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody is already waiting on the bench.'],
     orders: [
@@ -99,7 +99,8 @@ export default [
       { id: 'who-comes-along.how-many', what: 'How many are we today?',
         questions: ranged('N6:recognize', [3]), layout: 'row', required: true },
       { id: 'who-comes-along.arrives', what: 'Somebody passing by joins us. How many are we now?',
-        questions: ranged('N9-more:recognize', [3, 5]), layout: 'row', required: true, arriving: true },
+        // With a guest always there we are three before somebody joins, so one more up to 3 cannot come up here.
+        questions: ranged('N9-more:recognize', [5]), layout: 'row', required: true, arriving: true },
       { id: 'who-comes-along.miscount', what: 'Somebody counts us and may forget themselves. Is that right?',
         questions: ranged('N4:check', [3, 5]), layout: 'row' },
       { id: 'who-comes-along.way', what: 'The one passing by asks the way. The signpost shows the side; which way is it?',
@@ -118,7 +119,7 @@ export default [
     station: 'crossroads',
     setting: 'meadow',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5, 10],
     limit: { questions: 3 },
     occasions: ['Sheep, cows or magpies are on the meadow by the signpost today.', 'The friends watch the animals at the fence before they set off.'],
@@ -166,7 +167,7 @@ export default [
     station: 'picnic',
     setting: 'share-snack',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5, 10, 20],
     occasions: ['I am hungry. Let us have a picnic.', 'I brought a snack for all of us.'],
     orders: [
@@ -206,7 +207,7 @@ export default [
     station: 'picnic',
     setting: 'pour-juice',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3],
     occasions: ['I am thirsty. Let us have a picnic.', 'I brought juice for all of us.'],
     orders: [
@@ -245,7 +246,7 @@ export default [
     station: 'brook',
     setting: 'mend-railing',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3],
     occasions: ['The flood broke the bridge. Let us mend it.', 'I want to cross the brook to the playground.'],
     orders: [
@@ -281,7 +282,7 @@ export default [
     station: 'brook',
     setting: 'mend-floor',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5],
     occasions: ['The flood broke the bridge. Let us mend it.', 'There is a hole in the bridge. We can fix it.'],
     orders: [
@@ -314,7 +315,7 @@ export default [
     station: 'playground',
     setting: 'queue-slide',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['Everybody wants to slide. We join the line.', 'Some are waiting at the slide already. We wait for our turn.'],
     orders: [
@@ -364,7 +365,7 @@ export default [
     station: 'playground',
     setting: 'ice-cream-van',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3],
     occasions: ['It is hot, and the ice-cream van is here. We queue up.', 'The ice-cream van has come. We would like an ice cream.'],
     orders: [
@@ -396,7 +397,7 @@ export default [
     station: 'playground',
     setting: 'frog-pond',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [5, 10],
     occasions: ['Somebody is croaking at the pond. A little frog cannot find home.', 'A very small frog sits on a lily pad and looks sad.'],
     orders: [
@@ -447,7 +448,7 @@ export default [
     station: 'playground',
     setting: 'seesaw-sandpit',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['The seesaw is free. We would like to seesaw.', 'Nobody is on the seesaw, and the sandpit is empty too.'],
     orders: [
@@ -480,7 +481,7 @@ export default [
     station: 'home',
     setting: 'bake-cake',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['We are baking a cake. The recipe shows how many eggs it needs.', 'The dough is started already; only the eggs are missing.'],
     orders: [
@@ -524,7 +525,7 @@ export default [
     station: 'home',
     setting: 'lay-table',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5],
     occasions: ['There is soup for dinner, and visitors are coming.', 'We are hungry. The table must be laid before the visitors come.'],
     orders: [
@@ -549,9 +550,10 @@ export default [
       { id: 'lay-table.napkins', what: 'The napkins are square. What on the table is round, square, or has three corners?',
         questions: ['S4:recognize'], layout: 'row' },
       { id: 'lay-table.doorbell', what: 'The doorbell rings: the visitors, and somebody else came along. How many plates do we need now?',
-        questions: [...ranged('N9-more:apply', [3, 5]), ...ranged('N16:apply', [5])], layout: 'row', required: true, arriving: true },
+        // Three of us live here or came along, so the table has at least four places: nothing up to 3.
+        questions: [...ranged('N9-more:apply', [5]), ...ranged('N16:apply', [5])], layout: 'row', required: true, arriving: true },
       { id: 'lay-table.sitting', what: 'Some are sitting already. How many are still coming to the table?',
-        questions: ranged('N15:apply', [3, 5]), layout: 'row' },
+        questions: ranged('N15:apply', [5]), layout: 'row' },
       { id: 'lay-table.cake', what: 'After the soup there is cake. Share it fairly: how many pieces does each get?',
         questions: ['N12:do', 'N12:apply'], layout: 'side-by-side' },
     ],
@@ -562,7 +564,7 @@ export default [
     station: 'home',
     setting: 'tidy-room',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     occasions: ['Everything is lying on the floor in the bedroom. You cannot play like this.', 'We want to play, but the floor is full of toys.'],
     orders: [
       // The toys into their boxes, the blocks into the shape box, the ball and the teddy, then hide and seek.
@@ -594,7 +596,7 @@ export default [
     station: 'home',
     setting: 'build-stairs',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5],
     occasions: ['The staircase up to the platform in the jumping room has fallen apart.', 'The steps up to the platform lie all over the floor.'],
     orders: [
@@ -625,7 +627,7 @@ export default [
     station: 'home',
     setting: 'soft-shapes',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5],
     occasions: ['The soft blocks lie all over the jumping room. Let us tidy them into the baskets.', 'Before we jump, the soft blocks go into their baskets.'],
     orders: [
@@ -658,7 +660,7 @@ export default [
     station: 'home',
     setting: 'soft-patterns',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5],
     occasions: ['We lay the soft blocks in a long snake: sphere, cube, sphere, cube.', 'Before we jump, we build a snake of soft blocks.'],
     orders: [
@@ -691,7 +693,7 @@ export default [
     station: 'pond',
     setting: 'cross-ditch',
     twins: [],
-    guests: [0, 1],
+    guests: [1, 1],
     ranges: [3, 5],
     occasions: ['The path ends at a ditch. Over there, flowers are blooming.', 'The ditch is too wide to jump. We lay a board across.'],
     orders: [

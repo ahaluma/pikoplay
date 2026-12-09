@@ -21,7 +21,7 @@ export default [
     activity: 'who-comes-along',
     most: 6,
     start: ({ guests }) => ({ friends: 2 + guests, visitor: false }),
-    samples: [{ guests: 0 }, { guests: 1 }],
+    samples: [{ guests: 1 }, { guests: 1 }],
     numberOf: (w) => w.friends,
     situation: (w) => `${w.friends}${w.visitor ? ', visitor' : ''}`,
     when: {
@@ -56,7 +56,7 @@ export default [
       const most = MOST_ANIMALS[k] ?? 8, n = Math.min(animals, most - 1);
       return { kind: k, most, animals: n, range: rangeOf(n) };
     },
-    samples: [{ animals: 2, kind: 'magpies', guests: 0 }, { animals: 3, kind: 'sheep', guests: 1 }, { animals: 5, kind: 'cows', guests: 1 }, { animals: 7, kind: 'magpies', guests: 0 }],
+    samples: [{ animals: 2, kind: 'magpies', guests: 1 }, { animals: 3, kind: 'sheep', guests: 1 }, { animals: 5, kind: 'cows', guests: 1 }, { animals: 7, kind: 'magpies', guests: 1 }],
     numberOf: (w) => w.animals,
     situation: (w) => `${w.kind}, ${w.animals}`,
     when: {

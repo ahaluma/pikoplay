@@ -12,7 +12,7 @@ export default [
   sequence({
     activity: 'queue-slide',
     start: ({ guests, waiting, range = 3 }) => ({ people: 2 + guests, waiting, steps: range >= 10 ? 10 : range >= 5 ? 5 : 3 }),
-    samples: [{ guests: 0, waiting: 2, range: 3 }, { guests: 1, waiting: 3, range: 5 }, { guests: 1, waiting: 4, range: 10 }],
+    samples: [{ guests: 1, waiting: 2, range: 3 }, { guests: 1, waiting: 3, range: 5 }, { guests: 1, waiting: 4, range: 10 }],
     numberOf: (w) => w.waiting,
     when: {
       'queue-slide.come': (w) => w.waiting + COME(w.waiting) <= 5,
@@ -42,7 +42,7 @@ export default [
   sequence({
     activity: 'ice-cream-van',
     start: ({ guests, ahead }) => ({ people: 2 + guests, ahead }),
-    samples: [{ guests: 0, ahead: 1 }, { guests: 1, ahead: 2 }, { guests: 1, ahead: 3 }],
+    samples: [{ guests: 1, ahead: 1 }, { guests: 1, ahead: 2 }, { guests: 1, ahead: 3 }],
     numberOf: (w) => w.people,
     number: {
       'ice-cream-van.queue': (w) => w.ahead,
@@ -74,7 +74,7 @@ export default [
   sequence({
     activity: 'seesaw-sandpit',
     start: ({ guests }) => ({ people: 2 + guests }),
-    samples: [{ guests: 0 }, { guests: 1 }],
+    samples: [{ guests: 1 }, { guests: 1 }],
     numberOf: () => null,
   }),
 ];

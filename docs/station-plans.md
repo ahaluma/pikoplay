@@ -977,9 +977,10 @@ and it goes on as if the child had chosen.
 playground to the right). The screen fades, and the place begins.
 
 **The guest of the day.** Today a new guest may come with every visit. In Eulentour one guest comes along for the
-whole day, and on one day in four nobody does. PikoPlay takes that over: the guest is chosen in the morning, waits
-at the bench at the crossroads, and comes along to every place, so the guest knob is 1 all day (or 0 on a day
-without a guest).
+whole day, and on one day in four nobody does. PikoPlay takes over the guest of the day: chosen in the morning, they
+wait at the bench at the crossroads and come along to every place, so the guest knob is 1 all day. Days without a
+guest are gone (decided 9 December 2026): somebody always comes along, so that Piko does not say most of what is
+said and look like a teacher. Only in the treehouse are Piko and the child on their own.
 
 ### 2. Getting tired
 
