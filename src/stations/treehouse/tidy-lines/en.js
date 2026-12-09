@@ -22,8 +22,8 @@ export default {
   first: {
     little: ['First we tidy up.'],
     middle: ['So first we tidy up.'],
-    big: ['Before we play, we tidy up. Or we will never find anything.'],
-    school: ['Before we play, we tidy up. If things are in order, you search less.'],
+    big: ["Before we play, we tidy up. Otherwise, we'll never find anything."],
+    school: ["Before we play, we tidy up. When everything is in its place, we don't have to search so much."],
   },
   eachBox: {
     little: ['Everything has a box.'],
@@ -55,7 +55,7 @@ export default {
     little: ['The boxes go back to their places.'],
     middle: ['The boxes go back to their places.'],
     big: ['The boxes go back to their places. Then the floor is free at last.'],
-    school: ['The boxes go back to their places. Each has its own, and the floor stays free.'],
+    school: ['The boxes go back to their places. Each box has its own place, and the floor stays free.'],
   },
   boxPlace: { under: 'under the nest', between: 'between the two' },
   boxIs: {
@@ -99,7 +99,7 @@ export default {
     little: ['Now there is room.'],
     middle: ['Now there is room.'],
     big: ['Now we have enough room. Tidying up is worth it.'],
-    school: ['Now we have enough room. Tidying up is a bother, but it is worth it.'],
+    school: ["Now we have enough room. Tidying up is boring, but it's worth it."],
   },
   bye: [
     [['a', 'That was lovely. Now I am tired.'], ['p', 'Can I come again?'], ['a', 'Of course. Sleep well. See you tomorrow.']],

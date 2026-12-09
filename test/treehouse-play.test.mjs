@@ -104,7 +104,7 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       assert.ok(r.after.boxes.every((b, j) => b.where === `slot:${j}`), `seed ${seed}: every box on the shelf`);
       assert.ok(r.stage.things.get(`fig:${r.player}`).at.y > 540, `seed ${seed}: the player climbed down`);
       for (const l of said(r.stage).filter((x) => x.character === r.player)) {
-        assert.match(l.text, /\?$|^(I will take|Ich nehme|My row|Your row|Meine Reihe|Deine Reihe|Yes|No|Ja|Nein|I guess|Ich rate|There are most|Von \w+ sind die meisten)|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Noch|Ein|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
+        assert.match(l.text, /\?$|^(I will take|I'll take|I want to|Ich nehme|Ich möchte|My row|Your row|Meine Reihe|Deine Reihe|Yes|No|Ja|Nein|I guess|Ich rate|Most of them are|Die meisten sind)|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Noch|Ein|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
       }
       for (const l of said(r.stage)) assert.doesNotMatch(l.text, /\{|\}|undefined|NaN/, `seed ${seed}: "${l.text}"`);
     }
@@ -124,8 +124,8 @@ test('without a tap Piko takes the game whose turn it is, never the one played l
     // The ball box holds two games: the race or guessing the colour.
     const machine = await run(seed, { answer: (spec, first) => (spec.kind === 'pick' && spec.ids.includes('box-0') ? 'box-0' : spec.kind === 'pick' && spec.ids.includes('choice-colours') ? 'choice-colours' : first(spec)) });
     assert.equal(machine.after.choice, 'colours', `seed ${seed}: guessing the colour`);
-    assert.ok(said(machine.stage).some((l) => l.text === 'The race, or guess the colour?' || /^There are two games in the box/.test(l.text)));
-    assert.ok(said(machine.stage).some((l) => l.character === machine.player && l.text === 'I will take guess the colour.'));
+    assert.ok(said(machine.stage).some((l) => l.text === 'Shall we play the race or guess colours?' || /^There are two games in the box/.test(l.text)));
+    assert.ok(said(machine.stage).some((l) => l.character === machine.player && l.text === 'I want to guess colours.'));
   }
 });
 
@@ -202,7 +202,7 @@ test('guess the colour: seven rounds, a new mix each time, Piko guesses the most
     assert.ok(g.me.length === 0 && g.piko.length === 0, 'put away');
     assert.equal(r.plan.colourGames, games + 1);
     assert.ok(lines.includes(games ? 'I will start.' : 'You start.') || lines.includes(games ? 'Today I will start.' : 'You go first.'), `seed ${seed}: who starts`);
-    assert.ok(lines.filter((t) => /^(There are most \w+ ones\. I guess|I guess \w+\. There are most of those\.)/.test(t)).length >= 3, `seed ${seed}: Piko guesses`);
+    assert.ok(lines.filter((t) => /^(Most of them are \w+\. I guess|I guess \w+\. Most of them are \w+\.)/.test(t)).length >= 3, `seed ${seed}: Piko guesses`);
     const b = r.plan.boards.colours;
     assert.equal(b.piko + b.me, g.winner === 'both' ? 2 : 1);
   }

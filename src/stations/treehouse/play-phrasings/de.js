@@ -31,13 +31,13 @@ export default {
     school: ['Vergleich die beiden Reihen. Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden, du oder ich?'],
   },
   'N19:recognize': {
-    little: ['Wie viele {things} sind es mehr?', 'Wie viele {things} mehr?'],
-    middle: ['Wie viele {things} sind es mehr?', 'Schau die Reihen an. Wie viele {things} mehr?'],
-    big: ['Schau, wo die kürzere Reihe aufhört. Wie viele {things} mehr?', 'Wie viele {things} sind es in der langen Reihe mehr?'],
+    little: ['Wie viele {things} sind es mehr?', 'Wie viele {things} mehr sind das?'],
+    middle: ['Wie viele {things} sind es mehr?', 'Schau die Reihen an. Wie viele {things} sind es mehr?'],
+    big: ['Schau, wo die kürzere Reihe aufhört. Wie viele {things} sind es mehr?', 'Wie viele {things} sind es in der langen Reihe mehr?'],
     school: ['Schau, wo die kürzere Reihe aufhört. Wie viele {things} sind es mehr?', 'Vergleich die Reihen. Wie viele {things} hat die lange mehr?'],
   },
   'N5:do': {
-    little: ['Legst du {n} Kugeln hinein?', '{n} Kugeln in die Bahn, bitte.'],
+    little: ['Legst du {n} Kugeln hinein?', 'Leg {n} Kugeln in die Bahn, bitte.'],
     middle: ['Legst du {n} Kugeln hinein?', 'Legst du {n} Kugeln in die Bahn?'],
     big: ['Legst du genau {n} Kugeln in die Bahn?', 'Nimm deine Kugeln. Legst du {n} hinein?'],
     school: ['Legst du genau {n} von deinen Kugeln in die Bahn?', 'Nimm deine Kugeln. Legst du genau {n} hinein?'],
@@ -52,8 +52,8 @@ export const colour = {
     school: ['Schau genau in den Automaten. Von welcher Farbe sind die meisten Kugeln drin?', 'Welche Farbe kommt im Automaten am häufigsten vor?'],
   },
   'G13:predict': {
-    little: ['Können {things} herauskommen?', 'Kommen vielleicht {things}?'],
-    middle: ['Können jetzt {things} herauskommen?', 'Schau in den Automaten. Können {things} kommen?'],
+    little: ['Können {things} herauskommen?', 'Können vielleicht {things} herauskommen?'],
+    middle: ['Können jetzt {things} herauskommen?', 'Schau in den Automaten. Können {things} herauskommen?'],
     big: ['Schau in den Automaten. Können {things} herauskommen?', 'Ist es möglich, dass {things} herauskommen?'],
     school: ['Schau in den Automaten. Ist es möglich, dass {things} herauskommen?', 'Können jetzt überhaupt {things} herauskommen?'],
   },

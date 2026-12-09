@@ -15,21 +15,21 @@ export default {
   // ---------- In die Kisten (Eulentour r.voll, r.erst, r.jedes, r.falsch.*, r.hinein.*, r.zu.*, r.ohne*, r.rest)
   full: {
     little: ['Hier liegt alles am Boden.'],
-    middle: ['Der Boden liegt voll. So können wir hier nicht spielen.'],
-    big: ['Der Boden liegt voll. Hier sieht es aus wie nach einem Sturm.'],
-    school: ['Der Boden liegt voll. Selbst ein Detektiv würde hier nichts mehr finden.'],
+    middle: ['Der ganze Boden liegt voller Sachen. So können wir hier nicht spielen.'],
+    big: ['Der ganze Boden liegt voller Sachen. Hier sieht es aus wie nach einem Sturm.'],
+    school: ['Der ganze Boden liegt voller Sachen. Selbst ein Detektiv würde hier nichts mehr finden.'],
   },
   first: {
-    little: ['Wir räumen erst auf.'],
-    middle: ['Dann räumen wir erst auf.'],
+    little: ['Zuerst räumen wir auf.'],
+    middle: ['Also räumen wir zuerst auf.'],
     big: ['Bevor wir spielen, räumen wir auf. Sonst finden wir nichts wieder.'],
-    school: ['Bevor wir spielen, räumen wir auf. Wer Ordnung hat, muss weniger suchen.'],
+    school: ['Bevor wir spielen, räumen wir auf. Wenn alles an seinem Platz ist, müssen wir nicht so viel suchen.'],
   },
   eachBox: {
     little: ['Jedes Ding hat eine Kiste.'],
     middle: ['Jedes Ding hat seine Kiste.'],
     big: ['Jede Sorte bekommt ihre eigene Kiste. Das nennt man sortieren.'],
-    school: ['Jede Sorte bekommt ihre eigene Kiste. Forscher nennen das sortieren nach Merkmalen.'],
+    school: ['Jede Sorte bekommt ihre eigene Kiste. Forscher nennen das: nach Merkmalen sortieren.'],
   },
   // Piko schaut, was das Ding ausmacht, und sagt, wohin es kommt.
   belongs: {
@@ -57,7 +57,7 @@ export default {
     little: ['Die Kisten kommen an ihren Platz.'],
     middle: ['Die Kisten kommen an ihren Platz.'],
     big: ['Die Kisten kommen an ihren Platz. Dann ist der Boden endlich frei.'],
-    school: ['Die Kisten kommen an ihren Platz. Jede hat ihren eigenen, und der Boden bleibt frei.'],
+    school: ['Die Kisten kommen an ihren Platz. Jede Kiste hat ihren eigenen Platz, und der Boden bleibt frei.'],
   },
   boxPlace: { under: 'unter das Nest', between: 'zwischen die beiden' },
   boxIs: {
@@ -70,9 +70,9 @@ export default {
   // ---------- Eine Kugel fehlt (Eulentour k.*)
   check: {
     little: ['Sind alle Kugeln da?'],
-    middle: ['Wir prüfen, ob alle Kugeln da sind.'],
-    big: ['Wir prüfen, ob alle Kugeln da sind. Jeder Platz braucht eine Kugel.'],
-    school: ['Wir prüfen, ob alle Kugeln da sind. Jeder Platz in der Bahn braucht genau eine Kugel.'],
+    middle: ['Wir schauen nach, ob alle Kugeln da sind.'],
+    big: ['Wir schauen nach, ob alle Kugeln da sind. Jeder Platz braucht eine Kugel.'],
+    school: ['Wir schauen nach, ob alle Kugeln da sind. Jeder Platz in der Bahn braucht genau eine Kugel.'],
   },
   notFull: ['Die Bahn ist noch nicht voll.', 'Da ist noch Platz in der Bahn.'],
   empty: (n) => (n === 1 ? 'Ein Platz ist leer.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf'][n] ?? n} Plätze sind leer.`),
@@ -81,7 +81,7 @@ export default {
     little: ['Unter dem Nest liegt etwas.'],
     middle: ['Da liegt noch etwas unter dem Nest.'],
     big: ['Unter dem Nest liegt noch etwas. Dahin rollen gern Kugeln.'],
-    school: ['Unter dem Nest liegt noch etwas. Der Boden ist dort etwas schief, darum rollen Kugeln gern hin.'],
+    school: ['Unter dem Nest liegt noch etwas. Der Boden ist dort etwas schief, darum rollen die Kugeln gern dorthin.'],
   },
   full2: {
     little: ['Jetzt ist die Bahn voll.'],
@@ -92,8 +92,8 @@ export default {
   allHere: {
     little: ['Jetzt sind alle Kugeln da.'],
     middle: ['Jetzt sind alle Kugeln da.'],
-    big: ['Jetzt sind alle Kugeln da. Keine hat sich davongerollt.'],
-    school: ['Jetzt sind alle Kugeln da. Die Bahn ist vollständig.'],
+    big: ['Jetzt sind alle Kugeln da. Keine ist weggerollt.'],
+    school: ['Jetzt sind alle Kugeln da. Keine einzige fehlt.'],
   },
 
   // ---------- Platz, und der Abschied (Eulentour r.platz, ab.*)
@@ -101,7 +101,7 @@ export default {
     little: ['Jetzt ist Platz.'],
     middle: ['Jetzt ist Platz.'],
     big: ['Jetzt haben wir genug Platz. Aufräumen lohnt sich eben.'],
-    school: ['Jetzt haben wir genug Platz. Aufräumen ist lästig, aber es lohnt sich.'],
+    school: ['Jetzt haben wir genug Platz. Aufräumen ist langweilig, aber es lohnt sich.'],
   },
   bye: [
     [['a', 'Das war schön. Jetzt bin ich müde.'], ['p', 'Darf ich wiederkommen?'], ['a', 'Gern. Schlaf gut. Bis morgen.']],
