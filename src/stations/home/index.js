@@ -22,7 +22,7 @@ import buildStairs from './build-stairs.js';
 
 export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs };
 // Which room each activity plays in (src/stage/backdrops/home.js).
-const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom', 'build-stairs': 'loft' };
+const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom', 'build-stairs': 'jumping' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

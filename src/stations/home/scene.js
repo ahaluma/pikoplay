@@ -1,6 +1,6 @@
 // Home as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/home.js).
-import { layout, place, EGGS, PILE, SEATS as SEAT_X, STAIRS, LOFT } from '../../stage/backdrops/home.js';
+import { layout, place, EGGS, PILE, SEATS as SEAT_X, STAIRS, PLATFORM } from '../../stage/backdrops/home.js';
 import { Q } from '../../stage/backdrops/grid.js';
 import { thingPicture, THING_SIZE, STAIR_BLOCK, stairSize } from '../../stage/things.js';
 
@@ -102,19 +102,23 @@ export const ROOM_SIZE = {
   spot: [26, 22],
 };
 
-// ---------- The staircase to the loft bed
+// ---------- The staircase to the platform in the jumping room
 
-// Where the fallen steps lie, where the friends sit up in the bed, where the blocks roll to.
+// Where the friends stand at the staircase and where they land on the jumping mat; where the fallen steps lie,
+// where the friends sit up on the platform, where the blocks roll to.
+export const PLAY_STAND = { piko: at('play:piko'), player: at('play:player'), guest: at('play:guest') };
+export const ON_MAT = { piko: at('mat:piko'), player: at('mat:player'), guest: at('mat:guest') };
 export const LIE = Array.from({ length: 5 }, (_, i) => at(`lie:${i}`));
 export const SIT = { piko: at('sit:piko'), player: at('sit:player'), guest: at('sit:guest') };
-export const UNDER_BED = at('under:bed');
-export const BY_BED = at('by:bed');
+export const UNDER_PLATFORM = at('under:platform');
+export const BY_PLATFORM = at('by:platform');
 
-// The staircase with n steps: the top step reaches the bed frame, so a block is 1/n of the height; the steps are
-// drawn bigger or smaller (scale s) to fit. All in script units.
+// The staircase with n steps: the top step reaches the top of the platform, so a block is 1/n of the height; the
+// steps are drawn bigger or smaller (scale s) to fit. All in script units.
 //   tower(i, k)  the middle of a tower of k blocks standing at place i (0 at the bottom, by the wall)
 //   on(i, k)     where somebody stands on top of it          block(i, j)   the middle of its block j (0 at the bottom)
 //   slot(i)      the place i as a target, the whole height    foot          in front of the lowest step
+//   top          up on the platform, beside the top step
 export function stairsFor(n) {
   const h = ((STAIRS.floor - STAIRS.top) / n) * Q, s = h / STAIR_BLOCK.h, w = STAIR_BLOCK.w * s;
   const x = (i) => STAIRS.right * Q - (n - i - 0.5) * w, floor = STAIRS.floor * Q;
@@ -126,7 +130,7 @@ export function stairsFor(n) {
     slot: (i) => ({ x: x(i), y: floor - (STAIRS.floor - STAIRS.top) * Q / 2 }),
     slotSize: [w / 2, ((STAIRS.floor - STAIRS.top) * Q) / 2],
     foot: { x: x(0) - w, y: STAND.player.y },
-    bed: { x: (LOFT.from + 0.7) * Q, y: LOFT.frame * Q },
+    top: { x: (PLATFORM.from + 0.7) * Q, y: PLATFORM.top * Q },
   };
 }
 

@@ -711,7 +711,7 @@ export default {
     big: ['Look at the shape. Will it fit if we turn it?', 'If we turn it round, will it fit then?'],
     school: ['Look at the shape closely. Will it fit once we turn it?', 'If we turn it, will it fit into the hole?'],
   },
-  // The staircase to the loft bed (M2 do and recognize, M1 check).
+  // The staircase to the platform in the jumping room (M2 do and recognize, M1 check).
   'M2:do': {
     little: ['Small, then big. Put them in a row.', 'Line them up, small to big.'],
     middle: ['Put the {things} in a row, from small to big.', 'Line up the {things} from the smallest to the biggest.'],

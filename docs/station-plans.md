@@ -782,6 +782,9 @@ building:
   smaller. It goes further forward."; further wrong steps are moved quietly.
 - At the staircase the friends are drawn a little smaller, so they stay in the picture up in the bed, and the long
   window curtain is drawn back.
+- Since the kids' room is Eulentour's (9 December 2026), the staircase stands in the new jumping room: it leads up
+  to the soft platform instead of the loft bed, blocks roll under the platform, and in the end everybody climbs up
+  and jumps down onto the big mat, one after the other (`plans/kinderzimmer-huepfzimmer-plan.md`, part 2 A).
 
 ## Pond: over the ditch (approved 9 December 2026)
 

@@ -1,6 +1,6 @@
-// Was die Freunde beim Bauen der Treppe zum Hochbett sagen, auf Deutsch (docs/languages.md). Eulentour hat keine
+// Was die Freunde beim Bauen der Treppe zur Plattform im Hüpfzimmer sagen, auf Deutsch (docs/languages.md). Eulentour hat keine
 // Treppe: Die Sätze sind direkt auf Deutsch geschrieben, nicht übersetzt. Dieselben Schlüssel wie
-// stairs-lines/en.js. Es ist das Zimmer und das Bett der Spielfigur.
+// stairs-lines/en.js. Das Hüpfzimmer ist im Haus der Spielfigur.
 const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
 const gross = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const kloetze = (n) => (n === 1 ? 'einen Klotz' : `${ZAHL[n]} Klötze`);
@@ -11,8 +11,8 @@ export default {
 
   // ---------- Ankommen
   arrive: [
-    [['a', 'Oh! Deine Treppe ist auseinandergefallen.'], ['p', '{Hilfst du|Helft ihr} mir, sie wieder aufzubauen?'], ['b?', 'Na klar.'], ['a', 'Dann können wir zu deinem Bett hinaufklettern.']],
-    [['a', 'Schau mal, die Stufen liegen überall auf dem Boden.'], ['p', '{Hilfst du|Helft ihr} mir, die Treppe wieder aufzubauen?'], ['a', 'Ja. Dann kommen wir wieder in dein Bett.']],
+    [['a', 'Oh! Die Treppe zur Plattform ist umgefallen.'], ['p', '{Hilfst du|Helft ihr} mir, sie wieder aufzubauen?'], ['b?', 'Na klar.'], ['a', 'Dann klettern wir hinauf und springen auf die Matte.']],
+    [['a', 'Schau mal, die Stufen liegen im ganzen Hüpfzimmer herum.'], ['p', '{Hilfst du|Helft ihr} mir, die Treppe wieder aufzubauen?'], ['a', 'Ja. Und dann wird gesprungen!']],
   ],
 
   // ---------- Die Stufen der Größe nach
@@ -38,28 +38,30 @@ export default {
   // ---------- Die oberste Stufe wackelt
   tryTop: ['Ich probiere die oberste Stufe.', 'Ich klettere mal ganz nach oben.'],
   wobbles: ['Hoppla! Die wackelt.', 'Huch! Die fällt auseinander.'],
-  rolled: (d) => (d === 1 ? 'Ein Klotz ist unters Bett gerollt.' : `${gross(ZAHL[d])} Klötze sind unters Bett gerollt.`),
+  rolled: (d) => (d === 1 ? 'Ein Klotz ist unter die Plattform gerollt.' : `${gross(ZAHL[d])} Klötze sind unter die Plattform gerollt.`),
   needSay: (x) => `Sie braucht ${kloetze(x)}.`,
   missingSay: (x) => (x === 1 ? 'Einer fehlt.' : `Es fehlen ${ZAHL[x]}.`),
-  getBlocks: ['Ich hole die Klötze unter dem Bett hervor.', 'Ich hole sie.'],
+  getBlocks: ['Ich hole die Klötze unter der Plattform hervor.', 'Ich hole sie.'],
   getBlocksMine: [
-    [['p', 'Soll ich die Klötze holen?'], ['a', 'Ja, bitte. Sie liegen unter dem Bett.']],
-    [['p', 'Darf ich sie unter dem Bett hervorholen?'], ['a', 'Ja. Du bist dran.']],
+    [['p', 'Soll ich die Klötze holen?'], ['a', 'Ja, bitte. Sie liegen unter der Plattform.']],
+    [['p', 'Darf ich sie unter der Plattform hervorholen?'], ['a', 'Ja. Du bist dran.']],
   ],
   oneMore: (k) => `Die Stufe davor hat ${ZAHL[k - 1]}. Diese braucht ${ZAHL[k]}.`,
   tooManyBlocks: (x) => (x === 1 ? 'Ein Klotz zu viel. Der kommt wieder runter.' : `${gross(ZAHL[x])} Klötze zu viel. Die kommen wieder runter.`),
   tooFewBlocks: (x) => (x === 1 ? 'Ein Klotz fehlt noch.' : `Es fehlen noch ${ZAHL[x]} Klötze.`),
   fitsNow: ['Jetzt ist sie einen Klotz höher als die davor.', 'Das passt. Einer mehr als die Stufe davor.'],
 
-  // ---------- Hinauf ins Bett
+  // ---------- Hinauf auf die Plattform und hinunter auf die Matte
   standsNow: ['Die Treppe steht.', 'Jetzt ist die Treppe fertig.'],
   stepsSay: (x) => (x === 1 ? 'Eine Stufe.' : `${gross(ZAHL[x])} Stufen.`),
-  upWeGo: ['Hinauf!', 'Hoch ins Bett!'],
-  upInBed: ['Hier oben ist es gemütlich.', 'Jetzt sind wir alle oben im Bett.'],
+  upWeGo: ['Hinauf!', 'Hoch auf die Plattform!'],
+  upTop: ['Hier oben ist es schön hoch.', 'Jetzt sind wir alle oben.'],
+  jumpNow: ['Und jetzt springen wir auf die Matte!', 'Achtung, fertig, los!'],
+  landed: ['Juhu! Das war toll!', 'Hui! Die Matte ist ganz weich.'],
 
   // ---------- Weitergehen
   moveOn: [
-    [['a', 'Von hier oben sieht man das ganze Zimmer.'], ['p', 'Gehen wir noch einmal raus?'], ['a', 'Ja. Die Treppe hinunter und zur Kreuzung.']],
-    [['a', 'Das hat Spaß gemacht.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Wir klettern hinunter und gehen zur Kreuzung.']],
+    [['a', 'Das war ein toller Sprung.'], ['p', 'Gehen wir noch einmal raus?'], ['a', 'Ja. Auf zur Kreuzung.']],
+    [['a', 'Das hat Spaß gemacht.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Wir gehen zur Kreuzung.']],
   ],
 };

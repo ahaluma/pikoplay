@@ -49,7 +49,7 @@ export default {
   'place.playground': 'Spielplatz',
   'place.playground.what': 'Rutsche, Wippe, Sandkasten und der Eiswagen',
   'place.home': 'Zuhause',
-  'place.home.what': 'Kuchen, Abendessen und die Treppe zum Hochbett',
+  'place.home.what': 'Kuchen, Abendessen, Aufräumen und das Hüpfzimmer',
   'place.treehouse': 'Baumhaus',
   'place.treehouse.what': 'Pikos geheime Spiele',
 

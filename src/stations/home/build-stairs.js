@@ -1,20 +1,21 @@
-// The staircase to the loft bed (content/model/activities.js): home, new in PikoPlay (docs/station-plans.md,
-// home). The player's bed is a loft bed, and the staircase up to it is made of towers of soft blocks: the first
-// step one block high, the next one block more. The staircase has fallen apart. The friends stand the steps up
-// again from small to big, compare two of them, the top step wobbles and loses blocks that roll under the bed,
-// and in the end everybody climbs up, counting the steps, and sits in the bed.
+// The staircase to the platform (content/model/activities.js): home, new in PikoPlay (docs/station-plans.md,
+// home). In the jumping room a high soft platform stands by the wall, and the staircase up to it is made of towers
+// of soft blocks: the first step one block high, the next one block more. The staircase has fallen apart. The
+// friends stand the steps up again from small to big, compare two of them, the top step wobbles and loses blocks
+// that roll under the platform, and in the end everybody climbs up, counting the steps, and jumps down onto the
+// big mat.
 //
 // Nobody judges an answer. Every answer plays out: the steps stand where the child puts them until somebody
 // climbs up and finds a step that is too high ("This one is smaller. It goes further forward."); as many blocks
 // as the child says are put on the top step until somebody counts it against the step before and takes some off
-// or fetches more; the friends count the steps to the bed (docs/concept.md, "Every answer counts").
+// or fetches more; the friends count the steps to the top (docs/concept.md, "Every answer counts").
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { goOut, asks } from './go-out.js';
 import { LINES } from './stairs-lines.js';
 import PHRASINGS from './stairs-phrasings.js';
-import { OFF, ROOM_STAND, LIE, SIT, UNDER_BED, BY_BED, stairsFor, STAIR_PICTURES as P, STAIR_SIZE as SIZE } from './scene.js';
+import { OFF, PLAY_STAND as ROOM_STAND, ON_MAT, LIE, SIT, UNDER_PLATFORM, BY_PLATFORM, stairsFor, STAIR_PICTURES as P, STAIR_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
 const TALK = table('talk');
@@ -134,10 +135,10 @@ async function countStep(ctx, who, i) {
 
 // ---------- Blocks on and off the top step
 
-// The top step gets one block more (from under the bed) or one less (back under the bed).
+// The top step gets one block more (from under the platform) or one less (back under the platform).
 async function blockOn(ctx) {
   const v = ctx.v, i = v.n - 1, t = stepAt(ctx, i), id = `loose-${v.loose++}`;
-  await ctx.stage.add(id, P.stair(t.colour, 1), UNDER_BED, { size: SIZE.stair(1), layer: 'things', scale: v.g.s });
+  await ctx.stage.add(id, P.stair(t.colour, 1), UNDER_PLATFORM, { size: SIZE.stair(1), layer: 'things', scale: v.g.s });
   await ctx.stage.move(id, v.g.block(i, t.has), 350);
   ctx.stage.remove(id);
   t.has += 1;
@@ -151,10 +152,10 @@ async function blockOff(ctx, ms = 350) {
   ctx.stage.change(stepId(t.k), P.stair(t.colour, t.has));
   await ctx.stage.move(stepId(t.k), v.g.tower(i, t.has), 120);
   await ctx.stage.add(id, P.stair(t.colour, 1), v.g.block(i, t.has), { size: SIZE.stair(1), layer: 'things', scale: v.g.s });
-  await ctx.stage.move(id, UNDER_BED, ms);
+  await ctx.stage.move(id, UNDER_PLATFORM, ms);
   ctx.stage.remove(id);
 }
-// Who gets the blocks from under the bed: it rotates, the player's character too.
+// Who gets the blocks from under the platform: it rotates, the player's character too.
 async function whoFetches(ctx) {
   const who = ctx.brings('blocks');
   if (who === 'player') await talk(ctx, 'getBlocksMine');
@@ -163,7 +164,7 @@ async function whoFetches(ctx) {
 }
 async function fetchBlocks(ctx, who, count) {
   const v = ctx.v;
-  await ctx.stage.walk(ctx.character(who), BY_BED, 700);
+  await ctx.stage.walk(ctx.character(who), BY_PLATFORM, 700);
   await ctx.stage.walk(ctx.character(who), v.g.foot, 700);
   for (let j = 0; j < count; j++) await blockOn(ctx);
   await ctx.stage.walk(ctx.character(who), ROOM_STAND[who], 600);
@@ -265,7 +266,7 @@ events['build-stairs.compare'] = {
   },
 };
 
-// The top step wobbles, and blocks roll under the bed. It needs one more than the step before: how many is that
+// The top step wobbles, and blocks roll under the platform. It needs one more than the step before: how many is that
 // (N9 predict)? It needs n and has m: how many are missing (N15 recognize)?
 events['build-stairs.short'] = {
   async show(ctx) {
@@ -323,7 +324,8 @@ events['build-stairs.short'] = {
   },
 };
 
-// The staircase stands: how many steps up to the bed (N6 recognize)? Then everybody climbs up and sits in the bed.
+// The staircase stands: how many steps up to the top (N6 recognize)? Then everybody climbs up onto the platform
+// and jumps down onto the mat, one after the other.
 events['build-stairs.climb'] = {
   async show(ctx) {
     await mendTop(ctx);
@@ -345,11 +347,19 @@ events['build-stairs.climb'] = {
     for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
       await ctx.stage.walk(ctx.character(r), v.g.foot, 500);
       for (let i = 0; i < v.n; i++) await climbTo(ctx, r, i, 260);
-      await ctx.stage.walk(ctx.character(r), v.g.bed, 300);
+      await ctx.stage.walk(ctx.character(r), v.g.top, 300);
       await ctx.stage.walk(ctx.character(r), SIT[r] ?? SIT.guest, 500);
     }
-    v.inBed = true;
-    await tell(ctx, 'upInBed');
+    v.up = true;
+    await tell(ctx, 'upTop');
+    // And down onto the mat: everybody jumps, one after the other.
+    await tell(ctx, 'jumpNow');
+    for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
+      await ctx.stage.walk(ctx.character(r), ON_MAT[r] ?? ON_MAT.guest, 450);
+      ctx.stage.gesture?.(ctx.character(r), 'hop');
+    }
+    v.jumped = true;
+    await tell(ctx, 'landed');
   },
 };
 
@@ -367,7 +377,7 @@ export default {
     const colours = [0, 1, 2, 3, 4].map((c) => [ctx.random(), c]).sort((a, b) => a[0] - b[0]).map(([, c]) => c);
     const lie = [...Array(n).keys()].map((i) => [ctx.random(), i]).sort((a, b) => a[0] - b[0]).map(([, i]) => i);
     ctx.v = {
-      n, g, row: Array(n).fill(null), loose: 0, inBed: false,
+      n, g, row: Array(n).fill(null), loose: 0, up: false, jumped: false,
       steps: Array.from({ length: n }, (_, j) => ({ k: j + 1, has: j + 1, colour: colours[j], slot: null, lie: lie[j] })),
     };
     stage.backdrop();
@@ -379,16 +389,17 @@ export default {
   },
   async end(ctx) {
     const { stage, v } = ctx;
-    // Going on: down the stairs and out (the climb always comes, but the end does not rely on it).
-    // When Piko asks whether we go out again, she asks once everybody is down.
+    // Going on: everybody is down on the mat after the jump, and out we go (the climb always comes, but the end
+    // does not rely on it: whoever is still up climbs down). When Piko asks whether we go out again, she asks once
+    // everybody is down.
     const asking = asks(ctx);
-    if (v.inBed && !asking) await talk(ctx, 'moveOn');
+    if (v.up && !asking) await talk(ctx, 'moveOn');
     for (const r of ctx.roles) {
-      if (!v.inBed) break;
-      await stage.walk(ctx.character(r), v.g.bed, 400);
+      if (!v.up || v.jumped) break;
+      await stage.walk(ctx.character(r), v.g.top, 400);
       await climbDown(ctx, r, v.n - 1);
     }
-    await goOut(ctx, v.inBed ? null : () => talk(ctx, 'moveOn'), asking);
+    await goOut(ctx, v.up ? null : () => talk(ctx, 'moveOn'), asking);
   },
   events,
 };

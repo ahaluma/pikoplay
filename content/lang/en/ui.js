@@ -49,7 +49,7 @@ export default {
   'place.playground': 'Playground',
   'place.playground.what': 'Slide, seesaw, sandpit and the ice-cream van',
   'place.home': 'Home',
-  'place.home.what': 'Cake, dinner and the staircase to the loft bed',
+  'place.home.what': 'Cake, dinner, tidying up and the jumping room',
   'place.treehouse': 'Treehouse',
   'place.treehouse.what': "Piko's secret games",
 

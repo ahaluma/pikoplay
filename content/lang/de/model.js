@@ -161,7 +161,7 @@ export const activities = {
     tip: 'Räumen Sie gemeinsam auf und fragen Sie: In welche Kiste gehört das? Wohin gehört der Ball?',
   },
   'build-stairs': {
-    name: 'Die Treppe zum Hochbett',
+    name: 'Die Treppe im Hüpfzimmer',
     why: 'Eine Treppe sind Türme von klein nach groß: Jede Stufe ist einen Klotz höher als die davor.',
     tip: 'Bauen Sie mit Ihrem Kind Türme und fragen Sie: Welcher ist höher? Welcher kommt als nächster?',
   },
