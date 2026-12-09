@@ -110,7 +110,7 @@ export default {
     little: ['{k} sind weg. {who} sagt: {m} übrig. Stimmt das?', '{who} meint, {m} sind übrig. Stimmt das?'],
     middle: ['{k} sind weg. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut hin und sagt: {m} sind übrig. Stimmt das?'],
     big: ['Es waren {n}, und {k} sind weg. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut genau hin und sagt: {m} sind übrig. Stimmt das?'],
-    school: ['Erst {n} {things}, dann sind {k} weg. {who} sagt: {m} sind übrig. Stimmt das?', '{who} zählt, was auf der Wiese übrig ist, und sagt: {m}. Stimmt das?'],
+    school: ['Erst {n} {things}, dann sind {k} weg. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut auf die Wiese und sagt: {m} sind übrig. Stimmt das?'],
   },
   'N15:predict': {
     little: ['{n} {things}, du siehst {m}. Wie viele sind {hideout}?', 'Es sind {n}. Wie viele sind {hideout}?'],

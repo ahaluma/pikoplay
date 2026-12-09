@@ -111,8 +111,8 @@ test('two equally good places: the friend lets the child decide, and it stays th
   const r = await run({ lang: 'de', seed: 3, turn: 'friend', wish: ['pond', 'picnic'], answer: (spec) => (spec.kind === 'pick' ? spec.ids[1] : true) });
   assert.deepEqual([r.sign, r.who], ['picnic', 'friend']);
   const ask = r.said[0].text;
-  assert.ok(ask === 'Was möchtest du lieber?' || ask === 'Zum Teich oder zur Wiese? Was magst du lieber?', ask);
-  assert.equal(r.said.find((e) => e.character === 'fox').text, 'Wir gehen zur Wiese.');
+  assert.ok(ask === 'Was möchtest du lieber?' || ask === 'Zum Teich oder zum Picknick? Was magst du lieber?', ask);
+  assert.equal(r.said.find((e) => e.character === 'fox').text, 'Wir machen ein Picknick.');
 });
 
 test('no tap: the ask comes again, then Piko rests until a tap wakes her', async () => {

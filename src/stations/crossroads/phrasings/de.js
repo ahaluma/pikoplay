@@ -22,9 +22,9 @@ export default {
   },
   'S3:apply': {
     little: ['Wo ist {place}?', 'Welcher Weg geht nach {place}?'],
-    middle: ['Hier teilt sich der Weg. Wo ist {place}?', 'Schau den Weg entlang. Wo ist {place}?'],
-    big: ['Hier geht der Weg in zwei Richtungen. Wo ist {place}?', 'Wir schauen in Laufrichtung. Wo ist {place}?'],
-    school: ['Hier teilt sich der Weg. In Laufrichtung gesehen: Wo ist {place}?', 'Wir schauen, wohin wir gehen. Welches Ende vom Weg ist {place}?'],
+    middle: ['Der Weg geht hier nach beiden Seiten. Wo ist {place}?', 'Schau den Weg entlang. Wo ist {place}?'],
+    big: ['Hier geht der Weg in zwei Richtungen. Wo ist {place}?', 'Wir haben uns umgedreht und schauen wie du. Wo ist {place}?'],
+    school: ['Der Weg geht hier nach beiden Seiten. So wie wir jetzt schauen: Wo ist {place}?', 'Wir schauen jetzt in dieselbe Richtung wie du. Welches Ende vom Weg ist {place}?'],
   },
   'N9-fewer:predict': {
     little: ['Gleich geht einer. Wie viele sind wir dann?', 'Wir sind {n}. Einer geht gleich. Wie viele dann?'],

@@ -2,6 +2,7 @@
 // src/stage/backdrops/meadow.js).
 import { layout, place, SPOT_COUNT, BRANCH_COUNT } from '../../stage/backdrops/meadow.js';
 import { animalPicture, ANIMAL_SIZE } from '../../stage/animals.js';
+import { thingPicture, THING_SIZE } from '../../stage/things.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -20,9 +21,14 @@ export const SKY = { left: at('sky:left'), right: at('sky:right') };
 // Where somebody coming waits in sight before stepping onto the meadow: in the shed's door, or up in the sky.
 export const WAITING = (kind, i = 0) => (kind === 'magpies' ? { x: 1020 + i * 48, y: 52 + (i % 2) * 22 } : { x: DOOR.x + i * 22, y: DOOR.y + i * 6 });
 // The places a script points at or the child moves things to (invisible things on the stage).
-export const MARKS = { door: area('door'), tree: area('tree'), meadow: area('meadow') };
+export const MARKS = { door: area('door'), tree: area('tree'), meadow: area('meadow'), waiting: area('waiting') };
+// Where the apple or the shiny lid somebody brought lies: on the top rail of the fence, nearest the friends.
+export const ON_FENCE = at('rail:0');
+// Where the friends stand when they go over to the signpost at the left edge.
+export const BY_SIGNPOST = Object.fromEntries(Object.entries(STAND).map(([r, p]) => [r, { x: p.x - 95, y: p.y }]));
 
 export const PICTURES = {
   animal: (kind, opts) => animalPicture(kind, opts),
+  gift: (kind) => thingPicture(kind === 'magpies' ? 'shiny-lid' : 'whole-apple'),
 };
-export const SIZE = { animal: (kind) => ANIMAL_SIZE[kind] };
+export const SIZE = { animal: (kind) => ANIMAL_SIZE[kind], gift: (kind) => THING_SIZE[kind === 'magpies' ? 'shiny-lid' : 'whole-apple'] };

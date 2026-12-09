@@ -106,7 +106,7 @@ export default {
     little: ['{k} are gone. {who} says {m} are left. Is that right?', '{who} says {m} are left now. Is that right?'],
     middle: ['{k} went away. {who} says {m} are left. Is that right?', '{who} looks and says: {m} are left. Is that right?'],
     big: ['There were {n}, and {k} went away. {who} says {m} are left. Is that right?', '{who} is sure that {m} {things} are left. Is that right?'],
-    school: ['{k} of the {n} {things} went away. {who} says {m} are left. Is that right?', '{who} counts what is on the meadow and says {m} are left. Is that right?'],
+    school: ['{k} of the {n} {things} went away. {who} says {m} are left. Is that right?', '{who} looks at the meadow and says {m} are left. Is that right?'],
   },
   'N15:predict': {
     little: ['{n} {things}, you see {m}. How many are {hideout}?', 'There are {n}. How many are {hideout}?'],
