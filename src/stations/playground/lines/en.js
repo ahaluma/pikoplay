@@ -47,8 +47,10 @@ export default {
 
   // ---------- Some come, some go (Eulentour r.kommen*, r.gehen*, r.jetzt, r.noch)
   moreCome: ['{Look|Look}, more children are coming.', 'Here come more children.'],
+  moreComeOne: ['{Look|Look}, one more child is coming.', 'Here comes one more child.'],
   nowWaiting: (n) => `Now ${NUMBER[n]} are waiting.`,
   calledHome: ['Somebody is calling. Some have to go home.', 'It is time for some of them to go home.'],
+  calledHomeOne: ['Somebody is calling. One child has to go home.', 'It is time for one of them to go home.'],
   bye: ['Bye!', 'See you tomorrow!'],
   stillWaiting: (n) => (n === 1 ? 'Now only one is waiting.' : `Now ${NUMBER[n]} are still waiting.`),
 
@@ -81,6 +83,6 @@ export default {
   myTurn: 'My turn!',
   moveOn: [
     [['a', 'That was fast.'], ['b?', 'Again!'], ['p', 'Can we come back tomorrow?'], ['a', 'Yes. Come, we go back over the bridge.']],
-    [['a', 'Now the others have their turn.'], ['p', 'Shall we go back?'], ['a', 'Yes. Back over the bridge.']],
+    [['a', 'Everybody had a turn.'], ['p', 'Shall we go back?'], ['a', 'Yes. Back over the bridge.']],
   ],
 };

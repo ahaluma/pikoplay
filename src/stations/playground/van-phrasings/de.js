@@ -5,7 +5,7 @@ export default {
   'N11:recognize': {
     little: ['Wer ist der Letzte?', 'Wer steht ganz hinten?'],
     middle: ['Wer ist der Letzte in der Schlange?', 'Schau die Schlange an. Wer steht ganz hinten?'],
-    big: ['Wer steht ganz hinten in der Schlange?', 'Viele wollen ein Eis. Wer ist der Letzte in der Schlange?'],
+    big: ['Wer steht ganz hinten in der Schlange?', 'Die Kinder stehen für ein Eis an. Wer ist der Letzte in der Schlange?'],
     school: ['Am Ende der Schlange, weit weg vom Wagen: Wer steht dort?', 'Alle stehen für ein Eis an. Wer ist der Letzte in der Schlange?'],
   },
   'N6:recognize': {

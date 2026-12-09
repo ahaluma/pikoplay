@@ -63,8 +63,13 @@ async function serveAhead(ctx) {
   while (v.queue.length && isKid(ctx, v.queue[0])) {
     const c = v.queue.shift();
     await sell(ctx, ctx.pick(L().next));
+    // The child gets its ice cream over the counter and takes it along.
+    const treat = `treat-${(v.next += 1)}`, lift = TREAT[0].y - BENCH_SPOT[0].y;
+    await ctx.stage.add(treat, P.cone(v.kids.indexOf(c) % 3, 1), COUNTER[0], { size: SIZE.cone, layer: 'front' });
+    await ctx.stage.move(treat, { x: QUEUE_SPOT[0].x, y: QUEUE_SPOT[0].y + lift }, MOVE);
     await ctx.stage.say(c, L().thanks);
-    await Promise.all([ctx.stage.walk(c, OFF.right, 1400), moveUp(ctx)]);
+    await Promise.all([ctx.stage.walk(c, OFF.right, 1400), ctx.stage.move(treat, { x: OFF.right.x, y: OFF.right.y + lift }, 1400), moveUp(ctx)]);
+    ctx.stage.remove(treat);
   }
 }
 
@@ -202,7 +207,6 @@ async function ensureCones(ctx) {
   if (!v.gift) { v.gift = true; await dealUpTo(ctx, 1); }
 }
 
-const everyoneHas = (ctx, n) => sell(ctx, L().everyoneHas(n));
 
 // ---------- The events
 
@@ -388,7 +392,8 @@ events['ice-cream-van.scoops'] = {
       v.scoops = [];
       await dealUpTo(ctx, goal, { talkFirst: false });
     }
-    await everyoneHas(ctx, goal);
+    // Each got `per` of these scoops; with the one from before that makes `goal`.
+    await sell(ctx, L().eachGot(per, goal));
   },
 };
 

@@ -54,7 +54,8 @@ export default {
   underIs: (n) => `Under the leaf is ${the(n)}.`,
 
   // ---------- Bigger (Eulentour f.vorne, f.istGroesser)
-  fliesAhead: ['Flies are buzzing up ahead. {baby} wants to go forward.', 'There are flies further along. {baby} wants to go there.'],
+  fliesAhead: ['A fly is buzzing up ahead. {baby} wants to go forward.', 'There is a fly further along. {baby} wants to go there.'],
+  noFlyHere: ['No fly here.', 'There is no fly back here.'],
   isBigger: (a, b) => `${cap(the(a))} is bigger than ${the(b)}.`,
   isSmaller: (a, b) => `${cap(the(a))} is smaller than ${the(b)}.`,
 
@@ -107,7 +108,7 @@ export default {
   playerHunch: ['Was he not called {baby} once before?', 'Do we not know the name {baby} already?'],
   nameAgain: { little: ['The names come back.'], middle: ['Piko keeps saying the same names.', 'His names keep coming back.'] },
   playerAgain: ['Do his names not keep coming back?', 'Do you not always say the same names?'],
-  nameLast: { little: ['That was his name.'], middle: ['That was his name last time.', 'That is what I called him last time.'] },
+  nameLast: { little: ['That was his name.'], middle: ['That is what he was called lately.', 'That is what I called him lately.'] },
   nameOne: (name) => `${name}.`,
   nameSuspect: {
     little: ['That is a pattern.'],

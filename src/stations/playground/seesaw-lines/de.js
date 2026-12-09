@@ -14,8 +14,8 @@ export default {
 
   // ---------- Ankommen (Eulentour w.ankommen.*)
   arrive: [
-    [['a', 'Die Wippe ist frei.'], ['p', 'Wollen wir wippen?'], ['a', 'Ja. Ich setze mich auf diese Seite.']],
-    [['a', '{Schau|Schaut}, eine Wippe.'], ['b?', 'Da sitzt keiner drauf.'], ['p', 'Wollen wir wippen?'], ['a', 'Ja. Nimm du den anderen Sitz.']],
+    [['a', 'Die Wippe ist frei.'], ['p', 'Wollen wir wippen?'], ['a', 'Ja. Da können zwei drauf.']],
+    [['a', '{Schau|Schaut}, eine Wippe.'], ['b?', 'Da sitzt keiner drauf.'], ['p', 'Wollen wir wippen?'], ['a', 'Ja. Auf jede Seite einer.']],
   ],
   canIJoin: 'Darf ich mitwippen?',
   yesJoin: 'Na klar. Setz dich drauf.',
@@ -29,7 +29,8 @@ export default {
   isHeavier: (n) => `${cap(n.nom)} ist schwerer.`,
   youAreHeavier: 'Du bist schwerer.',
   heavierThanYou: 'Ich bin schwerer als du.',
-  notLikeThis: ['So geht es nicht auf und ab.', 'He, ich hänge hier unten fest.'],
+  notLikeThis: 'So geht es nicht auf und ab.',
+  stuck: (down) => (down ? 'He, ich hänge hier unten fest.' : 'He, ich hänge hier oben fest.'),
   iJoin: ['Ich setze mich dazu.', 'Wartet, ich helfe mit.'],
   nowItGoes: ['Jetzt wippt es!', 'Rauf und runter, rauf und runter!'],
 
@@ -68,13 +69,17 @@ export default {
   oneBigFull: 'Ein großer Eimer. Die Form ist voll.',
 
   // ---------- Die Sandkuchen (Eulentour w.jederGleich, w.schiebe, w.fuerDich)
-  turnOut: ['Umdrehen, abheben. Ein Sandkuchen!', 'Form umstürzen und hochheben. Da ist ein Kuchen.'],
+  turnOut: ['Umdrehen, abheben. Ein Sandkuchen nach dem anderen!', 'Form umstürzen und hochheben. Immer wieder.'],
   pushAcross: 'Hier sind es mehr. Ich schiebe einen hinüber.',
   sameNow: 'Jetzt hat jeder gleich viele.',
   oneForYou: 'Einer für dich. Einer für mich.',
 
   // ---------- Weitergehen (Eulentour w.weiter.*)
   moveOn: [
+    [['a', 'Rauf und runter. Mir kribbelt noch der Bauch.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. Zurück zur Brücke.']],
+    [['a', 'Das war lustig.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Zurück zur Brücke.']],
+  ],
+  moveOnSand: [
     [['a', 'Ich habe Sand in den Schuhen.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. {Klopf dich|Klopft euch} ab. Dann gehen wir zurück zur Brücke.']],
     [['a', 'Das war lustig.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Zurück zur Brücke.']],
   ],

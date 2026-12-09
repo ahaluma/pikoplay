@@ -249,7 +249,7 @@ events['queue-slide.next-step'] = {
 events['queue-slide.come'] = {
   async show(ctx) {
     const m = kidsWaiting(ctx).length, k = oneOrMore(ctx, 'queue-slide.come', ['N9-more'], ['N16'], 2, Math.min(2, 5 - m));
-    await tell(ctx, 'moreCome');
+    await tell(ctx, k === 1 ? 'moreComeOne' : 'moreCome');
     for (let i = 0; i < k; i++) {
       const c = await newKid(ctx, OFF.left);
       ctx.q.line.push(c);
@@ -284,7 +284,7 @@ events['queue-slide.go'] = {
     const k = oneOrMore(ctx, 'queue-slide.go', ['N9-fewer'], ['N17'], 2, Math.min(2, n - 1));
     // Those at the back go: the front ones are nearly there.
     const going = kids.slice(-k);
-    await tell(ctx, 'calledHome');
+    await tell(ctx, k === 1 ? 'calledHomeOne' : 'calledHome');
     for (const c of going) await ctx.stage.say(c, ctx.pick(L().bye));
     ctx.q.line = ctx.q.line.filter((c) => !going.includes(c));
     await Promise.all(going.map((c, i) => ctx.stage.walk(c, { x: OFF.left.x - i * 90, y: OFF.left.y }, 1500)));

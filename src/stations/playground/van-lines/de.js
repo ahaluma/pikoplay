@@ -18,8 +18,8 @@ export default {
     [['a', 'Der Eiswagen ist da!'], ['b?', 'Es ist so heiß heute.'], ['p', 'Holen wir uns ein Eis?'], ['a', 'Ja. Dann holen wir uns ein Eis.']],
     [['a', '{Schau|Schaut}, da kommt der Eiswagen.'], ['b?', 'Ich möchte ein Eis.'], ['p', 'Gehen wir hin?'], ['a', 'Ja. Wir gehen hin und stellen uns an.']],
   ],
-  longQueue: ['Die Schlange ist aber lang. Wir stellen uns hinten an.', 'Alle wollen ein Eis. Wir stellen uns hinten an.'],
-  moreBehind: ['{Schau|Schaut}, hinter uns kommen noch welche.', 'Jetzt stehen auch hinter uns welche.'],
+  longQueue: ['Wir sind nicht die Ersten. Wir stellen uns hinten an.', 'Andere wollen auch ein Eis. Wir stellen uns hinten an.'],
+  moreBehind: ['{Schau|Schaut}, hinter uns geht die Schlange weiter.', 'Jetzt sind wir nicht mehr die Letzten.'],
 
   // ---------- In der Schlange (Eulentour e.letzter, e.hintenSteht, e.vorUns, e.vorUnsSind)
   waitInQueue: ['Warten ist gar nicht so leicht.', 'Bald sind wir dran.'],
@@ -64,7 +64,7 @@ export default {
   // ---------- Die Kugeln (Eulentour e.habe, e.jederHat, e.jederEine)
   scoopsLeft: (n) => `Ich habe noch ${ZAHL[n]} Kugeln übrig.`,
   thisHasMore: 'Hier sind es mehr. Ich gebe eine ab.',
-  everyoneHas: (n) => (n === 1 ? 'Jetzt hat jeder eine.' : `Jetzt hat jeder ${ZAHL[n]}.`),
+  eachGot: (k, n) => `Jeder bekommt ${ZAHL[k]} davon. Mit der ersten Kugel hat jetzt jeder ${ZAHL[n]}.`,
   enjoy: ['{Lass es dir|Lasst es euch} schmecken.', 'Guten Appetit!'],
 
   // ---------- Auf der Bank (Eulentour e.hastMehr, e.eineMehr, e.nMehr)

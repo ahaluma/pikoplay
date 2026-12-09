@@ -5,7 +5,7 @@ export default {
   'N11:recognize': {
     little: ['Who is last in the queue?', 'Who is right at the back?'],
     middle: ['Who is the last one in the queue?', 'Look at the queue. Who is last?'],
-    big: ['Look at the end of the queue. Who is last?', 'Lots of children are queueing. Who is the last one?'],
+    big: ['Look at the end of the queue. Who is last?', 'Children are queueing for ice cream. Who is the last one?'],
     school: ['Look where the queue ends, away from the van. Who is last?', 'Everybody is queueing for ice cream. Who is the last one?'],
   },
   'N6:recognize': {

@@ -15,8 +15,8 @@ export default {
 
   // ---------- Arriving (Eulentour w.ankommen.*)
   arrive: [
-    [['a', 'The seesaw is free.'], ['p', 'Can we seesaw?'], ['a', 'Yes. I will sit on this side.']],
-    [['a', '{Look|Look}, a seesaw.'], ['b?', 'Nobody is on it.'], ['p', 'Shall we seesaw?'], ['a', 'Yes. Take the other seat.']],
+    [['a', 'The seesaw is free.'], ['p', 'Can we seesaw?'], ['a', 'Yes. Two can sit on it.']],
+    [['a', '{Look|Look}, a seesaw.'], ['b?', 'Nobody is on it.'], ['p', 'Shall we seesaw?'], ['a', 'Yes. One on each side.']],
   ],
   canIJoin: 'Can I seesaw with you?',
   yesJoin: 'Yes, of course. Come and sit on it.',
@@ -30,7 +30,8 @@ export default {
   isHeavier: (n) => `${cap(n)} is heavier.`,
   youAreHeavier: 'You are heavier.',
   heavierThanYou: 'I am heavier than you.',
-  notLikeThis: ['It does not go up and down like this.', 'Hey, I am stuck down here.'],
+  notLikeThis: 'It does not go up and down like this.',
+  stuck: (down) => (down ? 'Hey, I am stuck down here.' : 'Hey, I am stuck up here.'),
   iJoin: ['I will sit with you.', 'Wait, I will help.'],
   nowItGoes: ['Now it seesaws!', 'Up and down, up and down!'],
 
@@ -69,13 +70,18 @@ export default {
   oneBigFull: 'One big bucket. The mould is full.',
 
   // ---------- The sand cakes (Eulentour w.jederGleich, w.schiebe, w.fuerDich)
-  turnOut: ['Turn it over, lift it off. A sand cake!', 'Upside down, and lift. There is a cake.'],
+  turnOut: ['Turn it over, lift it off. One sand cake after the other!', 'Upside down, and lift. Again and again.'],
   pushAcross: 'This one has more. I will push one across.',
   sameNow: 'Now everybody has the same number.',
   oneForYou: 'One for you, one for me.',
 
   // ---------- Going on (Eulentour w.weiter.*)
   moveOn: [
+    [['a', 'Up and down. My tummy is still tickling.'], ['p', 'Shall we go back?'], ['a', 'Yes. Back to the bridge.']],
+    [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'Back over the bridge.']],
+  ],
+  // They were in the sandpit, but no cakes stand there.
+  moveOnSand: [
     [['a', 'I have sand in my shoes.'], ['p', 'Shall we go back?'], ['a', 'Yes. Shake it off, then we go back to the bridge.']],
     [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'Back over the bridge.']],
   ],
