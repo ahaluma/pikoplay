@@ -6,7 +6,7 @@ export default {
   words: { things: 'Kugeln', singular: { Kugeln: 'Kugel', Perlen: 'Perle' } },
   things: { balls: 'Kugeln', pairs: 'Paare', beads: 'Perlen' },
   // ---------- Ein Spiel (Eulentour heute.*)
-  today: { balls: 'Heute nehmen wir die Kugeln.', cards: 'Heute nehmen wir die Karten.', beads: 'Heute nehmen wir die Perlen.' },
+  today: { balls: 'Heute nehmen wir die Kugeln.', cards: 'Heute nehmen wir die Karten.', beads: 'Heute nehmen wir die Perlen.', colours: 'Heute raten wir Farben.' },
   // ---------- Der Kugelautomat (Eulentour ku.*)
   rules: {
     little: ['Blau für dich. Rot für mich.'],
@@ -75,7 +75,7 @@ export default {
   },
   // ---------- Welches Spiel (Eulentour w.*)
   which: ['Welches Spiel spielen wir?'],
-  take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.' },
+  take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.', colours: 'Ich nehme Farbe raten.' },
   then: ['Dann spielen wir das.'],
   starBoth: ['Wir bekommen beide einen Stern.', 'Für jeden von uns kommt ein Stern an die Tafel.'],
   // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
@@ -144,7 +144,53 @@ export default {
     piko: { little: ['Ich habe mehr Sterne.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gesammelt.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Dieses Mal habe ich mehr gesammelt. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Raten.', 'Dieses Mal habe ich mehr gesammelt. Beim nächsten Mal sieht es vielleicht anders aus.'] },
     both: ['Wir haben gleich viele Sterne.'],
   },
+  // ---------- Rate die Farbe (neu, die Idee des Nutzers vom 9. Dezember 2026; nicht aus Eulentour)
+  raceOrColours: ['Wettrennen oder Farbe raten?', 'In der Kiste sind zwei Spiele. Wettrennen oder Farbe raten?'],
+  takeMachine: { balls: 'Ich nehme das Wettrennen.', colours: 'Ich nehme Farbe raten.' },
+  colourRule: {
+    little: ['Wir raten die Farbe. Richtig geraten, dann darfst du die Kugel behalten.'],
+    middle: ['Wir raten, welche Farbe herauskommt. Wer richtig rät, behält die Kugel.'],
+    big: ['Wir raten abwechselnd, welche Farbe herauskommt. Wer richtig rät, behält die Kugel. Sieben Runden.'],
+    school: ['Wir raten abwechselnd, welche Farbe herauskommt. Wer richtig rät, behält die Kugel, sonst bekommt sie keiner. Sieben Runden.'],
+  },
+  iStart: ['Ich fange an.', 'Heute fange ich an.'],
+  fillFirst: { little: ['Schau mal, was drin ist.'], middle: ['Ich fülle den Automaten. Schau genau, was drin ist.'] },
+  fillAgain: ['Ich mische neu.', 'Neue Kugeln.', 'Ich fülle neu.'],
+  yourGuess: ['Welche Farbe rätst du?', 'Was rätst du?'],
+  iGuess: { blue: 'Ich rate Blau.', red: 'Ich rate Rot.', yellow: 'Ich rate Gelb.' },
+  guessForYou: { blue: 'Dann rate ich für dich: Blau.', red: 'Dann rate ich für dich: Rot.', yellow: 'Dann rate ich für dich: Gelb.' },
+  pikoGuess: {
+    blue: ['Blaue sind die meisten. Ich rate Blau.', 'Ich rate Blau. Davon sind die meisten drin.'],
+    red: ['Rote sind die meisten. Ich rate Rot.', 'Ich rate Rot. Davon sind die meisten drin.'],
+    yellow: ['Gelbe sind die meisten. Ich rate Gelb.', 'Ich rate Gelb. Davon sind die meisten drin.'],
+  },
+  keepYou: { blue: ['Blau! Die Kugel gehört dir.'], red: ['Rot! Die Kugel gehört dir.'], yellow: ['Gelb! Die Kugel gehört dir.'] },
+  keepMe: { blue: ['Blau! Die behalte ich.'], red: ['Rot! Die behalte ich.'], yellow: ['Gelb! Die behalte ich.'] },
+  nobody: { blue: ['Blau. Die bekommt keiner.', 'Eine blaue. Die kommt zurück in die Kiste.'], red: ['Rot. Die bekommt keiner.', 'Eine rote. Die kommt zurück in die Kiste.'], yellow: ['Gelb. Die bekommt keiner.', 'Eine gelbe. Die kommt zurück in die Kiste.'] },
+  kept: (me, piko) => `Du hast ${balls(me)} behalten. Ich habe ${balls(piko)}.`,
+  colourWon: {
+    me: { little: ['Du hast mehr Kugeln.'], middle: ['Du hast mehr Kugeln behalten.', 'Du hast öfter richtig geraten.'], big: ['Du hast öfter richtig geraten als ich.', 'Du hast mehr Kugeln behalten. Heute warst du dran mit Glück.'] },
+    piko: { little: ['Ich habe mehr Kugeln.'], middle: ['Dieses Mal hatte ich Glück.', 'Ich habe öfter richtig geraten.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Ich habe öfter richtig geraten. Das kann beim nächsten Mal anders sein.'], school: ['Dieses Mal hatte ich Glück. Auch wenn man klug rät, entscheidet am Ende der Zufall.'] },
+    both: ['Wir haben gleich viele Kugeln.', 'Unentschieden. Wir haben gleich viele.'],
+  },
+  ballRows: {
+    little: ['Oben liegen meine Kugeln. Unten liegen deine.'],
+    middle: ['Oben liegen meine Kugeln. Unten liegen deine.'],
+    big: ['Oben liegen meine Kugeln, unten deine. So kann man gut vergleichen.'],
+  },
+  colourName: { blue: 'Blau', red: 'Rot', yellow: 'Gelb' },
+  colourBalls: { blue: 'blaue Kugeln', red: 'rote Kugeln', yellow: 'gelbe Kugeln' },
+  mostSay: { blue: 'Von Blau sind die meisten.', red: 'Von Rot sind die meisten.', yellow: 'Von Gelb sind die meisten.' },
+  countColour: (c, n) => `${{ blue: 'Blau', red: 'Rot', yellow: 'Gelb' }[c]}: ${n === 0 ? 'keine' : ['', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n}.`,
+  canSay: (yes) => (yes ? 'Ja, die können kommen.' : 'Nein, die können nicht kommen.'),
+  canShow: (c, n, all) => {
+    const adj = { blue: 'blaue', red: 'rote', yellow: 'gelbe' }[c];
+    if (n === 0) return `Es sind gar keine ${adj}n drin. Eine ${adj} kann nicht kommen.`;
+    if (n === all) return `Es sind nur ${adj} drin. Es kommt ganz sicher eine ${adj}.`;
+    return n === 1 ? `Eine ${adj} ist drin. Die kann kommen.` : `Es sind ${adj} drin. Eine ${adj} kann kommen.`;
+  },
 };
 
 const pairs = (n) => (n === 0 ? 'noch kein Paar' : n === 1 ? 'ein Paar' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] ?? n} Paare`);
 const stars = (n) => (n === 0 ? 'noch keinen Stern' : n === 1 ? 'einen Stern' : `${['', '', 'zwei'][n] ?? n} Sterne`);
+const balls = (n) => (n === 0 ? 'keine Kugel' : n === 1 ? 'eine Kugel' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben'][n] ?? n} Kugeln`);
