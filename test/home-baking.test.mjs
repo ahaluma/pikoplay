@@ -97,7 +97,7 @@ test('300 visits end with the cake baked from as many eggs as the recipe needs, 
   }
   assert.ok(short > 30 && full > 30, `${short} short, ${full} full`);
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['M3:recognize', 'M6:check', 'M6:predict', 'M6:recognize', 'N13:recognize', 'N14:do', 'N15:apply', 'N16:apply', 'N17:apply', 'N20:apply', 'N5:do', 'N6:recognize', 'N8-same:recognize']);
+  assert.deepEqual([...asked].sort(), ['M3:recognize', 'M6:check', 'M6:predict', 'M6:recognize', 'N13:recognize', 'N14:do', 'N15:apply', 'N16:apply', 'N17:apply', 'N20:apply', 'N5:do', 'N6:recognize', 'N8-same:recognize', 'N9-fewer:recognize', 'N9-more:recognize']);
 });
 
 test('the eggs the child takes out stay on the table until somebody counts them against the recipe', async () => {

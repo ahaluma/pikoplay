@@ -14,12 +14,6 @@ export default {
     big: ['Wir waren {n}, und jetzt kommt einer dazu. Wie viele sind wir jetzt?', 'Zu unserer Gruppe von {n} kommt einer dazu. Wie viele sind wir jetzt?'],
     school: ['Wir waren {n}. Dann kam noch einer dazu. Wie viele sind wir jetzt?', 'Zu uns {n} kommt einer dazu. Wie viele sind wir jetzt?'],
   },
-  'N16:apply': {
-    little: ['Wir waren {m}. {k} dazu. Wie viele jetzt?', '{m} und {k} dazu. Wie viele jetzt?'],
-    middle: ['Wir waren {m}, und {k} kommen dazu. Wie viele sind wir jetzt?', '{m} von uns waren da. {k} kommen dazu. Wie viele sind wir jetzt?'],
-    big: ['Wir waren {m} am Wegweiser, dann kommen {k} dazu. Wie viele sind wir jetzt?', 'Es waren schon {m} von uns da, und {k} kommen dazu. Wie viele sind wir jetzt?'],
-    school: ['Wir waren {m}. Dann kamen {k} dazu. Wie viele sind wir jetzt?', 'Zu uns {m} am Wegweiser kommen {k} dazu. Wie viele sind wir jetzt?'],
-  },
   'N4:check': {
     little: ['{who} hat gezählt. Jeden einmal?', 'Hat {who} jeden gezählt?'],
     middle: ['{who} hat uns gezählt. Hat {who} jeden einmal gezählt?', 'Hat {who} jeden von uns einmal gezählt?'],
@@ -32,17 +26,11 @@ export default {
     big: ['Hier geht der Weg in zwei Richtungen. Wo ist {place}?', 'Wir schauen in Laufrichtung. Wo ist {place}?'],
     school: ['Hier teilt sich der Weg. In Laufrichtung gesehen: Wo ist {place}?', 'Wir schauen, wohin wir gehen. Welches Ende vom Weg ist {place}?'],
   },
-  'N17:predict': {
-    little: ['Gleich gehen {k}. Wie viele sind dann übrig?', 'Wir sind {n}. {k} gehen gleich. Wie viele übrig?'],
-    middle: ['Wir sind {n}. Gleich gehen {k} weiter. Wie viele sind dann übrig?', '{n} von uns sind da, und {k} gehen gleich weiter. Wie viele sind dann übrig?'],
-    big: ['Wir sind jetzt {n}, und gleich gehen {k} weiter. Wie viele sind dann übrig?', 'Bevor jemand geht: Wir sind {n}, und {k} gehen weiter. Wie viele sind dann übrig?'],
-    school: ['Wir sind jetzt {n}. Gleich gehen {k} allein weiter. Wie viele sind dann übrig?', 'Denk voraus: {n} von uns, und {k} gehen gleich. Wie viele sind dann übrig?'],
-  },
-  'N17:apply': {
-    little: ['{k} sind weg. Wie viele sind übrig?', 'Wir waren {n}. {k} sind weg. Wie viele übrig?'],
-    middle: ['Wir waren {n}, und {k} sind weitergegangen. Wie viele sind übrig?', '{n} von uns waren da. {k} sind weitergegangen. Wie viele sind übrig?'],
-    big: ['Wir waren {n}, dann gehen {k} allein weiter. Wie viele sind noch übrig?', 'Am Wegweiser waren wir {n}, und {k} gehen weiter. Wie viele sind noch übrig?'],
-    school: ['Wir waren {n}. Dann gehen {k} allein weiter. Wie viele sind jetzt übrig?', 'Von uns {n} am Wegweiser gehen {k} weiter. Wie viele sind noch übrig?'],
+  'N9-fewer:predict': {
+    little: ['Gleich geht einer. Wie viele sind wir dann?', 'Wir sind {n}. Einer geht gleich. Wie viele dann?'],
+    middle: ['Wir sind {n}. Gleich geht einer weiter. Wie viele sind wir dann?', '{n} von uns sind da, und einer geht gleich weiter. Wie viele dann?'],
+    big: ['Wir sind jetzt {n}, und gleich geht einer weiter. Wie viele sind wir dann?', 'Bevor jemand geht: Wir sind {n}, und einer geht weiter. Wie viele sind wir dann?'],
+    school: ['Wir sind jetzt {n}. Gleich geht einer allein weiter. Wie viele sind wir dann?', 'Denk voraus: {n} von uns, und einer geht gleich. Wie viele sind wir dann?'],
   },
   'N9-fewer:recognize': {
     little: ['Einer geht weiter. Wie viele jetzt?', 'Einer ist weg. Wie viele sind wir?'],

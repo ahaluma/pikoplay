@@ -56,4 +56,17 @@ export default {
     big: ['Der Eierkarton oder das Rezept: Was ist schwerer zu tragen?', 'Schau dir beide Sachen an. Was ist schwerer zu tragen?'],
     school: ['Denk an den Eierkarton und das Rezept. Was ist schwerer zu tragen?', 'Was von beiden ist schwerer zu tragen, der Eierkarton oder das Rezept?'],
   },
+  // Ein Ei mehr aus dem neuen Karton, ein Ei aufgeschlagen: erst eins, später mehr (N16, N17 oben).
+  'N9-more:recognize': {
+    little: ['{m} und eins dazu. Wie viele?', 'Noch ein Ei dazu. Wie viele jetzt?'],
+    middle: ['{m} {things} und eins dazu. Wie viele sind es zusammen?', 'Wir hatten {m}, und eins kommt dazu. Wie viele jetzt?'],
+    big: ['Wir hatten {m} {things}, und eins kommt aus dem Kühlschrank dazu. Wie viele jetzt?', 'Hier sind {m} {things} und eins dazu. Wie viele sind es zusammen?'],
+    school: ['Wir hatten {m} {things}, dann kam eins dazu. Wie viele sind es zusammen?', 'Aus dem neuen Karton kommt ein Ei dazu. Wie viele sind es jetzt zusammen?'],
+  },
+  'N9-fewer:recognize': {
+    little: ['Eins ist drin. Wie viele liegen noch?', 'Ein Ei ist drin. Wie viele liegen noch da?'],
+    middle: ['Eins ist in der Schüssel. Wie viele {things} liegen noch da?', '{n} {things} waren da. Eins ist drin. Wie viele liegen noch da?'],
+    big: ['Es waren {n} {things}, und eins ist in der Schüssel. Wie viele liegen noch da?', '{who} hat eins von den {n} {things} aufgeschlagen. Wie viele liegen noch da?'],
+    school: ['Von den {n} {things} ist schon eins in der Schüssel. Wie viele liegen noch da?', 'Es waren {n} {things}. Eins ist aufgeschlagen. Wie viele liegen noch auf dem Tisch?'],
+  },
 };

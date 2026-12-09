@@ -95,4 +95,17 @@ export default {
     big: ['There were {n}, and {k} flew away. {who} says {m} are left. Is that right?', '{who} is sure {m} ducks are left now. Is that right?'],
     school: ['{k} of the {n} ducks flew off. {who} says {m} are left. Is that right?', '{who} counts what is left and says {m}. Is that right?'],
   },
+  // One duck lands or flies away (one more, one fewer); two or more are N16 and N17 above.
+  'N9-more:recognize': {
+    little: ['{n} ducks. One more landed. How many now?', 'Splash, one more! How many ducks now?'],
+    middle: ['We had {n} ducks, and one more just landed. How many are there now?', 'One more came for the bread. How many ducks are there now?'],
+    big: ['There were {n} ducks, and one more just landed. How many are there now?', 'One more smelled the bread and joined the {n}. How many now?'],
+    school: ['There were {n} ducks on the pond, and one more just landed. How many are there now?', 'One more joined the {n} ducks that were already here. How many ducks is that now?'],
+  },
+  'N9-fewer:recognize': {
+    little: ['{n} ducks. One flew away. How many now?', 'Bye, duck! How many ducks now?'],
+    middle: ['We had {n} ducks, and one flew off. How many are there now?', 'One duck had enough and flew away. How many are there now?'],
+    big: ['There were {n} ducks, and one just flew away. How many are there now?', 'One duck had enough bread and flew off. How many ducks are there now?'],
+    school: ['There were {n} ducks on the pond, and one just flew away. How many are there now?', 'One of our {n} ducks had enough and flew off. How many ducks are there now?'],
+  },
 };

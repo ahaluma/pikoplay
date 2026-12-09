@@ -12,7 +12,7 @@
 // eggs the child splits between the two cartons stay where they are (docs/concept.md, "Every answer counts").
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
-import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { linesFor, text as storyText, talk as storyTalk, numberCards, oneOrMore } from '../story.js';
 import { cartonPlace } from '../../stage/things.js';
 import { SHORT_BY } from '../../../content/model/states/home.js';
 import { goOut } from './go-out.js';
@@ -367,11 +367,16 @@ events['bake-cake.new-carton'] = {
   async prepare(ctx) {
     ctx.facts.shift = Math.floor(ctx.random() * 3);
   },
+  // One egg more: one more; two or more: adding (decided 9 December 2026, first one, later more).
   questions: {
-    'N16:apply': (ctx) => ({
+    'N9-more:recognize': (ctx) => (ctx.facts.vars.k === 1 ? {
       answer: { kind: 'number', options: numberCards(ctx.v.eggs, ctx.facts.shift ?? 1, { min: 1, max: 10 }) },
       correct: ctx.v.eggs, say: (n) => L().togetherSay(n),
-    }),
+    } : null),
+    'N16:apply': (ctx) => (ctx.facts.vars.k >= 2 ? {
+      answer: { kind: 'number', options: numberCards(ctx.v.eggs, ctx.facts.shift ?? 1, { min: 1, max: 10 }) },
+      correct: ctx.v.eggs, say: (n) => L().togetherSay(n),
+    } : null),
   },
   async reveal(ctx, result) {
     const v = ctx.v;
@@ -435,7 +440,8 @@ events['bake-cake.crack'] = {
     await ensureEggs(ctx);
     v.cracker = ctx.friend();
     await talk(ctx, 'whoCracks', v.cracker);
-    const n = v.row.length, k = n >= 4 ? 2 : 1;
+    // One egg first, later two (decided 9 December 2026): one for a child who practises one fewer.
+    const n = v.row.length, k = oneOrMore(ctx, 'bake-cake.crack', ['N9-fewer'], ['N17'], 2, n >= 3 ? 2 : 1);
     await crack(ctx, k);
     v.cracked = true;
     return { left: n - k, vars: { n, k, things: L().things.eggs } };
@@ -444,11 +450,16 @@ events['bake-cake.crack'] = {
     ctx.facts.shift = Math.floor(ctx.random() * 3);
   },
   questions: {
-    'N17:apply': (ctx) => ({
+    'N9-fewer:recognize': (ctx) => (ctx.facts.vars.k === 1 ? {
       who: ctx.v.cracker,
       answer: { kind: 'number', options: numberCards(ctx.facts.left, ctx.facts.shift ?? 1, { min: 0, max: 10 }) },
       correct: ctx.facts.left, say: (n) => L().lyingSay(n),
-    }),
+    } : null),
+    'N17:apply': (ctx) => (ctx.facts.vars.k >= 2 ? {
+      who: ctx.v.cracker,
+      answer: { kind: 'number', options: numberCards(ctx.facts.left, ctx.facts.shift ?? 1, { min: 0, max: 10 }) },
+      correct: ctx.facts.left, say: (n) => L().lyingSay(n),
+    } : null),
   },
   async reveal(ctx, result) {
     const v = ctx.v;

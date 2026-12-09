@@ -312,6 +312,12 @@ export default {
     big: ['Es sind {n} {things}. Gleich kommt einer dazu. Wie viele sind es dann?', 'Zu den {n} kommt gleich einer dazu. Wie viele sind es dann?'],
     school: ['Es sind {n} {things}. Gleich kommt noch einer dazu. Wie viele sind es dann?', 'Denk voraus: {n} {things} und einer dazu. Wie viele sind das?'],
   },
+  'N9-fewer:predict': {
+    little: ['{n}, und einer geht. Wie viele dann?', 'Gleich geht einer weg. Wie viele dann?'],
+    middle: ['Es sind {n}. Gleich geht einer weg. Wie viele sind es dann?', 'Geht einer weg, wie viele {things} sind es dann?'],
+    big: ['Es sind {n} {things}. Gleich geht einer weg. Wie viele sind es dann?', 'Von den {n} geht gleich einer weg. Wie viele sind es dann?'],
+    school: ['Es sind {n} {things}. Gleich geht einer weg. Wie viele sind es dann noch?', 'Denk voraus: {n} {things}, und einer geht. Wie viele sind das dann?'],
+  },
   'N9-fewer:recognize': {
     little: ['{n} {things}. Einer geht weg. Wie viele jetzt?', 'Einer ist weg. Wie viele sind es jetzt?'],
     middle: ['{n} {things}. Einer geht weg. Wie viele sind es jetzt?', 'Hier sind {n} {things}, einer geht weg. Wie viele sind es jetzt?'],

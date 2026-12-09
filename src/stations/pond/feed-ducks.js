@@ -12,6 +12,7 @@ import { language, SOURCE } from '../../core/languages.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { PICTURES, SIZE, BAG, BOARD, STAND, OFFSTAGE, OUT_AGAIN, water, farOut, atBank, boardPlace } from './scene.js';
+import { wantsOne } from '../story.js';
 
 const SWIM = 900, FLY = 1100;
 
@@ -344,10 +345,13 @@ events['feed-ducks.land'] = {
     return { n, k, up: delta > 0, total: ctx.next.ducks, claim: Math.max(1, ctx.next.ducks + off) };
   },
   questions: {
-    'N16:apply': (ctx) => (ctx.facts.up ? { vars: { m: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, ctx.facts.k % 3, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
-    'N16:check': (ctx) => (ctx.facts.up ? { claim: L().claimNow(ctx.facts.claim), vars: { m: ctx.facts.n, k: ctx.facts.k, n: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
-    'N17:apply': (ctx) => (!ctx.facts.up ? { vars: { n: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
-    'N17:check': (ctx) => (!ctx.facts.up ? { claim: L().claimNow(ctx.facts.claim), vars: { n: ctx.facts.n, k: ctx.facts.k, m: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
+    // One lands or flies away: one more, one fewer. Two or more: adding and taking away (decided 9 December 2026).
+    'N9-more:recognize': (ctx) => (ctx.facts.up && ctx.facts.k === 1 ? { vars: { n: ctx.facts.n }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
+    'N9-fewer:recognize': (ctx) => (!ctx.facts.up && ctx.facts.k === 1 ? { vars: { n: ctx.facts.n }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
+    'N16:apply': (ctx) => (ctx.facts.up && ctx.facts.k >= 2 ? { vars: { m: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, ctx.facts.k % 3, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
+    'N16:check': (ctx) => (ctx.facts.up && ctx.facts.k >= 2 ? { claim: L().claimNow(ctx.facts.claim), vars: { m: ctx.facts.n, k: ctx.facts.k, n: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
+    'N17:apply': (ctx) => (!ctx.facts.up && ctx.facts.k >= 2 ? { vars: { n: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
+    'N17:check': (ctx) => (!ctx.facts.up && ctx.facts.k >= 2 ? { claim: L().claimNow(ctx.facts.claim), vars: { n: ctx.facts.n, k: ctx.facts.k, m: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
   },
   async reveal(ctx, result) {
     await confirmOrCount(ctx, result, ctx.pond.ducks, pluralDucks(ctx.facts.total));
@@ -371,6 +375,12 @@ export default {
   activity: 'feed-ducks',
   // From five: ducks land or fly away. Younger children do not get that scene at all.
   leaveOut: (ctx, event) => event === 'feed-ducks.land' && young(ctx),
+  // One duck lands or flies away for a child who practises one more or one fewer, two for adding and taking away.
+  prefer: (ctx, options, world) => {
+    const one = wantsOne(ctx, 'feed-ducks.land', ['N9-more', 'N9-fewer'], ['N16', 'N17']);
+    if (one === null) return options;
+    return options.filter((o) => o.event !== 'feed-ducks.land' || (Math.abs(o.state.world.ducks - world.ducks) === 1) === one);
+  },
   // The words the questions fill in, per language: things, singular, figure (src/play/visit.js).
   words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
   // The pond's own wording of the questions whose shared wording fits another scene (phrasings.js).

@@ -99,7 +99,6 @@ events['who-comes-along.arrives'] = {
   },
   questions: {
     'N9-more:recognize': (ctx) => ({ vars: { n: ctx.facts.m }, answer: { kind: 'number', options: cards(ctx, ctx.facts.total) }, correct: ctx.facts.total, say: weAre }),
-    'N16:apply': (ctx) => ({ vars: { m: ctx.facts.m, k: 1 }, answer: { kind: 'number', options: cards(ctx, ctx.facts.total) }, correct: ctx.facts.total, say: weAre }),
   },
   async reveal(ctx, result) {
     await confirmOrCount(ctx, result, ctx.facts.total);
@@ -183,12 +182,11 @@ events['who-comes-along.leaves'] = {
   },
   // Only "how many will we be then?" is asked before they go; everything else after.
   async prepare(ctx, type) {
-    if (type !== 'N17:predict') await leave(ctx);
+    if (type !== 'N9-fewer:predict') await leave(ctx);
   },
   questions: {
-    'N17:predict': (ctx) => (ctx.cross.left ? null
-      : { vars: { n: ctx.facts.n, k: 1 }, answer: { kind: 'number', options: cards(ctx, ctx.facts.total) }, correct: ctx.facts.total, say: (v) => L().areLeft(v) }),
-    'N17:apply': (ctx) => ({ vars: { n: ctx.facts.n, k: 1 }, answer: { kind: 'number', options: cards(ctx, ctx.facts.total) }, correct: ctx.facts.total, say: (v) => L().areLeft(v) }),
+    'N9-fewer:predict': (ctx) => (ctx.cross.left ? null
+      : { vars: { n: ctx.facts.n }, answer: { kind: 'number', options: cards(ctx, ctx.facts.total) }, correct: ctx.facts.total, say: (v) => L().areLeft(v) }),
     'N9-fewer:recognize': (ctx) => ({ vars: { n: ctx.facts.n }, answer: { kind: 'number', options: cards(ctx, ctx.facts.total) }, correct: ctx.facts.total, say: weAre }),
   },
   async reveal(ctx, result) {

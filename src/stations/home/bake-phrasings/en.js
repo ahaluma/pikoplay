@@ -56,4 +56,17 @@ export default {
     big: ['The egg carton or the recipe: which is heavier to carry?', 'Look at both things. Which one is heavier to carry?'],
     school: ['Think about the egg carton and the recipe. Which is heavier to carry?', 'Which of the two is heavier to carry, the egg carton or the recipe?'],
   },
+  // One more egg from the new carton, one egg cracked: first one, later more (N16, N17 above).
+  'N9-more:recognize': {
+    little: ['{m} and one more. How many?', 'One more egg. How many now?'],
+    middle: ['{m} {things} and one more. How many are there together?', 'We had {m}, and one more came. How many now?'],
+    big: ['We had {m} {things}, and one more came from the fridge. How many now?', 'There are {m} {things} and one more. How many are there together?'],
+    school: ['We had {m} {things}, then one more came. How many are there together?', 'From the new carton comes one more egg. How many are there together now?'],
+  },
+  'N9-fewer:recognize': {
+    little: ['One is in. How many still here?', 'One cracked. How many are still lying here?'],
+    middle: ['One is in the bowl. How many {things} are still lying there?', '{n} {things} were here. One is in. How many still lie there?'],
+    big: ['There were {n} {things}, and one is in the bowl. How many are still lying there?', '{who} cracked one of the {n} {things}. How many are still lying there?'],
+    school: ['Of the {n} {things}, one is in the bowl already. How many are still lying there?', 'There were {n} {things}. One is cracked. How many are still lying on the table?'],
+  },
 };

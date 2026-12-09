@@ -89,8 +89,10 @@ test('a run ends for every age, plays every registered place, and asks most of w
     const withQuestions = newRun(model, { age, stations: STATION_IDS }).todo.filter((t) => t.wanted.length).map((t) => t.activity);
     assert.deepEqual([...new Set(run.answers.map((a) => a.activity))].sort(), withQuestions.sort(), `age ${age}: not every activity was played`);
     // What cannot come (ducks landing before five, a check that only follows an answer that did not fit) is
-    // listed in the report as not reached; the rest comes.
-    assert.ok(asked.size / wanted >= (age < 5 ? 0.6 : 0.75), `age ${age}: only ${asked.size} of ${wanted} questions came up`);
+    // listed in the report as not reached; the rest comes. Since one more and adding share a scene (one comes
+    // first, later more, 9 December 2026), a scene like the ducks landing holds more questions, so a little less
+    // of it comes within the visits of a run.
+    assert.ok(asked.size / wanted >= (age < 5 ? 0.6 : 0.7), `age ${age}: only ${asked.size} of ${wanted} questions came up`);
     assert.equal(asked.size + notReached(run).length, wanted);
   }
 });

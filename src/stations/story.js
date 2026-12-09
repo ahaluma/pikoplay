@@ -50,3 +50,21 @@ export function numberCards(n, shift, { min = 0, max = 20 } = {}) {
   if (start + 2 > max) start = Math.max(min, max - 2);
   return [start, start + 1, start + 2];
 }
+
+// Somebody comes or goes (decided 9 December 2026, a rule for every station): first one (one more, one fewer),
+// later more than one (adding, taking away). wantsOne(ctx, event, one, many) says which the child's plan wants
+// first among the questions of the event still open: true for one of the families `one` (such as ['N9-more']),
+// false for one of `many` (['N16']), null when it wants none of them. The controller puts the questions in order
+// (a child practising one more gets that question, not adding).
+export function wantsOne(ctx, event, one, many) {
+  const own = ctx.model.activity[event.split('.')[0]]?.events.find((e) => e.id === event)?.questions ?? [];
+  const of = (q, families) => families.some((f) => q.startsWith(`${f}-`) || q.startsWith(`${f}:`));
+  const first = (ctx.plan.questions ?? []).find((q) => own.includes(q) && !ctx.asked?.includes(q) && (of(q, one) || of(q, many)));
+  return first ? of(first, one) : null;
+}
+// How many come or go: 1 when the child practises one more, otherwise `more` (2 or more), at most `most`.
+export function oneOrMore(ctx, event, one, many, more = 2, most = more) {
+  const w = wantsOne(ctx, event, one, many);
+  const k = w === true ? 1 : w === false ? more : ctx.random() < 0.5 ? 1 : more;
+  return Math.max(1, Math.min(k, most));
+}

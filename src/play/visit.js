@@ -28,6 +28,9 @@
 //                        (null when nothing was asked)
 //   next(ctx, options)   optional: which successor state comes (e.g. the follow-up only when bread is short)
 //
+// The script may also have prefer(ctx, options, world): the ways on it prefers before an event is chosen (each option
+// { event, state }); none preferred means all stay (the ducks: one lands for a child who practises one more).
+//
 // A question spec:
 //   vars     values for the placeholders: { n, m, k, place, hideout, things, figure }
 //   answer   what the child does: { kind: 'number' | 'words' | 'yesno' | 'side' | 'pick' | 'countAlong' | 'tapEach' | 'putOut' | 'split', ... }
@@ -330,7 +333,10 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
     // The script may leave an event out for this child (ducks land only from five), if the visit can go on without it.
     const all = successors(sm, s);
     const kept = all.filter((o) => !script.leaveOut?.(ctx, o.event));
-    const options = kept.length ? kept : all;
+    const left = kept.length ? kept : all;
+    // The script may prefer some ways the world goes (one duck lands for a child who practises one more).
+    const preferred = script.prefer?.(ctx, left, s.world) ?? left;
+    const options = preferred.length ? preferred : left;
     // Skipping is less likely than playing, so a visit has some events (at most the state model's limit).
     const play = options.filter((o) => !o.event.endsWith('.skip'));
     let pool = play.length && random() < 0.6 ? play : options;
