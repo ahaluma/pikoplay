@@ -73,6 +73,15 @@ export function characterName(c, code = language()) {
   return { ...n, toString: () => n.nom };
 }
 
+// A character's own greeting or goodbye in the language that holds (talk.greetings): kind 'hello' or 'bye'.
+// Unknown characters use Piko's words.
+export function greeting(c, kind = 'hello', code = language()) {
+  const all = (TALK[code] ?? TALK[SOURCE]).greetings ?? {};
+  return (all[c] ?? all.piko)?.[kind] ?? '';
+}
+// A line with {hello} or {bye} gets the words of whoever says it.
+export const withGreeting = (text, c) => String(text).replaceAll('{hello}', greeting(c, 'hello')).replaceAll('{bye}', greeting(c, 'bye'));
+
 // Fills the placeholders of a sentence. {figure.dat} takes the case of a value that has cases (a name, the
 // station's figure); {figure} is who does something. Numbers are written as digits. After the number 1 a
 // plural becomes singular; singular: { plural: what "1 <plural>" becomes } of the station's things, like
@@ -116,7 +125,7 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // Somebody says a sentence. role: 'player' | 'piko' | 'guest'.
     async say(role, text) {
       ctx.talk = said(ctx.talk, role);
-      await stage.say(character[role], text);
+      await stage.say(character[role], withGreeting(text, character[role]));
     },
     // Whoever has spoken least says it (of the given roles, default all present). Never the player's
     // character: it only asks, or says "Let's check." (docs/concept.md).

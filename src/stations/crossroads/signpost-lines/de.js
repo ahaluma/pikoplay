@@ -72,7 +72,7 @@ export default {
     big: ['Morgen treffen wir uns wieder hier am Wegweiser.', 'Morgen geht unser Ausflug weiter, versprochen.'],
   },
   guestHome: ['Ich gehe jetzt auch nach Hause.', 'Ich gehe jetzt auch heim.'],
-  bye: ['Tschüss!', 'Bis bald!'],
+  bye: ['{bye}', '{bye} Bis bald!'],
   byeGuest: ['Bis morgen, {guest}.', 'Tschüss, {guest}. Bis morgen.'],
   seeYou: ['Bis morgen.', 'Schlaf gut. Bis morgen.'],
 };

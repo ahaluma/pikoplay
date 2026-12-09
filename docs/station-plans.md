@@ -1230,3 +1230,11 @@ chalkboard. All three games can now be chosen, and tidying can end with any of t
   back by hand.
 - The 10 after an easy win (Eulentour `merkePerlen`) is the station's `target` knob here, as for the other games.
 
+**Built: own greetings** (9 December 2026). Every character greets and says goodbye in its own words
+(`greetings` in `content/lang/<code>/talk.js`; German and English from Eulentour `gruss.*`, `tschuess.*`; the
+kangaroo, the unicorn and the penguin got new words). Piko always says "Hallo." A line with `{hello}` or `{bye}`
+gets the words of whoever says it (`withGreeting` in `src/play/visit.js`, applied in every `ctx.say`). Where:
+the morning and the guest of the day at the crossroads, the one passing by (greeting and goodbye), the guest's
+goodbye at the signpost and at home, and the visitors at dinner (greeting and goodbye). The player's character
+does not greet by itself; it waves. The pattern in the greetings comes in the next step.
+
