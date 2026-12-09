@@ -23,6 +23,7 @@ export default [
     numberOf: (w) => w.target,
     number: {
       'play-treehouse.back': (w) => (w.target === 10 ? 5 : 3),
+      'play-treehouse.kept': () => 5,
     },
   }),
 ];

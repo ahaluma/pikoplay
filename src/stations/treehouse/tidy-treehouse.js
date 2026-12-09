@@ -19,6 +19,7 @@ import { L as GAME, piko, addBoards, nextGame } from './games.js';
 import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
+import * as colours from './colour-game.js';
 import { STAND, BELOW, HATCH, SPOT, BOX, SLOT, BOX_AT, NEST, TRACK, HOLLOW, PICTURES as P, SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
@@ -369,6 +370,11 @@ export default {
       await cards.play(ctx);
       await cards.finish(ctx);
       await cards.putAway(ctx);
+    } else if (game === 'colours') {
+      await colours.setUp(ctx, size);
+      await colours.play(ctx);
+      await colours.finish(ctx);
+      await colours.putAway(ctx);
     } else if (game === 'beads') {
       await beads.setUp(ctx, size);
       await beads.play(ctx);

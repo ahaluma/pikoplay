@@ -1,21 +1,24 @@
 // What the three treehouse games share (Eulentour js/stationen/baumhaus/szene.js and js/baumhaus.js): the lines,
 // the stars on the chalkboards, Piko fetching a game box from the shelf and putting it back, and the choice of the
-// game. The games themselves: ball-machine.js (balls), memory-game.js (cards) and beads-game.js (beads).
+// game. The games themselves: ball-machine.js (balls, the race), memory-game.js (cards), beads-game.js (beads) and
+// colour-game.js (colours, guessing the colour at the machine).
 //
 // ctx.plan.boards: the stars on the three chalkboards ({ balls: { piko, me }, ... }), kept over the days;
 // ctx.plan.lastGame: the game played last time; ctx.plan.played: the game played now (both for the rotation).
 import { linesFor, fillLine } from '../story.js';
 import { LINES } from './game-lines.js';
-import { STAND, BOX, SLOT, BOARD, PICTURES as P, SIZE } from './scene.js';
+import { STAND, BOX, SLOT, BOARD, CHOICE, PICTURES as P, SIZE } from './scene.js';
 
 export const L = () => linesFor(LINES);
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 // How long Piko waits for the child's turn before she takes it for the child.
 export const TURN_MS = 15000;
-// The game boxes on the shelf, in order: 0 balls, 1 cards, 2 beads. The chalkboard of a game has its number.
-export const GAMES = ['balls', 'cards', 'beads'];
-// The games that can be played (all three now).
-export const BUILT = ['balls', 'cards', 'beads'];
+// The games, in order; the chalkboard of a game has its number. The boxes on the shelf: 0 balls, 1 cards, 2 beads;
+// both games at the machine (the race and guessing the colour) live in the ball box.
+export const GAMES = ['balls', 'cards', 'beads', 'colours'];
+export const BOX_OF = { balls: 0, cards: 1, beads: 2, colours: 0 };
+// The games that can be played.
+export const BUILT = ['balls', 'cards', 'beads', 'colours'];
 
 // A line: a string, a list (one is picked) or a table by age group.
 export function line(ctx, v, vars = {}) {
@@ -54,7 +57,7 @@ export async function star(ctx, game, winner) {
 const boxId = (j) => `box-${j}`;
 // Piko takes the box of a game from the shelf down onto the floor.
 export async function fetchBox(ctx, game) {
-  const j = GAMES.indexOf(game);
+  const j = BOX_OF[game];
   await ctx.stage.walk(ctx.character('piko'), { x: SLOT[j].x + 60, y: STAND.piko.y }, 700);
   await ctx.stage.move(boxId(j), BOX[j], 600);
   if (ctx.v.boxes) Object.assign(ctx.v.boxes[j], { where: 'floor', at: BOX[j] });
@@ -63,7 +66,7 @@ export async function fetchBox(ctx, game) {
 }
 // Everything of a game goes into its box (things: ids on the stage), and the box goes back onto the shelf.
 export async function putBack(ctx, game, things, { say = true } = {}) {
-  const j = GAMES.indexOf(game);
+  const j = BOX_OF[game];
   if (say) await piko(ctx, L().away);
   for (const id of things) { await ctx.stage.move(id, BOX[j], 120); ctx.stage.remove(id); }
   await ctx.stage.move(boxId(j), SLOT[j], 600);
@@ -79,19 +82,45 @@ export function nextGame(ctx) {
   return open[Math.floor(ctx.random() * open.length)] ?? BUILT[0];
 }
 // "Which game shall we play?" The child taps a box on the shelf; the choice is open and not scored. The player's
-// character says it, and Piko agrees. Without a tap, Piko takes the game whose turn it is. (Eulentour w.*)
+// character says it, and Piko agrees. The ball box holds two games: then Piko asks "The race or guessing the
+// colour?", and the child taps one of two pictures. Without a tap, Piko takes the game whose turn it is.
+// (Eulentour w.*)
 export async function chooseGame(ctx) {
   if (ctx.plan.game) return ctx.plan.game;
   await ctx.stage.look('piko', 'player');
   await piko(ctx, L().which);
-  const tap = await ctx.stage.answer({ kind: 'pick', ids: BUILT.map((g) => boxId(GAMES.indexOf(g))), wait: TURN_MS * 2 });
-  const chosen = typeof tap === 'string' ? GAMES[Number(tap.split('-')[1])] : null;
+  const boxes = [...new Set(BUILT.map((g) => BOX_OF[g]))];
+  const tap = await ctx.stage.answer({ kind: 'pick', ids: boxes.map(boxId), wait: TURN_MS * 2 });
+  const j = typeof tap === 'string' ? Number(tap.split('-')[1]) : null;
+  const inBox = BUILT.filter((g) => BOX_OF[g] === j);
+  if (inBox.length === 1) {
+    await ctx.say('player', L().take[inBox[0]]);
+    await piko(ctx, L().then);
+    return inBox[0];
+  }
+  if (inBox.length > 1) {
+    await ctx.say('player', L().take.balls);
+    return machineGame(ctx);
+  }
+  const game = nextGame(ctx);
+  await piko(ctx, L().take[game]);
+  return game;
+}
+// The race or guessing the colour? Two pictures on the rug; without a tap, the one whose turn it is.
+async function machineGame(ctx) {
+  const kinds = ['balls', 'colours'];
+  for (const [i, k] of kinds.entries()) await ctx.stage.add(`choice-${k}`, P.choice(k === 'balls' ? 'race' : 'colours'), CHOICE[i], { size: SIZE.choice, layer: 'front' });
+  await piko(ctx, L().raceOrColours);
+  const tap = await ctx.stage.answer({ kind: 'pick', ids: kinds.map((k) => `choice-${k}`), wait: TURN_MS * 2 });
+  const chosen = typeof tap === 'string' ? tap.split('-')[1] : null;
+  for (const k of kinds) ctx.stage.remove(`choice-${k}`);
   if (chosen) {
-    await ctx.say('player', L().take[chosen]);
+    await ctx.say('player', L().takeMachine[chosen]);
     await piko(ctx, L().then);
     return chosen;
   }
-  const game = nextGame(ctx);
+  const open = kinds.filter((g) => g !== ctx.plan.lastGame);
+  const game = open[Math.floor(ctx.random() * open.length)];
   await piko(ctx, L().take[game]);
   return game;
 }

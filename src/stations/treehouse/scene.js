@@ -24,7 +24,7 @@ export const NEST = { on: at('nest:on'), under: at('nest:under'), next: at('nest
 export const TRACK = at('track');
 export const HOLLOW = (j, n, high = false) => hollowAt(j, n, high);
 export const TRACK_HIGH = at('track:high');
-export const BOARD = [0, 1, 2].map((j) => at(`board:${j}`));
+export const BOARD = [0, 1, 2, 3].map((j) => at(`board:${j}`));
 // The ball machine, where a ball comes out, and the trays (the child's and Piko's) with their hollows.
 export const MACHINE = at('machine');
 export const MACHINE_OUT = at('machine:out');
@@ -40,6 +40,9 @@ export const STRING = at('string');
 export const BEAD = (j, n) => beadAt(j, n);
 export const BAG = { me: at('bag:me'), piko: at('bag:piko') };
 export const STAR = (side, k) => starAt(side, k);
+// Guessing the colour: the colour buttons (blue, red, yellow), and the two pictures to choose the game at the machine.
+export const GUESS = [0, 1, 2].map((i) => at(`guess:${i}`));
+export const CHOICE = [0, 1].map((i) => at(`choice:${i}`));
 
 export const PICTURES = TREEHOUSE_PICTURES;
 export const SIZE = { ...TREEHOUSE_SIZE, place: [34, 28] };

@@ -6,7 +6,7 @@ export default {
   words: { things: 'balls', singular: { balls: 'ball', beads: 'bead' } },
   things: { balls: 'balls', pairs: 'pairs', beads: 'beads' },
   // ---------- A game (Eulentour heute.*)
-  today: { balls: 'Today we will use the balls.', cards: 'Today we will use the cards.', beads: 'Today we will use the beads.' },
+  today: { balls: 'Today we will use the balls.', cards: 'Today we will use the cards.', beads: 'Today we will use the beads.', colours: 'Today we will guess colours.' },
   // ---------- The ball machine (Eulentour ku.*)
   rules: {
     little: ['Blue for you. Red for me.'],
@@ -74,7 +74,7 @@ export default {
   },
   // ---------- Which game (Eulentour w.*)
   which: ['Which game shall we play?'],
-  take: { balls: 'I will take the balls.', cards: 'I will take the cards.', beads: 'I will take the beads.' },
+  take: { balls: 'I will take the balls.', cards: 'I will take the cards.', beads: 'I will take the beads.', colours: 'I will take guess the colour.' },
   then: ['Then we will play that.'],
   starBoth: ['We both get a star.', 'A star goes on the board for each of us.'],
   // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
@@ -142,7 +142,52 @@ export default {
     piko: { little: ['I have more stars.'], middle: ['This time I was lucky.', 'This time I collected more.'], big: ['This time I was lucky with my guesses.', 'This time I collected more. That can change quickly.'], school: ['This time I was lucky with my guesses.', 'This time I collected more. Next time it may be different.'] },
     both: ['We have the same number of stars.'],
   },
+  // ---------- Guess the colour (new, the user's idea of 9 December 2026; not from Eulentour)
+  raceOrColours: ['The race, or guess the colour?', 'There are two games in the box. The race, or guess the colour?'],
+  takeMachine: { balls: 'I will take the race.', colours: 'I will take guess the colour.' },
+  colourRule: {
+    little: ['We guess the colour. Guess right, and you keep the ball.'],
+    middle: ['We guess which colour comes out. Whoever guesses right keeps the ball.'],
+    big: ['We take turns guessing which colour comes out. Whoever guesses right keeps the ball. Seven rounds.'],
+    school: ['We take turns guessing which colour comes out. Guess right and you keep the ball, otherwise nobody does. Seven rounds.'],
+  },
+  iStart: ['I will start.', 'Today I will start.'],
+  fillFirst: { little: ['Look what is inside.'], middle: ['I will fill the machine. Look closely at what is inside.'] },
+  fillAgain: ['I will mix new ones.', 'New balls.', 'I will fill it again.'],
+  yourGuess: ['Which colour do you guess?', 'What do you guess?'],
+  iGuess: { blue: 'I guess blue.', red: 'I guess red.', yellow: 'I guess yellow.' },
+  guessForYou: { blue: 'Then I will guess for you: blue.', red: 'Then I will guess for you: red.', yellow: 'Then I will guess for you: yellow.' },
+  pikoGuess: {
+    blue: ['There are most blue ones. I guess blue.', 'I guess blue. There are most of those.'],
+    red: ['There are most red ones. I guess red.', 'I guess red. There are most of those.'],
+    yellow: ['There are most yellow ones. I guess yellow.', 'I guess yellow. There are most of those.'],
+  },
+  keepYou: { blue: ['Blue! The ball is yours.'], red: ['Red! The ball is yours.'], yellow: ['Yellow! The ball is yours.'] },
+  keepMe: { blue: ['Blue! I will keep that one.'], red: ['Red! I will keep that one.'], yellow: ['Yellow! I will keep that one.'] },
+  nobody: { blue: ['Blue. Nobody gets that one.', 'A blue one. It goes back into the box.'], red: ['Red. Nobody gets that one.', 'A red one. It goes back into the box.'], yellow: ['Yellow. Nobody gets that one.', 'A yellow one. It goes back into the box.'] },
+  kept: (me, piko) => `You kept ${balls(me)}. I kept ${balls(piko)}.`,
+  colourWon: {
+    me: { little: ['You have more balls.'], middle: ['You kept more balls.', 'You guessed right more often.'], big: ['You guessed right more often than me.', 'You kept more balls. Luck was on your side today.'] },
+    piko: { little: ['I have more balls.'], middle: ['This time I was lucky.', 'I guessed right more often.'], big: ['This time I was lucky with my guesses.', 'I guessed right more often. Next time it may be different.'], school: ['This time I was lucky. Even when you guess cleverly, chance decides in the end.'] },
+    both: ['We have the same number of balls.', 'A draw. We have the same number.'],
+  },
+  ballRows: {
+    little: ['My balls are at the top. Yours are at the bottom.'],
+    middle: ['My balls are at the top. Yours are at the bottom.'],
+    big: ['My balls are at the top, yours at the bottom. That makes it easy to compare.'],
+  },
+  colourName: { blue: 'blue', red: 'red', yellow: 'yellow' },
+  colourBalls: { blue: 'blue balls', red: 'red balls', yellow: 'yellow balls' },
+  mostSay: { blue: 'There are most blue ones.', red: 'There are most red ones.', yellow: 'There are most yellow ones.' },
+  countColour: (c, n) => `${{ blue: 'Blue', red: 'Red', yellow: 'Yellow' }[c]}: ${['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? n}.`,
+  canSay: (yes) => (yes ? 'Yes, they can come out.' : 'No, they cannot come out.'),
+  canShow: (c, n, all) => {
+    if (n === 0) return `There are no ${c} ones inside. A ${c} one cannot come out.`;
+    if (n === all) return `There are only ${c} ones inside. A ${c} one will come out for sure.`;
+    return n === 1 ? `There is one ${c} one inside. It can come out.` : `There are ${c} ones inside. A ${c} one can come out.`;
+  },
 };
 
 const pairs = (n) => (n === 0 ? 'no pair yet' : n === 1 ? 'one pair' : `${['', '', 'two', 'three', 'four', 'five', 'six'][n] ?? n} pairs`);
 const stars = (n) => (n === 0 ? 'no star yet' : n === 1 ? 'one star' : `${['', '', 'two'][n] ?? n} stars`);
+const balls = (n) => (n === 0 ? 'no balls' : n === 1 ? 'one ball' : `${['', '', 'two', 'three', 'four', 'five', 'six', 'seven'][n] ?? n} balls`);

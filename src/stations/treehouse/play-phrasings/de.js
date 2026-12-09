@@ -31,15 +31,38 @@ export default {
     school: ['Vergleich die beiden Reihen. Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden, du oder ich?'],
   },
   'N19:recognize': {
-    little: ['Wie viele Paare sind es mehr?', 'Wie viele Paare mehr?'],
-    middle: ['Wie viele Paare sind es mehr?', 'Schau die Reihen an. Wie viele Paare mehr?'],
-    big: ['Schau, wo die kürzere Reihe aufhört. Wie viele Paare mehr?', 'Wie viele Paare sind es in der langen Reihe mehr?'],
-    school: ['Schau, wo die kürzere Reihe aufhört. Wie viele Paare sind es mehr?', 'Vergleich die Reihen. Wie viele Paare hat die lange mehr?'],
+    little: ['Wie viele {things} sind es mehr?', 'Wie viele {things} mehr?'],
+    middle: ['Wie viele {things} sind es mehr?', 'Schau die Reihen an. Wie viele {things} mehr?'],
+    big: ['Schau, wo die kürzere Reihe aufhört. Wie viele {things} mehr?', 'Wie viele {things} sind es in der langen Reihe mehr?'],
+    school: ['Schau, wo die kürzere Reihe aufhört. Wie viele {things} sind es mehr?', 'Vergleich die Reihen. Wie viele {things} hat die lange mehr?'],
   },
   'N5:do': {
     little: ['Legst du {n} Kugeln hinein?', '{n} Kugeln in die Bahn, bitte.'],
     middle: ['Legst du {n} Kugeln hinein?', 'Legst du {n} Kugeln in die Bahn?'],
     big: ['Legst du genau {n} Kugeln in die Bahn?', 'Nimm deine Kugeln. Legst du {n} hinein?'],
     school: ['Legst du genau {n} von deinen Kugeln in die Bahn?', 'Nimm deine Kugeln. Legst du genau {n} hinein?'],
+  },
+};
+// Rate die Farbe: vor dem Raten (colour) und danach in den Reihen (kept).
+export const colour = {
+  'N8-more:recognize': {
+    little: ['Von welcher Farbe sind die meisten?', 'Welche Farbe gibt es am meisten?'],
+    middle: ['Von welcher Farbe sind die meisten Kugeln drin?', 'Schau in den Automaten. Welche Farbe gibt es am meisten?'],
+    big: ['Schau genau in den Automaten. Von welcher Farbe sind die meisten drin?', 'Welche Farbe ist am häufigsten im Automaten?'],
+    school: ['Schau genau in den Automaten. Von welcher Farbe sind die meisten Kugeln drin?', 'Welche Farbe kommt im Automaten am häufigsten vor?'],
+  },
+  'G13:predict': {
+    little: ['Können {things} herauskommen?', 'Kommen vielleicht {things}?'],
+    middle: ['Können jetzt {things} herauskommen?', 'Schau in den Automaten. Können {things} kommen?'],
+    big: ['Schau in den Automaten. Können {things} herauskommen?', 'Ist es möglich, dass {things} herauskommen?'],
+    school: ['Schau in den Automaten. Ist es möglich, dass {things} herauskommen?', 'Können jetzt überhaupt {things} herauskommen?'],
+  },
+};
+export const kept = {
+  'N8-more:recognize': {
+    little: ['Wer hat mehr Kugeln?', 'Wer hat mehr behalten?'],
+    middle: ['Wer hat mehr Kugeln behalten?', 'Schau die Reihen an. Wer hat mehr Kugeln?'],
+    big: ['Schau die beiden Reihen an. Wer hat mehr Kugeln behalten?', 'Wer hat mehr Kugeln, du oder ich?'],
+    school: ['Vergleich die beiden Reihen. Wer hat mehr Kugeln behalten?', 'Wer hat mehr Kugeln behalten, du oder ich?'],
   },
 };
