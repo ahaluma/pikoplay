@@ -14,12 +14,13 @@ import { chooseGuest } from '../pond/index.js';
 import { STATION_IDS } from '../index.js';
 import { toStage, SCALE } from './scene.js';
 import whoComesAlong from './who-comes-along.js';
+import { atSignpost } from './signpost.js';
+import { signOf } from '../../frame/day.js';
 
 export const SCRIPTS = { 'who-comes-along': whoComesAlong };
 
 // The sign each built station is reached by: the brook lies on the way to the playground.
-const SIGN_OF = { brook: 'playground' };
-export const signsOf = (ids) => ids.map((id) => SIGN_OF[id] ?? id);
+export const signsOf = (ids) => [...new Set(ids.map(signOf))];
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -42,4 +43,25 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   });
   stage.hush();
   return { state: result.state, brought: result.brought };
+}
+
+// The signpost between two places (src/stations/crossroads/signpost.js), as the frame plays it.
+//   signpost({ root, child, outing, from, signs, wish, speed, mute }) resolves to { sign, who }
+//   outing: today's outing (src/frame/day.js); from: the side the group comes back from, or null.
+export async function signpost({ root, child, outing, from = null, signs, wish = [], speed = 1, mute = false, random = Math.random }) {
+  const profile = child.state?.profile ?? { age: child.age, character: child.character };
+  const player = profile.character ?? child.character ?? 'smiley';
+  const group = ageGroup(profile.age ?? child.age);
+  beat.tempo = speed;
+  const speaker = new Speaker({ tempo: speed, mute, group, player, sex: profile.sex ?? null });
+  const stage = new Stage(root, { speaker });
+  speaker.wake();
+  const scripted = new ScriptStage(stage, { backdrop: crossroadsBackdrop(signs), toStage, scale: SCALE });
+  const guest = outing.guest && outing.guest !== player ? outing.guest : null;
+  const result = await atSignpost({
+    stage: scripted, cast: { player, guest }, group, random, from, back: outing.back, signs,
+    turn: outing.turn, chooser: outing.chooser, wish,
+  });
+  stage.hush();
+  return result;
 }

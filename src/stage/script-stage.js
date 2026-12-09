@@ -4,7 +4,7 @@
 // test/helpers/fake-stage.mjs offers exactly the same methods without a DOM.
 import { svg, place, positionOf, hop } from './tools.js';
 
-export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'look', 'think',
+export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'gesture', 'look', 'think',
   'addCharacter', 'walk', 'put', 'turn', 'say', 'wait', 'now', 'answer'];
 
 // The script's layers on the stage's layers: on the ground, on the water (behind the reeds and under the
@@ -151,6 +151,11 @@ export class ScriptStage {
     else if (this.things.has(c)) hop(this.get(c).g);
   }
 
+  // A gesture of the stage (GESTURES in src/stage/stage.js): 'yawn', 'wave', ...
+  gesture(c, kind) {
+    return this.stage.gesture(this.key(c), kind);
+  }
+
   think(c) {
     return this.stage.thinks(this.key(c), 900);
   }
@@ -199,6 +204,8 @@ export class ScriptStage {
           return await this.until(() => s.tap(areas, { ms }));
         }
         case 'pick': return await this.until(() => s.tap(things(spec.ids), { ms }));
+        // A tap anywhere on the scene (waking a friend who rests).
+        case 'anywhere': return await s.input.tapAnywhere({ ms });
         case 'tapEach': return await this.tapEach(spec, ms);
         case 'countAlong': return await this.countAlong(spec, ms);
         // Things are moved by tap or by drag, both always (docs/concept.md, "Moving things"); the stage's

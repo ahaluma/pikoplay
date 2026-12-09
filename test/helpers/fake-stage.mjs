@@ -10,6 +10,7 @@ export function fakeStage({ answer = null } = {}) {
       case 'yesno': return true;
       case 'side': return 'left';
       case 'pick': return spec.ids[0];
+      case 'anywhere': return true;
       case 'countAlong': {
         for (const [i, id] of spec.ids.entries()) {
           if (spec.until?.()) break;
@@ -47,6 +48,7 @@ export function fakeStage({ answer = null } = {}) {
     where(id) { return things.get(id)?.at; },
     point() {},
     nod() {},
+    async gesture() {},
     look() {},
     think() {},
     async addCharacter(c, at, role) { if (!role) throw new Error(`No role for ${c}`); things.set(`fig:${c}`, { at }); },

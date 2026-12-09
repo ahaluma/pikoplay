@@ -1,0 +1,61 @@
+// Was die Freunde am Wegweiser sagen, auf Deutsch. Aus Eulentours Wegweiser (js/stationen/kreuzung/saetze.js,
+// saetze-alter.js: zurueck.*, wahl.*, los.*, wunsch.*, pause.*), wo es dort einen Satz gibt; sonst direkt auf
+// Deutsch geschrieben. Dieselben Schlüssel wie signpost-lines/en.js. Tabellen nach Altersgruppe (little,
+// middle, big; school nimmt big), Listen: einer wird gewählt. {Komm|Kommt}: einer oder mehrere hören zu.
+export default {
+  // Die erste Rückkehr des Tages (zurueck.1).
+  thereAgain: {
+    little: ['Da ist wieder der Wegweiser.', 'Wir sind wieder hier.'],
+    middle: ['Da ist wieder der Wegweiser.', 'Jetzt sind wir wieder am Wegweiser.'],
+    big: ['Da ist wieder der Wegweiser.', 'Hier sind wir wieder, an unserem Wegweiser.'],
+  },
+  // Das Kind wählt (wahl.frage, wahl.nochmal). Bitten an das Kind sind in allen Gruppen gleich.
+  whereTo: ['Wohin gehen wir?', 'Wo wollen wir jetzt hin?'],
+  tapSign: ['Tippst du auf ein Schild?', 'Welches Schild magst du?'],
+  // Die Spielerfigur sagt, was das Kind gewählt hat (los.*, los.beiMir, los.beiMirAlle).
+  go: {
+    pond: 'Wir gehen zum Teich.', picnic: 'Wir gehen zur Wiese.', playground: 'Wir gehen zum Spielplatz.',
+    home: { little: '{Komm|Kommt}, wir spielen bei mir.', middle: '{Komm|Kommt}, wir spielen bei mir zu Hause.' },
+  },
+  // Ein Freund stimmt zu; zum Zuhause antwortet er so (los.beiDir).
+  agree: ['Au ja.', 'Ja, gern.', 'Gute Idee.'],
+  atYours: ['Gut. Wir spielen bei dir zu Hause.', 'Au ja, bei dir zu Hause.'],
+  // Ein Freund wählt (wunsch.*), mit einem Grund.
+  wish: {
+    pond: {
+      little: ['Ich möchte zum Teich.', 'Ich möchte zu den Enten.'],
+      middle: ['Ich möchte zum Teich. Die Enten warten bestimmt.', 'Ich möchte zum Teich. Ich habe Brot dabei.'],
+      big: ['Ich möchte zum Teich. Die Enten warten bestimmt schon auf Brot.', 'Ich möchte zum Teich. Vielleicht sehen wir heute einen Frosch.'],
+    },
+    picnic: {
+      little: ['Ich möchte zur Wiese.', 'Ich habe Hunger. Machen wir Picknick?'],
+      middle: ['Ich möchte zur Wiese. Dort ist viel Platz.', 'Ich habe Hunger. Ich möchte ein Picknick.'],
+      big: ['Ich möchte zur Wiese. Dort ist viel Platz für eine Decke.', 'Mein Bauch knurrt schon. Machen wir ein Picknick auf der Wiese?'],
+    },
+    playground: {
+      little: ['Ich möchte zum Spielplatz.', 'Ich möchte rutschen.'],
+      middle: ['Ich möchte zum Spielplatz. Ich möchte rutschen.', 'Ich möchte zum Spielplatz. Dort ist die Wippe.'],
+      big: ['Ich möchte zum Spielplatz. Auf der Rutsche bin ich am schnellsten.', 'Ich möchte zum Spielplatz, über die Brücke am Bach.'],
+    },
+    home: {
+      little: ['Ich möchte zu dir nach Hause.', 'Spielen wir bei dir?'],
+      middle: ['Ich möchte bei dir zu Hause spielen.', 'Ich möchte zu dir. Wir könnten einen Kuchen backen.'],
+      big: ['Ich möchte bei dir zu Hause spielen. Dort ist es so gemütlich.', 'Ich möchte zu dir nach Hause. Vielleicht backen wir einen Kuchen.'],
+    },
+  },
+  nextTime: {
+    little: ['Nächstes Mal bist du dran.', 'Dann suchst du aus.'],
+    middle: ['Nächstes Mal bist du dran.', 'Beim nächsten Mal suchst du aus.'],
+    big: ['Nächstes Mal bist du dran mit Aussuchen. Versprochen.', 'Beim nächsten Mal darfst du aussuchen.'],
+  },
+  // Zwei Orte passen gleich gut (wunsch.zwei); {a} und {b} aus `to`.
+  whichRather: ['Was möchtest du lieber?', '{a} oder {b}? Was magst du lieber?'],
+  to: { pond: 'Zum Teich', picnic: 'Zur Wiese', playground: 'Zum Spielplatz', home: 'Zu dir nach Hause' },
+  // Lange tippt keiner (pause.1). Ein Tipp weckt sie.
+  rest: {
+    little: ['Ich ruhe mich kurz aus.', 'Ich mache kurz die Augen zu.'],
+    middle: ['Ich ruhe mich kurz aus.', 'Ich mache kurz die Augen zu.'],
+    big: ['Ich ruhe mich kurz aus. Meine Flügel sind ganz schwer.', 'Ich mache kurz die Augen zu. Weckst du mich?'],
+  },
+  awake: ['Oh, da bist du ja.', 'Jetzt bin ich wieder wach.'],
+};

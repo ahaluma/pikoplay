@@ -222,10 +222,9 @@ export default {
       await stage.walk(ctx.character('guest'), STAND.guest);
     }
   },
+  // Everybody stays in front of the signpost: where we go next is chosen there (src/stations/crossroads/signpost.js).
   async end(ctx) {
     await leave(ctx);
-    await talk(ctx, 'setOff');
-    await Promise.all(ctx.roles.map((r, i) => ctx.stage.walk(ctx.character(r), { x: OFF.right.x + i * 120, y: STAND.player.y })));
   },
   events,
 };

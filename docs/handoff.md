@@ -13,9 +13,11 @@ Where the port of the Eulentour stations (`ahaluma/eulentour-vs`) into PikoPlay 
 1. **Home (Eulentour H1 to H3).** The plan is in [station plans](station-plans.md#home-baking-laying-the-table-tidying-up-and-the-staircase-to-the-loft-bed-approved-8-december-2026):
    baking, laying the table, tidying up, and the new staircase to the loft bed (concept). Approved on 8 December 2026;
    built in this order, one pull request each. All four are merged (PRs 36 to 39).
-2. **Ditch (Eulentour T2).** Approved on 9 December 2026: the pond's second activity, "Over the ditch". Built in
-   one pull request.
-3. **The day** (the signpost choice, getting tired, the way home). Not planned yet.
+2. **Ditch (Eulentour T2).** Approved on 9 December 2026: the pond's second activity, "Over the ditch". Merged
+   (PR 40).
+3. **The day** (the signpost choice, getting tired, the way home). Approved on 9 December 2026, plan in
+   [station plans](station-plans.md#the-day-the-signpost-choice-getting-tired-the-way-home-approved-9-december-2026).
+   Three pull requests: the signpost choice (first), getting tired, the way home.
 
 ## How the work is done
 
