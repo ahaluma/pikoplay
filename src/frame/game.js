@@ -125,8 +125,9 @@ async function visit(id, stations = null, { secret = false } = {}) {
     brought = result?.brought ?? brought;
     stay = Boolean(result?.stay);
     treehouse = stay && Boolean(result?.toTreehouse);
-    // What the treehouse remembers over the days: the stars on its chalkboards.
-    if (result?.treehouse) kept = result.treehouse;
+    // What the treehouse remembers over the days: the stars on its chalkboards; and the baby frog's names.
+    if (result?.treehouse) kept = { ...kept, treehouse: result.treehouse };
+    if (result?.frogName) kept = { ...kept, frogName: result.frogName };
   } catch (e) {
     console.error(e); // a broken visit must not lose what was played before
   }
@@ -136,7 +137,7 @@ async function visit(id, stations = null, { secret = false } = {}) {
   const outing = stay ? { ...memory.outing, ended: true, endings: (memory.outing.endings ?? 0) + 1 } : memory.outing;
   const saved = update((d) => {
     const next = addPlayTime(d, id, played);
-    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}), ...(kept ? { treehouse: kept } : {}) }, p, Date.now()) } : c)) };
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}), ...(kept ?? {}) }, p, Date.now()) } : c)) };
   });
   const after = childById(saved, id);
   if (!after) return home();

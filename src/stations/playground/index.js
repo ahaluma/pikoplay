@@ -1,7 +1,9 @@
 // The playground as the frame plays it: one visit of the planned activity, on the stage, through the visit
 // runner. The same contract as the pond (src/stations/pond/index.js).
 //
-//   play({ root, child, model, plan, speed, mute }) resolves to { state, brought }
+//   play({ root, child, model, plan, speed, mute }) resolves to { state, brought, frogName }
+//   frogName: at the frog pond, the baby frog's names (src/core/frog-name.js); the frame keeps it in
+//   child.memory.frogName.
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
@@ -34,10 +36,11 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const stage = new Stage(root, { speaker });
   speaker.wake();
   const scripted = new ScriptStage(stage, { backdrop: playgroundBackdrop(PART[plan.activity]), toStage, scale: SCALE });
+  const visit = { ...plan, frogName: child.memory?.frogName ?? null };
   const result = await playVisit({
-    model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
+    model, sm, plan: visit, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought };
+  return { state: result.state, brought: result.brought, ...(plan.activity === 'frog-pond' ? { frogName: visit.frogName } : {}) };
 }
