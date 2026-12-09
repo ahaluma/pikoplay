@@ -370,8 +370,8 @@ wrong count plays out: somebody counts the waiting children aloud, tapping along
 
 ### Ice-cream van (S2)
 
-**Story.** "It is so hot today." The ice-cream van comes; the polar bear sells (if the polar bear is the player's
-animal or the guest, the bear; if both are, the kangaroo; if all three are, any other animal). The friends queue up. At the front the seller says: "My chain
+**Story.** "It is so hot today." The ice-cream van comes; the polar bear sells and is never a guest; if the polar bear is the
+player's animal, the bear sells and is then never a guest either (decided 9 December 2026). The friends queue up. At the front the seller says: "My chain
 is broken. Whoever mends it gets ice cream." Piko: "We'll do it. We'll mend it together." After the chain,
 everybody picks a flavour, the scoops are shared, and the friends eat on the bench.
 
@@ -977,9 +977,10 @@ and it goes on as if the child had chosen.
 playground to the right). The screen fades, and the place begins.
 
 **The guest of the day.** Today a new guest may come with every visit. In Eulentour one guest comes along for the
-whole day, and on one day in four nobody does. PikoPlay takes that over: the guest is chosen in the morning, waits
-at the bench at the crossroads, and comes along to every place, so the guest knob is 1 all day (or 0 on a day
-without a guest).
+whole day, and on one day in four nobody does. PikoPlay takes over the guest of the day: chosen in the morning, they
+wait at the bench at the crossroads and come along to every place, so the guest knob is 1 all day. Days without a
+guest are gone (decided 9 December 2026): somebody always comes along, so that Piko does not say most of what is
+said and look like a teacher. Only in the treehouse are Piko and the child on their own.
 
 ### 2. Getting tired
 

@@ -14,7 +14,7 @@ export default [
       const people = 2 + guests, share = Math.min(snacks, MOST_EACH * people), each = Math.floor(share / people);
       return { people, tray: snacks, share, each, rest: share - each * people, plate: each };
     },
-    samples: [{ guests: 0, snacks: 3 }, { guests: 1, snacks: 5 }, { guests: 1, snacks: 8 }, { guests: 0, snacks: 16 }],
+    samples: [{ guests: 1, snacks: 3 }, { guests: 1, snacks: 5 }, { guests: 1, snacks: 8 }, { guests: 1, snacks: 16 }],
     numberOf: (w) => w.plate,
     situation: (w) => `${w.people} share ${w.share}, ${w.plate} on the plate, each ${w.each}`,
     // Estimating only makes sense with a full tray.
@@ -42,7 +42,7 @@ export default [
   sequence({
     activity: 'pour-juice',
     start: ({ guests }) => ({ people: 2 + guests }),
-    samples: [{ guests: 0, snacks: 3 }, { guests: 1, snacks: 3 }],
+    samples: [{ guests: 1, snacks: 3 }, { guests: 1, snacks: 3 }],
     numberOf: () => null,
     situation: (w) => `${w.people} drink`,
     number: { 'pour-juice.cups': (w) => w.people },

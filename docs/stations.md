@@ -2,7 +2,7 @@
 
 A visit puts three things together:
 
-1. **The plan** from the controller (`src/core/controller.js`): activity, setup (how many ducks, how much bread, a guest or not), the questions the child should get, and the limit.
+1. **The plan** from the controller (`src/core/controller.js`): activity, setup (how many ducks, how much bread; a guest always comes along, except in the treehouse), the questions the child should get, and the limit.
 2. **The state model** of the activity (`content/model/states/`): which events can come in which order. The visit walks one path through it.
 3. **The station script** (`src/stations/<station>/<activity>.js`): how each event looks and sounds.
 

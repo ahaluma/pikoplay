@@ -14,7 +14,7 @@ export default [
   sequence({
     activity: 'bake-cake',
     start: ({ eggs, guests }) => ({ people: 2 + guests, eggs, cap: CARTON(eggs), fetched: false, short: false }),
-    samples: [{ eggs: 2, guests: 0 }, { eggs: 3, guests: 1 }, { eggs: 5, guests: 1 }, { eggs: 7, guests: 0 }],
+    samples: [{ eggs: 2, guests: 1 }, { eggs: 3, guests: 1 }, { eggs: 5, guests: 1 }, { eggs: 7, guests: 1 }],
     numberOf: (w) => w.eggs,
     when: {
       'bake-cake.order': (w) => !w.short && !w.fetched,
@@ -45,7 +45,7 @@ export default [
       const people = 2 + guests, total = Math.max(table, people + 1);
       return { people, total, visitors: total - people - 1, arrived: false };
     },
-    samples: [{ guests: 0, table: 3 }, { guests: 0, table: 5 }, { guests: 1, table: 4 }],
+    samples: [{ guests: 1, table: 3 }, { guests: 1, table: 5 }, { guests: 1, table: 4 }],
     numberOf: (w) => (w.arrived ? w.total : w.total - 1),
     when: {
       'lay-table.chairs': (w) => !w.arrived,
@@ -69,13 +69,13 @@ export default [
   sequence({
     activity: 'tidy-room',
     start: () => ({}),
-    samples: [{ guests: 0 }, { guests: 1 }],
+    samples: [{ guests: 1 }, { guests: 1 }],
   }),
   sequence({
     activity: 'build-stairs',
     // The top step is the one that wobbles: it needs as many blocks as there are steps.
     start: ({ steps }) => ({ steps }),
-    samples: [{ guests: 0, steps: 3 }, { guests: 1, steps: 5 }, { guests: 0, steps: 4 }],
+    samples: [{ guests: 1, steps: 3 }, { guests: 1, steps: 5 }, { guests: 1, steps: 4 }],
     numberOf: (w) => w.steps,
     number: {
       'build-stairs.order': () => null,
@@ -87,7 +87,7 @@ export default [
   sequence({
     activity: 'soft-shapes',
     start: ({ shapes = 2, range = 3 }) => ({ shapes, jumps: range >= 5 ? 5 : 3 }),
-    samples: [{ guests: 0, shapes: 2, range: 3 }, { guests: 1, shapes: 4, range: 5 }, { guests: 0, shapes: 3, range: 5 }],
+    samples: [{ guests: 1, shapes: 2, range: 3 }, { guests: 1, shapes: 4, range: 5 }, { guests: 1, shapes: 3, range: 5 }],
     numberOf: (w) => w.jumps,
     number: {
       'soft-shapes.sort': () => null,
@@ -101,7 +101,7 @@ export default [
   sequence({
     activity: 'soft-patterns',
     start: ({ range = 3 }) => ({ jumps: range >= 5 ? 5 : 3 }),
-    samples: [{ guests: 0, range: 3 }, { guests: 1, range: 5 }],
+    samples: [{ guests: 1, range: 3 }, { guests: 1, range: 5 }],
     numberOf: (w) => w.jumps,
     number: {
       'soft-patterns.snake': () => null,

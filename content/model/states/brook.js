@@ -7,7 +7,7 @@ export default [
   sequence({
     activity: 'mend-railing',
     start: ({ guests }) => ({ people: 2 + guests }),
-    samples: [{ guests: 0, hole: 2 }, { guests: 1, hole: 3 }],
+    samples: [{ guests: 1, hole: 2 }, { guests: 1, hole: 3 }],
     numberOf: () => null,
     situation: () => 'railing',
   }),
@@ -16,7 +16,7 @@ export default [
   sequence({
     activity: 'mend-floor',
     start: ({ guests, hole }) => ({ people: 2 + guests, hole, before: Math.max(1, Math.min(4, 8 - hole - 1)) }),
-    samples: [{ guests: 0, hole: 2 }, { guests: 1, hole: 3 }, { guests: 0, hole: 5 }],
+    samples: [{ guests: 1, hole: 2 }, { guests: 1, hole: 3 }, { guests: 1, hole: 5 }],
     numberOf: (w) => w.hole,
     number: { 'mend-floor.count-on': (w) => w.before + w.hole, 'mend-floor.cross': () => null, 'mend-floor.board': () => null },
   }),

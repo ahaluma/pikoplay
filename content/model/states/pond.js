@@ -27,7 +27,7 @@ export default [
   sequence({
     activity: 'cross-ditch',
     start: ({ width }) => ({ width, across: false }),
-    samples: [{ guests: 0, width: 3 }, { guests: 1, width: 5 }, { guests: 1, width: 4 }],
+    samples: [{ guests: 1, width: 3 }, { guests: 1, width: 5 }, { guests: 1, width: 4 }],
     numberOf: (w) => w.width,
     // The flowers and the boards on the meadow only before a board lies across the ditch.
     when: {
