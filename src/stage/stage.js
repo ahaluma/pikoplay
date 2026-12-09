@@ -398,7 +398,8 @@ export class Stage {
 
   // ---------- Talking
 
-  // The caption shows the sentence only without sound, so the game can be followed muted.
+  // The caption shows the sentence only without sound (the speaker's captions: ?mute, or no speech output on
+  // this device), so the game can be followed without voices.
   showCaption(key, text) {
     this.caption.querySelector('.who svg').innerHTML = `<g transform="scale(1.1)">${stamp(this.figure[key])}</g>`;
     this.caption.querySelector('.text').textContent = text;
@@ -424,7 +425,7 @@ export class Stage {
   async say(key, text, { answer = '' } = {}) {
     this.answerBubble?.remove();
     this.answerBubble = answer ? this.bubble(key, answer, false) : null;
-    if (this.speaker.mute) this.showCaption(key, text);
+    if (this.speaker.captions) this.showCaption(key, text);
     else this.caption.classList.remove('on');
     await this.speaks(key, text);
     if (answer) await wait(500);

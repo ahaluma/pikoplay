@@ -24,6 +24,7 @@ import { childById, timeLeft, addPlayTime, today } from './children.js';
 import { face } from './faces.js';
 import { enterFullscreen, KeepAwake } from './screen.js';
 import { registerOffline } from './offline.js';
+import { inAppBrowser, canSpeak, chromeLink } from './device.js';
 import { translatePage, deviceLanguage, childLanguage, keepAddressLanguage, t } from './i18n.js';
 import { setLanguage } from '../core/languages.js';
 import { useGreetings, greetingsNow, clearGreetings } from '../core/greeting-pattern.js';
@@ -51,8 +52,18 @@ function home() {
        <a class="corner site" href="./" aria-label="${t('game.website')}">${HOUSE}</a>`
     : `<div class="empty">${face('piko', { label: 'Piko' })}<h1>PikoPlay</h1><p>${t('game.empty')}</p>
        <a class="big" href="parents.html#add">${t('game.add')}</a><a class="small" href="./">${t('game.about')}</a></div>`;
+  app.insertAdjacentHTML('beforeend', silentNote());
   keepAddressLanguage(app);
   for (const b of app.querySelectorAll('.child')) b.addEventListener('click', () => start(b.dataset.id));
+}
+
+// A note for the parents where the game would stay silent: an app's built-in browser, or a browser without
+// speech output. On Android a button opens the page in Chrome (docs/frame.md#what-a-device-needs).
+function silentNote() {
+  const inApp = inAppBrowser();
+  if (!inApp && canSpeak()) return '';
+  const chrome = chromeLink();
+  return `<p class="silent-note" role="alert">${t(inApp ? 'game.inApp' : 'game.noVoice')}${chrome ? ` <a class="big" href="${esc(chrome)}">${t('game.openChrome')}</a>` : ''}</p>`;
 }
 
 // ---------- Playing

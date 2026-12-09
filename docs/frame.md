@@ -84,6 +84,7 @@ Changing the age keeps what the child has shown. New characters (kangaroo, pengu
 - **Your children:** a card per child with age, a line about what it practises, and today's play time. Add a child.
 - **A child:** an idea for everyday life (the `parents.tip` of the activity that practises what comes now), what the child is practising, what comes next (up to three skills), and what it has shown securely, all from the controller (`src/frame/report.js`), as skill names, never as scores. Edit, play again today, start learning from scratch, remove.
 - **Data on this device:** whether the browser keeps the data permanently (and a button to ask for it), download a backup file, load a backup (replaces everything, after asking), delete everything. Every deletion asks once, in place.
+- **This device:** speech, a voice per language, offline ([what a device needs](#what-a-device-needs)).
 - **Help:** how it works, good to know, privacy, install and offline.
 
 ## Playing it yourself
@@ -102,6 +103,14 @@ The latest five runs are kept in the stored data (`runs`) and go into the backup
 ## Storage
 
 One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings, runs }` (`runs`: the parents' own [runs](#playing-it-yourself)); `settings.language` is the language of the website on this device ([languages](languages.md)). Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
+
+## What a device needs
+
+PikoPlay runs in a current browser: Chrome, Samsung Internet, Firefox, Edge or Safari. The code uses `structuredClone`, `Array.prototype.at` and ES modules, so it needs Chrome 98 or Safari 15.4 or newer; on Android that is Android 7 or newer (Android 5 gets no Chrome that new). The real condition is speech: the game lives on `speechSynthesis` and a device voice in the child's language. Not tested on real devices yet.
+
+- **An app's built-in browser** (Android WebView, Facebook, Instagram and the like; `inAppBrowser` in `src/frame/device.js`) has no speech output. The game page then shows the parents a strip at the bottom with a button that opens the page in Chrome (an Android intent link, `chromeLink`). The same strip shows in any browser without speech output.
+- **No voice in the child's language:** the stage shows captions by itself ([stage](stage.md#speech)), and the parents' area says so.
+- **Parents' area, "This device":** whether the browser can speak, whether there is a voice for each language the children play in (with a "Listen" button that lets Piko say a sentence), how to add a voice on Android, iPhone and iPad, and whether the game is ready offline. The help lists what a device needs.
 
 ## Offline and install
 

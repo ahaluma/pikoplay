@@ -1,6 +1,6 @@
 // Speech output: every character with its own voice (src/stage/voices.js), all with the same device voice.
 // Everything the game says is spoken; children do not read (docs/concept.md).
-import { voiceOf, SPEECH_SPEED, PACE, speakingRate, chooseDeviceVoice, choosePlayerVoice, playerVoice } from './voices.js';
+import { voiceOf, SPEECH_SPEED, PACE, speakingRate, chooseDeviceVoice, choosePlayerVoice, playerVoice, voicesIn } from './voices.js';
 import { language as current, bcp } from '../core/languages.js';
 import { PACKS } from '../../content/lang/index.js';
 
@@ -21,13 +21,26 @@ export class Speaker {
   // language: the code the voices speak ('en', 'de'); by default the language that holds when the speaker
   // is made (src/core/languages.js), so the frame sets the child's language before a visit starts.
   constructor({ synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, mute = false, tempo = 1, group = 'middle', player = null, sex = null, language = current() } = {}) {
-    Object.assign(this, { synth, Utterance, mute, tempo, group, player, sex, language, on: true, voice: undefined, childVoice: undefined, log: [] });
+    Object.assign(this, { synth, Utterance, mute, tempo, group, player, sex, language, on: true, voice: undefined, childVoice: undefined, failed: false, log: [] });
+  }
+
+  // The device's voices. Android Chrome often lists none at first and loads them a moment later: a choice made
+  // from an empty list is not kept, so the next sentence chooses again.
+  voices() {
+    try {
+      return this.synth?.getVoices?.() ?? [];
+    } catch {
+      return [];
+    }
   }
 
   // The device voice for the player's character when it sounds like a girl or a boy, chosen once; else null.
   playerDeviceVoice() {
-    if (this.childVoice === undefined) this.childVoice = choosePlayerVoice(this.synth?.getVoices?.() ?? [], this.sex, this.language, globalThis.navigator?.languages ?? []);
-    return this.childVoice;
+    if (this.childVoice !== undefined) return this.childVoice;
+    const voices = this.voices();
+    const v = choosePlayerVoice(voices, this.sex, this.language, globalThis.navigator?.languages ?? []);
+    if (voices.length) this.childVoice = v;
+    return v;
   }
 
   // Which device voice and which pitch and rate a character speaks with.
@@ -41,10 +54,22 @@ export class Speaker {
     return Boolean(this.on && !this.mute && this.tempo === 1 && this.synth && this.Utterance);
   }
 
-  // The one device voice, chosen once per session.
+  // Whether the stage shows what is said as a caption: with ?mute, and by itself where the child would hear
+  // nothing: the browser has no speech output (an app's built-in browser on Android), the device lists voices
+  // but none in the language, or the engine reported that it cannot speak.
+  get captions() {
+    if (this.mute || !this.synth || !this.Utterance || this.failed) return true;
+    const voices = this.voices();
+    return voices.length > 0 && voicesIn(voices, this.language).length === 0;
+  }
+
+  // The one device voice, chosen once per session (not from an empty list, see voices()).
   deviceVoice() {
-    if (this.voice === undefined) this.voice = chooseDeviceVoice(this.synth?.getVoices?.() ?? [], this.language, globalThis.navigator?.languages ?? []);
-    return this.voice;
+    if (this.voice !== undefined) return this.voice;
+    const voices = this.voices();
+    const v = chooseDeviceVoice(voices, this.language, globalThis.navigator?.languages ?? []);
+    if (voices.length) this.voice = v;
+    return v;
   }
 
   // On some devices speech only works after a touch: nudge it once, empty, at the start.
@@ -99,7 +124,11 @@ export class Speaker {
           done();
         };
         u.onend = end;
-        u.onerror = end;
+        // Stopped by the game (cancel) is no failure; anything else means the engine cannot speak here.
+        u.onerror = (e) => {
+          if (!['interrupted', 'canceled'].includes(e?.error)) this.failed = true;
+          end();
+        };
         // Some engines never report the end: go on after a generous time.
         setTimeout(end, ms * 2.4);
         this.synth.cancel();
