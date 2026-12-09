@@ -122,8 +122,13 @@ async function sortOut(ctx) {
       continue;
     }
     // One more than the others: those back on the tray.
-    const low = c[least], extra = rs.filter((r) => c[r] > low);
-    await ctx.anyone(text(ctx, 'putBack', { k: low }));
+    const low = c[least], extra = rs.filter((r) => c[r] > low), short = rs.filter((r) => c[r] === low);
+    // Enough on the tray for those with one fewer: they get one each, and nothing goes back.
+    if (ctx.pic.tray.length >= short.length) {
+      for (const r of short) await give(ctx, r);
+      continue;
+    }
+    await ctx.anyone(text(ctx, extra.length > 1 ? 'putBackMany' : 'putBack', { k: low }));
     for (const r of extra) {
       const id = ctx.pic.plates[r].pop();
       ctx.pic.tray.push(id);
@@ -251,7 +256,8 @@ events['share-snack.share'] = {
     }
     await reaction(ctx);
     await sortOut(ctx);
-    await ctx.anyone(text(ctx, 'eachHas', { k: f.each }));
+    // What everybody has now, as the plates show it (not what was planned).
+    await ctx.anyone(text(ctx, 'eachHas', { k: Object.values(counts(ctx))[0] ?? f.each }));
     if (p.tray.length) await ctx.anyone(T(ctx).leftOver(p.tray.length));
   },
 };
@@ -276,7 +282,7 @@ events['share-snack.one-more'] = {
     const giver = ctx.friend();
     const n = ctx.pic.plates.player.length;
     const from = ctx.pic.tray.length ? 'tray' : 'box';
-    await ctx.say(giver, from === 'tray' ? T(ctx).oneLeft : T(ctx).moreInBox);
+    await ctx.say(giver, from === 'box' ? T(ctx).moreInBox : ctx.pic.tray.length > 1 ? T(ctx).someLeft : T(ctx).oneLeft);
     return { giver, n, total: n + 1, from, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -414,16 +420,20 @@ export default {
     // carried the blanket takes it out and talks about it; everybody unpacks their own plate and napkin.
     await talk(ctx, 'arrive');
     await Promise.all([talk(ctx, 'blanket', packs.blanket), takeOut(ctx, 'blanket', packs.blanket, BLANKET)]);
-    await talk(ctx, 'unpack');
-    await Promise.all(sharing(ctx).map(async (r) => { await takeOut(ctx, plateId(r), r, PLATE[r]); await takeOut(ctx, `napkin:${r}`, r, NAPKIN[r]); }));
+    // The plates and napkins come out while the friends talk about them, so what they say can be seen.
+    await Promise.all([
+      talk(ctx, 'unpack'),
+      ...sharing(ctx).map(async (r) => { await takeOut(ctx, plateId(r), r, PLATE[r]); await takeOut(ctx, `napkin:${r}`, r, NAPKIN[r]); }),
+    ]);
     await takeOut(ctx, 'tray', packs.tray, TRAY);
-    await talk(ctx, 'juice');
     // Who brought the snack today: it rotates through everybody, the player's character too. It only asks, so
     // when it brought the snack, a friend says so (Eulentour tablett.*).
     const bringer = ctx.brings(`snack:${kind}`);
     ctx.pic.bringer = bringer;
     ctx.pic.speaker = bringer === 'player' ? ctx.friend() : bringer;
     await takeOut(ctx, 'box', bringer, BOX);
+    // The box is open when somebody says what is in it.
+    stage.change('box', PICTURES.boxOpen());
     await talk(ctx, bringer === 'player' ? 'broughtMine' : 'brought', ctx.pic.speaker);
   },
   async end(ctx) {

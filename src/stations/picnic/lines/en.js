@@ -26,9 +26,9 @@ export default {
 
   // ---------- Arriving (Eulentour ankommen.*, decke.*, auspacken.*, saft.*)
   arrive: [
-    [['a', 'This is a nice spot.'], ['b?', 'Let us sit here.'], ['p', 'Shall we stay here?'], ['a', 'Yes, we stay here.']],
+    [['a', 'This is a nice spot.'], ['b?', 'And the grass is so soft.'], ['p', 'Shall we stay here?'], ['a', 'Yes, we stay here.']],
     [['a', 'It is lovely here.'], ['p', 'Is there room for all of us?'], ['a', 'Yes, plenty of room.']],
-    [['a', 'The sun is shining here.'], ['b?', 'I want to sit here.'], ['p', 'Can I sit next to you?'], ['a', 'Of course.']],
+    [['a', 'The sun is shining here.'], ['b?', 'I like it here.'], ['p', 'Can I stand next to you?'], ['a', 'Of course.']],
     [['a', 'I am hungry.'], ['p', 'Shall we have our picnic here?'], ['a', 'Yes, this is a good spot.']],
   ],
   blanket: [
@@ -41,11 +41,6 @@ export default {
     [['a', 'Here is my plate.'], ['p', 'Where is mine?'], ['a', 'Right in front of you.']],
     [['a', 'Now we unpack.'], ['b?', 'I am done already.']],
   ],
-  juice: [
-    [['a', 'Who is thirsty?'], ['b?', 'I am, please.'], ['a', 'There is apple juice for later.']],
-    [['a', 'I brought apple juice.'], ['p', 'Is the juice for all of us?'], ['a', 'Yes, everybody gets a cup.']],
-    [['p', 'Did somebody bring juice?'], ['a', 'Yes, it is in the basket for later.']],
-  ],
   // Who brought the snack (Eulentour tablett.*). broughtMine: the player's character brought it, and only asks.
   brought: [
     [['a', 'I brought {snacks} today.'], ['b?', 'Lovely, I like {snacks}.'], ['p', 'Can we eat them now?'], ['a', 'Yes, right away.']],
@@ -53,7 +48,7 @@ export default {
     [['p', 'What is in your box?'], ['a', 'Today there are {snacks}.'], ['b?', 'I love {snacks}.']],
   ],
   broughtMine: [
-    [['a', 'You brought a box today.'], ['p', 'Shall I open it?'], ['a', '{Snacks}! I love {snacks}.']],
+    [['a', 'You brought a box today.'], ['p', 'Shall we look inside?'], ['a', '{Snacks}! I love {snacks}.']],
     [['a', 'What did you bring?'], ['p', 'Shall we eat my {snacks}?'], ['a', 'Oh yes, I like them a lot.']],
   ],
 
@@ -87,10 +82,12 @@ export default {
   forYou: 'Here, this one is for you.',
   forName: (name) => `This one is for ${name}.`,
   putBack: ['We put this one back. Then everybody has {k}.', 'This one goes back on the tray, so everybody has {k}.'],
+  putBackMany: ['We put these back. Then everybody has {k}.', 'These go back on the tray, so everybody has {k}.'],
   leftOver: (n) => (n === 0 ? 'None are left over.' : `${W(n)} ${n === 1 ? 'is' : 'are'} left over.`),
 
   // ---------- One more, comparing, spreading out
   oneLeft: 'There is one left on the tray. You can have it.',
+  someLeft: 'There are some left on the tray. You can have one more.',
   moreInBox: 'There are more in the box. You get one more.',
   thenIHave: (n) => `Then I will have ${word(n, 'en')}.`,
   youHave: (n) => `You have ${word(n, 'en')}.`,
@@ -116,7 +113,7 @@ export default {
   ],
   tidy: [
     [['a', 'Now we tidy up.'], ['b?', 'My things are packed.'], ['a', 'Mine too.']],
-    [['a', 'I will pack my plate.'], ['p', 'Where does the tray go?'], ['a', 'Into the basket.']],
+    [['a', 'I will pack my plate.'], ['p', 'Where does the tray go?'], ['a', 'Into the backpack.']],
     [['a', 'I will roll up the blanket.'], ['b?', 'Good. Then we do not forget anything.']],
   ],
   moveOn: [

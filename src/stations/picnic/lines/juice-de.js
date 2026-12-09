@@ -15,9 +15,9 @@ export default {
 
   // ---------- Ankommen (Eulentour ankommen.*, decke.*, saft.*)
   arrive: [
-    [['a', 'Hier ist ein schöner Platz.'], ['b?', 'Hier setzen wir uns hin.'], ['p', 'Bleiben wir hier?'], ['a', 'Ja, hier bleiben wir.']],
+    [['a', 'Hier ist ein schöner Platz.'], ['b?', 'Und das Gras ist so weich.'], ['p', 'Bleiben wir hier?'], ['a', 'Ja, hier bleiben wir.']],
     [['a', 'Schön ist es hier.'], ['p', 'Haben wir alle Platz?'], ['a', 'Ja, Platz genug.']],
-    [['a', 'Heute ist es richtig warm.'], ['p', 'Darf ich mich neben dich setzen?'], ['a', 'Na klar.']],
+    [['a', 'Heute ist es richtig warm.'], ['p', 'Darf ich mich neben dich stellen?'], ['a', 'Na klar.']],
   ],
   blanket: [
     [['a', 'Ich breite die Decke aus.'], ['b?', 'Ich halte die Ecke fest.']],
@@ -63,6 +63,7 @@ export default {
 
   // ---------- Umgießen, schmal und breit
   wantWide: ['Ich hätte gern den breiten Becher.', 'Darf ich den breiten Becher haben?'],
+  wideAgain: ['Und jetzt gieße ich ihn wieder in den breiten Becher. Mal sehen.', 'Jetzt zurück in den breiten Becher. Mal sehen, wie hoch der Saft steht.'],
   level: { lower: 'tiefer', same: 'gleich hoch', higher: 'höher' },
   levelSay: { lower: 'Tiefer als jetzt.', same: 'Gleich hoch wie jetzt.', higher: 'Höher als jetzt.' },
   lowerSame: 'Jetzt steht er tiefer. Aber es ist derselbe Saft.',
@@ -81,7 +82,7 @@ export default {
   tryCup: 'Wir gießen ihn in den Becher.',
   cupFull: 'Der Becher ist voll, und in der Flasche ist noch Saft.',
   bottleHolds: 'In die Flasche passt mehr. Wir nehmen die Flasche.',
-  bottleAlong: ['Ich mache die Flasche zu. Da passt mehr rein.', 'In die Flasche passt mehr. Die kommt in den Korb.'],
+  bottleAlong: ['Ich mache die Flasche zu. Da passt mehr rein.', 'In die Flasche passt mehr. Die nehmen wir mit.'],
 
   // ---------- Trinken und aufräumen (Eulentour aufraeumen.*, weiter.*)
   cheers: ['Prost!', 'Zum Wohl!'],

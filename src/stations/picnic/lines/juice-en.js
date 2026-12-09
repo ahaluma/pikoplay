@@ -13,9 +13,9 @@ export default {
 
   // ---------- Arriving (Eulentour ankommen.*, decke.*, saft.*)
   arrive: [
-    [['a', 'This is a nice spot.'], ['b?', 'Let us sit here.'], ['p', 'Shall we stay here?'], ['a', 'Yes, we stay here.']],
+    [['a', 'This is a nice spot.'], ['b?', 'And the grass is so soft.'], ['p', 'Shall we stay here?'], ['a', 'Yes, we stay here.']],
     [['a', 'It is lovely here.'], ['p', 'Is there room for all of us?'], ['a', 'Yes, plenty of room.']],
-    [['a', 'The sun is warm today.'], ['p', 'Can I sit next to you?'], ['a', 'Of course.']],
+    [['a', 'The sun is warm today.'], ['p', 'Can I stand next to you?'], ['a', 'Of course.']],
   ],
   blanket: [
     [['a', 'I will spread out the blanket.'], ['b?', 'I will hold the corner.']],
@@ -62,6 +62,7 @@ export default {
 
   // ---------- Pouring over, tall and wide
   wantWide: ['I would like the wide cup.', 'May I have the wide cup?'],
+  wideAgain: ['And now I will pour it into the wide cup again. Watch.', 'Now back into the wide cup. Watch the juice.'],
   level: { lower: 'lower', same: 'as high', higher: 'higher' },
   levelSay: { lower: 'Lower than now.', same: 'As high as now.', higher: 'Higher than now.' },
   lowerSame: 'It is lower now. But it is the same juice.',
@@ -80,7 +81,7 @@ export default {
   tryCup: 'Let us pour it into the cup.',
   cupFull: 'The cup is full, and there is still juice in the bottle.',
   bottleHolds: 'The bottle holds more. We take the bottle.',
-  bottleAlong: ['I will close the bottle. It holds more.', 'The bottle holds more. It goes into the basket.'],
+  bottleAlong: ['I will close the bottle. It holds more.', 'The bottle holds more. It comes along.'],
 
   // ---------- Drinking and tidying up (Eulentour aufraeumen.*, weiter.*)
   cheers: ['Cheers!', 'Enjoy your juice!'],
