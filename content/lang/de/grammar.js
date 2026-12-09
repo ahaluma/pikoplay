@@ -2,6 +2,8 @@
 // content/lang/en/grammar.js.
 //
 //   one       after or before the number 1 the verb becomes singular ("1 ist versteckt", "Da fliegt 1 weg")
+//   ear       only for the speech engine, never the caption: words some device voices say wrongly are
+//             written the way they should sound
 //   sentence  no "oder?" at the end, no "Ist das nicht …?", no sounds the speech engine spells or that
 //             judge, no words on how to operate the game
 const SINGULAR = { landen: 'landet', kommen: 'kommt', kamen: 'kam', fliegen: 'fliegt', gehen: 'geht', sitzen: 'sitzt' };
@@ -17,6 +19,8 @@ export default {
     // "Jetzt sind es 1" wird "Jetzt ist es 1".
     [/\bsind es 1(?!\d)/gu, 'ist es 1'],
   ],
+  // "Elstern" came out as "Eltern" on a device (user, 9 December 2026): the hyphen keeps the s in "Els".
+  ear: [[/\bElster(n?)\b/gu, 'Els-ter$1']],
   sentence: {
     tag: /, (oder|ne|gell|nicht wahr)\?$/i,
     negative: (t) => /(^|[.:!] )(Ist|Sind|Hat|Haben|Kann|Können|Gibt|Stimmt|Reicht|Reichen)\b[^?]*\bnicht\b[^?]*\?/.test(t),

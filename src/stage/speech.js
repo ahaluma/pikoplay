@@ -2,9 +2,14 @@
 // Everything the game says is spoken; children do not read (docs/concept.md).
 import { voiceOf, SPEECH_SPEED, PACE, speakingRate, chooseDeviceVoice, choosePlayerVoice, playerVoice } from './voices.js';
 import { language as current, bcp } from '../core/languages.js';
+import { PACKS } from '../../content/lang/index.js';
 
 // What the speech engine gets: no quotation marks or ellipses, single spaces.
 export const forEar = (text) => String(text).replace(/[“”"…]/g, '').replace(/\s+([,.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+
+// The sentence the way the engine should say it in a language: the language's `grammar.ear` rules (words some
+// device voices say wrongly, written the way they should sound). The caption keeps the real spelling.
+export const sayAs = (text, code = current()) => (PACKS[code]?.grammar?.ear ?? []).reduce((t, [pattern, to]) => t.replace(pattern, to), forEar(text));
 
 // About how long a sentence takes. Without sound, the stage waits this long so it can be read.
 export const speakingTime = (text) => Math.max(800, text.length * 62 + 400);
@@ -82,7 +87,7 @@ export class Speaker {
         return;
       }
       try {
-        const u = new this.Utterance(sentence);
+        const u = new this.Utterance(sayAs(sentence, this.language));
         u.lang = voice?.lang ?? bcp(this.language);
         if (voice) u.voice = voice;
         u.pitch = pitch;
