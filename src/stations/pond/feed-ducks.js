@@ -146,6 +146,10 @@ const hungry = (ctx) => ctx.pond.ducks.filter((d) => !ctx.pond.fed.has(d));
 
 // After an answer, how it is: nothing more when a friend already agreed with the child; otherwise the one
 // whose turn it is to check counts it out. Nobody says right or wrong (docs/concept.md, "Every answer counts").
+// One friend proposes to count and the other counts: a friend other than the counter, and not the one whose
+// claim is counted (nobody checks their own); with nobody else there, the counter says it.
+const proposer = (ctx, counter) => ctx.roles.find((r) => r !== 'player' && r !== counter && r !== ctx.claimant) ?? counter;
+
 async function confirmOrCount(ctx, result, ids, text) {
   if (ctx.agreed) return;
   const who = ctx.shower();
@@ -155,7 +159,7 @@ async function confirmOrCount(ctx, result, ids, text) {
     return;
   }
   // After "Let's check.", the counting is the check itself.
-  if (!ctx.checking) await ctx.say(who, L().letUsCount);
+  if (!ctx.checking) await ctx.say(proposer(ctx, who), L().letUsCount);
   await ctx.count(who, ids);
   await ctx.say(who, text);
 }
@@ -207,7 +211,8 @@ events['feed-ducks.bread'] = {
     // Asked how many pieces we need, or putting them out: the question itself says "one piece for each duck",
     // so the lead-in only opens the bag; the board stays empty for the child.
     if (type === 'N8-same:apply' || type === 'N5:apply') return tell(ctx, 'breadTime', host(ctx));
-    await tell(ctx, 'onePieceEach', host(ctx));
+    // Somebody other than the one who puts the bread out says why: the two talk, nobody holds a speech.
+    await ctx.say(ctx.friend(f.bringer), text(ctx, 'onePieceEach'), { keep: true });
     await ctx.say(f.bringer, L().putOutSome);
     await breadOnBoard(ctx, f.bread);
   },
@@ -328,7 +333,7 @@ events['feed-ducks.dive'] = {
     for (const id of f.ids) ctx.stage.change(id, PICTURES.duck());
     if (ctx.agreed) return;
     const who = ctx.shower();
-    if (!ctx.checking) await ctx.say(who, L().letUsCount);
+    if (!ctx.checking) await ctx.say(proposer(ctx, who), L().letUsCount);
     if (['N7:predict', 'N7:check'].includes(result?.type)) {
       await ctx.count(who, p.ducks);
       await ctx.say(who, pluralDucks(f.n));
