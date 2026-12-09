@@ -47,6 +47,8 @@ const PADS = { from: 6.0, to: 19.0, y: 4.15, wave: 0.35 };
 // by the big slide, and the sandpit with its heap.
 export const SEESAW = { x: 7.6, y: 5.95, arm: 2.3, tilt: 0.42 };
 export const STICK = { x: 11.6 };
+// The big slide: the posts of its tower, the height of its platform, where its staircase starts and its steps.
+export const BIG = { tower: [13.1, 14.1], top: 0.8, stairs: 10.7, steps: 9 };
 export const SANDPIT = { from: 13.4, to: 19.6, y: 6.9 };
 const padAt = (i, n) => ({ x: PADS.from + (i * (PADS.to - PADS.from)) / (n - 1), y: PADS.y + (i % 2 ? -PADS.wave : PADS.wave) });
 
@@ -208,12 +210,38 @@ function seesawPart() {
   const pit = `<rect x="${SANDPIT.from * Q}" y="${(SANDPIT.y - 0.9) * Q}" width="${(SANDPIT.to - SANDPIT.from) * Q}" height="${1.6 * Q}" rx="18" fill="#c9955c"/>
   <rect x="${SANDPIT.from * Q + 12}" y="${(SANDPIT.y - 0.9) * Q + 12}" width="${(SANDPIT.to - SANDPIT.from) * Q - 24}" height="${1.6 * Q - 24}" rx="12" fill="#ecd59a"/>
   <path d="M${(SANDPIT.to - 1.5) * Q} ${(SANDPIT.y) * Q} q40 -60 90 0Z" fill="#dcbf7a"/>`;
-  const big = `<g stroke="#7d8b98" stroke-width="10" stroke-linecap="round"><path d="M${sx + 50} ${GROUND * Q} V${1.4 * Q} M${sx + 110} ${GROUND * Q} V${1.4 * Q}"/></g>
-  <rect x="${sx + 40}" y="${1.3 * Q}" width="90" height="14" rx="5" fill="#5aa3e8"/>
-  <path d="M${sx + 125} ${1.4 * Q} C${sx + 200} ${1.5 * Q} ${sx + 160} ${4.3 * Q} ${sx + 220} ${4.6 * Q}" fill="none" stroke="#f2b23a" stroke-width="26" stroke-linecap="round"/>
-  <rect x="${sx - 9}" y="${1.9 * Q}" width="18" height="${GROUND * Q - 1.9 * Q}" rx="5" fill="#fffaf0" stroke="#c9b48c" stroke-width="3"/>`;
-  return `<path d="M${px - 26} ${foot} L${px} ${py} L${px + 26} ${foot}Z" fill="#7d8b98"/>${big}${pit}`;
+  return `<path d="M${px - 26} ${foot} L${px} ${py} L${px + 26} ${foot}Z" fill="#7d8b98"/>${bigSlide()}${stick(sx)}${pit}`;
 }
+
+// The big slide by the measuring stick: a tall tower behind the sandpit, a staircase with a handrail up its left
+// side, and a long yellow chute that winds to the right and back before it ends at the sand. In fields (BIG).
+function bigSlide() {
+  const B = BIG, ground = GROUND * Q, top = B.top * Q, l = B.tower[0] * Q, r = B.tower[1] * Q, foot = B.stairs * Q;
+  // The staircase: two stringers from the foot to the platform, a tread at every step, a handrail above.
+  const rise = ground - top, run = l - foot, n = B.steps;
+  let treads = '';
+  for (let k = 1; k < n; k += 1) {
+    const x = foot + (run * k) / n, y = ground - (rise * k) / n;
+    treads += `<path d="M${x - 26} ${y} H${x + 14}"/>`;
+  }
+  const stairs = `<g stroke="#8a6248" stroke-width="7" stroke-linecap="round">${treads}</g>
+  <g stroke="#7d8b98" stroke-width="8" stroke-linecap="round" fill="none"><path d="M${foot - 26} ${ground} L${l - 26} ${top}"/><path d="M${foot + 14} ${ground} L${l} ${top}"/>
+  <path d="M${foot - 26} ${ground} V${ground - 64} L${l - 10} ${top - 46}"/></g>`;
+  // The chute, along a winding path: out to the right, back to the left, and out again to the sand.
+  const chute = `M${r + 6} ${top + 4} C${r + 150} ${top + 4} ${r + 290} ${top + 40} ${r + 270} ${top + 112}
+    C${r + 250} ${top + 180} ${r + 90} ${top + 170} ${r + 100} ${top + 232}
+    C${r + 110} ${top + 290} ${r + 230} ${ground - 44} ${r + 310} ${ground - 34}`;
+  const props = [[r + 268, top + 120], [r + 102, top + 240]].map(([x, y]) => `<path d="M${x} ${y} V${ground - 6}"/>`).join('');
+  return `<g stroke="#7d8b98" stroke-width="10" stroke-linecap="round">${props}<path d="M${l} ${ground} V${top} M${r} ${ground} V${top}"/></g>
+  <path d="${chute}" fill="none" stroke="#c98a1e" stroke-width="34" stroke-linecap="round"/>
+  <path d="${chute}" fill="none" stroke="#f2b23a" stroke-width="24" stroke-linecap="round"/>
+  <rect x="${l - 14}" y="${top - 6}" width="${r - l + 28}" height="14" rx="5" fill="#5aa3e8" stroke="#2f7fd0" stroke-width="3"/>
+  <path d="M${l - 10} ${top - 6} V${top - 46} H${r + 10} V${top - 6}" fill="none" stroke="#2f7fd0" stroke-width="7" stroke-linejoin="round"/>
+  ${stairs}`;
+}
+
+// The measuring stick, in front of the staircase.
+const stick = (sx) => `<rect x="${sx - 9}" y="${1.9 * Q}" width="18" height="${GROUND * Q - 1.9 * Q}" rx="5" fill="#fffaf0" stroke="#c9b48c" stroke-width="3"/>`;
 
 // The background as SVG text. Flowers grow on the meadow, never on the path or under the slide or the van.
 export function paint(L, part = 'slide') {
@@ -229,7 +257,7 @@ export function paint(L, part = 'slide') {
   }
   if (part === 'seesaw') {
     const world = `${sky(L.horizon)}${path}
-  ${flowers(79, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > STICK.x - 0.5 && fy < GROUND) && !(x > SANDPIT.from - 0.4 && fy > SANDPIT.y - 1.2), 1, 80, L.horizon)}
+  ${flowers(79, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > BIG.stairs - 0.8 && fy < GROUND) && !(x > SANDPIT.from - 0.4 && fy > SANDPIT.y - 1.2), 1, 80, L.horizon)}
   ${tree()}${seesawPart()}`;
     return { world, ground: '', front: '' };
   }
