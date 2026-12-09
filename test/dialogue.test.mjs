@@ -72,3 +72,13 @@ test('at the pond, few sentences are part of a monologue', async () => {
   // of the speaker themselves or belongs to a question.
   assert.ok(all > 1000 && inRuns / all < 0.06, `${inRuns} of ${all} sentences in a monologue`);
 });
+
+test('what anybody may say is said by somebody other than the last speaker', async () => {
+  const said = await hear(async (ctx) => {
+    await ctx.say('piko', 'There is the pond.');
+    await ctx.anyone('The ducks are waiting.');
+    await ctx.anyone('They look hungry.');
+    await ctx.say(ctx.friend(), 'Here they come.');
+  });
+  assert.deepEqual(said.map((l) => l.split(':')[0]), ['piko', 'penguin', 'piko', 'penguin']);
+});
