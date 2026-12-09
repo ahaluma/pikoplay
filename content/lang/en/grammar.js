@@ -6,7 +6,7 @@
 //   sentence  what a question phrasing must not do (content/model/index.js, checkSentence): a question tag
 //             at the end, a negative question, an interjection or verdict, words on how to operate the game
 export default {
-  one: [[/\b1 (more )?are\b/g, '1 $1is'], [/\b1 (more )?come\b/g, '1 $1comes'], [/\b1 fly\b/g, '1 flies'], [/\b1 go\b/g, '1 goes'], [/\b1 sit\b/g, '1 sits']],
+  one: [[/\b1 (more )?are\b/g, '1 $1is'], [/\b1 (more )?come\b/g, '1 $1comes'], [/\b1 fly\b/g, '1 flies'], [/\b1 go\b/g, '1 goes'], [/\b1 sit\b/g, '1 sits'], [/\bthere are 1(?!\d)/g, 'there is 1']],
   sentence: {
     tag: /, (right|okay|isn't it)\?$/i,
     negative: (t) => /^(Aren't|Isn't|Don't|Doesn't|Can't|Haven't|Hasn't)\b/.test(t) || /\b(Are|Is|Do|Does|Can|Has|Have) [^?]*\bnot\b[^?]*\?/.test(t),

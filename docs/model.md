@@ -87,7 +87,7 @@ There is no leading character. Any character present except the player may ask t
 - The station gives the range of every knob (`from`/`to` or `values`).
 - `learning: true`: the knowledge state sets the knob so that fitting questions become possible, with the smallest amount that still fits (small numbers first, [concept](concept.md)). A skill with a range uses that range; a skill without one uses 3, except skills marked `large` (counting to 20, estimating).
 - `memory: true`: the world's memory keeps it believable; it does not jump from day to day.
-- `limit.questions`: at most this many scored questions to the child per visit.
+- `limit.questions`: at most this many scored questions to the child per visit. An activity can set its own `limit`, which wins over the station's.
 
 ## Activities and events
 

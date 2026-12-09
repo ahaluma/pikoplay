@@ -335,7 +335,8 @@ export function plan(m, child = {}, { stations = null, memory = {}, now = 0, ran
       station: a.station, activity: a.id, setup: setup.values, range: setup.range,
       anchorQuestions: g.anchorQuestions.filter((q) => setup.possible.has(q)),
       questions: g.skills.flatMap((s) => questionsFor(m, s, g.knowledge)).filter((q) => setup.possible.has(q)),
-      most: m.station[a.station].limit.questions,
+      // An activity may ask more or fewer than its station (the meadow asks three at the crossroads).
+      most: a.limit?.questions ?? m.station[a.station].limit.questions,
       group: ageGroup(child.age),
     };
     first ??= p;

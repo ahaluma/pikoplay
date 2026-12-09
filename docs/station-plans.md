@@ -234,7 +234,6 @@ does not pour, only answers and taps a cup), juice brought in turn.
   juice is still in the bottle, so it goes back into the bottle.
 - Whoever brought the juice pours; when it was the player's character, a friend pours.
 
-
 ---
 
 ## Brook: mending the bridge (approved and built 8 December 2026)
@@ -329,7 +328,6 @@ activity, so the controller alternates between the two and one part is broken pe
 - Walking across: a friend stands on the second board, the child taps a board, and the child's character goes
   there; then somebody counts from the first board if it was another one.
 - The hole is two or three boards wide, up to five later (the knob `hole`).
-
 
 ## Playground: slide, ice-cream van, frog pond, seesaw and sandpit (approved 8 December 2026)
 
@@ -1293,3 +1291,131 @@ the morning and the guest of the day at the crossroads, the one passing by (gree
 goodbye at the signpost and at home, and the visitors at dinner (greeting and goodbye). The player's character
 does not greet by itself; it waves. The pattern in the greetings comes in the next step.
 
+## Crossroads: on the meadow (approved 9 December 2026)
+
+The user's idea (9 December 2026): right at the crossroads there is a meadow. On it stand, at random, sheep, cows
+or magpies. Above all with magpies, one or more can come or fly away. Two steps (user, 9 December 2026): first
+always one more or one fewer, later several more or several fewer.
+
+**Where it fits.** A second activity of the crossroads, "On the meadow", next to "Who comes along?". The day
+begins at the crossroads as now; the controller chooses one of the two each morning, as the pond chooses between
+feeding the ducks and the ditch. The meadow lies behind the fence on the right of the path, next to the signpost,
+with a small shed and gate on one side and a tree with a bush on the other. At most 3 questions per visit, at most
+five scenes.
+
+**Which animals.** One kind per visit, chosen at random: sheep, cows or magpies. Sheep and cows walk (through the
+gate, into the shed, behind the bush); magpies fly (onto the fence, into the tree, away over the meadow). Every
+scene works with all three kinds; the magpies get the most coming and going, as the user asked, and sheep and cows
+the calmer scenes (counting, letting out of the shed, hiding behind the shed).
+
+**Small numbers.** Cows: 2 to 5 (they are big). Sheep and magpies: up to 3 for the youngest, up to 5, and up to 8
+only for children who count to 10 safely. Several coming or going: 2 at range 3, 2 or 3 at range 5, up to 4 at
+range 10.
+
+**The two steps of coming and going.** Step 1 is always exactly one (N9 one more, one fewer). Step 2 is several
+(N16 add to, N17 take away). The model already orders this: N16-3 needs N9-more-3 and N17-3 needs N9-fewer-3, so a
+child only gets "two flew away" once "one flew away" is secure. Within a step, more first comes before fewer
+(N9-fewer is half a year later in the model).
+
+### Story
+
+The friends meet at the signpost as every morning. Someone notices the meadow: "{Schau|Schaut} mal, Schafe!" (from
+Eulentour, Gelegenheiten am Weg). They go to the fence and watch before they set off. Reasons for counting come from
+what the friends want: greet every animal ("Ich sage jedem Schaf Guten Morgen."), see whether all are out ("Sind
+alle draußen?"), wonder whether the magpies come for the shiny lid on the guest's bottle ("Elstern mögen
+Glitzerzeug."). In the end the animals graze on, the magpies chatter in the tree, and the friends go to the
+signpost ("Tschüss, Schafe!").
+
+Bringing rotates as everywhere: someone brought an apple for the sheep or cows, or the bottle with the shiny lid
+for the magpies, the player's character too ("Soll ich den Apfel geben?").
+
+### Skills and questions
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| At the fence | N6 find how many (recognize) | Look, sheep! How many are there? | Schau mal, Schafe! Wie viele sind das? (Eulentour) | 3, 5, 10 (cows 3, 5) |
+| At the fence | N4 count each once (do) | Count the magpies, each only once. I'll count along. | Zähl die Elstern, jede nur einmal. Ich zähle mit. | 3, 5, 10 |
+| At the fence | N6 find how many (check) | *The fox counts the cows and skips one: "Three."* Is that right? | *Der Fuchs zählt die Kühe: „Drei."* Stimmt das? | 3, 5; counted right or one skipped |
+| Flying past | N2 at a glance (recognize) | Some magpies just flew past. How many? | Da sind gerade Elstern vorbeigeflogen. Wie viele? | 1 to 3 |
+| Step 1: one comes | N9 one more (recognize) | One more landed. How many are there now? | Eine kommt dazu. Wie viele sind es jetzt? (Eulentour) | 3, 5, 10 |
+| Step 1: one comes | N9 one more (predict) | One more is flying over. How many will there be? | Da kommt noch eine angeflogen. Wie viele sind es dann? | 3, 5, 10 |
+| Step 1: one comes | N9 one more (check) | *"Three and one more: now there are five."* Is that right? | *„Drei und eine dazu, jetzt sind es fünf."* Stimmt das? (Eulentour: „Zu {n} kommt einer dazu. {Wer} sagt: {m}. Stimmt das?") | 3, 5, 10 |
+| Step 1: one comes | N9 one more (do) | Two sheep are out. Let one more out, so there is one more. | Zwei Schafe sind draußen. Lass noch eins raus, dann ist es eins mehr. (Eulentour: „Mach, dass es einer mehr ist.") | 3, 5 |
+| Step 1: one goes | N9 one fewer (recognize) | One flew away. How many are there now? | Eine ist weggeflogen. Wie viele sind es jetzt? (Eulentour: „Einer ist weg. Wie viele sind es jetzt?") | 3, 5, 10 |
+| Step 1: one goes | N9 one fewer (predict) | That cow is going into the shed. How many will be left outside? | Die Kuh geht gleich in den Stall. Wie viele sind dann noch draußen? | 3, 5, 10 |
+| Step 1: one goes | N9 one fewer (check) | *"One flew off, so there are two now."* Is that right? | *„Eine ist weg, jetzt sind es zwei."* Stimmt das? | 3, 5, 10 |
+| Step 2: several come | N16 add to (apply) | There were 3 magpies, and 2 more landed. How many are there now? | Es waren drei Elstern, zwei kamen dazu. Wie viele sind es jetzt? (Eulentour/pond) | 3, 5, 10 |
+| Step 2: several come | N16 add to (predict) | Two more are flying over. How many will there be? | Da kommen noch zwei angeflogen. Wie viele sind es dann? | 3, 5, 10 |
+| Step 2: several come | N16 add to (check) | *"Three and two more make six."* Is that right? | *„Drei und zwei dazu sind sechs."* Stimmt das? (Eulentour: „{Wer} rechnet: {m} und {k} dazu sind {n}. Stimmt das?") | 3, 5, 10 |
+| Step 2: several come | N16 add to (do) | Three sheep are out. Let more out until there are five. | Drei Schafe sind draußen. Lass so viele raus, dass es fünf sind. (Eulentour: „Leg dazu, bis es {n} sind.") | 3, 5 |
+| Step 2: several go | N17 take away (apply) | There were 5 magpies on the fence, and 2 flew away. How many are left? | Auf dem Zaun sind fünf Elstern. Zwei fliegen weg. Wie viele sind übrig? (Eulentour, word for word) | 3, 5, 10 |
+| Step 2: several go | N17 take away (predict) | Two cows are walking to the shed. How many will be left outside? | Zwei Kühe gehen gleich in den Stall. Wie viele sind dann noch draußen? | 3, 5, 10 |
+| Step 2: several go | N17 take away (check) | *"Five, and two flew off: three are left."* Is that right? | *„Fünf und zwei weg, drei übrig."* Stimmt das? (Eulentour) | 3, 5, 10 |
+| Behind the shed | N15 missing part (predict) | There are 4 sheep. You can see 1. How many are behind the shed? | Es sind vier Schafe. Du siehst eins. Wie viele sind hinter dem Stall? (Eulentour: „Du siehst {m}. Wie viele sind versteckt?") | 3, 5; from about 5½ |
+| What changed | N15 missing part (apply) | First there were 3 magpies, now there are 5. How many came? | Erst waren es drei Elstern, jetzt sind es fünf. Wie viele sind dazugekommen? | 3, 5; from about 5½ |
+
+Every question gets at least two wordings per age group (little, middle, big, school) in English and German; the
+examples are the middle wording. Where Eulentour has the sentence it is taken over (marked), otherwise it is
+written directly in German.
+
+### What happens after each answer
+
+- **How many / one more / several more or fewer:** the player's character says the number. A friend agrees, or
+  someone says "Let's check." and someone else counts the animals; the child counts along, every tap anywhere
+  makes the next animal blink.
+- **Predict (one or several are coming or going):** the magpies land or the cows walk into the shed exactly as
+  announced, whatever the child said; then someone counts what is there now. The meadow shows whether it fitted.
+- **Letting sheep out (do):** as many sheep come out as the child moves through the gate, by tap or drag (the
+  meadow is a magnetic destination). If it is one too many, someone says "Oh, now there are five." and one walks
+  back into the shed; if too few, one still bleats at the gate and the child can let it out.
+- **Behind the shed:** the hidden sheep come out one by one, and someone counts them.
+- **What changed:** someone counts on from the first number ("Drei ... vier, fünf. Zwei sind dazugekommen.").
+- **Flying past:** the magpies land in the tree, stay visible, and someone counts them.
+- **Claims:** the claimant says it in their own words first; someone else asks; a third (or Piko) checks by
+  counting.
+
+### Removed compared with Eulentour
+
+Eulentour had no meadow station, only "Gelegenheiten am Weg" in its data model (sheep on the pasture, birds on the
+fence, cows by the brook) for at most one casual question, never played in the game. From that:
+
+- The anchor probe (measuring the child invisibly to set up the next station): the controller in PikoPlay already
+  places the child. Not carried over.
+- The birds on the fence become magpies, and the cows stand on the meadow, not by the brook.
+- "Zählst du sie?" as a counting question that goes into the number word sequence (Z3): counting here is N4 count
+  each once, with the tap-anywhere rule.
+- Up to 20 sheep or cows: at most 8 (cows 5), small numbers first.
+
+### New
+
+- The whole scene: the meadow by the crossroads with fence, gate, shed, tree and bush; sheep, cows and magpies as
+  new pictures; magpies that land, hop and fly away.
+- The two steps of coming and going (one first, several later), with recognize/apply, predict and check for each,
+  so one more, one fewer, add to and take away can become secure here. "Who comes along?" only has the friend who
+  joins and leaves; the meadow adds predict and check.
+- Letting sheep or cows out of the shed by tap or drag (N9 do, N16 do).
+- Hidden behind the shed (N15 predict) and what changed (N15 apply), only from about 5½.
+- Magpies flying past for the youngest (N2 at a glance).
+
+### Not planned (could come later)
+
+- Sheep and cows together ("more sheep or more cows?", sorting by kind). The user asked for one kind at a time.
+- "Did more come or fly away?" as its own question.
+
+### Building
+
+One pull request off main: the meadow on the crossroads backdrop, the animal pictures, the activity
+"On the meadow" in the model (events, state model, orders), the script with lines and phrasings in English and
+German, tests. The other thread building in the same repository is not touched.
+
+**Changed while building** (9 December 2026):
+- Every coming and going stays inside the visit's number range, so a child at range 3 never sees four sheep; this
+  keeps the questions of a visit at one level.
+- Cows: a herd of five or more is drawn as sheep instead (cows go up to 5, and the range 10 needs more animals).
+- Up to six scenes per visit (still at most 3 questions), so the parents' "play it yourself" run reaches enough of
+  the questions; the three orders start with "how many" and mix one and several.
+- For group questions about coming or going, the animals sometimes come or go only after the question (predict),
+  sometimes before it (recognize, check).
+- Shared phrasings were added for N9 one more (check, do), N9 one fewer (predict, check) and N16 add to (do), in
+  German from Eulentour Z9 and Z16.
+- An activity can now set its own `limit` (`limit.questions`), which wins over the station's.

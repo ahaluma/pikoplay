@@ -160,6 +160,13 @@ export default {
     big: ['{m} sind {hideout}, und {k} kommen dazu. Wie viele sind es jetzt?', 'Du siehst sie gerade kaum: {m} und {k} dazu. Wie viele sind es jetzt?'],
     school: ['{m} sind {hideout}. {k} kommen noch dazu. Wie viele sind es jetzt dort?', 'Ohne nachzuschauen: {m} {things} und {k} dazu. Wie viele sind es jetzt?'],
   },
+  // Eulentour Z16·Ma.
+  'N16:do': {
+    little: ['Hier sind {m}. Leg dazu, bis es {n} sind.', 'Leg dazu. Es sollen {n} sein.'],
+    middle: ['Hier sind {m}. Leg dazu, bis es {n} sind.', 'Es sind {m} {things}. Leg dazu, bis es {n} sind.'],
+    big: ['Hier liegen {m} {things}. Leg dazu, bis es {n} werden.', 'Es sollen {n} {things} sein. Leg dazu, was noch gebraucht wird.'],
+    school: ['Hier liegen {m} {things}. Leg genau so lange dazu, bis es {n} sind.', 'Es sollen genau {n} {things} werden. Leg dazu, bis es passt.'],
+  },
   'N16:check': {
     little: ['{m} und {k} dazu. {who} sagt: {n}. Stimmt das?', '{k} kommen dazu. {who} sagt: {n}. Stimmt das?'],
     middle: ['{m} und {k} dazu. {who} sagt: {n}. Stimmt das?', '{who} rechnet: {m} und {k} dazu sind {n}. Stimmt das?'],
@@ -317,6 +324,31 @@ export default {
     middle: ['{n} {things}. Einer geht weg. Wie viele sind es jetzt?', 'Hier sind {n} {things}, einer geht weg. Wie viele sind es jetzt?'],
     big: ['Hier sind {n} {things}, und einer geht weg. Wie viele sind es jetzt?', 'Von den {n} {things} geht einer weg. Wie viele sind es jetzt?'],
     school: ['Es waren {n} {things}. Dann ging einer weg. Wie viele sind es jetzt?', 'Von {n} {things} geht einer weg. Wie viele sind es jetzt?'],
+  },
+  // Eulentour Z9-mehr·Pr, Z9-mehr·Ma, Z9-weniger·Pr; Z9-weniger·Vo ohne das Zudecken.
+  'N9-more:check': {
+    little: ['{n} und einer dazu. {who} sagt: {m}. Stimmt das?', 'Einer dazu. {who} sagt: {m}. Stimmt das?'],
+    middle: ['{n} und einer dazu. {who} sagt: {m}. Stimmt das?', 'Zu {n} kommt einer dazu. {who} sagt: {m}. Stimmt das?'],
+    big: ['Es waren {n}, und einer kam dazu. {who} sagt: Jetzt {m}. Stimmt das?', '{who} rechnet: {n} und einer dazu sind {m}. Stimmt das?'],
+    school: ['Zu {n} {things} kommt einer dazu. {who} sagt: Jetzt sind es {m}. Stimmt das?', '{who} behauptet: {n} und einer dazu sind {m}. Stimmt das?'],
+  },
+  'N9-more:do': {
+    little: ['Hier sind {n}. Mach einen mehr.', 'Mach einen mehr.'],
+    middle: ['Hier sind {n} {things}. Mach, dass es einer mehr ist.', 'Hier sind {n} {things}. Leg so hin, dass es einer mehr ist.'],
+    big: ['Hier liegen {n} {things}. Mach, dass es genau einer mehr ist.', 'Es sind {n} {things}. Es soll einer mehr sein. Mach das.'],
+    school: ['Hier liegen {n} {things}. Sorg dafür, dass es genau einer mehr ist.', 'Aus {n} {things} soll einer mehr werden. Mach das.'],
+  },
+  'N9-fewer:predict': {
+    little: ['{n} {things}. Gleich geht einer weg. Wie viele dann?', 'Gleich geht einer. Wie viele dann?'],
+    middle: ['Es sind {n}. Gleich geht einer weg. Wie viele sind es dann?', 'Geht einer weg, wie viele {things} sind es dann?'],
+    big: ['Es sind {n} {things}. Gleich geht einer weg. Wie viele sind es dann?', 'Von den {n} geht gleich einer weg. Wie viele sind es dann?'],
+    school: ['Es sind {n} {things}. Gleich geht einer davon weg. Wie viele sind es dann?', 'Ohne nachzuschauen: {n} {things} und einer weg. Wie viele sind das?'],
+  },
+  'N9-fewer:check': {
+    little: ['{n} und einer weg. {who} sagt: {m}. Stimmt das?', 'Einer weg. {who} sagt: {m}. Stimmt das?'],
+    middle: ['{n} und einer weg. {who} sagt: {m}. Stimmt das?', 'Von {n} geht einer weg. {who} sagt: {m}. Stimmt das?'],
+    big: ['Es waren {n}, und einer ging weg. {who} sagt: Jetzt {m}. Stimmt das?', '{who} rechnet: {n} und einer weg sind {m}. Stimmt das?'],
+    school: ['Von {n} {things} geht einer weg. {who} sagt: Jetzt sind es {m}. Stimmt das?', '{who} behauptet: {n} und einer weg sind {m}. Stimmt das?'],
   },
   'N17:predict': {
     little: ['{n} {things}. {k} gehen gleich. Wie viele übrig?', 'Gleich gehen {k}. Wie viele sind dann übrig?'],

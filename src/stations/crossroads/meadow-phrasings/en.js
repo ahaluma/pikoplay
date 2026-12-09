@@ -1,0 +1,123 @@
+// The meadow's own wording of its questions, in English (see meadow-phrasings.js).
+export default {
+  'N6:recognize': {
+    little: ['How many {things} are there?', 'How many {things} do you see?'],
+    middle: ['How many {things} are on the meadow?', 'Look closely. How many {things} are there?'],
+    big: ['The {things} are out on the meadow. How many are there?', 'Look across the meadow. How many {things} are there?'],
+    school: ['Look across the whole meadow. How many {things} are there?', 'Some are near, some far away. How many {things} are on the meadow?'],
+  },
+  'N4:do': {
+    little: ['Count the {things}, each once.', 'Count each one once.'],
+    middle: ['Count the {things}, each only once. I will count along.', 'Count each of the {things} once, with me.'],
+    big: ['Count the {things} on the meadow, each one only once.', 'Let us count the {things}. Each one only once.'],
+    school: ['Count all the {things} on the meadow, each one exactly once.', 'Count the {things} one by one, each exactly once.'],
+  },
+  'N6:check': {
+    little: ['{who} counted {n}. Is that right?', '{who} says {n}. Is that right?'],
+    middle: ['{who} counted {n} {things}. Is that right?', '{who} says: those are {n} {things}. Is that right?'],
+    big: ['{who} counted the {things} and says {n}. Is that right?', '{who} has finished counting: {n} {things}. Is that right?'],
+    school: ['{who} counted the {things} on the meadow and got {n}. Is that right?', '{who} pointed at the {things} while counting and says {n}. Is that right?'],
+  },
+  'N2:recognize': {
+    little: ['Whoosh! How many flew past?', 'Gone! How many were there?'],
+    middle: ['Some magpies flew past. How many?', 'How many magpies just flew into the tree?'],
+    big: ['A few magpies flew past us. How many were there?', 'Whoosh, into the tree! How many magpies were there?'],
+    school: ['Some magpies just flew past and hid in the tree. How many?', 'You saw them fly into the tree. How many magpies were there?'],
+  },
+  'N9-more:recognize': {
+    little: ['One more came. How many now?', 'One more! How many are there now?'],
+    middle: ['There were {n}, and one more came. How many are there now?', 'One more came onto the meadow. How many now?'],
+    big: ['There were {n} {things}, and one more came. How many are there now?', 'One more joined the {n} on the meadow. How many now?'],
+    school: ['There were {n} {things} on the meadow, and one more came. How many now?', 'One more joined the {n} {things}. How many are on the meadow now?'],
+  },
+  'N9-more:predict': {
+    little: ['One more is coming. How many then?', '{n} and one more. How many then?'],
+    middle: ['There are {n}. One more is coming. How many will there be?', 'One more is coming. How many {things} will there be?'],
+    big: ['There are {n} {things}, and one more is coming. How many will there be?', 'When one more is here, how many {things} will there be?'],
+    school: ['There are {n} {things} on the meadow, and one more is coming. How many then?', 'Think ahead: {n} {things} and one more. How many will be on the meadow?'],
+  },
+  'N9-more:check': {
+    little: ['One more came. {who} says {m}. Is that right?', '{n} and one more. {who} says {m}. Is that right?'],
+    middle: ['There were {n}, and one more came. {who} says {m}. Is that right?', 'One more came. {who} says there are {m} now. Is that right?'],
+    big: ['There were {n} {things}, then one more came. {who} says {m}. Is that right?', '{who} works it out: {n} and one more make {m}. Is that right?'],
+    school: ['One more joined the {n} {things}. {who} says there are {m} now. Is that right?', '{who} claims that {n} and one more make {m}. Is that right?'],
+  },
+  'N9-more:do': {
+    little: ['Here are {n}. Make one more.', 'Bring one more onto the meadow.'],
+    middle: ['There are {n} {things}. Make it one more.', 'There are {n} {things} on the meadow. Bring one more.'],
+    big: ['There are {n} {things} on the meadow. Make it exactly one more.', 'There are {n} {things}. There should be one more on the meadow.'],
+    school: ['There are {n} {things} on the meadow. Make sure there is exactly one more.', '{n} {things} are on the meadow. Make it exactly one more.'],
+  },
+  'N9-fewer:recognize': {
+    little: ['One is gone. How many now?', 'Bye! How many are there now?'],
+    middle: ['There were {n}, and one went away. How many are there now?', 'One went away. How many {things} are there now?'],
+    big: ['There were {n} {things}, and one went away. How many are there now?', 'One of the {n} {things} went away. How many are on the meadow now?'],
+    school: ['There were {n} {things} on the meadow, and one went away. How many now?', 'One of the {n} {things} went away. How many are on the meadow now?'],
+  },
+  'N9-fewer:predict': {
+    little: ['One will go. How many then?', '{n} {things}, one goes. How many then?'],
+    middle: ['There are {n}. One will go away. How many will there be?', 'One is about to go. How many {things} will there be?'],
+    big: ['There are {n} {things}, and one will go away. How many will there be?', 'When that one has gone, how many {things} will there be?'],
+    school: ['There are {n} {things} on the meadow, and one will go. How many then?', 'Think ahead: {n} {things} and one goes away. How many will be on the meadow?'],
+  },
+  'N9-fewer:check': {
+    little: ['One went away. {who} says {m}. Is that right?', '{n} and one gone. {who} says {m}. Is that right?'],
+    middle: ['There were {n}, and one went away. {who} says {m}. Is that right?', 'One went away. {who} says there are {m} now. Is that right?'],
+    big: ['There were {n} {things}, then one went away. {who} says {m}. Is that right?', '{who} works it out: {n} and one gone make {m}. Is that right?'],
+    school: ['One of the {n} {things} went away. {who} says there are {m} now. Is that right?', '{who} claims that {n} and one gone make {m}. Is that right?'],
+  },
+  'N16:apply': {
+    little: ['{m} {things}, {k} more came. How many now?', '{k} more came! How many now?'],
+    middle: ['There were {m} {things}, and {k} more came. How many are there now?', '{k} more came onto the meadow. How many {things} now?'],
+    big: ['There were {m} {things}, and {k} more just came. How many are there now?', '{k} more joined the {m} on the meadow. How many are there now?'],
+    school: ['There were {m} {things} on the meadow, and {k} more just came. How many now?', '{k} more joined the {m} {things} on the meadow. How many are there now?'],
+  },
+  'N16:predict': {
+    little: ['{k} more are coming. How many then?', '{m} and {k} more. How many then?'],
+    middle: ['There are {m}. {k} more are coming. How many will there be?', '{k} more are coming. How many {things} will there be?'],
+    big: ['There are {m} {things}, and {k} more are coming. How many will there be?', 'When the {k} more are here, how many {things} will there be?'],
+    school: ['There are {m} {things} on the meadow, and {k} more are coming. How many then?', 'Think ahead: {m} {things} and {k} more. How many will be on the meadow?'],
+  },
+  'N16:check': {
+    little: ['{k} more came. {who} says {n}. Is that right?', '{m} and {k} more. {who} says {n}. Is that right?'],
+    middle: ['There were {m}, and {k} more came. {who} says {n}. Is that right?', '{k} more came. {who} says there are {n} now. Is that right?'],
+    big: ['There were {m} {things}, then {k} more came. {who} says {n}. Is that right?', '{who} works it out: {m} and {k} more make {n}. Is that right?'],
+    school: ['{k} more joined the {m} {things}. {who} says there are {n} now. Is that right?', '{who} claims that {m} and {k} more make {n}. Is that right?'],
+  },
+  'N16:do': {
+    little: ['Here are {m}. Add more until {n}.', 'Bring more. There should be {n}.'],
+    middle: ['There are {m} {things}. Bring more until there are {n}.', 'There should be {n} {things} on the meadow. Bring more.'],
+    big: ['There are {m} {things} on the meadow. Bring more until there are {n}.', 'There should be {n} {things} on the meadow. Bring more, as needed.'],
+    school: ['There are {m} {things} on the meadow. Bring more until there are exactly {n}.', 'There should be exactly {n} {things} on the meadow. Bring more until it fits.'],
+  },
+  'N17:apply': {
+    little: ['{k} are gone. How many are left?', '{n} {things}, {k} gone. How many are left?'],
+    middle: ['There were {n} {things}, and {k} went away. How many are left?', '{k} just went away. How many {things} are left?'],
+    big: ['There were {n} {things} on the meadow, and {k} went away. How many are left?', '{k} of the {n} {things} went away. How many are left?'],
+    school: ['There were {n} {things} on the meadow, and {k} just went away. How many are left?', '{k} of our {n} {things} went away. How many are left on the meadow?'],
+  },
+  'N17:predict': {
+    little: ['{k} will go. How many are left then?', '{n} {things}, {k} go. How many are left?'],
+    middle: ['There are {n} {things}. Soon {k} will go. How many are left then?', '{k} are about to go. How many {things} are left then?'],
+    big: ['There are {n} {things}, and {k} will go away soon. How many are left then?', 'When those {k} have gone, how many {things} are left?'],
+    school: ['There are {n} {things} on the meadow, and {k} will go soon. How many are left then?', 'Think ahead: {n} {things}, and {k} go away. How many are left on the meadow?'],
+  },
+  'N17:check': {
+    little: ['{k} are gone. {who} says {m} are left. Is that right?', '{who} says {m} are left now. Is that right?'],
+    middle: ['{k} went away. {who} says {m} are left. Is that right?', '{who} looks and says: {m} are left. Is that right?'],
+    big: ['There were {n}, and {k} went away. {who} says {m} are left. Is that right?', '{who} is sure that {m} {things} are left. Is that right?'],
+    school: ['{k} of the {n} {things} went away. {who} says {m} are left. Is that right?', '{who} counts what is on the meadow and says {m} are left. Is that right?'],
+  },
+  'N15:predict': {
+    little: ['{n} {things}, you see {m}. How many are {hideout}?', 'There are {n}. How many are {hideout}?'],
+    middle: ['There are {n} {things}. You see {m}. How many are {hideout}?', 'We know there are {n}. How many are {hideout}?'],
+    big: ['There are {n} {things}, but you only see {m}. How many are {hideout}?', 'We counted {n} {things}. You can see {m}. How many are {hideout}?'],
+    school: ['There are {n} {things} in all, and you can see {m}. How many are {hideout}?', 'Of the {n} {things} you can see {m}. How many are {hideout} right now?'],
+  },
+  'N15:apply': {
+    little: ['There were {m}. Now {n}. How many came?', 'Now there are {n}. How many came?'],
+    middle: ['Before, there were {m} {things}. Now there are {n}. How many came?', 'There were {m}, and now there are {n}. How many came?'],
+    big: ['Before, there were {m} {things}. Now there are {n}. How many came while we looked away?', 'Earlier there were {m} {things}, now {n}. How many came?'],
+    school: ['Before, there were {m} {things} on the meadow. Now there are {n}. How many came?', 'While we looked at the signpost, {m} {things} became {n}. How many came?'],
+  },
+};

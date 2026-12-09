@@ -18,17 +18,21 @@ const guests = (from, to) => ({ id: 'guests', what: 'guests who come along', fro
 export default [
   {
     // Where the day begins (docs/concept.md, the road to Version 1, step 5). The friends meet at the signpost,
-    // see who comes along, and somebody passing by asks the way.
+    // see who comes along, and somebody passing by asks the way; or they watch the animals on the meadow.
     id: 'crossroads', name: 'Crossroads', kind: 'crossroads',
     wish: ['Let us meet at the signpost.', 'Good morning! I will wait at the signpost.'],
     limit: { questions: 2 },
     setup: {
       id: 'crossroads', name: 'Bench and signpost',
       knobs: [
-        range([3, 5]),
+        range([3, 5, 10]),
         guests(0, 1),
+        // The meadow (docs/station-plans.md): how many animals are on it, and which kind today. Cows stay at
+        // five or fewer (content/model/states/crossroads.js).
+        { id: 'animals', what: 'animals on the meadow', from: 2, to: 8, learning: true },
+        { id: 'kind', what: 'which animals are on the meadow', values: ['sheep', 'cows', 'magpies'] },
       ],
-      activities: ['who-comes-along'],
+      activities: ['who-comes-along', 'meadow'],
     },
   },
   {

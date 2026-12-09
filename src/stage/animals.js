@@ -1,0 +1,55 @@
+// The animals on the meadow (docs/station-plans.md, the meadow): sheep, cows and magpies as SVG text, origin in
+// the middle, seen from the side with the head on the left. This file does not touch the DOM.
+//
+//   animalPicture(kind, { flying, right })   kind: 'sheep' | 'cows' | 'magpies' (the meadow's kinds) or
+//                                            'sheep' | 'cow' | 'magpie'; flying: a magpie with open wings;
+//                                            right: the head points right (it walks or flies that way)
+//   ANIMAL_SIZE[kind]                        [half width, half height] for tapping and pointing
+
+const SHADOW = (rx) => `<ellipse cx="0" cy="24" rx="${rx}" ry="5" fill="#0002"/>`;
+
+// A sheep: a woolly cloud on four dark legs, a dark face with ears.
+const sheep = () => `${SHADOW(34)}
+  <g fill="#3b3330"><rect x="-20" y="8" width="6" height="16" rx="3"/><rect x="-8" y="10" width="6" height="14" rx="3"/><rect x="8" y="10" width="6" height="14" rx="3"/><rect x="18" y="8" width="6" height="16" rx="3"/></g>
+  <g fill="#fbf8f1" stroke="#ddd5c6" stroke-width="2"><circle cx="-14" cy="-2" r="13"/><circle cx="0" cy="-8" r="14"/><circle cx="14" cy="-4" r="13"/><circle cx="22" cy="4" r="10"/><circle cx="4" cy="6" r="14"/><circle cx="-12" cy="8" r="11"/></g>
+  <ellipse cx="-30" cy="-6" rx="10" ry="12" fill="#3b3330"/><ellipse cx="-38" cy="-12" rx="6" ry="3" fill="#3b3330" transform="rotate(-25 -38 -12)"/>
+  <circle cx="-33" cy="-9" r="2.2" fill="#fff"/><circle cx="-33" cy="-9" r="1.1" fill="#2b1a10"/>
+  <g fill="#fbf8f1"><circle cx="-28" cy="-17" r="5"/><circle cx="-23" cy="-15" r="4"/></g>`;
+
+// A cow: white with brown patches, a pink nose, small horns and a tail.
+const cow = () => `${SHADOW(46)}
+  <g fill="#f4efe6" stroke="#cfc6b6" stroke-width="2"><rect x="-30" y="10" width="8" height="18" rx="3"/><rect x="-14" y="12" width="8" height="16" rx="3"/><rect x="14" y="12" width="8" height="16" rx="3"/><rect x="28" y="10" width="8" height="18" rx="3"/></g>
+  <path d="M40 -10 Q52 0 48 14" fill="none" stroke="#cfc6b6" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="15" r="3.5" fill="#7a4a2a"/>
+  <rect x="-34" y="-20" width="76" height="38" rx="16" fill="#fffdf8" stroke="#cfc6b6" stroke-width="2"/>
+  <g fill="#8a5a36"><path d="M-6 -20 Q8 -22 12 -10 Q6 0 -6 -6Z"/><ellipse cx="26" cy="4" rx="10" ry="8"/><ellipse cx="-20" cy="8" rx="7" ry="6"/></g>
+  <path d="M-34 -22 Q-50 -26 -54 -10 Q-56 6 -46 10 Q-36 12 -32 0Z" fill="#fffdf8" stroke="#cfc6b6" stroke-width="2"/>
+  <ellipse cx="-50" cy="4" rx="10" ry="8" fill="#f2b6b0"/><circle cx="-53" cy="3" r="1.6" fill="#8a4a44"/><circle cx="-47" cy="3" r="1.6" fill="#8a4a44"/>
+  <circle cx="-44" cy="-12" r="2.4" fill="#2b1a10"/>
+  <path d="M-40 -24 q-2 -8 4 -10 M-48 -24 q-4 -6 -10 -6" fill="none" stroke="#e8d9a8" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="-34" cy="-20" rx="6" ry="3" fill="#8a5a36" transform="rotate(20 -34 -20)"/>`;
+
+// A magpie: black head and back, a white belly and shoulder, a long tail with a blue-green shine.
+const magpie = (flying) => (flying
+  ? `<path d="M10 0 L34 -6 L36 2 Z" fill="#1d3b4a"/>
+    <path d="M-4 -4 Q-14 -30 -30 -34 Q-16 -14 -10 0Z" fill="#1d2228"/><path d="M-14 -24 Q-22 -30 -28 -32 Q-20 -22 -16 -16Z" fill="#fff"/>
+    <ellipse cx="0" cy="0" rx="16" ry="8" fill="#1d2228"/><ellipse cx="2" cy="3" rx="9" ry="5" fill="#fff"/>
+    <path d="M2 -4 Q12 -28 24 -30 Q16 -12 10 0Z" fill="#26323a"/>
+    <circle cx="-16" cy="-3" r="7" fill="#1d2228"/><path d="M-22 -3 L-30 -1 L-22 1Z" fill="#2b1a10"/><circle cx="-18" cy="-5" r="1.4" fill="#fff"/>`
+  : `${SHADOW(16).replace('cy="24"', 'cy="16"')}
+    <path d="M10 2 L34 -8 L36 0 L14 8Z" fill="#1d3b4a"/>
+    <path d="M-4 10 V16 M2 10 V16" stroke="#2b1a10" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="15" ry="11" fill="#1d2228"/><ellipse cx="-2" cy="4" rx="9" ry="7" fill="#fff"/>
+    <path d="M2 -6 Q12 -6 14 2 Q8 6 2 2Z" fill="#fff"/><path d="M4 -2 Q12 -2 14 2" fill="none" stroke="#2f5a6e" stroke-width="2"/>
+    <circle cx="-12" cy="-10" r="7" fill="#1d2228"/><path d="M-18 -10 L-27 -8 L-18 -6Z" fill="#2b1a10"/><circle cx="-14" cy="-12" r="1.4" fill="#fff"/>`);
+
+const KIND = { sheep: 'sheep', cows: 'cow', cow: 'cow', magpies: 'magpie', magpie: 'magpie' };
+const DRAW = { sheep, cow, magpie: () => magpie(false) };
+
+export function animalPicture(kind, { flying = false, right = false } = {}) {
+  const k = KIND[kind];
+  if (!k) throw new Error(`Unknown animal ${kind}`);
+  const body = k === 'magpie' && flying ? magpie(true) : DRAW[k]();
+  return right ? `<g transform="scale(-1 1)">${body}</g>` : body;
+}
+
+export const ANIMAL_SIZE = { sheep: [38, 28], cows: [52, 34], magpies: [22, 18], cow: [52, 34], magpie: [22, 18] };

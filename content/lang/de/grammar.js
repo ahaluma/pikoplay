@@ -14,6 +14,8 @@ export default {
     // The verb before the number: "Da fliegen 1 weg" becomes "Da fliegt 1 weg".
     [/\b(landen|kommen|kamen|fliegen|gehen|sitzen)( noch| schon)? 1(?!\d)/gu, (_, v, noch = '') => `${SINGULAR[v]}${noch} 1`],
     [/\bsind( noch)? 1 (dazugekommen|weggeflogen|weggeschwommen)\b/gu, 'ist$1 1 $2'],
+    // "Jetzt sind es 1" wird "Jetzt ist es 1".
+    [/\bsind es 1(?!\d)/gu, 'ist es 1'],
   ],
   sentence: {
     tag: /, (oder|ne|gell|nicht wahr)\?$/i,
