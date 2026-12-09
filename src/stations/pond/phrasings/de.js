@@ -1,6 +1,19 @@
 // The pond's own wording of its questions, in German: written in German, with Eulentour's pond sentences
 // where it has one, not translated from the English (see ../phrasings.js for the rules).
 export default {
+  // Counting and the number card: the shared wording says "them" and "here"; the pond names the ducks.
+  'N4:do': {
+    little: ['Zähl die Enten, jede nur einmal.', 'Zähl alle Enten, jede einmal.'],
+    middle: ['Zähl die Enten, jede nur einmal. Ich zähle mit.', 'Zähl die Enten mit mir, jede einmal.'],
+    big: ['Zähl die Enten, jede nur einmal, und ich zähle mit.', 'Du zählst die Enten, jede nur einmal. Ich zähle dabei mit.'],
+    school: ['Zähl die Enten der Reihe nach, jede genau einmal. Ich zähle mit.', 'Zähl alle Enten, jede genau einmal. Ich zähle dabei mit.'],
+  },
+  'N6:apply': {
+    little: ['Welche Karte passt zu den Enten?', 'Schau die Enten an. Welche Karte passt?'],
+    middle: ['Hier sind die Enten. Welche Karte passt zu ihnen?', 'Welche Karte passt zu diesen Enten?'],
+    big: ['Schau dir die Enten an. Welche Karte passt zu ihnen?', 'Hier sind Enten. Welche der Karten passt zu ihnen?'],
+    school: ['Welche Karte passt genau zu den Enten hier?', 'Hier sind Enten. Welche Karte passt genau zu ihnen?'],
+  },
   // Eulentour brot.jede: "Jede Ente soll ein Brotstück bekommen." (gross: "…, sonst gibt es Streit.",
   // schule: "Ein Stück pro Ente, das ist die Regel.")
   'N5:apply': {
@@ -32,15 +45,15 @@ export default {
   },
   // Ein, zwei oder drei Enten tauchen: wie viele sind getaucht? Direkt gefragt, mit Punktkarten.
   'N2:recognize': {
-    little: ['Platsch! Wie viele sind getaucht?', 'Abgetaucht! Wie viele?', 'Ein paar sind unter Wasser. Wie viele?'],
+    little: ['Platsch! Wie viele Enten sind getaucht?', 'Abgetaucht! Wie viele Enten?', 'Ein paar Enten sind unter Wasser. Wie viele?'],
     middle: ['Ein paar Enten sind getaucht. Wie viele?', 'Platsch! Wie viele Enten sind unter Wasser?', 'Wie viele Enten sind gerade abgetaucht?'],
     big: ['Ein paar Enten tauchen nach Krümeln. Wie viele sind getaucht?', 'Platsch, schon sind sie unten! Wie viele Enten sind unter Wasser?', 'Hast du sie tauchen sehen? Wie viele waren es?'],
     school: ['Ein paar Enten sind jetzt unter Wasser. Wie viele sind getaucht?', 'Platsch, ein paar Enten suchen unten nach Krümeln. Wie viele?', 'Du hast sie eben abtauchen sehen. Wie viele Enten waren es?'],
   },
   // Somebody says how many dived.
   'N2:check': {
-    little: ['{who} sagt: {n} sind getaucht. Stimmt das?', '{who} meint, {n} sind getaucht. Stimmt das?'],
-    middle: ['{who} sagt: {n} sind getaucht. Stimmt das?', '{who} meint, {n} sind unter Wasser. Stimmt das?'],
+    little: ['{who} sagt: {n} Enten sind getaucht. Stimmt das?', '{who} meint, {n} sind getaucht. Stimmt das?'],
+    middle: ['{who} sagt: {n} Enten sind getaucht. Stimmt das?', '{who} meint, {n} sind unter Wasser. Stimmt das?'],
     big: ['{who} hat sie tauchen sehen und sagt: {n}. Stimmt das?', '{who} ist sicher, {n} sind nach Krümeln getaucht. Stimmt das?'],
     school: ['{who} hat genau hingeschaut und sagt: {n}. Stimmt das?', '{who} behauptet, {n} sind jetzt unter Wasser. Stimmt das?'],
   },
@@ -53,14 +66,14 @@ export default {
   },
   // The ones under the water still count: how many are there in all?
   'N7:predict': {
-    little: ['Alle kommen hoch. Wie viele dann?', 'Gleich kommen sie hoch. Wie viele dann?'],
-    middle: ['Wenn alle wieder oben sind, wie viele Enten sind es?', 'Gleich kommen die Enten hoch. Wie viele sind es dann?'],
+    little: ['Alle kommen hoch. Wie viele Enten sind es dann?', 'Gleich sind alle oben. Wie viele Enten dann?'],
+    middle: ['Wenn alle wieder oben sind, wie viele Enten sind es?', 'Gleich sind alle Enten wieder oben. Wie viele sind es dann?'],
     big: ['Gleich tauchen sie wieder auf. Wie viele Enten sind es dann?', 'Denk an die unter Wasser auch. Wie viele Enten sind es insgesamt?'],
     school: ['Ein paar sind unter Wasser. Wenn alle wieder oben sind, wie viele Enten sind es?', 'Zähl die unter Wasser mit. Wie viele Enten sind es insgesamt?'],
   },
   // A claim about all the ducks while some are under the water.
   'N7:check': {
-    little: ['{who} sagt: Nur noch {n} Enten. Stimmt das?', '{who} meint, jetzt sind es {n}. Stimmt das?'],
+    little: ['{who} sagt: Nur noch {n} Enten. Stimmt das?', '{who} meint: jetzt {n} Enten. Stimmt das?'],
     middle: ['{who} sagt: Jetzt sind es nur noch {n} Enten. Stimmt das?', '{who} meint, es sind jetzt {n} Enten insgesamt. Stimmt das?'],
     big: ['{who} schaut aufs Wasser und sagt: Jetzt sind es {n} Enten. Stimmt das?', '{who} ist sicher, es sind jetzt {n} Enten insgesamt. Stimmt das?'],
     school: ['{who} behauptet, auf dem Teich sind jetzt {n} Enten. Stimmt das?', '{who} sagt, mit denen unter Wasser sind es {n} Enten. Stimmt das?'],
@@ -74,25 +87,25 @@ export default {
   },
   // Enten landen oder fliegen weg (ab fünf), erzählt wie am Teich, nicht als Rechnung. Eulentour: landen.*.
   'N16:apply': {
-    little: ['Noch {k} dazu! Wie viele jetzt?', '{m} Enten, {k} landen dazu. Wie viele jetzt?', 'Platsch, {k} dazu. Wie viele sind es?'],
+    little: ['Noch {k} Enten dazu! Wie viele jetzt?', '{m} Enten, {k} landen dazu. Wie viele jetzt?', 'Platsch, {k} Enten dazu. Wie viele jetzt?'],
     middle: ['Da landen noch {k} dazu. Wie viele Enten sind es jetzt?', '{m} Enten waren da, {k} kamen dazu. Wie viele sind es jetzt?', 'Zu den {m} Enten kommen {k} dazu. Wie viele sind es jetzt?'],
     big: ['{m} Enten waren schon da, und {k} kamen dazu. Wie viele sind es jetzt?', 'Die haben das Brot gerochen. Jetzt kommen noch {k} dazu. Wie viele Enten sind es?', 'Es waren {m} Enten. Jetzt kamen noch {k} dazu. Wie viele sind es?'],
     school: ['Erst waren {m} Enten auf dem Teich, dann kamen {k} dazu. Wie viele sind es jetzt?', 'Zu unseren {m} Enten kommen noch {k} dazu. Wie viele Enten sind es jetzt?', 'Das Brot lockt noch mehr an: {k} kommen dazu. Wie viele sind es jetzt?'],
   },
   'N16:check': {
-    little: ['{k} dazu. {who} sagt: {n}. Stimmt das?', 'Noch {k} dazu. {who} meint: {n}. Stimmt das?'],
+    little: ['{k} Enten dazu. {who} sagt: {n}. Stimmt das?', 'Noch {k} Enten dazu. {who} meint: {n}. Stimmt das?'],
     middle: ['{k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} nimmt die neuen dazu und sagt: {n}. Stimmt das?'],
     big: ['{m} waren da, {k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} nimmt die neuen Enten dazu und sagt: {n}. Stimmt das?'],
     school: ['Erst {m} Enten, dann kamen {k} dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} rechnet die neuen Enten dazu und kommt auf {n}. Stimmt das?'],
   },
   'N17:apply': {
-    little: ['{k} fliegen weg. Wie viele sind übrig?', 'Tschüss! Wie viele sind noch übrig?', '{n} Enten, {k} fliegen weg. Wie viele übrig?'],
-    middle: ['Da fliegen {k} weg. Wie viele Enten sind noch übrig?', '{n} Enten waren da, {k} sind weggeflogen. Wie viele sind übrig?', 'Da fliegen {k} weg, die haben genug. Wie viele sind übrig?'],
+    little: ['{k} Enten fliegen weg. Wie viele sind übrig?', 'Tschüss! Wie viele Enten sind noch übrig?', '{n} Enten, {k} fliegen weg. Wie viele übrig?'],
+    middle: ['Da fliegen {k} weg. Wie viele Enten sind noch übrig?', '{n} Enten waren da, {k} sind weggeflogen. Wie viele sind übrig?', 'Da fliegen {k} weg, die haben genug. Wie viele Enten sind übrig?'],
     big: ['Es waren {n} Enten, und {k} sind weggeflogen. Wie viele sind übrig?', 'Da fliegen {k} davon. Wie viele Enten sind noch übrig?', 'Von unseren {n} Enten fliegen {k} weg. Wie viele sind übrig?'],
     school: ['Erst waren {n} Enten da, dann sind {k} weggeflogen. Wie viele sind noch übrig?', 'Da fliegen {k} satt davon. Wie viele Enten bleiben übrig?', 'Von unseren {n} Enten sind {k} weggeflogen. Wie viele sind übrig?'],
   },
   'N17:check': {
-    little: ['{k} weg. {who} sagt: {m} übrig. Stimmt das?', '{who} meint, {m} sind übrig. Stimmt das?'],
+    little: ['{k} Enten weg. {who} sagt: {m} übrig. Stimmt das?', '{who} meint, {m} Enten sind übrig. Stimmt das?'],
     middle: ['{k} sind weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut hin und sagt: {m} sind übrig. Stimmt das?'],
     big: ['Es waren {n}, und {k} sind weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} ist sicher, dass {m} Enten übrig sind. Stimmt das?'],
     school: ['Von {n} Enten sind {k} weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut auf den Teich und sagt: {m} sind übrig. Stimmt das?'],

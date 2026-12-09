@@ -1,5 +1,18 @@
 // The pond's own wording of its questions, in English (see ../phrasings.js for the rules).
 export default {
+  // Counting and the number card: the shared wording says "each one" and "these"; the pond names the ducks.
+  'N4:do': {
+    little: ['Count each duck once.', 'Count every duck once.'],
+    middle: ['Count each of the ducks once. I count along.', 'Count every one of the ducks once, with me.'],
+    big: ['Count each of the ducks just once, and I count along.', 'You count the ducks, each one only once. I count along.'],
+    school: ['Count each of the ducks exactly once, none twice. I count along.', 'Count the ducks one after another, each exactly once. I count along.'],
+  },
+  'N6:apply': {
+    little: ['Which card fits the ducks?', 'Look at the ducks. Which card fits?'],
+    middle: ['Here are the ducks. Which card fits them?', 'Which card fits these ducks?'],
+    big: ['Look at the ducks. Which card goes with them?', 'Here are some ducks. Which of the cards fits them?'],
+    school: ['Which card fits these ducks exactly?', 'Here are some ducks. Which card matches them exactly?'],
+  },
   // Bread for the ducks on the water (not friends who are coming).
   'N5:apply': {
     little: ['{n} ducks. Put out a piece for each.', 'Every duck wants a piece. Put out enough.'],
@@ -30,7 +43,7 @@ export default {
   },
   // Some ducks just dived (one or two for the youngest): how many dived? Asked straight out, with dot cards.
   'N2:recognize': {
-    little: ['Splash! How many dived?', 'Some are under water. How many?', 'Look, they dived! How many?'],
+    little: ['Splash! How many ducks dived?', 'Some ducks are under water. How many?', 'Look, they dived! How many ducks?'],
     middle: ['Some ducks dived. How many?', 'Splash! How many ducks are under the water?', 'How many ducks dived just now?'],
     big: ['Some ducks dived for crumbs. How many dived?', 'Splash, down they go! How many ducks are under the water?', 'Did you see them dive? How many were there?'],
     school: ['Some ducks are under the water now. How many dived?', 'Splash, a few ducks went down for crumbs. How many?', 'You saw them dive just now. How many ducks was that?'],
@@ -51,14 +64,14 @@ export default {
   },
   // The ones under the water still count: how many are there in all?
   'N7:predict': {
-    little: ['They come up soon. How many in all?', 'Soon they come up. How many then?'],
+    little: ['They come up soon. How many ducks in all?', 'Soon all are up. How many ducks then?'],
     middle: ['When all come up again, how many ducks are there?', 'Soon the ducks come up. How many will there be in all?'],
     big: ['In a moment they come up again. How many ducks will there be?', 'Think of the ones under the water too. How many ducks are there in all?'],
     school: ['Some are under the water. When all are back up, how many ducks will there be?', 'Count the ones under the water too. How many ducks are there in all?'],
   },
   // A claim about all the ducks while some are under the water.
   'N7:check': {
-    little: ['{who} says: only {n} ducks now. Is that right?', '{who} thinks there are {n} now. Is that right?'],
+    little: ['{who} says: only {n} ducks now. Is that right?', '{who} thinks: {n} ducks now. Is that right?'],
     middle: ['{who} says: now there are only {n} ducks. Is that right?', '{who} thinks there are {n} ducks in all now. Is that right?'],
     big: ['{who} looks at the water and says: now there are {n} ducks. Is that right?', '{who} is sure there are {n} ducks in all now. Is that right?'],
     school: ['{who} claims the pond has {n} ducks now. Is that right?', '{who} says there are {n} ducks in all, with the ones under the water. Is that right?'],
@@ -72,25 +85,25 @@ export default {
   },
   // Ducks land or fly away (from five), told as it happens at the pond, not as a sum.
   'N16:apply': {
-    little: ['{m} ducks. {k} more landed. How many now?', 'Splash, {k} more! How many ducks now?', '{k} more came for bread. How many now?'],
+    little: ['{m} ducks. {k} more landed. How many now?', 'Splash, {k} more! How many ducks now?', '{k} more came for bread. How many ducks now?'],
     middle: ['We had {m} ducks, and {k} more just landed. How many are there now?', 'Look, {k} more landed next to the {m}. How many now?', '{k} more came for the bread. How many ducks are there now?'],
     big: ['There were {m} ducks, and {k} more just landed. How many are there now?', '{k} more smelled the bread and joined the {m}. How many now?', 'We had {m} ducks. Now {k} more are here too. How many ducks is that?'],
     school: ['There were {m} ducks on the pond, and {k} more just landed. How many are there now?', '{k} more joined the {m} ducks that were already here. How many ducks is that now?', 'We had {m} ducks, and {k} more came for our bread. How many ducks are there now?'],
   },
   'N16:check': {
-    little: ['{k} more landed. {who} says {n}. Is that right?', '{k} more came. {who} says {n} now. Is that right?'],
+    little: ['{k} more ducks landed. {who} says {n}. Is that right?', '{k} more ducks came. {who} says {n} now. Is that right?'],
     middle: ['{k} more just landed. {who} says there are {n} ducks now. Is that right?', 'With {k} more, {who} says there are {n}. Is that right?'],
     big: ['There were {m}, and {k} more landed. {who} says: now there are {n}. Is that right?', 'With {k} more here, {who} says there are {n} ducks. Is that right?'],
     school: ['There were {m} ducks, then {k} more landed. {who} says there are {n} now. Is that right?', 'With the {k} more that just landed, {who} says there are {n}. Is that right?'],
   },
   'N17:apply': {
-    little: ['{k} flew away. How many are left?', '{n} ducks, {k} flew off. How many are left?', 'Bye, ducks! How many are left?'],
+    little: ['{k} ducks flew away. How many are left?', '{n} ducks, {k} flew off. How many are left?', 'Bye, ducks! How many are left?'],
     middle: ['{k} just flew away. How many ducks are left?', 'We had {n} ducks, and {k} flew off. How many are left?', '{k} had enough and flew away. How many are left?'],
     big: ['There were {n} ducks, and {k} just flew away. How many are left?', '{k} had enough bread and flew off. How many ducks are left?', 'We had {n} ducks. {k} flew away. How many are left now?'],
     school: ['There were {n} ducks on the pond, and {k} just flew away. How many are left?', '{k} of our {n} ducks had enough and flew off. How many are left?', 'Of the {n} ducks, {k} flew away full. How many are left on the water?'],
   },
   'N17:check': {
-    little: ['{k} flew away. {who} says {m} are left. Is that right?', '{who} says {m} are left now. Is that right?'],
+    little: ['{k} ducks flew away. {who} says {m} are left. Is that right?', '{who} says {m} ducks are left. Is that right?'],
     middle: ['{k} flew off. {who} says {m} ducks are left. Is that right?', '{who} looks and says: {m} are left. Is that right?'],
     big: ['There were {n}, and {k} flew away. {who} says {m} are left. Is that right?', '{who} is sure {m} ducks are left now. Is that right?'],
     school: ['{k} of the {n} ducks flew off. {who} says {m} are left. Is that right?', '{who} looks at the pond and says {m} are left. Is that right?'],
