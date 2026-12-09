@@ -89,7 +89,6 @@ test('200 visits end, ask every question somewhere, mend the chain and end on th
     assert.equal(r.after.cones.length, r.after.people, `seed ${seed}: ${r.after.cones.length} cones for ${r.after.people}`);
     assert.ok(r.after.onBench, `seed ${seed}: nobody went to the bench`);
     assert.ok(r.after.seller && !r.after.ours.includes(r.after.seller), `seed ${seed}: the seller is one of us`);
-    assert.equal(r.after.seller, 'polarbear', `seed ${seed}: the polar bear sells`);
     assert.ok(r.after.kids <= KIDS, `seed ${seed}: ${r.after.kids} children`);
     if (!r.events.includes('ice-cream-van.bench')) assert.ok(r.after.cones.every((n) => n === r.after.cones[0]), `seed ${seed}: unfair ${r.after.cones}`);
   }
@@ -149,4 +148,14 @@ test('in German everything said is German, with no placeholder left', async () =
       assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|Let us|queue|ring|scoops?|cones?|red|blue|yellow)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
+});
+
+test('the seller: the polar bear, else the bear, else the kangaroo, else any free animal', async () => {
+  const { sellerFor } = await import('../src/stations/playground/ice-cream-van.js');
+  const ctx = { random: () => 0.5 };
+  assert.equal(sellerFor(ctx, ['fox', 'piko']), 'polarbear');
+  assert.equal(sellerFor(ctx, ['polarbear', 'piko']), 'bear');
+  assert.equal(sellerFor(ctx, ['polarbear', 'piko', 'bear']), 'kangaroo');
+  const any = sellerFor(ctx, ['polarbear', 'piko', 'bear', 'kangaroo']);
+  assert.ok(any && !['polarbear', 'piko', 'bear', 'kangaroo', 'smiley'].includes(any), any);
 });

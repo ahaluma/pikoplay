@@ -9,7 +9,7 @@
 // the child puts them; afterwards somebody says the pattern ring by ring or passes a scoop over, and it is put
 // right (docs/concept.md, "Every answer counts"). The ice cream is a gift whatever was answered: we mended the
 // chain together.
-import { PICKABLE, POLAR_BEAR } from '../../../content/characters.js';
+import { PICKABLE } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { characterName } from '../../play/visit.js';
@@ -449,6 +449,14 @@ async function toBench(ctx) {
 
 // ---------- Arriving, queueing up, eating and going on
 
+// The seller: the polar bear; if the polar bear is with us (the player's animal or the guest), the bear; if
+// both are, the kangaroo; if all three are, any other animal that is not with us.
+export const SELLERS = ['polarbear', 'bear', 'kangaroo'];
+export function sellerFor(ctx, ours) {
+  return SELLERS.find((c) => !ours.includes(c))
+    ?? shuffle(ctx, PICKABLE.filter((c) => c !== 'smiley' && !ours.includes(c)))[0];
+}
+
 export default {
   activity: 'ice-cream-van',
   words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
@@ -457,9 +465,7 @@ export default {
   async begin(ctx) {
     const { stage } = ctx, w = ctx.world;
     const ours = ctx.roles.map((r) => ctx.character(r));
-    // The seller: the polar bear by default. It is a side character, never one of us; should it ever be with
-    // us, the hedgehog sells, otherwise the fox (as in Eulentour S2).
-    const seller = [POLAR_BEAR, 'hedgehog', 'fox'].find((c) => !ours.includes(c));
+    const seller = sellerFor(ctx, ours);
     ctx.v = {
       queue: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c) && c !== seller)), seller,
       colour: {}, chain: null, flavour: {}, ordered: false, cones: [], scoops: [], gift: false, onBench: false, next: 0,

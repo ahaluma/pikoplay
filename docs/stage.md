@@ -6,7 +6,7 @@ How PikoPlay shows a station: one scene that fills the screen, with the characte
 
 | File | Content | From Eulentour |
 | --- | --- | --- |
-| `content/characters.js` | Piko, and the Smiley and twelve animals a child can pick: name, height, nature, voice | `js/besetzung.js`, `js/stimmen.js` |
+| `content/characters.js` | Piko, and the Smiley and thirteen animals a child can pick: name, height, nature, voice | `js/besetzung.js`, `js/stimmen.js` |
 | `src/stage/figures.js` | the drawings, from the front and from behind, head and body sizes, scale | `js/quer/figuren.js` |
 | `src/stage/voices.js` | a voice per character, the one device voice, speech pace by age group | `js/stimmen.js` |
 | `src/stage/speech.js` | the speaker: speaks a sentence in a character's voice | `js/quer/sprechen.js` |

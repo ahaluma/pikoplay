@@ -1,5 +1,5 @@
-// The characters of PikoPlay (docs/concept.md, "Characters: Smiley and twelve animals"): Piko the owl, the
-// characters a child can pick, and side characters with a job (the polar bear sells ice cream). Piko is one friend among others; whoever the child does not pick comes
+// The characters of PikoPlay (docs/concept.md, "Characters: Smiley and thirteen animals"): Piko the owl and
+// the characters a child can pick. Piko is one friend among others; whoever the child does not pick comes
 // along as a guest or a side character.
 //
 // Pure data: no DOM, no storage.
@@ -10,12 +10,12 @@
 //   likes    the same
 //   voice    pitch and rate on top of the one device voice (src/stage/voices.js)
 //
-// Kangaroo, penguin and unicorn are new in PikoPlay.
+// Polar bear, kangaroo, penguin and unicorn are new in PikoPlay. The polar bear is the default ice-cream seller.
 export const PIKO = 'piko';
 
 export const CHARACTERS = {
   piko: { name: 'Piko', height: 200, nature: 'calm, curious, lives in the treehouse', likes: 'riddles at night', voice: { pitch: 1.0, rate: 0.85 } },
-  polarbear: { name: 'the polar bear', height: 250, nature: 'cheerful, generous, never cold, sells ice cream from the van', likes: 'ice cream, of course', voice: { pitch: 0.4, rate: 0.95 } },
+  polarbear: { name: 'the polar bear', height: 260, nature: 'cheerful, generous, never cold, sells ice cream from the van', likes: 'ice cream, of course', voice: { pitch: 0.4, rate: 0.95 } },
   bear: { name: 'the bear', height: 250, nature: 'easy-going, good-natured, always hungry', likes: 'honey biscuits', voice: { pitch: 0.5, rate: 0.7 } },
   kangaroo: { name: 'the kangaroo', height: 235, nature: 'bouncy, generous, always has something in the pouch', likes: 'jumping', voice: { pitch: 0.85, rate: 1.3 } },
   dino: { name: 'the dino', height: 232, nature: 'stormy, cheerful, wants to try everything at once', likes: 'sliding', voice: { pitch: 1.25, rate: 1.0 } },
@@ -31,10 +31,5 @@ export const CHARACTERS = {
   smiley: { name: 'Smiley', height: 110, nature: 'laughs a lot, always in a good mood, wears black sunglasses', likes: 'jokes', voice: { pitch: 0.75, rate: 0.8 } },
 };
 
-// Side characters: they have a job in a scene and are never picked, never a guest and never in a queue. The
-// polar bear is the ice-cream seller (src/stations/playground/ice-cream-van.js).
-export const POLAR_BEAR = 'polarbear';
-export const SIDE = [POLAR_BEAR];
-
-// Who the child can pick: everybody but Piko and the side characters, tallest first.
-export const PICKABLE = Object.keys(CHARACTERS).filter((c) => c !== PIKO && !SIDE.includes(c));
+// Who the child can pick: everybody but Piko, tallest first.
+export const PICKABLE = Object.keys(CHARACTERS).filter((c) => c !== PIKO);

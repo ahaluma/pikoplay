@@ -148,7 +148,7 @@ DRAWING.unicorn = () => `<g class="breathe"><path d="M38 -30 Q96 -20 98 -70 Q104
     <path class="mouth" d="M-10 -116 Q0 -108 10 -116" fill="none" stroke="#8a4a6a" stroke-width="3" stroke-linecap="round"/>${cheeks(30, -134)}</g></g>`;
 
 
-// Polar bear: the ice-cream seller (content/characters.js, SIDE). White fur with a soft grey edge so that it
+// Polar bear: the default ice-cream seller. White fur with a soft grey edge so that it
 // shows on light backdrops, small round ears, a long snout with a black nose.
 const ICE = '#f7f9f8', ICE_EDGE = '#c7d3da', ICE_SHADE = '#e3eaee';
 DRAWING.polarbear = () => `<g class="breathe"><ellipse cx="0" cy="-60" rx="62" ry="62" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><ellipse cx="0" cy="-50" rx="36" ry="40" fill="${ICE_SHADE}"/>
