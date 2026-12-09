@@ -82,6 +82,7 @@
  "src/stage/backdrops/evening.js",
  "src/stage/backdrops/grid.js",
  "src/stage/backdrops/home.js",
+ "src/stage/backdrops/kids-room.js",
  "src/stage/backdrops/meadow.js",
  "src/stage/backdrops/picnic.js",
  "src/stage/backdrops/playground.js",

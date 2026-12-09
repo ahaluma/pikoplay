@@ -60,16 +60,21 @@ test('the own wording follows the rules, and every line is there in every langua
   for (const [code, lines] of Object.entries(LINES)) assert.deepEqual(Object.keys(lines).sort(), keys, code);
 });
 
-test('the bedroom has the toy boxes, the shape box, the loft bed and three hiding places', () => {
+test('the kids room has the toy boxes, the shape box, the loft bed and four hiding places', () => {
   const b = homeBackdrop('bedroom');
   for (const p of ['room:piko', 'room:guest', 'box:0', 'box:2', 'toy:0', 'toy:8', 'shapes', 'block:0', 'block:3', 'ball', 'teddy', 'ball:under', 'ball:on', 'ball:next',
-    'teddy:between', 'teddy:front', 'teddy:end', 'hide:wardrobe', 'hide:curtain', 'hide:bed', 'by:wardrobe', 'by:curtain', 'by:bed']) assert.ok(b.place(p, b.layout), p);
-  for (const p of ['box:3', 'toy:9', 'block:4', 'room:visitor0', 'ball:over', 'hide:door']) assert.equal(b.place(p, b.layout), null, p);
+    'teddy:between', 'teddy:front', 'teddy:end', 'hide:curtain', 'hide:chest', 'hide:tent', 'hide:bed', 'seek:curtain', 'seek:chest', 'seek:tent', 'seek:bed', 'hideout:chest']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['box:3', 'toy:9', 'block:4', 'room:visitor0', 'ball:over', 'hide:door', 'hide:wardrobe', 'seek:door']) assert.equal(b.place(p, b.layout), null, p);
   // The ball under the bed lies lower than the ball on it; the teddy in front of the pillows lower than between them.
   assert.ok(b.place('ball:under', b.layout).y > b.place('ball:on', b.layout).y);
   assert.ok(b.place('teddy:front', b.layout).y > b.place('teddy:between', b.layout).y);
   const { world, front } = b.paint(b.layout);
   assert.ok(world.length > 1000 && front.length > 1000);
+  // As in Eulentour: the girl's room (also without a sex given) or the boy's room, with other toys and colours.
+  const boy = homeBackdrop('bedroom', { boy: true });
+  assert.notEqual(boy.paint(boy.layout).world, world);
+  assert.notEqual(boy.paint(boy.layout).front, front);
+  assert.ok(!/undefined|NaN/.test(world + front + boy.paint(boy.layout).world + boy.paint(boy.layout).front));
   for (const k of TOY_KINDS.keys()) assert.ok(thingPicture('toy', k * 10).length > 50 && thingPicture('toybox', k).length > 50);
   assert.notEqual(thingPicture('block', 1), thingPicture('block', 11));
 });

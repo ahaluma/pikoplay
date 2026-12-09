@@ -58,14 +58,14 @@ export default {
   lookAway: ['We look away and count to three.', 'Eyes closed. We count to three.'],
   countThree: ['One.', 'Two.', 'Three.'],
   hearSomething: ['I can hear something.', 'Something moved over there.'],
-  hidePlace: { wardrobe: 'in the wardrobe', bed: 'under the bed', curtain: 'behind the curtain' },
-  hideSay: { wardrobe: 'In the wardrobe.', bed: 'Under the bed.', curtain: 'Behind the curtain.' },
-  iThink: (name, guess) => `I think ${name} is ${{ wardrobe: 'in the wardrobe', bed: 'under the bed', curtain: 'behind the curtain' }[guess]}.`,
+  hidePlace: { curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' },
+  hideSay: { curtain: 'Behind the curtain.', chest: 'In the chest.', tent: 'Behind the tent.', bed: 'Under the loft bed.' },
+  iThink: (name, guess) => `I think ${name} is ${{ curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' }[guess]}.`,
   rightSay: (yes) => (yes ? 'Yes, I think so.' : 'No, I do not think so.'),
   nobody: 'There is nobody here.',
   notThere: 'Hee hee. Not there!',
   found: 'You found me.',
-  iWas: { wardrobe: 'I was in the wardrobe.', bed: 'I was under the bed.', curtain: 'I was behind the curtain.' },
+  iWas: { curtain: 'I was behind the curtain.', chest: 'I was in the chest.', tent: 'I was behind the tent.', bed: 'I was under the loft bed.' },
 
   // ---------- Going on (Eulentour a.ab.*, z.raus, z.rausJa)
   moveOn: [

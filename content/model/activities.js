@@ -580,7 +580,7 @@ export default [
         questions: ['S1:do'], layout: 'spread' },
       { id: 'tidy-room.teddy', what: 'The teddy sits between the pillows (or in front of them).',
         questions: ['S2:do'], layout: 'spread' },
-      { id: 'tidy-room.hide', what: 'The floor is free. Somebody hides: behind the curtain, in the wardrobe, under the loft bed. Where?',
+      { id: 'tidy-room.hide', what: 'The floor is free. Somebody hides: behind the curtain, in the chest, behind the tent, under the loft bed. Where?',
         questions: ['S1:recognize', 'S2:recognize', 'S2:check'], layout: 'spread' },
     ],
   },

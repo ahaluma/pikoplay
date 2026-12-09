@@ -15,7 +15,7 @@ import { goOut } from './go-out.js';
 import { LINES } from './tidy-lines.js';
 import PHRASINGS from './tidy-phrasings.js';
 import {
-  OFF, ROOM_STAND, BOX, TOY_AT, SHAPES, BLOCK_AT, BALL, TEDDY, HIDE, BY_HIDE, HIDE_SPOT, ROOM_PICTURES as P, ROOM_SIZE as SIZE,
+  OFF, ROOM_STAND, BOX, TOY_AT, SHAPES, BLOCK_AT, BALL, TEDDY, HIDE, BY_HIDE, HIDE_SPOT, HIDE_SIZE, HIDEOUT_NAMES, WIGGLE, ROOM_PICTURES as P, ROOM_SIZE as SIZE,
 } from './scene.js';
 import { HOLE_AT } from '../../stage/things.js';
 
@@ -317,17 +317,18 @@ async function tidyAll(ctx) {
   v.tidied = true;
 }
 
-// The floor is free: somebody hides, and we look for them. Where is she hiding: in the wardrobe, under the loft
-// bed (S1 recognize), behind the curtain (S2 recognize)? Or is somebody's guess right (S2 check)? (Eulentour
-// a.frei, a.spielen, v.spielen, v.zaehlen, v.wo, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe)
-const SPOT_OF = { wardrobe: 'in', bed: 'under', curtain: 'behind' };
+// The floor is free: somebody hides, and we look for them. Where is she hiding: in the chest, under the loft bed
+// (S1 recognize), behind the curtain or the tent (S2 recognize)? Or is somebody's guess right (S2 check)?
+// (Eulentour a.frei, a.spielen, v.spielen, v.zaehlen, v.wo, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe,
+// VERSTECKE)
+const SPOT_OF = { curtain: 'behind', chest: 'in', tent: 'behind', bed: 'under' };
 events['tidy-room.hide'] = {
   async show(ctx) {
     const v = ctx.v;
     await tidyAll(ctx);
     await tell(ctx, 'floorFree');
     v.hider = ctx.roles.includes('guest') ? 'guest' : 'piko';
-    const spot = ctx.pick(['wardrobe', 'bed', 'curtain']);
+    const spot = ctx.pick(HIDEOUT_NAMES);
     v.hidden = spot;
     await tell(ctx, 'iHide', v.hider);
     const counter = ctx.roles.find((r) => r !== 'player' && r !== v.hider) ?? 'player';
@@ -335,10 +336,10 @@ events['tidy-room.hide'] = {
     if (counter !== 'player') await tell(ctx, 'lookAway', counter);
     // While we look away and count, the hider hides (src/stage/script-stage.js, put).
     await ctx.stage.walk(ctx.character(v.hider), OFF.right, 900);
-    ctx.stage.put(ctx.character(v.hider), HIDE[spot]);
+    ctx.stage.put(ctx.character(v.hider), HIDE[spot], { hidden: true });
     if (counter !== 'player') for (const n of L().countThree) await ctx.say(counter, n);
     // Something moves where they hide (a hint, Eulentour v.sehe).
-    await ctx.stage.add('wiggle', P.wiggle(), { x: HIDE_SPOT[spot].x + (spot === 'wardrobe' ? 95 : -70), y: HIDE_SPOT[spot].y + 40 }, { size: [16, 22], layer: 'front' });
+    await ctx.stage.add('wiggle', P.wiggle(), WIGGLE[spot], { size: [16, 22], layer: 'front' });
     if (counter !== 'player') await tell(ctx, 'hearSomething', counter);
     // While hiding, the hider is not in the scene: not asked, does not answer or agree (they come back when found).
     // Piko alone with the player's character stays in it (somebody has to be there), but does not agree.
@@ -377,6 +378,7 @@ events['tidy-room.hide'] = {
     await ctx.stage.walk(ctx.character(seeker), BY_HIDE[f.spot], 900);
     // Found: the hider comes out.
     ctx.stage.remove('wiggle');
+    ctx.stage.put(ctx.character(v.hider), HIDE[f.spot]);
     await ctx.stage.walk(ctx.character(v.hider), BY_HIDE[f.spot], 700);
     await ctx.say(v.hider, L().found);
     await ctx.say(v.hider, L().iWas[f.spot]);
@@ -415,7 +417,7 @@ export default {
     for (const t of toys) await stage.add(toyId(t.i), P.toy(t.kind, t.colour), TOY_AT[t.i], { size: SIZE.toy, layer: 'front' });
     await stage.add('ball', P.ball(), BALL.floor, { size: SIZE.ball, layer: 'front' });
     await stage.add('teddy', P.teddy(), TEDDY.floor, { size: SIZE.teddy, layer: 'front' });
-    for (const [s, at] of Object.entries(HIDE_SPOT)) await stage.add(`hide-${s}`, '', at, { size: SIZE.hide, layer: 'front' });
+    for (const [s, at] of Object.entries(HIDE_SPOT)) await stage.add(`hide-${s}`, '', at, { size: HIDE_SIZE[s], layer: 'front' });
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), ROOM_STAND[r], 1400 + i * 250)));
     // The player's room: a friend sees the mess, the player's character asks for help (Eulentour a.an.*).
@@ -426,6 +428,7 @@ export default {
     await tidyAll(ctx);
     if (v.hider && !v.found) {
       if (v.left) ctx.join(v.hider, ctx.character(v.hider));
+      ctx.stage.put(ctx.character(v.hider), HIDE[v.hidden]);
       await ctx.stage.walk(ctx.character(v.hider), ROOM_STAND[v.hider], 700);
     }
     // Going on (Eulentour a.ab.*, z.raus, z.rausJa).

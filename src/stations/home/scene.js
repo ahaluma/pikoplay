@@ -81,10 +81,17 @@ export const SHAPES = at('shapes');
 export const BLOCK_AT = Array.from({ length: 4 }, (_, i) => at(`block:${i}`));
 export const BALL = { floor: at('ball'), under: at('ball:under'), on: at('ball:on'), next: at('ball:next') };
 export const TEDDY = { floor: at('teddy'), between: at('teddy:between'), front: at('teddy:front'), end: at('teddy:end') };
-export const HIDE = { wardrobe: at('hide:wardrobe'), curtain: at('hide:curtain'), bed: at('hide:bed') };
-export const BY_HIDE = { wardrobe: at('by:wardrobe'), curtain: at('by:curtain'), bed: at('by:bed') };
-// Where the hiding places are, for tapping: the wardrobe, the curtain, the curtain under the loft bed.
-export const HIDE_SPOT = { wardrobe: { x: HIDE.wardrobe.x, y: HIDE.wardrobe.y - 100 }, curtain: { x: HIDE.curtain.x, y: HIDE.curtain.y - 100 }, bed: { x: HIDE.bed.x, y: HIDE.bed.y - 70 } };
+// The hiding places (Eulentour VERSTECKE): behind the window curtain, in the chest, behind the tent, under the loft
+// bed. HIDE: where the hider stands; BY_HIDE: where somebody looking there stands; HIDE_SPOT and HIDE_SIZE: the
+// hiding place as an area to tap; WIGGLE: where something moves beside it.
+export const HIDEOUT_NAMES = ['curtain', 'chest', 'tent', 'bed'];
+const each = (f) => Object.fromEntries(HIDEOUT_NAMES.map((h) => [h, f(h)]));
+export const HIDE = each((h) => at(`hide:${h}`));
+export const BY_HIDE = each((h) => at(`seek:${h}`));
+export const HIDE_SPOT = each((h) => at(`hideout:${h}`));
+export const HIDE_SIZE = each((h) => { const a = area(`hideout:${h}`); return [a.rx, a.ry]; });
+const WIGGLE_OFF = { curtain: [-50, 50], chest: [0, -48], tent: [62, 40], bed: [66, 10] };
+export const WIGGLE = each((h) => ({ x: HIDE_SPOT[h].x + WIGGLE_OFF[h][0], y: HIDE_SPOT[h].y + WIGGLE_OFF[h][1] }));
 
 export const ROOM_PICTURES = {
   toy: (kind, colour) => thingPicture('toy', kind * 10 + colour), toybox: (kind) => thingPicture('toybox', kind), shapebox: () => thingPicture('shapebox'),
@@ -92,7 +99,7 @@ export const ROOM_PICTURES = {
 };
 export const ROOM_SIZE = {
   toy: THING_SIZE.toy, toybox: THING_SIZE.toybox, shapebox: THING_SIZE.shapebox, block: THING_SIZE.block, ball: THING_SIZE.ball, teddy: THING_SIZE.teddy,
-  hide: [70, 110], spot: [26, 22],
+  spot: [26, 22],
 };
 
 // ---------- The staircase to the loft bed
