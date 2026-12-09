@@ -101,7 +101,6 @@ export default {
     big: ['Now we have enough room. Tidying up is worth it.'],
     school: ['Now we have enough room. Tidying up is a bother, but it is worth it.'],
   },
-  tomorrow: ['Tomorrow we will play up here.', 'Tomorrow we will take a game off the shelf.'],
   bye: [
     [['a', 'That was lovely. Now I am tired.'], ['p', 'Can I come again?'], ['a', 'Of course. Sleep well. See you tomorrow.']],
     [['a', 'It is getting dark.'], ['p', 'Are we going to sleep now?'], ['a', 'Yes. Let us sleep now. See you tomorrow.']],

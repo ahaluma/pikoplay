@@ -1,6 +1,6 @@
 // The treehouse as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/treehouse.js).
-import { layout, place, hollowAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
+import { layout, place, hollowAt, trayAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -22,7 +22,14 @@ export const BOX_AT = {
 };
 export const NEST = { on: at('nest:on'), under: at('nest:under'), next: at('nest:next') };
 export const TRACK = at('track');
-export const HOLLOW = (j, n) => hollowAt(j, n);
+export const HOLLOW = (j, n, high = false) => hollowAt(j, n, high);
+export const TRACK_HIGH = at('track:high');
+export const BOARD = [0, 1, 2].map((j) => at(`board:${j}`));
+// The ball machine, where a ball comes out, and the trays (the child's and Piko's) with their hollows.
+export const MACHINE = at('machine');
+export const MACHINE_OUT = at('machine:out');
+export const TRAY = { me: at('tray:me'), piko: at('tray:piko') };
+export const IN_TRAY = (side, j, n) => trayAt(side, j, n);
 
 export const PICTURES = TREEHOUSE_PICTURES;
 export const SIZE = { ...TREEHOUSE_SIZE, place: [34, 28] };

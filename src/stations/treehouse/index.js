@@ -3,7 +3,9 @@
 // never on the signpost; Piko invites the child at the end of a day it ended itself (src/stations/home/go-out.js).
 // Only Piko and the player's character are there.
 //
-//   play({ root, child, model, plan, speed, mute }) resolves to { state, brought }
+//   play({ root, child, model, plan, speed, mute }) resolves to { state, brought, treehouse }
+//   treehouse: what the treehouse remembers over the days, { stars } (the stars on the chalkboards); the frame
+//   keeps it in child.memory.treehouse.
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
@@ -14,8 +16,9 @@ import { beat } from '../../stage/tools.js';
 import { treehouseBackdrop } from '../../stage/backdrops/treehouse.js';
 import { toStage, SCALE } from './scene.js';
 import tidyTreehouse from './tidy-treehouse.js';
+import playTreehouse from './play-treehouse.js';
 
-export const SCRIPTS = { 'tidy-treehouse': tidyTreehouse };
+export const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -30,10 +33,11 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const stage = new Stage(root, { speaker });
   speaker.wake();
   const scripted = new ScriptStage(stage, { backdrop: treehouseBackdrop(), toStage, scale: SCALE });
+  const stars = JSON.parse(JSON.stringify(child.memory?.treehouse?.stars ?? {}));
   const result = await playVisit({
-    model, sm, plan, script, stage: scripted, cast: { player, guest: null },
+    model, sm, plan: { ...plan, boards: stars }, script, stage: scripted, cast: { player, guest: null },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought };
+  return { state: result.state, brought: result.brought, treehouse: { ...(child.memory?.treehouse ?? {}), stars } };
 }

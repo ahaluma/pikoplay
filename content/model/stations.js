@@ -138,8 +138,10 @@ export default [
         range([3, 5, 10]),
         // How many places the ball track has: three, five or ten (how many balls are missing).
         { id: 'track', what: 'places in the ball track', values: [3, 5, 10], learning: true },
+        // How many balls win at the ball machine: five, or ten (Eulentour kugelZiel).
+        { id: 'target', what: 'balls to win at the ball machine', values: [5, 10], learning: true },
       ],
-      activities: ['tidy-treehouse'],
+      activities: ['tidy-treehouse', 'play-treehouse'],
     },
   },
 ];

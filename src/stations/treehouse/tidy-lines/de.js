@@ -103,8 +103,6 @@ export default {
     big: ['Jetzt haben wir genug Platz. Aufräumen lohnt sich eben.'],
     school: ['Jetzt haben wir genug Platz. Aufräumen ist lästig, aber es lohnt sich.'],
   },
-  // Bis die Spiele gebaut sind, wird erst morgen gespielt.
-  tomorrow: ['Morgen spielen wir hier oben.', 'Morgen holen wir ein Spiel aus dem Regal.'],
   bye: [
     [['a', 'Das war schön. Jetzt bin ich müde.'], ['p', 'Darf ich wiederkommen?'], ['a', 'Gern. Schlaf gut. Bis morgen.']],
     [['a', 'Es wird schon dunkel.'], ['p', 'Schlafen wir jetzt?'], ['a', 'Ja. Dann schlafen wir jetzt. Bis morgen.']],

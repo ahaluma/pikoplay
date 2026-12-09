@@ -612,4 +612,32 @@ export default [
         questions: ranged('N15:recognize'), layout: 'track' },
     ],
   },
+  {
+    id: 'play-treehouse',
+    name: 'Playing in the treehouse',
+    station: 'treehouse',
+    setting: 'play-treehouse',
+    twins: [],
+    guests: [0, 0],
+    ranges: [3, 5, 10],
+    occasions: ['A game against Piko, and afterwards we put it away together.', 'What shall we play today? Afterwards everything goes back.'],
+    orders: [
+      // The game, then the balls go back into the track (and how many are still missing).
+      ['play-treehouse.machine', 'play-treehouse.back', 'play-treehouse.left'],
+    ],
+    parents: {
+      why: 'A game against each other, and a short talk afterwards: how many do you still need, how many are missing?',
+      tip: 'After a game, ask: How many more do you need to win? How many are still missing?',
+    },
+    open: [],
+    end: 'a game was played, the game is back in its box on the shelf, and the player has climbed down',
+    events: [
+      { id: 'play-treehouse.machine', what: 'The ball machine: blue balls for the child, red ones for Piko, yellow ones for nobody. How many balls do you still need?',
+        questions: ranged('N15:apply', [5, 10]), layout: 'track', required: true },
+      { id: 'play-treehouse.back', what: 'The balls go back into the ball track. Put this many in.',
+        questions: ranged('N5:do', [3, 5]), layout: 'track' },
+      { id: 'play-treehouse.left', what: 'Only after the balls went back: Piko adds hers, and places stay empty. How many balls are still missing?',
+        questions: ranged('N15:apply', [5, 10]), layout: 'track' },
+    ],
+  },
 ];

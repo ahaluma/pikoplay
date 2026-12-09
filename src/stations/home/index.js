@@ -1,10 +1,10 @@
 // Home as the frame plays it: one visit of the planned activity, on the stage, through the visit runner. The same
 // contract as the pond (src/stations/pond/index.js).
 //
-//   play({ root, child, model, plan, speed, mute, askOut, invite }) resolves to { state, brought, stay, treehouse }
+//   play({ root, child, model, plan, speed, mute, askOut, invite }) resolves to { state, brought, stay, toTreehouse }
 //   askOut: () => true when Piko may ask at the end whether we go out again (src/stations/home/go-out.js);
 //   invite: when the child says no, Piko invites it to the treehouse first;
-//   stay: the child said no, so the day ends at home; treehouse: and then said yes to the treehouse.
+//   stay: the child said no, so the day ends at home; toTreehouse: and then said yes to the treehouse.
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
@@ -43,5 +43,5 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought, stay: out.stay, treehouse: out.treehouse };
+  return { state: result.state, brought: result.brought, stay: out.stay, toTreehouse: out.treehouse };
 }
