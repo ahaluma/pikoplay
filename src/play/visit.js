@@ -177,6 +177,11 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
       // Not the one who spoke last, if somebody else could: whoever acts next usually says so too.
       return pickSpeaker(ctx.rested(roles.filter((r) => r !== except && r !== 'player'), 1), ctx.talk, random) ?? 'piko';
     },
+    // The other friend, to split what two can say between them: not `who`, not the player's character and
+    // not somebody passing by or visiting. `who` again if there is nobody else.
+    other(who) {
+      return roles.find((r) => r !== who && r !== 'player' && !r.startsWith('visitor')) ?? who;
+    },
     // A dialogue, never a monologue: of those who could speak or act next, not the one who has just said two
     // sentences in a row (or `after` sentences), if somebody else could.
     rested(candidates, after = 2) {

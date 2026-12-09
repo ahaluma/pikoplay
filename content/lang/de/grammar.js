@@ -19,6 +19,8 @@ export default {
     [/\bsind( noch)? 1 (dazugekommen|weggeflogen|weggeschwommen)\b/gu, 'ist$1 1 $2'],
     // "Es waren 1, und 2 kamen dazu" wird "Es war 1, und 2 kamen dazu".
     [/\b([Ww])aren 1(?!\d)/gu, '$1ar 1'],
+    // "Hier sind 1 Ei und eins dazu" wird "Hier ist 1 Ei und eins dazu".
+    [/\b([Hh])ier sind 1(?!\d)/gu, '$1ier ist 1'],
     // "Jetzt sind es 1" wird "Jetzt ist es 1".
     [/\bsind es 1(?!\d)/gu, 'ist es 1'],
   ],

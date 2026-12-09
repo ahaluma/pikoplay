@@ -32,7 +32,7 @@ const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 // The hosts are the friends who were here from the start; visitors are guests in the house and do not fetch
 // things or say what happens in it.
 const hosts = (ctx) => ctx.roles.filter((r) => !r.startsWith('visitor'));
-const hostFriend = (ctx, except = null) => pickSpeaker(hosts(ctx).filter((r) => r !== 'player' && r !== except), ctx.talk, ctx.random) ?? 'piko';
+const hostFriend = (ctx, except = null) => pickSpeaker(ctx.rested(hosts(ctx).filter((r) => r !== 'player' && r !== except), 1), ctx.talk, ctx.random) ?? 'piko';
 const tell = (ctx, key, who = null, vars = {}) => {
   const t = storyText(ctx, LINES, key, vars);
   return who ? ctx.say(who, t) : ctx.anyone(t, hosts(ctx));
@@ -475,7 +475,7 @@ events['lay-table.spoons'] = {
       await spoonsOut(ctx, seats.length);
       for (const seat of seats) await laySpoon(ctx, v.heap[0], seat, seat === wrong ? 'l' : 'r');
       ctx.facts.wrong = wrong;
-      await tell(ctx, 'spoonsOut', ctx.facts.layer);
+      await tell(ctx, 'spoonsOut', ctx.other(ctx.facts.layer));
     } else {
       const who = await whoFetches(ctx, 'spoons', 'getSpoons');
       await walkTo(ctx, who, BY_DRESSER);

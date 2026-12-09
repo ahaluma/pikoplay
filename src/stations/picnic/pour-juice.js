@@ -134,7 +134,7 @@ events['pour-juice.cups'] = {
     await ctx.count(who, ctx.roles.map((r) => ctx.character(r)));
     await ctx.say(who, L().weAre(n));
     if (without.length) {
-      await ctx.say(who, L().oneMore(without.length));
+      await ctx.say(ctx.other(who), L().oneMore(without.length));
       for (const r of without) j.mine[r] = await newCup(ctx, false, CUP[r]);
     } else {
       await ctx.say(who, L().extraCups(extra.length));
@@ -149,7 +149,7 @@ events['pour-juice.cups'] = {
 events['pour-juice.which-more'] = {
   async show(ctx) {
     const j = ctx.juice;
-    const other = ctx.pick(friends(ctx));
+    const other = ctx.pick(ctx.rested(friends(ctx), 1));
     const wide = older(ctx);
     if (wide) {
       await ctx.say(other, ctx.pick(L().wideCupMine));
@@ -186,7 +186,8 @@ events['pour-juice.which-more'] = {
   async reveal(ctx, result) {
     const f = ctx.facts;
     if (!ctx.agreed) {
-      const who = ctx.shower();
+      // Whoever has more gives some over afterwards, so somebody else shows it if they can.
+      const who = ctx.shower(f.rich === 'player' ? null : f.rich);
       if (result && !ctx.checking) await ctx.say(who, L().letUsLook);
       // In cups alike one sees it at once; the wide cup is poured into a tall one like the child's first.
       if (f.wide) {
@@ -281,7 +282,7 @@ events['pour-juice.tall-wide'] = {
     if (!ctx.checking) await ctx.say(who, L().letUsLook);
     await ctx.say(who, L().pourWideToo);
     await changeCup(ctx, f.claimant, true);
-    await ctx.say(who, L().sameHigh);
+    await ctx.say(ctx.other(who), L().sameHigh);
   },
 };
 

@@ -101,8 +101,10 @@ async function cartonSpots(ctx, k) {
 const clearSpots = (ctx) => { for (const id of ctx.v.spots) ctx.stage.remove(id); ctx.v.spots = []; };
 
 // Whoever's turn it is gets the eggs (it rotates, the player's character too: then it asks, and a friend answers).
-async function whoFetches(ctx, key) {
+async function whoFetches(ctx, key, before = null) {
   const who = ctx.brings('eggs');
+  // What is seen first is said by the other friend, not by the one who then says "I will get them."
+  if (before) await tell(ctx, before, who === 'player' ? null : ctx.other(who));
   if (who === 'player') await talk(ctx, `${key}Mine`);
   else await tell(ctx, key, who);
   return who;
@@ -112,8 +114,7 @@ async function whoFetches(ctx, key) {
 async function newCarton(ctx) {
   const v = ctx.v;
   if (v.cartons[1]) return;
-  await tell(ctx, 'fridge');
-  const who = await whoFetches(ctx, 'getCarton');
+  const who = await whoFetches(ctx, 'getCarton', 'fridge');
   const c = ctx.character(who);
   await ctx.stage.walk(c, BY.fridge, 900);
   v.cartons[1] = { cap: v.cap, n: v.cap, open: true };
@@ -309,8 +310,7 @@ events['bake-cake.enough'] = {
   async show(ctx) {
     const v = ctx.v;
     await openCarton(ctx, 0);
-    await tell(ctx, 'nearlyEmpty');
-    await whoFetches(ctx, 'getEggs');
+    await whoFetches(ctx, 'getEggs', 'nearlyEmpty');
     while (v.cartons[0].n) await takeEgg(ctx, 0);
     ctx.stage.point?.('recipe');
     return { vars: { n: v.eggs, m: v.row.length, things: L().things.eggs } };
