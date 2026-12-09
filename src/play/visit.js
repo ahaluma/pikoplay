@@ -2,9 +2,10 @@
 // stage each event, and asks the questions the controller chooses. No DOM here: the stage comes in from
 // outside (src/stage/stage.js in the browser, a fake in the tests).
 //
-// Who asks, who claims, who answers group questions: the rotating cast (src/core/cast.js), so that everybody
-// present speaks about the same share. The player's character asks group questions too, and says "Let's check."
-// to an answer somebody else gave; it says nothing else on its own (docs/concept.md).
+// Who speaks follows from the role (src/core/cast.js, docs/concept.md "Who says what"): Piko asks the maths
+// questions, takes up every answer without a verdict, invites the child to count or look together, counts along
+// and says the result; the guest claims and asks the child for help. The player's character asks group
+// questions too, and says the child's answer; it says nothing else on its own.
 //
 //   model       the data model (content/model/index.js)
 //   sm          the activity's state model
@@ -46,7 +47,7 @@
 //            "How many are on your plate?")
 import { situation, successors } from '../core/state-tree.js';
 import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
-import { groupQuestion, said, pickSpeaker, whoBrings } from '../core/cast.js';
+import { groupQuestion, said, whoBrings, TEACHER, PARTNER } from '../core/cast.js';
 import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
 import { PACKS, table } from '../../content/lang/index.js';
@@ -57,7 +58,7 @@ import { greetingsNow, speak } from '../core/greeting-pattern.js';
 export const WAIT_MS = 30000;
 // An answer slower than this counts as slow (it still counts, but not toward secure).
 export const SLOW_MS = 12000;
-// Counting by hand after an answer that did not fit: without a tap for this long, the friend counts alone.
+// Counting by hand after the child's answer: without a tap for this long, Piko counts alone.
 export const HAND_WAIT_MS = 20000;
 
 // The number word in the language that holds ("three", "drei"); above twenty the digits.
@@ -66,6 +67,8 @@ export const Word = (n, code = language()) => capital(word(n, code));
 const capital = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 const TALK = table('talk');
+// The shared lines in the language that holds (content/lang/<language>/talk.js).
+export const talkNow = () => TALK[language()] ?? TALK[SOURCE];
 
 // A character's name as a sentence uses it, in the language that holds. A language with cases brings them in
 // its names ("der Bär", "den Bären", "dem Bären"); without them the name stands in every case, as in English
@@ -140,27 +143,22 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // Somebody says a sentence. role: 'player' | 'piko' | 'guest'.
     // keep: the sentence stays with this speaker whatever was said before (a script pins what only they can say).
     async say(role, text, { keep = false } = {}) {
-      // A dialogue, never a monologue (docs/concept.md): nobody says more than two sentences in a row. A third
-      // one goes to another friend, unless it speaks of the speaker themselves ("I will get the spoons.") or
-      // belongs to what they are doing (counting).
+      // Piko may talk as much as the child needs, a monologue included (decided 9 December 2026). The guest does
+      // not lecture: a third sentence in a row goes to Piko, unless it speaks of the guest themselves ("I will
+      // get the spoons."), belongs to what they are doing (counting) or is part of a question.
       const counting = /^[\p{L}-]+[.!]$/u.test(text);
-      // Only Piko and the guest hand over to each other: somebody passing by or selling speaks for themselves.
-      const FRIENDS = ['piko', 'guest'];
-      if (ctx.turn?.who === role && ctx.turn.n >= 2 && FRIENDS.includes(role) && !keep && !counting && !ctx.keepSpeaker && !OWN.test(text)) {
-        const other = FRIENDS.find((r) => r !== role && roles.includes(r));
-        if (other) role = other;
-      }
+      if (role === PARTNER && ctx.turn?.who === role && ctx.turn.n >= 2 && roles.includes(TEACHER) && !keep && !counting && !ctx.keepSpeaker && !OWN.test(text)) role = TEACHER;
       if (!counting) ctx.turn = ctx.turn?.who === role ? { who: role, n: ctx.turn.n + 1 } : { who: role, n: 1 };
       ctx.talk = said(ctx.talk, role);
       await stage.say(character[role], withGreeting(text, character[role]));
     },
-    // Whoever has spoken least says it (of the given roles, default all present). Never the player's
-    // character: it only asks, or says "Let's check." (docs/concept.md).
+    // Story talk anybody may say (arriving, noticing, enjoying): of the given roles (default all present),
+    // somebody other than the one who spoke last, by chance, so that it sounds like friends on an outing. Never
+    // the player's character: it only asks, or says the child's answer (docs/concept.md).
     async anyone(text, among = roles) {
-      // What anybody may say is said by somebody other than the one who spoke last, if there is somebody.
       const may = among.filter((r) => roles.includes(r) && r !== 'player');
       const others = may.filter((r) => r !== ctx.turn?.who);
-      const who = pickSpeaker(others.length ? others : may, ctx.talk, random) ?? 'piko';
+      const who = ctx.pick(others.length ? others : may.length ? may : [TEACHER]);
       await ctx.say(who, text);
       return who;
     },
@@ -171,32 +169,45 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
       ctx.brought = r.brought;
       return r.who;
     },
-    // Somebody who shows or counts: the least talkative one. Never the player's character: it only
-    // asks, or says "Let's check." (docs/concept.md).
+    // A friend who does something in the story (fetches, puts out, carries), by chance. Never the player's
+    // character: it only asks, or says the child's answer (docs/concept.md). Who shows how it is after an
+    // answer is ctx.shower(), by role.
     friend(except = null) {
       // Not the one who spoke last, if somebody else could: whoever acts next usually says so too.
-      return pickSpeaker(ctx.rested(roles.filter((r) => r !== except && r !== 'player'), 1), ctx.talk, random) ?? 'piko';
+      const may = ctx.rested(roles.filter((r) => r !== except && r !== 'player'), 1);
+      return may.length ? ctx.pick(may) : TEACHER;
     },
     // The other friend, to split what two can say between them: not `who`, not the player's character and
     // not somebody passing by or visiting. `who` again if there is nobody else.
     other(who) {
       return roles.find((r) => r !== who && r !== 'player' && !r.startsWith('visitor')) ?? who;
     },
-    // A dialogue, never a monologue: of those who could speak or act next, not the one who has just said two
-    // sentences in a row (or `after` sentences), if somebody else could.
+    // Of those who could speak or act next, not the one who has just said `after` sentences in a row, if
+    // somebody else could: story talk goes back and forth like among friends. Nothing forces it: whoever the
+    // role calls for (ctx.shower(), the one who asks) speaks however much they have said.
     rested(candidates, after = 2) {
       const others = candidates.filter((r) => !(ctx.turn?.who === r && ctx.turn.n >= after));
       return others.length ? others : candidates;
     },
-    // Who shows how it is after an answer: the one whose turn it is to check (after "Let's check."), otherwise
-    // the least talkative friend.
+    // Who shows how it is after an answer, counts along and says the result: Piko, by role (docs/concept.md).
+    // except: who must not (whoever claimed something does not check it themselves); then another friend.
     shower(except = ctx.claimant ?? null) {
       if (ctx.checker && ctx.checker !== except) return ctx.checker;
-      // Whoever said "Let's check." does not check themselves, if somebody else is there.
-      const others = roles.filter((r) => r !== 'player' && r !== except && r !== ctx.checkSaidBy);
-      if (ctx.checkSaidBy && others.length) return pickSpeaker(ctx.rested(others), ctx.talk, random);
-      // Whoever claimed something does not check it themselves, if somebody else is there.
+      if (roles.includes(TEACHER) && except !== TEACHER) return TEACHER;
       return roles.some((r) => r !== 'player' && r !== except) ? ctx.friend(except) : ctx.friend();
+    },
+    // When the world shows that something does not fit (a toy in the wrong box, a slat too short), Piko invites
+    // the child to look again together, and whatever is counted next the child counts by hand while Piko counts
+    // along. Never a verdict and never "Let's check." (docs/concept.md). Said once per scene.
+    async lookTogether() {
+      if (ctx.checking) return;
+      const piko = roles.includes(TEACHER) ? TEACHER : ctx.friend();
+      ctx.checker = ctx.claimant === piko ? ctx.friend(piko) : piko;
+      ctx.checkSaidBy = piko;
+      await ctx.say(piko, ctx.pick(talkNow().lookTogether));
+      ctx.invited = true;
+      ctx.checking = true;
+      ctx.byHand = true;
     },
     // Somebody passing by joins the scene for a while (role: a seat of the backdrop, such as 'visitor';
     // c: the drawing). While there, they talk, show and count like the other friends, and are counted.
@@ -212,15 +223,19 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     },
     // Counts things aloud, pointing at each.
     // Counting is one turn of talk, however long it is.
-    // After the child's own answer did not fit (ctx.byHand), the child counts along: every tap anywhere lights
-    // up the next thing while `role` says the number (decided 8 December 2026, a rule for every counting task,
-    // docs/concept.md "Counting by hand"). If the child taps nothing for a while, `role` counts alone.
+    // After the child's answer (ctx.byHand), the child counts: every tap anywhere lights up the next thing while
+    // Piko counts along (decided 8 and 9 December 2026, a rule for every counting task, docs/concept.md
+    // "Counting by hand"). If the child taps nothing for a while, Piko counts alone. The script says the total
+    // straight after ("Five ducks.").
     async count(role, ids, { from = 1 } = {}) {
+      if (ctx.byHand) role = byHandVoice(ctx) ?? role;
       ctx.talk = said(ctx.talk, role);
       if (ctx.byHand && ids.length) {
         if (!ctx.countAlongSaid) {
           ctx.countAlongSaid = true;
-          await stage.say(character[role], (TALK[language()] ?? TALK[SOURCE]).countAlong);
+          // "Shall we count together?" unless Piko has just said to look together.
+          const t = talkNow();
+          await stage.say(character[role], ctx.invited ? t.countAlong : `${t.countTogether} ${t.countAlong}`);
         }
         const got = await stage.answer({ kind: 'countAlong', ids: [...ids], wait: HAND_WAIT_MS, onCount: (i) => stage.say(character[role], `${Word(from + i - 1)}.`) });
         if (got !== null) return;
@@ -241,46 +256,44 @@ const OWN = /\b(I|I'm|I'll|me|my|mine|myself|ich|mich|mir|mein\w*|\{hello\}|\{by
 const SPOKEN = ['number', 'picture', 'yesno', 'side', 'pick'];
 
 // After the child's answer (docs/concept.md, "Every answer counts"): the player's character says it, pointing
-// where it points. Right: a friend agrees, and the scene goes on with it. Wrong: somebody says "Let's check."
-// and somebody else checks (ctx.checker): with two friends, one says it and the other checks; with Piko
-// alone, Piko says it and the child counts along. The player's character never says it to its own answer.
-// Nobody says wrong.
-async function react(ctx, spec, got, correct) {
+// where it points, and Piko takes it up and goes on with it, without a verdict: the same lines whether it fits
+// or not, so nothing tells the child which it was. Nobody agrees, and nobody says "Let's check.". Then the scene
+// plays the answer out and shows its ending the same way for every answer (ctx.checking): if something is
+// counted, the child counts by hand and Piko counts along (ctx.byHand), and somebody says the result.
+async function react(ctx, spec, got) {
   if (!SPOKEN.includes(spec.answer.kind) || !spec.say) return;
-  const { stage, random } = ctx;
+  const { stage } = ctx;
   const at = spec.pointAt?.(got);
   if (at) stage.point?.(at);
   await ctx.say('player', spec.say(got));
-  const talk = TALK[language()] ?? TALK[SOURCE];
+  // Piko shows how it is, unless she made the claim (a script may still pin one on her): then the other friend.
   const friends = ctx.roles.filter((r) => r !== 'player');
-  if (correct) {
-    // Whoever made the claim does not agree with themselves, if somebody else is there.
-    const others = friends.filter((r) => r !== ctx.claimant);
-    // Alone with their own claim, nobody agrees with themselves: the scene simply shows how it is.
-    if (!others.length) return;
-    // One of several ways to agree: not the one said last, and not the words the player's character just said
-    // ("Yes, that is right." is not answered with "That is right.").
-    const said = spec.say(got).toLowerCase();
-    const fresh = talk.agree.filter((a) => a !== ctx.lastAgree && !said.includes(a.toLowerCase().replace(/\.$/, '')));
-    ctx.lastAgree = ctx.pick(fresh.length ? fresh : talk.agree);
-    await ctx.say(pickSpeaker(others, ctx.talk, random), ctx.lastAgree);
-    ctx.agreed = true;
-    return;
-  }
-  // The one who checks is not the one the question is about (who put the bread out), if possible.
-  if (friends.length >= 2) {
-    const free = friends.filter((r) => r !== (ctx.claimant ?? spec.who));
-    ctx.checker = pickSpeaker(free.length ? free : friends, ctx.talk, random);
-  } else ctx.checker = friends[0] ?? 'piko';
-  // Never the player's character: it has just said the answer, and "Let's check." straight after would be a
-  // monologue (docs/concept.md). With two friends, the one who does not check says it; with Piko alone (the
-  // treehouse), Piko says it and the child counts along.
-  const says = friends.find((r) => r !== ctx.checker) ?? ctx.checker;
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talk.letsCheck);
+  const piko = friends.includes(TEACHER) ? TEACHER : friends[0] ?? TEACHER;
+  ctx.checker = ctx.claimant === piko ? friends.find((r) => r !== piko) ?? piko : piko;
+  ctx.checkSaidBy = null;
   ctx.checking = true;
-  // Whatever is counted now, the child counts by hand (ctx.count).
   ctx.byHand = true;
+  const doubt = Boolean(spec.claim) && got === false;
+  await ctx.say(ctx.checker, takeUp(ctx, got, { doubt }));
+  ctx.invited = doubt;
+}
+
+// How Piko takes up an answer: a number is repeated ("Good, then four."), a doubt about a claim is gone on with
+// ("Then let's look together."), anything else is simply taken up ("Okay, let's see."). Never the same line
+// twice in a row.
+// Who counts along while the child counts by hand: whoever shows how it is (ctx.checker), that is Piko unless
+// she made the claim herself; Piko without a checker. null when neither is there.
+export function byHandVoice(ctx) {
+  return ctx.checker && ctx.roles.includes(ctx.checker) ? ctx.checker : ctx.roles.includes(TEACHER) ? TEACHER : null;
+}
+
+// Scripts that ask a question of their own (the beads game) use it too.
+export function takeUp(ctx, got, { doubt = false } = {}) {
+  const lines = talkNow().takeUp;
+  const kind = typeof got === 'number' ? 'number' : doubt ? 'doubt' : 'other';
+  const fresh = lines[kind].filter((l) => l !== ctx.lastTakeUp);
+  ctx.lastTakeUp = ctx.pick(fresh.length ? fresh : lines[kind]);
+  return ctx.lastTakeUp.replace('{n}', word(got));
 }
 
 // Asks one question in the current scene. q: the model question id for the child, or null for the group.
@@ -294,35 +307,33 @@ async function ask(ctx, scene, { q, types, day, state }) {
     const spec = scene.questions[type](ctx);
     const p = phrase(model, q, { group: plan.group, present: ctx.roles, talk: ctx.talk, last: ctx.lastSentence?.[type], random, language: language(), own: ctx.own(type), notAsking: spec.who });
     ctx.lastSentence = { ...ctx.lastSentence, [type]: p.sentence };
-    // A dialogue, never a monologue: whoever has just said two sentences does not ask as well, if another
-    // friend may ask this question (a question about a claim keeps its asker: the claimant is somebody else).
-    if (!p.claims && !spec.claim) {
-      const may = model.question[q].asks.filter((c) => ctx.roles.includes(c) && c !== 'player' && c !== spec.who);
-      if (may.includes(p.asks)) p.asks = pickSpeaker(ctx.rested(may).includes(p.asks) ? [p.asks] : ctx.rested(may), ctx.talk, random);
-    }
     const who = spec.who ?? p.claims ?? ctx.friend(p.asks);
-    const text = fill(p.sentence, { ...vars, ...spec.vars, who: ctx.name(who) }, w.singular);
+    // The guest asks the child for help with the guest's own claim ("I think that's enough. Right, Mia?").
+    if (spec.claim && who === PARTNER) p.asks = PARTNER;
+    let text = fill(p.sentence, { ...vars, ...spec.vars, who: ctx.name(who) }, w.singular);
     await stage.look?.(ctx.character(p.asks), 'player');
     // Piko and the guest call the child by name, so that it is clear who is asked. With Piko alone (the
     // treehouse) nobody else could be meant, and "you" is enough (docs/concept.md, "Everyone asks").
     const named = (t) => (plan.callName && ctx.roles.length > 2 ? (PACKS[language()]?.grammar?.address ?? ((n, x) => `${n}, ${x}`))(plan.callName, t) : t);
     if (spec.claim) {
       // A claim is said before anybody asks about it: what happens first (ducks land), then the claimant says
-      // it in their own words, then somebody else asks whether it is right. If only the claimant is there to
-      // ask, they ask about their own words: "Is that right?"
+      // it in their own words and asks the child for help ("Is that right?"). A claim a script pins on somebody
+      // else is asked about by another friend, in the question's own words.
       await spec.before?.();
       ctx.claimant = who;
       await ctx.say(who, spec.claim);
-      await ctx.say(p.asks, named(who === p.asks ? (TALK[language()] ?? TALK[SOURCE]).isThatRight : text));
+      if (who === p.asks) text = ctx.pick(talkNow().askHelp);
+      await ctx.say(p.asks, named(text));
     } else {
       await ctx.say(p.asks, named(text));
       await spec.before?.();
     }
     const answer = { ...spec.answer };
-    // While the child taps, the one who asked counts along.
+    // While the child taps, Piko counts along (or, without her, the one who asked).
     if (answer.countAloud) {
-      ctx.talk = said(ctx.talk, p.asks);
-      answer.onCount = (i) => stage.say(ctx.character(p.asks), `${Word(i)}.`);
+      const along = ctx.roles.includes(TEACHER) ? TEACHER : p.asks;
+      ctx.talk = said(ctx.talk, along);
+      answer.onCount = (i) => stage.say(ctx.character(along), `${Word(i)}.`);
     }
     const started = stage.now?.() ?? Date.now();
     const got = await stage.answer({ ...answer, asker: ctx.character(p.asks), wait: WAIT_MS });
@@ -339,55 +350,45 @@ async function ask(ctx, scene, { q, types, day, state }) {
     const correct = spec.check ? spec.check(got) : got === spec.correct;
     ctx.answers.push({ ...entry, correct, slow: ms > SLOW_MS });
     const next = recordAnswer(model, state, { question: q, correct, day, slow: ms > SLOW_MS });
-    await react(ctx, spec, got, correct);
+    await react(ctx, spec, got);
     return { state: next, result: { mine: true, value: got, correct, question: q, type, spec } };
   }
-  // Group question: anybody may ask it, the player's character too; somebody else answers.
+  // Group question: the player's character or a friend asks it, and a friend answers. Only the guest claims.
   const friends = ctx.roles.filter((r) => r !== 'player');
-  // A claim needs three: one who says it, one who asks about it and one who answers. Nobody judges their own
-  // claim, and the player's character neither claims nor answers; so with Piko alone a claim is left out.
+  // A claim needs the guest to say it and another friend to answer; the player's character neither claims nor
+  // answers. So without a guest a claim is left out.
   const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !s.childOnly && !['countAlong', 'tapEach', 'putOut', 'split'].includes(s.answer.kind)
-    && !(s.claim && friends.length < 2));
+    && !(s.claim && (friends.length < 2 || !(s.who ?? (friends.includes(PARTNER) ? PARTNER : null)))));
   if (!fitting.length) return { state, result: null };
   const [type, spec] = fitting[Math.floor(random() * fitting.length)];
   const question = Object.values(model.question).find((x) => x.type === type);
   const sentence = ctx.pick(phrasingsFor(question, plan.group, language(), ctx.own(type)));
-  let asks, answers, claimant = null, check;
+  let asks, answers, claimant = null;
   if (spec.claim) {
-    claimant = spec.who ?? pickSpeaker(friends, ctx.talk, random);
-    answers = pickSpeaker(friends.filter((r) => r !== claimant), ctx.talk, random);
-    // With a third friend, they may ask and the player's character says "Let's check." to the answer;
-    // otherwise the player's character asks.
-    const third = friends.filter((r) => r !== claimant && r !== answers);
-    check = third.length > 0 && random() < 0.5;
-    asks = check ? pickSpeaker(third, ctx.talk, random) : 'player';
+    claimant = spec.who ?? PARTNER;
+    const others = friends.filter((r) => r !== claimant);
+    answers = others.includes(TEACHER) ? TEACHER : ctx.pick(others);
+    // The player's character asks: its questions come from the story ("Is that enough?").
+    asks = 'player';
     await spec.before?.();
     ctx.claimant = claimant;
     await ctx.say(claimant, spec.claim);
     await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular));
   } else {
-    // The player's character either asks, or (when two friends are there to ask and answer) says "Let's
-    // check." to the answer afterwards. Those are the only two things it says on its own (docs/concept.md).
-    check = friends.length >= 2 && random() < 0.5;
-    ({ asks, answers } = check ? groupQuestion(friends, ctx.talk, random) : groupQuestion(ctx.roles, ctx.talk, random));
+    ({ asks, answers } = groupQuestion(ctx.roles, random));
     // Nobody names themselves: the one the question is about answers instead of asking.
     if (spec.who && asks === spec.who && answers !== 'player') [asks, answers] = [answers, asks];
     await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(spec.who ?? ctx.friend(asks)) }, w.singular));
     await spec.before?.();
   }
-  // Whoever shows afterwards how it is: somebody other than the one who answers and the one who claimed,
-  // if such a friend is there.
-  ctx.checker = pickSpeaker(friends.filter((r) => r !== answers && r !== claimant), ctx.talk, random)
-    ?? pickSpeaker(friends.filter((r) => r !== claimant && friends.length > 1), ctx.talk, random);
+  // Whoever shows afterwards how it is: a friend other than the one who answered and the one who claimed, if
+  // there is one, so that nobody repeats their own answer.
+  const shows = friends.filter((r) => r !== answers && r !== claimant);
+  ctx.checker = shows.length ? ctx.pick(shows) : null;
   await stage.think?.(ctx.character(answers));
   const at = spec.pointAt?.(spec.correct);
   if (at) stage.point?.(at);
   await ctx.say(answers, spec.say(spec.correct));
-  // The player's character may answer somebody else's answer with "Let's check."; then the scene shows it.
-  if (check) {
-    await ctx.say('player', (TALK[language()] ?? TALK[SOURCE]).letsCheck);
-    ctx.checking = true;
-  }
   return { state, result: { mine: false, value: spec.correct, correct: true, type, spec } };
 }
 
@@ -427,12 +428,15 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       ctx.next = chosen.state.world;
       ctx.childTurn = false;
       ctx.checking = false;
+      // Nobody agrees with an answer any more (decided 9 December 2026): always false. Station scripts still
+      // ask for it; they lose it station by station.
       ctx.agreed = false;
       ctx.checker = null;
       ctx.checkSaidBy = null;
       ctx.claimant = null;
       ctx.byHand = false;
       ctx.countAlongSaid = false;
+      ctx.invited = false;
       ctx.facts = (await scene.show?.(ctx)) ?? {};
       // The questions of this event that the situation allows and the scene can stage right now.
       const eventQuestions = model.activity[sm.activity].events.find((e) => e.id === event).questions;
@@ -441,7 +445,7 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       const q = chooseQuestion(plan, { questions: allowed }, { asked: ctx.asked });
       let result = null;
       await scene.prepare?.(ctx, q ? model.question[q].type : null);
-      // Who claims, asks, answers and says "Let's check." is chosen with care, so those sentences stay with
+      // Who claims, asks, answers and takes up the answer is chosen by role, so those sentences stay with
       // their speakers.
       ctx.keepSpeaker = true;
       try {

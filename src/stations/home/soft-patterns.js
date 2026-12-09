@@ -7,8 +7,6 @@
 // Nobody judges an answer. Every answer plays out: the block the child lays stays in the snake; then somebody
 // says the snake aloud, "sphere, cube, sphere, cube", and swaps the wrong one. In the copy, somebody compares it
 // with the snake at the top, block by block (docs/concept.md, "Every answer counts").
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { SOLIDS } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut, asks } from './go-out.js';
@@ -18,8 +16,6 @@ import { jumpScene } from './soft-shapes.js';
 import { OFF, PLAY_STAND, ON_MAT, BASKET, SNAKE, PLAN, SOFT_PICTURES as P, SOFT_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 
 const tell = (ctx, key, who = null, vars = {}) => {
   const t = storyText(ctx, LINES, key, vars);
@@ -30,17 +26,6 @@ const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
 const name = (kind) => SOLIDS[kind];
 const SPHERE = SOLIDS.indexOf('sphere'), CUBE = SOLIDS.indexOf('cube'), CYLINDER = SOLIDS.indexOf('cylinder');
 export const KINDS = [SPHERE, CUBE, CYLINDER];
-
-// After an answer by doing nobody says the answer aloud, so the script says "Let's check." itself.
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The snake
 //
@@ -153,7 +138,7 @@ function continueScene(family) {
       else if (result?.mine && result.value && result.type?.endsWith(':predict')) await lay(ctx, s, f.len - 1, kindOf(result.value));
       else if (result?.type?.endsWith(':check')) await lay(ctx, s, f.shown, f.claimed);
       const byHand = result?.mine && result.type?.endsWith(':do') && !result.none;
-      if (byHand && wrongAt(s).length) await letsCheck(ctx);
+      if (byHand && wrongAt(s).length) await ctx.lookTogether();
       if (wrongAt(s).length) await mend(ctx, s, ctx.shower());
       else if (!result || !(result.mine || ctx.agreed)) await ctx.anyone(L().pattern(s.cells.filter((k) => k !== null).map(name)));
       if (empty(s).length) await tell(ctx, 'together');
@@ -210,7 +195,7 @@ events['soft-patterns.wrong'] = {
       ctx.stage.point?.(result.value);
       await ctx.say(who, L().isRight);
     }
-    if (result?.type === 'P4:do' && result.mine && !result.none && wrongAt(s).length) await letsCheck(ctx);
+    if (result?.type === 'P4:do' && result.mine && !result.none && wrongAt(s).length) await ctx.lookTogether();
     if (wrongAt(s).length) await mend(ctx, s, ctx.shower());
     await fillRest(ctx, s);
     await tell(ctx, 'swapped');
@@ -239,7 +224,7 @@ events['soft-patterns.copy'] = {
     const byHand = result?.mine && !result.none;
     const wrong = wrongAt(s, unit);
     if (byHand && wrong.length) {
-      await letsCheck(ctx);
+      await ctx.lookTogether();
       const who = ctx.shower();
       // Compared with the plan, block by block: the first is said, the rest swapped quietly.
       for (const [k, i] of wrong.entries()) {

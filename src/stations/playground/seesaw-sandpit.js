@@ -11,8 +11,6 @@
 // until a friend pushes one across. The seesaw tips to the heavier side whatever was said (docs/concept.md,
 // "Every answer counts").
 import { CHARACTERS, PICKABLE } from '../../../content/characters.js';
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { characterName } from '../../play/visit.js';
 import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './seesaw-lines.js';
@@ -20,8 +18,6 @@ import PHRASINGS from './seesaw-phrasings.js';
 import { STAND, OFF, RIDE, SEESAW_AT, BY, STICK_AT, STICK_FOOT, SAND, HEAP, MOULD, BUCKET, OVER, CAKE, SHARE, SEESAW_PICTURES as P, SEESAW_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const MOVE = 450;
 
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
@@ -35,17 +31,6 @@ const heightOf = (c) => CHARACTERS[c]?.height ?? 200;
 // us, so it speaks through the stage.
 const partner = (ctx) => ctx.v.partner;
 const partnerSay = (ctx, text) => (partner(ctx).role ? ctx.say(partner(ctx).role, text) : ctx.stage.say(partner(ctx).c, fillLine(ctx, text)));
-
-// After an answer by doing (sharing the cakes) nobody says the answer aloud, so the script says "Let's check."
-// itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The seesaw
 
@@ -396,7 +381,7 @@ events['seesaw-sandpit.cakes'] = {
         await giveCake(ctx, v.loose[0], r);
       }
       if (!even(ctx)) {
-        if (!ctx.checking) await letsCheck(ctx);
+        if (!ctx.checking) await ctx.lookTogether();
         const who = ctx.shower();
         let talked = false;
         while (!even(ctx)) {

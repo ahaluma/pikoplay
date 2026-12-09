@@ -18,6 +18,7 @@ import { playgroundBackdrop, PLACES, KIDS } from '../src/stage/backdrops/playgro
 import { seatOf } from '../src/stage/stage.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'queue-slide');
 const activity = model.activity['queue-slide'];
@@ -138,20 +139,20 @@ test('the child\'s character goes to the place the child taps; then somebody cou
     if (!q.includes('N11:do')) continue;
     asked += 1;
     const text = said(stage);
-    if (text.includes("Let's check.") && text.includes('First.') && text.some((t) => /^Here's the (second|third|fourth|fifth) place\.$/.test(t))) counted += 1;
+    if (text.some(startsCheck) && text.includes('First.') && text.some((t) => /^Here's the (second|third|fourth|fifth) place\.$/.test(t))) counted += 1;
   }
   assert.ok(asked > 0, 'N11:do never asked');
   assert.ok(counted > 0, 'nobody counted from the top');
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage } = await run(seed, { lang });
       stage.log.forEach((l, i) => {
         if (!l.text || l.character !== 'fox') return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }

@@ -8,9 +8,8 @@
 // Piko looks ("It rolls. So it goes with the balls.") and moves it; a box stands where the child put it until Piko
 // moves it; the number of missing balls the child says is looked at on the track (docs/concept.md, "Every answer
 // counts"). Only Piko and the player's character are in the treehouse, so after a wrong answer Piko
-// says "Let's check." and the child counts along (never the player's character after its own answer).
+// invites the child to look together and the child counts along (never the player's character after its own answer).
 import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { KINDS } from '../../stage/backdrops/treehouse.js';
 import { LINES } from './tidy-lines.js';
@@ -23,8 +22,6 @@ import * as colours from './colour-game.js';
 import { STAND, BELOW, HATCH, SPOT, BOX, SLOT, BOX_AT, NEST, TRACK, HOLLOW, PICTURES as P, SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 
 const tell = (ctx, key, who = 'piko', vars = {}) => ctx.say(who, storyText(ctx, LINES, key, vars));
@@ -34,16 +31,6 @@ function byGroup(ctx, t) {
   let g = ctx.plan.group ?? 'middle';
   while (g && !t[g]) g = SIMPLER[g];
   return ctx.pick(t[g] ?? t.middle);
-}
-
-// After an answer by doing (into the boxes, a box to its place) nobody says the answer aloud, so the script says
-// "Let's check." itself: Piko says it (never the player's character after its own doing) and checks with the child.
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  ctx.checker = 'piko';
-  ctx.checkSaidBy = 'piko';
-  await ctx.say('piko', talkLines().letsCheck);
-  ctx.checking = true;
 }
 
 // ---------- The things and their boxes
@@ -185,7 +172,7 @@ events['tidy-treehouse.boxes'] = {
     }
     if (onFloor(ctx).length) { await tell(ctx, 'rest'); await putAway(ctx); }
     if (v.things.some((t) => t.box !== t.kind)) {
-      await letsCheck(ctx);
+      await ctx.lookTogether();
       await checkBoxes(ctx);
     }
   },
@@ -243,7 +230,7 @@ events['tidy-treehouse.shelf'] = {
       await tell(ctx, 'boxPut', 'piko', { place: L().boxPlace[SAYS(goal)] });
       await boxTo(ctx, j, goal);
     } else if (b.where !== goal) {
-      await letsCheck(ctx);
+      await ctx.lookTogether();
       await ctx.say('piko', L().boxIs[SAYS(b.where)]);
       await ctx.say('piko', L().boxBelongs[SAYS(goal)]);
       await boxTo(ctx, j, goal);

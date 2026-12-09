@@ -14,7 +14,7 @@
 import { PICKABLE } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
-import { characterName, HAND_WAIT_MS } from '../../play/visit.js';
+import { characterName, HAND_WAIT_MS, byHandVoice } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards, oneOrMore } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './phrasings.js';
@@ -89,10 +89,12 @@ async function countSteps(ctx, who, k) {
 }
 
 async function countOrdinals(ctx, who, ids) {
+  // After the child's answer the child counts and Piko counts along.
+  if (ctx.byHand) who = byHandVoice(ctx) ?? who;
   if (ctx.byHand) {
     if (!ctx.countAlongSaid) {
       ctx.countAlongSaid = true;
-      await ctx.say(who, talkLines().countAlong);
+      await ctx.say(who, (ctx.invited ? talkLines().countAlong : `${talkLines().countTogether} ${talkLines().countAlong}`));
     }
     const got = await ctx.stage.answer({ kind: 'countAlong', ids, wait: HAND_WAIT_MS, onCount: (i) => ctx.stage.say(ctx.character(who), L().ordinalSay(i - 1)) });
     if (got !== null) return;
@@ -447,7 +449,7 @@ events['queue-slide.join'] = {
       await joinPiko(ctx);
       return;
     }
-    // Everybody joined at the back. After "Let's check." somebody counts from the ladder to whoever claimed.
+    // Everybody joined at the back. After the child's answer somebody counts from the ladder to whoever claimed.
     await joinBack(ctx);
     if (f.claimant && result && ctx.checking) {
       const who = ctx.shower(f.claimant);

@@ -11,9 +11,7 @@
 // empty places in the tray; the balls the child puts into the track stay there until Piko says how many there are
 // and evens it out; the empty places in the track are shown one by one (docs/concept.md, "Every answer counts").
 // Only Piko and the player's character are in the treehouse, so after an answer that does not fit Piko
-// says "Let's check." and checks with the child.
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
+// invites the child to look together and checks with the child.
 import { talk as storyTalk, numberCards } from '../story.js';
 import { LINES as HOUSE } from './tidy-lines.js';
 import { LINES } from './game-lines.js';
@@ -25,20 +23,8 @@ import * as beads from './beads-game.js';
 import * as colours from './colour-game.js';
 import { STAND, BELOW, HATCH, SLOT, NEST, TRACK_HIGH, HOLLOW, BOX, IN_TRAY, ROW, PAIR, PICTURES as P, SIZE } from './scene.js';
 
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 // Arriving and the goodbye are the same as when tidying (tidy-lines/).
 const talk = (ctx, key) => storyTalk(ctx, HOUSE, key, { a: 'piko' });
-
-// After an answer by doing (balls into the track) nobody says the answer aloud, so the script says "Let's check."
-// itself: Piko says it (never the player's character after its own doing) and checks with the child.
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  ctx.checker = 'piko';
-  ctx.checkSaidBy = 'piko';
-  await ctx.say('piko', talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 const events = {};
 
@@ -175,7 +161,7 @@ events['play-treehouse.back'] = {
     const g = ctx.v.game, { n } = ctx.facts;
     const c = g.track.length;
     if (result?.mine && !result.none) {
-      if (c !== n) await letsCheck(ctx);
+      if (c !== n) await ctx.lookTogether();
       ctx.stage.point?.('track');
       await ctx.say('piko', L().lie(c));
     }

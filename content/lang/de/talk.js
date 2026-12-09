@@ -1,11 +1,17 @@
-// What the friends say in every station. "Das prüfen wir." and "Das stimmt." come from Eulentour (pruef.an,
-// pruef.stimmt); the other ways to agree are written in German.
+// What the friends say in every station (the keys are explained in ../en/talk.js). Taken from Eulentour where it
+// has the words ("Wir zählen gemeinsam.", "Zähl du, ich zähle mit.", "Stimmt das?", "Mal sehen"); the rest is
+// written in German.
 export default {
-  letsCheck: 'Das prüfen wir.',
+  takeUp: {
+    number: ['Gut, dann {n}.', 'Okay, {n}.', 'Also {n}.'],
+    other: ['Gut, mal sehen.', 'Okay, mal sehen.', 'Mal sehen.'],
+    doubt: ['Dann schauen wir zusammen nach.', 'Dann sehen wir mal zusammen nach.'],
+  },
+  lookTogether: ['Wir schauen zusammen nach.', 'Schauen wir mal zusammen?'],
   // Eulentour P2a.zaehl, frage.mit: das Kind zählt mit dem Finger, der Freund zählt mit.
+  countTogether: 'Wir zählen gemeinsam.',
   countAlong: 'Zähl du, ich zähle mit.',
-  agree: ['Das glaube ich auch.', 'Das stimmt.', 'Das sehe ich auch so.', 'Das denke ich auch.', 'Ja, finde ich auch.'],
-  isThatRight: 'Stimmt das?',
+  askHelp: ['Stimmt das?', 'Was meinst du?', 'Hab ich recht?'],
   labels: { scene: 'Die Szene', yes: 'Ja', no: 'Nein', next: 'Weiter' },
   // Jede Figur grüßt und verabschiedet sich mit ihren eigenen Worten (Eulentour js/skript/saetze.js: gruss.*,
   // tschuess.*). Känguru, Einhorn und Pinguin gibt es in Eulentour nicht; ihre Worte sind hier neu geschrieben.

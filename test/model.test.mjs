@@ -32,7 +32,7 @@ test('every skill can become secure: two perspectives, one of them deep', () => 
 
 test('nobody but the player is missing as asker, and the player never asks the child', () => {
   for (const q of model.questions) assert.ok(!q.asks.includes('player'), q.id);
-  assert.deepEqual(model.question['N5-5:check'].claims, ['piko', 'guest']);
+  assert.deepEqual(model.question['N5-5:check'].claims, ['guest']);
 });
 
 test('sentence rules', () => {

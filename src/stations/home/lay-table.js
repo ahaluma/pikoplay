@@ -13,7 +13,6 @@
 // Right and left are the child's: the table is drawn as the child sees it (Eulentour: "Die Szene ist aus Sicht des
 // Kindes gezeichnet").
 import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { PICKABLE } from '../../../content/characters.js';
 import { pickSpeaker } from '../../core/cast.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
@@ -26,8 +25,6 @@ import {
 } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 
 // The hosts are the friends who were here from the start; visitors are guests in the house and do not fetch
 // things or say what happens in it.
@@ -42,26 +39,13 @@ const sayLine = (ctx, line, who = null) => (who ? ctx.say(who, line) : ctx.anyon
 const talk = (ctx, key, a = hostFriend(ctx), vars = {}) => storyTalk(ctx, LINES, key, { a, vars, except: ctx.roles.filter((r) => r.startsWith('visitor')) });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
 // Whoever shows how it is at the table is one of the hosts where possible: it is their house.
-// If the only host said "Let's check.", the visitor checks after all.
+// If the only host invited to look together, the visitor checks after all.
 const hostShower = (ctx, except) => {
   const who = ctx.shower(except);
   if (!who.startsWith('visitor')) return who;
   const host = hostFriend(ctx, ctx.checkSaidBy);
   return host === ctx.checkSaidBy ? who : host;
 };
-
-// After an answer by doing (plates, spoons, pieces of cake) nobody says the answer aloud, so the script says
-// "Let's check." itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-  ctx.byHand = true;
-}
 
 // Where somebody stands now: at their place at the table once they sit, otherwise by the door.
 const spotOf = (ctx, role) => (ctx.v.seatOf[role] !== undefined && ctx.v.seated.has(role) ? SEAT[ctx.v.seatOf[role]] : WAIT[role] ?? SEAT[ctx.v.seatOf[role] ?? 0]);
@@ -403,7 +387,7 @@ events['lay-table.plates'] = {
       if (byHand || !ctx.agreed) await tell(ctx, 'everyPlace');
       return;
     }
-    if (byHand) await letsCheck(ctx);
+    if (byHand) await ctx.lookTogether();
     const who = ctx.shower();
     await ctx.say(who, L().needBecause(v.people, v.expected, v.n));
     await ctx.count(who, laidSeats(ctx).map(dishId));
@@ -509,7 +493,7 @@ events['lay-table.spoons'] = {
     const byHand = result?.mine && result.type === 'S3:do';
     if (byHand && !leftSpoons(ctx).length) { await tell(ctx, 'thatsRight'); return; }
     if (result && ctx.agreed && !leftSpoons(ctx).length) return;
-    if (byHand) await letsCheck(ctx);
+    if (byHand) await ctx.lookTogether();
     await spoonsRight(ctx, ctx.shower(ctx.facts.layer ?? null));
   },
 };
@@ -672,7 +656,7 @@ events['lay-table.cake'] = {
       await sayLine(ctx, L().eachHasSay(v.cake.each));
       if (byHand) ctx.v.cake.fairByChild = true;
     } else {
-      if (byHand) await letsCheck(ctx);
+      if (byHand) await ctx.lookTogether();
       const who = hostShower(ctx, ctx.facts.cutter);
       await ctx.say(who, onCake(ctx).length && diners(ctx).every((s) => piecesOn(ctx, s) <= v.cake.each) ? L().stillOnCake : L().notSame);
       await evenOut(ctx, who);

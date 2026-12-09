@@ -68,9 +68,9 @@ export default {
   // ---------- A ball is missing (Eulentour k.*)
   check: {
     little: ['Are all the balls here?'],
-    middle: ["Let's check that all the balls are here."],
-    big: ["Let's check that all the balls are here. Every space needs a ball."],
-    school: ["Let's check that all the balls are here. Every space in the track needs exactly one ball."],
+    middle: ["Let's see if all the balls are here."],
+    big: ["Let's see if all the balls are here. Every space needs a ball."],
+    school: ["Let's see if all the balls are here. Every space in the track needs exactly one ball."],
   },
   notFull: ["The track isn't full yet.", "There's still room in the track."],
   empty: (n) => (n === 1 ? 'One space is empty.' : `${['', '', 'Two', 'Three', 'Four', 'Five'][n] ?? n} spaces are empty.`),

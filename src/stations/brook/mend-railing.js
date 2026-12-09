@@ -9,15 +9,11 @@
 // goes in, and the railing shows whether it fits. Then somebody compares, slat by slat, and swaps what does not
 // fit (docs/concept.md, "Every answer counts"). The child puts every slat in by tap or drag.
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { SLATS, STAND, OFF, SLOT, PLAN, MAT, SHELF, BOX, DECK, PICTURES, SIZE, onMat, askew } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const MOVE = 360;
 
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
@@ -142,17 +138,6 @@ async function build(ctx, mode) {
 
 // ---------- Checking and filling
 
-// After an answer done by hand that did not fit (react() only speaks after spoken answers): "Let's check."
-// The player's character says it only with Piko alone; then Piko checks (docs/concept.md).
-async function letsCheck(ctx) {
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
-
 // Somebody compares, slat by slat, and swaps what does not fit; then the gaps are filled. The first one is
 // talked about; after that it is clear what happens.
 async function sortRailing(ctx, who = ctx.shower()) {
@@ -235,7 +220,7 @@ events['mend-railing.sort'] = {
   },
   async reveal(ctx, result) {
     const s = ctx.bridge.sorting;
-    if (result?.mine && !result.correct && !ctx.checking && !result.none) await letsCheck(ctx);
+    if (result?.mine && !result.correct && !ctx.checking && !result.none) await ctx.lookTogether();
     // Whatever is still on the grass or on the wrong cloth goes where it belongs.
     const wrong = s.ids.filter((id) => s.on[id] !== s.colours.indexOf(colourOf(ctx, id)));
     if (wrong.length) {
@@ -351,8 +336,8 @@ events['mend-railing.repair'] = {
     } else if (result?.type === 'P4:recognize' && result.value) {
       ctx.stage.point?.(result.value);
     }
-    // The child did it by hand and it does not fit yet: "Let's check." Nothing came: a friend does it.
-    if (result?.mine && !result.correct && !ctx.checking && !result.none) await letsCheck(ctx);
+    // The child did it by hand and it does not fit yet: Piko says to look together. Nothing came: a friend does it.
+    if (result?.mine && !result.correct && !ctx.checking && !result.none) await ctx.lookTogether();
     if (!whole(ctx)) await sortRailing(ctx);
     else await clearSupply(ctx);
     await ctx.anyone(b.plan > 0 && !b.planColours ? L().likePlan : L().whole);

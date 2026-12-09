@@ -164,7 +164,7 @@ test('hidden animals come out again and are counted after an answer that did not
   assert.ok(counted > 0);
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage, player } = await run(seed, { lang, answer: seed % 2 ? WRONG : undefined });
@@ -173,7 +173,7 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
         assert.ok(l.character, `seed ${seed}: nobody said "${l.text}"`);
         if (l.character !== player) return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }

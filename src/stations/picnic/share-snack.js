@@ -294,7 +294,7 @@ events['share-snack.one-more'] = {
   },
   async reveal(ctx, result) {
     const f = ctx.facts;
-    // After "Let's check." the one who checks goes on; otherwise the giver says it.
+    // After the child's answer the one who checks goes on; otherwise the giver says it.
     if (!ctx.checking) await ctx.say(f.giver, T(ctx).forYou);
     await give(ctx, 'player', { from: f.from });
     await confirmOrCount(ctx, result, ctx.pic.plates.player, T(ctx).youHave(f.total));

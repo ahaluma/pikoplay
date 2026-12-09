@@ -1,6 +1,6 @@
 # The controller
 
-How PikoPlay decides, from the [data model](model.md), which activity comes next, what is set up there, which question the child gets and how it sounds. The code is `src/core/controller.js`; the rotating cast is `src/core/cast.js`. Both are pure: everything comes in as arguments, nothing is written, randomness comes from outside.
+How PikoPlay decides, from the [data model](model.md), which activity comes next, what is set up there, which question the child gets and how it sounds. The code is `src/core/controller.js`; who speaks by role is `src/core/cast.js`. Both are pure: everything comes in as arguments, nothing is written, randomness comes from outside.
 
 ## The child
 
@@ -31,7 +31,7 @@ The bold part is new in PikoPlay. The review found that in Eulentour three corre
 2. **goals**: open skills (not known, all requirements known). Practising first, then new ones (youngest first, at most one year above the age), shaky ones last. Plus one anchor question per ladder whose border is not found, starting near the age.
 3. **rankActivities**: the activities where most goals can come up; anchor questions weigh 10, goals by rank. Avoids stations already visited today and the activity last played there.
 4. **chooseSetup**: the target range comes from the first goal the activity can ask. Learning knobs take values inside that range, and the state tree decides which values make most goals possible. Memory knobs keep their value for a week.
-5. **chooseQuestion** and **phrase**: in each situation, an anchor question first, then the goals in order, none twice. There is no fixed number per visit (decided 9 December 2026): every scene asks one question at most, and the situation changes before the next. `phrase` picks a phrasing of the child's age group (not the one said last), who asks and who claims.
+5. **chooseQuestion** and **phrase**: in each situation, an anchor question first, then the goals in order, none twice. There is no fixed number per visit (decided 9 December 2026): every scene asks one question at most, and the situation changes before the next. `phrase` picks a phrasing of the child's age group (not the one said last), who asks (Piko, or the guest when the question is about what Piko did) and who claims (the guest; nobody without a guest).
 
 `plan` runs steps 1 to 4 and returns `{ station, activity, setup, range, anchorQuestions, questions, most, group }`. `rememberVisit` updates the memory afterwards.
 
@@ -41,11 +41,15 @@ Stations report the model question they asked: `recordAnswer(model, state, { que
 
 ## The cast
 
-Piko is one friend among others (see the [concept](concept.md#the-group-everyone-takes-turns)). `cast.js` keeps the turns fair:
+Who speaks follows from the role, not from a share of talk (decided 9 December 2026, [concept](concept.md#who-says-what-piko-the-guest-and-the-player)). `cast.js` names the roles and keeps bringing fair:
 
-- `pickSpeaker(candidates, talk)`: whoever has spoken least so far; ties by chance. Used for who asks the child and who makes a claim, so every character present speaks about 1 / (number of characters).
-- `groupQuestion(present, talk)`: a question that is not the child's. Anybody may ask, the player's character too, and somebody else answers.
-- `whoBrings(present, item, brought)`: bringing things rotates through everybody present, the player's character too; never the same character twice in a row, and over time everybody brings the same amount. A visit calls it through `ctx.brings(item)` (`src/play/visit.js`).
+- `TEACHER` (Piko) and `PARTNER` (the guest).
+- `whoAsks(askers, { notAsking })`: Piko asks the child, unless the question is about what she did; then the guest.
+- `whoClaims(claimants)`: the guest, or nobody. Piko never makes a claim for the child to check (`figures.js`: `check.claims` is `['guest']`).
+- `groupQuestion(present)`: a question that is not the child's. The player's character or a friend asks, by chance, and a friend answers; never the player's character.
+- `whoBrings(present, item, brought)`: bringing things rotates through everybody present, the player's character too; never the same character twice in a row, and over time everybody brings the same amount. A visit calls it through `ctx.brings(item)` (`src/play/visit.js`). It uses `pickSpeaker(candidates, counts)`, whoever has the lowest count, which is no longer used for who speaks.
+
+How a visit uses the roles after an answer is in [stations](stations.md#after-the-childs-answer).
 
 ## Simulation
 

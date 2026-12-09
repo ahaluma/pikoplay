@@ -9,7 +9,6 @@
 // many and it goes back, or one still waiting at the door comes too; hidden animals come out and are counted
 // (docs/concept.md, "Every answer counts").
 import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { Word } from '../../play/visit.js';
 import { linesFor, fillLine, numberCards } from '../story.js';
 import { LINES } from './meadow-lines.js';
@@ -17,8 +16,6 @@ import PHRASINGS from './meadow-phrasings.js';
 import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, ON_FENCE, BY_SIGNPOST, PICTURES as P, SIZE } from './meadow-scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 
 // A line of the meadow: a string, a list (one is picked), a table by age group, or a table by kind of animal
@@ -63,18 +60,6 @@ const say = {
   thenLeft: (ctx) => (n) => L().thenLeft(n, ctx.v.kind),
 };
 const cards = (ctx, n, max = 10) => numberCards(n, ctx.facts.shift ?? 1, { min: 1, max });
-
-// After an answer by doing (bringing animals) nobody says the answer aloud, so the script says "Let's check."
-// itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The animals
 
@@ -140,7 +125,7 @@ function readyToGo(ctx, k) {
   return ids;
 }
 
-// Somebody counts the animals on the meadow aloud (by hand after "Let's check.").
+// Somebody counts the animals on the meadow aloud (by hand after the child's answer).
 const countThem = (ctx, who, ids = row(ctx), from = 1) => ctx.count(who, ids, { from });
 
 // After an answer, how it is: nothing more when a friend agreed with the child, or after a friend's answer that
@@ -332,7 +317,7 @@ function coming(step) {
 // Then somebody counts. Nobody says right or wrong.
 async function sortOut(ctx, result, n) {
   const have = ctx.v.on.length;
-  if (have !== n && result?.mine) await letsCheck(ctx);
+  if (have !== n && result?.mine) await ctx.lookTogether();
   const who = ctx.shower();
   if (have > n) {
     await ctx.say(who, L().now(have, ctx.v.kind));

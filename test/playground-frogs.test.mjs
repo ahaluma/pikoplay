@@ -16,6 +16,7 @@ import { playgroundBackdrop } from '../src/stage/backdrops/playground.js';
 import { seatOf } from '../src/stage/stage.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'frog-pond');
 const activity = model.activity['frog-pond'];
@@ -105,7 +106,7 @@ test('Pip hops to the pad the child taps; then somebody reads it and he hops on 
     if (!q.includes('N20:do')) continue;
     asked += 1;
     const text = said(stage);
-    if (text.includes("Let's check.") && text.some((t) => /^This is the \w+\.$/.test(t)) && text.some((t) => /^Here(?: is|'s) the \w+\.$/.test(t))) shown += 1;
+    if (text.some(startsCheck) && text.some((t) => /^This is the \w+\.$/.test(t)) && text.some((t) => /^Here(?: is|'s) the \w+\.$/.test(t))) shown += 1;
   }
   assert.ok(asked > 0, 'N20:do never asked');
   assert.ok(shown > 0, 'nobody read the pad');
@@ -122,14 +123,14 @@ test('as many hops as the child says: Pip falls short or hops too far, and then 
   assert.ok(played > 0, 'the child\'s hops never played out');
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage } = await run(seed, { lang });
       stage.log.forEach((l, i) => {
         if (!l.text || l.character !== 'fox') return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }

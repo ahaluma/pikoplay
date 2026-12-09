@@ -8,8 +8,6 @@
 // (a sphere rolls out by itself); the block the child points at is lifted and named; the block on the slope is let
 // go and rolls or stays; the little cube is put on the block the child picked and stays or falls off; the player's
 // character jumps as often as the child taps, and a friend counts along (docs/concept.md, "Every answer counts").
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { SOLIDS } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut, asks } from './go-out.js';
@@ -18,8 +16,6 @@ import PHRASINGS from './shapes-phrasings.js';
 import { OFF, PLAY_STAND, ON_MAT, BASKET, SOLID_AT, ROW, SLOPE, SOFT_PICTURES as P, SOFT_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 
 const tell = (ctx, key, who = null, vars = {}) => {
   const t = storyText(ctx, LINES, key, vars);
@@ -30,18 +26,6 @@ const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
 const name = (kind) => SOLIDS[kind];
 // A block we can put another block on: flat on top.
 export const STACKS = (kind) => ['cube', 'cylinder', 'cuboid'].includes(name(kind));
-
-// After an answer by doing (putting blocks away, jumping) nobody says the answer aloud, so the script says "Let's
-// check." itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The blocks and their baskets
 
@@ -145,7 +129,7 @@ events['soft-shapes.sort'] = {
     }
     await putAway(ctx);
     if (v.blocks.every((b) => b.basket === basketOf(ctx, b))) { await tell(ctx, 'allIn'); return; }
-    await letsCheck(ctx);
+    await ctx.lookTogether();
     await checkBaskets(ctx, ctx.shower());
     await tell(ctx, 'allIn');
   },
@@ -353,7 +337,7 @@ export const jumpScene = {
     const v = ctx.v, { n, counter } = ctx.facts;
     if (result?.mine && !result.none) {
       const c = v.jumps;
-      if (c !== n) await letsCheck(ctx);
+      if (c !== n) await ctx.lookTogether();
       await ctx.say(ctx.shower(), L().jumpsWere(c));
       if (c > n) await ctx.anyone(L().moreFun);
       if (c < n) {

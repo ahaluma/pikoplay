@@ -70,7 +70,7 @@ How a question sounds depends on the child's age group: `little` (under 4), `mid
 
 ### Who asks
 
-There is no leading character. Any character present except the player may ask the child or make a claim to check (`figures.js`); the rotating cast picks whoever has spoken least ([controller](controller.md#the-cast)). Questions that are not the child's go to the group: then the player's character may ask too, and somebody else answers.
+Who speaks follows from the role ([concept](concept.md#who-says-what-piko-the-guest-and-the-player), [controller](controller.md#the-cast)). Piko or the guest may ask the child (`figures.js`); Piko asks wherever she may, and the guest asks when the question is about what Piko did. Only the guest makes a claim for the child to check: Piko never claims anything wrong. Questions that are not the child's go to the group: then the player's character may ask too, and somebody else answers.
 
 ## Stations, setup and knobs
 
@@ -129,4 +129,4 @@ A few entries, each with a purpose (`direction`, `believable`, `pattern`, `varie
 | Stellschraube | knob |
 | Vorhaben, Ereignis | activity, event |
 | Gedächtnis der Welt | memory |
-| Eule fragt, Eule behauptet | anybody present asks, by share of talk |
+| Eule fragt, Eule behauptet | Piko asks, the guest claims (by role) |

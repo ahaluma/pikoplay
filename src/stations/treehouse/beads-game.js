@@ -5,18 +5,15 @@
 // more stars gets a star on the chalkboard, and with as many, both do.
 //
 // Every answer plays out: whatever the child says, Piko puts the beads back onto the string, one after the other,
-// and they are counted. After an answer that does not fit, Piko says "Let's check." and the
+// and they are counted. After every answer Piko takes it up without a verdict, and the
 // child counts along by hand.
 //
 // ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { numberCards } from '../story.js';
+import { takeUp } from '../../play/visit.js';
 import { L, piko, TURN_MS, fetchBox, putBack, star } from './games.js';
 import { BOX, STRING, BEAD, BAG, STAR, PICTURES as P, SIZE } from './scene.js';
 
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const beadId = (j) => `bead-${j}`;
 
 // How long the string is: four or five beads on the way to five, ten on the way to ten (Eulentour ketteLaenge).
@@ -91,7 +88,8 @@ export async function askHidden(ctx) {
   if (typeof v !== 'number') return null;
   ctx.stage.point?.('bag-piko');
   await ctx.say('player', L().hiddenSay(v));
-  if (v !== g.hidden) await piko(ctx, talkLines().letsCheck);
+  // Piko takes the answer up the same way whatever it was; the bag is opened and shows it.
+  await piko(ctx, takeUp(ctx, v));
   return v;
 }
 

@@ -20,6 +20,7 @@ import { GAMES } from '../src/stations/treehouse/games.js';
 import { treehouseBackdrop, TREEHOUSE_PICTURES, trayAt } from '../src/stage/backdrops/treehouse.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { startsCheck } from './helpers/reaction.mjs';
 
 const activity = model.activity['play-treehouse'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
@@ -165,7 +166,7 @@ test('hiding beads: a short string, Piko hides a few and guesses right about eve
     assert.ok(on, `seed ${seed}: Piko says how many beads are on the string`);
     // Piko hides one or two of five (one to four of ten), and they come back out of the bag.
     for (const t of lines.filter((x) => /beads? (was|were) in the bag/.test(x))) assert.match(t, target === 5 ? /^(One|Two) bead/ : /^(One|Two|Three|Four) bead/, `seed ${seed}`);
-    if (lines.includes("Let's check.")) checked += 1;
+    if (lines.some(startsCheck)) checked += 1;
     const b = r.plan.boards.beads;
     assert.equal(b.piko + b.me, r.after.game.winner === 'both' ? 2 : 1, `seed ${seed}: the star on the chalkboard`);
     if (lines.some((t) => t === 'The star is for you.')) stars += 1;

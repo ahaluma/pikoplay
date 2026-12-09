@@ -1,14 +1,21 @@
 // What the friends say in every station (docs/languages.md). Same keys in every language.
 export default {
-  // The player's character answers somebody else's answer (docs/concept.md, "What the player's character says").
-  letsCheck: "Let's check.",
-  // After an answer that did not fit, the child counts by hand and the friend counts along.
-  countAlong: "You count them, and I'll count with you.",
-  // A friend agrees with the child's answer (docs/concept.md, "Every answer counts"): one of these, never the
-  // same twice in a row, and never the words the player's character just said.
-  agree: ['I think so too.', "That's right.", 'I see it that way too.', "That's what I think too.", 'Yes, I agree.'],
-  // Somebody asks about what they just said themselves (only when nobody else is there to ask).
-  isThatRight: 'Is that right?',
+  // After the child's answer, Piko takes it up and goes on with it, without a verdict: the same lines after an
+  // answer that fits and after one that does not (docs/concept.md, "Every answer counts"). number: the child
+  // said a number ({n}, the number word); other: a tap, a side, a yes; doubt: the child said no to a claim.
+  takeUp: {
+    number: ['Good, then {n}.', 'Okay, {n}.', 'All right, {n}.'],
+    other: ["Okay, let's see.", "All right, let's see.", "Let's see."],
+    doubt: ["Then let's look together.", "Then let's see together."],
+  },
+  // When the world shows that something does not fit, Piko invites the child to look again together.
+  lookTogether: ["Let's look together.", 'Shall we look together?'],
+  // Whenever the child counts after an answer, the child taps and Piko counts along. countTogether comes first,
+  // unless Piko has just said to look together.
+  countTogether: 'Shall we count together?',
+  countAlong: "You count, and I'll count along.",
+  // The guest asks the child for help with what the guest just claimed.
+  askHelp: ['Is that right?', 'What do you think?', 'Am I right?'],
   // Labels for screen readers: the scene and the buttons in the answer bar (never spoken by the friends).
   labels: { scene: 'The scene', yes: 'Yes', no: 'No', next: 'Next' },
   // Every character greets and says goodbye in its own words (Eulentour js/skript/saetze.en.js: gruss.*,

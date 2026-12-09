@@ -9,8 +9,7 @@
 // climbs up and finds a step that is too high ("This one is smaller. It goes further forward."); as many blocks
 // as the child says are put on the top step until somebody counts it against the step before and takes some off
 // or fetches more; the friends count the steps to the top (docs/concept.md, "Every answer counts").
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
+import { byHandVoice } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { goOut, asks } from './go-out.js';
 import { LINES } from './stairs-lines.js';
@@ -18,8 +17,6 @@ import PHRASINGS from './stairs-phrasings.js';
 import { OFF, PLAY_STAND as ROOM_STAND, ON_MAT, LIE, SIT, UNDER_PLATFORM, BY_PLATFORM, stairsFor, STAIR_PICTURES as P, STAIR_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 
 const tell = (ctx, key, who = null, vars = {}) => {
   const t = storyText(ctx, LINES, key, vars);
@@ -27,18 +24,6 @@ const tell = (ctx, key, who = null, vars = {}) => {
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
-
-// After an answer by doing (standing the steps up) nobody says the answer aloud, so the script says "Let's
-// check." itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The steps
 
@@ -224,7 +209,7 @@ events['build-stairs.order'] = {
       if (!(result && ctx.agreed)) await tell(ctx, 'looksLikeStairs');
       return;
     }
-    if (byHand) await letsCheck(ctx);
+    if (byHand) await ctx.lookTogether();
     await climbAndMend(ctx, ctx.shower());
   },
 };
@@ -348,7 +333,11 @@ events['build-stairs.climb'] = {
     const v = ctx.v;
     const first = ctx.shower();
     // Counted step by step (by hand when the child's answer did not fit), then up we go.
-    if (!(result && ctx.agreed)) await ctx.count(first, v.row.map(stepId));
+    // Counting ends by saying the total (docs/concept.md, "Counting by hand").
+    if (!(result && ctx.agreed)) {
+      await ctx.count(first, v.row.map(stepId));
+      await ctx.say(ctx.byHand ? byHandVoice(ctx) ?? first : first, L().stepsSay(v.row.length));
+    }
     await tell(ctx, 'upWeGo', first);
     for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
       await ctx.stage.walk(ctx.character(r), v.g.foot, 500);

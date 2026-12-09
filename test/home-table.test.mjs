@@ -16,6 +16,7 @@ import { homeBackdrop } from '../src/stage/backdrops/home.js';
 import { thingPicture } from '../src/stage/things.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'lay-table');
 const activity = model.activity['lay-table'];
@@ -129,7 +130,7 @@ test('a spoon laid on the left stays there until somebody goes round the table',
     if (!asked.includes('S3:do')) continue;
     const text = said(stage);
     const i = text.indexOf('This spoon is on the left.');
-    assert.ok(i > 0 && text.slice(0, i).includes("Let's check."), `seed ${seed}`);
+    assert.ok(i > 0 && text.slice(0, i).some(startsCheck), `seed ${seed}`);
     moved += 1;
   }
   assert.ok(moved > 0);
@@ -146,14 +147,14 @@ test('a wrong number of plates at the door plays out: somebody counts them and f
   assert.ok(counted > 0, 'nobody counted the plates');
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage, player } = await run(seed, { lang, answer: seed % 2 ? WRONG : undefined });
       stage.log.forEach((l, i) => {
         if (!l.text || l.character !== player) return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }
