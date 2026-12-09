@@ -10,7 +10,7 @@
 // a row of lily pads from left to right, each with a number: a number track from 0 to 10 (or 0 to 5, wider apart).
 // The seesaw stands left of the middle; beside the big slide on the right is a measuring stick, and in front of it
 // the sandpit with a heap of sand.
-import { Q, WIDTH, views, sky, flowers } from './grid.js';
+import { Q, WIDTH, focused, sky, flowers } from './grid.js';
 
 const GROUND = 6.3, HORIZON = 1.6;
 const SCALE = 0.62;
@@ -245,7 +245,11 @@ export function paint(L, part = 'slide') {
   return { world, ground: '', front: '' };
 }
 
+// Closer views of a part, as focus in fields (src/stage/backdrops/grid.js): at the seesaw, 'sandpit' shows the
+// sandpit with the friends standing at it, the buckets, the mould and the cakes, and the measuring stick beside it.
+export const FOCUS = { seesaw: { sandpit: [10.4, 3.0, WIDTH, 9] } };
+
 // The backdrop for a visit. part: 'slide', 'van', 'pond' or 'seesaw'.
 export function playgroundBackdrop(part = 'slide') {
-  return { id: 'playground', layout: layout(), paint: (L) => paint(L, part), place, LAYER, views, part };
+  return { id: 'playground', layout: layout(), paint: (L) => paint(L, part), place, LAYER, views: focused(FOCUS[part] ?? {}), part };
 }
