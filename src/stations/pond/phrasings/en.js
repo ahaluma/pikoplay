@@ -3,7 +3,7 @@ export default {
   // Counting and the number card: the shared wording says "each one" and "these"; the pond names the ducks.
   'N4:do': {
     little: ['Count each duck once.', 'Count every duck once.'],
-    middle: ['Count each of the ducks once. I count along.', 'Count all the ducks with me, each one once.'],
+    middle: ["Count each of the ducks once. I'll count with you.", 'Count all the ducks with me, each one once.'],
     big: ["Count the ducks, each one just once. I'll count with you.", "You count the ducks, each one only once. I'll count along with you."],
     school: ["Count each of the ducks exactly once, none twice. I'll count with you.", "Count the ducks one after another, each exactly once. I'll count along with you."],
   },
