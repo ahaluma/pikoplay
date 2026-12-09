@@ -449,11 +449,14 @@ events['meadow.changed'] = {
   async show(ctx) {
     const m = ctx.v.on.length, k = (ctx.next?.animals ?? m + 1) - m;
     await tell(ctx, 'lookAtSignpost');
-    // The signpost stands at the left edge: the friends go over to it, away from the meadow, and come back.
-    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), BY_SIGNPOST[r] ?? BY_SIGNPOST.guest, 700)));
+    // The signpost stands at the left end of the path: the friends go over to it and turn round to look at it,
+    // as the child sees it, with their backs to the meadow; then they come back and face the meadow again.
+    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), BY_SIGNPOST[r] ?? BY_SIGNPOST.guest, 900)));
+    await Promise.all(ctx.roles.map((r) => ctx.stage.turn(ctx.character(r), true)));
     const ids = await waitInSight(ctx, k);
     await comeIn(ctx, ids);
-    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), STAND[r] ?? STAND.guest, 700)));
+    await Promise.all(ctx.roles.map((r) => ctx.stage.turn(ctx.character(r), false)));
+    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), STAND[r] ?? STAND.guest, 900)));
     await tell(ctx, 'moreNow');
     return { m, k, n: m + k, ids, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
   },

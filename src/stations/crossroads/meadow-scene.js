@@ -24,8 +24,8 @@ export const WAITING = (kind, i = 0) => (kind === 'magpies' ? { x: 1020 + i * 48
 export const MARKS = { door: area('door'), tree: area('tree'), meadow: area('meadow'), waiting: area('waiting') };
 // Where the apple or the shiny lid somebody brought lies: on the top rail of the fence, nearest the friends.
 export const ON_FENCE = at('rail:0');
-// Where the friends stand when they go over to the signpost at the left edge.
-export const BY_SIGNPOST = Object.fromEntries(Object.entries(STAND).map(([r, p]) => [r, { x: p.x - 95, y: p.y }]));
+// Where the friends stand when they go over to the signpost at the left end of the path, in front of it.
+export const BY_SIGNPOST = { piko: at('post:piko'), player: at('post:player'), guest: at('post:guest') };
 
 export const PICTURES = {
   animal: (kind, opts) => animalPicture(kind, opts),

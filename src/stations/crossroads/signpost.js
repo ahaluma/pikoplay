@@ -18,7 +18,7 @@ import { linesFor, fillLine } from '../story.js';
 import { LINES } from './signpost-lines.js';
 import { LINES as CROSSROADS } from './lines.js';
 import { characterName } from '../../play/visit.js';
-import { STAND, OFF, MARKS, SIDE } from './scene.js';
+import { STAND, AT_POST, OFF, MARKS, SIDE } from './scene.js';
 import { withGreeting } from '../../play/visit.js';
 
 // How long the signpost waits for a tap, and after how many asks Piko rests (Eulentour WAHL_MS).
@@ -47,17 +47,21 @@ async function scene({ stage, cast, group = 'middle', random = Math.random, from
   // The friend who has said least so far (never the player's character, who only asks).
   const friend = (except = []) => roles.filter((r) => r !== 'player' && !except.includes(r)).sort((a, b) => talked[a] - talked[b])[0];
   const lookAll = async (at) => { for (const r of roles) await stage.look(drawing[r], at); };
-  // Off they go, out of the picture on one side, one after the other.
-  const walkOff = (side, who = roles) => Promise.all(who.map((r, i) => stage.walk(drawing[r], { x: OFF[side].x + (side === 'left' ? -i : i) * 120, y: STAND[r].y })));
+  // Off they go along the path, out of the picture on one side, one after the other.
+  const walkOff = (side, who = roles) => Promise.all(who.map((r, i) => stage.walk(drawing[r], { x: OFF[side].x + (side === 'left' ? -i : i) * 120, y: AT_POST[r].y })));
+  const turnAll = (back) => Promise.all(roles.map((r) => stage.turn(drawing[r], back)));
 
   stage.backdrop();
   for (const [id, m] of Object.entries(MARKS)) await stage.add(id, '', m.at, { size: m.size, layer: 'front' });
+  // Everybody comes to the signpost, from one side or from where they stood in the morning, and turns round to
+  // look up at the signs: we see them from behind, as the child sees the signpost.
   for (const [i, r] of roles.entries()) {
-    const off = from && { x: OFF[from].x + (from === 'left' ? -i : i) * 120, y: STAND[r].y };
+    const off = from && { x: OFF[from].x + (from === 'left' ? -i : i) * 120, y: AT_POST[r].y };
     await stage.addCharacter(drawing[r], off || STAND[r], r, { standing: true });
   }
-  if (from) await Promise.all(roles.map((r) => stage.walk(drawing[r], STAND[r])));
-  return { L, roles, drawing, line, say, friend, lookAll, walkOff };
+  await Promise.all(roles.map((r) => stage.walk(drawing[r], AT_POST[r])));
+  await turnAll(true);
+  return { L, roles, drawing, line, say, friend, lookAll, walkOff, turnAll };
 }
 
 export async function atSignpost({ stage, cast, group = 'middle', random = Math.random, from = null, back = false, signs, turn = 'child', chooser = 'piko', wish = [] }) {
@@ -128,6 +132,8 @@ export async function atSignpost({ stage, cast, group = 'middle', random = Math.
 export async function tiredAtSignpost({ stage, cast, group = 'middle', random = Math.random, from = null }) {
   const sc = await scene({ stage, cast, group, random, from });
   const { L, line, say, lookAll } = sc;
+  // Saying goodbye, they face each other and the child again.
+  await sc.turnAll(false);
   await stage.gesture('piko', 'yawn');
   await lookAll('piko');
   await say('piko', line(L.tired));

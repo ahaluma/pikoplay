@@ -114,6 +114,7 @@ const events = {};
 // (Eulentour a.jedes, a.raeumst, a.welcheKiste, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
 events['tidy-room.toys'] = {
   async show(ctx) {
+    await ctx.stage.view('floor');
     await tell(ctx, 'eachBox');
     // One toy a friend holds up, for the question which box it goes in.
     const toy = ctx.pick(onFloor(ctx));
@@ -174,6 +175,7 @@ events['tidy-room.toys'] = {
 // if we turn it (S6 predict)? (Eulentour a.box, a.welcherKlotz, a.form.*, a.passtNicht, a.drehen, a.jetztPasst)
 events['tidy-room.shapes'] = {
   async show(ctx) {
+    await ctx.stage.view('floor');
     await tell(ctx, 'blocksBox');
     const hole = Math.floor(ctx.random() * 3);
     // For "will it fit if we turn it": a turned block held to a hole, mostly its own.
@@ -239,6 +241,7 @@ events['tidy-room.shapes'] = {
 // a.ballOhne)
 events['tidy-room.ball'] = {
   async show(ctx) {
+    await ctx.stage.view('wide');
     const where = ctx.pick(['under', 'under', 'on', 'next']);
     for (const id of spotIds('ball')) if (!ctx.v.spots.includes(id)) { await ctx.stage.add(id, '', BALL[id.split('-')[2]], { size: SIZE.spot, layer: 'front' }); ctx.v.spots.push(id); }
     await tell(ctx, 'ballLies');
@@ -274,6 +277,7 @@ events['tidy-room.ball'] = {
 // a.teddyOhne)
 events['tidy-room.teddy'] = {
   async show(ctx) {
+    await ctx.stage.view('wide');
     const where = ctx.pick(['between', 'between', 'front']);
     for (const id of spotIds('teddy')) if (!ctx.v.spots.includes(id)) { await ctx.stage.add(id, '', TEDDY[id.split('-')[2]], { size: SIZE.spot, layer: 'front' }); ctx.v.spots.push(id); }
     await tell(ctx, 'teddyLies');
@@ -324,6 +328,7 @@ async function tidyAll(ctx) {
 const SPOT_OF = { curtain: 'behind', chest: 'in', tent: 'behind', bed: 'under' };
 events['tidy-room.hide'] = {
   async show(ctx) {
+    await ctx.stage.view('wide');
     const v = ctx.v;
     await tidyAll(ctx);
     await tell(ctx, 'floorFree');
@@ -426,6 +431,7 @@ export default {
   },
   async end(ctx) {
     const { stage, v } = ctx;
+    await stage.view('wide');
     await tidyAll(ctx);
     if (v.hider && !v.found) {
       if (v.left) ctx.join(v.hider, ctx.character(v.hider));

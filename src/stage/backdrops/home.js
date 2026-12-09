@@ -8,7 +8,7 @@
 // and the oven on the right. In front stands the big kitchen table, seen a little from above, so things lie on
 // it in two rows: at the back the recipe, the egg cartons, the bowl and the cake tin; in front the eggs. The
 // friends stand behind the table, so only their upper half shows above it, as if they stood at it.
-import { Q, WIDTH, views } from './grid.js';
+import { Q, WIDTH, focused } from './grid.js';
 import { paintKidsRoom, HIDEOUTS, ROOM_WALL, ROOM_FLOOR } from './kids-room.js';
 import { paintJumpingRoom, PLATFORM, JUMP_WALL } from './jumping-room.js';
 
@@ -258,7 +258,12 @@ export function paint(L, part = 'kitchen') {
   throw new Error(`No room ${part} at home yet`);
 }
 
+// Closer views of a room, as focus in fields (src/stage/backdrops/grid.js): in the kids' room 'floor' shows the
+// rug with the toys, the boxes, the blocks and the shape box, and the friends standing by them, big enough to
+// move things with a finger. The loft bed and the hiding places need the whole room ('wide').
+export const FOCUS = { bedroom: { floor: [2.4, 1.5, 17.2, 9] } };
+
 // boy: the kids' room is the boy's room (the child's sex in the profile), otherwise the girl's.
 export function homeBackdrop(part = 'kitchen', { boy = false } = {}) {
-  return { id: 'home', layout: { ...layout(part), boy }, paint: (L) => paint(L, part), place, LAYER, views, part };
+  return { id: 'home', layout: { ...layout(part), boy }, paint: (L) => paint(L, part), place, LAYER, views: focused(FOCUS[part] ?? {}), part };
 }

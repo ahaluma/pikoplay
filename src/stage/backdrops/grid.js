@@ -9,13 +9,32 @@ export const WIDTH = 20, HEIGHT = 9, BAR = 1.35;
 // The side of a field in pixels: the largest value at which everything fits in width and height. Pure.
 export const fieldSide = (width, height) => Math.min(width / WIDTH, height / HEIGHT);
 
-// The views of the scene for a screen, each as [x, y, width, height]. 'wide' and 'near' are the same here;
-// a backdrop may add closer ones. bar: the height of the bar in pixels. Pure.
-export function views(width, height) {
-  const k = fieldSide(width, height), w = (width / k) * Q, h = (height / k) * Q;
-  const all = [(WIDTH * Q - w) / 2, HEIGHT * Q - h, w, h];
-  return { near: all, wide: all, side: k, bar: BAR * k };
+// The whole content as a focus: [left, top, right, bottom] in fields.
+export const WHOLE = [0, 0, WIDTH, HEIGHT];
+
+// The part of the scene for a screen of width × height pixels that shows the focus as big as possible, as
+// [x, y, width, height] in scene units. focus: [left, top, right, bottom] in fields, the place of action that
+// must show; the bar lies over its bottom. The rest of the screen is filled around it, inside the content where
+// the screen allows (the whole content for a focus on everything, as before). Pure.
+export function frame(width, height, [left, top, right, bottom] = WHOLE) {
+  const k = Math.min(width / (right - left), height / (bottom - top)), w = (width / k) * Q, h = (height / k) * Q;
+  const across = WIDTH * Q - w, x = ((left + right) / 2) * Q - w / 2;
+  return [across >= 0 ? Math.max(0, Math.min(across, x)) : across / 2, Math.max(bottom * Q - h, Math.min(0, HEIGHT * Q - h)), w, h];
 }
+
+// The views of the scene for a screen, each as [x, y, width, height]. bar: the height of the bar in pixels,
+// always measured on the whole content, so cards and buttons keep their size when a scene comes closer.
+//   focus.wide   the place of action of the scene (default: everything); 'near' is the same
+//   focus.<name> a closer view a script rides to with view(name), such as the sandpit
+// Pure.
+export function views(width, height, focus = {}) {
+  const k = fieldSide(width, height), all = frame(width, height, focus.wide ?? WHOLE);
+  const named = Object.fromEntries(Object.entries(focus).filter(([n]) => n !== 'wide').map(([n, f]) => [n, frame(width, height, f)]));
+  return { ...named, near: all, wide: all, side: k, bar: BAR * k };
+}
+
+// The views function of a backdrop with this focus (see views).
+export const focused = (focus) => (width, height) => views(width, height, focus);
 
 // A place as { x, y, rx, ry } from fields.
 export const cell = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, ry: ry * Q });

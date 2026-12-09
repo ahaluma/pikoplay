@@ -108,6 +108,8 @@ async function toSandpit(ctx) {
     await ctx.stage.walk(partner(ctx).c, OFF.right, 1500);
   }
   await Promise.all(ctx.roles.map((r, j) => ctx.stage.walk(ctx.character(r), SAND[j], 1500 + j * 200)));
+  // The camera comes close to the sandpit, so buckets, mould and cakes are big enough to move with a finger.
+  await ctx.stage.view('sandpit');
   await tell(ctx, 'bake');
   const getter = ctx.brings('buckets');
   if (getter === 'player') await talk(ctx, 'getBucketsMine');
@@ -466,6 +468,7 @@ export default {
     }
     // Sand in the shoes; the cakes stay (Eulentour w.weiter.*).
     await talk(ctx, v.cakes ? 'moveOnCakes' : v.inSand ? 'moveOnSand' : 'moveOn');
+    if (v.inSand) await stage.view('wide');
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
   },
   events,

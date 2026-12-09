@@ -1,30 +1,36 @@
 // The meadow by the crossroads (docs/station-plans.md, the meadow), on the shared grid. This file does not
 // touch the DOM.
 //
-// The friends stand on the path in front, a little past the signpost on the left. Behind them a wooden fence
-// with a gate runs along the meadow. On the meadow the animals graze; at the back on the left a tree with a
-// bush beside it, on the right a small red shed with a door. Sheep and cows come out of the shed and go back
-// in; magpies come from the sky, sit in the tree or on the fence, and fly away.
+// The friends stand on the path at the back, a little past the signpost on the left, and look over the fence
+// at the meadow in front of them, towards the child: so they face what they talk about, and the meadow lies
+// close, big enough to count and to move animals on. On the meadow the animals graze; in front on the left a
+// small red shed with a door, on the right a tree with a bush beside it. Sheep and cows come out of the shed and
+// go back in; magpies come from the sky, sit in the tree or on the fence, and fly away.
 import { Q, WIDTH, views, sky } from './grid.js';
 
-const GROUND = 7.9, HORIZON = 1.6;
+const GROUND = 3.35, HORIZON = 1.3;
 const SCALE = 0.7;
 // Where the friends stand on the path.
-const STAND = { piko: 2.0, player: 3.9, guest: 5.8 };
-// The fence: the top rail, and the gate.
-export const FENCE = { y: 6.75, gate: 8.6 };
-// The shed (its walls, roof and door) and the tree with its crown and the bush.
-export const SHED = { left: 15.6, right: 19.2, top: 3.0, roof: 1.9, ground: 5.25, door: 16.7 };
-export const TREE = { x: 7.4, crown: 2.3, r: 1.45, ground: 5.4 };
-const BUSH = { x: 11.1, y: 4.25 };
+const STAND = { piko: 3.6, player: 5.4, guest: 7.2 };
+// The path at the back: its back and front edge.
+const PATH = { back: 2.75, front: 3.75 };
+// The fence in front of the path: the top rail, and the gate.
+export const FENCE = { y: 4.15, gate: 12.0 };
+// The shed (its walls, roof and door) and the tree with its crown and the bush, in front on the meadow.
+export const SHED = { left: 0.5, right: 4.1, top: 4.65, roof: 3.55, ground: 6.9, door: 3.15 };
+export const TREE = { x: 18.0, crown: 4.0, r: 1.45, ground: 6.9 };
+const BUSH = { x: 16.2, y: 5.15 };
+// The signpost at the left end of the path, and where the friends stand in front of it, looking up at it.
+const POST = { x: 1.2, top: 0.3, foot: 2.95 };
+const AT_POST = { piko: 0.9, player: 1.95, guest: 3.0 };
 // The places on the meadow where animals stand, spread out with room between them, front to back.
 const SPOTS = [
-  [10.2, 5.9], [12.6, 5.95], [14.9, 5.85], [9.6, 4.95], [11.9, 5.05], [14.2, 4.95],
-  [10.6, 4.05], [13.0, 4.1], [15.0, 4.15],
+  [6.6, 6.5], [9.9, 6.5], [13.2, 6.5], [8.2, 5.9], [11.5, 5.9], [14.8, 5.9],
+  [6.8, 5.3], [10.1, 5.3], [13.4, 5.3],
 ];
-// Places on the top rail of the fence for magpies, and branches in the tree.
-const RAIL = [9.6, 11.0, 12.4, 13.8, 15.2, 16.6, 18.0, 19.2];
-const BRANCHES = [[6.6, 2.0], [7.6, 1.5], [8.4, 2.2], [7.0, 2.8], [8.1, 2.9], [7.5, 2.3]];
+// Places on the top rail of the fence for magpies (the first nearest the friends), and branches in the tree.
+const RAIL = [8.4, 9.8, 11.2, 13.0, 14.4, 15.8, 17.2, 18.6];
+const BRANCHES = [[-0.8, -0.3], [0.2, -0.8], [1.0, -0.1], [-0.4, 0.5], [0.7, 0.6], [0.1, 0.0]].map(([dx, dy]) => [TREE.x + dx, TREE.crown + dy]);
 
 export const SPOT_COUNT = SPOTS.length;
 export const RAIL_COUNT = RAIL.length;
@@ -40,25 +46,27 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 
 // A place at the meadow as { x, y, rx, ry }, or null.
 //   'stand:piko'             where a friend stands on the path        'spot:0' to 'spot:8'   on the meadow
+//   'post:piko'              where a friend stands at the signpost
 //   'rail:0' to 'rail:7'     on the fence (magpies)                   'branch:0' to 'branch:5'   in the tree
 //   'door'                   the shed's door                         'behind:shed', 'behind:tree'   hidden
-//                            (round the shed's far side, out of the picture; in the crown of the tree)
+//                            (round the shed's far side, out of the picture on the left; in the crown of the tree)
 //   'tree'                   the crown of the tree                    'meadow'   the whole meadow
 //   'sky:left', 'sky:right'  where magpies come from and fly to       'left', 'right'   outside the picture
 //   'waiting'                the sky where magpies hover before they land
-export const PLACES = ['stand', 'spot', 'rail', 'branch', 'door', 'behind', 'tree', 'meadow', 'sky', 'waiting', 'left', 'right'];
+export const PLACES = ['stand', 'post', 'spot', 'rail', 'branch', 'door', 'behind', 'tree', 'meadow', 'sky', 'waiting', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
   const index = (n) => Number.isInteger(i) && i >= 0 && i < n && String(i) === b;
   if (a === 'stand') return STAND[b] === undefined ? null : field(STAND[b], GROUND, 0.6, 0.4);
+  if (a === 'post') return AT_POST[b] === undefined ? null : field(AT_POST[b], PATH.front - 0.1, 0.6, 0.4);
   if (a === 'spot') return index(SPOTS.length) ? field(SPOTS[i][0], SPOTS[i][1], 0.6, 0.4) : null;
   if (a === 'rail') return index(RAIL.length) ? field(RAIL[i], FENCE.y - 0.12, 0.3, 0.25) : null;
   if (a === 'branch') return index(BRANCHES.length) ? field(BRANCHES[i][0], BRANCHES[i][1], 0.3, 0.25) : null;
   if (a === 'door' && b === undefined) return field(SHED.door, SHED.ground - 0.35, 0.55, 0.6);
-  if (a === 'behind') return b === 'shed' ? field(WIDTH + 1.2, SHED.ground - 0.3, 0.5, 0.4) : b === 'tree' ? field(TREE.x, TREE.crown, 0.6, 0.5) : null;
+  if (a === 'behind') return b === 'shed' ? field(-1.2, SHED.ground - 0.3, 0.5, 0.4) : b === 'tree' ? field(TREE.x, TREE.crown, 0.6, 0.5) : null;
   if (a === 'tree' && b === undefined) return field(TREE.x, TREE.crown, TREE.r, TREE.r * 0.9);
-  if (a === 'meadow' && b === undefined) return field(12.4, 5.0, 3.6, 1.3);
+  if (a === 'meadow' && b === undefined) return field(10.7, 5.9, 4.9, 0.95);
   if (a === 'waiting' && b === undefined) return field(18.2, 1.0, 1.6, 0.8);
   if (a === 'sky') return b === 'left' ? field(-1.5, 0.6) : b === 'right' ? field(21.5, 0.4) : null;
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: GROUND * Q, rx: 40, ry: 20 };
@@ -68,9 +76,9 @@ export function place(name, L) {
 
 export const LAYER = {};
 
-// A small signpost at the left edge: the crossroads is right here.
+// A small signpost at the left end of the path: the crossroads is right here.
 const signpost = () => {
-  const x = 0.55 * Q, top = 4.2 * Q, foot = 7.25 * Q;
+  const x = POST.x * Q, top = POST.top * Q, foot = POST.foot * Q;
   return `<ellipse cx="${x}" cy="${foot}" rx="26" ry="7" fill="#0002"/><rect x="${x - 8}" y="${top}" width="16" height="${foot - top}" rx="6" fill="#8a6248"/>
   <path d="M${x - 60} ${top + 14} H${x + 40} L${x + 58} ${top + 34} L${x + 40} ${top + 54} H${x - 60}Z" fill="#c9955c" stroke="#8a6248" stroke-width="4" stroke-linejoin="round"/>
   <path d="M${x + 60} ${top + 74} H${x - 40} L${x - 58} ${top + 94} L${x - 40} ${top + 114} H${x + 60}Z" fill="#c9955c" stroke="#8a6248" stroke-width="4" stroke-linejoin="round"/>`;
@@ -107,22 +115,22 @@ const fence = () => {
   return `${rail(0)}${rail(28)}${posts.map((x) => `<rect x="${x * Q - 7}" y="${y - 18}" width="14" height="66" rx="5" fill="#8a6248"/>`).join('')}${gate}`;
 };
 
-// Tufts of grass and a few flowers on the meadow.
+// Tufts of grass on the meadow and behind the path.
 const grass = () => {
   let out = '';
-  for (const [x, y] of [[9.0, 6.3], [11.4, 6.4], [13.6, 6.35], [16.2, 6.2], [18.4, 6.0], [9.4, 3.6], [12.0, 3.5], [14.2, 3.4], [17.6, 5.8], [3.0, 5.6], [5.2, 4.6], [1.6, 3.4]]) {
+  for (const [x, y] of [[5.4, 5.3], [8.0, 7.1], [11.6, 7.2], [15.2, 7.0], [9.0, 5.0], [12.4, 5.2], [16.6, 6.6], [14.6, 4.95], [3.0, 2.3], [9.4, 2.2], [13.8, 2.4], [17.6, 2.1]]) {
     out += `<path d="M${x * Q} ${y * Q} l-6 -16 M${x * Q} ${y * Q} l0 -20 M${x * Q} ${y * Q} l6 -16" stroke="#4f8f3a" stroke-width="3" stroke-linecap="round"/>`;
   }
   return out;
 };
 
-// The meadow, the path in front, the tree and the shed at the back, the fence; the signpost on the left.
+// The path at the back with the signpost, the fence, and the meadow in front with the shed and the tree.
 export function paint(L) {
-  const g = GROUND * Q;
-  const world = `${sky(L.horizon)}${grass()}${tree()}${shed()}
-  <path d="M-6000 ${g - 0.55 * Q} H6000 V${g + 0.7 * Q} H-6000Z" fill="#ead9b8"/>
-  <path d="M-6000 ${g - 0.55 * Q} H6000 M-6000 ${g + 0.7 * Q} H6000" stroke="#d9c49c" stroke-width="4"/>
-  ${fence()}${signpost()}`;
+  const back = PATH.back * Q, front = PATH.front * Q;
+  const world = `${sky(L.horizon)}${grass()}
+  <path d="M-6000 ${back} H6000 V${front} H-6000Z" fill="#ead9b8"/>
+  <path d="M-6000 ${back} H6000 M-6000 ${front} H6000" stroke="#d9c49c" stroke-width="4"/>
+  ${signpost()}${fence()}${shed()}${tree()}`;
   return { world, ground: '', front: '' };
 }
 

@@ -5,7 +5,7 @@
 import { svg, place, positionOf, hop } from './tools.js';
 
 export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'gesture', 'look', 'think',
-  'addCharacter', 'walk', 'put', 'turn', 'wear', 'takeOut', 'putIn', 'say', 'wait', 'now', 'answer'];
+  'addCharacter', 'walk', 'put', 'turn', 'wear', 'takeOut', 'putIn', 'say', 'wait', 'now', 'answer', 'view'];
 
 // The script's layers on the stage's layers: on the ground, on the water (behind the reeds and under the
 // characters), and in front of everything.
@@ -33,6 +33,12 @@ export class ScriptStage {
     this.stage.showStation(this.scenery);
     this.things.clear();
     this.role = {};
+  }
+
+  // The camera rides to a view of the backdrop: 'wide' (the place of action of the whole scene) or a closer one
+  // the backdrop names, such as the sandpit (focus in src/stage/backdrops/grid.js).
+  view(name) {
+    return this.stage.view(name);
   }
 
   // Adds a thing. picture: SVG text, origin in its middle. size: [half width, half height] for tapping.

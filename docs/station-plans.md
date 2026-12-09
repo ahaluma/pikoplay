@@ -932,7 +932,8 @@ choices, and each has at least two wordings per age group.
 ### 1. Back at the signpost, and who chooses
 
 **Story.** After every visit, everybody walks in from the side of the place they come from and stands in front of
-the signpost. The round arrow between visits goes away. After the first return of the day, somebody says "There is
+the signpost, turned round: we see them from behind, looking up at the signs as the child sees them (9 December
+2026). For the goodbye when they are tired they turn back to face each other and the child. The round arrow between visits goes away. After the first return of the day, somebody says "There is
 the signpost again." ("Da ist wieder der Wegweiser.", from Eulentour zurueck.1). After that, nobody says it again.
 
 **Taking turns.** The child chooses first, right after the morning at the crossroads. Then a friend chooses, then
@@ -1363,8 +1364,10 @@ always one more or one fewer, later several more or several fewer.
 
 **Where it fits.** A second activity of the crossroads, "On the meadow", next to "Who comes along?". The day
 begins at the crossroads as now; the controller chooses one of the two each morning, as the pond chooses between
-feeding the ducks and the ditch. The meadow lies behind the fence on the right of the path, next to the signpost,
-with a small shed and gate on one side and a tree with a bush on the other. At most 3 questions per visit, at most
+feeding the ducks and the ditch. The friends stand on the path at the back, next to the signpost, and look over the fence at
+the meadow in front of them, towards the child (9 December 2026: before, they stood in front with their backs to
+the meadow). The meadow has a small shed on one side, a gate in the fence, and a tree with a bush on the other side.
+When they go over to the signpost, they turn round to look at it, with their backs to the meadow. At most 3 questions per visit, at most
 five scenes.
 
 **Which animals.** One kind per visit, chosen at random: sheep, cows or magpies. Sheep and cows walk (through the

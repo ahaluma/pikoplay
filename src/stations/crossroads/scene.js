@@ -13,6 +13,8 @@ const L = layout();
 // whoever passes by. These are the seats of the backdrop.
 export const STAND = Object.fromEntries(Object.entries(L.seats).map(([role, p]) => [role, fromStage(p)]));
 export const ROW = Object.keys(STAND).sort((a, b) => STAND[a].x - STAND[b].x);
+// Where everybody stands in front of the signpost, looking up at it, when the next place is chosen.
+export const AT_POST = Object.fromEntries(['piko', 'player', 'guest'].map((role) => [role, fromStage(place(`post:${role}`, L))]));
 export const BENCH = fromStage({ x: L.bench.x, y: L.bench.y - 0.15 * Q });
 export const OFF = { left: fromStage({ x: L.offLeft, y: L.ground }), right: fromStage({ x: L.offRight, y: L.ground }) };
 

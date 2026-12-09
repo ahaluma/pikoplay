@@ -18,6 +18,10 @@ const BENCH = { x: 8.6, y: 5.55 };
 const SCALE = 0.78;
 // Where the friends stand on the path, in fields, from left to right.
 const ROW = { piko: 3.3, player: 5.9, guest: 8.6, visitor: 11.2 };
+// Where the friends stand when they choose the next place: in front of the signpost, on the front edge of the
+// path, so they look up at the signs with their backs to the child, as the child sees them.
+export const AT_POST = { piko: 13.0, player: 15.6, guest: 18.2 };
+const POST_Y = PATH + 0.95;
 
 // The layout. seats: one per role of the cast (src/core/cast.js), and one for whoever passes by.
 export function layout() {
@@ -33,11 +37,13 @@ export function layout() {
 // A place at the crossroads as { x, y, rx, ry }, or null.
 //   'sign:pond'   a sign on the signpost     'way:left', 'way:right'   the two ends of the path
 //   'bench'       where the guest waits      'left', 'right'           outside the picture
-export const PLACES = ['sign', 'way', 'bench', 'left', 'right'];
+//   'post:piko'   where a friend stands in front of the signpost
+export const PLACES = ['sign', 'way', 'bench', 'post', 'left', 'right'];
 export function place(name, L) {
   const [a, which] = String(name).split(':');
   if (a === 'sign') { const s = SIGNS[which]; return s ? { x: s.x * Q, y: s.y * Q, rx: (SIGN.w / 2) * Q, ry: (SIGN.h / 2) * Q } : null; }
   if (a === 'way' && (which === 'left' || which === 'right')) return { x: (which === 'left' ? 1.05 : WIDTH - 1.05) * Q, y: (PATH - 0.15) * Q, rx: 0.95 * Q, ry: 0.95 * Q };
+  if (a === 'post') return AT_POST[which] === undefined ? null : { x: AT_POST[which] * Q, y: POST_Y * Q, rx: 0.6 * Q, ry: 0.4 * Q };
   if (a === 'bench' && which == null) return { x: BENCH.x * Q, y: BENCH.y * Q, rx: 2.3 * Q, ry: 0.4 * Q };
   if (a === 'left' && which == null) return { x: L.offLeft, y: L.ground, rx: 40, ry: 20 };
   if (a === 'right' && which == null) return { x: L.offRight, y: L.ground, rx: 40, ry: 20 };

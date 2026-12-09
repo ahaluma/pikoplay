@@ -59,6 +59,15 @@ Handling is shown, never said. What the child may tap or move glows: a thing pul
 
 Every input can also return `{ figure: key }` when the child taps a character, and `{ miss: true }` for a tap or a drop beside the goal.
 
+## The camera
+
+Each backdrop has views of the scene (`views` in `src/stage/backdrops/grid.js`). A view is a focus, `[left, top, right, bottom]` in fields: the place of action that must show. The stage shows it as big as the screen allows and fills the rest of the screen around it (`frame`). `wide` is the place of action of the whole scene (by default the whole content, 20 × 9 fields); a backdrop can name closer views, and a script rides there with `view(name)` (`STAGE_API`), in 1.2 seconds, and back with `view('wide')`. The bar keeps its size in every view, so the cards and buttons do not grow or shrink. Closer views so far, where small things are moved or counted:
+
+| Backdrop | View | Shows | Used by |
+| --- | --- | --- | --- |
+| home, kids' room | `floor` | the rug with the toys, the boxes, the blocks, the shape box, and the friends | tidying up, while the toys and the blocks are put away |
+| playground, seesaw | `sandpit` | the sandpit, the buckets, the mould, the cakes, the friends at it, the measuring stick | the seesaw and the sandpit, once everybody is in the sandpit |
+
 ## The preview
 
 `preview.html` shows the pond with Piko, the player's character (Smiley) and a guest. The round button starts it. Everybody comes, the ducks swim over, whoever has spoken least says the next line (`pickSpeaker`), the bread comes from whoever's turn it is (`whoBrings`), and the child can tap the ducks. It has no maths: the game itself, with the pond station and its questions, is `play.html` ([the frame](frame.md)).
@@ -75,7 +84,9 @@ Serve the folder with any static server and open `preview.html`. Switches in the
 
 ## The crossroads
 
-`src/stage/backdrops/crossroads.js` is Eulentour's crossroads: the path across the picture, the bench, and the signpost with four signs (home and the pond to the left, the picnic meadow and the playground to the right). A sign is grey while its place cannot be played yet. Seats: Piko, the player's character, the guest and a visitor stand in a row on the path. Scripts can turn a character round (`turn` in `STAGE_API`), so that it looks the way the child looks and its left is the child's left, and `point` rings a character as well as a thing.
+`src/stage/backdrops/crossroads.js` is Eulentour's crossroads: the path across the picture, the bench, and the signpost with four signs (home and the pond to the left, the picnic meadow and the playground to the right). A sign is grey while its place cannot be played yet. Seats: Piko, the player's character, the guest and a visitor stand in a row on the path. Scripts can turn a character round (`turn` in `STAGE_API`), so that it looks the way the child looks and its left is the child's left, and `point` rings a character as well as a thing. When the next place is chosen, everybody stands in front of the signpost (places `post:piko`, `post:player`, `post:guest`), turned round, looking up at the signs as the child sees them.
+
+The meadow (`src/stage/backdrops/meadow.js`) is the other activity of the crossroads: the friends stand on the path at the back (`stand:*`), the fence runs in front of them, and the meadow with the animals lies in front, towards the child, with the shed on the left and the tree on the right. The signpost stands at the left end of the path; the friends turn round in front of it (`post:*`).
 
 ## The picnic
 

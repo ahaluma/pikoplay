@@ -192,6 +192,20 @@ test('the friend wishes for a place where the child\'s goals can come up, not on
   assert.deepEqual(placesOf('pond', PLACES), ['pond']);
 });
 
+test('at the signpost everybody stands in front of it and turns round to look at it, as the child sees it', async () => {
+  for (const from of [null, 'left', 'right']) {
+    for (const guest of ['bear', null]) {
+      const r = await run({ from, guest });
+      const roles = ['piko', 'fox', ...(guest ? [guest] : [])];
+      const turns = r.stage.log.filter((e) => 'turn' in e);
+      assert.deepEqual(turns.map((e) => e.turn).sort(), [...roles].sort(), `${from} ${guest}`);
+      assert.ok(turns.every((e) => e.back));
+      // They turn before anybody speaks, and stay turned while the place is chosen.
+      assert.ok(r.stage.log.findIndex((e) => e.text) > r.stage.log.findIndex((e) => 'turn' in e));
+    }
+  }
+});
+
 async function tiredRun({ guest = 'bear', lang = 'en', from = 'left', group = 'middle', seed = 1 } = {}) {
   setLanguage(lang);
   try {
@@ -202,6 +216,13 @@ async function tiredRun({ guest = 'bear', lang = 'en', from = 'left', group = 'm
     setLanguage('en');
   }
 }
+
+test('getting tired, they first look at the signpost, then turn round to face each other for the goodbye', async () => {
+  const r = await tiredRun();
+  const turns = r.stage.log.filter((e) => 'turn' in e);
+  assert.deepEqual(turns.map((e) => e.back), [true, true, true, false, false, false]);
+  assert.ok(r.stage.log.findIndex((e) => e.text) > r.stage.log.findLastIndex((e) => 'turn' in e));
+});
 
 test('getting tired: Piko yawns and says so, everybody says goodbye, the guest goes right, the others home', async () => {
   const r = await tiredRun({ lang: 'de' });
