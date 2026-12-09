@@ -81,7 +81,7 @@ export default {
     little: ['{k} more landed. {who} says {n}. Is that right?', '{k} more came. {who} says {n} now. Is that right?'],
     middle: ['{k} more just landed. {who} says there are {n} ducks now. Is that right?', 'With {k} more, {who} says there are {n}. Is that right?'],
     big: ['There were {m}, and {k} more landed. {who} says: now there are {n}. Is that right?', 'With {k} more here, {who} says there are {n} ducks. Is that right?'],
-    school: ['There were {m} ducks, then {k} more landed. {who} says there are {n} now. Is that right?', 'With the {k} more that just landed, {who} counts {n}. Is that right?'],
+    school: ['There were {m} ducks, then {k} more landed. {who} says there are {n} now. Is that right?', 'With the {k} more that just landed, {who} says there are {n}. Is that right?'],
   },
   'N17:apply': {
     little: ['{k} flew away. How many are left?', '{n} ducks, {k} flew off. How many are left?', 'Bye, ducks! How many are left?'],
@@ -93,7 +93,7 @@ export default {
     little: ['{k} flew away. {who} says {m} are left. Is that right?', '{who} says {m} are left now. Is that right?'],
     middle: ['{k} flew off. {who} says {m} ducks are left. Is that right?', '{who} looks and says: {m} are left. Is that right?'],
     big: ['There were {n}, and {k} flew away. {who} says {m} are left. Is that right?', '{who} is sure {m} ducks are left now. Is that right?'],
-    school: ['{k} of the {n} ducks flew off. {who} says {m} are left. Is that right?', '{who} counts what is left and says {m}. Is that right?'],
+    school: ['{k} of the {n} ducks flew off. {who} says {m} are left. Is that right?', '{who} looks at the pond and says {m} are left. Is that right?'],
   },
   // One duck lands or flies away (one more, one fewer); two or more are N16 and N17 above.
   'N9-more:recognize': {

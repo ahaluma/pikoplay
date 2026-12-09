@@ -29,7 +29,7 @@ export default {
   goThere: ['Da wollen wir hin.', 'Drüben riechen wir daran.'],
 
   // ---------- Zwei Bretter (Eulentour ordnen.sehen, ordnen.gut)
-  stickHere: ['Hier liegt ein Stock. Daran schieben wir die Bretter.', 'Mit dem Stock können wir vergleichen.'],
+  stickHere: ['Hier liegt ein Stock. Da kommen die Bretter dran.', 'Mit dem Stock können wir vergleichen.'],
   sticksOut: 'Das Ende steht vor. So sieht man es nicht.',
   nowSee: ['Jetzt sieht man es gut.', 'Jetzt sieht man, welches länger ist.'],
   boardSay: ['Das obere.', 'Das untere.'],
@@ -45,8 +45,8 @@ export default {
   nowRow: ['Jetzt passt die Reihe.', 'Jetzt sieht man es gut.'],
 
   // ---------- Über den Graben (Eulentour brett.*)
-  claimShort: ['Das kurze reicht bestimmt.', 'Das hier reicht bestimmt.'],
-  claimLong: ['Das lange reicht hinüber.', 'Das hier reicht bestimmt.'],
+  claimShort: ['Das reicht bestimmt.', 'Das hier reicht bestimmt.'],
+  claimLong: ['Das lange hier reicht hinüber.', 'Das hier reicht bestimmt.'],
   reachSay: (yes) => (yes ? 'Ja, das reicht.' : 'Nein, das ist zu kurz.'),
   letsTry: ['Das probieren wir aus.', 'Wir probieren es.'],
   splash: 'Platsch!',
@@ -65,6 +65,7 @@ export default {
   were: (n) => `${gross(ZAHL[n])} Schritte waren es.`,
   skipped: 'Eine wurde übersprungen.',
   dry: ['Die Spuren trocknen schon.', 'Schau, die Spuren trocknen.'],
+  mySteps: (n) => `Ich habe ${ZAHL[n]} Schritte gebraucht.`,
   smallSteps: (n) => `Ich habe ${ZAHL[n]} Schritte gebraucht. Meine Schritte sind kleiner.`,
   bigSteps: (n) => `Ich habe nur ${ZAHL[n]} Schritte gebraucht. Meine Schritte sind größer.`,
   nowYou: ['Jetzt du.', 'Du bist dran. Komm herüber.'],

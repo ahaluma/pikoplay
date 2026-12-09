@@ -30,7 +30,7 @@ export default {
   goThere: ['That is where we want to go.', 'We will smell them over there.'],
 
   // ---------- Two boards (Eulentour ordnen.sehen, ordnen.gut)
-  stickHere: ['Here is a stick. We push the boards to it.', 'With this stick we can compare them.'],
+  stickHere: ['Here is a stick. The boards go up to it.', 'With this stick we can compare them.'],
   sticksOut: 'This end sticks out. Like this you cannot see it.',
   nowSee: ['Now you can see it well.', 'Now we can see which one is longer.'],
   boardSay: ['The top one.', 'The bottom one.'],
@@ -46,8 +46,8 @@ export default {
   nowRow: ['Now the row is right.', 'Now you can see it well.'],
 
   // ---------- Across the ditch (Eulentour brett.*)
-  claimShort: ['The short one will surely reach.', 'This one will reach, I am sure.'],
-  claimLong: ['The long one will reach across.', 'This one will reach, I am sure.'],
+  claimShort: ['This one will surely reach.', 'This one will reach, I am sure.'],
+  claimLong: ['This long one will reach across.', 'This one will reach, I am sure.'],
   reachSay: (yes) => (yes ? 'Yes, it reaches.' : 'No, it is too short.'),
   letsTry: ['Let us try it.', 'We will try it.'],
   splash: 'Splash!',
@@ -66,6 +66,7 @@ export default {
   were: (n) => `${cap(NUMBER[n])} steps.`,
   skipped: 'One was skipped.',
   dry: ['The footprints are drying already.', 'Look, the footprints are drying.'],
+  mySteps: (n) => `I needed ${NUMBER[n]} steps.`,
   smallSteps: (n) => `I needed ${NUMBER[n]} steps. My steps are smaller.`,
   bigSteps: (n) => `I needed only ${NUMBER[n]} steps. My steps are bigger.`,
   nowYou: ['Now you.', 'Your turn. Come across.'],
