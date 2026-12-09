@@ -4,9 +4,9 @@
 // Spielers sagt nur, was das Kind antwortet.
 export default {
   words: { things: 'Kugeln', singular: { Kugeln: 'Kugel' } },
-  things: { balls: 'Kugeln' },
+  things: { balls: 'Kugeln', pairs: 'Paare' },
   // ---------- Ein Spiel (Eulentour heute.*)
-  today: { balls: 'Heute nehmen wir die Kugeln.' },
+  today: { balls: 'Heute nehmen wir die Kugeln.', cards: 'Heute nehmen wir die Karten.', beads: 'Heute nehmen wir die Perlen.' },
   // ---------- Der Kugelautomat (Eulentour ku.*)
   rules: {
     little: ['Blau für dich. Rot für mich.'],
@@ -73,4 +73,45 @@ export default {
     big: ['Alles ist wieder an seinem Platz. So mag ich mein Baumhaus.'],
     school: ['Alles ist wieder an seinem Platz. Das Baumhaus sieht aus, als wäre nichts gewesen.'],
   },
+  // ---------- Welches Spiel (Eulentour w.*)
+  which: ['Welches Spiel spielen wir?'],
+  take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.' },
+  then: ['Dann spielen wir das.'],
+  starBoth: ['Wir bekommen beide einen Stern.', 'Für jeden von uns kommt ein Stern an die Tafel.'],
+  // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
+  cardsRule: {
+    little: ['Wir suchen zwei gleiche Karten.'],
+    middle: ['Wir suchen zwei gleiche Karten.'],
+    big: ['Wir suchen zwei gleiche Karten. Wer sich merkt, wo sie liegen, findet mehr.'],
+    school: ['Wir suchen zwei gleiche Karten. Wer sich die Plätze merkt, findet mehr Paare.'],
+  },
+  youStart: ['Fang du an.', 'Du fängst an.'],
+  pairYou: ['Zwei gleiche. Das Paar gehört dir.'],
+  pairMe: ['Zwei gleiche. Das Paar gehört mir.'],
+  different: {
+    little: ['Die sind verschieden.'],
+    middle: ['Die sind verschieden.'],
+    big: ['Die sind verschieden. Ich merke mir, wo sie liegen.'],
+    school: ['Die sind verschieden. Ich merke mir beide Plätze für später.'],
+  },
+  myCards: ['Jetzt bin ich dran.', 'Ich decke zwei Karten auf.'],
+  yourCards: ['Jetzt bist du dran.', 'Du bist wieder dran.'],
+  score: (me, piko) => `Du hast ${pairs(me)}. Ich habe ${pairs(piko)}.`,
+  cardsWon: {
+    me: { little: ['Du hast mehr Paare.'], middle: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt.'], big: ['Du hast mehr Paare gefunden. Dein Gedächtnis ist stark.', 'Du hast dir mehr Karten gemerkt als ich.'], school: ['Du hast mehr Paare gefunden. Dein Gedächtnis arbeitet wie ein Fotoapparat.', 'Du hast dir mehr Karten gemerkt als ich.'] },
+    piko: { little: ['Ich habe mehr Paare.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gefunden.'], big: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Beim Memory kann sich das schnell drehen.'] },
+    both: ['Wir haben gleich viele Paare.'],
+  },
+  rows: {
+    little: ['Oben liegen meine Paare. Unten liegen deine.'],
+    middle: ['Oben liegen meine Paare. Unten liegen deine.'],
+    big: ['Oben liegen meine Paare, unten deine. So kann man gut vergleichen.'],
+    school: ['Oben liegen meine Paare, unten deine. Nebeneinander sieht man sofort, welche Reihe länger ist.'],
+  },
+  // Was Piko über die Reihen sagt (aus ihrer Sicht), und was die Figur des Spielers sagt (aus der Sicht des Kindes).
+  longer: { me: 'Deine Reihe ist länger.', piko: 'Meine Reihe ist länger.' },
+  longerSay: { me: 'Meine Reihe ist länger.', piko: 'Deine Reihe ist länger.' },
+  morePairs: (n) => (n === 1 ? 'Ein Paar mehr.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][n] ?? n} Paare mehr.`),
 };
+
+const pairs = (n) => (n === 0 ? 'noch kein Paar' : n === 1 ? 'ein Paar' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] ?? n} Paare`);

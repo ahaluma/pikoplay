@@ -1,7 +1,9 @@
 // Playing in the treehouse (content/model/activities.js): Piko's treehouse, from Eulentour B2 (docs/station-plans.md,
-// the treehouse). Piko and the player's character climb up the ladder; the boxes stand on the shelf. Today's game
-// is the ball machine (memory and hiding beads come later): during the game, how many balls do you still need?
-// Afterwards the balls go back into the track: put this many in, Piko adds hers, how many are still missing?
+// the treehouse). Piko and the player's character climb up the ladder; the boxes stand on the shelf. Which game
+// shall we play? The child taps a box (open, not scored). The ball machine: during the game, how many balls do you
+// still need? Afterwards the balls go back into the track: put this many in, Piko adds hers, how many are still
+// missing? Memory: afterwards the pairs lie in two rows: who has more pairs, how many more? (Hiding beads comes
+// later.)
 //
 // Nobody judges an answer. Every answer plays out: the game goes on whatever the child says, and Piko shows the
 // empty places in the tray; the balls the child puts into the track stay there until Piko says how many there are
@@ -14,8 +16,10 @@ import { talk as storyTalk, numberCards } from '../story.js';
 import { LINES as HOUSE } from './tidy-lines.js';
 import { LINES } from './game-lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './play-phrasings.js';
-import { L, piko, setUp, play, finish, putAway, addBoards } from './ball-machine.js';
-import { STAND, BELOW, HATCH, SLOT, NEST, TRACK_HIGH, HOLLOW, BOX, IN_TRAY, PICTURES as P, SIZE } from './scene.js';
+import { L, piko, addBoards, chooseGame } from './games.js';
+import * as balls from './ball-machine.js';
+import * as cards from './memory-game.js';
+import { STAND, BELOW, HATCH, SLOT, NEST, TRACK_HIGH, HOLLOW, BOX, IN_TRAY, ROW, PAIR, PICTURES as P, SIZE } from './scene.js';
 
 const TALK = table('talk');
 const talkLines = () => TALK[language()] ?? TALK[SOURCE];
@@ -34,40 +38,64 @@ async function letsCheck(ctx) {
 
 const events = {};
 
-// The ball machine: how many balls do you still need (N15 apply)? The game stops once, when the child's tray has a
-// few balls; afterwards it goes on to the end. (Eulentour heute.0, ku.*, ta.*)
-events['play-treehouse.machine'] = {
+// The game the child chose. The ball machine: how many balls do you still need (N15 apply)? The game stops once,
+// when the child's tray has a few balls; afterwards it goes on to the end. Memory: played to the end, then the
+// pairs lie in two rows: who has more pairs (N8 recognize)? (Eulentour heute.*, ku.*, me.*, ta.*, d.neben, d.wer)
+async function playBalls(ctx, target) {
+  await balls.setUp(ctx, target);
+  ctx.stage.point?.('machine');
+  await piko(ctx, L().rules);
+  await piko(ctx, L().first, { n: target });
+  // Stop when the child has a few balls (two of five, three or four of ten) and still needs some.
+  const at = target === 10 ? 3 + Math.floor(ctx.random() * 2) : 2;
+  const g = ctx.v.game;
+  await balls.play(ctx, () => g.me.length >= at);
+  const need = g.winner ? null : target - g.me.length;
+  return { need, vars: { n: target, m: g.me.length, things: L().things.balls } };
+}
+async function playCards(ctx, target) {
+  await cards.setUp(ctx, target === 10 ? 6 : 3);
+  await cards.play(ctx);
+  await cards.finish(ctx);
+  await cards.rows(ctx);
+  const g = ctx.v.game;
+  for (const side of ['piko', 'me']) await ctx.stage.add(`row-${side}`, '', ROW[side], { size: [180, 30], layer: 'front' });
+  return { more: g.winner === 'both' ? null : g.winner, vars: { things: L().things.pairs, who: ctx.name('piko') } };
+}
+events['play-treehouse.game'] = {
   async show(ctx) {
-    const target = ctx.world?.target ?? 5;
-    await piko(ctx, L().today.balls);
-    await setUp(ctx, target);
-    ctx.stage.point?.('machine');
-    await piko(ctx, L().rules);
-    await piko(ctx, L().first, { n: target });
-    // Stop when the child has a few balls (two of five, three or four of ten) and still needs some.
-    const at = target === 10 ? 3 + Math.floor(ctx.random() * 2) : 2;
-    const g = ctx.v.game;
-    await play(ctx, () => g.me.length >= at);
-    const need = g.winner ? null : target - g.me.length;
-    return { need, vars: { n: target, m: g.me.length, things: L().things.balls } };
+    const target = ctx.world?.target ?? 5, game = ctx.v.choice;
+    return game === 'cards' ? playCards(ctx, target) : playBalls(ctx, target);
   },
   async prepare(ctx) {
     ctx.facts.shift = Math.floor(ctx.random() * 3);
   },
   questions: {
-    'N15:apply': (ctx) => (ctx.facts.need ? {
+    'N15:apply': (ctx) => (ctx.v.choice === 'balls' && ctx.facts.need ? {
       answer: { kind: 'number', options: numberCards(ctx.facts.need, ctx.facts.shift ?? 1, { min: 1, max: ctx.v.game.target }) },
       correct: ctx.facts.need, say: (n) => L().needSay(n), pointAt: () => 'tray-me',
     } : null),
+    'N8-more:recognize': (ctx) => (ctx.v.choice === 'cards' && ctx.facts.more ? {
+      childOnly: true,
+      answer: { kind: 'pick', ids: ['row-piko', 'row-me'] },
+      correct: `row-${ctx.facts.more}`, say: (id) => L().longerSay[id.split('-')[1]], pointAt: (id) => id,
+    } : null),
   },
   async reveal(ctx, result) {
+    if (ctx.v.choice === 'cards') {
+      if (ctx.facts.more && !(result && ctx.agreed)) {
+        ctx.stage.point?.(`row-${ctx.facts.more}`);
+        await ctx.say('piko', L().longer[ctx.facts.more]);
+      }
+      return;
+    }
     const { need } = ctx.facts;
     if (need && !(result && ctx.agreed)) {
       ctx.stage.point?.('tray-me');
       await ctx.say('piko', L().empty(need));
     }
-    await play(ctx);
-    await finish(ctx);
+    await balls.play(ctx);
+    await balls.finish(ctx);
   },
 };
 
@@ -155,6 +183,30 @@ events['play-treehouse.left'] = {
   },
 };
 
+// After memory, when somebody has more: how many more pairs is that (N19 recognize)? Piko shows the pairs past the
+// end of the shorter row. (Eulentour d.wieviele, d.mehr)
+events['play-treehouse.more'] = {
+  async show(ctx) {
+    const g = ctx.v.game, long = g.me.length > g.piko.length ? 'me' : 'piko', short = long === 'me' ? 'piko' : 'me';
+    return { long, diff: g[long].length - g[short].length, extra: g[long].slice(g[short].length), vars: { things: L().things.pairs, who: ctx.name('piko') } };
+  },
+  async prepare(ctx) {
+    ctx.facts.shift = Math.floor(ctx.random() * 3);
+  },
+  questions: {
+    'N19:recognize': (ctx) => (ctx.facts.diff >= 1 ? {
+      childOnly: true,
+      answer: { kind: 'number', options: numberCards(ctx.facts.diff, ctx.facts.shift ?? 1, { min: 1, max: 6 }) },
+      correct: ctx.facts.diff, say: (n) => L().morePairs(n),
+    } : null),
+  },
+  async reveal(ctx, result) {
+    if (result && ctx.agreed) return;
+    for (const id of ctx.facts.extra) ctx.stage.point?.(id);
+    await ctx.say('piko', L().morePairs(ctx.facts.diff));
+  },
+};
+
 // ---------- Arriving and going
 
 export default {
@@ -163,11 +215,17 @@ export default {
   phrasings: PHRASINGS,
   eventPhrasings: EVENT_PHRASINGS,
   unstaged: {},
-  // How many are still missing in the track comes only after the balls went back.
-  leaveOut: (ctx, event) => event === 'play-treehouse.left' && !(ctx.v.game?.track?.length),
+  // After the ball machine the balls go back (and then how many are missing); after memory with a winner, how many
+  // more pairs.
+  leaveOut(ctx, event) {
+    if (event === 'play-treehouse.back') return ctx.v.choice !== 'balls';
+    if (event === 'play-treehouse.left') return ctx.v.choice !== 'balls' || !ctx.v.game?.track?.length;
+    if (event === 'play-treehouse.more') return ctx.v.choice !== 'cards' || ctx.v.game?.winner === 'both';
+    return false;
+  },
   async begin(ctx) {
     const { stage } = ctx;
-    ctx.v = { boxes: [0, 1, 2].map((j) => ({ where: `slot:${j}`, at: SLOT[j] })), game: null };
+    ctx.v = { boxes: [0, 1, 2].map((j) => ({ where: `slot:${j}`, at: SLOT[j] })), game: null, choice: null };
     stage.backdrop();
     for (const j of [0, 1, 2]) await stage.add(`box-${j}`, P.box(j), SLOT[j], { size: SIZE.box, layer: 'front' });
     await addBoards(ctx);
@@ -177,11 +235,14 @@ export default {
       await stage.walk(ctx.character(r), STAND[r], 700);
     }
     await talk(ctx, 'arrive');
+    ctx.v.choice = await chooseGame(ctx);
   },
   async end(ctx) {
     const { stage } = ctx;
-    if (ctx.v.game && !ctx.v.game.winner) { await play(ctx); await finish(ctx); }
-    await putAway(ctx);
+    const game = ctx.v.choice === 'cards' ? cards : balls;
+    if (ctx.v.game && !ctx.v.game.winner) { await game.play(ctx); await game.finish(ctx); }
+    for (const side of ['piko', 'me']) stage.remove(`row-${side}`);
+    await game.putAway(ctx);
     await talk(ctx, 'bye');
     await stage.gesture(ctx.character('player'), 'wave');
     await stage.walk(ctx.character('player'), HATCH, 700);

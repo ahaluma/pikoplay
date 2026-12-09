@@ -25,6 +25,10 @@ export const TRACK = { x: 6.6, y: 6.1, gap: 0.5 };
 export const MACHINE = { x: 6.6, y: 5.0, out: { x: 7.45, y: 5.75 } };
 export const TRAY = { me: { x: 3.9, y: 6.7 }, piko: { x: 9.3, y: 6.7 } };
 const TRACK_HIGH = 5.3;
+// Memory: the cards lie in two rows on the rug; a pair found goes onto its finder's pile (where the trays lie);
+// afterwards the pairs lie in two rows, Piko's above and the child's below.
+export const MEMORY = { x: 6.6, gap: 0.85, rows: [5.55, 6.6] };
+const PAIRS = { x: 3.4, gap: 0.85, y: { piko: 5.55, me: 6.6 } };
 const BOARDS = [11.0, 12.7, 14.4];
 
 export function layout() {
@@ -44,7 +48,8 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'board:0' to 'board:2'         a chalkboard            'left', 'right'   outside the picture
 //   'machine', 'machine:out'       the ball machine, where a ball comes out
 //   'tray:me', 'tray:piko'         the trays of the ball machine          'track:high'   the track where the machine stood
-export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'left', 'right'];
+//   'pile:me', 'pile:piko'         the pairs found at memory              'row:me', 'row:piko'   the rows of pairs afterwards
+export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
@@ -67,6 +72,8 @@ export function place(name, L) {
   if (a === 'machine' && b === undefined) return field(MACHINE.x, MACHINE.y, 0.9, 1.0);
   if (a === 'machine' && b === 'out') return field(MACHINE.out.x, MACHINE.out.y, 0.3, 0.3);
   if (a === 'tray') return TRAY[b] ? field(TRAY[b].x, TRAY[b].y, 1.4, 0.5) : null;
+  if (a === 'pile') return TRAY[b] ? field(TRAY[b].x, TRAY[b].y, 0.5, 0.5) : null;
+  if (a === 'row') return PAIRS.y[b] ? field(PAIRS.x + 2.5 * PAIRS.gap, PAIRS.y[b], 3.0, 0.5) : null;
   if (a === 'board') return index(3) ? field(BOARDS[i], 1.45, 0.7, 0.55) : null;
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: FLOOR * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: FLOOR * Q, rx: 40, ry: 20 };
@@ -123,7 +130,10 @@ const BEAD_COLOURS = ['#c58be0', '#3fb08a', '#ff8fb3'];
 export const KINDS = ['ball', 'card', 'bead'];
 
 const ballPicture = (c = 0) => `<ellipse cy="14" rx="13" ry="3" fill="#3b241633"/><circle r="14" fill="${BALL_COLOURS[c % 3]}"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity=".6"/>`;
-const cardPicture = (d = 1) => `<rect x="-17" y="-23" width="34" height="46" rx="5" fill="#fffdf8" stroke="#8a6248" stroke-width="3"/>${(DOTS[d] ?? []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#3a3a3a"/>`).join('')}`;
+// A card with the dots of a die (1 to 6); 0 is its back, face down.
+const cardPicture = (d = 1) => (d === 0
+  ? '<rect x="-17" y="-23" width="34" height="46" rx="5" fill="#3f8a6a" stroke="#8a6248" stroke-width="3"/><rect x="-11" y="-17" width="22" height="34" rx="3" fill="none" stroke="#9fd8b8" stroke-width="2"/><circle r="5" fill="#9fd8b8"/>'
+  : `<rect x="-17" y="-23" width="34" height="46" rx="5" fill="#fffdf8" stroke="#8a6248" stroke-width="3"/>${(DOTS[d] ?? []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#3a3a3a"/>`).join('')}`);
 const beadPicture = (c = 0) => `<circle r="11" fill="${BEAD_COLOURS[c % 3]}"/><circle r="4" fill="#5a3a22"/><circle cx="-4" cy="-5" r="2.5" fill="#fff" opacity=".6"/>`;
 // A game box: wood with a picture of what goes inside on the front.
 function boxPicture(j) {
@@ -179,3 +189,10 @@ export const TREEHOUSE_SIZE = {
 export const hollowAt = (j, n, high = false) => ({ x: TRACK.x * Q - ((n - 1) * TRACK.gap * Q) / 2 + j * TRACK.gap * Q, y: (high ? TRACK_HIGH : TRACK.y) * Q });
 // Where hollow j of the tray of side ('me', 'piko') with n hollows lies.
 export const trayAt = (side, j, n) => { const c = trayCup(j, n); return { x: TRAY[side].x * Q + c.x, y: TRAY[side].y * Q + c.y }; };
+// Where card i of n lies at memory (two rows), and where pair j of a side lies in its row afterwards.
+export const cardAt = (i, n) => {
+  const cols = n / 2, c = i % cols, r = Math.floor(i / cols);
+  return { x: (MEMORY.x + (c - (cols - 1) / 2) * MEMORY.gap) * Q, y: MEMORY.rows[r] * Q };
+};
+export const pairAt = (side, j) => ({ x: (PAIRS.x + j * PAIRS.gap) * Q, y: PAIRS.y[side] * Q });
+

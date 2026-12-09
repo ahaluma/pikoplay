@@ -193,5 +193,7 @@ backdrop's own file (`TREEHOUSE_PICTURES`, `TREEHOUSE_SIZE`): `ball` (blue, red 
 For the ball machine there are `machine`, `machine:out` (where a ball comes out), `tray:me` and `tray:piko` (the
 trays, `trayAt(side, j, n)`: hollow j of a tray of n) and `track:high` (the track where the machine stood); the
 pictures `machine` (how often the knob turned), `tray` (n hollows, a blue or red rim) and `stars` (the stars on a
-chalkboard: Piko's column with a red dot, the child's with a blue one).
+chalkboard: Piko's column with a red dot, the child's with a blue one). For memory, `cardAt(i, n)` is card i of n on
+the rug (two rows), `pile:me` and `pile:piko` the pairs found, `pairAt(side, j)` pair j in its row afterwards, and
+`row:me`, `row:piko` the rows to tap; `card(0)` is the back of a card.
 `src/stations/treehouse/scene.js` gives the places in script units (here the stage's own units).

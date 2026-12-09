@@ -1203,3 +1203,16 @@ the ball machine as the game of the day, without questions. Changed while buildi
 - Which of the two activities a visit to the treehouse plays is the controller's choice, as in Eulentour.
 - Eulentour's "Das war knapp." is Piko's line, since the player's character says nothing by itself.
 
+**Built in the third step** (9 December 2026): memory with its after-talk, and the choice of the game
+(`src/stations/treehouse/memory-game.js`; what the games share in `games.js`). "Playing in the treehouse" begins
+with "Welches Spiel spielen wir?": the child taps a box on the shelf, the player's character says "Ich nehme die
+Karten.", and Piko agrees; without a tap Piko takes the game whose turn it is (never the one played last,
+`child.memory.treehouse.last`). Memory: 3 pairs, or 6 with the station's `target` knob at 10; Piko takes a pair she
+has seen only half the time (`piksTurn`). Afterwards the pairs lie in two rows, Piko's above and the child's
+below: who has more pairs (N8 recognize, the child taps a row), how many more (N19 recognize). With as many pairs,
+both get a star and neither question comes. Tidying now ends with the game whose turn it is. Changed while
+building:
+- The ball machine's event is now the game event of both games (`play-treehouse.game`).
+- The size of memory follows the same knob as the ball machine (5 balls and 3 pairs, or 10 and 6), instead of its
+  own level.
+

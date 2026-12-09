@@ -1,6 +1,6 @@
 // Playing in the treehouse's own wording of its questions, in English. Eulentour's questions (js/stationen/
 // baumhaus/saetze.en.js: ku.noch, d.legst, d.fehlen) where they fit the rules. Two questions have the same type
-// (how many are missing): at the machine (machine) and afterwards in the track (left).
+// (how many are missing): at the machine (game) and afterwards in the track (left).
 export const machine = {
   'N15:apply': {
     little: ['How many do you still need?', 'How many are still to come?'],
@@ -18,6 +18,18 @@ export const left = {
   },
 };
 export default {
+  'N8-more:recognize': {
+    little: ['Who has more pairs?', 'Who found more pairs?'],
+    middle: ['Who has more pairs?', 'Look at the rows. Who has more pairs?'],
+    big: ['Look at both rows. Who has more pairs?', 'Who has more pairs, you or me?'],
+    school: ['Compare the two rows. Who has more pairs?', 'Who found more pairs, you or me?'],
+  },
+  'N19:recognize': {
+    little: ['How many more pairs is that?', 'How many more pairs?'],
+    middle: ['How many more pairs is that?', 'Look at the rows. How many more pairs?'],
+    big: ['Look where the shorter row ends. How many more pairs?', 'How many more pairs are in the long row?'],
+    school: ['Look where the shorter row ends. How many more pairs is that?', 'Compare the rows. How many more pairs has the long one?'],
+  },
   'N5:do': {
     little: ['Can you put {n} balls in?', '{n} balls in the track, please.'],
     middle: ['Can you put {n} balls in?', 'Can you put {n} balls in the track?'],

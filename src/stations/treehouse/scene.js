@@ -1,6 +1,6 @@
 // The treehouse as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/treehouse.js).
-import { layout, place, hollowAt, trayAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
+import { layout, place, hollowAt, trayAt, cardAt, pairAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -30,6 +30,11 @@ export const MACHINE = at('machine');
 export const MACHINE_OUT = at('machine:out');
 export const TRAY = { me: at('tray:me'), piko: at('tray:piko') };
 export const IN_TRAY = (side, j, n) => trayAt(side, j, n);
+// Memory: card i of n on the rug, the piles of pairs found, pair j of a side in its row afterwards, and the rows.
+export const CARD = (i, n) => cardAt(i, n);
+export const PILE = { me: at('pile:me'), piko: at('pile:piko') };
+export const PAIR = (side, j) => pairAt(side, j);
+export const ROW = { me: at('row:me'), piko: at('row:piko') };
 
 export const PICTURES = TREEHOUSE_PICTURES;
 export const SIZE = { ...TREEHOUSE_SIZE, place: [34, 28] };
