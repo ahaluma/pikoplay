@@ -23,7 +23,6 @@ export default {
   joke: (c) => [`Maybe ${the(c)} says cock-a-doodle-doo today.`, `Maybe ${the(c)} just hums today.`, `Maybe ${the(c)} sings a song today.`],
   guess: (c, word) => `I think ${the(c)} will say ${word}.`,
   soon: "We'll hear it in a moment.",
-  predicted: ['You knew it before it happened!', "That's exactly what you said."],
   soToday: (c, word) => [`So today ${the(c)} says ${word}.`, `So today is a ${word} day.`],
   // Whoever greeted explains their pattern.
   explain: {
@@ -34,8 +33,8 @@ export default {
   },
   from: (word, b) => [`${The(b)} usually says ${word}.`, `I got ${word} from ${the(b)}.`],
   nextTime: (c, word) => [`Then next time ${the(c)} will say ${word}.`, `Next time it will be ${word}.`],
-  // Predicted for the second time.
-  cracked: ['You found out my secret!', 'Now you know my pattern.'],
+  // The pattern has been explained a few times: the guest thinks up a new one.
+  cracked: ['Now you all know my pattern.', 'My pattern is no secret any more.'],
   newOne: ['From now on I say hello with a new pattern.', "I'll think up a new pattern."],
   again: ['Then there will be something to guess again soon.', "We'll find out the new one too."],
 
