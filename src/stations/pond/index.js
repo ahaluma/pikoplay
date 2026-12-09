@@ -13,7 +13,7 @@ import { playVisit } from '../../play/visit.js';
 import { Stage } from '../../stage/stage.js';
 import { ScriptStage } from '../../stage/script-stage.js';
 import { Speaker } from '../../stage/speech.js';
-import { pickGuest } from '../../frame/day.js';
+import { pickGuest, mayBeGuest } from '../../frame/day.js';
 import { beat } from '../../stage/tools.js';
 import { pondBackdrop } from '../../stage/backdrops/pond.js';
 import { ditchBackdrop } from '../../stage/backdrops/ditch.js';
@@ -35,7 +35,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 // every place, or anybody but the player's character (pickGuest).
 export function chooseGuest(plan, player, random = Math.random, sex = null) {
   if (!plan.setup?.guests) return null;
-  if (plan.guest && plan.guest !== player) return plan.guest;
+  if (plan.guest && mayBeGuest(plan.guest, player)) return plan.guest;
   return pickGuest(player, random, sex);
 }
 

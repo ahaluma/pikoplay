@@ -7,7 +7,7 @@ import { plan } from '../src/core/controller.js';
 import { setLanguage } from '../src/core/languages.js';
 import { atSignpost, tiredAtSignpost } from '../src/stations/crossroads/signpost.js';
 import { LINES } from '../src/stations/crossroads/signpost-lines.js';
-import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, MIN_PLACES, invites, INVITE_AGAIN } from '../src/frame/day.js';
+import { mayBeGuest, outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, MIN_PLACES, invites, INVITE_AGAIN } from '../src/frame/day.js';
 import { STATION_IDS, DAY_START } from '../src/stations/index.js';
 import { SIGNS } from '../src/stage/backdrops/crossroads.js';
 import { chooseGuest } from '../src/stations/pond/index.js';
@@ -149,6 +149,21 @@ test('the outing: a guest for the whole day, every day, the child chooses first,
   assert.deepEqual([o.turn, o.chooser], ['child', 'piko']);
   const alone = afterChoice({ guest: null, turn: 'friend', chooser: 'piko' }, 'friend');
   assert.equal(alone.chooser, 'piko');
+});
+
+test('the polar bear sells ice cream and is never a guest; for a polar bear child, the bear is not one either', () => {
+  const random = seeded(11);
+  for (let i = 0; i < 300; i++) {
+    const player = ['fox', 'polarbear', 'bear', 'smiley'][i % 4];
+    const { guest } = outingFor({}, `d${i}`, { player, random });
+    assert.notEqual(guest, 'polarbear');
+    assert.notEqual(guest, player);
+    if (player === 'polarbear') assert.notEqual(guest, 'bear');
+  }
+  // A day begun with the polar bear as the guest gets another guest.
+  const old = { day: 'd', guest: 'polarbear', turn: 'child', chooser: 'piko', back: false };
+  assert.ok(mayBeGuest(outingFor({ outing: old }, 'd', { player: 'fox', random }).guest, 'fox'));
+  assert.equal(chooseGuest({ setup: { guests: 1 }, guest: 'polarbear' }, 'fox', seeded(1)) === 'polarbear', false);
 });
 
 test('the guest of the day comes along to every place, and somebody always comes', () => {

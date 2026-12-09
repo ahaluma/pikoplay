@@ -25,10 +25,13 @@ export const signOf = (station) => SIGN_OF[station] ?? station;
 // The stations behind a sign, among those that are built.
 export const placesOf = (sign, built) => built.filter((id) => signOf(id) === sign);
 
-// A guest: anybody but the player's character, by chance. When the child's sex is known, the guest also
-// sounds unlike the child's voice (soundsUnlikeChild), as long as somebody does.
+// The polar bear sells the ice cream and is never a guest. When the child plays the polar bear, the bear sells
+// instead and is never a guest either (decided 9 December 2026).
+export const mayBeGuest = (c, player) => c !== player && c !== 'polarbear' && !(player === 'polarbear' && c === 'bear');
+// A guest: anybody who may be one, by chance. When the child's sex is known, the guest also sounds unlike the
+// child's voice (soundsUnlikeChild), as long as somebody does.
 export function pickGuest(player, random = Math.random, sex = null) {
-  const all = PICKABLE.filter((c) => c !== player);
+  const all = PICKABLE.filter((c) => mayBeGuest(c, player));
   const unlike = all.filter((c) => soundsUnlikeChild(c, sex));
   const others = unlike.length ? unlike : all;
   return others[Math.floor(random() * others.length)];
@@ -36,8 +39,8 @@ export function pickGuest(player, random = Math.random, sex = null) {
 
 // Today's outing: the one in memory when it is from today, otherwise a new one. The child chooses first.
 export function outingFor(memory = {}, day, { player = null, sex = null, random = Math.random } = {}) {
-  // A day begun before guests always came along gets its guest now.
-  if (memory.outing?.day === day) return memory.outing.guest ? memory.outing : { ...memory.outing, guest: pickGuest(player, random, sex) };
+  // A day begun without a guest, or with one who may no longer be a guest, gets a guest now.
+  if (memory.outing?.day === day) return memory.outing.guest && mayBeGuest(memory.outing.guest, player) ? memory.outing : { ...memory.outing, guest: pickGuest(player, random, sex) };
   const guest = pickGuest(player, random, sex);
   return { day, guest, turn: 'child', chooser: 'piko', back: false };
 }

@@ -454,8 +454,8 @@ async function toBench(ctx) {
 
 // ---------- Arriving, queueing up, eating and going on
 
-// The seller: the polar bear; if the polar bear is with us (the player's animal or the guest), the bear; if
-// both are, the kangaroo; if all three are, any other animal that is not with us.
+// The seller: the polar bear, who is never a guest (src/frame/day.js, mayBeGuest); if the child plays the polar
+// bear, the bear, who is then never a guest either. The rest of the list only holds for a cast set by hand.
 export const SELLERS = ['polarbear', 'bear', 'kangaroo'];
 export function sellerFor(ctx, ours) {
   return SELLERS.find((c) => !ours.includes(c))
