@@ -3,23 +3,23 @@
 // (how many are missing): at the machine (game) and afterwards in the track (left).
 export const machine = {
   'N15:recognize': {
-    little: ['How many beads did I hide?', 'How many are in my bag?'],
-    middle: ['How many beads did I hide?', 'Look at the string. How many did I hide?'],
-    big: ['There were {n} on the string. How many did I hide?', 'Look at the empty places. How many beads did I hide?'],
-    school: ['There were exactly {n} beads on the string. How many did I hide?', 'Look at the empty places on the string. How many are in my bag?'],
+    little: ['How many beads did I hide?', 'How many beads in my bag?'],
+    middle: ['How many beads did I hide?', 'Look at the string. How many beads did I hide?'],
+    big: ['There were {n} beads on the string. How many did I hide?', 'Look at the empty places. How many beads did I hide?'],
+    school: ['There were exactly {n} beads on the string. How many did I hide?', 'Look at the empty places on the string. How many beads are in my bag?'],
   },
   'N15:apply': {
-    little: ['How many do you still need?', 'How many are still to come?'],
-    middle: ['How many balls do you still need?', 'You have {m}. How many do you still need?'],
-    big: ['You need {n} and have {m}. How many still?', 'Your tray holds {n}. How many do you still need?'],
+    little: ['How many balls do you need?', 'How many balls still to come?'],
+    middle: ['How many balls do you still need?', 'You have {m} balls. How many do you still need?'],
+    big: ['You need {n} balls and have {m}. How many still?', 'Your tray holds {n} balls. How many do you still need?'],
     school: ['You need {n} balls and already have {m}. How many still?', 'Your tray holds {n}. How many balls do you still need?'],
   },
 };
 export const left = {
   'N15:apply': {
-    little: ['How many balls are still missing?', 'How many are still missing?'],
-    middle: ['How many balls are still missing?', 'Look at the track. How many are still missing?'],
-    big: ['The track holds {n}. How many are still missing?', 'Look at the empty spaces. How many are still missing?'],
+    little: ['How many balls are still missing?', 'How many balls are missing here?'],
+    middle: ['How many balls are still missing?', 'Look at the track. How many balls are still missing?'],
+    big: ['The track holds {n} balls. How many are still missing?', 'Look at the empty spaces. How many balls are still missing?'],
     school: ['The track holds exactly {n}. How many balls are still missing?', 'There are {m} in the track. How many are missing up to {n}?'],
   },
 };
@@ -46,9 +46,9 @@ export default {
 // Guess the colour: before a guess (colour) and afterwards in the rows (kept).
 export const colour = {
   'N8-more:recognize': {
-    little: ['Which colour is there most of?', 'Which colour has the most?'],
+    little: ['Which colour is there most of?', 'Which colour has the most balls?'],
     middle: ['Which colour has the most balls inside?', 'Look in the machine. Which colour is there most of?'],
-    big: ['Look closely in the machine. Which colour has the most?', 'Which colour is there most of in the machine?'],
+    big: ['Look closely in the machine. Which colour has the most balls?', 'Which colour is there most of in the machine?'],
     school: ['Look closely in the machine. Which colour has the most balls?', 'Which colour comes up most often in the machine?'],
   },
   'G13:predict': {
@@ -60,7 +60,7 @@ export const colour = {
 };
 export const kept = {
   'N8-more:recognize': {
-    little: ['Who has more balls?', 'Who kept more?'],
+    little: ['Who has more balls?', 'Who kept more balls?'],
     middle: ['Who kept more balls?', 'Look at the rows. Who has more balls?'],
     big: ['Look at both rows. Who kept more balls?', 'Who has more balls, you or me?'],
     school: ['Compare the two rows. Who kept more balls?', 'Who kept more balls, you or me?'],
