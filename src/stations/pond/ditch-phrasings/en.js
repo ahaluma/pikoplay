@@ -1,6 +1,13 @@
 // The ditch's own wording of its questions, in English. Eulentour's questions (saetze.en.js: ordnen.frage,
 // brett.welches, brett.stimmt, hinueber.schritte) where they fit the rules.
 export default {
+  // Somebody points at one bank and says there are more: the wording names no side, the pointing shows it.
+  'N1-more:check': {
+    little: ['{who} says where more are. Is that right?', '{who} points and says: more. Is that right?'],
+    middle: ['{who} says where there are more. Is that right?', '{who} points at one side and says there are more. Is that right?'],
+    big: ['{who} points at one side and says there are more there. Is that right?', '{who} is sure which side has more. Is that right?'],
+    school: ['{who} claims that side has more flowers. Is that right?', '{who} points at one side and says there are more. Is that right?'],
+  },
   'M1:do': {
     little: ['Push the boards to the stick.', 'Both boards to the stick, please.'],
     middle: ['Can you push the boards to the stick? Then we see it.', 'Push both boards to the stick. Then we can see which is longer.'],

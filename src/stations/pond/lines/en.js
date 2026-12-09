@@ -23,7 +23,7 @@ export default {
   // {Look|Look} picks the form for one listener or several.
   arrive: [
     [['a', "There's the pond."], ['b', 'Oh look, the ducks are already waiting!'], ['a', 'Good thing I brought bread.']],
-    [['p', 'Where are the ducks?'], ['a', "Way out there. Wait, I'll get the bread out."]],
+    [['p', 'Where are the ducks?'], ['a', "Way out there, look. Wait, I'll get the bread out."]],
     [['a', 'I love feeding the ducks.'], ['b?', "Me too. It's so peaceful here."], ['a', 'I brought a whole bag of bread.']],
   ],
   // The player's character brought the bread. It only asks, so a friend says the rest.
@@ -66,10 +66,10 @@ export default {
   },
   // Watching before something happens: no maths.
   watch: {
-    little: ['They swim so fast!', 'I like the little one.', 'The water sparkles!'],
-    middle: ['They swim so fast!', 'I like the little one over there.', 'Look how the water sparkles.'],
-    big: ['They swim so fast! Their feet must be paddling like crazy.', 'I like the little one over there. She always wants to be first.', 'Look how the water sparkles in the sun.'],
-    school: ['Their webbed feet work like little paddles under the water.', 'I like the little one over there. She is always at the front.', 'The sun makes the water sparkle like glass.'],
+    little: ['They swim so fast!', 'Look how they bob!', 'The water sparkles!'],
+    middle: ['They swim so fast!', 'Look how they bob up and down.', 'Look how the water sparkles.'],
+    big: ['They swim so fast! Their feet must be paddling like crazy.', 'Look how they bob up and down on the little waves.', 'Look how the water sparkles in the sun.'],
+    school: ['Their webbed feet work like little paddles under the water.', 'They bob on the waves like little boats.', 'The sun makes the water sparkle like glass.'],
   },
   // The ducks go for the crumbs that sank, and why we watch them.
   whatAreTheyDoing: [[['p', 'What are they doing?'], ['a', 'They are diving for the crumbs that sank.']], [['a', '{Look|Look}, they are diving for crumbs!']]],
@@ -82,6 +82,9 @@ export default {
   // Before the feeding the newcomers are hungry too; after it they come for what is left.
   landing: { little: ['Listen! More ducks!', 'Look up! Visitors!'], middle: ['Listen, more ducks are coming.', 'Look up, we are getting visitors!'], big: ['Listen, more ducks are coming. They want bread too.', 'Look up, we are getting visitors! I hope we have enough bread.'] },
   landingFed: { little: ['Listen! More ducks!', 'Look up! Visitors!'], middle: ['Listen, more ducks are coming.', 'Look up, we are getting visitors!'], big: ['Listen, more ducks are coming. They must have smelled the bread.', 'Look up, we are getting visitors! They heard there was bread.'] },
+  landingOne: { little: ['Listen! A duck!', 'Look up! A visitor!'], middle: ['Listen, another duck is coming.', 'Look up, we are getting a visitor!'], big: ['Listen, another duck is coming. It wants bread too.', 'Look up, we are getting a visitor! I hope we have enough bread.'] },
+  landingFedOne: { little: ['Listen! A duck!', 'Look up! A visitor!'], middle: ['Listen, another duck is coming.', 'Look up, we are getting a visitor!'], big: ['Listen, another duck is coming. It must have smelled the bread.', 'Look up, we are getting a visitor! It heard there was bread.'] },
+  leavingOne: { little: ['One is full.', 'One wants to go.'], middle: ['One of them looks full.', 'One is flapping its wings.'], big: ['One of them looks full. It is flapping its wings.', 'One has had enough. It is getting ready to fly.'] },
   leaving: { little: ['Some are full.', 'Some want to go.'], middle: ['Some of them look full.', 'Some are flapping their wings.'], big: ['Some of them look full. They are flapping their wings.', 'Some have had enough. They are getting ready to fly.'] },
   // Saying goodbye, and moving on.
   goodbye: [

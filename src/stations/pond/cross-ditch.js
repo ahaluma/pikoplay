@@ -8,6 +8,7 @@
 // pushes them flush; the board the child picks is tried first; a short board slips into the water and is fished
 // out; a swapped row stays until somebody swaps the two; the footprints are counted again by hand (docs/concept.md,
 // "Every answer counts").
+import { CHARACTERS } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
@@ -101,6 +102,7 @@ async function tryBoard(ctx, j) {
 
 // ---------- Footprints
 
+const tall = (ctx, role) => CHARACTERS[ctx.character(role)]?.height ?? 200;
 const printId = (who, j) => `print-${who}-${j}`;
 // Somebody walks over the board; with prints, every step leaves a wet footprint.
 async function walkAcross(ctx, who, n, prints = true) {
@@ -204,7 +206,7 @@ events['cross-ditch.compare'] = {
         ctx.stage.point?.(boardId(long));
         await ctx.say(who, L().thisLonger);
       }
-      if (v.first !== undefined) await tell(ctx, 'tryFirst');
+      if (v.first !== undefined) { ctx.stage.point?.(boardId(v.first)); await tell(ctx, 'tryFirst'); }
       return;
     }
     if (!(flush(ctx, top) && flush(ctx, bottom))) {
@@ -263,7 +265,8 @@ events['cross-ditch.across'] = {
   async show(ctx) {
     const v = ctx.v, near = ['big', 'school'].includes(ctx.plan.group);
     const short = near ? v.boards.length - 2 : 0;
-    const claimed = ctx.random() < 0.7 ? short : longest(ctx);
+    // The board the child chose when comparing is the one somebody is sure about; otherwise a short or the longest one.
+    const claimed = v.first ?? (ctx.random() < 0.7 ? short : longest(ctx));
     return { claimed, claimant: ctx.friend(), vars: { things: L().things.boards } };
   },
   questions: {
@@ -339,10 +342,14 @@ events['cross-ditch.cross'] = {
     // A second friend needs another number of steps over the same board.
     const second = friends(ctx).find((r) => r !== first);
     if (second) {
-      const m = n === 5 ? 4 : n === 3 ? 4 : ctx.random() < 0.5 ? n - 1 : n + 1;
+      // Who is taller takes bigger steps, and so fewer; the same height, either. Where the plank leaves no
+      // room for that (three steps cannot become two, five not six), the second one only says the number.
+      const taller = Math.sign(tall(ctx, second) - tall(ctx, first));
+      const m = n === 5 ? 4 : n === 3 ? 4 : taller > 0 ? n - 1 : taller < 0 ? n + 1 : ctx.random() < 0.5 ? n - 1 : n + 1;
       const ids = await walkAcross(ctx, second, m);
       v.over.push(second);
-      await ctx.say(second, m > n ? L().smallSteps(m) : L().bigSteps(m));
+      const fits = taller === 0 || (m < n) === (taller > 0);
+      await ctx.say(second, !fits ? L().mySteps(m) : m > n ? L().smallSteps(m) : L().bigSteps(m));
       dry(ctx, ids);
     }
     await crossAll(ctx);

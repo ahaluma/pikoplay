@@ -1,6 +1,13 @@
 // Die eigenen Formulierungen am Graben, auf Deutsch. Aus Eulentours Graben (saetze.js: ordnen.frage,
 // brett.welches, brett.stimmt, hinueber.schritte) und den Formulierungen G1, G2, G5 und Z6, wo sie passen.
 export default {
+  // Jemand zeigt auf ein Ufer und sagt, dort sind mehr: der Satz nennt keine Seite, das Zeigen zeigt sie.
+  'N1-more:check': {
+    little: ['{who} sagt, wo mehr sind. Stimmt das?', '{who} zeigt hin und sagt: mehr. Stimmt das?'],
+    middle: ['{who} sagt, wo mehr sind. Stimmt das?', '{who} zeigt auf eine Seite und sagt: Dort sind mehr. Stimmt das?'],
+    big: ['{who} zeigt auf eine Seite und sagt: Dort sind mehr. Stimmt das?', '{who} ist sich sicher, wo mehr sind. Stimmt das?'],
+    school: ['{who} behauptet: Auf der Seite sind mehr Blumen. Stimmt das?', '{who} zeigt auf eine Seite und sagt, dort sind mehr. Stimmt das?'],
+  },
   'M1:do': {
     little: ['Schieb die Bretter an den Stock.', 'Beide Bretter an den Stock, bitte.'],
     middle: ['Schiebst du die Bretter an den Stock? Dann sieht man es.', 'Schieb beide Bretter an den Stock. Dann sieht man, welches länger ist.'],

@@ -58,10 +58,10 @@ export default {
     big: ['Das schmeckt ihnen. {Hör|Hört} mal, wie zufrieden sie schnattern!', 'Die da hat ihr Stück in einem Happs verschluckt.', 'Jetzt sind sie viel fröhlicher.'],
   },
   watch: {
-    little: ['Die schwimmen schnell!', 'Die kleine mag ich.', 'Das Wasser glitzert!'],
-    middle: ['Die schwimmen aber schnell.', 'Die kleine dort gefällt mir.', 'Das Wasser glitzert in der Sonne.'],
-    big: ['Die schwimmen aber schnell. Ihre Füße paddeln unter Wasser wie verrückt.', 'Die kleine dort gefällt mir. Sie ist die Mutigste.', 'Das Wasser glitzert in der Sonne wie tausend kleine Spiegel.'],
-    school: ['Die schwimmen aber schnell. Unter Wasser paddeln ihre Schwimmfüße wie kleine Ruder.', 'Die kleine dort gefällt mir. Sie schwimmt immer vorneweg.', 'Das Wasser glitzert in der Sonne. Jede kleine Welle wirft Licht zurück wie ein Spiegel.'],
+    little: ['Die schwimmen schnell!', 'Wie die schaukeln!', 'Das Wasser glitzert!'],
+    middle: ['Die schwimmen aber schnell.', '{Schau|Schaut} mal, wie sie auf dem Wasser schaukeln.', 'Das Wasser glitzert in der Sonne.'],
+    big: ['Die schwimmen aber schnell. Ihre Füße paddeln unter Wasser wie verrückt.', '{Schau|Schaut} mal, wie sie auf den kleinen Wellen schaukeln.', 'Das Wasser glitzert in der Sonne wie tausend kleine Spiegel.'],
+    school: ['Die schwimmen aber schnell. Unter Wasser paddeln ihre Schwimmfüße wie kleine Ruder.', 'Sie schaukeln auf den Wellen wie kleine Boote.', 'Das Wasser glitzert in der Sonne. Jede kleine Welle wirft Licht zurück wie ein Spiegel.'],
   },
   whatAreTheyDoing: [[['p', 'Was machen die denn da?'], ['a', 'Sie tauchen nach den Krümeln.']], [['a', '{Schau|Schaut}, sie tauchen nach den Krümeln!']]],
   watchThem: {
@@ -71,6 +71,9 @@ export default {
   },
   landing: { little: ['{Hör|Hört} mal! Noch mehr Enten!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommen noch Enten.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommen noch Enten. Die wollen auch Brot.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Hoffentlich reicht das Brot.'] },
   landingFed: { little: ['{Hör|Hört} mal! Noch mehr Enten!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommen noch Enten.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommen noch Enten. Die haben das Brot gerochen.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Bei uns gab es Brot, das spricht sich herum.'] },
+  landingOne: { little: ['{Hör|Hört} mal! Eine Ente!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommt noch eine Ente.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommt noch eine Ente. Die will auch Brot.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Hoffentlich reicht das Brot.'] },
+  landingFedOne: { little: ['{Hör|Hört} mal! Eine Ente!', '{Schau|Schaut} hoch! Besuch!'], middle: ['{Hör|Hört} mal, da kommt noch eine Ente.', '{Schau|Schaut} mal hoch, wir kriegen Besuch!'], big: ['{Hör|Hört} mal, da kommt noch eine Ente. Die hat das Brot gerochen.', '{Schau|Schaut} mal hoch, wir kriegen Besuch! Bei uns gab es Brot, das spricht sich herum.'] },
+  leavingOne: { little: ['Eine ist satt.', 'Eine will los.'], middle: ['Eine sieht satt aus.', 'Eine schlägt schon mit den Flügeln.'], big: ['Eine sieht satt aus. Sie schlägt schon mit den Flügeln.', 'Eine hat genug. Gleich fliegt sie los.'] },
   leaving: { little: ['Ein paar sind satt.', 'Ein paar wollen los.'], middle: ['Ein paar sehen satt aus.', 'Ein paar schlagen schon mit den Flügeln.'], big: ['Ein paar sehen satt aus. Sie schlagen schon mit den Flügeln.', 'Ein paar haben genug. Gleich fliegen sie los.'] },
   goodbye: [
     [['a', 'Die Enten sind satt.'], ['b?', 'Tschüss, Enten!']],

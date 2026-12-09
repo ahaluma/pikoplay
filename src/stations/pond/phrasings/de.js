@@ -81,8 +81,8 @@ export default {
   },
   'N16:check': {
     little: ['{k} dazu. {who} sagt: {n}. Stimmt das?', 'Noch {k} dazu. {who} meint: {n}. Stimmt das?'],
-    middle: ['{k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} zählt die neuen dazu und sagt: {n}. Stimmt das?'],
-    big: ['{m} waren da, {k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} zählt die neuen Enten dazu und sagt: {n}. Stimmt das?'],
+    middle: ['{k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} nimmt die neuen dazu und sagt: {n}. Stimmt das?'],
+    big: ['{m} waren da, {k} kamen dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} nimmt die neuen Enten dazu und sagt: {n}. Stimmt das?'],
     school: ['Erst {m} Enten, dann kamen {k} dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} rechnet die neuen Enten dazu und kommt auf {n}. Stimmt das?'],
   },
   'N17:apply': {
@@ -95,7 +95,7 @@ export default {
     little: ['{k} weg. {who} sagt: {m} übrig. Stimmt das?', '{who} meint, {m} sind übrig. Stimmt das?'],
     middle: ['{k} sind weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut hin und sagt: {m} sind übrig. Stimmt das?'],
     big: ['Es waren {n}, und {k} sind weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} ist sicher, dass {m} Enten übrig sind. Stimmt das?'],
-    school: ['Von {n} Enten sind {k} weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} zählt, was übrig ist, und sagt: {m}. Stimmt das?'],
+    school: ['Von {n} Enten sind {k} weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} schaut auf den Teich und sagt: {m} sind übrig. Stimmt das?'],
   },
   // Eine Ente landet oder fliegt weg (eins mehr, eins weniger); zwei und mehr sind N16 und N17 oben.
   'N9-more:recognize': {
