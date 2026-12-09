@@ -142,10 +142,12 @@ test('the offline list is complete and up to date (node tools/offline-files.mjs)
   for (const page of ['index.html', 'play.html', 'parents.html', 'install.html', 'manifest.webmanifest']) assert.ok(listed.includes(page));
 });
 
-test('the manifest opens the game full screen in landscape', () => {
+test('the manifest opens the game full screen and does not fix the orientation for every page', () => {
   const m = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
   assert.equal(m.display, 'fullscreen');
-  assert.equal(m.orientation, 'landscape');
+  // A manifest orientation holds for the whole app, parents' area and landing page included. The game turns
+  // to landscape by itself (screen.js, css/stage.css); the website pages stay upright when held upright.
+  assert.equal(m.orientation, undefined);
   assert.equal(m.start_url, './play.html');
   for (const i of m.icons) assert.ok(existsSync(i.src), i.src);
 });

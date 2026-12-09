@@ -115,7 +115,7 @@ PikoPlay is a small website with the game inside it. Every page is static and wo
 - **Landing page** (`index.html`): for parents. What PikoPlay is, the characters, the places to play (those that are ready and those still coming), and links to play, install and the parents' area.
 - **The game** (`play.html`): only the children of the device, one card each with their character's face. A tap starts that child's game, **always full screen and in landscape**: the first tap asks for full screen and locks landscape where the device allows it; held upright, the game turns itself sideways. The screen stays on while playing.
 - **Parents' area** (`parents.html`): behind a written sum that small children cannot read. Children, play time, what each child is learning, backup, deleting.
-- **Install page** (`install.html`): put PikoPlay on the home screen, with the device's own install button where there is one and the steps for each device otherwise. Installed, it opens full screen and landscape.
+- **Install page** (`install.html`): put PikoPlay on the home screen, with the device's own install button where there is one and the steps for each device otherwise. Installed, it opens full screen; the game turns to landscape, the website pages stay upright when the device is held upright.
 - **Built for more stations:** the game only plays stations that are registered (`src/stations/index.js`). A new station is one module and one line there; the game, the controller and the landing page pick it up by themselves.
 
 ## What the review asked for, and PikoPlay does from the start

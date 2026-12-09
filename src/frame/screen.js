@@ -26,6 +26,12 @@ export async function enterFullscreen(el = document.documentElement) {
   }
 }
 
+// The website pages (landing page, parents' area, install page) follow the device: upright when it is held
+// upright. In case a landscape lock from the game is still in place, they drop it when they open.
+export function followDevice() {
+  try { globalThis.screen?.orientation?.unlock?.(); } catch { /* nothing locked */ }
+}
+
 export async function leaveFullscreen() {
   try { screen.orientation?.unlock?.(); } catch { /* nothing locked */ }
   try {

@@ -8,11 +8,13 @@ import { registerOffline } from './offline.js';
 import { wireInstall } from './install.js';
 import { translatePage, t } from './i18n.js';
 import { stationName } from './model-text.js';
+import { followDevice } from './screen.js';
 
 // The places of Version 1 (docs/concept.md, the road to Version 1), in the order they come. Their names
 // are in content/lang/ui.js (place.<id> and place.<id>.what).
 export const ROADMAP = ['crossroads', 'pond', 'picnic', 'brook', 'playground', 'home', 'treehouse'];
 
+followDevice();
 translatePage();
 
 const friends = document.getElementById('friends');
