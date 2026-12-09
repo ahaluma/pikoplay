@@ -41,7 +41,7 @@ crumbs; from five, ducks land or fly away.
 | Diving | N15 missing part (predict) | There are 5 ducks, and 3 swim on top. How many are under the water? | Es sind fünf Enten, drei schwimmen oben. Wie viele sind unter Wasser? | 3, 5, 10 |
 | Diving | N7 amount stays the same (predict) | When all come up again, how many ducks are there? | Wenn alle wieder oben sind, wie viele Enten sind es? | 3, 5, 10 |
 | Diving | N7 amount stays the same (check) | *"Now there are only 3 ducks."* Is that right? | *„Jetzt sind es nur noch drei Enten."* Stimmt das? | 3, 5, 10 |
-| Diving | N8 more (recognize) | Are more ducks on top or under the water? | Sind mehr Enten oben oder unter Wasser? | 3, 5, 10 |
+| Diving | N8 more (recognize) | Are more ducks on top or under the water? (the child taps a duck of that group) | Sind mehr Enten oben oder unter Wasser? | 3, 5, 10 |
 | Landing (from 5), before the feeding | N9 one more (apply) | One more duck has landed. How many pieces of bread do we need now? | Da ist eine Ente mehr gelandet. Wie viele Brotstücke brauchen wir jetzt? | 3 |
 | Landing (from 5) | N16 add to (apply) | We had 4 ducks, and 2 more just landed. How many are there now? | Da landen noch zwei dazu. Wie viele Enten sind es jetzt? | 3, 5, 10 |
 | Landing (from 5) | N16 add to (check) | *"Now there are 6 ducks."* Is that right? | *„Jetzt sind es sechs."* Stimmt das? | 3, 5, 10 |
@@ -206,7 +206,7 @@ another to show it. Then everybody drinks, and the cups go back into the basket.
 | --- | --- | --- | --- | --- |
 | Cups out | N8 the same number (apply) | One cup for each of us. How many cups do we need? | Für jeden einen Becher. Wie viele Becher brauchen wir? | 3 |
 | Poured | M4 compare capacity (recognize) | In which cup is more juice? | In welchem Becher ist mehr Saft? | cups alike; later different widths |
-| Pouring over | M4 compare capacity (predict) | I pour my juice into the wide cup. How high will it be? | Ich gieße meinen Saft in den breiten Becher. Wie hoch steht er dann? | three cards: lower, as high, higher |
+| Pouring over | M4 compare capacity (predict) | I pour my juice into the wide cup. How high will it be? | Ich gieße meinen Saft in den breiten Becher. Wie hoch steht er dann? | three picture cards: the wide cup with the juice lower, as high, higher, and a dashed line at today's height |
 | Tall and wide | M4 compare capacity (check) | *"The juice is higher in my cup, so I have more."* Is that right? | *„Bei mir steht der Saft höher. Also habe ich mehr."* Stimmt das? | same amount, tall and wide cup |
 | More for later | M4 compare capacity (apply) | We want juice for everybody later. Should we take the bottle or the cup? | Wir wollen später Saft für alle. Nehmen wir die Flasche oder den Becher? | two containers |
 
@@ -269,7 +269,7 @@ M1 compare length, M5 measure with units, N18 count on, N11 ordinal numbers.
 | No plan today | P4 gaps and mistakes (recognize, check) | One slat is swapped. Which one do we change? | Eine Latte ist vertauscht. Welche tauschen wir aus? | AB, then longer patterns |
 | No red slats left | P6 transfer (do) | There are no red ones left. Where do the yellow ones go? | Es sind keine roten mehr da. Wo kommen die gelben hin? | AB, then AAB |
 | The finished railing | P7 the core (recognize) | Which piece comes again and again? | Welches Stück kommt immer wieder? | 2 slats, then 3 |
-| A slat wobbles | N11 ordinal numbers (recognize) | One wobbles. Which one is it? | Da wackelt eine. Die wievielte ist das? | first to fifth |
+| A slat wobbles | N11 ordinal numbers (recognize) | A friend: the third from the left wobbles. Which one is the third? (the child taps the slat; a wrong one is tried and holds) | Die dritte von links wackelt. Welche ist die dritte? | second to fifth |
 | Hole in the floor | M5 measure with units (recognize) | One board is this wide. How many fit into the hole? | Ein Brett ist so breit. Wie viele passen in das Loch? | 2 to 3, then up to 5 |
 | A long board | M1 compare length (predict) | Does this board reach across both beams? | Reicht das Brett über beide Balken? | clearly short or long, then nearly |
 | Laying the boards | N18 count on (predict) | Four boards lie already, two more come. How many then? | Vier Bretter liegen schon, zwei kommen dazu. Wie viele sind es dann? | up to 10 |
@@ -365,7 +365,7 @@ take away.
 | Moving closer | N7 amount stays the same (recognize) | We all move closer together. Are there still as many? | Jetzt stehen wir enger. Sind es noch gleich viele? | 3, 5 |
 | Children come | N16 add to (apply) | Three are waiting. Two more come. How many are waiting now? | Drei warten. Zwei kommen dazu. Wie viele warten jetzt? | 3, 5 |
 | Children go home | N17 take away (apply) | Four were waiting, two go home. How many are still waiting? | Zwei gehen nach Hause. Wie viele warten noch? | 3, 5 |
-| The line moved up | N11 ordinal numbers (recognize) | Which place are you in now? | An welcher Stelle stehst du jetzt? | first to fifth |
+| The line moved up | N11 ordinal numbers (recognize) | Who is second now? (the child taps somebody in the line; in half of the visits it is the child's own character) | Wer steht jetzt an zweiter Stelle? | first to fifth |
 
 Every answer counts: the child taps a place, and the child's character goes there. If it is not the third
 place, somebody counts from the ladder ("first, second, third") and the child's character moves on one. A
@@ -507,7 +507,7 @@ line is counted from the top, the step from the bottom. New questions:
 
 | Scene | Skill (perspective) | Example EN | Example DE | Levels |
 | --- | --- | --- | --- | --- |
-| Which step | N11 ordinal numbers (recognize) | Which step is the rabbit standing on? | Auf der wievielten Stufe steht der Hase? | 3, 5, 10 steps |
+| Which step | N11 ordinal numbers (recognize) | Who is on the third step? (the child taps somebody on the steps) | Wer steht auf der dritten Stufe? | 3, 5, 10 steps |
 | A step and its blocks | N6 find how many (recognize) | How many blocks are under the rabbit? | Wie viele Blöcke sind unter dem Hasen? | 3, 5, 10 |
 | The next step | N9 one more (predict) | The next step has one block more. How many blocks does it have? | Die nächste Stufe hat einen Block mehr. Wie viele Blöcke hat sie? | 3, 5, 10 |
 | A block fell off | P4 find mistakes (recognize) | A block fell down. Which step is missing a block now? | Ein Block ist heruntergefallen. Welcher Stufe fehlt jetzt ein Block? | 3, 5, 10 steps |
@@ -533,7 +533,7 @@ line is counted from the top, the step from the bottom. New questions:
   stops (P5), a gap (P4 do, the child puts a spare ring in), or the seller mended it wrongly (P4 recognize, the
   child picks the swapped ring). Without a question to the child, by age. The chain is always whole before
   the ice cream.
-- Every child picks a flavour; that choice is free and not scored.
+- Every child picks a flavour on picture cards (a cone with a scoop of each colour); that choice is free and not scored.
 - "Are there enough cones?" is a yes or no question without a claim; then a cone goes back or the seller gets
   one more, and everybody gets one scoop as a present.
 - Scoops the child puts on the cones stay there; afterwards a friend passes one over until all have the same.
@@ -1483,3 +1483,12 @@ German, tests. The other thread building in the same repository is not touched.
 - Shared phrasings were added for N9 one more (check, do), N9 one fewer (predict, check) and N16 add to (do), in
   German from Eulentour Z9 and Z16.
 - An activity could set its own `limit` (`limit.questions`); the limit is gone since 9 December 2026.
+
+**Built: no word cards** (9 December 2026). The children cannot read, so no answer is a card with a word on it
+any more. Five questions changed how the child answers, the skill each counts for stays the same: at the pond
+"more on top or under the water" is a tap on a duck of that group; at the brook a friend feels the loose slat
+("the third from the left") and the child taps the third slat, which is then tried (a wrong one holds, then
+somebody counts from the first); at the slide "Who is on the third step?" and, after the line moved up, "Who is
+second now?" are taps on somebody (often the child's own character: "Me."); pouring over shows three picture
+cards of the wide cup. The flavour at the ice-cream van is a picture card of a cone. A test keeps word cards out
+(`test/no-word-cards.test.mjs`).

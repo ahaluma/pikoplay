@@ -64,6 +64,7 @@ export default {
   // ---------- Umgießen, schmal und breit
   wantWide: ['Ich hätte gern den breiten Becher.', 'Darf ich den breiten Becher haben?'],
   wideAgain: ['Und jetzt gieße ich ihn wieder in den breiten Becher. Mal sehen.', 'Jetzt zurück in den breiten Becher. Mal sehen, wie hoch der Saft steht.'],
+  // Only for screen readers: the cards show the cups, never a word.
   level: { lower: 'tiefer', same: 'gleich hoch', higher: 'höher' },
   levelSay: { lower: 'Tiefer als jetzt.', same: 'Gleich hoch wie jetzt.', higher: 'Höher als jetzt.' },
   lowerSame: 'Jetzt steht er tiefer. Aber es ist derselbe Saft.',

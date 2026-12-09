@@ -11,7 +11,9 @@ const seite = { front: 'vor dir', back: 'hinter dir' };
 export default {
   words: { things: 'Kinder', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'in der Reihe', singular: { Kinder: 'ein Kind' } },
   ordinalSay: (i) => `${cap(TER[i])}.`,
-  ordinalLabel: (i) => TE[i],
+  stepWord: (k) => TEN[k - 1],
+  placeWord: (i) => TER[i],
+  meSay: 'Ich.',
   nameSay: (n) => `${cap(n.nom)}.`,
   numberSay: (n) => `${cap(ZAHL[n])}.`,
   right: (ja) => (ja ? 'Ja, das stimmt.' : 'Hm, ich glaube nicht.'),
@@ -29,7 +31,6 @@ export default {
 
   // ---------- Die Treppe aus Blöcken (neu in PikoPlay, direkt auf Deutsch)
   stepsLook: ['{Schau|Schaut}, die Stufen sind aus Blöcken.', 'Die Treppe ist aus weichen Blöcken gebaut.'],
-  stepSay: (k) => `Auf der ${TEN[k - 1]} Stufe.`,
   onStep: (n, k) => `${cap(n.nom)} steht auf der ${TEN[k - 1]} Stufe.`,
   blocksSay: (v) => (v === 1 ? 'Ein Block.' : `${cap(ZAHL[v])} Blöcke.`),
   stepHas: (k) => (k === 1 ? 'Die erste Stufe hat einen Block.' : `Die ${TE[k - 1]} Stufe hat ${ZAHL[k]} Blöcke.`),
@@ -75,7 +76,6 @@ export default {
 
   // ---------- Vorrücken (Eulentour r.wievielte, r.duJetzt)
   movesUp: ['{Schau|Schaut}, es geht voran.', 'Jetzt geht es schneller.'],
-  placeSay: (i) => `An ${TER[i]} Stelle.`,
   youAreIn: (i) => `Du stehst jetzt an ${TER[i]} Stelle.`,
 
   // ---------- Rutschen und weitergehen (Eulentour r.ichDran, r.duDran, r.weiter.*)

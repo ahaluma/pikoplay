@@ -515,6 +515,21 @@ export function dotPicture(n) {
   return `<svg viewBox="-36 -30 72 60">${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#d89a4a" stroke="#b97a32" stroke-width="2"/>`).join('')}</svg>`;
 }
 
+// ---------- Picture cards: answers a child who cannot read yet picks by their picture (no word cards)
+
+// A thing as a card picture, fitted to its size: a cone of one flavour, ...
+export function cardPicture(kind, i = 0) {
+  const [w, h] = THING_SIZE[kind] ?? [40, 40], m = 6;
+  return `<svg viewBox="${-w - m} ${-h - m} ${2 * (w + m)} ${2 * (h + m)}">${thingPicture(kind, i)}</svg>`;
+}
+
+// A wide cup with juice as a card picture, and a dashed line where the juice stands in the tall cup now
+// (tallSips): lower than the line, as high, or higher.
+export function juiceCard(wideSips, tallSips) {
+  const mark = 35 - Math.min(96, tallSips * 12);
+  return `<svg viewBox="-60 -50 120 98">${cup(wideSips, true)}<path d="M-56 ${mark} H56" stroke="#2b1a10" stroke-width="3" stroke-dasharray="7 6" opacity=".7"/></svg>`;
+}
+
 // ---------- The three round buttons: fits, does not fit, next
 
 export const BUTTON_RADIUS = 70; // in the picture; the circle fills its element

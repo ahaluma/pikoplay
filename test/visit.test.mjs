@@ -114,7 +114,7 @@ test('no fixed number of questions to the child, and never one question straight
     most = Math.max(most, asked.length);
     // Between two questions the child answers in words (doing something is not a question) the situation changes: something happens on the stage, or a friend
     // says something that is neither a question nor the reaction to the answer.
-    const turns = stage.log.map((l, i) => (['number', 'words', 'yesno', 'side', 'pick'].includes(l.answer) ? i : -1)).filter((i) => i >= 0);
+    const turns = stage.log.map((l, i) => (['number', 'picture', 'yesno', 'side', 'pick'].includes(l.answer) ? i : -1)).filter((i) => i >= 0);
     const reaction = [TALK_EN.agree, TALK_EN.letsCheck, TALK_EN.countAlong].flat();
     for (let k = 1; k < turns.length; k++) {
       const between = stage.log.slice(turns[k - 1] + 1, turns[k]);
@@ -182,7 +182,7 @@ test('no question comes from nowhere: the story gives a reason before each quest
     const { stage } = await run(seed);
     let since = [];
     for (const l of stage.log) {
-      if (l.answer && !['number', 'words', 'yesno', 'side', 'pick'].includes(l.answer)) since = [];
+      if (l.answer && !['number', 'picture', 'yesno', 'side', 'pick'].includes(l.answer)) since = [];
       else if (l.answer) {
         // The question itself, and before it something the friends said or did that leads to it.
         assert.ok(since.length >= 2, `seed ${seed}: a question without a lead-in: ${JSON.stringify(since)}`);

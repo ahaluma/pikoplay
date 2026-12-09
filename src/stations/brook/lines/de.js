@@ -66,10 +66,10 @@ export default {
     ? `${cap(F[cs[0]])} und ${F[cs[1]]}. Dann wieder ${F[cs[0]]} und ${F[cs[1]]}.`
     : `${cap(list(cs.map((c) => F[c])))}. Dann wieder von vorn.`),
 
-  // ---------- Die Latte wackelt (Eulentour gel.wackelt, gel.te, gel.locker)
-  wobbles: 'Da wackelt eine.',
-  ordinalSay: (i) => `Die ${TE[i]}.`,
-  ordinalLabel: (i) => `die ${TE[i]}`,
+  // ---------- Die Latte wackelt (Eulentour gel.wackelt, gel.ichTe, gel.te, gel.locker)
+  feelsLoose: (i) => `Da wackelt eine, wenn ich mich anlehne. Die ${TE[i]} von links wackelt.`,
+  thisOne: 'Die hier.',
+  thisHolds: 'Die hier hält.',
   countOrdinal: (i) => `Die ${TE[i]}.`,
   wasLoose: (i) => `Die ${TE[i]} war locker. Jetzt hält sie.`,
 

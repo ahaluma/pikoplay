@@ -36,7 +36,7 @@ const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehou
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {
-  if (['number', 'words'].includes(spec.kind) && spec.options?.length) {
+  if (['number', 'picture'].includes(spec.kind) && spec.options?.length) {
     const o = spec.options[Math.floor(random() * spec.options.length)];
     return o?.value ?? o;
   }

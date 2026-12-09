@@ -428,28 +428,36 @@ events['mend-railing.core'] = {
   },
 };
 
-// One slat wobbles. Which one is it, counted from the first? (Eulentour W1.wackelt)
+// One slat wobbles. A friend leans on the railing and feels which one: "The third from the left." Which slat is
+// that? The child taps it, and that slat is tried: a wrong one holds, then somebody counts from the first to the
+// loose one (Eulentour W1.wackelt, asked the other way round so the child answers by tapping, not reading).
 events['mend-railing.wobble'] = {
   async show(ctx) {
     const b = ctx.bridge;
     if (!whole(ctx)) await sortRailing(ctx, ctx.friend());
     const k = 1 + Math.floor(ctx.random() * 4);
-    await ctx.stage.move(b.have[k], askew(k), 200);
-    await ctx.anyone(L().wobbles);
-    return { k, shift: Math.floor(ctx.random() * 3) };
+    const feeler = ctx.friend();
+    await ctx.say(feeler, L().feelsLoose(k));
+    return { k, feeler, vars: { place: L().ordinal(k) } };
   },
   questions: {
     'N11:recognize': (ctx) => {
-      const { k, shift } = ctx.facts, from = Math.max(0, k - shift);
+      const { k, feeler } = ctx.facts, b = ctx.bridge;
       return {
-        answer: { kind: 'words', options: [from, from + 1, from + 2].map((i) => ({ value: i, label: L().ordinalLabel(i) })) },
-        correct: k, say: (v) => L().ordinalSay(v), pointAt: () => ctx.bridge.have[k],
+        who: feeler, answer: { kind: 'pick', ids: [...b.have] },
+        correct: b.have[k], say: (v) => L().thisOne, pointAt: (v) => v,
       };
     },
   },
   async reveal(ctx, result) {
-    const { k } = ctx.facts, b = ctx.bridge;
-    const who = ctx.shower();
+    const { k, feeler } = ctx.facts, b = ctx.bridge, loose = b.have[k];
+    const who = ctx.shower(feeler);
+    // The slat the child chose is tried first. A wrong one holds.
+    const tried = result?.value;
+    if (tried && tried !== loose) {
+      ctx.stage.point?.(tried);
+      await ctx.say(who, L().thisHolds);
+    }
     if (!ctx.agreed && result) {
       // Counted from the first slat: first, second, third ...
       for (let i = 0; i <= k; i++) {
@@ -457,7 +465,10 @@ events['mend-railing.wobble'] = {
         await ctx.say(who, L().countOrdinal(i));
       }
     }
-    await ctx.stage.move(b.have[k], SLOT[k], 200);
+    // The loose one wobbles when somebody tries it, then it is fixed.
+    await ctx.stage.move(loose, askew(k), 200);
+    await ctx.stage.wait?.(400);
+    await ctx.stage.move(loose, SLOT[k], 200);
     await ctx.say(who, L().wasLoose(k));
   },
 };

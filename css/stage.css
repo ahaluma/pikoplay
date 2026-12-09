@@ -33,7 +33,8 @@ body{background:var(--sky);color:var(--ink);font:17px/1.45 Fredoka,ui-rounded,sy
   font:700 calc(var(--high)*.5)/1 Fredoka,ui-rounded,system-ui,sans-serif;color:var(--ink);box-shadow:0 5px 0 var(--card-rim);transition:transform .12s,opacity .3s}
 .card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--card-rim)}
 .card svg{height:calc(var(--high) - 12px);width:calc((var(--high) - 12px)*1.2)}
-.card.word{grid-template-columns:auto;font-size:calc(var(--high)*.36)}
+.card.picture{grid-template-columns:auto;padding-inline:8px}
+.card.picture svg{width:calc((var(--high) - 12px)*1.25)}
 .card.chosen{border-color:var(--gold);background:#fff1c7;transform:translateY(-6px)}
 
 /* Fits, does not fit and next: round, all the same size. Between the two thumbs lies 0.3 of a diameter. */

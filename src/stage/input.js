@@ -1,4 +1,4 @@
-// The player's input: cards, thumbs, next, tap and drag, taken over from Eulentour.
+// The player's input: cards, picture cards, thumbs, next, tap and drag, taken over from Eulentour.
 // Every input returns the choice, null after the waiting time, { figure: key } when the player taps a
 // character, or { miss: true } when the player taps beside the goal or lets a thing go beside it.
 //
@@ -177,11 +177,12 @@ export class Input {
     return this.choice(numbers.map((n) => [this.button('card', `${dotPicture(n)}<span>${n}</span>`, String(n)), n]), ms);
   }
 
-  // Word cards, for answers like "more", "fewer", "the same". options: [{ value, label }]. The words are
-  // spoken in the question; the card shows them for the grown-ups who read along.
-  words(options, { ms = WAITING } = {}) {
+  // Picture cards, for answers that are neither a number nor yes or no: the juice lower, as high or higher;
+  // a flavour. options: [{ value, picture, label }], picture an <svg>. The children cannot read yet, so a card
+  // never shows a word; the label is only for screen readers. The answer itself is spoken in the question.
+  pictures(options, { ms = WAITING } = {}) {
     this.clear();
-    return this.choice(options.map((o) => [this.button('card word', `<span>${o.label}</span>`, o.label), o.value]), ms);
+    return this.choice(options.map((o) => [this.button('card picture', o.picture, o.label), o.value]), ms);
   }
 
   // Fits (left, true) or does not fit (right, false).

@@ -99,10 +99,10 @@ export default {
     school: ['{who} claims the railing is made of that part again and again. Is that right?', '{who} says those slats keep coming again. Is that right?'],
   },
   'N11:recognize': {
-    little: ['The first slat: on the left. Which wobbles?', 'Start left at the first. Which slat wobbles?'],
-    middle: ['One slat wobbles. Counting from the first on the left, which is it?', 'Count from the first slat on the left. Which one wobbles?'],
-    big: ['One of the slats wobbles. Counting from the first on the left, which is it?', 'Start counting at the first slat on the left. Which one wobbles?'],
-    school: ['One slat in the railing wobbles. Counting from the first on the left, which one is it?', 'Count the slats from the first one on the left. Which one wobbles?'],
+    little: ['Start left at the first. Which is the {place}?', 'The first is on the left. Where is the {place}?'],
+    middle: ['Start at the first slat on the left. Where is the {place}?', 'Count from the first slat on the left. Where is the {place}?'],
+    big: ['The first slat is on the far left. Which one is the {place}?', 'Start counting at the first slat on the left. Which is the {place}?'],
+    school: ['Counting from the first slat on the left, which one is the {place}?', 'Count the slats from the first one on the left. Which one is the {place}?'],
   },
   'M1:predict': {
     little: ['Which board is long enough?', 'Which board reaches across the hole?'],

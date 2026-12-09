@@ -11,7 +11,9 @@ export default {
   // The words the shared questions fill in (src/play/visit.js, fill).
   words: { things: 'children', figure: 'us', place: 'in the line', singular: { children: '1 child' } },
   ordinalSay: (i) => `${cap(ORDINAL[i])}.`,
-  ordinalLabel: (i) => ORDINAL[i],
+  stepWord: (k) => ORDINAL[k - 1],
+  placeWord: (i) => ORDINAL[i],
+  meSay: 'Me.',
   nameSay: (n) => `${cap(n)}.`,
   numberSay: (n) => `${cap(NUMBER[n])}.`,
   right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
@@ -29,7 +31,6 @@ export default {
 
   // ---------- The steps of blocks (new in PikoPlay)
   stepsLook: ['{Look|Look}, the steps are made of blocks.', 'Every step is made of soft blocks.'],
-  stepSay: (k) => `The ${ORDINAL[k - 1]} step.`,
   onStep: (n, k) => `${cap(n)} is on the ${ORDINAL[k - 1]} step.`,
   blocksSay: (v) => (v === 1 ? 'One block.' : `${cap(NUMBER[v])} blocks.`),
   stepHas: (k) => `The ${ORDINAL[k - 1]} step has ${NUMBER[k]} ${k === 1 ? 'block' : 'blocks'}.`,
@@ -75,7 +76,6 @@ export default {
 
   // ---------- Moving up (Eulentour r.wievielte, r.duJetzt)
   movesUp: ['{Look|Look}, the line is moving.', 'Now it goes faster.'],
-  placeSay: (i) => `The ${ORDINAL[i]} place.`,
   youAreIn: (i) => `You are in the ${ORDINAL[i]} place now.`,
 
   // ---------- Sliding and going on (Eulentour r.ichDran, r.duDran, r.weiter.*)

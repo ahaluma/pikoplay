@@ -6,7 +6,7 @@ export function fakeStage({ answer = null } = {}) {
   let clock = 0;
   const firstAnswer = async (spec) => {
     switch (spec.kind) {
-      case 'number': case 'words': return spec.options[0]?.value ?? spec.options[0];
+      case 'number': case 'picture': return spec.options[0]?.value ?? spec.options[0];
       case 'yesno': return true;
       case 'side': return 'left';
       case 'pick': return spec.ids[0];

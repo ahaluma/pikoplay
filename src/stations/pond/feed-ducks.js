@@ -166,6 +166,17 @@ async function confirmOrCount(ctx, result, ids, text) {
 
 const pluralDucks = (n) => L().ducks(n);
 
+// Where are more ducks, on top or under the water? The child answers with a tap on a duck of that group; any duck
+// of the group with more is right. A friend answering for the group points at one of them.
+function moreWhere(ducks, f) {
+  const under = (id) => f.ids.includes(id);
+  const more = f.m > f.k ? ducks.filter((d) => !under(d)) : f.ids;
+  return {
+    correct: more[0], check: (v) => more.includes(v), pointAt: (v) => v,
+    say: (v) => (under(v) ? L().moreUnder : L().moreOnTop),
+  };
+}
+
 // ---------- The events
 
 const events = {};
@@ -323,9 +334,10 @@ events['feed-ducks.dive'] = {
     'N15:predict': ({ facts: f }) => (f.young ? null : { vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: numberCards(f.k, 1, { min: 1 }) }, correct: f.k, say: (v) => L().underWater(v) }),
     'N7:predict': ({ facts: f }) => (f.young ? null : { answer: { kind: 'number', options: numberCards(f.n, 1, { min: 1 }) }, correct: f.n, say: pluralDucks }),
     'N7:check': ({ facts: f }) => (f.young ? null : { claim: L().claimAll(f.claim, f.claim === f.n), vars: { n: f.claim }, answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (v) => L().right(v) }),
-    'N8-more:recognize': ({ facts: f }) => (f.young || f.m === f.k ? null : {
-      answer: { kind: 'words', options: [{ value: 'top', label: L().onTop }, { value: 'under', label: L().under }] },
-      correct: f.m > f.k ? 'top' : 'under', say: (v) => (v === 'top' ? L().moreOnTop : L().moreUnder),
+    'N8-more:recognize': (ctx, f = ctx.facts) => (f.young || f.m === f.k ? null : {
+      // The child taps a duck of the group it means (no word cards: the children cannot read yet).
+      answer: { kind: 'pick', ids: [...ctx.pond.ducks] },
+      ...moreWhere(ctx.pond.ducks, f),
     }),
   },
   async reveal(ctx, result) {

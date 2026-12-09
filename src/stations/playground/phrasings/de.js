@@ -36,20 +36,20 @@ export default {
 
 export const MOVE_UP = {
   'N11:recognize': {
-    little: ['Zähl von oben. An welcher Stelle stehst du?', 'Fang oben an. Wo stehst du in der Reihe?'],
-    middle: ['Die Reihe ist weitergerückt. Von oben gezählt: An welcher Stelle stehst du?', 'Zähl von oben. An welcher Stelle stehst du jetzt?'],
-    big: ['Ein paar sind schon gerutscht. Von oben gezählt: An welcher Stelle stehst du?', 'Zähl von oben her. An welcher Stelle stehst du jetzt?'],
-    school: ['Die Reihe ist vorgerückt. Von oben gezählt: An welcher Stelle stehst du?', 'Ein paar Kinder sind schon gerutscht. An welcher Stelle stehst du, von oben gezählt?'],
+    little: ['Zähl von oben. Wer steht an {place} Stelle?', 'Fang oben an. Wer steht jetzt an {place} Stelle?'],
+    middle: ['Die Reihe ist weitergerückt. Von oben gezählt: Wer steht an {place} Stelle?', 'Zähl von oben. Wer steht jetzt an {place} Stelle?'],
+    big: ['Ein paar sind schon gerutscht. Von oben gezählt: Wer steht an {place} Stelle?', 'Zähl von oben her. Wer ist jetzt an {place} Stelle?'],
+    school: ['Die Reihe ist vorgerückt. Von oben gezählt: Wer steht jetzt an {place} Stelle?', 'Ein paar Kinder sind schon gerutscht. Wer steht an {place} Stelle, von oben gezählt?'],
   },
 };
 
 // Neu in PikoPlay, die Treppe aus Blöcken: direkt auf Deutsch geschrieben.
 export const WHICH_STEP = {
   'N11:recognize': {
-    little: ['Zähl von unten. Auf welcher Stufe steht {place}?', 'Fang unten an. Auf welcher Stufe steht {place}?'],
-    middle: ['Von unten gezählt: Auf der wievielten Stufe steht {place}?', 'Zähl die Stufen von unten. Auf der wievielten steht {place}?'],
-    big: ['{place} wartet auf der Treppe. Auf der wievielten Stufe von unten?', 'Zähl von unten. Auf der wievielten Stufe steht {place}?'],
-    school: ['Von unten gezählt: Auf der wievielten Stufe steht {place}?', '{place} wartet auf der Treppe. Auf welcher Stufe, von unten gezählt?'],
+    little: ['Zähl von unten. Wer steht auf der {place} Stufe?', 'Fang unten an. Wer ist auf der {place} Stufe?'],
+    middle: ['Von unten gezählt: Wer steht auf der {place} Stufe?', 'Zähl die Stufen von unten. Wer steht auf der {place}?'],
+    big: ['Auf der Treppe warten Kinder. Wer steht auf der {place} Stufe von unten?', 'Zähl von unten. Wer wartet auf der {place} Stufe?'],
+    school: ['Von unten gezählt: Wer wartet gerade auf der {place} Stufe?', 'Auf der Treppe warten Kinder. Wer steht auf der {place} Stufe, von unten gezählt?'],
   },
 };
 
