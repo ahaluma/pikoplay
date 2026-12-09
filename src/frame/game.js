@@ -101,35 +101,41 @@ async function visit(id, stations = null) {
   setLanguage(childLanguage(child));
   const now = Date.now();
   const base = memoryOf(child);
-  if (isTired(timeLeft(child), base.today)) return tired(child, null);
-  // The guest of the day comes along to every place, or nobody does. A new visit after the goodbye (the parents
-  // gave more time) opens the day again.
-  const memory = { ...base, outing: { ...base.outing, ended: false }, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
+  // After the goodbye the day shows only the evening pictures, until the parents give more time.
+  if (base.outing.ended || isTired(timeLeft(child), base.today)) return tired(child, null);
+  // The guest of the day comes along to every place, or nobody does.
+  const memory = { ...base, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
   const p = plan(model, childOf(child.state), { stations: stations ?? stationsNow(memory), memory, now });
   if (p) p.guest = memory.outing.guest;
   const root = gameScreen();
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);
   running = { id, started: Date.now() };
-  let state = child.state, brought = memory.brought;
+  let state = child.state, brought = memory.brought, stay = false;
+  const left = () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now()));
   try {
     const result = await station.play({
-      root, child: { ...child, memory }, model, plan: p, speed, mute,
-      timeLeft: () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now())),
+      root, child: { ...child, memory }, model, plan: p, speed, mute, timeLeft: left,
+      // At home, Piko asks at the end whether we go out again, unless the friends are about to get tired.
+      askOut: () => !isTired(left(), [...memory.today, p.station]),
     });
     state = result?.state ?? state;
     brought = result?.brought ?? brought;
+    stay = Boolean(result?.stay);
   } catch (e) {
     console.error(e); // a broken visit must not lose what was played before
   }
   const played = Date.now() - running.started;
   running = null;
+  // We stay at home: the goodbye was there, so the day ends with the evening pictures.
+  const outing = stay ? { ...memory.outing, ended: true } : memory.outing;
   const saved = update((d) => {
     const next = addPlayTime(d, id, played);
-    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, ...(brought ? { brought } : {}) }, p, Date.now()) } : c)) };
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}) }, p, Date.now()) } : c)) };
   });
   const after = childById(saved, id);
   if (!after) return home();
+  if (stay) return tired(after, p.station);
   if (isTired(timeLeft(after), memoryOf(after).today)) return tired(after, p.station);
   signpost(id, p.station);
 }
@@ -184,7 +190,7 @@ function between(id) {
 // The play time is over (docs/station-plans.md, "The day"): back at the signpost the friends get tired and say
 // goodbye until tomorrow. Then three quiet pictures close the day: Piko at home with a big ball, the child's
 // character at home with a big ball, and the starry sky. The last one stays until the house is tapped. After the
-// goodbye, the same day shows only the pictures. Parents can give more time in their area.
+// goodbye (here or at home), the same day shows only the pictures. Parents can give more time in their area.
 // from: the station the group comes back from; null when the day is picked up again.
 async function tired(child, from) {
   setLanguage(childLanguage(child));

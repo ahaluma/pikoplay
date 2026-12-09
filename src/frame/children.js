@@ -118,5 +118,8 @@ export function addPlayTime(data, id, ms, now = new Date()) {
   return replace(data, id, (c) => ({ ...c, today: { day: today(now), ms: playedToday(c, now) + Math.max(0, ms) } }));
 }
 
-// "Play again today", from the parents' area: today's time starts again. The knowledge state stays.
-export const restartToday = (data, id) => replace(data, id, (c) => ({ ...c, today: null }));
+// "Play again today", from the parents' area: today's time starts again, and a day that ended with the goodbye
+// opens again (memory.outing.ended, src/frame/day.js). The knowledge state stays.
+export const restartToday = (data, id) => replace(data, id, (c) => ({
+  ...c, today: null, ...(c.memory?.outing ? { memory: { ...c.memory, outing: { ...c.memory.outing, ended: false } } } : {}),
+}));

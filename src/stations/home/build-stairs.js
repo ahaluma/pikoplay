@@ -11,6 +11,7 @@
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { goOut, asks } from './go-out.js';
 import { LINES } from './stairs-lines.js';
 import PHRASINGS from './stairs-phrasings.js';
 import { OFF, ROOM_STAND, LIE, SIT, UNDER_BED, BY_BED, stairsFor, STAIR_PICTURES as P, STAIR_SIZE as SIZE } from './scene.js';
@@ -379,14 +380,15 @@ export default {
   async end(ctx) {
     const { stage, v } = ctx;
     // Going on: down the stairs and out (the climb always comes, but the end does not rely on it).
-    if (v.inBed) await talk(ctx, 'moveOn');
+    // When Piko asks whether we go out again, she asks once everybody is down.
+    const asking = asks(ctx);
+    if (v.inBed && !asking) await talk(ctx, 'moveOn');
     for (const r of ctx.roles) {
       if (!v.inBed) break;
       await stage.walk(ctx.character(r), v.g.bed, 400);
       await climbDown(ctx, r, v.n - 1);
     }
-    if (!v.inBed) await talk(ctx, 'moveOn');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
+    await goOut(ctx, v.inBed ? null : () => talk(ctx, 'moveOn'), asking);
   },
   events,
 };

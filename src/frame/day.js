@@ -6,7 +6,8 @@
 //   turn      'child' or 'friend': who chooses the next place at the signpost
 //   chooser   'piko' or 'guest': which friend chooses when it is a friend's turn
 //   back      the group has come back to the signpost once today (said only the first time)
-//   ended     the friends got tired and said goodbye; the day shows only the evening pictures now
+//   ended     the friends said goodbye (tired at the signpost, or we stayed at home); the day shows only the
+//             evening pictures now, until the parents give more time (restartToday)
 import { PICKABLE } from '../../content/characters.js';
 import { soundsUnlikeChild } from '../stage/voices.js';
 import { goals, rankActivities, activityValue } from '../core/controller.js';
