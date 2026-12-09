@@ -198,5 +198,8 @@ the rug (two rows), `pile:me` and `pile:piko` the pairs found, `pairAt(side, j)`
 `row:me`, `row:piko` the rows to tap; `card(0)` is the back of a card. For hiding beads, `string` is the string
 across the rug (`beadAt(j, n)`: bead j of n on it), `bag:me` and `bag:piko` the bags at its ends, and
 `starAt(side, k)` star k beside a bag; the pictures `string` (n light marks, so a gap shows), `bag` (a blue or red
-ribbon), `cloth` (covers a string of n) and `star`.
+ribbon), `cloth` (covers a string of n) and `star`. For guessing the colour, `guess:0` to `guess:2` are the colour
+buttons (picture `button`), `choice:0` and `choice:1` the two pictures to choose the game at the machine (picture
+`choice('race' | 'colours')`), `board:3` the fourth chalkboard, and `machine(turn, inside)` draws the counted balls
+inside.
 `src/stations/treehouse/scene.js` gives the places in script units (here the stage's own units).

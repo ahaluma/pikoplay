@@ -31,15 +31,38 @@ export default {
     school: ['Compare the two rows. Who has more pairs?', 'Who found more pairs, you or me?'],
   },
   'N19:recognize': {
-    little: ['How many more pairs is that?', 'How many more pairs?'],
-    middle: ['How many more pairs is that?', 'Look at the rows. How many more pairs?'],
-    big: ['Look where the shorter row ends. How many more pairs?', 'How many more pairs are in the long row?'],
-    school: ['Look where the shorter row ends. How many more pairs is that?', 'Compare the rows. How many more pairs has the long one?'],
+    little: ['How many more {things} is that?', 'How many more {things}?'],
+    middle: ['How many more {things} is that?', 'Look at the rows. How many more {things}?'],
+    big: ['Look where the shorter row ends. How many more {things}?', 'How many more {things} are in the long row?'],
+    school: ['Look where the shorter row ends. How many more {things} is that?', 'Compare the rows. How many more {things} has the long one?'],
   },
   'N5:do': {
     little: ['Can you put {n} balls in?', '{n} balls in the track, please.'],
     middle: ['Can you put {n} balls in?', 'Can you put {n} balls in the track?'],
     big: ['Can you put exactly {n} balls in the track?', 'Take your balls. Can you put {n} in?'],
     school: ['Can you put exactly {n} of your balls in the track?', 'Take your balls. Can you put exactly {n} in?'],
+  },
+};
+// Guess the colour: before a guess (colour) and afterwards in the rows (kept).
+export const colour = {
+  'N8-more:recognize': {
+    little: ['Which colour is there most of?', 'Which colour has the most?'],
+    middle: ['Which colour has the most balls inside?', 'Look in the machine. Which colour is there most of?'],
+    big: ['Look closely in the machine. Which colour has the most?', 'Which colour is there most of in the machine?'],
+    school: ['Look closely in the machine. Which colour has the most balls?', 'Which colour comes up most often in the machine?'],
+  },
+  'G13:predict': {
+    little: ['Can {things} come out?', 'Might {things} come out?'],
+    middle: ['Can {things} come out now?', 'Look in the machine. Can {things} come out?'],
+    big: ['Look in the machine. Can {things} come out?', 'Is it possible that {things} come out?'],
+    school: ['Look in the machine. Is it possible that {things} come out?', 'Can {things} come out at all now?'],
+  },
+};
+export const kept = {
+  'N8-more:recognize': {
+    little: ['Who has more balls?', 'Who kept more?'],
+    middle: ['Who kept more balls?', 'Look at the rows. Who has more balls?'],
+    big: ['Look at both rows. Who kept more balls?', 'Who has more balls, you or me?'],
+    school: ['Compare the two rows. Who kept more balls?', 'Who kept more balls, you or me?'],
   },
 };

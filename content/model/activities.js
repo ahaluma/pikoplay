@@ -627,7 +627,8 @@ export default [
     orders: [
       // The game; after the ball machine the balls go back into the track (and how many are still missing), after
       // memory the pairs lie in two rows (who has more, how many more).
-      ['play-treehouse.game', 'play-treehouse.back', 'play-treehouse.left', 'play-treehouse.more'],
+      // Guessing the colour: before a guess (colour), afterwards the balls kept in two rows (kept, more).
+      ['play-treehouse.game', 'play-treehouse.colour', 'play-treehouse.kept', 'play-treehouse.back', 'play-treehouse.left', 'play-treehouse.more'],
     ],
     parents: {
       why: 'A game against each other, and a short talk afterwards: who has more, how many more, how many are missing?',
@@ -642,7 +643,11 @@ export default [
         questions: ranged('N5:do', [3, 5]), layout: 'track' },
       { id: 'play-treehouse.left', what: 'Only after the balls went back: Piko adds hers, and places stay empty. How many balls are still missing?',
         questions: ranged('N15:apply', [5, 10]), layout: 'track' },
-      { id: 'play-treehouse.more', what: 'After memory, when somebody has more: how many more pairs is that?',
+      { id: 'play-treehouse.colour', what: 'Guessing the colour, before a guess: which colour is there most of in the machine? Can balls of this colour come out at all?',
+        questions: [...ranged('N8-more:recognize', [5, 10]), 'G13:predict'], layout: 'track' },
+      { id: 'play-treehouse.kept', what: 'After guessing the colour: the balls each kept lie in two rows. Who kept more?',
+        questions: ranged('N8-more:recognize', [5]), layout: 'rows' },
+      { id: 'play-treehouse.more', what: 'After memory or guessing the colour, when somebody has more: how many more is that?',
         questions: ranged('N19:recognize', [5, 10]), layout: 'rows' },
     ],
   },
