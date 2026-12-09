@@ -679,6 +679,31 @@ export default {
     big: ['Look closely. Which of these things is {place}?', 'Can you find something here that is {place}?'],
     school: ['Look at the shapes closely. Which thing is {place}?', 'Which of these things is {place}? Look at the shape.'],
   },
+  // Shapes and solids in the jumping room (S4 check, G8 recognize, predict and check).
+  'S4:check': {
+    little: ['{who} says so. Is that right?', 'Is {who} right?'],
+    middle: ['{who} says what shape it is. Is that right?', 'Is {who} right about the shape?'],
+    big: ['{who} is sure about the shape. Is that right?', 'Look at the shape. Is {who} right?'],
+    school: ['{who} is sure what shape this is. Is that right?', 'Look at the shape closely. Is {who} right?'],
+  },
+  'G8:predict': {
+    little: ['Will it roll down?', 'Does it roll?'],
+    middle: ['Will this block roll down the slope?', 'Look at the block. Will it roll?'],
+    big: ['Look at its shape. Will this block roll down the slope?', 'Will this block roll down, do you think?'],
+    school: ['Look at the shape of the block. Will it roll down the slope?', 'Will this block roll down the slope or stay put?'],
+  },
+  'G8:recognize': {
+    little: ['Which one can hold a block?', 'Which one can we stack on?'],
+    middle: ['Which block can we put another block on?', 'On which block will a block stay on top?'],
+    big: ['Look at the shapes. Which block can we put another block on?', 'On which block will another block stay on top?'],
+    school: ['Look at the shapes closely. Which block can we put another block on?', 'On which of these blocks will another block stay on top?'],
+  },
+  'G8:check': {
+    little: ['{who} says so. Is that right?', 'Is {who} right?'],
+    middle: ['{who} says a block stays on top. Is that right?', 'Is {who} right about the tower?'],
+    big: ['{who} is sure a block stays on top there. Is that right?', 'Look at the shape. Is {who} right?'],
+    school: ['{who} is sure another block will stay on top there. Is that right?', 'Look at the shape of the block. Is {who} right?'],
+  },
   // Tidying up the bedroom (P1 recognize, S1 do and recognize, S6 predict).
   'P1:recognize': {
     little: ['Where does this go?', 'Which ones does it go with?'],

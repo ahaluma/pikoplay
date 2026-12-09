@@ -1,0 +1,85 @@
+// What the friends say with the soft blocks in the jumping room, in English (docs/languages.md). Eulentour has no
+// jumping room: the lines are new. The same keys as shapes-lines/de.js. Conversations are lists of turns
+// [who, line]: 'a' a friend, 'b' another friend ('b?' only when there is one), 'p' the player's character (it
+// only asks).
+const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+const NAME = { sphere: 'sphere', cube: 'cube', cylinder: 'cylinder', cuboid: 'cuboid', cone: 'cone' };
+const A = { sphere: 'a sphere', cube: 'a cube', cylinder: 'a cylinder', cuboid: 'a cuboid', cone: 'a cone' };
+
+export default {
+  // The words the shared questions fill in (src/play/visit.js, fill).
+  words: { things: 'blocks', figure: 'Piko', place: 'the sphere', singular: { blocks: '1 block' } },
+  things: { blocks: 'blocks' },
+  shape: Object.fromEntries(Object.entries(NAME).map(([k, n]) => [k, { nom: `the ${n}` }])),
+
+  // ---------- Arriving
+  arrive: [
+    [['a', 'Hooray, the jumping room!'], ['a', 'But the soft blocks are lying everywhere.'], ['p', 'Will you help me tidy up?'], ['b?', 'Sure. Then we can jump.']],
+    [['a', 'Look, the blocks are all over the room.'], ['p', 'Can you help me tidy up?'], ['a', 'Of course. And then we jump!']],
+  ],
+
+  // ---------- The blocks into their baskets
+  eachBasket: ['Every shape has its basket.', 'Look, there is a shape on every basket.'],
+  whereTo: ['And this one?', 'Where does this block go?'],
+  toBasket: { sphere: 'With the spheres.', cube: 'With the cubes.', cylinder: 'With the cylinders.', cuboid: 'With the cuboids.' },
+  belongs: {
+    sphere: ['That is a sphere. It goes with the spheres.', 'It is round all over. It goes with the spheres.'],
+    cube: ['That is a cube. It goes with the cubes.', 'It has corners everywhere. It goes with the cubes.'],
+    cylinder: ['That is a cylinder. It goes with the cylinders.', 'It is round at the top and the bottom. It goes with the cylinders.'],
+    cuboid: ['That is a cuboid. It goes with the cuboids.', 'It is long and has corners. It goes with the cuboids.'],
+  },
+  rollsOut: 'Oops! The sphere rolls out of the basket again.',
+  kindTogether: { sphere: 'The spheres with the spheres.', cube: 'The cubes with the cubes.', cylinder: 'The cylinders with the cylinders.', cuboid: 'The cuboids with the cuboids.' },
+  rest: ['We will put the rest away together.', 'And now all together.'],
+  allIn: ['Now every block is in its basket.', 'All the blocks are tidied away.'],
+
+  // ---------- Which block is which?
+  takeOut: ['I will take one out of every basket.', 'Look, one of every shape.'],
+  thisOne: 'This one.',
+  claim: (k) => `That is ${A[k]}.`,
+  rightSay: (yes) => (yes ? 'Yes, I think so too.' : 'No, I do not think so.'),
+  thatIs: (k) => `That is ${A[k]}.`,
+  isHere: (k) => `The ${NAME[k]} is here.`,
+  about: {
+    sphere: 'It is round all over.', cube: 'It has corners and edges everywhere.', cylinder: 'It is round at the top and the bottom.',
+    cuboid: 'It is long and has corners.', cone: 'It has a circle at the bottom and a point at the top.',
+  },
+  backIn: ['And back into the baskets.', 'They go back into their baskets.'],
+
+  // ---------- Does it roll?
+  onSlope: ['I will put a block on top of the slope.', 'Look, I will put this one on top of the slope.'],
+  rollSay: (yes) => (yes ? 'Yes, it rolls.' : 'No, it stays put.'),
+  letGo: ['Off it goes!', 'I will let go.'],
+  rollsAway: (k) => `The ${NAME[k]} rolls down and on and on!`,
+  fetch: ['I will get the block back.', 'Stop, I will get the block!'],
+  stays: (k) => `The ${NAME[k]} stays put. It has corners.`,
+  standing: 'The cylinder stands on its round bottom. Like that it does not roll.',
+  layDown: 'And if we lay it down?',
+  nowRolls: 'Now it rolls!',
+
+  // ---------- Can we put one on top?
+  tower: ['We are building a tower.', 'I want to build a tower.'],
+  holdUp: ['I still have a little cube. Where shall it go?', 'Where shall I put this cube?'],
+  onThis: 'On this one.',
+  stackClaim: (k) => `We can put a block on the ${NAME[k]}.`,
+  falls: (k) => `Oops! It falls off. ${k === 'sphere' ? 'The sphere is round all over.' : `The ${NAME[k]} has a point at the top.`}`,
+  holds: (k) => `It stays on top. The ${NAME[k]} is flat on top.`,
+  towerStands: ['Now the tower stands.', 'A tower of soft blocks!'],
+
+  // ---------- Jumping wildly
+  allTidy: ['Everything is tidy. Now we jump!', 'Done! Onto the mat!'],
+  weJump: (n) => `We jump ${NUMBER[n]} times!`,
+  count: (i) => `${cap(NUMBER[i] ?? String(i))}!`,
+  jumpsWere: (n) => (n === 1 ? 'That was one jump.' : `That was ${NUMBER[n] ?? n} jumps.`),
+  moreFun: 'Even more jumps! That is fun.',
+  goOn: (d) => (d === 1 ? 'One more to go. Jump again!' : `${cap(NUMBER[d])} more to go. Keep jumping!`),
+  wild: ['And now everybody jumps wildly!', 'Now we all jump together!'],
+  whee: ['Hooray!', 'Whee, it is so soft!'],
+
+  // ---------- Going on
+  moveOn: [
+    [['a', 'Phew, that was funny.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
+    [['a', 'I am all out of breath.'], ['p', 'Where are we going now?'], ['a', 'We go to the crossroads.']],
+  ],
+};

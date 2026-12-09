@@ -136,3 +136,15 @@ export function stairsFor(n) {
 
 export const STAIR_PICTURES = { stair: (colour, k, lying = false) => thingPicture('stair', (lying ? 100 : 0) + colour * 10 + k) };
 export const STAIR_SIZE = { stair: stairSize, mark: (s) => [STAIR_BLOCK.w * s / 2, STAIR_BLOCK.h * s / 2] };
+
+// ---------- Shapes from soft blocks in the jumping room
+
+export const BASKET = [0, 1, 2, 3].map((j) => at(`basket:${j}`));
+export const SOLID_AT = Array.from({ length: 8 }, (_, i) => at(`solid:${i}`));
+export const ROW = Array.from({ length: 5 }, (_, i) => at(`row:${i}`));
+export const SLOPE = { base: at('slope'), top: at('slope:top'), end: at('slope:end'), away: at('slope:away') };
+export const SOFT_PICTURES = {
+  solid: (kind, colour, lying = false) => thingPicture('soft-solid', (lying ? 100 : 0) + kind * 10 + colour),
+  basket: (kind) => thingPicture('soft-basket', kind), slope: () => thingPicture('soft-slope'),
+};
+export const SOFT_SIZE = { solid: THING_SIZE['soft-solid'], basket: THING_SIZE['soft-basket'], slope: THING_SIZE['soft-slope'] };

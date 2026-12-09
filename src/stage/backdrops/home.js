@@ -93,9 +93,12 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'lie:0' to 'lie:4'   a fallen step lying on the floor     'sit:piko'   sitting up on the platform
 //   'under:platform'     under the platform, where blocks roll   'by:platform'   standing in front of it
 //   'mat:piko'           landed on the jumping mat
+//   'basket:0' to 'basket:3'   the baskets of soft blocks, one per shape      'solid:0' to 'solid:7'   blocks on the floor
+//   'row:0' to 'row:4'   blocks standing in a row      'slope', 'slope:top', 'slope:end', 'slope:away'   the soft
+//                        slope, a block on top of it, at its foot, rolled on
 export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right',
   'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door',
-  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'play', 'lie', 'sit', 'under', 'mat'];
+  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'play', 'lie', 'sit', 'under', 'mat', 'basket', 'solid', 'row', 'slope'];
 export function place(name, L) {
   const parts = String(name).split(':');
   const [a, b, c] = parts, i = Number(b), j = Number(c);
@@ -120,6 +123,10 @@ export function place(name, L) {
   if (a === 'lie') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < LIE.length ? field(LIE[i][0], LIE[i][1], 1.2, 0.5) : null;
   if (a === 'sit') return parts.length === 2 && SIT[b] !== undefined ? field(SIT[b], PLATFORM.top, 0.5, 0.4) : null;
   if (a === 'play') return parts.length === 2 && PLAY_WAIT[b] !== undefined ? field(PLAY_WAIT[b], GROUND, 0.6, 0.4) : null;
+  if (a === 'basket') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < BASKETS.length ? field(BASKETS[i], 7.45, 0.7, 0.5) : null;
+  if (a === 'solid') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < SOLID_AT.length ? field(SOLID_AT[i][0], SOLID_AT[i][1], 0.4, 0.4) : null;
+  if (a === 'row') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < 5 ? field(5.8 + 1.5 * i, 6.2, 0.45, 0.45) : null;
+  if (a === 'slope' && SLOPE[b ?? 'base']) return field(...SLOPE[b ?? 'base'], 0.45, 0.4);
   if (a === 'mat') return parts.length === 2 && ON_MAT[b] !== undefined ? field(ON_MAT[b], 6.55, 0.6, 0.4) : null;
   if (a === 'room') return parts.length === 2 && ROOM_WAIT[b] !== undefined ? field(ROOM_WAIT[b], ROOM_FLOOR, 0.6, 0.4) : null;
   const spot0 = BEDROOM_SPOTS[name] ?? STAIRS_SPOTS[name];
@@ -207,6 +214,11 @@ const ON_MAT = { piko: 15.3, player: 16.8, guest: 18.2 };
 // The steps stand on the floor left of the platform and reach up to its top (src/stations/home/scene.js).
 export const STAIRS = { right: PLATFORM.from, floor: PLATFORM.floor, top: PLATFORM.top, span: 4.1 };
 export { PLATFORM };
+// Shapes from soft blocks: the baskets, where the blocks lie on the floor, the slope (its bottom middle, a block
+// on top of it, at its foot, rolled on).
+const BASKETS = [5.4, 7.6, 9.8, 12.0];
+const SOLID_AT = [[3.9, 5.5], [5.6, 5.95], [7.3, 5.45], [9.0, 5.95], [10.7, 5.5], [12.2, 6.0], [6.5, 6.6], [10.0, 6.65]];
+const SLOPE = { base: [3.0, 6.95], top: [1.95, 5.7], end: [4.7, 6.6], away: [6.4, 6.75] };
 const STAIRS_SPOTS = { 'under:platform': { x: 16.4, y: 4.3 }, 'by:platform': { x: 14.6, y: GROUND } };
 
 // The door on the left and the dresser on the right, with cups behind glass at the top.

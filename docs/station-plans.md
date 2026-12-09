@@ -786,6 +786,27 @@ building:
   to the soft platform instead of the loft bed, blocks roll under the platform, and in the end everybody climbs up
   and jumps down onto the big mat, one after the other (`plans/kinderzimmer-huepfzimmer-plan.md`, part 2 A).
 
+### Shapes in the jumping room (new, approved 9 December 2026)
+
+From the plan `plans/kinderzimmer-huepfzimmer-plan.md`, part 2 B. Eulentour has no jumping room: all lines are
+new, the German written directly in German. **Built in two steps**: first the shapes (this activity, "Shapes in
+the jumping room"), then the patterns of soft blocks (the snake, the wrong block, longer patterns, building it
+again) in their own PR.
+
+- The soft blocks lie all over the floor: sphere and cube, then the cylinder, then the cuboid (the knob `shapes`,
+  2 to 4), two of each. They go into their baskets by shape (P1 do by tap or drag, P1 recognize: which basket
+  does this one go in). A block in the wrong basket stays there until somebody looks; a sphere rolls out by itself.
+- One of each shape stands in a row: which block is the sphere (S4 recognize)? Somebody holds one up and says
+  what it is: is that right (S4 check)? The block the child points at is lifted and named.
+- From six: a block is put on top of the soft slope, will it roll down (G8 predict)? It is let go: the sphere and
+  the lying cylinder roll away and are fetched, the cube and the cuboid stay, the standing cylinder stays and is
+  then laid down and rolls.
+- From six: we build a tower, which block can we put the little cube on (G8 recognize), or somebody says we can
+  put it on this one (G8 check)? It is tried: on the sphere or the cone it falls off onto the soft floor.
+- At the end everybody goes onto the mat: jump three times (later five, N5 do). Every tap makes the player's
+  character jump once and a friend counts along. Too many jumps are more fun; too few, and the friend says how many
+  are still to go. Then everybody jumps wildly.
+
 ## Pond: over the ditch (approved 9 December 2026)
 
 From Eulentour T2 "Über den Graben" (`js/stationen/teich/T2.js`, sentences in `js/stationen/teich/saetze.js`:

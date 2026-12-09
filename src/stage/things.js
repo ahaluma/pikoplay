@@ -374,6 +374,35 @@ function stair(i) {
 export const stairSize = (k, lying = false) => (lying ? [k * STAIR_BLOCK.h / 2, STAIR_BLOCK.w / 2] : [STAIR_BLOCK.w / 2, k * STAIR_BLOCK.h / 2]);
 Object.assign(PICTURE, { stair: (i = 1) => stair(i) });
 
+// ---------- Home: shapes from soft blocks in the jumping room
+
+// The soft solids: 0 sphere, 1 cube, 2 cylinder, 3 cuboid, 4 cone. i: kind times ten plus a colour (STAIR_COLOURS);
+// plus 100 for a cylinder lying on its side (it rolls). Origin in the middle, seen a little from above and the
+// side, so the solids look solid.
+export const SOLIDS = ['sphere', 'cube', 'cylinder', 'cuboid', 'cone'];
+function softSolid(i) {
+  const lying = i >= 100, k = Math.floor((i % 100) / 10) % SOLIDS.length, c = i % 10 % STAIR_COLOURS.length;
+  const f = STAIR_COLOURS[c], e = STAIR_DARK[c], line = `stroke="${e}" stroke-width="3" stroke-linejoin="round"`;
+  const shine = (d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+  if (SOLIDS[k] === 'sphere') return `<circle r="20" fill="${f}" ${line}/>${shine('M-9 -10 Q-4 -15 3 -14')}`;
+  if (SOLIDS[k] === 'cube') return `<path d="M-19 20 V-12 L-10 -20 H20 V12 L11 20Z" fill="${f}" ${line}/><path d="M-19 -12 H11 L20 -20 M11 -12 V20" fill="none" ${line}/>${shine('M-14 -6 H4')}`;
+  if (SOLIDS[k] === 'cuboid') return `<path d="M-30 14 V-6 L-22 -14 H32 V6 L24 14Z" fill="${f}" ${line}/><path d="M-30 -6 H24 L32 -14 M24 -6 V14" fill="none" ${line}/>${shine('M-25 -1 H12')}`;
+  if (SOLIDS[k] === 'cone') return `<path d="M0 -22 L18 14 A18 6 0 0 1 -18 14Z" fill="${f}" ${line}/>${shine('M-4 -10 L-9 2')}`;
+  if (lying) return `<path d="M-20 -14 H16 V14 H-20Z" fill="${f}" ${line}/><ellipse cx="16" cy="0" rx="6" ry="14" fill="${f}" ${line}/>${shine('M-14 -8 H8')}`;
+  return `<path d="M-15 -14 V14 A15 6 0 0 0 15 14 V-14" fill="${f}" ${line}/><ellipse cx="0" cy="-14" rx="15" ry="6" fill="${f}" ${line}/>${shine('M-10 -4 V8')}`;
+}
+// A basket for one kind of solid: the solid drawn small on a label in front. i: the kind.
+function softBasket(i) {
+  let weave = '';
+  for (let x = -30; x <= 30; x += 10) weave += `M${x} -12 L${x * 0.85} 22 `;
+  return `<path d="M-38 -14 H38 L32 24 H-32Z" fill="#e2b46a" stroke="#9a6a2c" stroke-width="3" stroke-linejoin="round"/><path d="${weave}" stroke="#b98a45" stroke-width="2"/>`
+    + `<path d="M-38 -14 H38" stroke="#9a6a2c" stroke-width="6" stroke-linecap="round"/><rect x="-16" y="-8" width="32" height="26" rx="5" fill="#fffaf0" stroke="#9a6a2c" stroke-width="2"/>`
+    + `<g transform="translate(0 5) scale(0.48)">${softSolid((i % SOLIDS.length) * 10 + 2)}</g>`;
+}
+// The soft slope: a wedge, high on the left, low on the right. Origin in the middle of its bottom edge.
+const SOFT_SLOPE = '<path d="M-80 0 V-52 Q-80 -58 -73 -56 L80 -4 V0Z" fill="#9ad67a" stroke="#5f9a3e" stroke-width="3" stroke-linejoin="round"/><path d="M-72 -46 L68 -6" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>';
+Object.assign(PICTURE, { 'soft-solid': (i = 0) => softSolid(i), 'soft-basket': (i = 0) => softBasket(i), 'soft-slope': () => SOFT_SLOPE });
+
 // ---------- The playground: the steps up to the slide
 
 // One soft block of the steps: i is the number of steps (3, 5 or 10) times ten plus the colour. Its size comes
@@ -433,7 +462,7 @@ export const THING_SIZE = {
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
-  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
+  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

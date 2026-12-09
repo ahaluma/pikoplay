@@ -170,7 +170,11 @@ in front of it), up on the platform the friends sit at `sit:*`, and they land on
 steps stand comes from `STAIRS` (the floor, the top of the platform and its left edge): `stairsFor(n)` in
 `src/stations/home/scene.js` gives the places of n steps, each one block higher than the one before, the top one
 reaching the top of the platform. The thing `stair` (colour times ten plus the blocks, plus 100 when it lies on
-its side; `STAIR_COLOURS`, `stairSize`) is in `src/stage/things.js`.
+its side; `STAIR_COLOURS`, `stairSize`) is in `src/stage/things.js`. For the shapes the baskets stand at `basket:0` to
+`basket:3`, the soft blocks lie at `solid:0` to `solid:7` or stand in a row at `row:0` to `row:4`, and the soft slope
+is at `slope` (a block on top `slope:top`, at its foot `slope:end`, rolled on `slope:away`). The things
+`soft-solid` (`SOLIDS`: sphere, cube, cylinder, cuboid, cone; kind times ten plus a colour, plus 100 for a lying
+cylinder), `soft-basket` (the kind on its label) and `soft-slope` are in `src/stage/things.js`.
 
 ## The ditch
 

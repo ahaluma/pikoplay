@@ -111,7 +111,8 @@ export default [
   },
   {
     // Home (Eulentour H1 to H3, docs/station-plans.md): the house of the player's character, reached by the home
-    // sign. Baking a cake, laying the table and eating, tidying the bedroom, building the staircase to the loft bed.
+    // sign. Baking a cake, laying the table and eating, tidying the bedroom; in the jumping room building the
+    // staircase up to the platform, and shapes from soft blocks.
     id: 'home', name: 'Home', kind: 'place',
     wish: ['Shall we play at my place?', 'Let us go to your place. We could bake a cake.'],
     limit: { questions: 3 },
@@ -126,8 +127,10 @@ export default [
         { id: 'table', what: 'places at the table in the end', from: 3, to: 5, learning: true },
         // How many steps the staircase up to the platform in the jumping room has: three for the youngest, four or five later.
         { id: 'steps', what: 'steps up to the platform', from: 3, to: 5, learning: true },
+        // How many shapes of soft blocks there are in the jumping room: sphere and cube, then the cylinder, then the cuboid.
+        { id: 'shapes', what: 'shapes of soft blocks', from: 2, to: 4, learning: true },
       ],
-      activities: ['bake-cake', 'lay-table', 'tidy-room', 'build-stairs'],
+      activities: ['bake-cake', 'lay-table', 'tidy-room', 'build-stairs', 'soft-shapes'],
     },
   },
   {
