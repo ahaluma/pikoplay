@@ -351,7 +351,7 @@ const TEDDY = '<circle cx="-11" cy="-20" r="6" fill="#a86b3c"/><circle cx="11" c
 const WIGGLE = '<g fill="none" stroke="#2b1a10" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M-10 -14 q8 14 0 28"/><path d="M0 -20 q11 20 0 40"/><path d="M10 -14 q8 14 0 28"/></g>';
 Object.assign(PICTURE, { wiggle: () => WIGGLE, toy: (i = 0) => toy(i), toybox: (i = 0) => toybox(i), shapebox: () => shapebox(), block: (i = 0) => block(i), ball: () => BALL, teddy: () => TEDDY });
 
-// ---------- Home: the staircase to the loft bed
+// ---------- Home: the staircase to the platform in the jumping room
 
 // A step is a tower of soft blocks, all of one colour. i: colour times ten plus the number of blocks; plus 100
 // when the tower has fallen over and lies on its side. Origin in the middle of the tower. A block is STAIR_BLOCK

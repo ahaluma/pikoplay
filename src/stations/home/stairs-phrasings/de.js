@@ -1,4 +1,4 @@
-// Die eigenen Formulierungen der Treppe, auf Deutsch: die Stufen, die Klötze, das Bett. Eulentour hat keine
+// Die eigenen Formulierungen der Treppe, auf Deutsch: die Stufen, die Klötze, die Plattform. Eulentour hat keine
 // Treppe; die Sätze sind direkt auf Deutsch geschrieben (docs/languages.md), das Ordnen nach Eulentour G2.
 export default {
   'M2:do': {
@@ -32,9 +32,9 @@ export default {
     school: ['Die Stufe braucht {n} Klötze, hat aber nur {m}. Wie viele Klötze fehlen noch?', 'Die oberste Stufe soll {n} Klötze haben. Sie hat {m}. Wie viele fehlen?'],
   },
   'N6:recognize': {
-    little: ['Wie viele Stufen sind es?', 'Wie viele Stufen bis zum Bett?'],
-    middle: ['Wie viele Stufen sind es bis zum Bett?', 'Schau dir die Treppe an. Wie viele Stufen sind es?'],
-    big: ['Schau dir die Treppe an. Wie viele Stufen sind es bis zum Bett?', 'Wie viele Stufen steigen wir bis zum Bett hinauf?'],
-    school: ['Schau dir die ganze Treppe an. Wie viele Stufen führen zum Bett hinauf?', 'Wie viele Stufen müssen wir bis zum Bett hinaufsteigen?'],
+    little: ['Wie viele Stufen sind es?', 'Wie viele Stufen bis zur Plattform?'],
+    middle: ['Wie viele Stufen sind es bis zur Plattform?', 'Schau dir die Treppe an. Wie viele Stufen sind es?'],
+    big: ['Schau dir die Treppe an. Wie viele Stufen sind es bis zur Plattform?', 'Wie viele Stufen steigen wir bis zur Plattform hinauf?'],
+    school: ['Schau dir die ganze Treppe an. Wie viele Stufen führen zur Plattform hinauf?', 'Wie viele Stufen müssen wir bis zur Plattform hinaufsteigen?'],
   },
 };

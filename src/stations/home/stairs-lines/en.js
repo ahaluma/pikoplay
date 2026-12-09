@@ -1,7 +1,7 @@
-// What the friends say while building the staircase to the loft bed, in English (docs/languages.md). Eulentour
+// What the friends say while building the staircase to the platform in the jumping room, in English (docs/languages.md). Eulentour
 // has no staircase: the lines are new. The same keys as stairs-lines/de.js. Conversations are lists of turns
 // [who, line]: 'a' a friend, 'b' another friend ('b?' only when there is one), 'p' the player's character (it
-// only asks). It is the player's room and the player's bed.
+// only asks). The jumping room is in the player's house.
 const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const blocks = (n) => (n === 1 ? 'one block' : `${NUMBER[n]} blocks`);
@@ -13,8 +13,8 @@ export default {
 
   // ---------- Arriving
   arrive: [
-    [['a', 'Oh! Your staircase has fallen apart.'], ['p', 'Will you help me build it again?'], ['b?', 'Yes, of course.'], ['a', 'Then we can climb up to your bed.']],
-    [['a', 'Look. The steps are lying all over the floor.'], ['p', 'Can you help me build the staircase again?'], ['a', 'Yes. Then we can climb up to your bed.']],
+    [['a', 'Oh! The staircase to the platform has fallen apart.'], ['p', 'Will you help me build it again?'], ['b?', 'Yes, of course.'], ['a', 'Then we can climb up and jump onto the mat.']],
+    [['a', 'Look. The steps are lying all over the jumping room.'], ['p', 'Can you help me build the staircase again?'], ['a', 'Yes. And then we jump!']],
   ],
 
   // ---------- The steps in order
@@ -40,28 +40,30 @@ export default {
   // ---------- The top step wobbles
   tryTop: ['I will try the top step.', 'I will climb up to the top.'],
   wobbles: ['Whoa! It wobbles.', 'Oops! It is falling apart.'],
-  rolled: (d) => (d === 1 ? 'A block rolled under the bed.' : `${cap(NUMBER[d])} blocks rolled under the bed.`),
+  rolled: (d) => (d === 1 ? 'A block rolled under the platform.' : `${cap(NUMBER[d])} blocks rolled under the platform.`),
   needSay: (x) => `It needs ${blocks(x)}.`,
   missingSay: (x) => (x === 1 ? 'One is missing.' : `${cap(NUMBER[x])} are missing.`),
-  getBlocks: ['I will get the blocks from under the bed.', 'I will get them.'],
+  getBlocks: ['I will get the blocks from under the platform.', 'I will get them.'],
   getBlocksMine: [
-    [['p', 'Shall I get the blocks?'], ['a', 'Yes, please. They are under the bed.']],
-    [['p', 'Can I get them from under the bed?'], ['a', 'Yes. It is your turn.']],
+    [['p', 'Shall I get the blocks?'], ['a', 'Yes, please. They are under the platform.']],
+    [['p', 'Can I get them from under the platform?'], ['a', 'Yes. It is your turn.']],
   ],
   oneMore: (k) => `The step before has ${blocks(k - 1)}. This one needs ${blocks(k)}.`,
   tooManyBlocks: (x) => (x === 1 ? 'One block too many. It comes off.' : `${cap(NUMBER[x])} blocks too many. They come off.`),
   tooFewBlocks: (x) => (x === 1 ? 'One block is still missing.' : `${cap(NUMBER[x])} blocks are still missing.`),
   fitsNow: ['Now it is one block higher than the one before.', 'That fits. One more than the step before.'],
 
-  // ---------- Up to the bed
+  // ---------- Up to the platform, and down onto the mat
   standsNow: ['The staircase stands.', 'Now the staircase is ready.'],
   stepsSay: (x) => (x === 1 ? 'One step.' : `${cap(NUMBER[x])} steps.`),
-  upWeGo: ['Up we go!', 'Up to the bed!'],
-  upInBed: ['It is cosy up here.', 'Now we are all up in the bed.'],
+  upWeGo: ['Up we go!', 'Up to the platform!'],
+  upTop: ['It is high up here.', 'Now we are all up at the top.'],
+  jumpNow: ['And now we jump onto the mat!', 'Ready, steady, jump!'],
+  landed: ['Hooray! That was great!', 'Whee! The mat is so soft.'],
 
   // ---------- Going on
   moveOn: [
-    [['a', 'You can see the whole room from up here.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Down the stairs, and back to the crossroads.']],
-    [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'We climb down and go to the crossroads.']],
+    [['a', 'That was a great jump.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Back to the crossroads.']],
+    [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'We go to the crossroads.']],
   ],
 };

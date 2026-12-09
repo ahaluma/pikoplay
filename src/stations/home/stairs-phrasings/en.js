@@ -1,4 +1,4 @@
-// The staircase's own wording of its questions, in English: the steps, the blocks, the bed. Eulentour has no
+// The staircase's own wording of its questions, in English: the steps, the blocks, the platform. Eulentour has no
 // staircase; the wording is new and follows the rules of the shared phrasings.
 export default {
   'M2:do': {
@@ -32,9 +32,9 @@ export default {
     school: ['This step needs {n} blocks, but it only has {m}. How many blocks are missing?', 'The top step should have {n} blocks. It has {m}. How many are missing?'],
   },
   'N6:recognize': {
-    little: ['How many steps to the bed?', 'How many steps are there?'],
-    middle: ['How many steps go up to the bed?', 'Look at the staircase. How many steps are there?'],
-    big: ['Look at the staircase. How many steps go up to the bed?', 'How many steps do we climb up to the bed?'],
-    school: ['Look at the whole staircase. How many steps lead up to the bed?', 'How many steps do we have to climb up to the bed?'],
+    little: ['How many steps to the platform?', 'How many steps are there?'],
+    middle: ['How many steps go up to the platform?', 'Look at the staircase. How many steps are there?'],
+    big: ['Look at the staircase. How many steps go up to the platform?', 'How many steps do we climb up to the platform?'],
+    school: ['Look at the whole staircase. How many steps lead up to the platform?', 'How many steps do we have to climb up to the platform?'],
   },
 };

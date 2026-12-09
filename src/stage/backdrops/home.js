@@ -1,7 +1,8 @@
 // Home: the house of the player's character (docs/station-plans.md, home), on the grid every backdrop shares.
 // This file does not touch the DOM. Each activity shows its room: the kitchen, where the cake is baked, and the
-// dining room, where the table is laid, and the kids' room with the loft bed, where we tidy up (painted in
-// src/stage/backdrops/kids-room.js, as in Eulentour).
+// dining room, where the table is laid, the kids' room with the loft bed, where we tidy up (painted in
+// src/stage/backdrops/kids-room.js, as in Eulentour), and the jumping room with the soft platform, where we build
+// the staircase up to it (src/stage/backdrops/jumping-room.js).
 //
 // The kitchen: a warm wall with a window, a shelf and a clock; the fridge on the left, the counter with the sink
 // and the oven on the right. In front stands the big kitchen table, seen a little from above, so things lie on
@@ -9,9 +10,10 @@
 // friends stand behind the table, so only their upper half shows above it, as if they stood at it.
 import { Q, WIDTH, views } from './grid.js';
 import { paintKidsRoom, HIDEOUTS, ROOM_WALL, ROOM_FLOOR } from './kids-room.js';
+import { paintJumpingRoom, PLATFORM, JUMP_WALL } from './jumping-room.js';
 
 const WALL = 4.3, GROUND = 4.6;
-const SCALE = 0.7, LOFT_SCALE = 0.5;
+const SCALE = 0.7, JUMP_SCALE = 0.5;
 // Where the friends stand behind the table, in fields.
 const ROW = { piko: 5.0, player: 9.4, guest: 13.6 };
 // The table top (seen from above, a little), its front edge and the legs, in fields.
@@ -55,8 +57,9 @@ export function layout(part = 'kitchen') {
   const seats = Object.fromEntries(Object.entries(ROW).map(([k, f]) => [k, { x: f * Q, y }]));
   // Visitors at the dining table (they come in through the door).
   for (let i = 0; i < 3; i++) seats[`visitor${i}`] = { x: (DOOR.from - 3) * Q, y };
-  // On the staircase the friends climb up to the loft bed, so they are drawn smaller there, and stay in the picture.
-  return { id: 'home', scale: part === 'loft' ? LOFT_SCALE : SCALE, width: WIDTH * Q, ground: y, horizon: (part === 'bedroom' ? ROOM_WALL : WALL) * Q, bubbleScale: 0.5, seats, offLeft: -9 * Q, offRight: 29 * Q };
+  // On the staircase the friends climb up to the platform, so they are drawn smaller there, and stay in the picture.
+  const horizon = { bedroom: ROOM_WALL, jumping: JUMP_WALL }[part] ?? WALL;
+  return { id: 'home', scale: part === 'jumping' ? JUMP_SCALE : SCALE, width: WIDTH * Q, ground: y, horizon: horizon * Q, bubbleScale: 0.5, seats, offLeft: -9 * Q, offRight: 29 * Q };
 }
 
 const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, ry: ry * Q });
@@ -85,13 +88,14 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //                 the tent, under the loft bed (HIDEOUTS)     'hideout:chest'   the hiding place, to tap
 //   'seek:chest'  where somebody looking there stands
 //
-// At the staircase (the old bedroom; the steps themselves: STAIRS, src/stations/home/scene.js):
-//   'loft:piko'          standing in the room, left of the steps
-//   'lie:0' to 'lie:4'   a fallen step lying on the floor     'sit:piko'   sitting up in the loft bed
-//   'under:bed'          under the loft bed, where blocks roll
+// In the jumping room (the steps themselves: STAIRS, src/stations/home/scene.js):
+//   'play:piko'          standing in the room, left of the steps
+//   'lie:0' to 'lie:4'   a fallen step lying on the floor     'sit:piko'   sitting up on the platform
+//   'under:platform'     under the platform, where blocks roll   'by:platform'   standing in front of it
+//   'mat:piko'           landed on the jumping mat
 export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right',
   'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door',
-  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'loft', 'lie', 'sit', 'under'];
+  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'play', 'lie', 'sit', 'under', 'mat'];
 export function place(name, L) {
   const parts = String(name).split(':');
   const [a, b, c] = parts, i = Number(b), j = Number(c);
@@ -114,8 +118,9 @@ export function place(name, L) {
     if (a === 'seek') return field(h.x + (h.x > 10 ? -1.5 : 1.5), Math.max(h.y, ROOM_FLOOR) + 0.35, 0.6, 0.3);
   }
   if (a === 'lie') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < LIE.length ? field(LIE[i][0], LIE[i][1], 1.2, 0.5) : null;
-  if (a === 'sit') return parts.length === 2 && SIT[b] !== undefined ? field(SIT[b], LOFT.frame, 0.5, 0.4) : null;
-  if (a === 'loft') return parts.length === 2 && LOFT_WAIT[b] !== undefined ? field(LOFT_WAIT[b], GROUND, 0.6, 0.4) : null;
+  if (a === 'sit') return parts.length === 2 && SIT[b] !== undefined ? field(SIT[b], PLATFORM.top, 0.5, 0.4) : null;
+  if (a === 'play') return parts.length === 2 && PLAY_WAIT[b] !== undefined ? field(PLAY_WAIT[b], GROUND, 0.6, 0.4) : null;
+  if (a === 'mat') return parts.length === 2 && ON_MAT[b] !== undefined ? field(ON_MAT[b], 6.55, 0.6, 0.4) : null;
   if (a === 'room') return parts.length === 2 && ROOM_WAIT[b] !== undefined ? field(ROOM_WAIT[b], ROOM_FLOOR, 0.6, 0.4) : null;
   const spot0 = BEDROOM_SPOTS[name] ?? STAIRS_SPOTS[name];
   if (spot0) return field(spot0.x, spot0.y);
@@ -191,46 +196,18 @@ const BEDROOM_SPOTS = {
   'teddy:between': { x: 2.42, y: 1.5 }, 'teddy:front': { x: 2.42, y: 2.0 }, 'teddy:end': { x: 1.15, y: 1.5 },
 };
 
-// ---------- The staircase to the loft bed (until it moves to the jumping room)
+// ---------- The jumping room (painted in src/stage/backdrops/jumping-room.js)
 
-// The old bedroom: the wardrobe on the left, the window, the loft bed on the right with a curtain under it.
-export const WARDROBE = { from: 0.2, to: 2.8, top: 0.9, bottom: 4.75 };
-const LOFT_FROM = 13.4;
-export const LOFT = { from: LOFT_FROM, to: 19.8, top: 1.75, frame: 2.2, hang: 15.6, bottom: 4.75 };
-// At the staircase: where the fallen steps lie on the floor, in front, and where the friends sit up in the bed.
+// Where the fallen steps lie on the floor, in front, where the friends sit up on the platform, where they wait
+// left of the steps, and where they land on the jumping mat.
 const LIE = [[3.4, 5.9], [7.0, 5.9], [10.6, 6.0], [5.2, 6.95], [8.8, 6.95]];
-const SIT = { piko: 16.8, player: 17.9, guest: 19.0 };
-// Where the friends stand at the staircase, left of the steps.
-const LOFT_WAIT = { piko: 4.0, player: 5.6, guest: 7.2 };
-// The steps stand on the floor left of the loft bed and reach up to the bed frame (src/stations/home/scene.js).
-export const STAIRS = { right: LOFT_FROM, floor: 4.75, top: 2.2, span: 4.1 };
-const STAIRS_SPOTS = { 'under:bed': { x: 16.4, y: 4.5 }, 'by:bed': { x: 14.6, y: GROUND } };
-
-// The wall's window with a short curtain on the left, a rug and a lamp.
-function loftRoom() {
-  return `<g transform="translate(${8.4 * Q} ${0.7 * Q})"><rect x="0" y="0" width="${3.0 * Q}" height="${1.9 * Q}" rx="8" fill="#9fd8ff" stroke="#fffaf0" stroke-width="10"/>
-    <path d="M${1.5 * Q} 0 V${1.9 * Q} M0 ${0.95 * Q} H${3.0 * Q}" stroke="#fffaf0" stroke-width="8"/>
-    <path d="M-16 -8 Q16 ${1.0 * Q} -6 ${2.1 * Q} H-30 V-8Z" fill="#7b4fb5" opacity=".85"/></g>
-  <ellipse cx="${9.6 * Q}" cy="${6.2 * Q}" rx="${4.2 * Q}" ry="${1.2 * Q}" fill="#9ecbe8" opacity=".55"/>
-  <g transform="translate(${5.0 * Q} ${0.9 * Q})"><path d="M-18 0 H18 L10 -22 H-10Z" fill="#f2c230" stroke="#a8742a" stroke-width="3"/><path d="M0 0 V40" stroke="#a8742a" stroke-width="3"/></g>`;
-}
-
-// The wardrobe and the loft bed with the curtain under it: in front of the characters.
-function loftFront() {
-  const w = WARDROBE, b = LOFT;
-  let hang = '';
-  for (let x = b.hang + 0.3; x < b.to - 0.2; x += 0.5) hang += `<path d="M${x * Q} ${b.frame * Q} V${b.bottom * Q}" stroke="#2f7f78" stroke-width="3" opacity=".35"/>`;
-  return `<g><rect x="${w.from * Q}" y="${w.top * Q}" width="${(w.to - w.from) * Q}" height="${(w.bottom - w.top) * Q}" rx="8" fill="#d8a46a" stroke="#8a5a2b" stroke-width="5"/>
-    <path d="M${((w.from + w.to) / 2) * Q} ${w.top * Q} V${w.bottom * Q}" stroke="#8a5a2b" stroke-width="4"/>
-    <g fill="#f2c230">${[-0.18, 0.18].map((d) => `<circle cx="${((w.from + w.to) / 2 + d) * Q}" cy="${2.8 * Q}" r="6"/>`).join('')}</g></g>
-  <g><rect x="${b.from * Q}" y="${(b.top - 0.15) * Q}" width="18" height="${(b.bottom - b.top + 0.15) * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
-    <rect x="${b.to * Q - 18}" y="${(b.top - 0.15) * Q}" width="18" height="${(b.bottom - b.top + 0.15) * Q}" rx="5" fill="#c9965a" stroke="#8a5a2b" stroke-width="3"/>
-    <rect x="${b.hang * Q}" y="${b.frame * Q}" width="${(b.to - b.hang) * Q - 18}" height="${(b.bottom - b.frame) * Q}" fill="#5fb3a6" stroke="#2f7f78" stroke-width="3"/>${hang}
-    <rect x="${b.from * Q}" y="${b.top * Q}" width="${(b.to - b.from) * Q}" height="${(b.frame - b.top) * Q}" rx="6" fill="#c9965a" stroke="#8a5a2b" stroke-width="4"/>
-    <path d="M${(b.from + 0.2) * Q} ${b.top * Q} V${(b.top - 0.55) * Q} H${(b.to - 0.2) * Q} V${b.top * Q}" fill="none" stroke="#8a5a2b" stroke-width="5"/>
-    <rect x="${(b.from + 0.3) * Q}" y="${(b.top - 0.22) * Q}" width="${(b.to - b.from - 0.6) * Q}" height="${0.22 * Q}" rx="6" fill="#fffdf8" stroke="#cdbfa6" stroke-width="2"/>
-    ${[14.4, 15.8].map((x) => `<ellipse cx="${x * Q}" cy="${(b.top - 0.32) * Q}" rx="${0.48 * Q}" ry="${0.26 * Q}" fill="#ffd0d8" stroke="#d6668a" stroke-width="2.5"/>`).join('')}</g>`;
-}
+const SIT = { piko: 16.0, player: 17.3, guest: 18.6 };
+const PLAY_WAIT = { piko: 4.0, player: 5.6, guest: 7.2 };
+const ON_MAT = { piko: 15.3, player: 16.8, guest: 18.2 };
+// The steps stand on the floor left of the platform and reach up to its top (src/stations/home/scene.js).
+export const STAIRS = { right: PLATFORM.from, floor: PLATFORM.floor, top: PLATFORM.top, span: 4.1 };
+export { PLATFORM };
+const STAIRS_SPOTS = { 'under:platform': { x: 16.4, y: 4.3 }, 'by:platform': { x: 14.6, y: GROUND } };
 
 // The door on the left and the dresser on the right, with cups behind glass at the top.
 function dining() {
@@ -263,8 +240,7 @@ export function paint(L, part = 'kitchen') {
   if (part === 'kitchen') return { world: `${room()}${kitchen()}`, ground: '', front: table() };
   if (part === 'dining') return { world: `${room()}${dining()}`, ground: '', front: diningTable() };
   if (part === 'bedroom') { const k = paintKidsRoom(L?.boy === true); return { world: k.world, ground: '', front: k.front }; }
-  // The staircase: the old bedroom, the steps stand free left of the loft bed.
-  if (part === 'loft') return { world: `${room(false)}${loftRoom()}`, ground: '', front: loftFront() };
+  if (part === 'jumping') { const j = paintJumpingRoom(); return { world: j.world, ground: '', front: j.front }; }
   throw new Error(`No room ${part} at home yet`);
 }
 

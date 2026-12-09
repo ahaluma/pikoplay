@@ -122,7 +122,7 @@ times ten plus the parts it holds), `mould` (parts times ten plus the full ones)
 ## Home
 
 `src/stage/backdrops/home.js` is the house of the player's character on the shared grid. `homeBackdrop(room)`
-paints one room: `'kitchen'`, `'dining'`, `'bedroom'` or `'loft'`. The kitchen
+paints one room: `'kitchen'`, `'dining'`, `'bedroom'` or `'jumping'`. The kitchen
 has a wall with a window, a shelf and a clock, the fridge on the left (`fridge`, and `by:fridge` to stand at), the
 counter with the sink and the oven on the right (`oven`, `in:oven` for the tin while it bakes, `by:oven`). In
 front stands the kitchen table, painted in the front layer, so the friends behind it show only their upper half.
@@ -160,13 +160,17 @@ kinds in `TOY_KINDS`), `toybox` (the kind on its front), `shapebox` (holes at `H
 somebody hides) are in `src/stage/things.js`. `ScriptStage.put(c, at)` puts a character somewhere at once, without
 walking (hiding while the others look away).
 
-The staircase (`'loft'`) is the bedroom with the long window curtain drawn back, so the steps stand free on the
-floor left of the loft bed; the friends are drawn smaller there (scale 0.5), so they stay in the picture up in the
-bed. The fallen steps lie at `lie:0` to `lie:4`, blocks roll to `under:bed`, and up in the bed the friends sit at
-`sit:piko`, `sit:player` and `sit:guest`. Where the steps stand comes from `STAIRS` (the floor, the bed frame and
-the bed's left edge): `stairsFor(n)` in `src/stations/home/scene.js` gives the places of n steps, each one block
-higher than the one before, the top one reaching the bed frame. The thing `stair` (colour times ten plus the
-blocks, plus 100 when it lies on its side; `STAIR_COLOURS`, `stairSize`) is in `src/stage/things.js`.
+The jumping room (`'jumping'`, painted in `src/stage/backdrops/jumping-room.js`) has a soft floor of bright mats,
+a heap of soft blocks in the left corner (cube, cuboid, sphere, cylinder, cone, roof), and on the right the high
+soft platform (`PLATFORM`) on soft pillars with a dark gap under it; the big jumping mat (`MAT`) lies in front of
+it. Everything is painted behind the friends, since they climb, sit and land on it. The friends are drawn smaller
+there (scale 0.5), so they stay in the picture up on the platform. They wait at `play:piko`, `play:player` and
+`play:guest`; the fallen steps lie at `lie:0` to `lie:4`, blocks roll to `under:platform` (`by:platform` to stand
+in front of it), up on the platform the friends sit at `sit:*`, and they land on the mat at `mat:*`. Where the
+steps stand comes from `STAIRS` (the floor, the top of the platform and its left edge): `stairsFor(n)` in
+`src/stations/home/scene.js` gives the places of n steps, each one block higher than the one before, the top one
+reaching the top of the platform. The thing `stair` (colour times ten plus the blocks, plus 100 when it lies on
+its side; `STAIR_COLOURS`, `stairSize`) is in `src/stage/things.js`.
 
 ## The ditch
 

@@ -710,7 +710,7 @@ export default {
     big: ['Schau dir die Form an. Passt er, wenn wir ihn drehen?', 'Wenn wir ihn drehen, passt er dann?'],
     school: ['Schau dir die Form genau an. Passt er, wenn wir ihn drehen?', 'Wenn wir ihn drehen, passt er dann ins Loch?'],
   },
-  // Die Treppe zum Hochbett (M2 machen und erkennen, M1 prüfen). Nach Eulentour G2 und G1·Pr.
+  // Die Treppe zur Plattform im Hüpfzimmer (M2 machen und erkennen, M1 prüfen). Nach Eulentour G2 und G1·Pr.
   'M2:do': {
     little: ['Erst klein, dann groß.', 'Stell sie der Größe nach auf.'],
     middle: ['Stell die {things} der Größe nach auf.', 'Ordne die {things}: vom kleinsten zum größten.'],
