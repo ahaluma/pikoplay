@@ -29,10 +29,10 @@ export default {
   // ---------- Die Formenbox (Eulentour a.box, a.passtNicht, a.jetztPasst, a.form.*)
   blocksBox: ['Die Klötze kommen in die Box.', 'Und die Klötze kommen in die Box mit den Löchern.'],
   thisHole: ['Schau dir dieses Loch an.', 'Jetzt dieses Loch.'],
-  notFit: ['Der passt nicht.', 'Hm. Der Klotz geht nicht hinein.'],
+  notFit: ['Der passt nicht.', 'Oh. Der Klotz geht nicht hinein.'],
   blockSay: { round: 'Der runde.', three: 'Der mit drei Ecken.', four: 'Der mit vier Ecken.' },
   turnSay: (yes) => (yes ? 'Ja, wenn wir ihn drehen.' : 'Nein, auch gedreht nicht.'),
-  nowFits: ['Gedreht passt er.', 'Jetzt passt er. Wir mussten ihn nur drehen.'],
+  nowFits: ['Wenn wir ihn drehen, passt er.', 'Jetzt passt er. Wir mussten ihn nur drehen.'],
   otherShape: 'Auch gedreht passt er nicht. Er hat eine andere Form.',
   notHere: 'Hier passt er nicht hinein.',
   holeIs: { round: 'Das Loch ist rund. Der runde Klotz passt.', three: 'Das Loch hat drei Ecken. Das Dreieck passt.', four: 'Das Loch hat vier Ecken. Das Viereck passt.' },

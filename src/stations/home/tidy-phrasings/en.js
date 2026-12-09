@@ -9,7 +9,7 @@ export default {
     school: ['The ball belongs {place}. Can you put it exactly there?', 'Can you put the ball exactly {place}?'],
   },
   'P1:do': {
-    little: ['Every toy has its box. Put them away?', 'Each toy in its box, please.'],
+    little: ['Every toy has its own box. Can you put them away?', 'Put each toy in its box, please.'],
     middle: ['Every toy has its box. Can you put them away?', 'Can you put each toy in its box?'],
     big: ['Every toy has its own box. Can you put the toys away?', 'Can you put each toy into the box where it belongs?'],
     school: ['Every toy has its own box. Can you put all the toys away?', 'Can you put each toy into the box with its kind?'],
@@ -27,13 +27,13 @@ export default {
     school: ['Look at the shape of the hole. Which block fits into it?', 'Which of the blocks has the same shape as this hole?'],
   },
   'S6:predict': {
-    little: ['Turned round, will it fit?', 'We turn it. Will it fit?'],
+    little: ['If we turn it, will it fit?', 'We turn the block. Will it fit then?'],
     middle: ['Will the block fit if we turn it?', 'What if we turn the block? Will it fit then?'],
     big: ['Look at the block. Will it fit if we turn it?', 'If we turn the block round, will it fit then?'],
     school: ['Look at the shape of the block. Will it fit once we turn it?', 'If we turn the block, will it fit into the hole?'],
   },
   'S2:do': {
-    little: ['Sit the teddy {place}.', 'Can the teddy sit {place}?'],
+    little: ['Sit the teddy {place}.', 'Put the teddy {place}, please.'],
     middle: ['Can you sit the teddy {place}?', 'The teddy sits {place}. Can you put it there?'],
     big: ['The teddy belongs {place}. Can you sit it there?', 'Can you sit the teddy {place} for us?'],
     school: ['The teddy belongs {place}. Can you sit it exactly there?', 'Can you sit the teddy exactly {place}?'],

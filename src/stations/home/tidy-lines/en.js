@@ -8,12 +8,12 @@ export default {
 
   // ---------- Arriving (Eulentour a.an.*)
   arrive: [
-    [['a', 'Everything is lying on the floor here.'], ['a', 'You cannot play here at all.'], ['p', 'Will you help me tidy up?'], ['b', 'Sure. Together it is quick.']],
+    [['a', 'Everything is lying on the floor here.'], ['a', 'You cannot play here at all.'], ['p', 'Will you help me tidy up?'], ['b', 'Sure. Together it goes quickly.']],
     [['a', 'Your room is a bit messy.'], ['p', 'Will you help me tidy up?'], ['a', 'We will help you.'], ['b?', 'Then let us start.']],
   ],
 
   // ---------- The toys (Eulentour a.jedes, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
-  eachBox: ['Every thing has its box.', 'Look, every box has a picture on it.'],
+  eachBox: ['Everything has its own box.', 'Look, every box has a picture on it.'],
   whereTo: ['Where does this go?', 'What about this one?'],
   toBox: { car: 'In the box with the cars.', doll: 'In the box with the dolls.', dino: 'In the box with the dinosaurs.', plane: 'In the box with the planes.', top: 'In the box with the spinning tops.' },
   belongs: {
@@ -30,11 +30,11 @@ export default {
   // ---------- The shape box (Eulentour a.box, a.passtNicht, a.jetztPasst, a.form.*)
   blocksBox: ['The blocks go into the shape box.', 'And the blocks go into the box with the holes.'],
   thisHole: ['Look at this hole.', 'Now this hole.'],
-  notFit: ['It does not fit.', 'Hmm. This block does not go in.'],
+  notFit: ["It doesn't fit.", "Oh. This block doesn't go in."],
   blockSay: { round: 'The round one.', three: 'The one with three corners.', four: 'The one with four corners.' },
-  turnSay: (yes) => (yes ? 'Yes, if we turn it.' : 'No, not even turned.'),
-  nowFits: ['Turned round, it fits.', 'Now it fits. We only had to turn it.'],
-  otherShape: 'Turned round, it still does not fit. It is another shape.',
+  turnSay: (yes) => (yes ? 'Yes, if we turn it.' : 'No, not even if we turn it.'),
+  nowFits: ['If we turn it, it fits.', 'Now it fits. We only had to turn it.'],
+  otherShape: "Even if we turn it, it doesn't fit. It's a different shape.",
   notHere: 'It does not fit in here.',
   holeIs: { round: 'The hole is round. The round block fits.', three: 'The hole has three corners. The triangle fits.', four: 'The hole has four corners. The square fits.' },
   restBlocks: ['The other blocks go in too.', 'In go the other blocks.'],
