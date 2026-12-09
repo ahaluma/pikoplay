@@ -72,8 +72,8 @@ test('the own wording follows the rules, and every line is there in every langua
 
 test('the treehouse has the hatch, the rug, the shelf, the nest and the boards, and pictures for every thing', () => {
   const b = treehouseBackdrop();
-  for (const p of ['stand:piko', 'stand:player', 'hatch', 'below', 'spot:0', 'spot:8', 'box:2', 'slot:0', 'slot:2', 'shelf:front', 'shelf:beside', 'nest:under', 'nest:on', 'nest:next', 'track', 'board:2', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
-  for (const p of ['spot:9', 'box:3', 'slot:3', 'nest:in', 'stand:guest', 'board:3']) assert.equal(b.place(p, b.layout), null, p);
+  for (const p of ['stand:piko', 'stand:player', 'hatch', 'below', 'spot:0', 'spot:8', 'box:2', 'slot:0', 'slot:2', 'shelf:front', 'shelf:beside', 'nest:under', 'nest:on', 'nest:next', 'track', 'board:2', 'board:3', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['spot:9', 'box:3', 'slot:3', 'nest:in', 'stand:guest', 'board:4']) assert.equal(b.place(p, b.layout), null, p);
   assert.ok(b.place('nest:under', b.layout).y > b.place('nest:on', b.layout).y);
   assert.ok(b.place('slot:0', b.layout).x < b.place('slot:1', b.layout).x && b.place('slot:1', b.layout).x < b.place('slot:2', b.layout).x);
   assert.ok(b.paint(b.layout).world.length > 1000);
@@ -94,7 +94,7 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       assert.ok(r.stage.things.get(`fig:${r.player}`).at.y > 540, `seed ${seed}: the player climbed down`);
       // The player's character only asks, says "Let's check." or says the child's answer.
       for (const l of said(r.stage).filter((x) => x.character === r.player)) {
-        assert.match(l.text, /\?$|^(Let's check\.|Das prüfen wir\.)|^(The|With|Die|Zu|Yes|No|Ja|Nein|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
+        assert.match(l.text, /\?$|^(Let's check\.|Das prüfen wir\.)|^(I guess|Ich rate|The|With|Die|Zu|Yes|No|Ja|Nein|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
       }
       for (const l of said(r.stage)) assert.doesNotMatch(l.text, /\{|\}|undefined|NaN/, `seed ${seed}: "${l.text}"`);
     }

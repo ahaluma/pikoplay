@@ -131,8 +131,11 @@ From Eulentour PK "Picknick", the picnic that runs in Eulentour's day. Eulentour
 (laying the table) and P2a to P2d (biscuit games) never ran in the day; they are not carried over. The juice in
 see-through cups is new in the concept and comes as its own activity in the next step.
 
-**Story.** The friends find a nice spot, spread the blanket and unpack. Whoever's turn it is to bring the snack
-(it rotates, the player's character too) puts it on the tray: biscuits, grapes, strawberries, cherries,
+**Story.** The friends find a nice spot, spread the blanket and unpack. Everybody comes with a backpack, the
+player's character too; the kangaroo carries its things in its pouch. Each friend takes their own plate and napkin
+out of it, and who carries the blanket and the tray is chance on every visit (`src/stations/picnic/packs.js`). When
+we tidy up, everything goes back into the backpack it came from. Whoever's turn it is to bring the snack
+(it rotates, the player's character too) takes the box out of their backpack and puts the snack on the tray: biscuits, grapes, strawberries, cherries,
 blueberries, apple or mandarin pieces, never the same as on the two visits before. We count them, because
 everybody should get some. The child shares them out onto the plates by hand (tap or drag). Then the friends
 talk about how it came out, sort it out, eat, and tidy up.
@@ -187,7 +190,8 @@ as story (saft.*); its cup counting belonged to P1 (laying the table), which nev
 second activity at the picnic, next to sharing the snack: the controller chooses one of the two per visit.
 
 **Story.** After unpacking, somebody is thirsty. Whoever's turn it is brought the juice (it rotates, the
-player's character too). How many cups do we need? The cups come out, the juice is poured, and the friends
+player's character too) and takes the bottle out of their backpack; who carried the blanket and the basket with
+the cups is chance, as at the snack. How many cups do we need? The cups come out, the juice is poured, and the friends
 notice that not every cup looks the same. Who got more? Is that fair? A friend pours from one cup into
 another to show it. Then everybody drinks, and the cups go back into the basket.
 
@@ -367,8 +371,8 @@ wrong count plays out: somebody counts the waiting children aloud, tapping along
 
 ### Ice-cream van (S2)
 
-**Story.** "It is so hot today." The ice-cream van comes; the bear sells (if the bear is the player's character
-or the guest, the hedgehog, otherwise the fox). The friends queue up. At the front the seller says: "My chain
+**Story.** "It is so hot today." The ice-cream van comes; the polar bear sells (if the polar bear is the player's
+animal or the guest, the bear; if both are, the kangaroo; if all three are, any other animal). The friends queue up. At the front the seller says: "My chain
 is broken. Whoever mends it gets ice cream." Piko: "We'll do it. We'll mend it together." After the chain,
 everybody picks a flavour, the scoops are shared, and the friends eat on the bench.
 
@@ -492,6 +496,30 @@ measuring stick, the see-through buckets and mould with a line for each part, th
 - "Which place are you in now?" is the same question type as "who is first", with its own wording for that
   scene (a station may now word a question per event).
 - How many are still waiting is said with "still waiting", not "left over".
+
+**Changed: the steps up to the slide are made of blocks** (9 December 2026, the user's idea, approved the same
+day; plan in `/mnt/project-files/plans/rutschentreppe-plan.md`). The ladder is gone: step 1 has one soft block,
+step 2 two, up to 3, 5 or 10 steps by the range (the activity now has the range 10 too). The children of the
+playground wait on the steps, the first at the top; who does not fit waits on the path below. The place in the
+line is counted from the top, the step from the bottom. New questions:
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Which step | N11 ordinal numbers (recognize) | Which step is the rabbit standing on? | Auf der wievielten Stufe steht der Hase? | 3, 5, 10 steps |
+| A step and its blocks | N6 find how many (recognize) | How many blocks are under the rabbit? | Wie viele Blöcke sind unter dem Hasen? | 3, 5, 10 |
+| The next step | N9 one more (predict) | The next step has one block more. How many blocks does it have? | Die nächste Stufe hat einen Block mehr. Wie viele Blöcke hat sie? | 3, 5, 10 |
+| A block fell off | P4 find mistakes (recognize) | A block fell down. Which step is missing a block now? | Ein Block ist heruntergefallen. Welcher Stufe fehlt jetzt ein Block? | 3, 5, 10 steps |
+| Two on the steps | N19 difference (recognize) | How many steps higher is the fox than the mouse? | Wie viele Stufen höher steht der Fuchs als die Maus? | 5, 10 |
+
+- Removed: moving closer, "are there still as many?" (N7): on the steps nobody can move closer.
+- The fallen block: the child puts it onto a step by tap or by drag, and it stays there. Then somebody points at
+  the step with one block too many and at the step missing one, and moves it back.
+- Somebody comes or goes (decided 9 December 2026, a rule for every station): first one (N9 one more, one fewer:
+  "One more comes. How many now?"), later more than one (N16 add to, N17 take away). The scene brings one when
+  the child's plan wants the question about one, two when it wants the other.
+- Three orders of scenes, so that a visit of five scenes still reaches the end of the line.
+- Asking about a step or its blocks needs a child of the playground on the steps; the next step, somebody from
+  step 2 up (never "1 blocks"); the fallen block, a step nobody stands on.
 
 **Built in the second step: the ice-cream van** (the activity "At the ice-cream van")
 
@@ -1241,4 +1269,27 @@ names begin. The state is kept in `child.memory.frogName`. Changed while buildin
   Pip?"), since it says nothing else by itself; and nobody claims a name, so the question needs a guest.
 - Eulentour's "Das hast du dir gemerkt." is left out: after a right answer a friend simply agrees.
 - The lines say `{baby}` for the frog; the script fills in the name of the day.
+
+**Added: guess the colour** (9 December 2026, the user's idea, approved the same day; plan in
+`/mnt/project-files/plans/rate-die-farbe-plan.md`; `src/stations/treehouse/colour-game.js`). A fourth game at the
+ball machine; the race stays. Always seven rounds; the child and Piko take turns guessing which colour comes out
+next. The balls inside can be seen; Piko refills the machine with a new mix after every guess (4 to 6 balls, up
+to 10 at the larger size; two colours for the youngest). The right colour: the guesser keeps the ball; the wrong
+one: nobody does. Piko guesses the colour there is most of and says why. A draw gives both a star. Questions:
+before a guess, which colour is there most of (N8 recognize, the child taps a colour button), can balls of this
+colour come out at all (G13 predict: impossible, possible, certain); afterwards the balls kept lie in two rows:
+who kept more (N8 recognize), how many more (N19 recognize). Decided with the plan:
+- Who starts changes from one game to the next (`child.memory.treehouse.colourGames`).
+- Both machine games live in the ball box: after the child taps it, Piko asks "Wettrennen oder Farbe raten?" and
+  the child taps one of two pictures. A fourth chalkboard is on the wall.
+Changed while building: the wording of "how many more" names the things of the game (`{things}`: pairs or
+balls); G13 predict got shared wordings, since it had none.
+
+**Built: own greetings** (9 December 2026). Every character greets and says goodbye in its own words
+(`greetings` in `content/lang/<code>/talk.js`; German and English from Eulentour `gruss.*`, `tschuess.*`; the
+kangaroo, the unicorn and the penguin got new words). Piko always says "Hallo." A line with `{hello}` or `{bye}`
+gets the words of whoever says it (`withGreeting` in `src/play/visit.js`, applied in every `ctx.say`). Where:
+the morning and the guest of the day at the crossroads, the one passing by (greeting and goodbye), the guest's
+goodbye at the signpost and at home, and the visitors at dinner (greeting and goodbye). The player's character
+does not greet by itself; it waves. The pattern in the greetings comes in the next step.
 

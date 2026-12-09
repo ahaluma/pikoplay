@@ -731,6 +731,8 @@ export default {
     await tell(ctx, 'goodbye');
     for (const [i, role] of [...v.visitors].entries()) {
       const c = ctx.character(role);
+      // Each visitor says goodbye in their own words.
+      await ctx.say(role, '{bye}');
       ctx.leave(role);
       v.seated.delete(role);
       await stage.walk(c, { x: OFF.left.x - i * 120, y: OFF.left.y }, 1600);

@@ -5,7 +5,7 @@
 import { svg, place, positionOf, hop } from './tools.js';
 
 export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'gesture', 'look', 'think',
-  'addCharacter', 'walk', 'put', 'turn', 'say', 'wait', 'now', 'answer'];
+  'addCharacter', 'walk', 'put', 'turn', 'wear', 'takeOut', 'putIn', 'say', 'wait', 'now', 'answer'];
 
 // The script's layers on the stage's layers: on the ground, on the water (behind the reeds and under the
 // characters), and in front of everything.
@@ -15,6 +15,9 @@ const inside = (p, a) => p.x >= a.x && p.x <= a.x + a.w && p.y >= a.y && p.y <= 
 const within = (p, a, m = 30) => ({ x: Math.min(a.x + a.w - m, Math.max(a.x + m, p.x)), y: Math.min(a.y + a.h - m, Math.max(a.y + m, p.y)) });
 // A tap beside the targets or on a character is not an answer: the question waits on. A thing brought to a
 // destination ({ thing, target }) is.
+// How big a thing is when it comes out of a backpack or goes back in: it grows to its full size on the way.
+const SMALL = 0.15;
+
 export const isAnswer = (v) => v === null || typeof v !== 'object' || v.next || 'target' in v;
 
 export class ScriptStage {
@@ -144,6 +147,36 @@ export class ScriptStage {
   // left is the child's left.
   turn(c, back = true) {
     return this.stage.turnAround(this.key(c), back);
+  }
+
+  // ---------- Backpacks
+
+  // The character wears a backpack in this colour; the kangaroo carries its things in its pouch.
+  wear(c, colour) {
+    this.stage.wearPack(this.key(c), colour);
+  }
+
+  // A thing comes out of the character's backpack (from behind it) or pouch (in front of it): small at first, it
+  // grows on the way to `at`. The thing may be hidden before; afterwards it shows.
+  async takeOut(id, c, at, ms = 700) {
+    const t = this.get(id), o = this.stage.packOpening(this.key(c)), home = t.g.parentNode, full = this.unit * t.scale;
+    place(t.g, o.x, o.y, full * SMALL);
+    if (o.front) this.stage.layer.things.append(t.g);
+    t.g.style.opacity = '';
+    t.at = { ...at };
+    await this.stage.slide(t.g, this.toStage(at), { ms, arc: 40, s: full });
+    if (o.front) home.append(t.g);
+  }
+
+  // A thing goes back into the character's backpack or pouch: it shrinks on the way and is hidden afterwards.
+  async putIn(id, c, ms = 600) {
+    const t = this.get(id), o = this.stage.packOpening(this.key(c)), home = t.g.parentNode, full = this.unit * t.scale;
+    if (o.front) this.stage.layer.things.append(t.g);
+    await this.stage.slide(t.g, o, { ms, arc: 40, s: full * SMALL });
+    t.g.style.opacity = '0';
+    place(t.g, o.x, o.y, full);
+    if (o.front) home.append(t.g);
+    t.at = this.fromStage(o);
   }
 
   nod(c) {

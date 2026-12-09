@@ -6,7 +6,7 @@ How PikoPlay shows a station: one scene that fills the screen, with the characte
 
 | File | Content | From Eulentour |
 | --- | --- | --- |
-| `content/characters.js` | Piko, and the Smiley and twelve animals a child can pick: name, height, nature, voice | `js/besetzung.js`, `js/stimmen.js` |
+| `content/characters.js` | Piko, and the Smiley and thirteen animals a child can pick: name, height, nature, voice | `js/besetzung.js`, `js/stimmen.js` |
 | `src/stage/figures.js` | the drawings, from the front and from behind, head and body sizes, scale | `js/quer/figuren.js` |
 | `src/stage/voices.js` | a voice per character, the one device voice, speech pace by age group | `js/stimmen.js` |
 | `src/stage/speech.js` | the speaker: speaks a sentence in a character's voice | `js/quer/sprechen.js` |
@@ -79,7 +79,7 @@ Serve the folder with any static server and open `preview.html`. Switches in the
 
 ## The picnic
 
-`src/stage/backdrops/picnic.js` is Eulentour's picnic meadow on the shared grid: a tree on the left, flowers that never grow where the blanket lies. Eulentour had a near view with the friends sitting; PikoPlay keeps one view, and the friends stand in a row behind the blanket (Piko, the guest, the player's character), each with a plate in front of them, the tray between the guest's plate and the player's. The blanket, the plates, the tray, the box, the napkins and the bin are things (`src/stage/things.js`), so the script can spread the blanket and clear it away again. The snacks are Eulentour's seven: biscuit, grape, strawberry, cherry, blueberry, and pieces of apple and mandarin. Plates and the tray are fields with places like the bread board at the pond, so the child sees the same kind of field everywhere. For the juice there are see-through cups, tall and wide, a bottle and a basket: a cup is drawn with the juice in sips (`thingPicture('cup', sips)`), and a wide cup is twice as wide, so the same sips stand half as high in it. Pouring changes the pictures sip by sip while the cup or bottle poured from stands above the other.
+`src/stage/backdrops/picnic.js` is Eulentour's picnic meadow on the shared grid: a tree on the left, flowers that never grow where the blanket lies. Eulentour had a near view with the friends sitting; PikoPlay keeps one view, and the friends stand in a row behind the blanket (Piko, the guest, the player's character), each with a plate in front of them, the tray between the guest's plate and the player's. The blanket, the plates, the tray, the box, the napkins and the bin are things (`src/stage/things.js`), so the script can spread the blanket and clear it away again. At the picnic every character wears a backpack in a colour of its own (`src/stage/packs.js`, `wear()` on the script stage); the kangaroo has its pouch instead. `takeOut(id, character, at)` lets a thing come out of the backpack, from behind the character, or out of the pouch, in front of it, small at first and growing on the way; `putIn(id, character)` puts it back. The snacks are Eulentour's seven: biscuit, grape, strawberry, cherry, blueberry, and pieces of apple and mandarin. Plates and the tray are fields with places like the bread board at the pond, so the child sees the same kind of field everywhere. For the juice there are see-through cups, tall and wide, a bottle and a basket: a cup is drawn with the juice in sips (`thingPicture('cup', sips)`), and a wide cup is twice as wide, so the same sips stand half as high in it. Pouring changes the pictures sip by sip while the cup or bottle poured from stands above the other.
 
 ## The brook
 
@@ -198,5 +198,8 @@ the rug (two rows), `pile:me` and `pile:piko` the pairs found, `pairAt(side, j)`
 `row:me`, `row:piko` the rows to tap; `card(0)` is the back of a card. For hiding beads, `string` is the string
 across the rug (`beadAt(j, n)`: bead j of n on it), `bag:me` and `bag:piko` the bags at its ends, and
 `starAt(side, k)` star k beside a bag; the pictures `string` (n light marks, so a gap shows), `bag` (a blue or red
-ribbon), `cloth` (covers a string of n) and `star`.
+ribbon), `cloth` (covers a string of n) and `star`. For guessing the colour, `guess:0` to `guess:2` are the colour
+buttons (picture `button`), `choice:0` and `choice:1` the two pictures to choose the game at the machine (picture
+`choice('race' | 'colours')`), `board:3` the fourth chalkboard, and `machine(turn, inside)` draws the counted balls
+inside.
 `src/stations/treehouse/scene.js` gives the places in script units (here the stage's own units).

@@ -50,6 +50,7 @@ export async function goOut(ctx, talk, asking = asks(ctx)) {
     const g = ctx.character('guest');
     await ctx.say('guest', line(L.guestGoes));
     await stage.gesture(g, 'wave');
+    await ctx.say('guest', '{bye}');
     await ctx.say('piko', line(L.getHome));
     ctx.leave('guest');
     await stage.walk(g, { x: OFF.left.x, y: OFF.left.y }, 2600);

@@ -722,4 +722,10 @@ export default {
     big: ['{who} hat die {things} gezählt und sagt: {n}. Stimmt das?', '{who} ist fertig mit Zählen: {n} {things}. Stimmt das?'],
     school: ['{who} hat die {things} gezählt und kommt auf {n}. Stimmt das?', '{who} behauptet: Das sind genau {n} {things}. Stimmt das?'],
   },
+  'G13:predict': {
+    little: ['Können {things} herauskommen?', 'Kommen vielleicht {things}?'],
+    middle: ['Schau hinein. Können {things} herauskommen?', 'Können jetzt {things} herauskommen?'],
+    big: ['Schau, was drin ist. Können {things} herauskommen?', 'Ist es möglich, dass {things} herauskommen?'],
+    school: ['Schau dir alles an, was drin ist. Ist es möglich, dass {things} herauskommen?', 'Können überhaupt {things} herauskommen?'],
+  },
 };

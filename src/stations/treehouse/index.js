@@ -5,7 +5,8 @@
 //
 //   play({ root, child, model, plan, speed, mute }) resolves to { state, brought, treehouse }
 //   treehouse: what the treehouse remembers over the days, { stars, last } (the stars on the chalkboards, the game
-//   played last, so that nobody chooses the same one twice in a row); the frame
+//   played last, so that nobody chooses the same one twice in a row, and how many colour games were played, so
+//   that who starts changes); the frame
 //   keeps it in child.memory.treehouse.
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
@@ -36,11 +37,11 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const scripted = new ScriptStage(stage, { backdrop: treehouseBackdrop(), toStage, scale: SCALE });
   const stars = JSON.parse(JSON.stringify(child.memory?.treehouse?.stars ?? {}));
   const last = child.memory?.treehouse?.last ?? null;
-  const visit = { ...plan, boards: stars, lastGame: last };
+  const visit = { ...plan, boards: stars, lastGame: last, colourGames: child.memory?.treehouse?.colourGames ?? 0 };
   const result = await playVisit({
     model, sm, plan: visit, script, stage: scripted, cast: { player, guest: null },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought, treehouse: { ...(child.memory?.treehouse ?? {}), stars, last: visit.played ?? last } };
+  return { state: result.state, brought: result.brought, treehouse: { ...(child.memory?.treehouse ?? {}), stars, last: visit.played ?? last, colourGames: visit.colourGames } };
 }

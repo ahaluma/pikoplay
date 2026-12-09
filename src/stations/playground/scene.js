@@ -1,7 +1,7 @@
 // The playground as the script sees it: places in script units, which here are the stage's own units (the
 // backdrop src/stage/backdrops/playground.js).
-import { layout, place, LINE, KIDS, QUEUE, RINGS } from '../../stage/backdrops/playground.js';
-import { thingPicture, THING_SIZE } from '../../stage/things.js';
+import { layout, place, LINE, KIDS, QUEUE, RINGS, STEP_COUNTS } from '../../stage/backdrops/playground.js';
+import { thingPicture, THING_SIZE, slideBlockSize } from '../../stage/things.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -25,6 +25,28 @@ export const beside = (i) => ({ x: SPOT[i].x + 22, y: SPOT[i].y + 26 });
 export const MARK_SIZE = [38, 70];
 // A mark's middle: a little above the ground, where the figure's body is.
 export const markAt = (i) => ({ x: SPOT[i].x, y: SPOT[i].y - 60 });
+
+// ---------- The steps up to the slide
+
+// How many steps there are for a range: 3, 5 or 10.
+export const stepsFor = (range) => STEP_COUNTS.find((n) => n >= range) ?? STEP_COUNTS.at(-1);
+// Standing on top of step i (1 to n); the middle of block j (0 at the bottom) of step i; the middle of the whole
+// step; where a block lies that fell off.
+export const STEP_AT = (n, i) => at(`step:${n}:${i}`);
+export const BLOCK_AT = (n, i, j) => at(`block:${n}:${i}:${j}`);
+export const TOWER_AT = (n, i) => at(`tower:${n}:${i}`);
+export const FALLEN_AT = (n) => at(`fallen:${n}`);
+// The places of the line with n steps, the first at the top: place p stands on step n - p; who does not fit
+// stands on the path below the steps.
+export const lineSpots = (n) => Array.from({ length: n + LINE.places }, (_, p) => (p < n ? STEP_AT(n, n - p) : at(`below:${n}:${p - n}`)));
+// The step a place of the line stands on, or null below the steps.
+export const stepOfPlace = (n, p) => (p < n ? n - p : null);
+// Beside a place, not in it: on the path in front of it (the child's character after tapping a taken place).
+const PATH_Y = at('line:0').y;
+export const besideSpot = (p) => ({ x: p.x + 22, y: PATH_Y + 26 });
+export const markOver = (p) => ({ x: p.x, y: p.y - 60 });
+export const STEP_PICTURES = { block: (n, colour) => thingPicture('slide-block', n * 10 + colour) };
+export const STEP_SIZE = { block: (n) => slideBlockSize(n).map((v) => v / 2), tower: (n, i) => { const [w, h] = slideBlockSize(n); return [w / 2, (h * i) / 2]; } };
 
 // ---------- The ice-cream van
 

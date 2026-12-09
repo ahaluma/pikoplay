@@ -2,7 +2,7 @@
 // test checks it. Conversations are lists of turns [who, line]: 'a' a friend, 'b' another friend ('b?' only
 // when there is one), 'p' the player's character (it only asks). {Look|Look} the form for one listener or
 // several. A name comes in as an object that reads as "the fox".
-const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
+const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const side = { front: 'in front of you', back: 'behind you' };
@@ -18,22 +18,32 @@ export default {
 
   // ---------- Arriving (Eulentour r.ankommen.*)
   arrive: [
-    [['a', '{Look|Look}, there is the slide.'], ['b?', 'Some are waiting already.'], ['p', 'Can we slide too?'], ['a', 'Yes. Then we join the line.']],
-    [['a', 'I want to slide.'], ['b?', 'Everybody wants to slide.'], ['p', 'Do we have to wait?'], ['a', 'Yes, we wait for our turn.']],
+    [['a', '{Look|Look}, the slide has new steps, made of blocks.'], ['b?', 'Some are waiting already.'], ['p', 'Can we slide too?'], ['a', 'Yes. Then we join the line.']],
+    [['a', 'I want to slide.'], ['b?', 'The steps are made of soft blocks now.'], ['p', 'Do we have to wait?'], ['a', 'Yes, we wait for our turn.']],
   ],
 
   // ---------- Who is first (Eulentour r.vorne, r.vorneIst)
-  lineThere: ['{Look|Look} how many want to slide.', 'There is a line at the ladder.'],
-  frontIsLadder: 'Whoever stands at the ladder is first.',
+  lineThere: ['{Look|Look} how many want to slide.', 'There is a line on the steps.'],
+  frontIsTop: 'Whoever stands at the top is first.',
   frontIs: (n) => `${cap(n)} is first.`,
 
-  // ---------- Closer together (Eulentour r.eng, r.gleich, r.immer)
-  farApart: ['They are standing far apart. I will count them.', 'There are big gaps in the line. I will count them.'],
-  waitingSay: (n) => `${cap(NUMBER[n])} are waiting.`,
-  moveCloser: ['Move closer together!', 'Come closer, everybody.'],
-  amountLabel: { more: 'more', fewer: 'fewer', same: 'the same number' },
-  amountSay: { more: 'More.', fewer: 'Fewer.', same: 'The same number.' },
-  stillN: (n) => `There are still ${NUMBER[n]}.`,
+  // ---------- The steps of blocks (new in PikoPlay)
+  stepsLook: ['{Look|Look}, the steps are made of blocks.', 'Every step is made of soft blocks.'],
+  stepSay: (k) => `The ${ORDINAL[k - 1]} step.`,
+  onStep: (n, k) => `${cap(n)} is on the ${ORDINAL[k - 1]} step.`,
+  blocksSay: (v) => (v === 1 ? 'One block.' : `${cap(NUMBER[v])} blocks.`),
+  stepHas: (k) => `The ${ORDINAL[k - 1]} step has ${NUMBER[k]} ${k === 1 ? 'block' : 'blocks'}.`,
+  climbSoon: ['We climb up one step at a time.', 'Up the steps, one after the other.'],
+  nextHas: (b) => `The next step has ${NUMBER[b]} blocks.`,
+  blockFell: ['Oops! A block has fallen off.', '{Look|Look}, a block fell down.'],
+  belongsTo: (m) => `It belongs on the ${ORDINAL[m - 1]} step.`,
+  tooMany: (k) => `The ${ORDINAL[k - 1]} step has one block too many now.`,
+  oneMissing: (m) => `And the ${ORDINAL[m - 1]} step is missing one.`,
+  allRight: 'Now every step is right again.',
+  waitingHigh: ['Some of us are high up already.', 'From up there you can see far.'],
+  stepsSay: (d) => (d === 1 ? 'One step.' : `${cap(NUMBER[d])} steps.`),
+  higherThan: (a, b) => `${a} than ${b}`,
+  higherBy: (a, b, d) => `${cap(a)} is ${NUMBER[d]} ${d === 1 ? 'step' : 'steps'} higher than ${b}.`,
 
   // ---------- Some come, some go (Eulentour r.kommen*, r.gehen*, r.jetzt, r.noch)
   moreCome: ['{Look|Look}, more children are coming.', 'Here come more children.'],

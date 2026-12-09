@@ -19,6 +19,7 @@ import { LINES } from './signpost-lines.js';
 import { LINES as CROSSROADS } from './lines.js';
 import { characterName } from '../../play/visit.js';
 import { STAND, OFF, MARKS, SIDE } from './scene.js';
+import { withGreeting } from '../../play/visit.js';
 
 // How long the signpost waits for a tap, and after how many asks Piko rests (Eulentour WAHL_MS).
 export const ASK_MS = 20000, ASKS = 2, REST_MS = 600000;
@@ -42,7 +43,7 @@ async function scene({ stage, cast, group = 'middle', random = Math.random, from
     if (Array.isArray(v)) v = pick(v);
     return fillLine({ roles }, v, vars);
   };
-  const say = (role, text) => { talked[role] += 1; return stage.say(drawing[role], text); };
+  const say = (role, text) => { talked[role] += 1; return stage.say(drawing[role], withGreeting(text, drawing[role])); };
   // The friend who has said least so far (never the player's character, who only asks).
   const friend = (except = []) => roles.filter((r) => r !== 'player' && !except.includes(r)).sort((a, b) => talked[a] - talked[b])[0];
   const lookAll = async (at) => { for (const r of roles) await stage.look(drawing[r], at); };

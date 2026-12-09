@@ -83,12 +83,12 @@ export default {
 
   // ---------- Es klingelt (Eulentour t.klingelt, t.komm, t.kommt, t.nochJemand, t.jetztTeller, t.setzt)
   ring: ['Es klingelt. Ich mache auf.', 'Ding dong! Ich mache auf.'],
-  hello: ['Hallo!', 'Guten Abend!'],
-  welcome: ['Schön, dass du da bist. Komm herein.', 'Hallo! Komm herein.'],
-  welcomeAll: ['Schön, dass ihr da seid. Kommt herein.', 'Hallo, ihr alle! Kommt herein.'],
+  hello: ['{hello}'],
+  welcome: ['Schön, dass du da bist. Komm herein.', '{hello} Komm herein.'],
+  welcomeAll: ['Schön, dass ihr da seid. Kommt herein.', '{hello} Kommt herein.'],
   cameAlong: ['Da ist noch jemand mitgekommen.', 'Ich habe noch jemanden mitgebracht. Ist das in Ordnung?'],
-  surprise: ['Hallo! Ich kam gerade vorbei.', 'Hallo! Hier riecht es aber gut.'],
-  ofCourse: ['Komm herein. Iss mit uns.', 'Hallo! Komm herein, die Suppe reicht für alle.'],
+  surprise: ['{hello} Ich kam gerade vorbei.', '{hello} Hier riecht es aber gut.'],
+  ofCourse: ['Komm herein. Iss mit uns.', '{hello} Komm herein, die Suppe reicht für alle.'],
   needPlatesNow: (n) => `Jetzt brauchen wir ${teller(n)}.`,
   cameIn: (m, k, n) => `${gross(ZAHL[m])} wohnen hier, und ${k === 1 ? 'einer ist' : `${ZAHL[k]} sind`} hereingekommen. Das sind ${ZAHL[n]}.`,
   sitDown: ['Setzt euch. Für jeden ist ein Platz da.', 'Setzt euch.'],

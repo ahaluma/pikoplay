@@ -84,12 +84,12 @@ export default {
 
   // ---------- The doorbell (Eulentour t.klingelt, t.komm, t.kommt, t.nochJemand, t.jetztTeller, t.setzt)
   ring: ['The doorbell is ringing. I will open the door.', 'Ding dong! I will open the door.'],
-  hello: ['Hello!', 'Good evening!'],
-  welcome: ['How nice that you are here. Come in.', 'Hello! Come in.'],
-  welcomeAll: ['How nice that you are all here. Come in.', 'Hello, everyone! Come in.'],
+  hello: ['{hello}'],
+  welcome: ['How nice that you are here. Come in.', '{hello} Come in.'],
+  welcomeAll: ['How nice that you are all here. Come in.', '{hello} Come in.'],
   cameAlong: ['Someone else has come along too.', 'I brought a friend along. Is that all right?'],
-  surprise: ['Hello! I was just passing by.', 'Hello! Something smells good here.'],
-  ofCourse: ['Come in. Eat with us.', 'Hello! Come in, there is enough soup.'],
+  surprise: ['{hello} I was just passing by.', '{hello} Something smells good here.'],
+  ofCourse: ['Come in. Eat with us.', '{hello} Come in, there is enough soup.'],
   needPlatesNow: (n) => `Now we need ${plates(n)}.`,
   cameIn: (m, k, n) => `${cap(NUMBER[m])} live here, and ${NUMBER[k]} came in. That makes ${NUMBER[n]}.`,
   sitDown: ['Sit down. There is a place for everyone.', 'Come, sit down.'],

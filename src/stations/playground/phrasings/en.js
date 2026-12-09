@@ -1,17 +1,12 @@
 // The playground's own wording of its questions, in English (content/model/phrasings.js has the shared wording,
-// which speaks of ducks and a row of swimmers): the line at the slide, the children waiting in it.
+// which speaks of ducks and a row of swimmers): the line on the steps of blocks up to the slide, the children
+// waiting in it.
 export default {
   'N11:recognize': {
     little: ['Who is first in line?', 'Who is first?'],
-    middle: ['Who is first in the line?', 'Look at the ladder. Who is first?'],
+    middle: ['Who is first in the line?', 'Look at the top of the steps. Who is first?'],
     big: ['They are waiting in a line. Who is first?', 'Look where the line starts. Who is first?'],
-    school: ['Everybody waits in a line to the ladder. Who is first?', 'Look where the line begins, at the ladder. Who is first?'],
-  },
-  'N7:recognize': {
-    little: ['Now close together. More, fewer, or the same number?', 'They moved closer. More, fewer, or the same number?'],
-    middle: ['They moved closer together. Are there more, fewer or the same number?', 'The line is short now. Are there more, fewer or the same number?'],
-    big: ['Everybody moved closer together. Are there more, fewer or the same number now?', 'The gaps are gone. Are there more, fewer or the same number of {things}?'],
-    school: ['The {things} moved close together. Does that make more, fewer or the same number?', 'The line is shorter now. Are there more, fewer or the same number as before?'],
+    school: ['Everybody waits in a line up the steps. Who is first?', 'Look where the line begins, at the top. Who is first?'],
   },
   'N16:apply': {
     little: ['{m} are waiting. {k} more come. How many now?', '{m} wait, and {k} more come. How many now?'],
@@ -32,8 +27,76 @@ export default {
 export const MOVE_UP = {
   'N11:recognize': {
     little: ['Which place are you in now?', 'Where are you in line now?'],
-    middle: ['The line moved up. Which place are you in now?', 'Count from the ladder. Which place are you in now?'],
-    big: ['Some have slid down already. Which place are you in now?', 'Count from the ladder. Which place are you in now?'],
-    school: ['The line has moved up. Counting from the ladder, which place are you in?', 'Some children have slid down. Which place are you in now?'],
+    middle: ['The line moved up. Which place are you in now?', 'Count from the top. Which place are you in now?'],
+    big: ['Some have slid down already. Which place are you in now?', 'Count from the top. Which place are you in now?'],
+    school: ['The line has moved up. Counting from the top, which place are you in?', 'Some children have slid down. Which place are you in now?'],
+  },
+};
+
+// Which step is somebody standing on, counted from the bottom ({place}: who)?
+export const WHICH_STEP = {
+  'N11:recognize': {
+    little: ['Which step is {place} on?', 'On which step is {place}?'],
+    middle: ['Which step is {place} standing on?', 'Count the steps. Which step is {place} on?'],
+    big: ['{place} is waiting on the steps. Which step is it?', 'Count from the bottom. Which step is {place} standing on?'],
+    school: ['Counting from the bottom, which step is {place} standing on?', '{place} is waiting on the steps. Which step is that, from the bottom?'],
+  },
+};
+
+// How many blocks are in the step under somebody?
+export const BLOCKS = {
+  'N6:recognize': {
+    little: ['How many blocks are under {place}?', 'How many blocks under {place}?'],
+    middle: ['{place} stands on a step. How many blocks does it have?', 'How many blocks are in the step under {place}?'],
+    big: ['Look at the step {place} is standing on. How many blocks does it have?', 'The steps are made of blocks. How many blocks are under {place}?'],
+    school: ['The step {place} is standing on is made of blocks. How many are there?', 'The steps are built from soft blocks. How many blocks are in the step under {place}?'],
+  },
+};
+
+// The next step has one block more ({n}: the blocks under {place}). How many?
+export const NEXT_STEP = {
+  'N9-more:predict': {
+    little: ['Under {place} are {n} blocks. The next step has one more. How many?', '{place} stands on {n} blocks. One more on the next step. How many?'],
+    middle: ['{place} stands on {n} blocks. The next step has one block more. How many blocks does it have?', 'The step under {place} has {n} blocks. The next one has one more. How many is that?'],
+    big: ['{place} is standing on a step with {n} blocks. The next step has one more. How many blocks does it have?', 'There are {n} blocks under {place}. The step above has one block more. How many blocks are in it?'],
+    school: ['{place} is standing on a step with {n} blocks. The step above has one block more. How many blocks does that step have?', 'The step under {place} is {n} blocks high. The next step up has one more. How many blocks does it have?'],
+  },
+};
+
+// One more child comes, or one goes home: first one, later more (N16:apply, N17:apply above).
+export const COME_ONE = {
+  'N9-more:recognize': {
+    little: ['{m} are waiting. One more comes. How many now?', '{m} wait, and one more comes. How many now?'],
+    middle: ['{m} are waiting, and one more comes. How many are waiting now?', '{m} {things} are in the line. One more comes. How many now?'],
+    big: ['{m} {things} are waiting, then one more comes along. How many are waiting now?', 'There were {m} in the line, and one more comes. How many now?'],
+    school: ['{m} {things} are waiting at the slide. Then one more comes. How many are waiting now?', 'There are {m} {things} in the line, and one more comes. How many are waiting now?'],
+  },
+};
+export const GO_ONE = {
+  'N9-fewer:recognize': {
+    little: ['{n} waited. One goes home. How many still wait?', 'One goes home. How many still wait?'],
+    middle: ['{n} were waiting, and one goes home. How many are still waiting?', '{n} {things} were in the line. One goes home. How many still wait?'],
+    big: ['There were {n} {things} waiting, then one went home. How many are still waiting?', '{n} were in the line, and one goes home. How many still wait?'],
+    school: ['{n} {things} were waiting at the slide. Then one went home. How many are still waiting?', 'Of the {n} {things} in the line, one goes home. How many are still waiting?'],
+  },
+};
+
+// A block fell off: which step is missing it?
+export const FALLEN = {
+  'P4:recognize': {
+    little: ['A block fell off. Which step is missing one?', 'Which step is missing a block?'],
+    middle: ['A block fell down. Which step is missing a block now?', 'One step is missing a block. Where does it belong?'],
+    big: ['A block has fallen off the steps. Which step is missing a block?', 'Look along the steps. One is missing a block. Which one?'],
+    school: ['A block fell off one of the steps. Which step is missing a block now?', 'Look at the steps one after another. Which one is missing a block?'],
+  },
+};
+
+// How many steps higher ({place}: the fox than the mouse)?
+export const HIGHER = {
+  'N19:recognize': {
+    little: ['How many steps higher is {place}?', 'Count the steps. How many steps higher is {place}?'],
+    middle: ['Look at the two. How many steps higher is {place}?', 'Look at the steps. How many steps higher is {place}?'],
+    big: ['Both are waiting on the steps. How many steps higher is {place}?', 'Look at the steps between them. How many steps higher is {place}?'],
+    school: ['Two of them are waiting on the steps. How many steps higher is {place}?', 'Count the steps between the two. How many steps higher is {place}?'],
   },
 };

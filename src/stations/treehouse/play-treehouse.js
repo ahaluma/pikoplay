@@ -3,7 +3,9 @@
 // shall we play? The child taps a box (open, not scored). The ball machine: during the game, how many balls do you
 // still need? Afterwards the balls go back into the track: put this many in, Piko adds hers, how many are still
 // missing? Memory: afterwards the pairs lie in two rows: who has more pairs, how many more? Hiding beads: Piko
-// covers the string and hides some: how many did she hide? (beads-game.js)
+// covers the string and hides some: how many did she hide? (beads-game.js) Guessing the colour: before a guess,
+// which colour is there most of, can this colour come out at all; afterwards the balls kept lie in two rows: who
+// kept more, how many more? (colour-game.js)
 //
 // Nobody judges an answer. Every answer plays out: the game goes on whatever the child says, and Piko shows the
 // empty places in the tray; the balls the child puts into the track stay there until Piko says how many there are
@@ -20,6 +22,7 @@ import { L, piko, addBoards, chooseGame } from './games.js';
 import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
+import * as colours from './colour-game.js';
 import { STAND, BELOW, HATCH, SLOT, NEST, TRACK_HIGH, HOLLOW, BOX, IN_TRAY, ROW, PAIR, PICTURES as P, SIZE } from './scene.js';
 
 const TALK = table('talk');
@@ -71,9 +74,18 @@ async function playBeads(ctx, target) {
   const g = ctx.v.game;
   return { hidden, vars: { n: g.n, things: L().things.beads } };
 }
+// Guessing the colour: the first rounds are played, and the game stops before one of the child's guesses, with the
+// machine filled (the questions come in play-treehouse.colour).
+async function playColours(ctx, target) {
+  await colours.setUp(ctx, target);
+  const g = ctx.v.game, at = 1 + Math.floor(ctx.random() * 4);
+  await colours.play(ctx, () => g.round >= at);
+  return { vars: {} };
+}
 events['play-treehouse.game'] = {
   async show(ctx) {
     const target = ctx.world?.target ?? 5, game = ctx.v.choice;
+    if (game === 'colours') return playColours(ctx, target);
     return game === 'cards' ? playCards(ctx, target) : game === 'beads' ? playBeads(ctx, target) : playBalls(ctx, target);
   },
   async prepare(ctx) {
@@ -96,6 +108,7 @@ events['play-treehouse.game'] = {
     } : null),
   },
   async reveal(ctx, result) {
+    if (ctx.v.choice === 'colours') return;
     if (ctx.v.choice === 'beads') {
       // Piko puts the beads back and counts them; without an answer to the question she asks it herself.
       await beads.pikoShows(ctx, result ? result.value : await beads.askHidden(ctx));
@@ -209,7 +222,7 @@ events['play-treehouse.left'] = {
 events['play-treehouse.more'] = {
   async show(ctx) {
     const g = ctx.v.game, long = g.me.length > g.piko.length ? 'me' : 'piko', short = long === 'me' ? 'piko' : 'me';
-    return { long, diff: g[long].length - g[short].length, extra: g[long].slice(g[short].length), vars: { things: L().things.pairs, who: ctx.name('piko') } };
+    return { long, diff: g[long].length - g[short].length, extra: g[long].slice(g[short].length), vars: { things: ctx.v.choice === 'colours' ? L().things.balls : L().things.pairs, who: ctx.name('piko') } };
   },
   async prepare(ctx) {
     ctx.facts.shift = Math.floor(ctx.random() * 3);
@@ -228,6 +241,85 @@ events['play-treehouse.more'] = {
   },
 };
 
+// Guessing the colour, before the child's guess: which colour is there most of (N8 recognize, the child taps a
+// colour button)? Can balls of this colour come out at all (G13 predict, school age)? Then the child guesses, and
+// the game goes on to the seventh round.
+const finishColours = async (ctx) => {
+  const g = ctx.v.game;
+  if (!g.winner) { await colours.play(ctx); await colours.finish(ctx); }
+  if (!g.rows) {
+    await colours.rows(ctx);
+    for (const side of ['piko', 'me']) await ctx.stage.add(`row-${side}`, '', ROW[side], { size: [180, 30], layer: 'front' });
+  }
+};
+// Which colour is asked about in "can it come out": a missing one more often than not.
+function colourFacts(ctx) {
+  const g = ctx.v.game;
+  if (!g?.mix) return { vars: {} };
+  const live = colours.COLOURS.slice(0, g.colours), none = live.filter((c) => !g.mix[c]);
+  const ask = none.length && ctx.random() < 0.6 ? none[0] : live[Math.floor(ctx.random() * live.length)];
+  return { most: colours.most(g.mix), ask, vars: { things: L().colourBalls[ask] } };
+}
+events['play-treehouse.colour'] = {
+  async show(ctx) {
+    ctx.stage.point?.('machine');
+    return colourFacts(ctx);
+  },
+  async prepare(ctx, type) {
+    // For "can it come out", often a colour is missing.
+    if (type === 'G13:predict' && ctx.v.game.colours === 3 && ctx.random() < 0.5) {
+      await colours.fill(ctx, { missing: true });
+      Object.assign(ctx.facts, colourFacts(ctx));
+    }
+  },
+  questions: {
+    'N8-more:recognize': (ctx) => (ctx.v.choice === 'colours' && ctx.v.game?.mix && colours.most(ctx.v.game.mix) ? {
+      childOnly: true,
+      answer: { kind: 'pick', ids: colours.COLOURS.slice(0, ctx.v.game.colours).map((c) => `guess-${c}`) },
+      correct: `guess-${colours.most(ctx.v.game.mix)}`, say: (id) => L().mostSay[id.split('-')[1]], pointAt: (id) => id,
+    } : null),
+    'G13:predict': (ctx) => (ctx.v.choice === 'colours' && ctx.v.game?.mix && ctx.facts.ask ? {
+      childOnly: true,
+      answer: { kind: 'yesno' }, correct: ctx.v.game.mix[ctx.facts.ask] > 0, say: (v) => L().canSay(v), pointAt: () => 'machine',
+    } : null),
+  },
+  async reveal(ctx, result) {
+    const g = ctx.v.game;
+    if (result?.mine && !ctx.agreed) {
+      ctx.stage.point?.('machine');
+      if (result.type === 'G13:predict') {
+        const all = colours.COLOURS.reduce((n, c) => n + g.mix[c], 0);
+        await ctx.say('piko', L().canShow(ctx.facts.ask, g.mix[ctx.facts.ask], all));
+      } else {
+        for (const c of colours.COLOURS.slice(0, g.colours)) await ctx.say('piko', L().countColour(c, g.mix[c]));
+      }
+    }
+    await finishColours(ctx);
+  },
+};
+
+// After guessing the colour, the balls kept lie in two rows: who kept more (N8 recognize, the child taps a row)?
+events['play-treehouse.kept'] = {
+  async show(ctx) {
+    await finishColours(ctx);
+    const g = ctx.v.game;
+    return { more: g.winner === 'both' ? null : g.winner, vars: { things: L().things.balls, who: ctx.name('piko') } };
+  },
+  questions: {
+    'N8-more:recognize': (ctx) => (ctx.v.choice === 'colours' && ctx.facts.more ? {
+      childOnly: true,
+      answer: { kind: 'pick', ids: ['row-piko', 'row-me'] },
+      correct: `row-${ctx.facts.more}`, say: (id) => L().longerSay[id.split('-')[1]], pointAt: (id) => id,
+    } : null),
+  },
+  async reveal(ctx, result) {
+    if (ctx.facts.more && !(result && ctx.agreed)) {
+      ctx.stage.point?.(`row-${ctx.facts.more}`);
+      await ctx.say('piko', L().longer[ctx.facts.more]);
+    }
+  },
+};
+
 // ---------- Arriving and going
 
 export default {
@@ -241,7 +333,9 @@ export default {
   leaveOut(ctx, event) {
     if (event === 'play-treehouse.back') return ctx.v.choice !== 'balls';
     if (event === 'play-treehouse.left') return ctx.v.choice !== 'balls' || !ctx.v.game?.track?.length;
-    if (event === 'play-treehouse.more') return ctx.v.choice !== 'cards' || ctx.v.game?.winner === 'both';
+    if (event === 'play-treehouse.colour') return ctx.v.choice !== 'colours' || ctx.v.game?.winner || !ctx.v.game?.mix;
+    if (event === 'play-treehouse.kept') return ctx.v.choice !== 'colours';
+    if (event === 'play-treehouse.more') return !(ctx.v.choice === 'cards' || (ctx.v.choice === 'colours' && ctx.v.game?.rows)) || ctx.v.game?.winner === 'both';
     return false;
   },
   async begin(ctx) {
@@ -260,7 +354,7 @@ export default {
   },
   async end(ctx) {
     const { stage } = ctx;
-    const game = ctx.v.choice === 'cards' ? cards : ctx.v.choice === 'beads' ? beads : balls;
+    const game = { cards, beads, colours }[ctx.v.choice] ?? balls;
     if (ctx.v.game && !ctx.v.game.winner) { await game.play(ctx); await game.finish(ctx); }
     for (const side of ['piko', 'me']) stage.remove(`row-${side}`);
     await game.putAway(ctx);
