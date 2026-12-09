@@ -14,7 +14,7 @@ export default {
   // ---------- Arriving (Eulentour t.an.*, t.wirSind*, z.haende)
   arrive: [
     [['a', 'I am hungry.'], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming.'], ['b?', 'Then let us lay the table.']],
-    [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming soon.'], ['b?', 'Then we lay the table.']],
+    [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming soon.'], ['b?', "Then let's lay the table."]],
   ],
   arriveAlone: [
     [['a', 'I am hungry.'], ['p', 'What are we having today?'], ['a', 'Soup. It smells good.'], ['b?', 'Then let us lay the table.']],
@@ -111,7 +111,7 @@ export default {
   cut: (n) => `I have cut ${NUMBER[n]} pieces.`,
   eachGetsSay: (k) => (k === 1 ? 'Everyone gets one piece.' : `Everyone gets ${NUMBER[k]} pieces.`),
   eachHasSay: (k) => (k === 1 ? 'Everyone has one piece.' : `Everyone has ${NUMBER[k]} pieces.`),
-  notSame: 'That is not the same number for everyone.',
+  notSame: 'Not everyone has the same number.',
   stillOnCake: 'There are still pieces on the cake plate.',
   oneForYou: 'One for you.',
   cakeGood: ['The cake tastes good.', 'Mmm, good cake.'],
