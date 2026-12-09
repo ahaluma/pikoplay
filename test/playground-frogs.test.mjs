@@ -21,7 +21,7 @@ const sm = stateModels.find((s) => s.activity === 'frog-pond');
 const activity = model.activity['frog-pond'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, range = seed % 2 ? 10 : 5, first = null } = {}) {
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, range = seed % 2 ? 10 : 5, first = null, frogName = null } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
@@ -30,7 +30,7 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
     Object.assign(p, {
       activity: 'frog-pond', group: GROUP(age), most: 5, anchorQuestions: [],
       setup: { ...p.setup, guests, range },
-      questions: first ? [first, ...all.filter((q) => q !== first)] : all,
+      questions: first ? [first, ...all.filter((q) => q !== first)] : all, frogName,
     });
     const stage = fakeStage({ answer });
     let after = null;
@@ -143,4 +143,67 @@ test('in German everything said is German, with no placeholder left', async () =
       assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|hop|pads?|Let us|fly|leaf)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
+});
+
+test('the baby frog\'s names: AB first, the phases come slowly, two right answers crack the pattern', async () => {
+  const { frogName, planName, rememberName, phaseOf, NAMES } = await import('../src/core/frog-name.js');
+  const random = seeded(4);
+  let e = frogName(null, 5, random);
+  assert.equal(e.pattern, 'AB');
+  const phases = [], names = [];
+  for (let v = 0; v < 8; v++) {
+    const p = planName(e, random);
+    phases.push(p.phase); names.push(p.today);
+    e = rememberName(e, { today: p.today, phase: p.phase }, 5, random).state;
+  }
+  assert.deepEqual(phases.slice(0, 4), ['sure', 'sure', 'doubt', 'doubt']);
+  assert.ok(phases.includes('hunch') && phases.includes('suspicion'), phases.join(' '));
+  assert.equal(names[0], names[2]);
+  assert.notEqual(names[0], names[1]);
+  assert.equal(phaseOf(e), 'guess');
+  for (const n of names) assert.ok(NAMES.includes(n));
+  // Two right answers in the guess phase, and there are new names.
+  const old = [...e.names];
+  let cracked = false;
+  for (let k = 0; k < 2; k++) ({ state: e, cracked } = rememberName(e, { today: planName(e, random).today, phase: 'guess', right: true }, 5, random));
+  assert.ok(cracked);
+  assert.ok(e.names.every((n) => !old.includes(n)), 'new names');
+  assert.equal(e.cracked, 1);
+});
+
+test('at the pond the name of the day is said, and in the guess phase the guest claims it: is that right?', async () => {
+  const { frogName, rememberName, planName } = await import('../src/core/frog-name.js');
+  // A state in the guess phase.
+  const random = seeded(9);
+  let e = frogName(null, 5, random);
+  for (let v = 0; v < 8; v++) { const p = planName(e, random); e = rememberName(e, { today: p.today, phase: p.phase }, 5, random).state; }
+  let asked = 0, checked = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const r = await run(seed, { guests: 1, frogName: e, first: 'P3:check', age: 5, answer: seed % 2 ? undefined : WRONG });
+    const text = said(r.stage);
+    const today = planName(e, () => 0).today;
+    assert.ok(text.some((t) => t.includes(today)), `seed ${seed}: today's name is said`);
+    assert.ok(!text.some((t) => t.includes('{baby}')), `seed ${seed}`);
+    if (r.answers.some((a) => a.question === 'P3:check')) asked += 1;
+    if (text.some((t) => /^Once \w+, once \w+\. That is what I call him\.$/.test(t))) checked += 1;
+    assert.equal(r.plan.frogName.visits, e.visits + 1, 'the visit is counted');
+  }
+  assert.equal(asked, 40);
+  assert.ok(checked > 5, `checked ${checked}`);
+  // Without a guest nobody claims, and the player's character only asks.
+  const alone = await run(3, { guests: 0, frogName: e, first: 'P3:check', age: 5 });
+  assert.ok(!alone.answers.some((a) => a.question === 'P3:check'));
+  // Through every phase, with and without a guest: the player's character only asks before the first question.
+  let f = null;
+  for (let v = 0; v < 9; v++) {
+    for (const guests of [0, 1]) {
+      const r = await run(20 + v, { guests, frogName: f, age: 5, lang: v % 2 ? 'de' : 'en' });
+      const lines = r.stage.log.filter((l) => l.text);
+      const firstAnswer = r.stage.log.findIndex((l) => l.answer);
+      for (const l of r.stage.log.slice(0, firstAnswer).filter((x) => x.text && x.character === 'fox')) assert.match(l.text, /\?$/, `visit ${v}: "${l.text}"`);
+      for (const l of lines) assert.doesNotMatch(l.text, /\{|\}/);
+      if (guests) f = r.plan.frogName;
+    }
+  }
+  assert.ok(f.visits === 9);
 });
