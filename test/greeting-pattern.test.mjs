@@ -132,7 +132,7 @@ test('a suspicion: Piko reads the last greetings, the player\'s character asks, 
   const { stage, after } = await morning(4, g);
   const text = said(stage);
   assert.ok(text.some((t) => /pattern\?$/.test(t)), text.join(' | '));
-  assert.ok(text.includes('That is my secret.') || text.includes('I will keep that to myself.'));
+  assert.ok(text.includes('That is my secret.') || text.includes("I'm not telling!"));
   assert.equal(after.riddle.suspicion, 1);
 });
 
@@ -150,7 +150,7 @@ test('the riddle: the child taps a face, the player\'s character says it, then t
     const guess = text.findIndex((t) => /^I think the bear will say /.test(t));
     const greet = stage.log.filter((l) => l.text).findIndex((l) => l.character === 'bear' && l.text === greetingWords(today));
     assert.ok(guess >= 0 && greet > guess, `seed ${seed}: guess then greeting`);
-    assert.ok(text.some((t) => /two times|take turns|one time|again and again/.test(t)), `seed ${seed}: the pattern is explained`);
+    assert.ok(text.some((t) => /two times|take turns|one time|all over again/.test(t)), `seed ${seed}: the pattern is explained`);
     if (text.some((t) => /^So today/.test(t))) wrong += 1; else right += 1;
     if (after.animals.bear.pattern !== pattern || after.animals.bear.n.hello === 0) cracked += 1;
   }

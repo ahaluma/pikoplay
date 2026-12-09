@@ -11,7 +11,7 @@ export default {
   },
   // Das Kind wählt (wahl.frage, wahl.nochmal). Bitten an das Kind sind in allen Gruppen gleich.
   whereTo: ['Wohin gehen wir?', 'Wo wollen wir jetzt hin?'],
-  tapSign: ['Tippst du auf ein Schild?', 'Welches Schild magst du?'],
+  tapSign: ['Wohin möchtest du gehen?', 'Welches Schild magst du?'],
   // Die Spielerfigur sagt, was das Kind gewählt hat (los.*, los.beiMir, los.beiMirAlle).
   go: {
     pond: 'Wir gehen zum Teich.', picnic: 'Wir machen ein Picknick.', playground: 'Wir gehen zum Spielplatz.',
@@ -62,8 +62,8 @@ export default {
   // ---------- Müde werden (muede.*) und der Abschied (heim.*)
   tired: {
     little: ['Ich bin müde.', 'Ich bin müde. Ich muss schlafen.'],
-    middle: ['Ich bin langsam müde und muss schlafen.', 'Ich bin ein Nachttier. Am Tag schlafe ich.'],
-    big: ['Ich bin langsam müde und muss schlafen.', 'Ich bin ein Nachttier. Wenn die Sonne scheint, schlafe ich.'],
+    middle: ['Ich bin langsam müde und muss schlafen.', 'Ich bin eine Eule. Eulen schlafen am Tag.'],
+    big: ['Ich bin langsam müde und muss schlafen.', 'Ich bin eine Eule. Wenn die Sonne scheint, schlafen Eulen.'],
   },
   letUsGoHome: ['Dann gehen wir nach Hause.', 'Dann ist für heute Schluss.'],
   tomorrow: {

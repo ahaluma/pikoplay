@@ -9,13 +9,13 @@ export default {
   },
   // The child chooses (wahl.frage, wahl.nochmal). Asks to the child are the same in every group.
   whereTo: ['Where shall we go?', 'Where do we go next?'],
-  tapSign: ['Can you tap a sign?', 'Which sign do you want?'],
+  tapSign: ['Which way would you like to go?', 'Which sign do you want?'],
   // The player's character says what the child chose (los.*).
   go: {
     pond: 'We are going to the pond.', picnic: 'We are going on a picnic.', playground: 'We are going to the playground.',
     home: '{Come|Come on}, let us play at my place.',
   },
-  agree: ['Oh yes.', 'Yes, let us.', 'Good idea.'],
+  agree: ['Oh yes.', "Yes, let's.", 'Good idea.'],
   atYours: ['All right. Let us play at your place.', 'Oh yes, at your place.'],
   // A friend chooses (wunsch.*), with a reason.
   wish: {
@@ -25,7 +25,7 @@ export default {
       big: ['I would like to go to the pond. The ducks must be waiting for bread.', 'Let us go to the pond. I like to watch the ducks swim.'],
     },
     picnic: {
-      little: ['I want a picnic.', 'I am hungry. Picnic?'],
+      little: ['I want a picnic.', "I'm hungry. Shall we have a picnic?"],
       middle: ['I am hungry. Let us have a picnic.', 'I would like a picnic. There is lots of room on the grass.'],
       big: ['I would like a picnic. On the grass there is room for a big blanket.', 'My tummy is rumbling. Shall we have a picnic?'],
     },
@@ -45,7 +45,7 @@ export default {
     middle: ['Next time it is your turn.', 'Next time you choose.'],
     big: ['Next time it is your turn to choose. I promise.', 'Next time you get to choose.'],
   },
-  whichRather: ['Which would you like more?', '{a} or {b}? Which would you like?'],
+  whichRather: ['Which one would you like better?', '{a} or {b}? Which would you like?'],
   to: { pond: 'To the pond', picnic: 'To the picnic', playground: 'To the playground', home: 'To your place' },
   rest: {
     little: ['I will rest for a moment.', 'I will close my eyes for a moment.'],
@@ -57,8 +57,8 @@ export default {
   // ---------- Getting tired (Eulentour muede.*) and the goodbye (heim.*)
   tired: {
     little: ['I am sleepy.', 'I am sleepy. I need to sleep.'],
-    middle: ['I am getting sleepy. I need to sleep.', 'I am a night bird. In the daytime I sleep.'],
-    big: ['I am getting sleepy. I need to sleep.', 'I am a night bird. When the sun shines, I sleep.'],
+    middle: ['I am getting sleepy. I need to sleep.', "I'm an owl. Owls sleep in the daytime."],
+    big: ['I am getting sleepy. I need to sleep.', "I'm an owl, and owls sleep when the sun is out."],
   },
   letUsGoHome: ['Then let us go home.', 'Then that is all for today.'],
   tomorrow: {
@@ -66,7 +66,7 @@ export default {
     middle: ['We will meet again tomorrow.', 'Tomorrow our outing goes on.'],
     big: ['We will meet again tomorrow, here at the signpost.', 'Tomorrow our outing goes on, I promise.'],
   },
-  guestHome: ['I am going home now too.', 'I am off home too.'],
+  guestHome: ['I am going home now too.', 'Time for me to go home too.'],
   bye: ['{bye}', '{bye} See you!'],
   byeGuest: ['See you tomorrow, {guest}.', 'Bye, {guest}. See you tomorrow.'],
   seeYou: ['See you tomorrow.', 'Sleep well. See you tomorrow.'],
