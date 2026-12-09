@@ -11,9 +11,10 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   [Stations](stations.md#built-so-far) lists every activity.
 - **The day:** the signpost choice, getting tired, the way home and the evening pictures.
 - **Patterns:** the changing greetings with the riddle, and the baby frog with its names.
-- **The speaking rules** (concept, PRs 80 to 89): always a guest except in the treehouse, several wordings for
-  agreeing, "Let's check." never after the player's own answer, the child called by name, no fixed number of
-  questions, and a dialogue instead of a monologue.
+- **The speaking rules** (concept, PRs 80 to 89): the child called by name and no fixed number of questions.
+  The rest of those rules (agreeing, "Let's check.", equal share of talk, two sentences in a row, the treehouse
+  without a guest) was replaced in the concept on 9 December 2026 by Piko as teacher and the guest as training
+  partner; the code still follows the old rules until the steps below are done.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
@@ -23,9 +24,14 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 
 ## Next
 
-1. **Nepali** (step 8 of the [road to Version 1](concept.md#the-road-to-version-1)).
-2. **A test with 3 to 5 children** (step 9), then corrections.
-3. **Checks on real devices:** the device work has passed the tests but has not been tried on a real Android
+1. **Piko as teacher** ([concept](concept.md#who-says-what-piko-the-guest-and-the-player)), in small PRs:
+   a list of every question with its practical problem and visible ending; the shared reaction logic (acting on
+   an answer without a verdict, saying the result, speakers by role instead of share of talk, wrong claims only
+   from the guest); then station by station, each with a report first (pond, crossroads with meadow, picnic,
+   brook, playground, home); then the treehouse with the guest; then docs, tests and device checks.
+2. **Nepali** (step 8 of the [road to Version 1](concept.md#the-road-to-version-1)).
+3. **A test with 3 to 5 children** (step 9), then corrections.
+4. **Checks on real devices:** the device work has passed the tests but has not been tried on a real Android
    phone, iPhone or iPad.
 
 ## How the work is done
@@ -36,11 +42,12 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   activity each) and follow each until it is merged. Afterwards add a "Built" note to the plan and a row to
   [stations](stations.md#built-so-far).
 - **The rules** are in the [concept](concept.md) and the project instructions: mistakes are allowed and every
-  answer plays out; story first; "I think so too." or "Let's check." and somebody else checks; small numbers;
+  answer plays out without a verdict and ends with the correct solution seen and said; story first; every question
+  a practical problem; Piko asks and leads, the guest makes the wrong claims; small numbers;
   several wordings per question; German taken from Eulentour's `saetze.js`, never translated one to one; tap or
-  drag with magnetic targets; the player's character only asks, says "Let's check." or says the child's answer,
+  drag with magnetic targets; the player's character only asks or says the child's answer (a doubt included),
   and takes its turn when things are fetched; counting by hand (a tap makes the next thing blink while a friend
-  counts, after a while without a tap the friend counts alone).
+  counts, after a while without a tap the friend counts alone; Piko is the one who counts along from now on).
 - **A station** lives in `src/stations/<id>/`: `index.js` maps activities to scripts, each script has its own
   lines (`*-lines/{en,de}.js`) and phrasings (`*-phrasings/{en,de}.js` with `TERMS` overrides). Activities and
   their event orders are in `content/model/activities.js`, ranges in `content/model/stations.js`, shared
