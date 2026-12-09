@@ -5,7 +5,7 @@ import { model } from '../content/model/index.js';
 import { plan, childOf, recordAnswer } from '../src/core/controller.js';
 import { load, save, update, clearAll, emptyData, backupText, readBackup, backupName, KEY } from '../src/frame/storage.js';
 import { cleanName, newChild, addChild, editChild, removeChild, resetLearning, restartToday, addPlayTime, timeLeft, playedToday,
-  canAdd, MAX_CHILDREN, today } from '../src/frame/children.js';
+  canAdd, MAX_CHILDREN, today, dayEnded, mayPlayAgain } from '../src/frame/children.js';
 import { gateTask, solves, isOpen, open, close } from '../src/frame/gate.js';
 import { followDevice } from '../src/frame/screen.js';
 import { report, summaryLine, tipFor } from '../src/frame/report.js';
@@ -63,6 +63,23 @@ test('play time counts per day and starts again the next day or from the parents
   assert.equal(playedToday(d.children[0], new Date(2026, 11, 9, 8)), 0);
   assert.equal(timeLeft(restartToday(d, 'id-Mia').children[0], now), 5 * 60000);
   assert.equal(today(now), '2026-12-08');
+});
+
+test('play again today: offered when the time is over or the day ended at home with time left', () => {
+  const now = new Date(2026, 11, 8, 10);
+  const fresh = child('Mia', { minutes: 5 });
+  assert.equal(mayPlayAgain(fresh, now), false);
+  const ended = { ...fresh, memory: { ...fresh.memory, outing: { day: today(now), ended: true } } };
+  assert.ok(timeLeft(ended, now) > 0);
+  assert.equal(dayEnded(ended, now), true);
+  assert.equal(mayPlayAgain(ended, now), true);
+  // An ending from yesterday does not count: a new day begins a new outing.
+  const old = { ...fresh, memory: { ...fresh.memory, outing: { day: '2026-12-07', ended: true } } };
+  assert.equal(mayPlayAgain(old, now), false);
+  const over = addPlayTime({ children: [fresh] }, 'id-Mia', 5 * 60000, now).children[0];
+  assert.equal(mayPlayAgain(over, now), true);
+  const again = restartToday({ children: [ended] }, 'id-Mia').children[0];
+  assert.equal(mayPlayAgain(again, now), false);
 });
 
 test('storage: saves under pikoplay, keeps unreadable data aside, clears everything', () => {

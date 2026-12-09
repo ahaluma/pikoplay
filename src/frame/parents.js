@@ -4,7 +4,7 @@
 import { model } from '../../content/model/index.js';
 import { load, update, save, clearAll, backupText, backupName, readBackup, emptyData, keepRun, removeRun, runById } from './storage.js';
 import { SEXES, AGES, MINUTES, COUNTS_TO, NAME_LENGTH, MAX_CHILDREN, cleanName, newChild, addChild, editChild, removeChild,
-  resetLearning, restartToday, childById, canAdd, timeLeft, playedToday } from './children.js';
+  resetLearning, restartToday, childById, canAdd, timeLeft, playedToday, mayPlayAgain } from './children.js';
 import { report, summaryLine } from './report.js';
 import { gateTask, solves, isOpen, open } from './gate.js';
 import { face, nameOf, PICKABLE } from './faces.js';
@@ -210,7 +210,6 @@ function childPage(id) {
   if (!child) { location.hash = ''; return; }
   const r = report(model, child), p = child.state.profile;
   const list = (items, empty) => (items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p class="note">${empty}</p>`);
-  const left = timeLeft(child);
   const name = esc(child.name);
   const line = t('child.line', { age: p.age, character: esc(nameOf(p.character)), minutes: child.minutes });
   const spoken = LANGUAGE_CHOICE.length > 1 ? `, ${languageName(p.language)}` : '';
@@ -218,7 +217,7 @@ function childPage(id) {
     <section class="panel"><div class="child-head">${face(p.character, { label: '' })}<div><h1>${name}</h1>
       <p>${p.sex ? `${sexText(p.sex)}, ` : ''}${line}${spoken}</p></div></div>
       <div class="buttons"><a class="secondary" href="#edit/${esc(child.id)}">${t('child.edit')}</a>
-      ${left > 0 ? '' : `<button class="secondary" data-act="again">${t('child.again')}</button>`}</div></section>
+      ${mayPlayAgain(child) ? `<button class="secondary" data-act="again">${t('child.again')}</button>` : ''}</div></section>
     <section class="panel"><h2>${t('child.everyday')}</h2><p>${esc(r.tip)}</p></section>
     <section class="panel"><h2>${t('child.learning', { name })}</h2>
       ${r.played ? '' : `<p class="note">${t('child.notPlayed')}</p>`}
