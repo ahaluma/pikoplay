@@ -122,6 +122,8 @@ export function fill(sentence, vars = {}, singular = {}, code = language()) {
 export function makeContext({ model, plan, stage, cast, random, script, brought = [], claims = [] }) {
   const roles = ['player', 'piko', ...(cast.guest ? ['guest'] : [])];
   const character = { player: cast.player, piko: 'piko', guest: cast.guest };
+  // Roles that joined without maths lines (ctx.join(role, c, { maths: false })).
+  const quiet = new Set();
   const ctx = {
     model, plan, stage, random, script, roles,
     character: (role) => character[role] ?? role,
@@ -183,7 +185,7 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // answer is ctx.shower(), by role.
     friend(except = null) {
       // Not the one who spoke last, if somebody else could: whoever acts next usually says so too.
-      const may = ctx.rested(roles.filter((r) => r !== except && r !== 'player'), 1);
+      const may = ctx.rested(roles.filter((r) => r !== except && r !== 'player' && !quiet.has(r)), 1);
       return may.length ? ctx.pick(may) : TEACHER;
     },
     // The other friend, to split what two can say between them: not `who`, not the player's character and
@@ -203,7 +205,7 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     shower(except = ctx.claimant ?? null) {
       if (ctx.checker && ctx.checker !== except) return ctx.checker;
       if (roles.includes(TEACHER) && except !== TEACHER) return TEACHER;
-      return roles.some((r) => r !== 'player' && r !== except) ? ctx.friend(except) : ctx.friend();
+      return roles.some((r) => r !== 'player' && r !== except && !quiet.has(r)) ? ctx.friend(except) : ctx.friend();
     },
     // When the world shows that something does not fit (a toy in the wrong box, a slat too short), Piko invites
     // the child to look again together, and whatever is counted next the child counts by hand while Piko counts
@@ -220,14 +222,21 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     },
     // Somebody passing by joins the scene for a while (role: a seat of the backdrop, such as 'visitor';
     // c: the drawing). While there, they talk, show and count like the other friends, and are counted.
-    join(role, c) {
+    // maths: false for a further character the task needs (somebody passing by at the crossroads): they are
+    // counted and talk in the story, but never claim, count, show how it is or answer a group question
+    // (docs/concept.md, "exactly one guest").
+    join(role, c, { maths = true } = {}) {
       if (roles.includes(role)) throw new Error(`${role} is already in the scene`);
       character[role] = c;
       roles.push(role);
+      if (!maths) quiet.add(role);
     },
+    // Who may answer, show and count: everybody present but those who joined without maths.
+    mathsRoles: () => roles.filter((r) => !quiet.has(r)),
     leave(role) {
       const i = roles.indexOf(role);
       if (i >= 0) roles.splice(i, 1);
+      quiet.delete(role);
       if (ctx.checker === role) ctx.checker = null;
     },
     // Counts things aloud, pointing at each.
@@ -281,7 +290,7 @@ async function react(ctx, spec, got) {
   if (at) stage.point?.(at);
   await ctx.say('player', spec.say(got));
   // Piko shows how it is, unless she made the claim (a script may still pin one on her): then the other friend.
-  const friends = ctx.roles.filter((r) => r !== 'player');
+  const friends = ctx.mathsRoles().filter((r) => r !== 'player');
   const piko = friends.includes(TEACHER) ? TEACHER : friends[0] ?? TEACHER;
   ctx.checker = ctx.claimant === piko ? friends.find((r) => r !== piko) ?? piko : piko;
   ctx.checkSaidBy = null;
@@ -369,7 +378,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
     return { state: next, result: { mine: true, value: got, correct, question: q, type, spec } };
   }
   // Group question: the player's character or a friend asks it, and a friend answers. Only the guest claims.
-  const friends = ctx.roles.filter((r) => r !== 'player');
+  const friends = ctx.mathsRoles().filter((r) => r !== 'player');
   // A claim needs the guest to say it and another friend to answer; the player's character neither claims nor
   // answers. So without a guest a claim is left out.
   const fitting = types.map((t) => [t, scene.questions[t]?.(ctx)]).filter(([, s]) => s && s.say && !s.childOnly && !['countAlong', 'tapEach', 'putOut', 'split'].includes(s.answer.kind)
@@ -391,7 +400,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
     heard(ctx, spec, claimant, spec.correct);
     await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular));
   } else {
-    ({ asks, answers } = groupQuestion(ctx.roles, random));
+    ({ asks, answers } = groupQuestion(ctx.mathsRoles(), random));
     // Nobody names themselves: the one the question is about answers instead of asking.
     if (spec.who && asks === spec.who && answers !== 'player') [asks, answers] = [answers, asks];
     await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(spec.who ?? ctx.friend(asks)) }, w.singular));

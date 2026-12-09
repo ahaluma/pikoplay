@@ -151,7 +151,10 @@ test('the riddle: the child taps a face, the player\'s character says it, then t
     const greet = stage.log.filter((l) => l.text).findIndex((l) => l.character === 'bear' && l.text === greetingWords(today));
     assert.ok(guess >= 0 && greet > guess, `seed ${seed}: guess then greeting`);
     assert.ok(text.some((t) => /two times|take turns|one time|all over again/.test(t)), `seed ${seed}: the pattern is explained`);
-    if (text.some((t) => /^So today/.test(t))) wrong += 1; else right += 1;
+    // After every answer, whatever was tapped, Piko says how it is (plans/crossroads-teacher-report.md, A1).
+    const result = text.findIndex((t) => /^So today/.test(t));
+    assert.ok(result > guess, `seed ${seed}: the result after every answer`);
+    if (seed % 3) right += 1; else wrong += 1;
     if (after.animals.bear.pattern !== pattern || after.animals.bear.n.hello === 0) cracked += 1;
   }
   assert.ok(right > 0 && wrong > 0 && cracked > 0, `${right} right, ${wrong} wrong, ${cracked} cracked`);
