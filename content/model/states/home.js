@@ -96,4 +96,18 @@ export default [
       'soft-shapes.stack': () => null,
     },
   }),
+  // Snakes in the jumping room: how often we jump at the end (three, then five). Which snakes are laid is the
+  // script's business.
+  sequence({
+    activity: 'soft-patterns',
+    start: ({ range = 3 }) => ({ jumps: range >= 5 ? 5 : 3 }),
+    samples: [{ guests: 0, range: 3 }, { guests: 1, range: 5 }],
+    numberOf: (w) => w.jumps,
+    number: {
+      'soft-patterns.snake': () => null,
+      'soft-patterns.wrong': () => null,
+      'soft-patterns.longer': () => null,
+      'soft-patterns.copy': () => null,
+    },
+  }),
 ];

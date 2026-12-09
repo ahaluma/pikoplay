@@ -314,13 +314,16 @@ events['soft-shapes.stack'] = {
 };
 
 // Everything is tidy: everybody onto the mat. Jump three times (N5 do)! Every tap makes the player's character
-// jump once, and a friend counts along. Then everybody jumps wildly.
+// jump once, and a friend counts along. Then everybody jumps wildly. The snakes of soft blocks end the same way
+// (soft-patterns.js). ctx.v needs jumps, onMat and jumped.
 async function jumpOnce(ctx, role) {
   ctx.stage.gesture?.(ctx.character(role), 'hop');
 }
-events['soft-shapes.jump'] = {
+// Before jumping, whatever lies about goes away: the blocks into their baskets (the snakes clear their own).
+export const jumpScene = {
   async show(ctx) {
-    await putAway(ctx);
+    if (ctx.v.blocks) await putAway(ctx);
+    await ctx.v.tidy?.();
     await tell(ctx, 'allTidy');
     await Promise.all(ctx.roles.map((r, i) => ctx.stage.walk(ctx.character(r), ON_MAT[r] ?? ON_MAT.guest, 900 + i * 200)));
     ctx.v.onMat = true;
@@ -370,6 +373,8 @@ events['soft-shapes.jump'] = {
     v.jumped = true;
   },
 };
+
+events['soft-shapes.jump'] = jumpScene;
 
 // ---------- Arriving and going on
 

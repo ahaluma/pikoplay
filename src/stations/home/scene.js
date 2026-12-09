@@ -142,6 +142,8 @@ export const STAIR_SIZE = { stair: stairSize, mark: (s) => [STAIR_BLOCK.w * s / 
 export const BASKET = [0, 1, 2, 3].map((j) => at(`basket:${j}`));
 export const SOLID_AT = Array.from({ length: 8 }, (_, i) => at(`solid:${i}`));
 export const ROW = Array.from({ length: 5 }, (_, i) => at(`row:${i}`));
+export const SNAKE = Array.from({ length: 9 }, (_, i) => at(`snake:${i}`));
+export const PLAN = Array.from({ length: 9 }, (_, i) => at(`plan:${i}`));
 export const SLOPE = { base: at('slope'), top: at('slope:top'), end: at('slope:end'), away: at('slope:away') };
 export const SOFT_PICTURES = {
   solid: (kind, colour, lying = false) => thingPicture('soft-solid', (lying ? 100 : 0) + kind * 10 + colour),

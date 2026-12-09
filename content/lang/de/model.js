@@ -170,6 +170,11 @@ export const activities = {
     why: 'Kugeln rollen, Würfel bleiben stehen: Kinder lernen Körper kennen, indem sie sie anfassen, sortieren und ausprobieren.',
     tip: 'Legen Sie einen Ball, eine Schachtel und eine Dose hin und fragen Sie: Was rollt? Worauf kann man etwas stellen?',
   },
+  'soft-patterns': {
+    name: 'Schlangen im Hüpfzimmer',
+    why: 'Ein Muster wiederholt sich: Wer sieht, wie es weitergeht, kann sagen, was als Nächstes kommt. So beginnen Regeln und das Zählen in Schritten.',
+    tip: 'Legen Sie Löffel und Gabeln abwechselnd in eine Reihe und fragen Sie: Was kommt als Nächstes?',
+  },
   meadow: {
     name: 'Auf der Wiese',
     why: 'Wenn Tiere kommen und gehen, sieht Ihr Kind: Eins mehr oder eins weniger ändert die Zahl, später auch mehrere.',
