@@ -54,10 +54,10 @@ export default {
 
   // ---------- Die Kisten an ihren Platz (Eulentour r.regal, r.unterIst, r.zwischenIst)
   shelf: {
-    little: ['Die Kisten kommen ins Regal.'],
-    middle: ['Die Kisten kommen ins Regal.'],
-    big: ['Die Kisten kommen ins Regal. Dann ist der Boden endlich frei.'],
-    school: ['Die Kisten kommen ins Regal. So nutzen wir die Wand, und der Boden bleibt frei.'],
+    little: ['Die Kisten kommen an ihren Platz.'],
+    middle: ['Die Kisten kommen an ihren Platz.'],
+    big: ['Die Kisten kommen an ihren Platz. Dann ist der Boden endlich frei.'],
+    school: ['Die Kisten kommen an ihren Platz. Jede hat ihren eigenen, und der Boden bleibt frei.'],
   },
   boxPlace: { under: 'unter das Nest', between: 'zwischen die beiden' },
   boxIs: {
@@ -69,7 +69,7 @@ export default {
 
   // ---------- Eine Kugel fehlt (Eulentour k.*)
   check: {
-    little: ['Wir zählen die Kugeln.'],
+    little: ['Sind alle Kugeln da?'],
     middle: ['Wir prüfen, ob alle Kugeln da sind.'],
     big: ['Wir prüfen, ob alle Kugeln da sind. Jeder Platz braucht eine Kugel.'],
     school: ['Wir prüfen, ob alle Kugeln da sind. Jeder Platz in der Bahn braucht genau eine Kugel.'],

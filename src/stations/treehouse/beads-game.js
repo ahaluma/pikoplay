@@ -52,10 +52,12 @@ async function closeUp(ctx) {
   const g = ctx.v.game;
   for (const [j, id] of g.on.entries()) await ctx.stage.move(id, BEAD(j, g.n), 60);
 }
-async function intoBag(ctx, side, id) {
+// unseen: the bead is under the cloth, so nobody sees it go (Piko's hidden beads).
+async function intoBag(ctx, side, id, { unseen = false } = {}) {
   const g = ctx.v.game;
   g.on.splice(g.on.indexOf(id), 1);
-  await ctx.stage.move(id, BAG[side], 250);
+  if (unseen) ctx.stage.show(id, false);
+  await ctx.stage.move(id, BAG[side], unseen ? 0 : 250);
   ctx.stage.show(id, false);
   g.bag[side].push(id);
 }
@@ -68,7 +70,9 @@ export async function pikoHides(ctx) {
   await stage.add('cloth', P.cloth(g.n), STRING, { size: SIZE.cloth(g.n), layer: 'front' });
   await stage.wait(500);
   g.hidden = 1 + Math.floor(ctx.random() * hidesAtMost(g.n));
-  for (const id of g.on.slice(-g.hidden)) await intoBag(ctx, 'piko', id);
+  // The hidden beads leave under the cloth: how many go to the bag is Piko's secret.
+  for (const id of g.on.slice(-g.hidden)) await intoBag(ctx, 'piko', id, { unseen: true });
+  await stage.wait(400);
   await stage.move('cloth', BAG.piko, 400);
   stage.remove('cloth');
   g.step = 'ask';

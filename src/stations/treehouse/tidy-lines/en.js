@@ -52,10 +52,10 @@ export default {
 
   // ---------- The boxes in their places (Eulentour r.regal, r.unterIst, r.zwischenIst)
   shelf: {
-    little: ['The boxes go on the shelf.'],
-    middle: ['The boxes go on the shelf.'],
-    big: ['The boxes go on the shelf. Then the floor is free at last.'],
-    school: ['The boxes go on the shelf. That way we use the wall, and the floor stays free.'],
+    little: ['The boxes go back to their places.'],
+    middle: ['The boxes go back to their places.'],
+    big: ['The boxes go back to their places. Then the floor is free at last.'],
+    school: ['The boxes go back to their places. Each has its own, and the floor stays free.'],
   },
   boxPlace: { under: 'under the nest', between: 'between the two' },
   boxIs: {
@@ -67,7 +67,7 @@ export default {
 
   // ---------- A ball is missing (Eulentour k.*)
   check: {
-    little: ['Let us count the balls.'],
+    little: ['Are all the balls here?'],
     middle: ['Let us check that all the balls are here.'],
     big: ['Let us check that all the balls are here. Every space needs a ball.'],
     school: ['Let us check that all the balls are here. Every space in the track needs exactly one ball.'],
