@@ -15,10 +15,11 @@ import { toStage, SCALE } from './scene.js';
 import bakeCake from './bake-cake.js';
 import layTable from './lay-table.js';
 import tidyRoom from './tidy-room.js';
+import buildStairs from './build-stairs.js';
 
-export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom };
+export const SCRIPTS = { 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs };
 // Which room each activity plays in (src/stage/backdrops/home.js).
-const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom' };
+const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom', 'build-stairs': 'loft' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

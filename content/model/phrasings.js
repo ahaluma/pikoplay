@@ -668,4 +668,23 @@ export default {
     big: ['Look at the shape. Will it fit if we turn it?', 'If we turn it round, will it fit then?'],
     school: ['Look at the shape closely. Will it fit once we turn it?', 'If we turn it, will it fit into the hole?'],
   },
+  // The staircase to the loft bed (M2 do and recognize, M1 check).
+  'M2:do': {
+    little: ['Small, then big. Put them in a row.', 'Line them up, small to big.'],
+    middle: ['Put the {things} in a row, from small to big.', 'Line up the {things} from the smallest to the biggest.'],
+    big: ['Line up the {things} by size, from the smallest to the biggest.', 'Put the {things} in a row, from the smallest to the biggest.'],
+    school: ['Put all the {things} in order by size, from the smallest to the biggest.', 'Line up the {things} by size, starting with the smallest.'],
+  },
+  'M2:recognize': {
+    little: ['Which one comes next?', 'Which one goes here?'],
+    middle: ['Which one comes next in the row?', 'Look at the row. Which one goes here?'],
+    big: ['Look at the row closely. Which one comes next?', 'From small to big: which one goes here?'],
+    school: ['The row goes from small to big. Which one comes next?', 'Look at the row. Which one belongs in this place?'],
+  },
+  'M1:check': {
+    little: ['{who} says so. Is that right?', 'Is {who} right?'],
+    middle: ['{who} says this one is longer. Is that right?', 'Is {who} right about which one is longer?'],
+    big: ['{who} looks at both and says: this one is longer. Is that right?', '{who} is sure this one is longer. Is that right?'],
+    school: ['{who} compares both and says: this one is longer. Is that right?', '{who} claims this one is the longer one. Is that right?'],
+  },
 };

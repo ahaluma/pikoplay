@@ -71,4 +71,15 @@ export default [
     start: () => ({}),
     samples: [{ guests: 0 }, { guests: 1 }],
   }),
+  sequence({
+    activity: 'build-stairs',
+    // The top step is the one that wobbles: it needs as many blocks as there are steps.
+    start: ({ steps }) => ({ steps }),
+    samples: [{ guests: 0, steps: 3 }, { guests: 1, steps: 5 }, { guests: 0, steps: 4 }],
+    numberOf: (w) => w.steps,
+    number: {
+      'build-stairs.order': () => null,
+      'build-stairs.compare': () => null,
+    },
+  }),
 ];

@@ -1,0 +1,40 @@
+// Die eigenen Formulierungen der Treppe, auf Deutsch: die Stufen, die Klötze, das Bett. Eulentour hat keine
+// Treppe; die Sätze sind direkt auf Deutsch geschrieben (docs/languages.md), das Ordnen nach Eulentour G2.
+export default {
+  'M2:do': {
+    little: ['Erst klein, dann groß. Stell sie auf.', 'Stellst du die Stufen auf? Klein nach groß.'],
+    middle: ['Stellst du die Stufen auf, von klein nach groß?', 'Stell die Stufen der Größe nach auf.'],
+    big: ['Stellst du die Stufen der Größe nach auf?', 'Stell die Stufen in eine Reihe, von der kleinsten bis zur größten.'],
+    school: ['Stellst du die Stufen der Größe nach auf, von der kleinsten bis zur größten?', 'Bau die Treppe wieder auf: die Stufen der Größe nach, die kleinste vorne.'],
+  },
+  'M2:recognize': {
+    little: ['Welche Stufe kommt hierhin?', 'Welche kommt hierhin?'],
+    middle: ['Welche Stufe kommt als nächste?', 'Schau dir die Stufen an. Welche kommt hierhin?'],
+    big: ['Schau dir die Stufen genau an. Welche kommt als nächste?', 'Von klein nach groß: Welche Stufe kommt hierhin?'],
+    school: ['Die Stufen gehen von klein nach groß. Welche kommt als nächste?', 'Schau dir die Treppe an. Welche Stufe gehört an diese Stelle?'],
+  },
+  'M1:check': {
+    little: ['Hat {who} recht?', '{who} sagt das. Stimmt das?'],
+    middle: ['{who} sagt: Die ist höher. Stimmt das?', 'Hat {who} recht mit den Stufen?'],
+    big: ['{who} ist sich sicher: Die ist höher. Stimmt das?', 'Schau dir beide Stufen an. Hat {who} recht?'],
+    school: ['{who} sagt: Diese Stufe ist höher als die da. Stimmt das?', 'Schau dir beide Stufen genau an. Hat {who} recht?'],
+  },
+  'N9-more:predict': {
+    little: ['Die hier hat {n} Klötze. Die nächste hat einen mehr. Wie viele?', 'Hier sind {n} Klötze. Die nächste hat einen mehr. Wie viele?'],
+    middle: ['Diese Stufe hat {n} Klötze. Die nächste hat einen mehr. Wie viele braucht sie?', 'Die nächste Stufe hat einen Klotz mehr als die hier. Wie viele Klötze sind das?'],
+    big: ['Diese Stufe hat {n} Klötze. Die nächste hat einen mehr. Wie viele Klötze braucht sie?', 'Hier sind {n} Klötze. Die Stufe danach hat einen mehr. Wie viele braucht sie?'],
+    school: ['Diese Stufe hat {n} Klötze, die nächste hat einen mehr. Wie viele Klötze braucht sie?', 'Denk voraus: hier {n} Klötze, auf der nächsten Stufe einer mehr. Wie viele sind das?'],
+  },
+  'N15:recognize': {
+    little: ['Sie braucht {n} Klötze. Sie hat {m}. Wie viele fehlen?', 'Die Stufe braucht {n}. Sie hat {m}. Wie viele fehlen?'],
+    middle: ['Die Stufe braucht {n} Klötze. Sie hat {m}. Wie viele fehlen?', 'Die Stufe braucht {n} Klötze und hat {m}. Wie viele fehlen noch?'],
+    big: ['Die Stufe braucht {n} Klötze, hat aber nur {m}. Wie viele fehlen?', 'Schau dir die Stufe an: Sie braucht {n} und hat {m}. Wie viele fehlen?'],
+    school: ['Die Stufe braucht {n} Klötze, hat aber nur {m}. Wie viele Klötze fehlen noch?', 'Die oberste Stufe soll {n} Klötze haben. Sie hat {m}. Wie viele fehlen?'],
+  },
+  'N6:recognize': {
+    little: ['Wie viele Stufen sind es?', 'Wie viele Stufen bis zum Bett?'],
+    middle: ['Wie viele Stufen sind es bis zum Bett?', 'Schau dir die Treppe an. Wie viele Stufen sind es?'],
+    big: ['Schau dir die Treppe an. Wie viele Stufen sind es bis zum Bett?', 'Wie viele Stufen steigen wir bis zum Bett hinauf?'],
+    school: ['Schau dir die ganze Treppe an. Wie viele Stufen führen zum Bett hinauf?', 'Wie viele Stufen müssen wir bis zum Bett hinaufsteigen?'],
+  },
+};
