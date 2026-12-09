@@ -238,7 +238,13 @@ events['build-stairs.compare'] = {
     const near = ['big', 'school'].includes(ctx.plan.group);
     const a = Math.floor(ctx.random() * (v.n - (near ? 1 : 2))), b = a + (near ? 1 : 2);
     const [x, y] = ctx.random() < 0.5 ? [b, a] : [a, b];
-    return { x, y, claimant: ctx.friend(), vars: { things: L().things.steps } };
+    // The two steps the claim is about are shown one after the other: this one, and that one.
+    const claimant = ctx.friend();
+    ctx.stage.point?.(stepId(v.row[x]));
+    await ctx.say(claimant, L().thisStep);
+    ctx.stage.point?.(stepId(v.row[y]));
+    await ctx.say(claimant, L().thatStep);
+    return { x, y, claimant, vars: { things: L().things.steps } };
   },
   questions: {
     'M1:check': (ctx) => ({

@@ -20,7 +20,7 @@ export default {
     [['a', 'I am hungry.'], ['p', 'What are we having today?'], ['a', 'Soup. It smells good.'], ['b?', 'Then let us lay the table.']],
     [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Today we are having soup.'], ['b?', 'Let us lay the table.']],
   ],
-  hands: ['First we wash our hands.', 'Hands first. Let us wash them.'],
+  hands: ['Our hands are washed. We can start.', 'Hands are clean. Off we go.'],
   weAre: (people, visitors) => (visitors
     ? `There are ${NUMBER[people]} of us, and ${visitors === 1 ? 'one more is' : `${NUMBER[visitors]} more are`} coming.`
     : `There are ${NUMBER[people]} of us.`),
@@ -41,7 +41,7 @@ export default {
   tooManyPlates: (k) => (k === 1 ? 'One plate is left over. It goes back.' : `${cap(NUMBER[k])} plates are left over. They go back.`),
 
   // ---------- The chairs (Eulentour t.fehltWas, t.ohneStuhl, t.stuehleJa, t.fehlenStuehle, t.fehltStuhl, t.holeStuehle)
-  lookChairs: ['Have a look at the chairs.', 'Look at the chairs.'],
+  lookChairs: ['Have a look at the chairs at the table.', 'Look at the chairs at the table.'],
   enoughSay: (yes) => (yes ? 'Yes, there are enough chairs.' : 'No, there are not enough chairs.'),
   noChair: 'This plate has no chair.',
   chairsMissingSay: (n) => (n === 1 ? 'One chair is missing.' : `${cap(NUMBER[n])} chairs are missing.`),
@@ -91,6 +91,7 @@ export default {
   surprise: ['{hello} I was just passing by.', '{hello} Something smells good here.'],
   ofCourse: ['Come in. Eat with us.', '{hello} Come in, there is enough soup.'],
   needPlatesNow: (n) => `Now we need ${plates(n)}.`,
+  platesBack: (k) => (k === 1 ? 'Then one plate goes back.' : `Then ${NUMBER[k]} plates go back.`),
   cameIn: (m, k, n) => `${cap(NUMBER[m])} live here, and ${NUMBER[k]} came in. That makes ${NUMBER[n]}.`,
   sitDown: ['Sit down. There is a place for everyone.', 'Come, sit down.'],
 

@@ -31,6 +31,8 @@ export default {
 
   // ---------- Two steps compared
   lookSteps: ['Look at the steps.', 'Some steps are high, and some are low.'],
+  thisStep: 'Here, this step.',
+  thatStep: 'And there, that one.',
   higherClaim: ['This step is higher than that one.', 'This one is higher than that one.'],
   higherSay: (yes) => (yes ? 'Yes, it is higher.' : 'No, it is lower.'),
   thisHigher: 'This one is higher.',
@@ -38,7 +40,7 @@ export default {
   blocksMore: (d, mine = null) => `${mine === null ? 'It' : mine ? 'This one' : 'That one'} has ${blocks(d)} more.`,
 
   // ---------- The top step wobbles
-  tryTop: ['I will try the top step.', 'I will climb up to the top.'],
+  tryTop: ['I will try the stairs.', 'I will climb up.'],
   wobbles: ['Whoa! It wobbles.', 'Oops! It is falling apart.'],
   rolled: (d) => (d === 1 ? 'A block rolled under the platform.' : `${cap(NUMBER[d])} blocks rolled under the platform.`),
   needSay: (x) => `It needs ${blocks(x)}.`,

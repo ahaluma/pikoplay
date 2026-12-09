@@ -16,8 +16,8 @@ export default {
   'P3:predict': {
     little: ['Which block goes at the end?', 'And at the very end?'],
     middle: ['Think ahead. Which block goes at the end?', 'Which block goes at the very end of the snake?'],
-    big: ['Look past the gap. Which block goes at the very end?', 'Think ahead: which block goes at the end of the snake?'],
-    school: ['Think ahead past the gap. Which block goes at the very end?', 'Which block goes at the end, if the snake goes on the same way?'],
+    big: ['Look past the empty places. Which block goes at the very end?', 'Think ahead: which block goes at the end of the snake?'],
+    school: ['Think ahead past the empty places. Which block goes at the very end?', 'Which block goes at the end, if the snake goes on the same way?'],
   },
   'P3:check': {
     little: ['{who} says so. Is that right?', 'Is {who} right?'],
@@ -46,8 +46,8 @@ export default {
   'P5:predict': {
     little: ['Which block goes at the end?', 'And at the very end?'],
     middle: ['Think ahead. Which block goes at the end?', 'Which block goes at the very end of this snake?'],
-    big: ['Look past the gaps. Which block goes at the very end?', 'Think ahead: which block goes at the end of this snake?'],
-    school: ['Think ahead past the gaps. Which block goes at the very end?', 'Which block goes at the end, if this snake goes on the same way?'],
+    big: ['Look past the empty places. Which block goes right at the end?', 'Think ahead: which block goes at the end of this snake?'],
+    school: ['Think ahead past the empty places. Which block goes right at the end?', 'Which block goes at the end, if this snake goes on the same way?'],
   },
   'P2:do': {
     little: ['Can you build the same snake?', 'The same snake below, please.'],

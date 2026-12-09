@@ -29,6 +29,8 @@ export default {
 
   // ---------- Zwei Stufen verglichen
   lookSteps: ['Schau dir die Stufen an.', 'Manche Stufen sind hoch, manche niedrig.'],
+  thisStep: 'Hier, diese Stufe.',
+  thatStep: 'Und dort, die da.',
   higherClaim: ['Diese Stufe ist höher als die da.', 'Die hier ist höher als die da.'],
   higherSay: (yes) => (yes ? 'Ja, die ist höher.' : 'Nein, die ist niedriger.'),
   thisHigher: 'Die hier ist höher.',
@@ -36,7 +38,7 @@ export default {
   blocksMore: (d, mine = null) => `${mine === null ? 'Sie' : mine ? 'Die hier' : 'Die da'} hat ${kloetze(d)} mehr.`,
 
   // ---------- Die oberste Stufe wackelt
-  tryTop: ['Ich probiere die oberste Stufe.', 'Ich klettere mal ganz nach oben.'],
+  tryTop: ['Ich probiere die Treppe aus.', 'Ich klettere mal hinauf.'],
   wobbles: ['Hoppla! Die wackelt.', 'Huch! Die fällt auseinander.'],
   rolled: (d) => (d === 1 ? 'Ein Klotz ist unter die Plattform gerollt.' : `${gross(ZAHL[d])} Klötze sind unter die Plattform gerollt.`),
   needSay: (x) => `Sie braucht ${kloetze(x)}.`,

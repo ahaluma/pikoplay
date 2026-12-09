@@ -18,7 +18,7 @@ import { SHORT_BY } from '../../../content/model/states/home.js';
 import { goOut } from './go-out.js';
 import { LINES } from './bake-lines.js';
 import PHRASINGS from './bake-phrasings.js';
-import { STAND, OFF, RECIPE, CARTON, BOWL, TIN, OVEN, IN_OVEN, FRIDGE, BY, EGG, PILE_AT, SPLIT, PICTURES as P, SIZE } from './scene.js';
+import { STAND, OFF, RECIPE, CARTON, BOWL, TIN, OVEN, IN_OVEN, FRIDGE, BY, EGG, PILE_AT, SPLIT, PICTURES as P, SIZE, TABLE_PICTURES, TABLE_SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
 const TALK = table('talk');
@@ -563,7 +563,17 @@ export default {
     await stage.move('tin', TIN, 700);
     await stage.walk(ctx.character(who), STAND[who], 900);
     await tell(ctx, 'hot');
+    // They wait until it has cooled; then the cake is cut, and a piece for each of us lies in front of the tin.
+    await stage.wait(1500);
+    stage.change('tin', P.tin(0));
+    const pieces = ctx.roles.map((_, j) => `cake-piece-${j}`);
+    for (const [j, id] of pieces.entries()) {
+      await stage.add(id, TABLE_PICTURES.piece(), TIN, { size: TABLE_SIZE.piece, layer: 'front' });
+      await stage.move(id, EGG[2 + 2 * j], 400);
+    }
     await tell(ctx, 'pieceEach');
+    // Eaten up.
+    for (const id of pieces) { await stage.wait(250); stage.remove(id); }
     await goOut(ctx, () => talk(ctx, v.short ? 'moveOnShort' : 'moveOn'));
   },
   events,

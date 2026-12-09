@@ -132,6 +132,8 @@ function continueScene(family) {
     },
     async prepare(ctx, type) {
       if (type?.endsWith(':check')) ctx.claimant = ctx.facts.claimant;
+      // "At the very end": the last empty place is shown.
+      if (type?.endsWith(':predict')) ctx.stage.point?.(slotId(ctx.facts.len - 1));
     },
     questions: {
       [`${family}:do`]: (ctx) => ({ answer: feedSpec(ctx, ctx.v.snake, () => empty(ctx.v.snake).slice(0, 1)), check: () => !wrongAt(ctx.v.snake).length }),
@@ -186,8 +188,10 @@ events['soft-patterns.wrong'] = {
       await tell(ctx, 'gap');
     } else {
       // The block there is swapped for another kind.
+      // It changes where it lies: nobody sees a block fly in, or it would give the answer away.
       const other = supply(ctx, s.unit).find((k) => k !== expected(s.unit, at));
-      await lay(ctx, s, at, other, 200);
+      s.cells[at] = other;
+      ctx.stage.change(cellId(s.row, at), P.solid(other, ctx.v.colour[other]));
       await tell(ctx, 'mixedUp');
     }
   },

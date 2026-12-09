@@ -19,7 +19,7 @@ export default {
     [['a', 'Ich habe Hunger.'], ['p', 'Was gibt es heute?'], ['a', 'Heute gibt es Suppe.'], ['b?', 'Dann decken wir den Tisch.']],
     [['a', 'Hier riecht es aber gut.'], ['p', 'Was gibt es heute?'], ['a', 'Suppe. Die riecht gut.'], ['b?', 'Wir decken den Tisch.']],
   ],
-  hands: ['Zuerst waschen wir uns die Hände.', 'Erst die Hände waschen.'],
+  hands: ['Die Hände sind gewaschen. Es kann losgehen.', 'Die Hände sind sauber. Dann los.'],
   weAre: (people, visitors) => (visitors
     ? `Wir sind ${ZAHL[people]}, und ${visitors === 1 ? 'einer kommt' : `${ZAHL[visitors]} kommen`} noch.`
     : `Wir sind ${ZAHL[people]}.`),
@@ -40,7 +40,7 @@ export default {
   tooManyPlates: (k) => (k === 1 ? 'Ein Teller ist übrig. Er kommt zurück.' : `${gross(ZAHL[k])} Teller sind übrig. Sie kommen zurück.`),
 
   // ---------- Die Stühle (Eulentour t.fehltWas, t.ohneStuhl, t.stuehleJa, t.fehlenStuehle, t.fehltStuhl, t.holeStuehle)
-  lookChairs: ['{Schau|Schaut} einmal auf die Stühle.', '{Schau|Schaut} mal, die Stühle.'],
+  lookChairs: ['{Schau|Schaut} einmal auf die Stühle am Tisch.', '{Schau|Schaut} mal, die Stühle am Tisch.'],
   enoughSay: (yes) => (yes ? 'Ja, die Stühle reichen.' : 'Nein, die Stühle reichen nicht.'),
   noChair: 'Dieser Teller hat keinen Stuhl.',
   chairsMissingSay: (n) => (n === 1 ? 'Es fehlt ein Stuhl.' : `Es fehlen ${ZAHL[n]} Stühle.`),
@@ -90,6 +90,7 @@ export default {
   surprise: ['{hello} Ich kam gerade vorbei.', '{hello} Hier riecht es aber gut.'],
   ofCourse: ['Komm herein. Iss mit uns.', '{hello} Komm herein, die Suppe reicht für alle.'],
   needPlatesNow: (n) => `Jetzt brauchen wir ${teller(n)}.`,
+  platesBack: (k) => (k === 1 ? 'Dann kommt ein Teller zurück.' : `Dann kommen ${ZAHL[k]} Teller zurück.`),
   cameIn: (m, k, n) => `${gross(ZAHL[m])} wohnen hier, und ${k === 1 ? 'einer ist' : `${ZAHL[k]} sind`} hereingekommen. Das sind ${ZAHL[n]}.`,
   sitDown: ['Setzt euch. Für jeden ist ein Platz da.', 'Setzt euch.'],
 
