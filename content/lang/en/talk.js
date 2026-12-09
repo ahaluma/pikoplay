@@ -15,6 +15,7 @@ export default {
   // says "Hello." A line with {hello} or {bye} gets the words of whoever says it.
   greetings: {
     piko: { hello: 'Hello.', bye: 'Bye.' },
+    polarbear: { hello: 'Hey there, ice-cream fans.', bye: 'Stay cool.' },
     bear: { hello: 'Howdy.', bye: 'So long.' },
     kangaroo: { hello: 'Hellooo.', bye: 'Hop, hop, bye.' },
     dino: { hello: 'Hello, everyone.', bye: 'Bye, everyone.' },

@@ -12,6 +12,7 @@ export default {
   // Piko sagt immer „Hallo.“ Ein Satz mit {hello} oder {bye} bekommt die Worte dessen, der ihn sagt.
   greetings: {
     piko: { hello: 'Hallo.', bye: 'Tschüss.' },
+    polarbear: { hello: 'Hallo, ihr Schleckermäuler.', bye: 'Bleibt cool.' },
     bear: { hello: 'Servus.', bye: 'Servus.' },
     kangaroo: { hello: 'Hallihallo.', bye: 'Hopp, hopp, tschüss.' },
     dino: { hello: 'Hallo zusammen.', bye: 'Tschüss zusammen.' },
