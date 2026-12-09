@@ -1,8 +1,34 @@
 // The picnic's own wording of its questions, in English: they speak of our plates and the tray, and of what
 // somebody gives the child, not of things in general (content/model/phrasings.js has the shared wording).
 export default {
+  // The shared wording of these says "them" and "there"; the picnic names the snack and where it lies
+  // ({place}: on the tray, or on your plate).
+  'N6:recognize': {
+    little: ['How many {things} are {place}?', 'Look {place}. How many {things}?'],
+    middle: ['How many {things} are {place}?', 'Look {place}. How many {things} are there?'],
+    big: ['Look {place}. How many {things} can you see?', 'How many {things} are there {place}?'],
+    school: ['Look at the {things} {place}. How many are there?', 'How many {things} can you see {place}?'],
+  },
+  'N21:do': {
+    little: ['Count each of the {things} once.', 'Count every one of the {things}.'],
+    middle: ['Count each of the {things} once. I count along.', 'Count every one of the {things} once, with me.'],
+    big: ['That is a lot. Count each of the {things} once, I count along.', 'You count the {things}, each one only once. I count along.'],
+    school: ['That is a lot of {things}. Count each exactly once, I count along.', 'Count the {things} one after another, each exactly once. I count along.'],
+  },
+  'N12:do': {
+    little: ['Share the {things}. Same number for all.', 'Share out the {things}. All the same number.'],
+    middle: ['Share out the {things}, the same number for us all.', 'Can you share the {things} out? All get the same number.'],
+    big: ['Share out the {things} so we all get the same number.', 'Can you share the {things} out? Everybody should get the same number.'],
+    school: ['Share out the {things} fairly, so that everybody gets the same number.', 'Can you share the {things} out so we all get the same number?'],
+  },
+  'N7:check': {
+    little: ['{who} says: now {n} {things}. Is that right?', '{who} thinks: {n} {things} now. Is that right?'],
+    middle: ['{who} says: now there are {n} {things}. Is that right?', '{who} thinks there are {n} {things} now. Is that right?'],
+    big: ['{who} looks and says: now there are {n} {things}. Is that right?', '{who} is sure there are {n} {things} now. Is that right?'],
+    school: ['{who} claims there are only {n} {things} now. Is that right?', '{who} says that now there are {n} {things} in all. Is that right?'],
+  },
   'N12:apply': {
-    little: ['Each has {k}. How many are left?', 'Each of us has {k}. How many left over?'],
+    little: ['Each has {k}. How many {things} are left?', 'Each of us has {k}. How many {things} left over?'],
     middle: ['Each of us has {k}. How many are left over?', 'We have {k} each. How many are left on the tray?'],
     big: ['Each of us has {k} now. How many are left over on the tray?', 'We each got {k}. How many are left over?'],
     school: ['Each of us got {k}. How many are left over on the tray?', 'We got {k} each. How many {things} are left over?'],
@@ -20,7 +46,7 @@ export default {
     school: ['Compare the two plates. Who has more {things}, you or {figure}?', 'Who has more {things} now, you or {figure}?'],
   },
   'N9-more:predict': {
-    little: ['{who} gives you one more. How many then?', 'One more for you. How many then?'],
+    little: ['{who} gives you one more. How many have you then?', 'One more for you. How many have you then?'],
     middle: ['{who} gives you one more. How many will you have then?', 'You have {n}. One more comes. How many will you have?'],
     big: ['You have {n}, and {who} gives you one more. How many will you have then?', 'If {who} gives you one more, how many will you have?'],
     school: ['You have {n} now. If {who} gives you one more, how many will you have then?', 'Think ahead: {who} gives you one more. How many will you have then?'],
@@ -51,9 +77,9 @@ export default {
     school: ['{who} claims the juice that stands higher is more. Is that right?', '{who} says more juice must always stand higher. Is that right?'],
   },
   'M4:apply': {
-    little: ['Juice for later. Bottle or cup?', 'For later: bottle or cup?'],
-    middle: ['Juice for all of us later. Bottle or cup?', 'We take juice along for later. Bottle or cup?'],
-    big: ['We want juice for all of us later. Should we take the bottle or the cup?', 'There is juice for later, for all of us. Bottle or cup?'],
-    school: ['We want juice later for all of us. Should we take the bottle or the cup?', 'Think of later, when we are all thirsty. Do we take the bottle or the cup?'],
+    little: ['Juice for later. Which holds more?', 'Bottle or cup: which holds more?'],
+    middle: ['Juice for all of us later. Which holds more, bottle or cup?', 'We take juice along for later. Which holds more, bottle or cup?'],
+    big: ['We want juice for all of us later. Which holds more, the bottle or the cup?', 'There is juice for later, for all of us. Which holds more, bottle or cup?'],
+    school: ['We want juice later for all of us. Which holds more, the bottle or the cup?', 'Think of later, when we are all thirsty. Which holds more, the bottle or the cup?'],
   },
 };

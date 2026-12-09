@@ -19,4 +19,6 @@ export default { en, de };
 export const TERMS = {
   'N12:apply': ['each', 'how many', 'left over'],
   'N8-same:check': ['the same number'],
+  // The bottle question says what is asked: which holds more.
+  'M4:apply': ['more'],
 };

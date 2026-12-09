@@ -3,9 +3,35 @@
 // 6c.C1 „Haben wir alle gleich viele?“, 6d.wenn „Wenn ich dir {einen} gebe, wie viele hast du dann?“), not
 // translated from the English. "1" is read as "eins", so it fits every snack.
 export default {
+  // The shared wording of these says "them" and "there"; the picnic names the snack and where it lies
+  // ({place}: on the tray, or on your plate).
+  'N6:recognize': {
+    little: ['Wie viele {things} sind {place}?', 'Schau {place}. Wie viele {things}?'],
+    middle: ['Wie viele {things} sind {place}?', 'Schau genau hin. Wie viele {things} sind {place}?'],
+    big: ['Schau mal genau hin. Wie viele {things} sind das {place}?', 'Wie viele {things} sind da {place}?'],
+    school: ['Wie viele {things} sind {place}?', 'Schau dir die {things} {place} an. Wie viele sind es?'],
+  },
+  'N21:do': {
+    little: ['Zähl die {things}, jedes nur einmal.', 'Zähl alle {things}, jedes einmal.'],
+    middle: ['Zähl die {things}, jedes nur einmal. Ich zähle mit.', 'Zähl die {things} mit mir, jedes einmal.'],
+    big: ['Das sind viele. Zähl die {things}, jedes einmal, ich zähle mit.', 'Du zählst die {things}, jedes nur einmal. Ich zähle dabei mit.'],
+    school: ['Das sind viele {things}. Zähl jedes genau einmal, ich zähle mit.', 'Zähl die {things} der Reihe nach, jedes genau einmal. Ich zähle mit.'],
+  },
+  'N12:do': {
+    little: ['Verteil die {things}. Alle gleich viele.', 'Alle sollen gleich viele {things} haben.'],
+    middle: ['Verteilst du die {things}? Alle sollen gleich viele bekommen.', 'Teil die {things} aus, alle bekommen gleich viele.'],
+    big: ['Verteilst du die {things}? Wir sollen alle gleich viele bekommen.', 'Teil die {things} so aus, dass alle gleich viele haben.'],
+    school: ['Verteil die {things} gerecht, sodass alle gleich viele bekommen.', 'Teilst du die {things} so aus, dass wir alle gleich viele haben?'],
+  },
+  'N7:check': {
+    little: ['{who} sagt: Jetzt {n} {things}. Stimmt das?', '{who} meint, es sind {n} {things}. Stimmt das?'],
+    middle: ['{who} sagt: Jetzt sind es {n} {things}. Stimmt das?', '{who} meint, jetzt sind es {n} {things}. Stimmt das?'],
+    big: ['{who} schaut hin und sagt: Jetzt sind es {n} {things}. Stimmt das?', '{who} ist sicher, jetzt sind es {n} {things}. Stimmt das?'],
+    school: ['{who} behauptet, jetzt sind es nur noch {n} {things}. Stimmt das?', '{who} sagt, jetzt sind es insgesamt {n} {things}. Stimmt das?'],
+  },
   'N12:apply': {
-    little: ['Jeder hat {k}. Wie viele sind übrig?', 'Jeder {k}. Wie viele bleiben übrig?'],
-    middle: ['Jeder hat {k}. Wie viele bleiben übrig?', 'Jeder von uns hat jetzt {k}. Wie viele sind noch übrig?'],
+    little: ['Jeder hat {k}. Wie viele {things} sind übrig?', 'Jeder {k}. Wie viele {things} bleiben übrig?'],
+    middle: ['Jeder hat {k}. Wie viele bleiben auf dem Tablett übrig?', 'Jeder von uns hat jetzt {k}. Wie viele sind noch übrig?'],
     big: ['Jeder von uns hat {k} bekommen. Wie viele bleiben auf dem Tablett übrig?', 'Jeder hat {k}. Wie viele sind auf dem Tablett übrig?'],
     school: ['Jeder von uns hat {k} bekommen. Wie viele {things} bleiben übrig?', 'Jeder bekam {k}. Wie viele liegen noch übrig auf dem Tablett?'],
   },
@@ -22,7 +48,7 @@ export default {
     school: ['Vergleiche die beiden Teller. Wer hat mehr {things}, du oder {figure}?', 'Wer hat jetzt mehr {things}, du oder {figure}?'],
   },
   'N9-more:predict': {
-    little: ['{who} gibt dir 1 dazu. Wie viele dann?', 'Noch 1 dazu für dich. Wie viele dann?'],
+    little: ['{who} gibt dir 1 dazu. Wie viele hast du dann?', 'Noch 1 dazu für dich. Wie viele hast du dann?'],
     middle: ['{who} gibt dir noch 1 dazu. Wie viele hast du dann?', 'Du hast {n}. Gleich kommt 1 dazu. Wie viele hast du dann?'],
     big: ['Du hast {n}, und {who} gibt dir noch 1 dazu. Wie viele hast du dann?', 'Wenn {who} dir noch 1 dazu gibt, wie viele hast du dann?'],
     school: ['Du hast jetzt {n}. Wenn {who} dir 1 dazu gibt, wie viele hast du dann?', 'Denk voraus: {who} gibt dir 1 dazu. Wie viele hast du dann?'],
@@ -54,9 +80,9 @@ export default {
     school: ['{who} behauptet, wo der Saft höher steht, ist mehr drin. Stimmt das?', '{who} sagt, mehr Saft steht immer höher. Stimmt das?'],
   },
   'M4:apply': {
-    little: ['Saft für später. Flasche oder Becher?', 'Für später: Flasche oder Becher?'],
-    middle: ['Saft für uns alle, für später. Flasche oder Becher?', 'Wir nehmen Saft mit für später. Flasche oder Becher?'],
-    big: ['Wir wollen später Saft für alle. Nehmen wir die Flasche oder den Becher?', 'Später haben alle wieder Durst. Flasche oder Becher?'],
-    school: ['Wir wollen später Saft für uns alle. Nehmen wir die Flasche oder den Becher?', 'Denk an später, wenn alle Durst haben. Nehmen wir die Flasche oder den Becher?'],
+    little: ['Saft für später. Wo passt mehr hinein?', 'Flasche oder Becher? Wo passt mehr hinein?'],
+    middle: ['Saft für uns alle, für später. Wo passt mehr hinein, Flasche oder Becher?', 'Wir nehmen Saft mit für später. Wo passt mehr hinein, Flasche oder Becher?'],
+    big: ['Wir wollen später Saft für alle. Wo passt mehr hinein, in die Flasche oder in den Becher?', 'Später haben alle wieder Durst. Wo passt mehr Saft hinein, Flasche oder Becher?'],
+    school: ['Wir wollen später Saft für uns alle. Wo passt mehr hinein, in die Flasche oder in den Becher?', 'Denk an später, wenn alle Durst haben. Wo passt mehr Saft hinein, Flasche oder Becher?'],
   },
 };
