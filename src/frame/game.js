@@ -17,7 +17,7 @@ import { DRAWING } from '../stage/figures.js';
 import { pikoRoom, playerRoom, starrySky } from '../stage/backdrops/evening.js';
 import { STATION_IDS, loadStation, stationsNow, DAY_START } from '../stations/index.js';
 import { SIGNS } from '../stage/backdrops/crossroads.js';
-import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf } from './day.js';
+import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired } from './day.js';
 import { load, update, runById, keepRun } from './storage.js';
 import { thoroughPlan, afterVisit, openCount } from '../core/thorough.js';
 import { childById, timeLeft, addPlayTime, today } from './children.js';
@@ -99,11 +99,12 @@ async function visit(id, stations = null) {
   const child = childById(data, id);
   if (!child) return home();
   setLanguage(childLanguage(child));
-  if (timeLeft(child) <= 0) return tired(child);
   const now = Date.now();
   const base = memoryOf(child);
-  // The guest of the day comes along to every place, or nobody does.
-  const memory = { ...base, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
+  if (isTired(timeLeft(child), base.today)) return tired(child, null);
+  // The guest of the day comes along to every place, or nobody does. A new visit after the goodbye (the parents
+  // gave more time) opens the day again.
+  const memory = { ...base, outing: { ...base.outing, ended: false }, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
   const p = plan(model, childOf(child.state), { stations: stations ?? stationsNow(memory), memory, now });
   if (p) p.guest = memory.outing.guest;
   const root = gameScreen();
@@ -128,9 +129,15 @@ async function visit(id, stations = null) {
     return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, ...(brought ? { brought } : {}) }, p, Date.now()) } : c)) };
   });
   const after = childById(saved, id);
-  if (!after || timeLeft(after) <= 0) return tired(after ?? child);
+  if (!after) return home();
+  if (isTired(timeLeft(after), memoryOf(after).today)) return tired(after, p.station);
   signpost(id, p.station);
 }
+
+// The signs of the places that can be played, and the side the group comes back from (null: from the morning
+// at the crossroads, where everybody already stands at the signpost).
+const signsHere = () => [...new Set(STATION_IDS.filter((s) => s !== DAY_START).map(signOf))].filter((s) => SIGNS[s]);
+const sideOf = (from) => (!from || from === DAY_START ? null : SIGNS[signOf(from)]?.points ?? null);
 
 // Back at the signpost (docs/station-plans.md, "The day"): the child and a friend choose the next place in
 // turn, and the visit there follows. from: the station the group comes back from.
@@ -142,9 +149,9 @@ async function signpost(id, from) {
   const crossroads = await loadStation(DAY_START);
   if (!crossroads?.signpost) return between(id);
   const places = STATION_IDS.filter((s) => s !== DAY_START);
-  const signs = [...new Set(places.map(signOf))].filter((s) => SIGNS[s]);
+  const signs = signsHere();
   const wish = outing.turn === 'friend' ? friendWish(model, childOf(child.state), { stations: places, memory }) : [];
-  const side = from === DAY_START ? null : SIGNS[signOf(from)]?.points ?? null;
+  const side = sideOf(from);
   const root = gameScreen();
   running = { id, started: Date.now() };
   let chosen = null;
@@ -174,21 +181,45 @@ function between(id) {
   app.querySelector('.home-button').addEventListener('click', home);
 }
 
-// The play time is over: the friends get tired and say goodbye. Then three quiet pictures close the day: Piko
-// at home with a big ball, the child's character at home with a big ball, and the starry sky. The last one
-// stays until the house is tapped. Parents can give more time in their area.
-async function tired(child) {
+// The play time is over (docs/station-plans.md, "The day"): back at the signpost the friends get tired and say
+// goodbye until tomorrow. Then three quiet pictures close the day: Piko at home with a big ball, the child's
+// character at home with a big ball, and the starry sky. The last one stays until the house is tapped. After the
+// goodbye, the same day shows only the pictures. Parents can give more time in their area.
+// from: the station the group comes back from; null when the day is picked up again.
+async function tired(child, from) {
+  setLanguage(childLanguage(child));
+  const memory = memoryOf(child);
+  const me = child.state.profile.character;
+  const crossroads = !memory.outing.ended && (await loadStation(DAY_START));
+  if (crossroads?.tired) {
+    const root = gameScreen();
+    awake.on();
+    try {
+      await crossroads.tired({ root, child: { ...child, memory }, outing: memory.outing, from: sideOf(from), signs: signsHere(), speed, mute });
+    } catch (e) {
+      console.error(e);
+    }
+    update((d) => ({ ...d, children: d.children.map((c) => (c.id === child.id ? { ...c, memory: { ...memory, outing: { ...memory.outing, ended: true } } } : c)) }));
+  } else if (!memory.outing.ended) {
+    await sleepyFaces(child);
+  }
   awake.off();
+  app.className = 'frame game tired-screen';
+  if (!app.querySelector('.home-button')) app.innerHTML = `<button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;
+  app.querySelector('.home-button').onclick = home;
+  await evening(me);
+}
+
+// Only when the signpost cannot be played: Piko and the child's character with closed eyes, and Piko says
+// goodbye until tomorrow.
+async function sleepyFaces(child) {
   app.className = 'frame game tired-screen';
   const me = child.state.profile.character;
   const who = ['piko', me].filter((c, i, a) => a.indexOf(c) === i && DRAWING[c]);
   app.innerHTML = `<div class="sleepy">${who.map((c) => `<svg viewBox="-130 -265 260 275" class="tired yawns" aria-hidden="true">${DRAWING[c]()}</svg>`).join('')}</div>
     <button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;
-  app.querySelector('.home-button').addEventListener('click', home);
-  setLanguage(childLanguage(child));
   const speaker = new Speaker({ mute, tempo: speed, group: ageGroup(child.state.profile.age) });
   await speaker.speak('piko', t('game.tired', { name: child.name }));
-  await evening(me);
 }
 
 // One picture after the other, each fading in over the one before.

@@ -6,12 +6,19 @@
 //   turn      'child' or 'friend': who chooses the next place at the signpost
 //   chooser   'piko' or 'guest': which friend chooses when it is a friend's turn
 //   back      the group has come back to the signpost once today (said only the first time)
+//   ended     the friends got tired and said goodbye; the day shows only the evening pictures now
 import { PICKABLE } from '../../content/characters.js';
 import { soundsUnlikeChild } from '../stage/voices.js';
 import { goals, rankActivities, activityValue } from '../core/controller.js';
 
 // On one day in four nobody comes along (Eulentour OHNE_GAST).
 export const NO_GUEST = 0.25;
+// The group gets tired only after this many places today, so even a short play time has two (Eulentour istMuede).
+export const MIN_PLACES = 2;
+export const placesToday = (today = []) => new Set(today.filter((s) => s !== 'crossroads')).size;
+// The play time is over and the child has been to enough places today: the friends get tired at the signpost.
+export const isTired = (msLeft, today = []) => msLeft <= 0 && placesToday(today) >= MIN_PLACES;
+
 // The sign each station is reached by: the brook lies on the way to the playground.
 export const SIGN_OF = { brook: 'playground' };
 export const signOf = (station) => SIGN_OF[station] ?? station;

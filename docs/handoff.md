@@ -17,7 +17,7 @@ Where the port of the Eulentour stations (`ahaluma/eulentour-vs`) into PikoPlay 
    (PR 40).
 3. **The day** (the signpost choice, getting tired, the way home). Approved on 9 December 2026, plan in
    [station plans](station-plans.md#the-day-the-signpost-choice-getting-tired-the-way-home-approved-9-december-2026).
-   Three pull requests: the signpost choice (first), getting tired, the way home.
+   Three pull requests: the signpost choice (PR 41), getting tired (second), the way home.
 
 ## How the work is done
 
