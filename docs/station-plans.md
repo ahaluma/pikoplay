@@ -1190,3 +1190,16 @@ building:
 - The second position question offers between, in front of the shelf and beside it.
 - Until the games are built, tidying ends with "Morgen spielen wir hier oben." instead of a game.
 - The track and the shelf are optional events, as in every activity, so a visit may leave one out.
+
+**Built in the second step** (9 December 2026): the ball machine with its after-talk (the activity "Playing in the
+treehouse", `src/stations/treehouse/play-treehouse.js`; the game itself in `ball-machine.js`, lines in
+`game-lines/`). During the game, how many balls do you still need (N15 apply, target 5 or 10 by the station's
+`target` knob); afterwards the balls go back into a track as long as the target: put this many in (N5 do), Piko
+adds hers and leaves places empty, how many are still missing (N15 apply, only after the balls went back). A star
+goes on the game's chalkboard; the stars stay over the days in `child.memory.treehouse.stars`. Tidying now ends with
+the ball machine as the game of the day, without questions. Changed while building:
+- The choice of the game ("Welches Spiel spielen wir?") comes with the second game; until then it is always the
+  ball machine.
+- Which of the two activities a visit to the treehouse plays is the controller's choice, as in Eulentour.
+- Eulentour's "Das war knapp." is Piko's line, since the player's character says nothing by itself.
+

@@ -2,6 +2,7 @@
 // the treehouse). Piko and the player's character climb up the ladder. Balls, cards and beads lie all over the
 // rug: they go into their boxes by kind, the boxes go onto the shelf (one under the nest, or between the other two),
 // and the balls go into the ball track to see whether they are all there. They are not: some lie under the nest.
+// Then there is room, and the game of the day is played (the ball machine, src/stations/treehouse/ball-machine.js).
 //
 // Nobody judges an answer. Every answer plays out: a thing the child puts into the wrong box lies there until
 // Piko looks ("It rolls. So it goes with the balls.") and moves it; a box stands where the child put it until Piko
@@ -14,6 +15,7 @@ import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../
 import { KINDS } from '../../stage/backdrops/treehouse.js';
 import { LINES } from './tidy-lines.js';
 import PHRASINGS from './tidy-phrasings.js';
+import { L as GAME, piko, setUp, play, finish, putAway as putAwayGame, addBoards } from './ball-machine.js';
 import { STAND, BELOW, HATCH, SPOT, BOX, SLOT, BOX_AT, NEST, TRACK, HOLLOW, PICTURES as P, SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
@@ -335,6 +337,7 @@ export default {
     ctx.v = { things, track, missing, inTrack: 0, trackOn: false, balls: [], places: [], boxes: [0, 1, 2].map((j) => ({ where: 'floor', at: BOX[j] })) };
     stage.backdrop();
     for (const j of [0, 1, 2]) await stage.add(boxId(j), P.box(j), BOX[j], { size: SIZE.box, layer: 'front' });
+    await addBoards(ctx);
     for (const t of things) {
       const pic = t.kind === 0 ? P.ball(t.look) : t.kind === 1 ? P.card([2, 3, 5][t.look]) : P.bead(t.look);
       await stage.add(thingId(t.i), pic, SPOT[t.spot], { size: SIZE[KINDS[t.kind]], layer: 'front' });
@@ -355,7 +358,14 @@ export default {
     await clearTrack(ctx);
     await shelveAll(ctx);
     await tell(ctx, 'room');
-    await ctx.say('piko', ctx.pick(L().tomorrow));
+    // The game of the day follows, without questions (Eulentour B1, Teil 5). Today it is the ball machine.
+    await piko(ctx, GAME().today.balls);
+    await setUp(ctx, ctx.v.track >= 10 ? 10 : 5);
+    await piko(ctx, GAME().rules);
+    await piko(ctx, GAME().first, { n: ctx.v.game.target });
+    await play(ctx);
+    await finish(ctx);
+    await putAwayGame(ctx);
     // Goodbye: the player's character climbs down, Piko goes to the nest (Eulentour ab.*).
     await talk(ctx, 'bye');
     await stage.gesture(ctx.character('player'), 'wave');

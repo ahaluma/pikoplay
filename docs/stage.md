@@ -190,4 +190,8 @@ guest. The things lie on the rug (`spot:0` to `spot:8`), the three game boxes st
 where hollow j of a track of n lies), and `board:0` to `board:2` are the chalkboards. The pictures are in the
 backdrop's own file (`TREEHOUSE_PICTURES`, `TREEHOUSE_SIZE`): `ball` (blue, red or yellow), `card` (dice dots),
 `bead` (with a hole), `box` (the picture of what goes inside on its front) and `track` (n hollows).
+For the ball machine there are `machine`, `machine:out` (where a ball comes out), `tray:me` and `tray:piko` (the
+trays, `trayAt(side, j, n)`: hollow j of a tray of n) and `track:high` (the track where the machine stood); the
+pictures `machine` (how often the knob turned), `tray` (n hollows, a blue or red rim) and `stars` (the stars on a
+chalkboard: Piko's column with a red dot, the child's with a blue one).
 `src/stations/treehouse/scene.js` gives the places in script units (here the stage's own units).

@@ -111,7 +111,7 @@ async function visit(id, stations = null, { secret = false } = {}) {
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);
   running = { id, started: Date.now() };
-  let state = child.state, brought = memory.brought, stay = false, treehouse = false;
+  let state = child.state, brought = memory.brought, stay = false, treehouse = false, kept = null;
   const left = () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now()));
   try {
     const result = await station.play({
@@ -124,7 +124,9 @@ async function visit(id, stations = null, { secret = false } = {}) {
     state = result?.state ?? state;
     brought = result?.brought ?? brought;
     stay = Boolean(result?.stay);
-    treehouse = stay && Boolean(result?.treehouse);
+    treehouse = stay && Boolean(result?.toTreehouse);
+    // What the treehouse remembers over the days: the stars on its chalkboards.
+    if (result?.treehouse) kept = result.treehouse;
   } catch (e) {
     console.error(e); // a broken visit must not lose what was played before
   }
@@ -134,7 +136,7 @@ async function visit(id, stations = null, { secret = false } = {}) {
   const outing = stay ? { ...memory.outing, ended: true, endings: (memory.outing.endings ?? 0) + 1 } : memory.outing;
   const saved = update((d) => {
     const next = addPlayTime(d, id, played);
-    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}) }, p, Date.now()) } : c)) };
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}), ...(kept ? { treehouse: kept } : {}) }, p, Date.now()) } : c)) };
   });
   const after = childById(saved, id);
   if (!after) return home();

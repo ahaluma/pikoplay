@@ -20,6 +20,11 @@ const SPOTS = [[3.4, 5.55], [5.0, 5.85], [6.6, 5.45], [8.2, 5.8], [9.8, 5.55], [
 const BOXES = [12.0, 13.9, 15.8];
 const BOX_Y = 6.9;
 export const TRACK = { x: 6.6, y: 6.1, gap: 0.5 };
+// The ball machine on the rug, where its balls come out, and the two trays: the child's (blue) on the left,
+// Piko's (red) on the right. While the machine is out, the track lies higher up, where the machine stood.
+export const MACHINE = { x: 6.6, y: 5.0, out: { x: 7.45, y: 5.75 } };
+export const TRAY = { me: { x: 3.9, y: 6.7 }, piko: { x: 9.3, y: 6.7 } };
+const TRACK_HIGH = 5.3;
 const BOARDS = [11.0, 12.7, 14.4];
 
 export function layout() {
@@ -37,7 +42,9 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'slot:0' to 'slot:2'           a place on the shelf    'shelf:front', 'shelf:beside'   in front of it, beside it
 //   'nest:under', 'nest:on', 'nest:next'   at the nest     'track'      the ball track on the rug
 //   'board:0' to 'board:2'         a chalkboard            'left', 'right'   outside the picture
-export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'left', 'right'];
+//   'machine', 'machine:out'       the ball machine, where a ball comes out
+//   'tray:me', 'tray:piko'         the trays of the ball machine          'track:high'   the track where the machine stood
+export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
@@ -56,6 +63,10 @@ export function place(name, L) {
     return null;
   }
   if (a === 'track' && b === undefined) return field(TRACK.x, TRACK.y, 2.8, 0.4);
+  if (a === 'track' && b === 'high') return field(TRACK.x, TRACK_HIGH, 2.8, 0.4);
+  if (a === 'machine' && b === undefined) return field(MACHINE.x, MACHINE.y, 0.9, 1.0);
+  if (a === 'machine' && b === 'out') return field(MACHINE.out.x, MACHINE.out.y, 0.3, 0.3);
+  if (a === 'tray') return TRAY[b] ? field(TRAY[b].x, TRAY[b].y, 1.4, 0.5) : null;
   if (a === 'board') return index(3) ? field(BOARDS[i], 1.45, 0.7, 0.55) : null;
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: FLOOR * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: FLOOR * Q, rx: 40, ry: 20 };
@@ -128,7 +139,43 @@ function trackPicture(n) {
   return `<rect x="${-w / 2}" y="-20" width="${w}" height="40" rx="18" fill="#c9955c" stroke="#8a6248" stroke-width="4"/>${cups}`;
 }
 
-export const TREEHOUSE_PICTURES = { ball: ballPicture, card: cardPicture, bead: beadPicture, box: boxPicture, track: trackPicture };
-export const TREEHOUSE_SIZE = { ball: [16, 16], card: [19, 25], bead: [13, 13], box: [40, 28], track: (n) => [((n - 1) * TRACK.gap * Q + 44) / 2, 22] };
-// Where hollow j of a track of n lies, relative to the track's middle.
-export const hollowAt = (j, n) => ({ x: TRACK.x * Q - ((n - 1) * TRACK.gap * Q) / 2 + j * TRACK.gap * Q, y: TRACK.y * Q });
+// The ball machine: a glass dome with balls of the three colours on a red stand, a knob that turns (turn: how often
+// it has turned) and a chute on the right.
+function machinePicture(turn = 0) {
+  const balls = [[-18, -38, 0], [2, -44, 1], [20, -34, 2], [-10, -20, 1], [12, -16, 0], [-24, -10, 2], [26, -12, 0], [0, -30, 0], [-4, -4, 2]]
+    .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="9" fill="${BALL_COLOURS[c]}"/>`).join('');
+  const a = (turn % 4) * 45;
+  return `<ellipse cy="60" rx="46" ry="6" fill="#3b241633"/>
+    <path d="M-30 10 H30 L38 58 H-38Z" fill="#e0524a" stroke="#a8332c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M30 34 H52 V44 H34" fill="#c9433c" stroke="#a8332c" stroke-width="3" stroke-linejoin="round"/>
+    <circle cy="-22" r="40" fill="#dff3ff" stroke="#8fb8cf" stroke-width="4"/>${balls}<circle cx="-14" cy="-38" r="8" fill="#fff" opacity=".7"/>
+    <rect x="-34" y="6" width="68" height="10" rx="4" fill="#a8332c"/>
+    <g transform="translate(0 34) rotate(${a})"><circle r="11" fill="#f2c230" stroke="#b48a12" stroke-width="3"/><rect x="-3" y="-11" width="6" height="22" rx="2" fill="#b48a12"/></g>`;
+}
+// A tray of the ball machine with n hollows (5 in a row, or two rows of 5); side: 'me' blue, 'piko' red.
+function trayPicture(n = 5, side = 'me') {
+  const rows = n > 5 ? 2 : 1, w = 5 * TRACK.gap * Q + 24, h = rows * 30 + 14, colour = side === 'me' ? BALL_COLOURS[0] : BALL_COLOURS[1];
+  let cups = '';
+  for (let j = 0; j < n; j++) { const p = trayCup(j, n); cups += `<circle cx="${p.x}" cy="${p.y}" r="12" fill="#8a5a3c"/>`; }
+  return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="14" fill="#c9955c" stroke="${colour}" stroke-width="6"/>${cups}`;
+}
+// Where hollow j of a tray of n lies, relative to the tray's middle: the first row at the bottom.
+const trayCup = (j, n) => ({ x: (-2 + (j % 5)) * TRACK.gap * Q, y: n > 5 ? (j < 5 ? 15 : -15) : 0 });
+// The stars on a chalkboard: Piko's column (red dot) on the left, the child's (blue dot) on the right; up to six
+// stars each, beyond that the number.
+function starsPicture(piko = 0, me = 0) {
+  const star = (x, y) => `<path transform="translate(${x} ${y}) scale(.55)" d="M0 -10 L3 -3 L10 -3 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -3 L-3 -3Z" fill="#ffe066"/>`;
+  const column = (n, x) => (n > 6 ? `<text x="${x}" y="12" font-size="20" text-anchor="middle" fill="#ffe066" font-family="sans-serif">${n}</text>`
+    : Array.from({ length: n }, (_, i) => star(x + (i % 2 ? 7 : -7), -4 + Math.floor(i / 2) * 11)).join(''));
+  return `<circle cx="-18" cy="-18" r="4" fill="${BALL_COLOURS[1]}"/><circle cx="18" cy="-18" r="4" fill="${BALL_COLOURS[0]}"/>${column(piko, -18)}${column(me, 18)}`;
+}
+
+export const TREEHOUSE_PICTURES = { ball: ballPicture, card: cardPicture, bead: beadPicture, box: boxPicture, track: trackPicture, machine: machinePicture, tray: trayPicture, stars: starsPicture };
+export const TREEHOUSE_SIZE = {
+  ball: [16, 16], card: [19, 25], bead: [13, 13], box: [40, 28], track: (n) => [((n - 1) * TRACK.gap * Q + 44) / 2, 22],
+  machine: [46, 62], tray: (n) => [5 * TRACK.gap * Q / 2 + 12, (n > 5 ? 2 : 1) * 15 + 7], stars: [37, 27],
+};
+// Where hollow j of a track of n lies (high: the track where the machine stood).
+export const hollowAt = (j, n, high = false) => ({ x: TRACK.x * Q - ((n - 1) * TRACK.gap * Q) / 2 + j * TRACK.gap * Q, y: (high ? TRACK_HIGH : TRACK.y) * Q });
+// Where hollow j of the tray of side ('me', 'piko') with n hollows lies.
+export const trayAt = (side, j, n) => { const c = trayCup(j, n); return { x: TRAY[side].x * Q + c.x, y: TRAY[side].y * Q + c.y }; };

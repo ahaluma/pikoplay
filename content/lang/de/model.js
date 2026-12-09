@@ -175,6 +175,11 @@ export const activities = {
     why: 'Nach Sorten einräumen ist der erste Schritt zu Mustern. Wörter wie unter, auf und zwischen sagen, wo etwas ist.',
     tip: 'Räumen Sie gemeinsam auf: die Autos in eine Kiste, die Klötze in eine andere. Fragen Sie: Wohin gehört das?',
   },
+  'play-treehouse': {
+    name: 'Baumhaus: spielen und danach',
+    why: 'Ein Spiel gegeneinander und danach ein kurzes Gespräch: Wie viele brauchst du noch, wie viele fehlen?',
+    tip: 'Fragen Sie nach einem Spiel: Wie viele brauchst du noch zum Gewinnen? Wie viele fehlen noch?',
+  },
   'feed-ducks': {
     name: 'Enten füttern',
     why: 'Beim Spazierengehen ist überall Mathematik: Wie viele Enten? Reicht das Brot?',

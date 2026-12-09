@@ -1,0 +1,75 @@
+// What Piko says at the treehouse games, in English (docs/languages.md). Taken from the English of Eulentour's
+// treehouse (js/stationen/baumhaus/saetze.en.js: heute.*, ku.*, ta.*, d.*) where there is a line; the owl is
+// Piko here. The same keys as game-lines/de.js. Only Piko and the player's character are in the treehouse; the
+// player's character only says what the child answers.
+export default {
+  words: { things: 'balls', singular: { balls: 'ball' } },
+  things: { balls: 'balls' },
+  // ---------- A game (Eulentour heute.*)
+  today: { balls: 'Today we will use the balls.' },
+  // ---------- The ball machine (Eulentour ku.*)
+  rules: {
+    little: ['Blue for you. Red for me.'],
+    middle: ['Blue is for you. Red is for me.'],
+  },
+  first: {
+    little: ['Who has {n} balls first?'],
+    middle: ['Whoever’s tray has {n} balls first is done first.'],
+    school: ['Whoever’s tray has {n} balls first is done first. The machine decides, not us.'],
+  },
+  turn: ['Can you turn the knob?'],
+  yourTurn: ['Now it is your turn.', 'It is your turn again.'],
+  myTurn: ['Now I will turn.', 'It is my turn.'],
+  colour: {
+    blue: ['Blue. That one is for you.', 'A blue one. You get it.'],
+    red: ['Red. That one is for me.', 'A red one. I get it.'],
+    yellow: {
+      little: ['Yellow. That one is for nobody.', 'A yellow one. It does not count.'],
+      middle: ['Yellow. That one is for nobody.', 'A yellow one. It does not count.'],
+      big: ['Yellow. It belongs to neither of us, so it does not count.'],
+      school: ['Yellow. It belongs to neither of us, so it counts for nobody.'],
+    },
+  },
+  empty: (n) => (n === 1 ? 'One space is still empty.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} spaces are still empty.`),
+  needSay: (n) => (n === 1 ? 'One more.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} more.`),
+  won: {
+    me: {
+      little: ['Your tray is full.', 'Your tray is full first.'],
+      middle: ['Your tray was full first.', 'Your tray is full. You got there first.'],
+      big: ['Your tray was full first.', 'Your tray is full. You were faster than me.'],
+      school: ['Your tray was full first.', 'Your tray is full. The machine was on your side today.'],
+    },
+    piko: {
+      little: ['My tray is full.', 'My tray is full. Lucky me.'],
+      middle: ['My tray is full. That was luck.', 'My tray is full. I was lucky.', 'This time I was faster than you.'],
+      big: ['My tray is full. That was pure luck.', 'My tray is full. I was lucky with the knob.', 'This time I was faster. Next time it may be you.'],
+      school: ['My tray is full. That was pure luck, it has nothing to do with skill.', 'My tray is full. Anyone can be lucky turning the knob, today it was me.', 'This time I was faster. Next time it could be just the other way round.'],
+    },
+  },
+  close: {
+    little: ['That was close.'],
+    middle: ['That was close.'],
+    big: ['That was close. It nearly went the other way.'],
+    school: ['That was close. One more ball and it would have gone the other way.'],
+  },
+  // ---------- The star on the chalkboard (Eulentour ta.*)
+  starYou: ['Your star goes on the board.', 'I will draw a star on the board for you.'],
+  starMe: ['My star goes on the board.', 'I will draw a star on the board for me.'],
+  // ---------- Afterwards (Eulentour d.*)
+  back: { little: ['The balls go into the track.'], middle: ['The balls go back into the ball track.'] },
+  lie: (n) => (n === 0 ? 'The track is still empty.' : n === 1 ? 'There is one ball in the track.' : `There are ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? n} balls in the track.`),
+  mine: ['I will add mine.'],
+  missingSay: (n) => (n === 1 ? 'One is still missing.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} are still missing.`),
+  away: {
+    little: ['The game goes in the box.'],
+    middle: ['We will put the game back in the box.'],
+    big: ['We will put the game back in its box. Then we will find it again tomorrow.'],
+    school: ['We will put the game back in its box. Then it will be complete tomorrow.'],
+  },
+  inPlace: {
+    little: ['Everything is tidy.'],
+    middle: ['Everything is back in its place.'],
+    big: ['Everything is back in its place. That is how I like my treehouse.'],
+    school: ['Everything is back in its place. The treehouse looks as if nothing had happened.'],
+  },
+};
