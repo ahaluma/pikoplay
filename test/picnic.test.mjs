@@ -153,8 +153,10 @@ test('a wrong answer plays out: "Let\'s check." and somebody else counts', async
     said.forEach((l, i) => {
       if (l.text !== "Let's check.") return;
       checks += 1;
+      // With two friends, the one who says it does not check; with Piko alone, Piko says it.
+      const two = new Set(said.map((x) => x.character)).size > 2;
       const then = said[i + 1];
-      if (then) assert.notEqual(then.character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
+      if (then && two) assert.notEqual(then.character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
     });
   }
   assert.ok(checks > 0);

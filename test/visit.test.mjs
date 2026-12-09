@@ -98,7 +98,11 @@ test('after the child\'s answer: right, a friend agrees; wrong, "Let\'s check." 
         if (next.text === "Let's check.") {
           checks += 1;
           const then = said[i + 2];
-          if (then) assert.notEqual(then.character, next.character, `seed ${seed}: the one who says "Let's check." checks too: "${then.text}"`);
+          // Never the player's character after its own answer. With two friends, the one who says it does not
+          // check; with Piko alone, Piko says it and the child counts along.
+          assert.notEqual(next.character, 'fox', `seed ${seed}: the player's character says "Let's check." to its own answer`);
+          const two = new Set(said.map((x) => x.character)).size > 2;
+          if (then && two) assert.notEqual(then.character, next.character, `seed ${seed}: the one who says "Let's check." checks too: "${then.text}"`);
         }
       });
     }

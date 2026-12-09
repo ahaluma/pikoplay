@@ -112,7 +112,9 @@ test('a wrong answer plays out: "Let\'s check." and somebody else shows it by po
     log.forEach((l, i) => {
       if (l.text !== "Let's check.") return;
       checks += 1;
-      if (log[i + 1]) assert.notEqual(log[i + 1].character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
+      // With two friends, the one who says it does not check; with Piko alone, Piko says it.
+      const two = new Set(log.map((x) => x.character)).size > 2;
+      if (log[i + 1] && two) assert.notEqual(log[i + 1].character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
     });
     const text = log.map((l) => l.text);
     if (text.includes('The cup.')) {

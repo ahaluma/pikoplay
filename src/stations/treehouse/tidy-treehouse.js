@@ -7,8 +7,8 @@
 // Nobody judges an answer. Every answer plays out: a thing the child puts into the wrong box lies there until
 // Piko looks ("It rolls. So it goes with the balls.") and moves it; a box stands where the child put it until Piko
 // moves it; the number of missing balls the child says is looked at on the track (docs/concept.md, "Every answer
-// counts"). Only Piko and the player's character are in the treehouse, so after a wrong answer the player's
-// character says "Let's check." and Piko checks.
+// counts"). Only Piko and the player's character are in the treehouse, so after a wrong answer Piko
+// says "Let's check." and the child counts along (never the player's character after its own answer).
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
@@ -37,12 +37,12 @@ function byGroup(ctx, t) {
 }
 
 // After an answer by doing (into the boxes, a box to its place) nobody says the answer aloud, so the script says
-// "Let's check." itself: the player's character says it, and Piko checks.
+// "Let's check." itself: Piko says it (never the player's character after its own doing) and checks with the child.
 async function letsCheck(ctx) {
   if (ctx.checking) return;
   ctx.checker = 'piko';
-  ctx.checkSaidBy = 'player';
-  await ctx.say('player', talkLines().letsCheck);
+  ctx.checkSaidBy = 'piko';
+  await ctx.say('piko', talkLines().letsCheck);
   ctx.checking = true;
 }
 

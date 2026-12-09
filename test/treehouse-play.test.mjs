@@ -104,7 +104,7 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       assert.ok(r.after.boxes.every((b, j) => b.where === `slot:${j}`), `seed ${seed}: every box on the shelf`);
       assert.ok(r.stage.things.get(`fig:${r.player}`).at.y > 540, `seed ${seed}: the player climbed down`);
       for (const l of said(r.stage).filter((x) => x.character === r.player)) {
-        assert.match(l.text, /\?$|^(Let's check\.|Das prüfen wir\.)$|^(I will take|Ich nehme|My row|Your row|Meine Reihe|Deine Reihe|Yes|No|Ja|Nein|I guess|Ich rate|There are most|Von \w+ sind die meisten)|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Noch|Ein|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
+        assert.match(l.text, /\?$|^(I will take|Ich nehme|My row|Your row|Meine Reihe|Deine Reihe|Yes|No|Ja|Nein|I guess|Ich rate|There are most|Von \w+ sind die meisten)|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Noch|Ein|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
       }
       for (const l of said(r.stage)) assert.doesNotMatch(l.text, /\{|\}|undefined|NaN/, `seed ${seed}: "${l.text}"`);
     }
