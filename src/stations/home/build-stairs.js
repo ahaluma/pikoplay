@@ -9,6 +9,7 @@
 // climbs up and finds a step that is too high ("This one is smaller. It goes further forward."); as many blocks
 // as the child says are put on the top step until somebody counts it against the step before and takes some off
 // or fetches more; the friends count the steps to the top (docs/concept.md, "Every answer counts").
+import { byHandVoice } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { goOut, asks } from './go-out.js';
 import { LINES } from './stairs-lines.js';
@@ -332,7 +333,11 @@ events['build-stairs.climb'] = {
     const v = ctx.v;
     const first = ctx.shower();
     // Counted step by step (by hand when the child's answer did not fit), then up we go.
-    if (!(result && ctx.agreed)) await ctx.count(first, v.row.map(stepId));
+    // Counting ends by saying the total (docs/concept.md, "Counting by hand").
+    if (!(result && ctx.agreed)) {
+      await ctx.count(first, v.row.map(stepId));
+      await ctx.say(ctx.byHand ? byHandVoice(ctx) ?? first : first, L().stepsSay(v.row.length));
+    }
     await tell(ctx, 'upWeGo', first);
     for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
       await ctx.stage.walk(ctx.character(r), v.g.foot, 500);
