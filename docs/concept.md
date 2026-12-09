@@ -44,10 +44,9 @@ The project language is **English**: code, identifiers, comments, documentation,
 
 ## What is new
 
-### Characters: Smiley and twelve animals
+### Characters: Smiley and thirteen animals
 
-The child picks one of thirteen characters: Smiley and twelve animals. Nine animals exist already (bear, dino, fox, hare, cat, squirrel, hedgehog, frog, mouse). New are **kangaroo, penguin and unicorn**, each with its own nature, greeting and voice. The other nine smileys of Eulentour (queen, cook, wizard, …) are gone.
-
+The child picks one of fourteen characters: Smiley and thirteen animals. Nine animals exist already (bear, dino, fox, hare, cat, squirrel, hedgehog, frog, mouse). New are **polar bear, kangaroo, penguin and unicorn**, each with its own nature, greeting and voice. The other nine smileys of Eulentour (queen, cook, wizard, …) are gone.
 **The child's voice.** Parents can give the child's sex in the profile (girl, boy, or not given). It decides the voice of the player's character: with a sex, it speaks like a girl or a boy (a fitting device voice where there is one, otherwise a high or low pitch); without, it speaks with its character's own voice. Guests always sound different from the child.
 
 ### The story comes first

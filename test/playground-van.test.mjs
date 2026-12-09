@@ -149,3 +149,13 @@ test('in German everything said is German, with no placeholder left', async () =
     }
   }
 });
+
+test('the seller: the polar bear, else the bear, else the kangaroo, else any free animal', async () => {
+  const { sellerFor } = await import('../src/stations/playground/ice-cream-van.js');
+  const ctx = { random: () => 0.5 };
+  assert.equal(sellerFor(ctx, ['fox', 'piko']), 'polarbear');
+  assert.equal(sellerFor(ctx, ['polarbear', 'piko']), 'bear');
+  assert.equal(sellerFor(ctx, ['polarbear', 'piko', 'bear']), 'kangaroo');
+  const any = sellerFor(ctx, ['polarbear', 'piko', 'bear', 'kangaroo']);
+  assert.ok(any && !['polarbear', 'piko', 'bear', 'kangaroo', 'smiley'].includes(any), any);
+});

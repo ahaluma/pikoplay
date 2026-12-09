@@ -367,8 +367,8 @@ wrong count plays out: somebody counts the waiting children aloud, tapping along
 
 ### Ice-cream van (S2)
 
-**Story.** "It is so hot today." The ice-cream van comes; the bear sells (if the bear is the player's character
-or the guest, the hedgehog, otherwise the fox). The friends queue up. At the front the seller says: "My chain
+**Story.** "It is so hot today." The ice-cream van comes; the polar bear sells (if the polar bear is the player's
+animal or the guest, the bear; if both are, the kangaroo; if all three are, any other animal). The friends queue up. At the front the seller says: "My chain
 is broken. Whoever mends it gets ice cream." Piko: "We'll do it. We'll mend it together." After the chain,
 everybody picks a flavour, the scoops are shared, and the friends eat on the bench.
 
