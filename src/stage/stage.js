@@ -63,6 +63,18 @@ export function namedPlace(name, layout, backdrop, present = {}) {
   return p;
 }
 
+// The size of the scene as laid out, before any turn. When a phone is held upright, css/stage.css turns #app
+// by 90 degrees; getBoundingClientRect then gives the turned box (tall and narrow), and the views would be
+// made for a portrait screen and drawn small inside the landscape scene (iPhone, iPad: no orientation lock).
+// clientWidth and clientHeight ignore transforms, so they always give the landscape size.
+export function sceneSize(scene, root) {
+  for (const el of [scene, root]) {
+    if (el?.clientWidth && el?.clientHeight) return [el.clientWidth, el.clientHeight];
+  }
+  const r = scene?.getBoundingClientRect?.() ?? {};
+  return [r.width || 1600, r.height || 900];
+}
+
 export class Stage {
   // root: the element the stage stands in. speaker: replaceable for tests.
   constructor(root, { speaker = new Speaker({ tempo: beat.tempo }), patient = false } = {}) {
@@ -164,8 +176,8 @@ export class Stage {
 
   // The part of the scene for the screen as it is now. Turning the device recomputes it.
   viewBox(name = this.viewName) {
-    const r = this.scene.getBoundingClientRect?.() ?? {};
-    const v = this.backdrop.views(r.width || 1600, r.height || 900);
+    const [w, h] = sceneSize(this.scene, this.root);
+    const v = this.backdrop.views(w, h);
     this.root.style?.setProperty('--bar', `${v.bar}px`);
     return v[name];
   }
