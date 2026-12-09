@@ -16,14 +16,14 @@ export default {
 
   // ---------- Arriving and queueing up (Eulentour e.ankommen.*, e.lang, e.nochWelche)
   arrive: [
-    [['a', 'The ice cream van is here!'], ['b?', 'It is so hot today.'], ['p', 'Can we have an ice cream?'], ['a', 'Yes. Then let us get one.']],
-    [['a', '{Look|Look}, there is the ice cream van.'], ['b?', 'I would like an ice cream.'], ['p', 'Shall we go there?'], ['a', 'Yes. Let us go and join the queue.']],
+    [['a', 'The ice cream van is here!'], ['b?', 'It is so hot today.'], ['p', 'Can we have an ice cream?'], ['a', "Yes, let's get one."]],
+    [['a', '{Look|Look}, there is the ice cream van.'], ['b?', 'I would like an ice cream.'], ['p', 'Shall we go there?'], ['a', "Yes. Let's go and get in the queue."]],
   ],
-  longQueue: ['We are not the first. We will go to the back.', 'Others want ice cream too. We go to the back.'],
+  longQueue: ["We're not first. Let's go to the back.", "Others want ice cream too. Let's go to the back."],
   moreBehind: ['{Look|Look}, the queue goes on behind us.', 'Now we are not the last ones any more.'],
 
   // ---------- In the queue (Eulentour e.letzter, e.hintenSteht, e.vorUns, e.vorUnsSind)
-  waitInQueue: ['Waiting is not so easy.', 'It will be our turn soon.'],
+  waitInQueue: ['Waiting is hard.', 'It will be our turn soon.'],
   lastIsBack: 'The last one stands right at the back.',
   lastIs: (n) => `Right at the back is ${n}.`,
   aheadAre: (n) => (n === 1 ? 'Only one is in front of us.' : `${cap(NUMBER[n])} are in front of us.`),
@@ -34,9 +34,9 @@ export default {
   // ---------- The chain (Eulentour e.kaputt, e.geflickt, e.angebot, e.annehmen, e.muster, e.dannKommt,
   // e.inDieLuecke, e.hierhin, e.vertan, e.ganz, e.geschenkt)
   broken: 'Oh dear. My chain is broken.',
-  mended: 'I mended my chain. But it looks funny.',
-  offer: (n) => `Whoever mends it gets ${NUMBER[n]} ice creams.`,
-  weDoIt: 'We will do it. We will mend it together.',
+  mended: 'I fixed my chain. But it looks funny.',
+  offer: (n) => `If you can fix it, you get ${NUMBER[n]} ice creams.`,
+  weDoIt: "We'll do it. We'll fix it together.",
   colourSay: (c) => `${cap(COLOUR[c])}.`,
   thisOne: 'This one.',
   pattern: (list) => `${list.map((c, j) => (j ? COLOUR[c] : cap(COLOUR[c]))).join(', ')}.`,
@@ -55,7 +55,7 @@ export default {
 
   // ---------- The cones (Eulentour e.reichen, e.reichenJa, e.uebrig, e.fehlt, e.hole, e.fuerDich)
   conesOut: ['I will get the cones ready.', 'First the cones.'],
-  enoughSay: (yes) => (yes ? 'Yes, they are enough.' : 'No, they are not enough.'),
+  enoughSay: (yes) => (yes ? 'Yes, there are enough.' : "No, there aren't enough."),
   everyoneCone: 'Everybody has one cone.',
   oneLeftOver: 'One cone is left over.',
   oneMissing: 'One cone is still missing.',
@@ -65,7 +65,7 @@ export default {
   // ---------- The scoops (Eulentour e.habe, e.jederHat, e.jederEine)
   scoopsLeft: (n) => `I still have ${NUMBER[n]} scoops left.`,
   thisHasMore: 'This one has more. I will pass one over.',
-  eachGot: (k, n) => `${cap(NUMBER[k])} of these for each. With the first scoop, everybody has ${NUMBER[n]} now.`,
+  eachGot: (k, n) => `Everybody gets ${NUMBER[k]}. Together with the first scoop, everybody has ${NUMBER[n]} now.`,
   enjoy: ['Enjoy your ice cream.', 'Enjoy!'],
 
   // ---------- On the bench (Eulentour e.hastMehr, e.eineMehr, e.nMehr)
