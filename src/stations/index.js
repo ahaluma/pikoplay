@@ -23,15 +23,21 @@ export const STATIONS = [
   { id: 'brook', load: () => import('./brook/index.js') },
   { id: 'playground', load: () => import('./playground/index.js') },
   { id: 'home', load: () => import('./home/index.js') },
+  // A secret place: not on the signpost, never chosen for the day. Piko invites the child there at the end of a
+  // day the child ended itself (src/frame/game.js).
+  { id: 'treehouse', secret: true, load: () => import('./treehouse/index.js') },
 ];
 
 export const STATION_IDS = STATIONS.map((s) => s.id);
+// The places the day goes to: every station but the secret ones.
+export const PLACE_IDS = STATIONS.filter((s) => !s.secret).map((s) => s.id);
+export const TREEHOUSE = 'treehouse';
 
 // The day begins at the crossroads (docs/concept.md, the road to Version 1, step 5): the first visit of a day
 // is there, every later one at a place. memory.today: the stations visited today. Returns the stations the
 // controller may choose from now.
 export const DAY_START = 'crossroads';
-export function stationsNow(memory = {}, ids = STATION_IDS) {
+export function stationsNow(memory = {}, ids = PLACE_IDS) {
   const begun = (memory.today ?? []).includes(DAY_START);
   if (ids.includes(DAY_START) && !begun) return [DAY_START];
   const places = ids.filter((id) => id !== DAY_START);

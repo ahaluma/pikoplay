@@ -32,6 +32,7 @@
  "content/model/states/playground.js",
  "content/model/states/pond.js",
  "content/model/states/sequence.js",
+ "content/model/states/treehouse.js",
  "content/model/stations.js",
  "content/model/terms.js",
  "css/frame.css",
@@ -82,6 +83,7 @@
  "src/stage/backdrops/picnic.js",
  "src/stage/backdrops/playground.js",
  "src/stage/backdrops/pond.js",
+ "src/stage/backdrops/treehouse.js",
  "src/stage/figures.js",
  "src/stage/input.js",
  "src/stage/script-stage.js",
@@ -207,5 +209,14 @@
  "src/stations/pond/phrasings/de.js",
  "src/stations/pond/phrasings/en.js",
  "src/stations/pond/scene.js",
- "src/stations/story.js"
+ "src/stations/story.js",
+ "src/stations/treehouse/index.js",
+ "src/stations/treehouse/scene.js",
+ "src/stations/treehouse/tidy-lines.js",
+ "src/stations/treehouse/tidy-lines/de.js",
+ "src/stations/treehouse/tidy-lines/en.js",
+ "src/stations/treehouse/tidy-phrasings.js",
+ "src/stations/treehouse/tidy-phrasings/de.js",
+ "src/stations/treehouse/tidy-phrasings/en.js",
+ "src/stations/treehouse/tidy-treehouse.js"
 ]

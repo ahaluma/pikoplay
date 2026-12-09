@@ -126,4 +126,20 @@ export default [
       activities: ['bake-cake', 'lay-table', 'tidy-room', 'build-stairs'],
     },
   },
+  {
+    // Piko's treehouse (Eulentour B1 and B2, docs/station-plans.md): a secret place, not on the signpost. Piko
+    // invites the child at the end of a day it ended itself. Only Piko and the player's character are there.
+    id: 'treehouse', name: 'Treehouse', kind: 'secret',
+    wish: ['Will you play with me in the treehouse?', 'Come up to my treehouse.'],
+    limit: { questions: 3 },
+    setup: {
+      id: 'treehouse', name: 'Piko\'s room in the treehouse: a rug, a shelf with three game boxes, a nest',
+      knobs: [
+        range([3, 5, 10]),
+        // How many places the ball track has: three, five or ten (how many balls are missing).
+        { id: 'track', what: 'places in the ball track', values: [3, 5, 10], learning: true },
+      ],
+      activities: ['tidy-treehouse'],
+    },
+  },
 ];

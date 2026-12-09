@@ -18,7 +18,7 @@ How PikoPlay shows a station: one scene that fills the screen, with the characte
 | `src/stage/backdrops/` | the grid and the pond | `js/quer/kulissen/` |
 | `css/stage.css` | the look of scene, bar, cards, buttons, rings and characters | `css/quer.css` |
 
-Left out on purpose: the nine other smileys (queen, cook, wizard, …), plates, cups, trays and the cookie tin (they come with the picnic), the greeting row, the ditch and the picture puzzle (they come with their stations).
+Left out on purpose: the nine other smileys (queen, cook, wizard, …), plates, cups, trays and the cookie tin (they come with the picnic), the greeting row and the picture puzzle (they come with their stations).
 
 ## Characters and seats
 
@@ -177,3 +177,17 @@ areas the child taps. The things `plank` (its length in tenths of a field; `plan
 footprint), `flower` and `stick` are in `src/stage/things.js`; `src/stations/pond/ditch-scene.js` gives the places
 in script units (here the stage's own units), `GAP` (how wide the ditch is at the path) and the footprints of n
 steps (`printAt`, `stepAt`).
+
+## The treehouse
+
+`src/stage/backdrops/treehouse.js` is Piko's room in the treehouse (Eulentour B1 and B2), in the look of the
+evening picture: wooden walls, a round window with the evening sky, a shelf, three chalkboards and Piko's nest on a
+low wooden stand. The rope ladder comes up through a hatch in the floor (`hatch`; `below` is under the picture,
+where climbing starts). Piko and the player's character stand at `stand:piko` and `stand:player`; there is no
+guest. The things lie on the rug (`spot:0` to `spot:8`), the three game boxes stand on the floor (`box:0` to
+`box:2`) until they go onto the shelf (`slot:0` to `slot:2`); a box can also stand at `shelf:front`,
+`shelf:beside`, `nest:under`, `nest:on` or `nest:next`. `track` is the ball track on the rug (`hollowAt(j, n)`:
+where hollow j of a track of n lies), and `board:0` to `board:2` are the chalkboards. The pictures are in the
+backdrop's own file (`TREEHOUSE_PICTURES`, `TREEHOUSE_SIZE`): `ball` (blue, red or yellow), `card` (dice dots),
+`bead` (with a hole), `box` (the picture of what goes inside on its front) and `track` (n hollows).
+`src/stations/treehouse/scene.js` gives the places in script units (here the stage's own units).

@@ -15,9 +15,9 @@ import { Speaker } from '../stage/speech.js';
 import { nextButton } from '../stage/things.js';
 import { DRAWING } from '../stage/figures.js';
 import { pikoRoom, playerRoom, starrySky } from '../stage/backdrops/evening.js';
-import { STATION_IDS, loadStation, stationsNow, DAY_START } from '../stations/index.js';
+import { STATION_IDS, PLACE_IDS, TREEHOUSE, loadStation, stationsNow, DAY_START } from '../stations/index.js';
 import { SIGNS } from '../stage/backdrops/crossroads.js';
-import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired } from './day.js';
+import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, invites } from './day.js';
 import { load, update, runById, keepRun } from './storage.js';
 import { thoroughPlan, afterVisit, openCount } from '../core/thorough.js';
 import { childById, timeLeft, addPlayTime, today } from './children.js';
@@ -93,8 +93,8 @@ function memoryOf(child) {
 }
 
 // One visit. stations: the places behind the sign chosen at the signpost; without them the day begins at the
-// crossroads (stationsNow).
-async function visit(id, stations = null) {
+// crossroads (stationsNow). secret: the visit to the treehouse after the day ended at home (Piko's invitation).
+async function visit(id, stations = null, { secret = false } = {}) {
   const data = load();
   const child = childById(data, id);
   if (!child) return home();
@@ -102,47 +102,51 @@ async function visit(id, stations = null) {
   const now = Date.now();
   const base = memoryOf(child);
   // After the goodbye the day shows only the evening pictures, until the parents give more time.
-  if (base.outing.ended || isTired(timeLeft(child), base.today)) return tired(child, null);
+  if (!secret && (base.outing.ended || isTired(timeLeft(child), base.today))) return tired(child, null);
   // The guest of the day comes along to every place, or nobody does.
   const memory = { ...base, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
   const p = plan(model, childOf(child.state), { stations: stations ?? stationsNow(memory), memory, now });
-  if (p) p.guest = memory.outing.guest;
+  if (p) p.guest = secret ? null : memory.outing.guest;
   const root = gameScreen();
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);
   running = { id, started: Date.now() };
-  let state = child.state, brought = memory.brought, stay = false;
+  let state = child.state, brought = memory.brought, stay = false, treehouse = false;
   const left = () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now()));
   try {
     const result = await station.play({
       root, child: { ...child, memory }, model, plan: p, speed, mute, timeLeft: left,
       // At home, Piko asks at the end whether we go out again, unless the friends are about to get tired.
       askOut: () => !isTired(left(), [...memory.today, p.station]),
+      // When the child ends the day, Piko may invite it to the treehouse first.
+      invite: invites(memory.outing),
     });
     state = result?.state ?? state;
     brought = result?.brought ?? brought;
     stay = Boolean(result?.stay);
+    treehouse = stay && Boolean(result?.treehouse);
   } catch (e) {
     console.error(e); // a broken visit must not lose what was played before
   }
   const played = Date.now() - running.started;
   running = null;
   // We stay at home: the goodbye was there, so the day ends with the evening pictures.
-  const outing = stay ? { ...memory.outing, ended: true } : memory.outing;
+  const outing = stay ? { ...memory.outing, ended: true, endings: (memory.outing.endings ?? 0) + 1 } : memory.outing;
   const saved = update((d) => {
     const next = addPlayTime(d, id, played);
     return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}) }, p, Date.now()) } : c)) };
   });
   const after = childById(saved, id);
   if (!after) return home();
-  if (stay) return tired(after, p.station);
+  if (treehouse) return visit(id, [TREEHOUSE], { secret: true });
+  if (stay || secret) return tired(after, p.station);
   if (isTired(timeLeft(after), memoryOf(after).today)) return tired(after, p.station);
   signpost(id, p.station);
 }
 
 // The signs of the places that can be played, and the side the group comes back from (null: from the morning
 // at the crossroads, where everybody already stands at the signpost).
-const signsHere = () => [...new Set(STATION_IDS.filter((s) => s !== DAY_START).map(signOf))].filter((s) => SIGNS[s]);
+const signsHere = () => [...new Set(PLACE_IDS.filter((s) => s !== DAY_START).map(signOf))].filter((s) => SIGNS[s]);
 const sideOf = (from) => (!from || from === DAY_START ? null : SIGNS[signOf(from)]?.points ?? null);
 
 // Back at the signpost (docs/station-plans.md, "The day"): the child and a friend choose the next place in
@@ -154,7 +158,7 @@ async function signpost(id, from) {
   const { outing } = memory;
   const crossroads = await loadStation(DAY_START);
   if (!crossroads?.signpost) return between(id);
-  const places = STATION_IDS.filter((s) => s !== DAY_START);
+  const places = PLACE_IDS.filter((s) => s !== DAY_START);
   const signs = signsHere();
   const wish = outing.turn === 'friend' ? friendWish(model, childOf(child.state), { stations: places, memory }) : [];
   const side = sideOf(from);

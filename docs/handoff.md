@@ -17,8 +17,12 @@ Where the port of the Eulentour stations (`ahaluma/eulentour-vs`) into PikoPlay 
    (PR 40).
 3. **The day** (the signpost choice, getting tired, the way home). Approved on 9 December 2026, plan in
    [station plans](station-plans.md#the-day-the-signpost-choice-getting-tired-the-way-home-approved-9-december-2026).
-   Three pull requests: the signpost choice (PR 41), getting tired (PR 42), the way home (third). With these, every
-   station of Eulentour's day is ported; the treehouse and the patterns (step 7) come next.
+   Three pull requests: the signpost choice (PR 41), getting tired (PR 42), the way home (PR 43). With these, every
+   station of Eulentour's day is ported.
+4. **Treehouse and patterns (step 7).** Approved on 9 December 2026, plan in
+   [station plans](station-plans.md#treehouse-and-patterns-approved-9-december-2026). Seven pull requests: the
+   treehouse with the invitation and tidying first (first), the ball machine, memory, hiding beads, the baby frog's
+   names, own greetings, the greeting pattern and riddle.
 
 ## How the work is done
 

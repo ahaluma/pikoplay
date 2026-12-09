@@ -8,6 +8,7 @@
 //   back      the group has come back to the signpost once today (said only the first time)
 //   ended     the friends said goodbye (tired at the signpost, or we stayed at home); the day shows only the
 //             evening pictures now, until the parents give more time (restartToday)
+//   endings   how often today the child ended the day itself at home (Piko's invitation to the treehouse)
 import { PICKABLE } from '../../content/characters.js';
 import { soundsUnlikeChild } from '../stage/voices.js';
 import { goals, rankActivities, activityValue } from '../core/controller.js';
@@ -41,6 +42,11 @@ export function outingFor(memory = {}, day, { player = null, sex = null, random 
   const guest = random() < NO_GUEST ? null : pickGuest(player, random, sex);
   return { day, guest, turn: 'child', chooser: 'piko', back: false };
 }
+
+// Piko invites the child to the treehouse when the child ends the day itself at home (never when the friends
+// get tired): always the first time a day, later in one case of three (decided 9 December 2026, as in Eulentour).
+export const INVITE_AGAIN = 1 / 3;
+export const invites = (outing = {}, random = Math.random) => !(outing.endings > 0) || random() < INVITE_AGAIN;
 
 // The guest of the day comes along to every place, or nobody does: the guests knob of every place station is
 // set for today (a knob with memory keeps its value, src/core/controller.js chooseSetup).

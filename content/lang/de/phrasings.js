@@ -648,6 +648,12 @@ export default {
     big: ['Schau genau hin. Zu welchen {things} gehört das?', 'Was meinst du, wohin gehört das hier?'],
     school: ['Schau, was es ist. Zu welchen {things} gehört es?', 'Zu welchen {things} gehört das hier?'],
   },
+  'P1:apply': {
+    little: ['In welche Kiste kommt das?', 'Wohin kommt das?'],
+    middle: ['In welche Kiste gehört das?', 'Hier ist noch eins. In welche Kiste kommt es?'],
+    big: ['Schau, was es ist. In welche Kiste gehört es?', 'In welche Kiste gehört das hier?'],
+    school: ['Schau, was es ist. In welche von den Kisten gehört es?', 'Was meinst du, in welche Kiste gehört das hier?'],
+  },
   'S1:do': {
     little: ['Leg es {place}.', 'Legst du es {place}?'],
     middle: ['Legst du es bitte {place}?', 'Leg es bitte {place}.'],
