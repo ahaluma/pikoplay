@@ -8,7 +8,7 @@
 // Zaun sind {n} Vögel. {k} fliegen weg. Wie viele sind übrig?“), not translated from the English.
 //
 // The values each question gets come from meadow.js (vars), always with {things} for the animals of the day:
-//   N9-more and N9-fewer: {n} how many there were (and {k} = 1 in German, for "ein Schaf", "eine Elster");
+//   N9-more and N9-fewer: {n} how many there were (and {k} = 1 in German, for "ein Schaf", "eine Amsel");
 //   N9 check: {n} before, {m} the claim, {who}; N9-more:do {n} how many are there.
 //   N16 apply and predict: {m} before, {k} how many come; N16:check also {n} the claim; N16:do {m} now, {n} the goal.
 //   N17 apply and predict: {n} before, {k} how many go; N17:check also {m} the claim.
@@ -22,6 +22,6 @@ import de from './meadow-phrasings/de.js';
 export default { en, de };
 
 // Other terms than the shared wording, where the meadow asks more simply (checked by checkOwnPhrasings): the
-// magpies that flew past are out of sight in the tree, so the meadow asks "How many?" as the pond does for the
+// blackbirds that flew past are out of sight in the tree, so the meadow asks "How many?" as the pond does for the
 // divers, not "Which card shows as many?".
 export const TERMS = { 'N2:recognize': ['how many'] };

@@ -1,7 +1,7 @@
 // Wie die Wiese ihre Fragen stellt, auf Deutsch (siehe meadow-phrasings.js). Aus Eulentour: Z15·Vo („Es sind {n}
 // {D}. Du siehst {m}. Wie viele sind versteckt?“), Z16·Pr („{Wer} rechnet: {m} und {k} dazu sind {n}.“), Z17·An
 // („Auf dem Zaun sind {n} Vögel. {k} fliegen weg. Wie viele sind übrig?“), Z9 („Mach, dass es einer mehr ist.“).
-// Bei einem Tier steht {k} {things} für „ein Schaf“, „eine Kuh“, „eine Elster“ (k ist dann 1). Nach einer Zahl
+// Bei einem Tier steht {k} {things} für „ein Schaf“, „eine Kuh“, „eine Amsel“ (k ist dann 1). Nach einer Zahl
 // steht das Tier nie im Dativ („von 4 Schafen“), weil {things} nur den Nominativ kennt.
 export default {
   'N6:recognize': {
@@ -23,10 +23,10 @@ export default {
     school: ['{who} hat die {things} auf der Wiese gezählt und kommt auf {n}. Stimmt das?', '{who} hat beim Zählen auf die Tiere gezeigt und sagt: {n}. Stimmt das?'],
   },
   'N2:recognize': {
-    little: ['Husch! Wie viele Elstern waren das?', 'Weg sind sie! Wie viele Elstern sind das gewesen?'],
-    middle: ['Da sind Elstern vorbeigeflogen. Wie viele waren es?', 'Wie viele Elstern sind gerade in den Baum geflogen?'],
-    big: ['Ein paar Elstern sind an uns vorbeigeflogen. Wie viele waren es?', 'Husch, in den Baum! Wie viele Elstern waren es?'],
-    school: ['Gerade sind Elstern vorbeigeflogen und haben sich im Baum versteckt. Wie viele waren es?', 'Du hast sie in den Baum fliegen sehen. Wie viele Elstern waren es?'],
+    little: ['Husch! Wie viele Amseln waren das?', 'Weg sind sie! Wie viele Amseln sind das gewesen?'],
+    middle: ['Da sind Amseln vorbeigeflogen. Wie viele waren es?', 'Wie viele Amseln sind gerade in den Baum geflogen?'],
+    big: ['Ein paar Amseln sind an uns vorbeigeflogen. Wie viele waren es?', 'Husch, in den Baum! Wie viele Amseln waren es?'],
+    school: ['Gerade sind Amseln vorbeigeflogen und haben sich im Baum versteckt. Wie viele waren es?', 'Du hast sie in den Baum fliegen sehen. Wie viele Amseln waren es?'],
   },
   'N9-more:recognize': {
     little: ['Noch {k} {things} kommt dazu. Wie viele sind es jetzt?', 'Da kommt noch {k} {things} dazu. Wie viele sind es jetzt?'],

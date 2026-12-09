@@ -24,8 +24,7 @@ export default {
     // "Jetzt sind es 1" wird "Jetzt ist es 1".
     [/\bsind es 1(?!\d)/gu, 'ist es 1'],
   ],
-  // No respellings: "Elster" and "Elstern" are written and spoken as they are, with no hyphen (user, 9 December
-  // 2026), even though one device voice once said "Eltern".
+  // No respellings for now.
   ear: [],
   // Eine Frage an das Kind beginnt mit seinem Namen: "Mia, wie viele Enten sind auf dem Teich?" Nach dem Namen
   // geht der Satz klein weiter, außer er beginnt mit einem Hauptwort oder einem Namen.

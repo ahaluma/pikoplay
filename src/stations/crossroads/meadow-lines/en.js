@@ -1,19 +1,19 @@
 // What the friends say on the meadow, in English (docs/languages.md). The same keys in every language; a test
 // checks it. A line is a string, a list (one is picked), a table by age group, or a table by kind of animal
-// (sheep, cows, magpies) holding any of these. A conversation is a list of turns [who, line]: 'a' a friend,
+// (sheep, cows, blackbirds) holding any of these. A conversation is a list of turns [who, line]: 'a' a friend,
 // 'b' another friend ('b?' only when there is one), 'p' the player's character, which only asks.
 // {things} is the animals of today; {Look|Look} the form for one listener or several.
 import { word } from '../../../play/visit.js';
 
 const w = (n) => word(n, 'en');
 const W = (n) => { const x = w(n); return x.charAt(0).toUpperCase() + x.slice(1); };
-const ONE = { sheep: 'sheep', cows: 'cow', magpies: 'magpie' };
-const MANY = { sheep: 'sheep', cows: 'cows', magpies: 'magpies' };
-const PLACE = { sheep: 'behind the shed', cows: 'behind the shed', magpies: 'in the tree' };
+const ONE = { sheep: 'sheep', cows: 'cow', blackbirds: 'blackbird' };
+const MANY = { sheep: 'sheep', cows: 'cows', blackbirds: 'blackbirds' };
+const PLACE = { sheep: 'behind the shed', cows: 'behind the shed', blackbirds: 'in the tree' };
 
 export default {
   // The words the questions fill in (src/play/visit.js, fill); {things} is set for the animals of the day.
-  words: { things: 'animals', singular: { sheep: '1 sheep', cows: '1 cow', magpies: '1 magpie' }, figure: 'the animals', place: 'on the meadow' },
+  words: { things: 'animals', singular: { sheep: '1 sheep', cows: '1 cow', blackbirds: '1 blackbird' }, figure: 'the animals', place: 'on the meadow' },
   things: MANY,
   hideout: PLACE,
 
@@ -32,10 +32,10 @@ export default {
   rightSay: (yes) => (yes ? "Yes, that's right." : "No, that isn't right."),
   skipped: ['I skipped one.', 'I missed one out.'],
   // After the child brought animals onto the meadow.
-  tooMany: (k, kind) => (kind === 'magpies'
+  tooMany: (k, kind) => (kind === 'blackbirds'
     ? (k === 1 ? 'One flies off again.' : `${W(k)} fly off again.`)
     : (k === 1 ? 'One goes back into the shed.' : `${W(k)} go back into the shed.`)),
-  stillWaiting: (k, kind) => (kind === 'magpies'
+  stillWaiting: (k, kind) => (kind === 'blackbirds'
     ? (k === 1 ? 'One is still flying in.' : `${W(k)} are still flying in.`)
     : (k === 1 ? 'One is still waiting at the door.' : `${W(k)} are still waiting at the door.`)),
 
@@ -51,30 +51,30 @@ export default {
       [['a', '{Look|Look}, cows!'], ['p', 'Are they eating grass?'], ['a', 'All day long.']],
       [['p', "What's that big one over there?"], ['a', 'A cow! There are cows on the meadow today.']],
     ],
-    magpies: [
-      [['a', '{Look|Look}, magpies!'], ['p', 'Are they black and white?'], ['b?', 'Yes, with a long tail.']],
-      [['a', 'Listen, the magpies are chattering.'], ['p', 'Where are they?'], ['a', 'There, on the meadow.']],
-      [['p', 'What are those birds on the meadow?'], ['a', 'Magpies. They hop about all day.']],
+    blackbirds: [
+      [['a', '{Look|Look}, blackbirds!'], ['p', 'Are they all black?'], ['b?', 'Yes, and they have a yellow beak.']],
+      [['a', 'Listen, the blackbirds are singing.'], ['p', 'Where are they?'], ['a', 'There, on the meadow.']],
+      [['p', 'What are those birds on the meadow?'], ['a', 'Blackbirds. They hop about looking for worms.']],
     ],
   },
   brought: {
     sheep: ['I brought an apple for the sheep.', "Here's an apple. Sheep love apples."],
     cows: ['I brought an apple for the cows.', "Here's an apple. Cows love apples."],
-    magpies: ['I have a shiny lid. Magpies love shiny things.', 'I brought something that glitters. Magpies are curious.'],
+    blackbirds: ['I brought some blueberries. Blackbirds love berries.', 'I have a few blueberries for the birds.'],
   },
   broughtMine: {
     sheep: [[['p', 'Shall I give them my apple?'], ['a', 'Yes, put it on the fence.']], [['p', 'Do sheep like apples?'], ['a', 'Very much. Good thing you brought one.']]],
     cows: [[['p', 'Shall I give them my apple?'], ['a', 'Yes, put it on the fence.']], [['p', 'Do cows like apples?'], ['a', 'Very much. Good thing you brought one.']]],
-    magpies: [[['p', 'Do magpies like my shiny lid?'], ['a', 'They love shiny things.']], [['p', 'Will the magpies come to look at my lid?'], ['a', 'I bet they will. Magpies are curious.']]],
+    blackbirds: [[['p', 'Do blackbirds like my blueberries?'], ['a', 'They love berries.']], [['p', 'Will the blackbirds come for my blueberries?'], ['a', 'I bet they will. Blackbirds love berries.']]],
   },
   // Why we count.
   whyCount: {
     sheep: { little: ['Hello, sheep!', 'Are they all here?'], middle: ['I want to say good morning to every sheep.', 'Are all the sheep out of the shed?'], big: ['I want to say good morning to every single sheep.', "Let's see whether all the sheep are out of the shed."] },
     cows: { little: ['Hello, cows!', 'Are they all here?'], middle: ['I want to say good morning to every cow.', 'Are all the cows out of the shed?'], big: ['I want to say good morning to every single cow.', "Let's see whether all the cows are out of the shed."] },
-    magpies: { little: ['Hello, magpies!', 'So many birds.'], middle: ["Let's see how many came for the shiny lid.", 'I want to know how many magpies are here.'], big: ["Let's see how many magpies came to look at the shiny lid.", 'Magpies come in little groups. I wonder how many are here.'] },
+    blackbirds: { little: ['Hello, blackbirds!', 'So many birds.'], middle: ["Let's see how many came for the berries.", 'I want to know how many blackbirds are here.'], big: ["Let's see how many blackbirds came for the blueberries.", 'So many blackbirds at once. I wonder how many are here.'] },
   },
-  // A few magpies fly past.
-  lookUp: { little: ['{Look|Look} up!', 'Birds!'], middle: ['{Look|Look} up, quick!', 'Something is flying past.'], big: ['{Look|Look} up, quick! Something black and white is flying past.', 'Listen to the wings. Something is flying past.'] },
+  // A few blackbirds fly past.
+  lookUp: { little: ['{Look|Look} up!', 'Birds!'], middle: ['{Look|Look} up, quick!', 'Something is flying past.'], big: ['{Look|Look} up, quick! Something black is flying past.', 'Listen to the wings. Something is flying past.'] },
   inTheTree: ['Gone! Into the tree.', 'They are hiding in the leaves.'],
   inTheTreeOne: ['Gone! Into the tree.', "It's hiding in the leaves."],
   flyOn: ['Now they fly on.', 'Off they go again.'],
@@ -83,55 +83,55 @@ export default {
   oneComing: {
     sheep: ['{Look|Look}, another sheep is in the doorway.', 'One more is coming out of the shed.'],
     cows: ['{Look|Look}, another cow is in the doorway.', 'One more is coming out of the shed.'],
-    magpies: ['Listen, another magpie is coming.', 'One more is flying over.'],
+    blackbirds: ['Listen, another blackbird is coming.', 'One more is flying over.'],
   },
   severalComing: {
     sheep: ['{Look|Look}, more sheep at the door!', 'Some more want to come out.'],
     cows: ['{Look|Look}, more cows at the door!', 'Some more want to come out.'],
-    magpies: ['Listen! More magpies.', 'Some more are flying over.'],
+    blackbirds: ['Listen! More blackbirds.', 'Some more are flying over.'],
   },
   hereTheyCome: {
     sheep: ['Here they come.', 'Out they come onto the grass.'],
     cows: ['Here they come.', 'Slowly, slowly onto the grass.'],
-    magpies: ['Here they come.', 'Down they fly.'],
+    blackbirds: ['Here they come.', 'Down they fly.'],
   },
   // One or several go.
   oneGoing: {
     sheep: ['That sheep is going to the shed.', 'One wants to go back in.'],
     cows: ['That cow is going to the shed.', 'One wants to go back in.'],
-    magpies: ['One is flapping its wings.', 'One wants to fly off.'],
+    blackbirds: ['One is flapping its wings.', 'One wants to fly off.'],
   },
   severalGoing: {
     sheep: ['Some are going to the shed.', 'A few want to go back in.'],
     cows: ['Some are going to the shed.', 'A few want to go back in.'],
-    magpies: ['Some are flapping their wings.', 'A few want to fly off.'],
+    blackbirds: ['Some are flapping their wings.', 'A few want to fly off.'],
   },
   bye: {
     sheep: ['Bye, sheep!', 'Off you go into the shed.'],
     cows: ['Bye, cows!', 'Off you go into the shed.'],
-    magpies: ['Bye, magpies!', 'Up and away.'],
+    blackbirds: ['Bye, blackbirds!', 'Up and away.'],
   },
   // Some hide.
   someHide: {
     sheep: ['Some are walking round the shed.', '{Look|Look}, some are going round the shed.'],
     cows: ['Some are walking round the shed.', '{Look|Look}, some are going round the shed.'],
-    magpies: ['Some are hopping into the tree.', '{Look|Look}, some fly up into the tree.'],
+    blackbirds: ['Some are hopping into the tree.', '{Look|Look}, some fly up into the tree.'],
   },
   oneHides: {
     sheep: ['One is walking round the shed.', '{Look|Look}, one is going round the shed.'],
     cows: ['One is walking round the shed.', '{Look|Look}, one is going round the shed.'],
-    magpies: ['One is hopping into the tree.', '{Look|Look}, one flies up into the tree.'],
+    blackbirds: ['One is hopping into the tree.', '{Look|Look}, one flies up into the tree.'],
   },
   whereAreThey: ["Now I can't see them all.", 'Now some of them are hiding.'],
   comeOut: {
     sheep: ['Here they come back.', 'They are coming out again.'],
     cows: ['Here they come back.', 'They are coming out again.'],
-    magpies: ['Here they come back.', 'They are hopping down again.'],
+    blackbirds: ['Here they come back.', 'They are hopping down again.'],
   },
   comesOut: {
     sheep: ['Here it comes back.', "It's coming out again."],
     cows: ['Here it comes back.', "It's coming out again."],
-    magpies: ['Here it comes back.', "It's hopping down again."],
+    blackbirds: ['Here it comes back.', "It's hopping down again."],
   },
   // While the friends go over to the signpost, more come.
   lookAtSignpost: ["Where shall we go today? Let's go and look at the signpost.", "Let's go over to the signpost for a moment."],
@@ -139,6 +139,6 @@ export default {
   goodbye: {
     sheep: [[['a', 'Bye, sheep!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, sheep!']]],
     cows: [[['a', 'Bye, cows!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, cows!']]],
-    magpies: [[['a', 'Bye, magpies!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, magpies!']]],
+    blackbirds: [[['a', 'Bye, blackbirds!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, blackbirds!']]],
   },
 };

@@ -19,10 +19,10 @@ export default {
     school: ['{who} counted the {things} on the meadow and got {n}. Is that right?', '{who} pointed at the {things} while counting and says {n}. Is that right?'],
   },
   'N2:recognize': {
-    little: ['Whoosh! How many magpies flew past?', 'Gone! How many magpies were there?'],
-    middle: ['Some magpies flew past. How many?', 'How many magpies just flew into the tree?'],
-    big: ['A few magpies flew past us. How many were there?', 'Whoosh, into the tree! How many magpies were there?'],
-    school: ['Some magpies just flew past and hid in the tree. How many?', 'You saw them fly into the tree. How many magpies were there?'],
+    little: ['Whoosh! How many blackbirds flew past?', 'Gone! How many blackbirds were there?'],
+    middle: ['Some blackbirds flew past. How many?', 'How many blackbirds just flew into the tree?'],
+    big: ['A few blackbirds flew past us. How many were there?', 'Whoosh, into the tree! How many blackbirds were there?'],
+    school: ['Some blackbirds just flew past and hid in the tree. How many?', 'You saw them fly into the tree. How many blackbirds were there?'],
   },
   'N9-more:recognize': {
     little: ['One more came. How many are there now?', 'One more! How many are there now?'],

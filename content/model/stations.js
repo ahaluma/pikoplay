@@ -28,7 +28,7 @@ export default [
         // The meadow (docs/station-plans.md): how many animals are on it, and which kind today. Cows stay at
         // five or fewer (content/model/states/crossroads.js).
         { id: 'animals', what: 'animals on the meadow', from: 2, to: 8, learning: true },
-        { id: 'kind', what: 'which animals are on the meadow', values: ['sheep', 'cows', 'magpies'] },
+        { id: 'kind', what: 'which animals are on the meadow', values: ['sheep', 'cows', 'blackbirds'] },
       ],
       activities: ['who-comes-along', 'meadow'],
     },

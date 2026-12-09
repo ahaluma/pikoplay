@@ -1,7 +1,7 @@
 // On the meadow (content/model/activities.js): the meadow right by the crossroads (docs/station-plans.md, the
 // meadow). Before they set off, the friends stop at the fence and watch: today there are sheep, cows or
-// magpies, one kind per visit. Animals come and go in two steps: first always one (one more, one fewer), later
-// several (add to, take away). A few magpies fly past into the tree; some animals hide behind the shed or in the
+// blackbirds, one kind per visit. Animals come and go in two steps: first always one (one more, one fewer), later
+// several (add to, take away). A few blackbirds fly past into the tree; some animals hide behind the shed or in the
 // tree; and while the friends go over to the signpost, more animals come.
 //
 // Nobody judges an answer. Every answer plays out: an animal announced comes whatever the child said, and
@@ -79,7 +79,7 @@ async function letsCheck(ctx) {
 // ---------- The animals
 
 // Every animal has an id and a spot on the meadow. ctx.v.on: the ids on the meadow, in the order they came.
-const flies = (ctx) => ctx.v.kind === 'magpies';
+const flies = (ctx) => ctx.v.kind === 'blackbirds';
 const picture = (ctx, opts) => P.animal(ctx.v.kind, opts);
 const freeSpots = (ctx) => SPOTS.map((_, i) => i).filter((i) => !Object.values(ctx.v.spot).includes(i));
 // The animals on the meadow from left to right, as one counts them.
@@ -222,7 +222,7 @@ events['meadow.how-many'] = {
   },
 };
 
-// A few magpies fly past and vanish into the crown of the tree. How many were there (N2 recognize)?
+// A few blackbirds fly past and vanish into the crown of the tree. How many were there (N2 recognize)?
 events['meadow.fly-past'] = {
   async show(ctx) {
     const k = 1 + Math.floor(ctx.random() * 3);
@@ -230,7 +230,7 @@ events['meadow.fly-past'] = {
     const ids = [];
     for (let i = 0; i < k; i++) {
       const id = `past-${i}`;
-      await ctx.stage.add(id, P.animal('magpies', { flying: true, right: true }), { x: SKY.left.x - i * 50, y: SKY.left.y + i * 30 }, { size: SIZE.animal('magpies'), layer: 'front' });
+      await ctx.stage.add(id, P.animal('blackbirds', { flying: true, right: true }), { x: SKY.left.x - i * 50, y: SKY.left.y + i * 30 }, { size: SIZE.animal('blackbirds'), layer: 'front' });
       ids.push(id);
     }
     await Promise.all(ids.map((id, i) => ctx.stage.move(id, BRANCHES[i], 900)));
@@ -239,19 +239,19 @@ events['meadow.fly-past'] = {
     return { k, ids, shift: 0 };
   },
   questions: {
-    'N2:recognize': (ctx) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true }, correct: ctx.facts.k, say: (n) => L().are(n, 'magpies') }),
+    'N2:recognize': (ctx) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true }, correct: ctx.facts.k, say: (n) => L().are(n, 'blackbirds') }),
   },
   async reveal(ctx, result) {
     const { k, ids } = ctx.facts;
     // They hop out onto the branches, and somebody counts them.
-    for (const id of ids) { ctx.stage.change(id, P.animal('magpies')); ctx.stage.show(id, true); }
+    for (const id of ids) { ctx.stage.change(id, P.animal('blackbirds')); ctx.stage.show(id, true); }
     if (result && !(ctx.agreed || (!result.mine && !ctx.checking))) {
       const who = ctx.shower();
       await ctx.count(who, ids);
-      await ctx.say(who, L().are(k, 'magpies'));
-    } else if (!result) await ctx.anyone(L().are(k, 'magpies'));
+      await ctx.say(who, L().are(k, 'blackbirds'));
+    } else if (!result) await ctx.anyone(L().are(k, 'blackbirds'));
     await tell(ctx, k === 1 ? 'flyOnOne' : 'flyOn');
-    for (const id of ids) ctx.stage.change(id, P.animal('magpies', { flying: true, right: true }));
+    for (const id of ids) ctx.stage.change(id, P.animal('blackbirds', { flying: true, right: true }));
     await Promise.all(ids.map((id) => ctx.stage.move(id, SKY.right, 900)));
     for (const id of ids) ctx.stage.remove(id);
   },
@@ -408,7 +408,7 @@ function going(step) {
 events['meadow.one-goes'] = going('one');
 events['meadow.several-go'] = going('several');
 
-// Some animals go behind the shed, or the magpies hop into the tree. We know how many there are: how many are
+// Some animals go behind the shed, or the blackbirds hop into the tree. We know how many there are: how many are
 // hidden (N15 predict)? Then they come out again and somebody counts them.
 events['meadow.hide'] = {
   async show(ctx) {
@@ -503,10 +503,10 @@ export default {
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
     await talk(ctx, 'arrive');
-    // Somebody brought something for the animals: an apple, or a shiny lid for the magpies. Bringing rotates,
+    // Somebody brought something for the animals: an apple, or blueberries for the blackbirds. Bringing rotates,
     // the player's character too; then it only asks, and a friend says the rest.
-    // Whoever brought the apple (or the shiny lid) shows it and lays it on the fence, where the animals see it.
-    const who = ctx.brings(flies(ctx) ? 'lid' : 'apple');
+    // Whoever brought the apple (or the blueberries) shows it and lays it on the fence, where the animals see it.
+    const who = ctx.brings(flies(ctx) ? 'berries' : 'apple');
     const hand = STAND[who] ?? STAND.guest;
     await stage.add('gift', P.gift(kind), { x: hand.x + 34, y: hand.y - 70 }, { size: SIZE.gift(kind), layer: 'front' });
     if (who === 'player') await talk(ctx, 'broughtMine');
