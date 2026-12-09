@@ -60,6 +60,7 @@ export default [
     samples: [{ range: 3 }, { range: 5 }, { range: 10 }],
     numberOf: (w) => w.home,
     number: {
+      'frog-pond.name': () => null,
       'frog-pond.further': () => null,
       'frog-pond.find': () => null,
       'frog-pond.read': () => null,
