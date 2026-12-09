@@ -2,7 +2,7 @@
 // meadow). Before they set off, the friends stop at the fence and watch: today there are sheep, cows or
 // magpies, one kind per visit. Animals come and go in two steps: first always one (one more, one fewer), later
 // several (add to, take away). A few magpies fly past into the tree; some animals hide behind the shed or in the
-// tree; and while the friends look at the signpost, more animals come.
+// tree; and while the friends go over to the signpost, more animals come.
 //
 // Nobody judges an answer. Every answer plays out: an animal announced comes whatever the child said, and
 // somebody counts what is there now; animals the child brings onto the meadow stay until somebody sees one too
@@ -14,7 +14,7 @@ import { Word } from '../../play/visit.js';
 import { linesFor, fillLine, numberCards } from '../story.js';
 import { LINES } from './meadow-lines.js';
 import PHRASINGS from './meadow-phrasings.js';
-import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, PICTURES as P, SIZE } from './meadow-scene.js';
+import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, ON_FENCE, BY_SIGNPOST, PICTURES as P, SIZE } from './meadow-scene.js';
 
 const L = () => linesFor(LINES);
 const TALK = table('talk');
@@ -225,8 +225,8 @@ events['meadow.how-many'] = {
 // A few magpies fly past and vanish into the crown of the tree. How many were there (N2 recognize)?
 events['meadow.fly-past'] = {
   async show(ctx) {
-    await tell(ctx, 'lookUp');
     const k = 1 + Math.floor(ctx.random() * 3);
+    await tell(ctx, 'lookUp');
     const ids = [];
     for (let i = 0; i < k; i++) {
       const id = `past-${i}`;
@@ -235,7 +235,7 @@ events['meadow.fly-past'] = {
     }
     await Promise.all(ids.map((id, i) => ctx.stage.move(id, BRANCHES[i], 900)));
     for (const id of ids) ctx.stage.show(id, false);
-    await tell(ctx, 'inTheTree');
+    await tell(ctx, k === 1 ? 'inTheTreeOne' : 'inTheTree');
     return { k, ids, shift: 0 };
   },
   questions: {
@@ -250,7 +250,7 @@ events['meadow.fly-past'] = {
       await ctx.count(who, ids);
       await ctx.say(who, L().are(k, 'magpies'));
     } else if (!result) await ctx.anyone(L().are(k, 'magpies'));
-    await tell(ctx, 'flyOn');
+    await tell(ctx, k === 1 ? 'flyOnOne' : 'flyOn');
     for (const id of ids) ctx.stage.change(id, P.animal('magpies', { flying: true, right: true }));
     await Promise.all(ids.map((id) => ctx.stage.move(id, SKY.right, 900)));
     for (const id of ids) ctx.stage.remove(id);
@@ -296,7 +296,7 @@ function coming(step) {
       [types.do]: (ctx) => (ctx.v.coming.length ? {
         vars: step === 'one' ? { n: ctx.facts.m, k: 1 } : { m: ctx.facts.m, n: total(ctx) },
         answer: {
-          kind: 'putOut', from: flies(ctx) ? 'tree' : 'door', to: 'meadow', picture: picture(ctx), max: Math.min(freeSpots(ctx).length, 6),
+          kind: 'putOut', from: flies(ctx) ? 'waiting' : 'door', to: 'meadow', picture: picture(ctx), max: Math.min(freeSpots(ctx).length, 6),
           onPut: async (at) => {
             const id = ctx.v.coming[0] ?? await newAnimal(ctx, WAITING(ctx.v.kind), { flying: flies(ctx) });
             await comeIn(ctx, [id], at);
@@ -414,7 +414,7 @@ events['meadow.hide'] = {
   async show(ctx) {
     const n = ctx.v.on.length, h = 1 + Math.floor(ctx.random() * (n - 1));
     const ids = row(ctx).slice(-h), to = flies(ctx) ? BEHIND.tree : BEHIND.shed;
-    await tell(ctx, 'someHide');
+    await tell(ctx, h === 1 ? 'oneHides' : 'someHide');
     for (const id of ids) {
       if (flies(ctx)) ctx.stage.change(id, picture(ctx, { flying: true }));
       await ctx.stage.move(id, to, 700);
@@ -431,7 +431,7 @@ events['meadow.hide'] = {
   },
   async reveal(ctx, result) {
     const { h, ids } = ctx.facts;
-    await tell(ctx, 'comeOut');
+    await tell(ctx, h === 1 ? 'comesOut' : 'comeOut');
     const who = result && !ctx.agreed && (result.mine || ctx.checking) ? ctx.shower() : null;
     for (const [i, id] of ids.entries()) {
       ctx.stage.show(id, true);
@@ -443,16 +443,17 @@ events['meadow.hide'] = {
   },
 };
 
-// While the friends look at the signpost, more animals come. Before there were m, now there are n: how many
+// While the friends go over to the signpost, more animals come. Before there were m, now there are n: how many
 // came (N15 apply)? Somebody counts on from m.
 events['meadow.changed'] = {
   async show(ctx) {
     const m = ctx.v.on.length, k = (ctx.next?.animals ?? m + 1) - m;
     await tell(ctx, 'lookAtSignpost');
-    for (const r of ctx.roles) await ctx.stage.turn(ctx.character(r), true);
+    // The signpost stands at the left edge: the friends go over to it, away from the meadow, and come back.
+    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), BY_SIGNPOST[r] ?? BY_SIGNPOST.guest, 700)));
     const ids = await waitInSight(ctx, k);
     await comeIn(ctx, ids);
-    for (const r of ctx.roles) await ctx.stage.turn(ctx.character(r), false);
+    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), STAND[r] ?? STAND.guest, 700)));
     await tell(ctx, 'moreNow');
     return { m, k, n: m + k, ids, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
   },
@@ -501,9 +502,13 @@ export default {
     await talk(ctx, 'arrive');
     // Somebody brought something for the animals: an apple, or a shiny lid for the magpies. Bringing rotates,
     // the player's character too; then it only asks, and a friend says the rest.
+    // Whoever brought the apple (or the shiny lid) shows it and lays it on the fence, where the animals see it.
     const who = ctx.brings(flies(ctx) ? 'lid' : 'apple');
+    const hand = STAND[who] ?? STAND.guest;
+    await stage.add('gift', P.gift(kind), { x: hand.x + 34, y: hand.y - 70 }, { size: SIZE.gift(kind), layer: 'front' });
     if (who === 'player') await talk(ctx, 'broughtMine');
     else await tell(ctx, 'brought', who);
+    await stage.move('gift', ON_FENCE, 700);
   },
   // The friends say goodbye and go back to the signpost, where they choose the next place
   // (src/stations/crossroads/signpost.js).

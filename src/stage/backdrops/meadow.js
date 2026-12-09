@@ -42,9 +42,11 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'stand:piko'             where a friend stands on the path        'spot:0' to 'spot:8'   on the meadow
 //   'rail:0' to 'rail:7'     on the fence (magpies)                   'branch:0' to 'branch:5'   in the tree
 //   'door'                   the shed's door                         'behind:shed', 'behind:tree'   hidden
+//                            (round the shed's far side, out of the picture; in the crown of the tree)
 //   'tree'                   the crown of the tree                    'meadow'   the whole meadow
 //   'sky:left', 'sky:right'  where magpies come from and fly to       'left', 'right'   outside the picture
-export const PLACES = ['stand', 'spot', 'rail', 'branch', 'door', 'behind', 'tree', 'meadow', 'sky', 'left', 'right'];
+//   'waiting'                the sky where magpies hover before they land
+export const PLACES = ['stand', 'spot', 'rail', 'branch', 'door', 'behind', 'tree', 'meadow', 'sky', 'waiting', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
@@ -54,9 +56,10 @@ export function place(name, L) {
   if (a === 'rail') return index(RAIL.length) ? field(RAIL[i], FENCE.y - 0.12, 0.3, 0.25) : null;
   if (a === 'branch') return index(BRANCHES.length) ? field(BRANCHES[i][0], BRANCHES[i][1], 0.3, 0.25) : null;
   if (a === 'door' && b === undefined) return field(SHED.door, SHED.ground - 0.35, 0.55, 0.6);
-  if (a === 'behind') return b === 'shed' ? field(SHED.right - 0.5, SHED.ground - 0.3, 0.5, 0.4) : b === 'tree' ? field(TREE.x, TREE.crown, 0.6, 0.5) : null;
+  if (a === 'behind') return b === 'shed' ? field(WIDTH + 1.2, SHED.ground - 0.3, 0.5, 0.4) : b === 'tree' ? field(TREE.x, TREE.crown, 0.6, 0.5) : null;
   if (a === 'tree' && b === undefined) return field(TREE.x, TREE.crown, TREE.r, TREE.r * 0.9);
   if (a === 'meadow' && b === undefined) return field(12.4, 5.0, 3.6, 1.3);
+  if (a === 'waiting' && b === undefined) return field(18.2, 1.0, 1.6, 0.8);
   if (a === 'sky') return b === 'left' ? field(-1.5, 0.6) : b === 'right' ? field(21.5, 0.4) : null;
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: GROUND * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: GROUND * Q, rx: 40, ry: 20 };

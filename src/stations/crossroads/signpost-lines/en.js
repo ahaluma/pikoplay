@@ -12,7 +12,7 @@ export default {
   tapSign: ['Can you tap a sign?', 'Which sign do you want?'],
   // The player's character says what the child chose (los.*).
   go: {
-    pond: 'We are going to the pond.', picnic: 'We are going to the meadow.', playground: 'We are going to the playground.',
+    pond: 'We are going to the pond.', picnic: 'We are going on a picnic.', playground: 'We are going to the playground.',
     home: '{Come|Come on}, let us play at my place.',
   },
   agree: ['Oh yes.', 'Yes, let us.', 'Good idea.'],
@@ -21,13 +21,13 @@ export default {
   wish: {
     pond: {
       little: ['I want to go to the pond.', 'I want to see the ducks.'],
-      middle: ['I would like to go to the pond. The ducks are waiting.', 'Let us go to the pond. I brought bread.'],
-      big: ['I would like to go to the pond. The ducks must be waiting for bread.', 'Let us go to the pond. Maybe we will see a frog today.'],
+      middle: ['I would like to go to the pond. The ducks are waiting.', 'Let us go to the pond and feed the ducks.'],
+      big: ['I would like to go to the pond. The ducks must be waiting for bread.', 'Let us go to the pond. I like to watch the ducks swim.'],
     },
     picnic: {
-      little: ['I want to go to the meadow.', 'I am hungry. Picnic?'],
-      middle: ['I am hungry. Let us have a picnic.', 'I would like to go to the meadow. There is lots of room.'],
-      big: ['I would like a picnic on the meadow. There is room for a big blanket.', 'My tummy is rumbling. Shall we have a picnic on the meadow?'],
+      little: ['I want a picnic.', 'I am hungry. Picnic?'],
+      middle: ['I am hungry. Let us have a picnic.', 'I would like a picnic. There is lots of room on the grass.'],
+      big: ['I would like a picnic. On the grass there is room for a big blanket.', 'My tummy is rumbling. Shall we have a picnic?'],
     },
     playground: {
       little: ['I want to go to the playground.', 'I want to slide.'],
@@ -36,8 +36,8 @@ export default {
     },
     home: {
       little: ['I want to go to your place.', 'Shall we play at your place?'],
-      middle: ['I would like to play at your place.', 'Let us go to your place. We could bake a cake.'],
-      big: ['I would like to play at your place. It is so cosy there.', 'Let us go to your place. Maybe we can bake a cake.'],
+      middle: ['I would like to play at your place.', 'Let us go to your place. There is always something to do.'],
+      big: ['I would like to play at your place. It is so cosy there.', 'Let us go to your place. There is always something to do there.'],
     },
   },
   nextTime: {
@@ -46,7 +46,7 @@ export default {
     big: ['Next time it is your turn to choose. I promise.', 'Next time you get to choose.'],
   },
   whichRather: ['Which would you like more?', '{a} or {b}? Which would you like?'],
-  to: { pond: 'To the pond', picnic: 'To the meadow', playground: 'To the playground', home: 'To your place' },
+  to: { pond: 'To the pond', picnic: 'To the picnic', playground: 'To the playground', home: 'To your place' },
   rest: {
     little: ['I will rest for a moment.', 'I will close my eyes for a moment.'],
     middle: ['I will rest for a moment.', 'I will close my eyes for a moment.'],

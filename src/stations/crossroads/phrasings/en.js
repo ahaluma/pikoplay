@@ -20,9 +20,9 @@ export default {
   },
   'S3:apply': {
     little: ['Which way is {place}?', 'Where is {place}?'],
-    middle: ['The path splits here. Which way is {place}?', 'Look along the path. Where is {place}?'],
-    big: ['Here the path goes two ways. Which way is {place}?', 'We look the way the path goes. Where is {place}?'],
-    school: ['Here the path splits in two. Looking ahead, which way is {place}?', 'We look the way we walk. Which end of the path is {place}?'],
+    middle: ['The path goes to both sides here. Which way is {place}?', 'Look along the path. Where is {place}?'],
+    big: ['Here the path goes two ways. Which way is {place}?', 'We have turned round and look the way you look. Where is {place}?'],
+    school: ['The path goes to both sides here. Seen the way we look now, which way is {place}?', 'We look the same way as you now. Which end of the path is {place}?'],
   },
   'N9-fewer:predict': {
     little: ['One will go soon. How many are we then?', 'We are {n}. One will go. How many then?'],

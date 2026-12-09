@@ -58,13 +58,13 @@ export default {
     ],
   },
   brought: {
-    sheep: ['Ich habe einen Apfel für die Schafe dabei.', 'In meiner Tasche ist ein Apfel. Schafe mögen Äpfel.'],
-    cows: ['Ich habe einen Apfel für die Kühe dabei.', 'In meiner Tasche ist ein Apfel. Kühe mögen Äpfel.'],
+    sheep: ['Ich habe einen Apfel für die Schafe dabei.', 'Hier ist ein Apfel. Schafe mögen Äpfel.'],
+    cows: ['Ich habe einen Apfel für die Kühe dabei.', 'Hier ist ein Apfel. Kühe mögen Äpfel.'],
     magpies: ['Ich habe einen glänzenden Deckel dabei. Elstern lieben Glitzerzeug.', 'Ich habe etwas Glitzerndes mit. Elstern sind neugierig.'],
   },
   broughtMine: {
-    sheep: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, halt ihn über den Zaun.']], [['p', 'Mögen Schafe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
-    cows: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, halt ihn über den Zaun.']], [['p', 'Mögen Kühe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
+    sheep: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, leg ihn auf den Zaun.']], [['p', 'Mögen Schafe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
+    cows: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, leg ihn auf den Zaun.']], [['p', 'Mögen Kühe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
     magpies: [[['p', 'Mögen Elstern meinen glänzenden Deckel?'], ['a', 'Elstern lieben Glitzerzeug.']], [['p', 'Kommen die Elstern und schauen sich meinen Deckel an?'], ['a', 'Bestimmt. Elstern sind neugierig.']]],
   },
   whyCount: {
@@ -72,9 +72,11 @@ export default {
     cows: { little: ['Hallo, Kühe!', 'Sind alle da?'], middle: ['Ich sage jeder Kuh Guten Morgen.', 'Sind alle Kühe aus dem Stall?'], big: ['Ich möchte jeder einzelnen Kuh Guten Morgen sagen.', 'Mal sehen, ob alle Kühe aus dem Stall sind.'] },
     magpies: { little: ['Hallo, Elstern!', 'So viele Vögel.'], middle: ['Mal sehen, wie viele zum Deckel gekommen sind.', 'Ich will wissen, wie viele Elstern da sind.'], big: ['Mal sehen, wie viele Elstern sich den glänzenden Deckel anschauen.', 'Elstern kommen in kleinen Gruppen. Wie viele es wohl sind?'] },
   },
-  lookUp: { little: ['{Schau|Schaut} hoch!', 'Vögel!'], middle: ['{Schau|Schaut} schnell nach oben!', 'Da fliegt was vorbei.'], big: ['{Schau|Schaut} schnell nach oben! Da fliegen Elstern vorbei.', '{Hör|Hört} mal, Flügel. Da fliegt was vorbei.'] },
+  lookUp: { little: ['{Schau|Schaut} hoch!', 'Vögel!'], middle: ['{Schau|Schaut} schnell nach oben!', 'Da fliegt was vorbei.'], big: ['{Schau|Schaut} schnell nach oben! Da fliegt was Schwarz-Weißes vorbei.', '{Hör|Hört} mal, Flügel. Da fliegt was vorbei.'] },
   inTheTree: ['Weg sind sie! In den Baum.', 'Die verstecken sich im Laub.'],
+  inTheTreeOne: ['Weg ist sie! In den Baum.', 'Die versteckt sich im Laub.'],
   flyOn: ['Jetzt fliegen sie weiter.', 'Und schon sind sie wieder weg.'],
+  flyOnOne: ['Jetzt fliegt sie weiter.', 'Und schon ist sie wieder weg.'],
   oneComing: {
     sheep: ['{Schau|Schaut}, da steht noch ein Schaf in der Tür.', 'Da kommt noch eins aus dem Stall.'],
     cows: ['{Schau|Schaut}, da steht noch eine Kuh in der Tür.', 'Da kommt noch eine aus dem Stall.'],
@@ -106,17 +108,27 @@ export default {
     magpies: ['Tschüss, Elstern!', 'Und weg sind sie.'],
   },
   someHide: {
-    sheep: ['Ein paar gehen hinter den Stall.', '{Schau|Schaut}, ein paar laufen um den Stall herum.'],
-    cows: ['Ein paar gehen hinter den Stall.', '{Schau|Schaut}, ein paar laufen um den Stall herum.'],
+    sheep: ['Ein paar gehen um den Stall herum.', '{Schau|Schaut}, ein paar laufen um den Stall herum.'],
+    cows: ['Ein paar gehen um den Stall herum.', '{Schau|Schaut}, ein paar laufen um den Stall herum.'],
     magpies: ['Ein paar hüpfen in den Baum.', '{Schau|Schaut}, ein paar fliegen hoch in den Baum.'],
   },
-  whereAreThey: ['Jetzt sehe ich nur noch ein paar.', 'Wo sind die denn hin?'],
+  oneHides: {
+    sheep: ['Eins geht um den Stall herum.', '{Schau|Schaut}, eins läuft um den Stall herum.'],
+    cows: ['Eine geht um den Stall herum.', '{Schau|Schaut}, eine läuft um den Stall herum.'],
+    magpies: ['Eine hüpft in den Baum.', '{Schau|Schaut}, eine fliegt hoch in den Baum.'],
+  },
+  whereAreThey: ['Jetzt sehe ich nicht mehr alle.', 'Jetzt sind nicht mehr alle zu sehen.'],
   comeOut: {
     sheep: ['Da kommen sie wieder.', 'Jetzt kommen sie wieder raus.'],
     cows: ['Da kommen sie wieder.', 'Jetzt kommen sie wieder raus.'],
     magpies: ['Da kommen sie wieder.', 'Jetzt hüpfen sie wieder runter.'],
   },
-  lookAtSignpost: ['Wohin gehen wir heute? Schauen wir mal auf den Wegweiser.', 'Wir schauen kurz auf den Wegweiser.'],
+  comesOut: {
+    sheep: ['Da kommt es wieder.', 'Jetzt kommt es wieder raus.'],
+    cows: ['Da kommt sie wieder.', 'Jetzt kommt sie wieder raus.'],
+    magpies: ['Da kommt sie wieder.', 'Jetzt hüpft sie wieder runter.'],
+  },
+  lookAtSignpost: ['Wohin gehen wir heute? Gehen wir mal rüber zum Wegweiser.', 'Wir gehen kurz rüber zum Wegweiser.'],
   moreNow: ['{Schau|Schaut} mal, auf der Wiese hat sich was getan!', 'Ist auf der Wiese was passiert?'],
   goodbye: {
     sheep: [[['a', 'Tschüss, Schafe!'], ['p', 'Kommen wir morgen wieder?'], ['b?', 'Klar.']], [['a', 'Jetzt gehen wir los.'], ['b?', 'Tschüss, Schafe!']]],
