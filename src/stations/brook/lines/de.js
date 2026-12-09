@@ -19,7 +19,7 @@ export default {
   // ---------- Ankommen (Eulentour ankommen.*, schaden.*)
   arrive: [
     [['a', '{Schau|Schaut}, die Brücke ist kaputt.'], ['b?', 'Das Hochwasser war in der Nacht hier.'], ['p', 'Wie kommen wir jetzt hinüber?'], ['a', 'Wir reparieren sie. Dort steht die Brückenkiste.']],
-    [['a', 'Mit der Brücke stimmt etwas nicht.'], ['b?', 'Das Wasser hat es mitgenommen.'], ['p', 'Können wir das reparieren?'], ['a', 'Ja. In der Kiste ist alles, was wir brauchen.']],
+    [['a', 'Mit der Brücke stimmt etwas nicht.'], ['b?', 'Das Wasser hat ein Stück davon mitgenommen.'], ['p', 'Können wir das reparieren?'], ['a', 'Ja. In der Kiste ist alles, was wir brauchen.']],
   ],
   damage: ['Im Geländer fehlen Latten.', 'Im Geländer sind Lücken.'],
   damageSwapped: ['Das Geländer sieht anders aus als sonst.', 'Das Hochwasser hat am Geländer gerüttelt.'],
@@ -27,17 +27,17 @@ export default {
   getMine: [[['p', 'Soll ich die Latten herausholen?'], ['a', 'Ja, bitte. Mach die Kiste auf.']]],
 
   // ---------- Sortieren (Eulentour sort.*)
-  muddled: ['Die Latten liegen alle durcheinander. So finden wir keine.', 'So ein Durcheinander. So finden wir keine.'],
+  muddled: ['Die Latten liegen alle durcheinander. So finden wir nie die richtige.', 'So ein Durcheinander. So finden wir keine.'],
   iSort: ['Ich lege gleiche Farben zusammen.', 'Ich sortiere sie.'],
   sorted: (c) => `Jetzt liegt ${cap(F[c])} bei ${cap(F[c])}.`,
-  claimSorted: 'Alles sortiert.',
+  claimSorted: 'Jetzt ist alles sortiert.',
   toItsOwn: (c) => `Die ${FE[c]} zu den ${FEN[c]}.`,
 
   // ---------- Das Geländer (Eulentour gel.*)
   plan: ['Hier ist der Bauplan.', 'Der Bauplan steckt im Deckel.'],
   planStops: 'Der Plan hört hier auf.',
   noPlan: 'Heute ist kein Plan in der Kiste.',
-  swapped: 'Eine Latte ist vertauscht.',
+  swapped: 'Eine Latte sitzt an der falschen Stelle.',
   oneGap: 'In der Reihe fehlt eine Latte.',
   noneLeft: (c) => `Es sind keine ${FEN[c]} mehr da.`,
   takeOther: (c) => `Dann nehmen wir ${FE[c]}.`,
@@ -111,7 +111,7 @@ export default {
   // Der Spielplatz liegt hinter der Brücke. Heute gehen sie zurück zum Wegweiser.
   goBack: [
     [['p', 'Gehen wir jetzt weiter zum Spielplatz?'], ['a', 'Das Reparieren hat lange gedauert. Erst mal zurück zum Wegweiser.'], ['b?', 'Der Weg zum Spielplatz ist jetzt wieder frei.']],
-    [['a', 'Jetzt kommen alle wieder zum Spielplatz.'], ['p', 'Und wohin gehen wir?'], ['a', 'Zurück zum Wegweiser. Dann sehen wir weiter.']],
+    [['a', 'Jetzt können alle wieder zum Spielplatz.'], ['p', 'Und wohin gehen wir?'], ['a', 'Zurück zum Wegweiser. Dann sehen wir weiter.']],
   ],
 
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
