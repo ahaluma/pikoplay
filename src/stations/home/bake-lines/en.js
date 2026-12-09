@@ -11,11 +11,11 @@ export default {
   // The words the shared questions fill in (src/play/visit.js, fill); each scene names its own things.
   words: { things: 'eggs', figure: 'us', place: 'in the carton', singular: { eggs: '1 egg' } },
   things: { eggs: 'eggs', steps: 'things', carry: 'things' },
-  right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
+  right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 
   // ---------- Arriving (Eulentour b.an.*, b.angefangen, b.nurEier, z.haende)
   arrive: [
-    [['a', 'Today we are baking a cake.'], ['p', 'Will you help me?'], ['a', 'Yes, gladly.'], ['b?', 'Me too. I love baking.']],
+    [['a', 'Today we are baking a cake.'], ['p', 'Will you help me?'], ['a', "Yes, I'd love to."], ['b?', 'Me too. I love baking.']],
     [['a', 'Mmm, a cake. I love baking.'], ['p', 'Can you help me?'], ['a', 'Yes. What do we need for it?'], ['b?', 'It says in the recipe.']],
   ],
   started: ['Oh, you have started already. Flour, sugar, butter and salt are in the bowl.', 'Look, the bowl is ready. Flour, sugar, butter and salt are in it.'],
@@ -23,7 +23,7 @@ export default {
   hands: ['Our hands are washed. We can start.', 'Hands are clean. Off we go.'],
 
   // ---------- What comes first (Eulentour vs.h3.*)
-  stepByStep: ['Baking goes step by step.', 'When we bake, everything comes in order.'],
+  stepByStep: ['Baking goes step by step.', 'When we bake, we do one thing after another.'],
   firstSay: ['First the eggs.', 'First we stir.', 'First we bake.'],
   nextSay: ['Next the eggs.', 'Next we stir.', 'Next we bake.'],
   rightOrder: 'First we stir the dough, then we bake the cake.',
@@ -39,7 +39,7 @@ export default {
     [['p', 'Shall I get the eggs?'], ['a', 'Yes, please.']],
     [['p', 'Can I get the eggs?'], ['a', 'Yes. It is your turn.']],
   ],
-  justRight: ['Just as many as on the recipe.', 'That is exactly right for the recipe.'],
+  justRight: ['Just as many as the recipe says.', 'That is exactly right for the recipe.'],
   recipeSays: (n) => `The recipe says ${eggs(n)}.`,
   tooMany: 'That is too many. I will put some back.',
   tooFew: 'Some are still missing. I will get them.',
@@ -49,11 +49,11 @@ export default {
   notFull: ['The carton is not full any more.', 'Look, the carton has gaps now.'],
   inCarton: 'in the carton',
   stillIn: (n) => (n === 0 ? 'There are no eggs in the carton any more.' : n === 1 ? 'There is still one egg in the carton.' : `There are still ${NUMBER[n]} eggs in the carton.`),
-  rowAnd: (row, rest) => (rest === 0 ? `One full row. That is ${NUMBER[row]}.` : `One full row and ${NUMBER[rest]}. That is ${NUMBER[row + rest]}.`),
+  rowAnd: (row, rest) => (rest === 0 ? `One full row. That is ${NUMBER[row]}.` : `One full row and ${NUMBER[rest]} more. That makes ${NUMBER[row + rest]}.`),
 
   // ---------- Not enough (Eulentour b.braucht, b.reichen, b.reichenNein, b.fehlenSind, b.fehlt1)
-  nearlyEmpty: ['Oh, the carton is nearly empty.', 'Hmm, there are only a few eggs in the carton.'],
-  enoughSay: (yes) => (yes ? 'Yes, they are enough.' : 'No, they are not enough.'),
+  nearlyEmpty: ['Oh, the carton is nearly empty.', 'Look, there are only a few eggs left in the carton.'],
+  enoughSay: (yes) => (yes ? 'Yes, there are enough.' : "No, there aren't enough."),
   needHave: (n, m) => `The recipe needs ${NUMBER[n]}. We have ${NUMBER[m]}.`,
   notEnough: 'There are not enough eggs yet.',
   missingSay: (n) => (n === 1 ? 'One is missing.' : `${cap(NUMBER[n])} are missing.`),
@@ -74,7 +74,7 @@ export default {
 
   // ---------- Two cartons (Eulentour ze.nehme, ze.und, ze.sind)
   iTook: (a, b) => `${cap(NUMBER[a])} came from this carton and ${NUMBER[b]} from the new one.`,
-  sameAsMine: (a, b) => `That is just how it was. ${cap(NUMBER[a])} and ${NUMBER[b]}.`,
+  sameAsMine: (a, b) => `That's just how I did it. ${cap(NUMBER[a])} and ${NUMBER[b]}.`,
   makeSum: (a, b, n) => `${cap(NUMBER[a])} and ${NUMBER[b]} make ${NUMBER[n]} too.`,
 
   // ---------- Cracking and stirring (Eulentour b.wer, b.ich, b.liegen, b.liegt1, b.alleDrin, b.ruehren*)
@@ -103,7 +103,7 @@ export default {
   smells: ['It already smells good.', 'Mmm, smell that!'],
   ready: ['The timer is ringing. The cake is ready.', 'Ring, ring! The cake is done.'],
   hot: ['It is still hot. Let us wait a moment.', 'Careful, it is hot. We wait a little.'],
-  pieceEach: ['A piece for everyone. It has turned out well.', 'A piece for each of us. Mmm, it tastes good.'],
+  pieceEach: ['A piece for everyone. It turned out really well.', 'A piece for each of us. Mmm, it tastes good.'],
 
   // ---------- Going on (Eulentour z.raus, z.rausJa)
   moveOn: [

@@ -9,12 +9,12 @@ const eier = (n) => (n === 1 ? 'ein Ei' : `${ZAHL[n]} Eier`);
 export default {
   words: { things: 'Eier', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'im Karton', singular: { Eier: 'ein Ei' } },
   things: { eggs: 'Eier', steps: 'Sachen', carry: 'Sachen' },
-  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Hm, ich glaube nicht.'),
+  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 
   // ---------- Ankommen (Eulentour b.an.*, b.angefangen, b.nurEier, z.haende)
   arrive: [
     [['a', 'Heute backen wir einen Kuchen.'], ['p', '{Hilfst du|Helft ihr} mir?'], ['a', 'Ja, gern.'], ['b?', 'Ich auch. Ich backe gern.']],
-    [['a', 'Hm, ein Kuchen. Ich backe gern.'], ['p', '{Hilfst du|Helft ihr} mir?'], ['a', 'Ja. Was brauchen wir dafür?'], ['b?', 'Das steht im Rezept.']],
+    [['a', 'Oh, ein Kuchen! Ich backe gern.'], ['p', '{Hilfst du|Helft ihr} mir?'], ['a', 'Ja. Was brauchen wir dafür?'], ['b?', 'Das steht im Rezept.']],
   ],
   started: ['Oh, du hast ja schon angefangen. Mehl, Zucker, Butter und Salz sind schon in der Schüssel.', 'Schau, die Schüssel ist schon fertig. Mehl, Zucker, Butter und Salz sind drin.'],
   onlyEggs: ['Jetzt fehlen nur noch die Eier.', 'Nur die Eier fehlen noch.'],
@@ -30,7 +30,7 @@ export default {
   order: ['Zuerst holen wir die Eier.', 'Dann rühren wir den Teig in der Schüssel.', 'Zum Schluss backt der Kuchen im Ofen.'],
 
   // ---------- Das Rezept (Eulentour b.rezept, b.brauchen, b.ichHole, b.zuWenig, b.zuViel)
-  recipeShows: ['Das Rezept zeigt, wie viele Eier wir brauchen.', 'Schau aufs Rezept. Da sind die Eier drauf.'],
+  recipeShows: ['Das Rezept zeigt, wie viele Eier wir brauchen.', 'Schau aufs Rezept. Da sind die Eier aufgemalt.'],
   needSay: (n) => `Wir brauchen ${eier(n)}.`,
   getEggs: ['Ich hole sie.', 'Ich hole die Eier.'],
   getEggsMine: [
@@ -50,7 +50,7 @@ export default {
   rowAnd: (reihe, rest) => (rest === 0 ? `Eine volle Reihe. Das sind ${ZAHL[reihe]}.` : `Eine volle Reihe und ${rest === 1 ? 'eins' : ZAHL[rest]}. Das sind ${ZAHL[reihe + rest]}.`),
 
   // ---------- Es reicht nicht (Eulentour b.braucht, b.reichen, b.reichenNein, b.fehlenSind, b.fehlt1)
-  nearlyEmpty: ['Oh, der Karton ist fast leer.', 'Hm, im Karton sind nur noch wenige Eier.'],
+  nearlyEmpty: ['Oh, der Karton ist fast leer.', 'Schau, im Karton sind nur noch wenige Eier.'],
   enoughSay: (ja) => (ja ? 'Ja, die reichen.' : 'Nein, die reichen nicht.'),
   needHave: (n, m) => `Das Rezept braucht ${ZAHL[n]}. Wir haben ${m === 1 ? 'eins' : ZAHL[m]}.`,
   notEnough: 'Die Eier reichen noch nicht.',
@@ -91,17 +91,17 @@ export default {
   inOven: ['Der Kuchen muss jetzt backen. Das dauert eine Weile.', 'Ab in den Ofen. Jetzt warten wir.'],
 
   // ---------- Aufräumen (Eulentour b.ofen2, b.schwerTragen, b.kartonSchwer, b.ichTrage)
-  tidyUp: ['Wir räumen solange auf.', 'Während er backt, räumen wir den Tisch ab.'],
+  tidyUp: ['Solange räumen wir auf.', 'Während er backt, räumen wir den Tisch ab.'],
   cartonHeavier: 'Der Eierkarton.',
   recipeHeavier: 'Das Rezept.',
   eggsInIt: 'Der Eierkarton ist schwerer. Da sind Eier drin.',
   bothHands: 'Ich trage den Karton mit beiden Händen.',
 
   // ---------- Der Kuchen (Eulentour b.ofen3, b.ofen4, b.heissWarten, b.fuerJeden, b.gutGeworden)
-  smells: ['Es riecht schon gut.', 'Hm, riecht das gut!'],
+  smells: ['Es riecht schon gut.', 'Das riecht aber gut!'],
   ready: ['Die Uhr klingelt. Der Kuchen ist fertig.', 'Kling, kling! Der Kuchen ist fertig.'],
   hot: ['Er ist noch heiß. Wir warten kurz.', 'Vorsicht, heiß! Wir warten ein bisschen.'],
-  pieceEach: ['Für jeden ein Stück. Der ist gut geworden.', 'Jeder bekommt ein Stück. Hm, der schmeckt.'],
+  pieceEach: ['Für jeden ein Stück. Der ist gut geworden.', 'Jeder bekommt ein Stück. Der schmeckt lecker.'],
 
   // ---------- Weitergehen (Eulentour z.raus, z.rausJa)
   moveOn: [
