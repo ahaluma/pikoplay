@@ -63,7 +63,7 @@ test('the device voice: English, regional first, local first', () => {
 test('the speaker speaks in the character\'s voice, and waits without sound', async () => {
   const spoken = [];
   class Utterance { constructor(text) { this.text = text; } }
-  const synth = { getVoices: () => [{ name: 'GB', lang: 'en-GB', localService: true }], cancel() {}, speak(u) { spoken.push(u); setTimeout(() => u.onend(), 1); } };
+  const synth = { getVoices: () => [{ name: 'GB', lang: 'en-GB', localService: true }], cancel() {}, speak(u) { spoken.push(u); setTimeout(() => { u.onstart?.(); u.onend(); }, 1); } };
   const s = new Speaker({ synth, Utterance });
   await s.speak('bear', 'Look, “the ducks” …');
   assert.equal(spoken[0].text, 'Look, the ducks');
@@ -172,4 +172,30 @@ test('switches and seeded chance', () => {
   assert.equal(s.guest, 'none');
   const a = seeded(7), b = seeded(7);
   assert.deepEqual([a(), a(), a()], [b(), b(), b()]);
+});
+
+test('the speaker waits for the real end of a sentence, not for an end the engine reports at once', async () => {
+  class Utterance { constructor(text) { this.text = text; } }
+  // An engine that reports the end at once, before the sentence started, and only then speaks it.
+  let cancels = 0;
+  const synth = {
+    speaking: false, pending: false, getVoices: () => [{ name: 'GB', lang: 'en-GB', localService: true }],
+    cancel() { cancels += 1; },
+    speak(u) {
+      setTimeout(() => u.onend(), 1);
+      setTimeout(() => { this.speaking = true; u.onstart(); }, 20);
+      setTimeout(() => { this.speaking = false; u.onend(); }, 120);
+    },
+  };
+  const s = new Speaker({ synth, Utterance });
+  const t0 = Date.now();
+  await s.speak('piko', 'Hi.');
+  assert.ok(Date.now() - t0 >= 110, `went on after ${Date.now() - t0} ms, before the voice had ended`);
+  assert.equal(cancels, 0, 'nothing was speaking, so nothing is cancelled before the sentence');
+  // A sentence still speaking is stopped for the next one; the sentence is kept while it speaks.
+  synth.speaking = true;
+  synth.speak = (u) => { assert.equal(s.current, u); setTimeout(() => { u.onstart(); u.onend(); }, 1); };
+  await s.speak('piko', 'Hello.');
+  assert.equal(cancels, 1);
+  assert.equal(s.current, null);
 });

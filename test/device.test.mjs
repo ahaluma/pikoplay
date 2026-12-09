@@ -17,7 +17,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebK
 test('voices that Android lists only later are taken as soon as they are there', async () => {
   let list = [];
   const spoken = [];
-  const synth = { getVoices: () => list, cancel() {}, speak(u) { spoken.push(u); setTimeout(() => u.onend(), 1); } };
+  const synth = { getVoices: () => list, cancel() {}, speak(u) { spoken.push(u); setTimeout(() => { u.onstart?.(); u.onend(); }, 1); } };
   const s = new Speaker({ synth, Utterance, language: 'de' });
   await s.speak('piko', 'Hallo.');
   assert.equal(spoken[0].voice, undefined, 'no voice yet: the default voice of the language speaks');
@@ -31,7 +31,7 @@ test('voices that Android lists only later are taken as soon as they are there',
 });
 
 test('captions show by themselves where the child would hear nothing', async () => {
-  const synth = (voices) => ({ getVoices: () => voices, cancel() {}, speak(u) { setTimeout(() => u.onend(), 1); } });
+  const synth = (voices) => ({ getVoices: () => voices, cancel() {}, speak(u) { setTimeout(() => { u.onstart?.(); u.onend(); }, 1); } });
   assert.equal(new Speaker({ synth: synth([GB, DE]), Utterance, language: 'de' }).captions, false);
   assert.equal(new Speaker({ synth: synth([]), Utterance, language: 'de' }).captions, false, 'voices not loaded yet: it may still speak');
   assert.equal(new Speaker({ synth: synth([GB]), Utterance, language: 'de' }).captions, true, 'no German voice');
