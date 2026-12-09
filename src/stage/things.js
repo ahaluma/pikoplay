@@ -137,10 +137,10 @@ Object.assign(PICTURE, {
 
 // The bridge at the brook (Eulentour js/quer/bachdinge.js): the slats of the railing, the bridge box with the
 // plan in its lid, and the cloths the slats are sorted onto. A slat is 44 wide and 96 high, origin in its
-// middle; i is its colour: 0 red, 1 blue, 2 yellow, 3 green.
+// middle; i is its colour: 0 red, 1 blue, 2 yellow, 3 purple (no green: it would melt into the meadow).
 export const SLAT = { w: 44, h: 96 };
-export const SLAT_COLOURS = ['#d9534f', '#3d8bd3', '#f2c230', '#4caf50'];
-const SLAT_EDGES = ['#a93b38', '#2a68a6', '#c79a1e', '#35803a'];
+export const SLAT_COLOURS = ['#d9534f', '#3d8bd3', '#f2c230', '#9a63c9'];
+const SLAT_EDGES = ['#a93b38', '#2a68a6', '#c79a1e', '#6e3fa0'];
 const slat = (i, fill = null) => {
   const b = SLAT.w / 2, h = SLAT.h / 2, c = ((i % 4) + 4) % 4;
   return `<path d="M${-b} ${h} V${-h + b} A${b} ${b} 0 0 1 ${b} ${-h + b} V${h}Z" fill="${fill ?? SLAT_COLOURS[c]}" stroke="${fill ? '#8a7a66' : SLAT_EDGES[c]}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 ${h - 8} V-18" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round"/>`;

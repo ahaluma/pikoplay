@@ -137,7 +137,7 @@ test('in German everything said is German, with no placeholder left', async () =
   for (let seed = 1; seed <= 60; seed++) {
     const { stage } = await run(seed, { lang: 'de' });
     for (const l of stage.log.filter((x) => x.text)) {
-      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|Let us|slats?|red|blue|yellow|green)\b/, `seed ${seed}: "${l.text}"`);
+      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|Let us|slats?|red|blue|yellow|green|purple)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
 });
