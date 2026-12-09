@@ -8,13 +8,12 @@
 //     speed  1, or 0.03 in a fast run (?fast)      mute  captions instead of voices
 //   timeLeft is not used yet: a visit is short, and getting tired comes with the day (step 5).
 import stateModels from '../../../content/model/states/index.js';
-import { PICKABLE } from '../../../content/characters.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
 import { Stage } from '../../stage/stage.js';
 import { ScriptStage } from '../../stage/script-stage.js';
 import { Speaker } from '../../stage/speech.js';
-import { soundsUnlikeChild } from '../../stage/voices.js';
+import { pickGuest } from '../../frame/day.js';
 import { beat } from '../../stage/tools.js';
 import { pondBackdrop } from '../../stage/backdrops/pond.js';
 import { ditchBackdrop } from '../../stage/backdrops/ditch.js';
@@ -32,14 +31,12 @@ const SCENES = {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-// The guest: anybody but the player's character, by chance. When the child's sex is known, the guest also
-// sounds unlike the child's voice (soundsUnlikeChild), as long as somebody does.
+// The guest, when the setup has one: the guest of the day (plan.guest, src/frame/day.js), who comes along to
+// every place, or anybody but the player's character (pickGuest).
 export function chooseGuest(plan, player, random = Math.random, sex = null) {
   if (!plan.setup?.guests) return null;
-  const all = PICKABLE.filter((c) => c !== player);
-  const unlike = all.filter((c) => soundsUnlikeChild(c, sex));
-  const others = unlike.length ? unlike : all;
-  return others[Math.floor(random() * others.length)];
+  if (plan.guest && plan.guest !== player) return plan.guest;
+  return pickGuest(player, random, sex);
 }
 
 export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random }) {

@@ -15,7 +15,9 @@ import { Speaker } from '../stage/speech.js';
 import { nextButton } from '../stage/things.js';
 import { DRAWING } from '../stage/figures.js';
 import { pikoRoom, playerRoom, starrySky } from '../stage/backdrops/evening.js';
-import { STATION_IDS, loadStation, stationsNow } from '../stations/index.js';
+import { STATION_IDS, loadStation, stationsNow, DAY_START } from '../stations/index.js';
+import { SIGNS } from '../stage/backdrops/crossroads.js';
+import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf } from './day.js';
 import { load, update, runById, keepRun } from './storage.js';
 import { thoroughPlan, afterVisit, openCount } from '../core/thorough.js';
 import { childById, timeLeft, addPlayTime, today } from './children.js';
@@ -82,16 +84,28 @@ function goHome() {
   location.replace(location.pathname + location.search);
 }
 
-async function visit(id) {
+// Today's memory of a child: the stations visited today start empty on a new day, and so does the outing.
+function memoryOf(child) {
+  const day = today();
+  const memory = { ...child.memory, today: child.memory.day === day ? child.memory.today ?? [] : [], day };
+  const profile = child.state.profile;
+  return { ...memory, outing: outingFor(memory, day, { player: profile.character, sex: profile.sex ?? null }) };
+}
+
+// One visit. stations: the places behind the sign chosen at the signpost; without them the day begins at the
+// crossroads (stationsNow).
+async function visit(id, stations = null) {
   const data = load();
   const child = childById(data, id);
   if (!child) return home();
   setLanguage(childLanguage(child));
   if (timeLeft(child) <= 0) return tired(child);
-  const day = today();
-  const memory = { ...child.memory, today: child.memory.day === day ? child.memory.today ?? [] : [], day };
   const now = Date.now();
-  const p = plan(model, childOf(child.state), { stations: stationsNow(memory), memory, now });
+  const base = memoryOf(child);
+  // The guest of the day comes along to every place, or nobody does.
+  const memory = { ...base, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
+  const p = plan(model, childOf(child.state), { stations: stations ?? stationsNow(memory), memory, now });
+  if (p) p.guest = memory.outing.guest;
   const root = gameScreen();
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);
@@ -115,10 +129,44 @@ async function visit(id) {
   });
   const after = childById(saved, id);
   if (!after || timeLeft(after) <= 0) return tired(after ?? child);
-  between(id);
+  signpost(id, p.station);
 }
 
-// Between two visits: a big round arrow for the next one. Nothing to read.
+// Back at the signpost (docs/station-plans.md, "The day"): the child and a friend choose the next place in
+// turn, and the visit there follows. from: the station the group comes back from.
+async function signpost(id, from) {
+  const child = childById(load(), id);
+  if (!child) return home();
+  const memory = memoryOf(child);
+  const { outing } = memory;
+  const crossroads = await loadStation(DAY_START);
+  if (!crossroads?.signpost) return between(id);
+  const places = STATION_IDS.filter((s) => s !== DAY_START);
+  const signs = [...new Set(places.map(signOf))].filter((s) => SIGNS[s]);
+  const wish = outing.turn === 'friend' ? friendWish(model, childOf(child.state), { stations: places, memory }) : [];
+  const side = from === DAY_START ? null : SIGNS[signOf(from)]?.points ?? null;
+  const root = gameScreen();
+  running = { id, started: Date.now() };
+  let chosen = null;
+  try {
+    chosen = await crossroads.signpost({
+      root, child: { ...child, memory }, outing, from: side,
+      signs, wish, speed, mute,
+    });
+  } catch (e) {
+    console.error(e);
+  }
+  const played = Date.now() - running.started;
+  running = null;
+  update((d) => {
+    const next = addPlayTime(d, id, played);
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, memory: { ...memory, outing: chosen ? afterChoice(outing, chosen.who, { returned: Boolean(side) }) : outing } } : c)) };
+  });
+  if (!chosen) return between(id);
+  visit(id, placesOf(chosen.sign, places));
+}
+
+// Only when the signpost cannot be played: a big round arrow for the next visit. Nothing to read.
 function between(id) {
   app.className = 'frame game between';
   app.innerHTML = `<div class="again"><button class="round" aria-label="${t('game.playOn')}">${nextButton()}</button></div><button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;

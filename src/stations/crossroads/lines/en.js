@@ -57,12 +57,6 @@ export default {
   bye: ['Bye!', 'See you!'],
   byeVisitor: (name) => `Bye, ${name}!`,
   asBefore: (n) => `One came, and one went. Now we are ${word(n, 'en')} again, as many as before.`,
-  // Setting off.
-  setOff: [
-    [['a', 'Now we can go.'], ['p', 'Where are we going?'], ['b?', 'Come on, let us find out.']],
-    [['p', 'Shall we go now?'], ['a', 'Yes, let us go!']],
-    [['a', 'Everybody ready?'], ['p', 'Can we go now?'], ['a', 'Off we go!']],
-  ],
 
   weAre: (n) => `We are ${word(n, 'en')}.`,
   areLeft: (n) => `${W(n)} ${n === 1 ? 'is' : 'are'} left.`,

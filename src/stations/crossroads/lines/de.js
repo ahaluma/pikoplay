@@ -55,11 +55,6 @@ export default {
   bye: ['Tschüss!', 'Bis bald!'],
   byeVisitor: (name) => `Tschüss, ${name}!`,
   asBefore: (n) => `Einer ist gekommen, und einer ist gegangen. Jetzt sind wir wieder ${word(n, 'de')}, so viele wie vorher.`,
-  setOff: [
-    [['a', 'Jetzt kann es losgehen.'], ['p', 'Wohin gehen wir?'], ['b?', 'Komm, das finden wir heraus.']],
-    [['p', 'Gehen wir jetzt los?'], ['a', 'Ja, los geht es!']],
-    [['a', 'Sind alle bereit?'], ['p', 'Können wir jetzt los?'], ['a', 'Auf geht es!']],
-  ],
 
   // Eulentour zaehlen.sind: „{Z} sind wir.“
   weAre: (n) => `${W(n)} sind wir.`,

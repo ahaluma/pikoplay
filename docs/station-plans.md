@@ -842,3 +842,151 @@ them by length, the short board that does not reach, the longest board laid acro
 - Two boards compared at the stick are clearly different for the youngest (the shortest and the longest) and
   nearly the same later.
 - The flowers, the two boards and the row only come before a board lies across the ditch.
+
+## The day: the signpost choice, getting tired, the way home (approved 9 December 2026)
+
+From Eulentour's day (`js/tag.js`, `js/tageszustand.js`) and the signpost between activities
+(`js/stationen/kreuzung/wegweiser.js`, sentences in `js/stationen/kreuzung/saetze.js` and `saetze-alter.js`:
+zurueck.*, wahl.*, los.*, wunsch.*, muede.*, heim.*, pause.*). In PikoPlay today, a round arrow sits between two
+visits and the controller picks the next place by itself. When the play time is up, a separate screen shows the
+tired faces. "The day" turns both into scenes at the crossroads.
+
+**No maths here, as in Eulentour.** The signpost asks where to go, and that is all. Questions on the way between
+places are outside Version 1 (concept). So there are no skills, no levels and no scoring. The questions below are
+choices, and each has at least two wordings per age group.
+
+### 1. Back at the signpost, and who chooses
+
+**Story.** After every visit, everybody walks in from the side of the place they come from and stands in front of
+the signpost. The round arrow between visits goes away. After the first return of the day, somebody says "There is
+the signpost again." ("Da ist wieder der Wegweiser.", from Eulentour zurueck.1). After that, nobody says it again.
+
+**Taking turns.** The child chooses first, right after the morning at the crossroads. Then a friend chooses, then
+the child again, and so on, as in Eulentour (`amZug`). In Eulentour the owl always chose. Here the friend who
+chooses rotates between Piko and the guest of the day.
+
+**The child chooses.** The signs of all places that can be played light up with the yellow ring. A friend asks:
+
+| Moment | Example EN | Example DE | Source of the DE |
+| --- | --- | --- | --- |
+| The child's turn | Where shall we go? / Where do we go next? | Wohin gehen wir? / Wo wollen wir jetzt hin? | wahl.frage, second one new |
+| No tap for 20 seconds | Can you tap a sign? / Which sign do you want? | Tippst du auf ein Schild? / Welches Schild magst du? | wahl.nochmal, second one new |
+
+The child taps a sign. The player's character says the child's choice ("We are going to the pond." / "Wir gehen
+zum Teich.", los.*), and a friend agrees ("Oh yes." / "Au ja."). The home sign means "play at my place": the
+player's character says "Come, let's play at my place." ("Komm, wir spielen bei mir zu Hause.", los.beiMir; with
+the guest "Kommt, …", los.beiMirAlle), and Piko answers "All right. Let's play at your place." ("Gut. Wir spielen
+bei dir zu Hause.", los.beiDir).
+
+The controller then plans the visit only at that place. The playground sign leads to the brook or the playground,
+as today; the controller chooses which one.
+
+If nothing is tapped after the second ask, Piko rests ("I'll rest for a moment." / "Ich ruhe mich kurz aus.",
+pause.1) and yawns. Any tap wakes her, and she asks again. The day stays open, as in Eulentour.
+
+**A friend chooses.** The controller picks the place where most of the child's goals can come up, and never one
+that was visited today while another place is still open. The friend who chooses points at the sign and says why,
+using the station's `wish` line, with a German version written directly from Eulentour's wunsch.*:
+
+| Place | Example EN | Example DE |
+| --- | --- | --- |
+| Pond | I would like to go to the pond. The ducks are waiting. | Ich möchte zum Teich. Die Enten warten bestimmt. |
+| Picnic | I am hungry. Let us have a picnic. | Ich möchte zur Wiese. Dort ist viel Platz. |
+| Playground | I want to go to the playground. | Ich möchte zum Spielplatz. Ich möchte rutschen. |
+| Home | Let us go to your place. We could bake a cake. | Ich möchte bei dir zu Hause spielen. |
+
+Then: "Next time it's your turn." ("Nächstes Mal bist du dran.", wunsch.naechstes).
+
+When two places are equally good for the child, the friend lets the child decide between them: both signs light
+up, and the friend asks "Which would you like more?" ("Was möchtest du lieber?", wunsch.zwei). The second
+wording is new: "Pond or meadow, which would you like?" ("Teich oder Wiese, wohin lieber?"). The child taps one,
+and it goes on as if the child had chosen.
+
+**Off they go.** Everybody walks out of the picture on the side of the sign (home and pond to the left, meadow and
+playground to the right). The screen fades, and the place begins.
+
+**The guest of the day.** Today a new guest may come with every visit. In Eulentour one guest comes along for the
+whole day, and on one day in four nobody does. PikoPlay takes that over: the guest is chosen in the morning, waits
+at the bench at the crossroads, and comes along to every place, so the guest knob is 1 all day (or 0 on a day
+without a guest).
+
+### 2. Getting tired
+
+**When.** When the play time is over, a visit that is running plays to its end; nobody gets tired in the middle of
+a question. Back at the signpost, the group gets tired instead of choosing. As in Eulentour, this happens only
+after at least two places today, so a child with five minutes still gets two places.
+
+**Story.** Piko yawns, and everybody looks at her.
+
+| Who | Example EN | Example DE (Eulentour) |
+| --- | --- | --- |
+| Piko | I'm getting sleepy. I need to sleep. / I'm a night bird. In the daytime I sleep. | Ich bin langsam müde und muss schlafen. / Ich bin ein Nachttier. Am Tag schlafe ich. (muede.1) |
+| The guest, or Piko when alone | Then let's go home. | Dann gehen wir nach Hause. (muede.2) |
+| Piko | We'll meet again tomorrow. | Morgen treffen wir uns wieder. (muede.3) |
+
+Then the goodbye (section 4).
+
+### 3. The way home
+
+**Playing at home can end the day.** Going home is a choice at the signpost: the home sign. At the end of a visit
+at home, still in the house, Piko asks whether we go out again, as in Eulentour (H1 and H2 end with it). The child
+answers with thumbs up or down, and the player's character says it ("Yes." / "No.").
+
+| Moment | Example EN | Example DE (Eulentour, second one new) |
+| --- | --- | --- |
+| End of a visit at home | Shall we go out again? / Do we go outside once more? | Gehen wir noch einmal raus? (z.raus) / Wollen wir noch mal nach draußen? |
+| Yes | Then let's go back to the crossroads. | Dann gehen wir wieder zur Kreuzung. (z.rausJa) |
+| No | Then we'll stay at home. | Dann bleiben wir zu Hause. (z.bleiben) |
+
+After "no", the guest says "Then I'll go home now." ("Dann gehe ich jetzt nach Hause.", z.heim), Piko says "Get home
+safely." ("Komm gut nach Hause.", z.bisMorgenGast), and the guest leaves. Piko says "I'll have a good sleep now. See
+you tomorrow." ("Ich schlafe mich jetzt aus. Bis morgen.", z.bisMorgen) and goes. The evening pictures follow. After
+"yes", everybody walks back to the signpost, and the day goes on.
+
+The house in the corner stays as it is, for leaving at any time.
+
+### 4. The goodbye, and the evening
+
+The guest says "I'm going home now too." ("Ich gehe jetzt auch nach Hause.", heim.gast) and "Bye." Piko says
+"See you tomorrow, {guest}." ("Bis morgen, {ruf}.", heim.gastEule). The player's character waves, and the guest
+walks off to the right. Then Piko waves to the player's character and says "See you tomorrow." ("Bis morgen.",
+heim.2). Piko and the player's character walk off along the path. After that, the three quiet evening pictures
+play as they do today (Piko's room, the child's room, the starry sky). They replace the tired-faces screen.
+
+### Removed compared with Eulentour
+
+- The treehouse invitation at the end of the day ("Warte. Ich habe noch ein Geheimnis.", bh.*): it comes with the
+  treehouse (step 7).
+- The owl flying to the signpost and always choosing: Piko walks and points, and the friend who chooses rotates.
+- The player's character saying "Dann gehen wir nach Hause." and "Tschüss": the player's character only waves,
+  and the guest or Piko says these lines.
+- The name only on the second ask, and the guest taking some of the owl's lines (redeanteil): the cast's normal
+  rotation does this.
+- Grey signs: every place is built now. The grey sign stays in the code for later places.
+- The morning without K1: the day always begins with "Who comes along?" at the crossroads.
+
+### New compared with Eulentour
+
+- The guest can choose the place too, not only Piko.
+- A second wording for each choice question (wahl, nochmal, wunsch.zwei).
+- A second wording for "Shall we go out again?".
+- Getting tired is a scene at the signpost instead of a screen of its own.
+
+### Building
+
+Three pull requests, in this order:
+
+1. The signpost choice: walking back, taking turns, the child's and the friend's choice, the guest of the day, the
+   rest after a long silence.
+2. Getting tired at the signpost, with the goodbye and the evening.
+3. The way home: "Shall we go out again?" at the end of a home visit.
+
+**Built in the first step** (9 December 2026): the signpost choice. The frame plays the signpost after every
+visit instead of the round arrow (`signpost()` in `src/frame/game.js`, the scene in
+`src/stations/crossroads/signpost.js`, the lines in `signpost-lines/`). Today's outing is in the memory entry
+`outing` (`src/frame/day.js`): the guest of the day, whose turn it is, which friend chooses, and whether the group
+has come back once. The guest of the day sets every place's guests knob for the day, and `chooseGuest` takes the
+guest from `plan.guest`. The morning at the crossroads no longer ends with everybody walking off: they stay in
+front of the signpost, and the first choice follows there. The rest after a long silence comes after every second
+ask without a tap.
+

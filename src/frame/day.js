@@ -1,0 +1,69 @@
+// The day between the places (docs/station-plans.md, "The day"): who chooses the next place at the signpost,
+// the guest of the day, and which place a friend wishes for. Pure: no DOM, no storage.
+//
+// memory.outing = { day, guest, turn, chooser, back }
+//   guest     the guest of the day (a character), or null on a day without one
+//   turn      'child' or 'friend': who chooses the next place at the signpost
+//   chooser   'piko' or 'guest': which friend chooses when it is a friend's turn
+//   back      the group has come back to the signpost once today (said only the first time)
+import { PICKABLE } from '../../content/characters.js';
+import { soundsUnlikeChild } from '../stage/voices.js';
+import { goals, rankActivities, activityValue } from '../core/controller.js';
+
+// On one day in four nobody comes along (Eulentour OHNE_GAST).
+export const NO_GUEST = 0.25;
+// The sign each station is reached by: the brook lies on the way to the playground.
+export const SIGN_OF = { brook: 'playground' };
+export const signOf = (station) => SIGN_OF[station] ?? station;
+// The stations behind a sign, among those that are built.
+export const placesOf = (sign, built) => built.filter((id) => signOf(id) === sign);
+
+// A guest: anybody but the player's character, by chance. When the child's sex is known, the guest also
+// sounds unlike the child's voice (soundsUnlikeChild), as long as somebody does.
+export function pickGuest(player, random = Math.random, sex = null) {
+  const all = PICKABLE.filter((c) => c !== player);
+  const unlike = all.filter((c) => soundsUnlikeChild(c, sex));
+  const others = unlike.length ? unlike : all;
+  return others[Math.floor(random() * others.length)];
+}
+
+// Today's outing: the one in memory when it is from today, otherwise a new one. The child chooses first.
+export function outingFor(memory = {}, day, { player = null, sex = null, random = Math.random } = {}) {
+  if (memory.outing?.day === day) return memory.outing;
+  const guest = random() < NO_GUEST ? null : pickGuest(player, random, sex);
+  return { day, guest, turn: 'child', chooser: 'piko', back: false };
+}
+
+// The guest of the day comes along to every place, or nobody does: the guests knob of every place station is
+// set for today (a knob with memory keeps its value, src/core/controller.js chooseSetup).
+export function guestKnobs(m, knobs = {}, guest, now) {
+  const out = { ...knobs };
+  for (const s of m.stations) {
+    if (s.setup.knobs.some((k) => k.id === 'guests')) out[`${s.id}.guests`] = { value: guest ? 1 : 0, time: now };
+  }
+  return out;
+}
+
+// After a choice at the signpost: the turn goes to the other side; after a friend's choice, the other friend
+// chooses next time (the guest only when there is one). returned: the group came back from a place this time
+// (not right after the morning), so "There is the signpost again." has been said.
+export function afterChoice(outing, who, { returned = true } = {}) {
+  const next = { ...outing, back: outing.back || returned, turn: who === 'child' ? 'friend' : 'child' };
+  if (who === 'friend') next.chooser = outing.chooser === 'piko' && outing.guest ? 'guest' : 'piko';
+  return next;
+}
+
+// The friend's wish: the signs of the places where most of the child's goals can come up, best first, never a
+// place visited today while another one is open (rankActivities). One sign, or two when the best two are
+// equally good and chance says so: then the friend lets the child decide between them.
+export function friendWish(m, child, { stations, memory = {}, random = Math.random } = {}) {
+  const g = goals(m, child);
+  const seen = new Map();
+  for (const a of rankActivities(m, g, { stations, memory, random })) {
+    const sign = signOf(a.station);
+    if (!seen.has(sign)) seen.set(sign, activityValue(m, a, g));
+  }
+  const [first, second] = [...seen.entries()];
+  if (!first) return [];
+  return second && second[1] === first[1] && random() < 0.5 ? [first[0], second[0]] : [first[0]];
+}
