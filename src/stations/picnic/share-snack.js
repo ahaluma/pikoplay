@@ -10,6 +10,7 @@ import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards }
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { STAND, OFF, BLANKET, TRAY, BOX, BIN, PLATE, NAPKIN, SNACKS, PICTURES, SIZE, trayPlace, platePlace, spreadPlace } from './scene.js';
+import { packUp, takeOut, putIn } from './packs.js';
 
 const L = () => linesFor(LINES);
 const MOVE = 320;
@@ -406,21 +407,23 @@ export default {
     }
     for (const id of ['blanket', 'tray', 'box', ...sharing(ctx).flatMap((r) => [plateId(r), `napkin:${r}`])]) stage.show(id, false);
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
+    // Everybody brings a backpack (src/stations/picnic/packs.js); who carries the blanket and the tray is chance.
+    const packs = packUp(ctx, ['blanket', 'tray']);
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-    // Finding a spot, spreading the blanket, unpacking (Eulentour ankommen.*, decke.*, auspacken.*).
+    // Finding a spot, spreading the blanket, unpacking (Eulentour ankommen.*, decke.*, auspacken.*). Whoever
+    // carried the blanket takes it out and talks about it; everybody unpacks their own plate and napkin.
     await talk(ctx, 'arrive');
-    await talk(ctx, 'blanket');
-    stage.show('blanket', true);
+    await Promise.all([talk(ctx, 'blanket', packs.blanket), takeOut(ctx, 'blanket', packs.blanket, BLANKET)]);
     await talk(ctx, 'unpack');
-    for (const r of sharing(ctx)) { stage.show(plateId(r), true); stage.show(`napkin:${r}`, true); }
-    stage.show('tray', true);
+    await Promise.all(sharing(ctx).map(async (r) => { await takeOut(ctx, plateId(r), r, PLATE[r]); await takeOut(ctx, `napkin:${r}`, r, NAPKIN[r]); }));
+    await takeOut(ctx, 'tray', packs.tray, TRAY);
     await talk(ctx, 'juice');
     // Who brought the snack today: it rotates through everybody, the player's character too. It only asks, so
     // when it brought the snack, a friend says so (Eulentour tablett.*).
     const bringer = ctx.brings(`snack:${kind}`);
     ctx.pic.bringer = bringer;
     ctx.pic.speaker = bringer === 'player' ? ctx.friend() : bringer;
-    stage.show('box', true);
+    await takeOut(ctx, 'box', bringer, BOX);
     await talk(ctx, bringer === 'player' ? 'broughtMine' : 'brought', ctx.pic.speaker);
   },
   async end(ctx) {
@@ -441,9 +444,11 @@ export default {
     await stage.answer({ kind: 'feed', wait: 15000, things: () => (thrown.has('player') ? [] : ['napkin:player']), targets: () => ['bin'], onFeed: () => toBin('player'), until: () => thrown.has('player') });
     for (const r of sharing(ctx)) if (!thrown.has(r)) await toBin(r);
     // Tidying up and going on (Eulentour aufraeumen.*, deckeEin.*, weiter.*).
+    // Everything goes back into the backpack it came out of.
     await talk(ctx, 'tidy');
-    for (const id of ['tray', 'box', ...sharing(ctx).map(plateId)]) stage.show(id, false);
-    stage.show('blanket', false);
+    stage.change('box', PICTURES.box());
+    await Promise.all([putIn(ctx, 'tray', ctx.packs.tray), putIn(ctx, 'box', p.bringer), ...sharing(ctx).map((r) => putIn(ctx, plateId(r), r))]);
+    await putIn(ctx, 'blanket', ctx.packs.blanket);
     await talk(ctx, 'moveOn');
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.right.x + i * 120, y: STAND.player.y })));
   },
