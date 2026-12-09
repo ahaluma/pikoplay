@@ -109,7 +109,7 @@ export default [
     ],
   },
   {
-    // The meadow by the crossroads (docs/station-plans.md, the meadow): sheep, cows or magpies, one kind per
+    // The meadow by the crossroads (docs/station-plans.md, the meadow): sheep, cows or blackbirds, one kind per
     // visit. Animals come and go in two steps: first always one (N9 one more, one fewer), later several (N16
     // add to, N17 take away); the skills' requirements keep that order. Hiding behind the shed and "what
     // changed" only from about 5½.
@@ -120,11 +120,11 @@ export default [
     twins: [],
     guests: [1, 1],
     ranges: [3, 5, 10],
-    occasions: ['Sheep, cows or magpies are on the meadow by the signpost today.', 'The friends watch the animals at the fence before they set off.'],
+    occasions: ['Sheep, cows or blackbirds are on the meadow by the signpost today.', 'The friends watch the animals at the fence before they set off.'],
     orders: [
       // We count the animals first. Then they come and go, one or several at a time; which question the child
       // gets (one more before several more) is the controller's choice. The orders let the numbers stay small
-      // (two become three and then one, one becomes three), and each of the rarer scenes (magpies flying past,
+      // (two become three and then one, one becomes three), and each of the rarer scenes (blackbirds flying past,
       // hiding, what changed) comes early in one of them.
       ['meadow.how-many', 'meadow.fly-past', 'meadow.one-comes', 'meadow.several-go', 'meadow.several-come', 'meadow.hide'],
       ['meadow.how-many', 'meadow.hide', 'meadow.one-goes', 'meadow.several-come', 'meadow.one-comes', 'meadow.several-go'],
@@ -134,12 +134,12 @@ export default [
       why: 'When animals come and go, your child sees that one more or one fewer changes the number, and later that several do.',
       tip: 'When you see birds or animals outside, ask: How many are there? And when one flies away, how many are left?',
     },
-    open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the magpies hop about.' }],
+    open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the blackbirds hop about.' }],
     end: 'the animals graze on, and the friends go back to the signpost',
     events: [
-      { id: 'meadow.how-many', what: 'Sheep, cows or magpies are on the meadow. How many are there? Count each once.',
+      { id: 'meadow.how-many', what: 'Sheep, cows or blackbirds are on the meadow. How many are there? Count each once.',
         questions: [...ranged('N6:recognize'), ...ranged('N4:do'), ...ranged('N6:check')], layout: 'spread', required: true },
-      { id: 'meadow.fly-past', what: 'A few magpies fly past and land in the tree. How many were there?',
+      { id: 'meadow.fly-past', what: 'A few blackbirds fly past and land in the tree. How many were there?',
         questions: ['N2:recognize'], layout: 'spread', arriving: true },
       { id: 'meadow.one-comes', what: 'One more animal comes onto the meadow. How many are there now, or will there be?',
         questions: [...ranged('N9-more:recognize'), ...ranged('N9-more:predict'), ...ranged('N9-more:check'), ...ranged('N9-more:do', [3, 5])],

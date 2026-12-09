@@ -5,7 +5,7 @@
 // at the meadow in front of them, towards the child: so they face what they talk about, and the meadow lies
 // close, big enough to count and to move animals on. On the meadow the animals graze; in front on the left a
 // small red shed with a door, on the right a tree with a bush beside it. Sheep and cows come out of the shed and
-// go back in; magpies come from the sky, sit in the tree or on the fence, and fly away.
+// go back in; blackbirds come from the sky, sit in the tree or on the fence, and fly away.
 import { Q, WIDTH, views, sky } from './grid.js';
 
 const GROUND = 3.35, HORIZON = 1.3;
@@ -28,7 +28,7 @@ const SPOTS = [
   [6.6, 6.5], [9.9, 6.5], [13.2, 6.5], [8.2, 5.9], [11.5, 5.9], [14.8, 5.9],
   [6.8, 5.3], [10.1, 5.3], [13.4, 5.3],
 ];
-// Places on the top rail of the fence for magpies (the first nearest the friends), and branches in the tree.
+// Places on the top rail of the fence for blackbirds (the first nearest the friends), and branches in the tree.
 const RAIL = [8.4, 9.8, 11.2, 13.0, 14.4, 15.8, 17.2, 18.6];
 const BRANCHES = [[-0.8, -0.3], [0.2, -0.8], [1.0, -0.1], [-0.4, 0.5], [0.7, 0.6], [0.1, 0.0]].map(([dx, dy]) => [TREE.x + dx, TREE.crown + dy]);
 
@@ -47,12 +47,12 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 // A place at the meadow as { x, y, rx, ry }, or null.
 //   'stand:piko'             where a friend stands on the path        'spot:0' to 'spot:8'   on the meadow
 //   'post:piko'              where a friend stands at the signpost
-//   'rail:0' to 'rail:7'     on the fence (magpies)                   'branch:0' to 'branch:5'   in the tree
+//   'rail:0' to 'rail:7'     on the fence (blackbirds)                   'branch:0' to 'branch:5'   in the tree
 //   'door'                   the shed's door                         'behind:shed', 'behind:tree'   hidden
 //                            (round the shed's far side, out of the picture on the left; in the crown of the tree)
 //   'tree'                   the crown of the tree                    'meadow'   the whole meadow
-//   'sky:left', 'sky:right'  where magpies come from and fly to       'left', 'right'   outside the picture
-//   'waiting'                the sky where magpies hover before they land
+//   'sky:left', 'sky:right'  where blackbirds come from and fly to       'left', 'right'   outside the picture
+//   'waiting'                the sky where blackbirds hover before they land
 export const PLACES = ['stand', 'post', 'spot', 'rail', 'branch', 'door', 'behind', 'tree', 'meadow', 'sky', 'waiting', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);

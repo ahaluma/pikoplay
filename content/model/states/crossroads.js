@@ -2,8 +2,8 @@
 import { sequence, withChange } from './sequence.js';
 import { rangeOf } from '../../../src/core/ranges.js';
 
-// The meadow: cows are big, so at most five stand on it; sheep and magpies up to eight.
-export const MOST_ANIMALS = { sheep: 8, cows: 5, magpies: 8 };
+// The meadow: cows are big, so at most five stand on it; sheep and blackbirds up to eight.
+export const MOST_ANIMALS = { sheep: 8, cows: 5, blackbirds: 8 };
 // How many come or go at once in the second step, by the range of the numbers: two at range 3, up to three at
 // range 5, up to four at range 10 (small numbers first). A change stays in the visit's range: the larger of
 // before and after belongs to it, so a visit planned for "up to 3" asks only questions up to 3.
@@ -56,7 +56,7 @@ export default [
       const most = MOST_ANIMALS[k] ?? 8, n = Math.min(animals, most - 1);
       return { kind: k, most, animals: n, range: rangeOf(n) };
     },
-    samples: [{ animals: 2, kind: 'magpies', guests: 1 }, { animals: 3, kind: 'sheep', guests: 1 }, { animals: 5, kind: 'cows', guests: 1 }, { animals: 7, kind: 'magpies', guests: 1 }],
+    samples: [{ animals: 2, kind: 'blackbirds', guests: 1 }, { animals: 3, kind: 'sheep', guests: 1 }, { animals: 5, kind: 'cows', guests: 1 }, { animals: 7, kind: 'blackbirds', guests: 1 }],
     numberOf: (w) => w.animals,
     situation: (w) => `${w.kind}, ${w.animals}`,
     when: {

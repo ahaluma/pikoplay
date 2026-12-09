@@ -1,8 +1,8 @@
-// The animals on the meadow (docs/station-plans.md, the meadow): sheep, cows and magpies as SVG text, origin in
+// The animals on the meadow (docs/station-plans.md, the meadow): sheep, cows and blackbirds as SVG text, origin in
 // the middle, seen from the side with the head on the left. This file does not touch the DOM.
 //
-//   animalPicture(kind, { flying, right })   kind: 'sheep' | 'cows' | 'magpies' (the meadow's kinds) or
-//                                            'sheep' | 'cow' | 'magpie'; flying: a magpie with open wings;
+//   animalPicture(kind, { flying, right })   kind: 'sheep' | 'cows' | 'blackbirds' (the meadow's kinds) or
+//                                            'sheep' | 'cow' | 'blackbird'; flying: a blackbird with open wings;
 //                                            right: the head points right (it walks or flies that way)
 //   ANIMAL_SIZE[kind]                        [half width, half height] for tapping and pointing
 
@@ -28,28 +28,30 @@ const cow = () => `${SHADOW(46)}
   <path d="M-40 -24 q-2 -8 4 -10 M-48 -24 q-4 -6 -10 -6" fill="none" stroke="#e8d9a8" stroke-width="3.5" stroke-linecap="round"/>
   <ellipse cx="-34" cy="-20" rx="6" ry="3" fill="#8a5a36" transform="rotate(20 -34 -20)"/>`;
 
-// A magpie: black head and back, a white belly and shoulder, a long tail with a blue-green shine.
-const magpie = (flying) => (flying
-  ? `<path d="M10 0 L34 -6 L36 2 Z" fill="#1d3b4a"/>
-    <path d="M-4 -4 Q-14 -30 -30 -34 Q-16 -14 -10 0Z" fill="#1d2228"/><path d="M-14 -24 Q-22 -30 -28 -32 Q-20 -22 -16 -16Z" fill="#fff"/>
-    <ellipse cx="0" cy="0" rx="16" ry="8" fill="#1d2228"/><ellipse cx="2" cy="3" rx="9" ry="5" fill="#fff"/>
-    <path d="M2 -4 Q12 -28 24 -30 Q16 -12 10 0Z" fill="#26323a"/>
-    <circle cx="-16" cy="-3" r="7" fill="#1d2228"/><path d="M-22 -3 L-30 -1 L-22 1Z" fill="#2b1a10"/><circle cx="-18" cy="-5" r="1.4" fill="#fff"/>`
+// A blackbird: all black with a soft sheen, a yellow-orange beak and a yellow ring round the eye, a medium tail.
+const blackbird = (flying) => (flying
+  ? `<path d="M10 0 L28 -5 L30 3 Z" fill="#15181c"/>
+    <path d="M-4 -4 Q-14 -30 -30 -34 Q-16 -14 -10 0Z" fill="#1d2228"/>
+    <ellipse cx="0" cy="0" rx="16" ry="8" fill="#1d2228"/><ellipse cx="2" cy="2" rx="9" ry="4" fill="#2a3038"/>
+    <path d="M2 -4 Q12 -28 24 -30 Q16 -12 10 0Z" fill="#262b32"/>
+    <circle cx="-16" cy="-3" r="7" fill="#1d2228"/><path d="M-22 -4 L-31 -1 L-22 1Z" fill="#f2a516"/>
+    <circle cx="-18" cy="-5" r="2.2" fill="#f2c230"/><circle cx="-18" cy="-5" r="1.1" fill="#000"/>`
   : `${SHADOW(16).replace('cy="24"', 'cy="16"')}
-    <path d="M10 2 L34 -8 L36 0 L14 8Z" fill="#1d3b4a"/>
-    <path d="M-4 10 V16 M2 10 V16" stroke="#2b1a10" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="0" cy="0" rx="15" ry="11" fill="#1d2228"/><ellipse cx="-2" cy="4" rx="9" ry="7" fill="#fff"/>
-    <path d="M2 -6 Q12 -6 14 2 Q8 6 2 2Z" fill="#fff"/><path d="M4 -2 Q12 -2 14 2" fill="none" stroke="#2f5a6e" stroke-width="2"/>
-    <circle cx="-12" cy="-10" r="7" fill="#1d2228"/><path d="M-18 -10 L-27 -8 L-18 -6Z" fill="#2b1a10"/><circle cx="-14" cy="-12" r="1.4" fill="#fff"/>`);
+    <path d="M10 0 L28 -8 L30 0 L14 6Z" fill="#15181c"/>
+    <path d="M-4 10 V16 M2 10 V16" stroke="#3a2a1a" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="15" ry="11" fill="#1d2228"/><ellipse cx="-2" cy="4" rx="9" ry="6" fill="#2a3038"/>
+    <path d="M2 -6 Q12 -6 14 2 Q8 6 2 2Z" fill="#262b32"/>
+    <circle cx="-12" cy="-10" r="7" fill="#1d2228"/><path d="M-18 -11 L-27 -8 L-18 -6Z" fill="#f2a516"/>
+    <circle cx="-14" cy="-12" r="2.2" fill="#f2c230"/><circle cx="-14" cy="-12" r="1.1" fill="#000"/>`);
 
-const KIND = { sheep: 'sheep', cows: 'cow', cow: 'cow', magpies: 'magpie', magpie: 'magpie' };
-const DRAW = { sheep, cow, magpie: () => magpie(false) };
+const KIND = { sheep: 'sheep', cows: 'cow', cow: 'cow', blackbirds: 'blackbird', blackbird: 'blackbird' };
+const DRAW = { sheep, cow, blackbird: () => blackbird(false) };
 
 export function animalPicture(kind, { flying = false, right = false } = {}) {
   const k = KIND[kind];
   if (!k) throw new Error(`Unknown animal ${kind}`);
-  const body = k === 'magpie' && flying ? magpie(true) : DRAW[k]();
+  const body = k === 'blackbird' && flying ? blackbird(true) : DRAW[k]();
   return right ? `<g transform="scale(-1 1)">${body}</g>` : body;
 }
 
-export const ANIMAL_SIZE = { sheep: [38, 28], cows: [52, 34], magpies: [22, 18], cow: [52, 34], magpie: [22, 18] };
+export const ANIMAL_SIZE = { sheep: [38, 28], cows: [52, 34], blackbirds: [22, 18], cow: [52, 34], blackbird: [22, 18] };

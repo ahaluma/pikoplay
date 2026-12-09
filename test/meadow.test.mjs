@@ -25,7 +25,7 @@ const sm = stateModels.find((s) => s.activity === 'meadow');
 const activity = model.activity.meadow;
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
-const KINDS = ['sheep', 'cows', 'magpies'];
+const KINDS = ['sheep', 'cows', 'blackbirds'];
 const ANIMALS = [2, 3, 4, 5, 6, 7, 8];
 
 async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, animals = ANIMALS[seed % ANIMALS.length], kind = KINDS[seed % 3], only = null, player = PLAYERS[seed % 4] } = {}) {
@@ -93,7 +93,7 @@ test('the meadow has the path, the fence, the shed and the tree, with room for e
   assert.ok(b.paint(b.layout).world.length > 2000);
   for (const k of KINDS) assert.ok(9 >= MOST_ANIMALS[k], k);
   assert.notEqual(animalPicture('sheep'), animalPicture('cows'));
-  assert.notEqual(animalPicture('magpies'), animalPicture('magpies', { flying: true }));
+  assert.notEqual(animalPicture('blackbirds'), animalPicture('blackbirds', { flying: true }));
   assert.match(animalPicture('cows', { right: true }), /scale\(-1 1\)/);
 });
 
@@ -184,16 +184,16 @@ test('in German everything said is German, with no placeholder left and no numbe
   for (let seed = 1; seed <= 120; seed++) {
     const { stage } = await run(seed, { lang: 'de', answer: seed % 2 ? WRONG : undefined });
     for (const l of stage.log.filter((x) => x.text)) {
-      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|are|sheep|cows?|magpies?|one|two|three)\b/, `seed ${seed}: "${l.text}"`);
+      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|are|sheep|cows?|blackbirds?|one|two|three)\b/, `seed ${seed}: "${l.text}"`);
       // "1 Schafe", "es waren 1", "sind es 1": the singular is always spelled out.
-      assert.doesNotMatch(l.text, /(?<!\d)1 (Schafe|Kühe|Elstern)|waren 1\b|sind es 1\b/, `seed ${seed}: "${l.text}"`);
+      assert.doesNotMatch(l.text, /(?<!\d)1 (Schafe|Kühe|Amseln)|waren 1\b|sind es 1\b/, `seed ${seed}: "${l.text}"`);
     }
   }
 });
 
-test('in English nothing says "there are 1" or "1 more magpies"', async () => {
+test('in English nothing says "there are 1" or "1 more blackbirds"', async () => {
   for (let seed = 1; seed <= 120; seed++) {
     const { stage } = await run(seed, { answer: seed % 2 ? WRONG : undefined });
-    for (const t of said(stage)) assert.doesNotMatch(t, /\{|\}|undefined|NaN|there are 1\b|\b1 (more )?(cows|magpies)\b|\b1 are\b/, `seed ${seed}: "${t}"`);
+    for (const t of said(stage)) assert.doesNotMatch(t, /\{|\}|undefined|NaN|there are 1\b|\b1 (more )?(cows|blackbirds)\b|\b1 are\b/, `seed ${seed}: "${t}"`);
   }
 });
