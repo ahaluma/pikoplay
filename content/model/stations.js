@@ -3,7 +3,6 @@
 //
 //   id, name, kind    crossroads | place | way | secret
 //   wish              what a character says at the signpost when they want to go there
-//   limit.questions   at most this many scored questions to the child per visit (controlled growth)
 //   setup.knobs       what can be set, see below
 //   setup.activities  activities possible here
 //
@@ -21,7 +20,6 @@ export default [
     // see who comes along, and somebody passing by asks the way; or they watch the animals on the meadow.
     id: 'crossroads', name: 'Crossroads', kind: 'crossroads',
     wish: ['Let us meet at the signpost.', 'Good morning! I will wait at the signpost.'],
-    limit: { questions: 2 },
     setup: {
       id: 'crossroads', name: 'Bench and signpost',
       knobs: [
@@ -38,7 +36,6 @@ export default [
   {
     id: 'pond', name: 'Pond', kind: 'place',
     wish: ['I would like to go to the pond. The ducks are waiting.', 'Let us go to the pond. I brought bread.'],
-    limit: { questions: 3 },
     setup: {
       id: 'pond', name: 'Pond with two bays and reeds',
       knobs: [
@@ -58,7 +55,6 @@ export default [
     // is poured into see-through cups, and the friends talk about who has more.
     id: 'picnic', name: 'Picnic', kind: 'place',
     wish: ['I am hungry. Let us have a picnic.', 'I would like a picnic on the meadow. I brought a snack.'],
-    limit: { questions: 3 },
     setup: {
       id: 'picnic', name: 'Meadow with blanket, plates and tray',
       knobs: [
@@ -77,7 +73,6 @@ export default [
     // friends mend it. The brook is reached by the playground sign: the bridge is on the way there.
     id: 'brook', name: 'Brook', kind: 'place',
     wish: ['I want to cross the brook to the playground.', 'Let us go over the bridge to the playground.'],
-    limit: { questions: 3 },
     setup: {
       id: 'brook', name: 'Brook with a broken bridge',
       knobs: [
@@ -94,7 +89,6 @@ export default [
     // bridge. The slide first; the ice-cream van, the frog pond, the seesaw and the sandpit follow.
     id: 'playground', name: 'Playground', kind: 'place',
     wish: ['I want to go to the playground.', 'Let us go and slide.'],
-    limit: { questions: 3 },
     setup: {
       id: 'playground', name: 'Playground with the slide, the ice-cream van, the frog pond, the seesaw and the sandpit',
       knobs: [
@@ -115,7 +109,6 @@ export default [
     // staircase up to the platform, and shapes from soft blocks.
     id: 'home', name: 'Home', kind: 'place',
     wish: ['Shall we play at my place?', 'Let us go to your place. We could bake a cake.'],
-    limit: { questions: 3 },
     setup: {
       id: 'home', name: 'The house of the player\'s character: the kitchen with its table',
       knobs: [
@@ -138,7 +131,6 @@ export default [
     // invites the child at the end of a day it ended itself. Only Piko and the player's character are there.
     id: 'treehouse', name: 'Treehouse', kind: 'secret',
     wish: ['Will you play with me in the treehouse?', 'Come up to my treehouse.'],
-    limit: { questions: 3 },
     setup: {
       id: 'treehouse', name: 'Piko\'s room in the treehouse: a rug, a shelf with three game boxes, a nest',
       knobs: [

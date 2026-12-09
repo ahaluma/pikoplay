@@ -255,7 +255,6 @@ export function validateModel(m) {
   // Stations, setups, knobs
   const inSetup = new Set();
   for (const s of m.stations) {
-    if (!(s.limit?.questions >= 1)) errors.push(`Station ${s.id}: limit.questions missing.`);
     const knobs = new Set();
     for (const k of s.setup?.knobs ?? []) {
       if (knobs.has(k.id)) errors.push(`Station ${s.id}: knob ${k.id} twice.`);

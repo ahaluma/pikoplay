@@ -1,5 +1,5 @@
 // The pond played through the visit runner with a fake stage: every event is staged, visits end, the
-// controller's limit holds, answers are recorded, and everybody gets a fair share of the talk.
+// no question comes twice, answers are recorded, and everybody gets a fair share of the talk.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -17,10 +17,11 @@ const AGREE = TALK_EN.agree;
 const sm = stateModels.find((s) => s.activity === 'feed-ducks');
 const activity = model.activity['feed-ducks'];
 
-async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, brought = [] } = {}) {
+async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, brought = [], questions = null } = {}) {
   const random = seeded(seed);
   const state = { profile: { age } };
   const p = plan(model, { age, anchors: {}, knowledge: {} }, { random });
+  if (questions) Object.assign(p, { questions, anchorQuestions: [] });
   const stage = fakeStage({ answer });
   const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest }, state, day: '2027-01-01', random, brought });
   return { ...r, plan: p, stage };
@@ -41,7 +42,7 @@ test('the fake stage offers exactly what the real stage offers', () => {
   assert.deepEqual(Object.keys(fakeStage()).filter((k) => !['log', 'things'].includes(k)).sort(), [...STAGE_API].sort());
 });
 
-test('200 visits end, stay within the limit and record every answer', async () => {
+test('200 visits end, ask no question twice and record every answer', async () => {
   const asked = new Set();
   for (let seed = 1; seed <= 200; seed++) {
     const r = await run(seed);
@@ -79,6 +80,28 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
     });
   }
   assert.ok(asked > 0 && checked > 0 && answered > 0, `asked ${asked}, checked ${checked}, answered ${answered}`);
+});
+
+test('no fixed number of questions to the child, and never one question straight after another', async () => {
+  let most = 0;
+  const all = activity.events.flatMap((e) => e.questions);
+  for (let seed = 1; seed <= 120; seed++) {
+    // A child for whom every question of the activity is open: only that decides how many it gets.
+    const { asked, stage } = await run(seed, { questions: all });
+    most = Math.max(most, asked.length);
+    // Between two questions the child answers in words (doing something is not a question) the situation changes: something happens on the stage, or a friend
+    // says something that is neither a question nor the reaction to the answer.
+    const turns = stage.log.map((l, i) => (['number', 'words', 'yesno', 'side', 'pick'].includes(l.answer) ? i : -1)).filter((i) => i >= 0);
+    const reaction = [TALK_EN.agree, TALK_EN.letsCheck, TALK_EN.countAlong].flat();
+    for (let k = 1; k < turns.length; k++) {
+      const between = stage.log.slice(turns[k - 1] + 1, turns[k]);
+      const changed = between.some((l) => (l.text ? l.character !== 'fox' && !/\?$/.test(l.text) && !reaction.includes(l.text) && !/^\w+\.$/.test(l.text) : !l.answer));
+      assert.ok(changed, `seed ${seed}: one question straight after another`);
+    }
+  }
+  // The plan sets no number; a visit to the pond has three or four scenes, and each asks one question at most.
+  assert.equal(plan(model, { age: 4, anchors: {}, knowledge: {} }, { random: seeded(1) }).most, Infinity);
+  assert.ok(most >= 3, `at most ${most} questions in a visit`);
 });
 
 test('after the child\'s answer: right, a friend agrees; wrong, "Let\'s check." and somebody else checks', async () => {

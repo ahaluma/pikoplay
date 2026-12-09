@@ -335,8 +335,9 @@ export function plan(m, child = {}, { stations = null, memory = {}, now = 0, ran
       station: a.station, activity: a.id, setup: setup.values, range: setup.range,
       anchorQuestions: g.anchorQuestions.filter((q) => setup.possible.has(q)),
       questions: g.skills.flatMap((s) => questionsFor(m, s, g.knowledge)).filter((q) => setup.possible.has(q)),
-      // An activity may ask more or fewer than its station (the meadow asks three at the crossroads).
-      most: a.limit?.questions ?? m.station[a.station].limit.questions,
+      // No fixed number of questions to the child (docs/concept.md, "Not one question after another"): only
+      // what the child is learning decides. Every scene asks at most one, and the situation changes in between.
+      most: Infinity,
       group: ageGroup(child.age),
     };
     first ??= p;
@@ -363,10 +364,10 @@ export function rememberVisit(m, memory, p, now) {
 // ---------- 5. The question in a situation
 
 // Which question the child gets now. situation: from state-tree.js (the questions possible now).
-// asked: the questions the child already had in this visit. At most plan.most (limit), none twice. An anchor
+// asked: the questions the child already had in this visit. None twice; a plan made by hand may cap them (most). An anchor
 // question comes first, then the goals in their order. null: this situation belongs to the group.
 export function chooseQuestion(p, sit, { asked = [] } = {}) {
-  if (asked.length >= p.most) return null;
+  if (asked.length >= (p.most ?? Infinity)) return null;
   const possible = new Set(sit.questions.filter((q) => !asked.includes(q)));
   return p.anchorQuestions.find((q) => possible.has(q)) ?? p.questions.find((q) => possible.has(q)) ?? null;
 }

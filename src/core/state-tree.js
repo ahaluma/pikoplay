@@ -2,7 +2,7 @@
 // (content/model/states/) and merges states that are the same for the world. Pure: reads data, writes nothing.
 //
 // The tree describes the world, not who is asked: whether a question goes to the child or to the group is
-// decided while playing (at most limit.questions to the child). An answer never branches, because the effect
+// decided while playing (one at most in each event). An answer never branches, because the effect
 // of an event never depends on the answer (merge).
 import { rangeOf } from './ranges.js';
 

@@ -19,7 +19,7 @@ child's knowledge ──► depth of growth
 ```
 
 - **One cycle.** State → situation → event → new state. A question and an answer are events like any other, whoever asks or answers.
-- **Controlled growth.** *Limit*: few questions per station. *Merge*: after an answer the activity goes on at a fixed point, whatever the answer was. *Forget*: the memory keeps only a few chosen things.
+- **Controlled growth.** *Limit*: an activity has few events (five or six on one path), and each asks one question at most; there is no fixed number of questions to the child (decided 9 December 2026). *Merge*: after an answer the activity goes on at a fixed point, whatever the answer was. *Forget*: the memory keeps only a few chosen things.
 
 ## Files
 
@@ -75,7 +75,7 @@ There is no leading character. Any character present except the player may ask t
 ## Stations, setup and knobs
 
 ```js
-{ id: 'pond', name: 'Pond', kind: 'place', limit: { questions: 3 },
+{ id: 'pond', name: 'Pond', kind: 'place',
   setup: { id: 'pond', knobs: [
     { id: 'range', values: [3, 5, 10, 20], learning: true },
     { id: 'guests', from: 1, to: 1, memory: true },
@@ -87,7 +87,6 @@ There is no leading character. Any character present except the player may ask t
 - The station gives the range of every knob (`from`/`to` or `values`).
 - `learning: true`: the knowledge state sets the knob so that fitting questions become possible, with the smallest amount that still fits (small numbers first, [concept](concept.md)). A skill with a range uses that range; a skill without one uses 3, except skills marked `large` (counting to 20, estimating).
 - `memory: true`: the world's memory keeps it believable; it does not jump from day to day.
-- `limit.questions`: at most this many scored questions to the child per visit. An activity can set its own `limit`, which wins over the station's.
 
 ## Activities and events
 
