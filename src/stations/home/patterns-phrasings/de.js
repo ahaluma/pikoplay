@@ -15,13 +15,13 @@ export default {
     school: ['Schau genau, wie die Schlange geht. Welcher Block kommt als Nächstes?', 'Welcher von den Blöcken kommt als Nächstes in die Schlange?'],
   },
   'P3:predict': {
-    little: ['Welcher Block kommt ans Ende?', 'Welcher Block ganz am Ende?'],
+    little: ['Welcher Block kommt ans Ende?', 'Welcher Block kommt ganz ans Ende?'],
     middle: ['Denk voraus. Welcher Block kommt ans Ende?', 'Welcher Block kommt ganz ans Ende der Schlange?'],
     big: ['Erst kommen leere Plätze. Welcher Block kommt ganz ans Ende?', 'Denk voraus: Welcher Block kommt ans Ende der Schlange?'],
-    school: ['Denk über die leeren Plätze hinaus. Welcher Block kommt ganz ans Ende?', 'Welcher Block kommt ganz ans Ende, wenn die Schlange genauso weitergeht?'],
+    school: ['Spring in Gedanken über die leeren Plätze. Welcher Block kommt ganz ans Ende?', 'Welcher Block kommt ganz ans Ende, wenn die Schlange genauso weitergeht?'],
   },
   'P3:check': {
-    little: ['{who} sagt den nächsten Block. Stimmt das?', 'Stimmt der nächste Block von {who}?'],
+    little: ['{who} sagt, welcher Block als Nächstes kommt. Stimmt das?', 'Hat {who} beim nächsten Block recht?'],
     middle: ['{who} sagt, was als Nächstes kommt. Stimmt das?', 'Hat {who} mit dem nächsten Block recht?'],
     big: ['{who} ist sich beim nächsten Block sicher. Stimmt das?', 'Schau dir die Schlange an. Hat {who} recht?'],
     school: ['{who} ist sich sicher, welcher Block als Nächstes kommt. Stimmt das?', 'Schau genau, wie die Schlange geht. Hat {who} recht?'],
@@ -33,7 +33,7 @@ export default {
     school: ['Schau genau, wie die Schlange geht. Welcher Block ist falsch?', 'Was meinst du: Welcher Block in der Schlange ist falsch?'],
   },
   'P4:do': {
-    little: ['Da ist eine Lücke. Welcher Block?', 'Was kommt in die Lücke?'],
+    little: ['Da ist eine Lücke. Welcher Block kommt hinein?', 'Was kommt in die Lücke?'],
     middle: ['Da ist eine Lücke. Welcher Block kommt hinein?', 'Füllst du die Lücke in der Schlange?'],
     big: ['Schau, wie die Schlange geht. Welcher Block kommt in die Lücke?', 'Legst du den richtigen Block in die Lücke?'],
     school: ['Schau genau, wie die Schlange geht. Welcher Block gehört in die Lücke?', 'Legst du den richtigen Block in die Lücke der Schlange?'],
@@ -45,13 +45,13 @@ export default {
     school: ['Schau genau, wie diese Schlange geht. Legst du die nächsten Blöcke?', 'Machst du diese Schlange länger, sodass sie genauso weitergeht?'],
   },
   'P5:predict': {
-    little: ['Welcher Block kommt ans Ende?', 'Welcher Block ganz am Ende?'],
+    little: ['Welcher Block kommt ans Ende?', 'Welcher Block kommt ganz ans Ende?'],
     middle: ['Denk voraus. Welcher Block kommt ans Ende?', 'Welcher Block kommt ganz ans Ende dieser Schlange?'],
     big: ['Erst kommen leere Plätze. Welcher Block kommt ganz hinten hin?', 'Denk voraus: Welcher Block kommt ans Ende dieser Schlange?'],
-    school: ['Denk über die leeren Plätze hinaus. Welcher Block kommt ganz hinten hin?', 'Welcher Block kommt ganz ans Ende, wenn diese Schlange genauso weitergeht?'],
+    school: ['Spring in Gedanken über die leeren Plätze. Welcher Block kommt ganz hinten hin?', 'Welcher Block kommt ganz ans Ende, wenn diese Schlange genauso weitergeht?'],
   },
   'P2:do': {
-    little: ['Baust du die gleiche Schlange?', 'Die gleiche Schlange darunter, bitte.'],
+    little: ['Baust du die gleiche Schlange?', 'Bau die gleiche Schlange darunter, bitte.'],
     middle: ['Baust du darunter die gleiche Schlange?', 'Schau dir die Schlange an. Baust du sie nach?'],
     big: ['Schau dir die Schlange oben an. Baust du die gleiche?', 'Baust du darunter genau die gleiche Schlange?'],
     school: ['Schau dir die Schlange oben genau an. Baust du die gleiche?', 'Baust du darunter genau die gleiche Schlange, Block für Block?'],

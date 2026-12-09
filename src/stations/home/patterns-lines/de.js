@@ -18,7 +18,7 @@ export default {
 
   // ---------- Die Schlange geht weiter
   snakeStart: ['Ich fange an.', 'Schau, so fängt die Schlange an.'],
-  longStart: ['Jetzt eine schwierigere Schlange.', 'Diese Schlange geht ein bisschen anders.'],
+  longStart: ['Jetzt kommt eine schwierigere Schlange.', 'Diese Schlange geht ein bisschen anders.'],
   pattern: (kinds) => `${kinds.map((k) => NAME[k]).join(', ')} …`,
   hereGoes: (k) => `Hier gehört ${EIN[k]} hin.`,
   claimNext: (k) => `Als Nächstes kommt ${EIN[k]}.`,
@@ -35,8 +35,8 @@ export default {
   swapped: 'Jetzt stimmt die Schlange wieder.',
 
   // ---------- Nachbauen
-  planStart: ['Ich baue eine kurze Schlange vor.', 'Schau, das ist meine Schlange.'],
-  copyBelow: ['Darunter bauen wir die gleiche.', 'Und jetzt die gleiche noch einmal darunter.'],
+  planStart: ['Ich baue zuerst eine kurze Schlange.', 'Schau, das ist meine Schlange.'],
+  copyBelow: ['Darunter bauen wir die gleiche.', 'Und jetzt bauen wir die gleiche noch einmal darunter.'],
   copyFix: (k) => `Oben ist hier ${EIN[k]}. Also kommt hier auch ${EIN[k]} hin.`,
   same: ['Genau gleich!', 'Die beiden Schlangen sind gleich.'],
 

@@ -14,18 +14,18 @@ export default {
   // ---------- Arriving
   arrive: [
     [['a', 'Look, the soft blocks!'], ['a', 'We can build a long snake with them.'], ['p', 'Can I join in?'], ['b?', 'Oh yes!']],
-    [['a', 'Today we build a snake with the blocks.'], ['p', 'How does that work?'], ['a', 'Always taking turns. I will show you.']],
+    [['a', "Today we're building a snake with the blocks."], ['p', 'How does that work?'], ['a', "The blocks take turns. I'll show you."]],
   ],
 
   // ---------- The snake goes on
   snakeStart: ['I will start.', 'Look, this is how the snake starts.'],
-  longStart: ['Now a trickier snake.', 'This snake goes a little differently.'],
+  longStart: ["Now here's a trickier snake.", 'This snake goes a little differently.'],
   pattern: (kinds) => `${cap(kinds.map((k) => NAME[k]).join(', '))} …`,
   hereGoes: (k) => `${cap(A[k])} goes here.`,
   claimNext: (k) => `Next comes ${A[k]}.`,
   pickSay: (k) => `${cap(A[k])}.`,
-  rightSay: (yes) => (yes ? 'Yes, I think so too.' : 'No, I do not think so.'),
-  together: ['We will lay the rest together.', 'And on it goes.'],
+  rightSay: (yes) => (yes ? 'Yes, I think so too.' : "No, I don't think so."),
+  together: ["Let's lay the rest together.", 'And on it goes.'],
   snakeDone: ['The snake is finished.', 'Look how long the snake is!'],
 
   // ---------- A block is wrong, a gap
@@ -37,13 +37,13 @@ export default {
 
   // ---------- Building it again
   planStart: ['I will build a short snake first.', 'Look, this is my snake.'],
-  copyBelow: ['We will build the same one below it.', 'And now the same one again below.'],
-  copyFix: (k) => `At the top there is ${A[k]} here. So ${A[k]} goes here too.`,
+  copyBelow: ["Let's build the same one below it.", 'And now we build the same one again below.'],
+  copyFix: (k) => `At the top, there is ${A[k]} here. So ${A[k]} goes here too.`,
   same: ['Exactly the same!', 'The two snakes are the same.'],
 
   // ---------- Going on
   moveOn: [
     [['a', 'Those were great snakes.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
-    [['a', 'Phew, I am all out of breath.'], ['p', 'Where are we going now?'], ['a', 'We go to the crossroads.']],
+    [['a', 'Phew, I am all out of breath.'], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };

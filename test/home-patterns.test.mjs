@@ -119,9 +119,9 @@ test('the copy is compared with the plan, and the jumps go on when there are too
   for (let seed = 1; seed <= 80; seed++) {
     const { stage, asked } = await run(seed, { first: 'P2:do', age: 5 + (seed % 2), jumps: 5 });
     const text = said(stage);
-    if (text.some((t) => /^At the top there is/.test(t))) {
+    if (text.some((t) => /^At the top, there is/.test(t))) {
       fixed += 1;
-      assert.ok(text.slice(0, text.findIndex((t) => /^At the top there is/.test(t))).includes("Let's check."), `seed ${seed}`);
+      assert.ok(text.slice(0, text.findIndex((t) => /^At the top, there is/.test(t))).includes("Let's check."), `seed ${seed}`);
     }
     if (asked.some((q) => q.startsWith('N5-'))) {
       assert.ok(text.includes('That was three jumps.') && text.includes('Five!'), `seed ${seed}`);

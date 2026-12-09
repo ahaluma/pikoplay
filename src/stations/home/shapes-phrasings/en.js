@@ -47,6 +47,6 @@ export default {
     little: ['Jump {n} times!', 'Can you jump {n} times?'],
     middle: ['Can you jump {n} times on the mat?', 'Jump {n} times on the mat, please.'],
     big: ['Jump exactly {n} times on the mat!', 'Can you jump exactly {n} times?'],
-    school: ['Can you jump on the mat exactly {n} times?', 'Jump exactly {n} times. We will count along.'],
+    school: ['Can you jump on the mat exactly {n} times?', "Jump exactly {n} times. We'll count with you."],
   },
 };
