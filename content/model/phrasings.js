@@ -687,4 +687,29 @@ export default {
     big: ['{who} looks at both and says: this one is longer. Is that right?', '{who} is sure this one is longer. Is that right?'],
     school: ['{who} compares both and says: this one is longer. Is that right?', '{who} claims this one is the longer one. Is that right?'],
   },
+  // Over the ditch (N1 more check, M1 do, M2 check, N6 check).
+  'N1-more:check': {
+    little: ['{who} says: more here. Is that right?', '{who} thinks there are more here. Is that right?'],
+    middle: ['{who} says: there are more here. Is that right?', '{who} points here and says: more here. Is that right?'],
+    big: ['{who} points at one side and says: more here. Is that right?', '{who} is sure there are more here. Is that right?'],
+    school: ['{who} claims there are more on this side. Is that right?', '{who} points at one side and says there are more. Is that right?'],
+  },
+  'M1:do': {
+    little: ['Push them to one end.', 'Line them up at one end.'],
+    middle: ['Push them to one end. Then we see which is longer.', 'Line them up at one end. Which is longer?'],
+    big: ['Push the {things} to one end to see which is longer.', 'Line up the {things} at one end. Which one is longer?'],
+    school: ['Push the {things} flush at one end, so we can tell which is longer.', 'Line up the {things} at one end, then we can see which is longer.'],
+  },
+  'M2:check': {
+    little: ['{who} made a row. Is it right?', '{who} is done. Is the row right?'],
+    middle: ['{who} put them in order. Is the row right?', '{who} says: my row is in order. Is that right?'],
+    big: ['{who} put the {things} in order by length. Is the row right?', '{who} is sure the row is in order. Is that right?'],
+    school: ['{who} claims the {things} lie from shortest to longest. Is that right?', '{who} put the {things} in order. Is the row without a mistake?'],
+  },
+  'N6:check': {
+    little: ['{who} says: {n}. Is that right?', '{who} counted: {n}. Is that right?'],
+    middle: ['{who} counted: {n}. Is that right?', '{who} says: that makes {n} {things}. Is that right?'],
+    big: ['{who} counted the {things} and says: {n}. Is that right?', '{who} is done counting: {n} {things}. Is that right?'],
+    school: ['{who} counted the {things} and got {n}. Is that right?', '{who} claims there are exactly {n} {things}. Is that right?'],
+  },
 };

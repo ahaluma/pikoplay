@@ -17,10 +17,18 @@ import { Speaker } from '../../stage/speech.js';
 import { soundsUnlikeChild } from '../../stage/voices.js';
 import { beat } from '../../stage/tools.js';
 import { pondBackdrop } from '../../stage/backdrops/pond.js';
+import { ditchBackdrop } from '../../stage/backdrops/ditch.js';
 import { toStage, SCALE } from './scene.js';
+import * as ditch from './ditch-scene.js';
 import feedDucks from './feed-ducks.js';
+import crossDitch from './cross-ditch.js';
 
-export const SCRIPTS = { 'feed-ducks': feedDucks };
+export const SCRIPTS = { 'feed-ducks': feedDucks, 'cross-ditch': crossDitch };
+// Where each activity plays: the pond itself, or the ditch past it (each with its own script units).
+const SCENES = {
+  'feed-ducks': { backdrop: pondBackdrop, toStage, scale: SCALE },
+  'cross-ditch': { backdrop: ditchBackdrop, toStage: ditch.toStage, scale: ditch.SCALE },
+};
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -44,7 +52,8 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
   const stage = new Stage(root, { speaker });
   speaker.wake();
-  const scripted = new ScriptStage(stage, { backdrop: pondBackdrop(), toStage, scale: SCALE });
+  const scene = SCENES[plan.activity];
+  const scripted = new ScriptStage(stage, { backdrop: scene.backdrop(), toStage: scene.toStage, scale: scene.scale });
   const result = await playVisit({
     model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],

@@ -755,3 +755,90 @@ building:
   smaller. It goes further forward."; further wrong steps are moved quietly.
 - At the staircase the friends are drawn a little smaller, so they stay in the picture up in the bed, and the long
   window curtain is drawn back.
+
+## Pond: over the ditch (approved 9 December 2026)
+
+From Eulentour T2 "Über den Graben" (`js/stationen/teich/T2.js`, sentences in `js/stationen/teich/saetze.js`:
+graben.*, ordnen.*, brett.*, hinueber.*, drueben.*). In Eulentour the ditch belongs to the pond: the path past the
+pond ends at a ditch. In PikoPlay it becomes the pond's second activity, "Over the ditch", next to feeding the
+ducks. It is reached by the pond sign, and the controller chooses one of the two per visit. At most 3 questions per
+visit and at most five scenes, two orders of scenes (a long one and a shorter one).
+
+**Story.** The path along the pond ends at a ditch. Over there, flowers are blooming. "{Schau|Schaut}, drüben blühen
+Blumen." / "Da möchte ich hin." / "Der Graben ist zu breit zum Springen." / "Dort liegen Bretter. Eines legen wir
+hinüber." (all from Eulentour). The boards lie on a pile by the path. They are carried to the meadow one by one,
+and carrying rotates, the player's character too: "Shall I carry one?" On the meadow the boards lie in a jumble:
+"Durcheinander sieht man nicht, welches das längste ist." The friends compare them, lay one across, and everybody
+walks over the board. Every step leaves a wet footprint on it. Over there the friends smell the flowers, the board
+stays as a bridge ("Dann kommen auch andere hinüber."), and everybody walks on.
+
+**Small numbers.** Three boards for the youngest, four from the big group on. The ditch is three to five steps
+wide (a new knob, "steps over the board": three, then four or five). Footprints are counted only up to five.
+
+**Skills:** N1 compare amounts roughly, M1 compare length directly, M2 order by length, M5 measure with units, N6
+find how many. N1 (more and fewer, roughly), M1 do, M5 apply and N6 check have not been asked anywhere in
+PikoPlay yet.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Flowers here and over there | N1 more (recognize) | Where are more flowers, here or over there? | Wo sind mehr Blumen, hier oder dort? | clearly different: at least twice as many |
+| Flowers here and over there | N1 fewer (recognize) | Where are fewer flowers? | Auf welcher Seite sind weniger Blumen? | at least twice as many |
+| Flowers here and over there | N1 more (check) | *"Over there are many more flowers."* Is that right? | *„Drüben sind viel mehr Blumen."* Stimmt das? | at least twice as many |
+| Two boards lie askew | M1 compare length (do) | Can you push the boards to one end? Then we can see which is longer. | Schiebst du die Bretter an ein Ende? Dann sieht man, welches länger ist. | clearly different, then nearly the same |
+| Two boards lie flush | M1 compare length (recognize) | Which board is longer? | Welches Brett ist länger? | clearly different, then nearly the same |
+| The boards in a row | M2 order by length (check) | *Piko laid them by length.* Is the row right? | *Piko hat die Bretter geordnet.* Passt die Reihe? | 3 boards, then 4; right, or two swapped |
+| Which board reaches? | M1 compare length (check) | *"The short one will surely do."* Is that right? | *„Das kurze reicht bestimmt."* Stimmt das? | clearly too short, then only a little |
+| Footprints on the board | M5 measure with units (apply) | How many steps was that? | Wie viele Schritte waren das? | 3, then 4 or 5 |
+| Footprints on the board | N6 find how many (check) | *Piko counts the footprints: "Four."* Is that right? | *Piko zählt die Fußspuren: „Vier."* Stimmt das? | 3, 5; counted right, or one skipped |
+
+**What happens after each answer.**
+- The flowers: the child's answer is said, and a friend agrees, or someone says "Let's check." and someone else
+  points: "Hier sind nur zwei. Drüben sind ganz viele." Over there, the friends smell the flowers again.
+- Pushing the boards: the boards stay where the child pushes them. If one end still sticks out, a friend says
+  that you cannot see it like this, and pushes them flush.
+- Which board is longer: the board the child picks is the one laid across first.
+- The row: if the child says yes to a row with two swapped boards, someone lays the two side by side and swaps them.
+- The short board: whatever the child says, it is tried. It is too short, slips into the water with a splash, and
+  is fished out: "Es ist zu kurz. Wir nehmen ein längeres." The longest board lies on both banks: "Es liegt auf
+  beiden Seiten."
+- The steps: as many as the child says is said aloud. A friend agrees, or someone says "Let's check." and counts
+  the footprints. The child counts along by hand: every tap makes the next footprint blink. The second friend who
+  walks over needs a different number of steps ("Ich habe kleinere Schritte."), so the same board has a different
+  number of steps for each friend.
+- The count: if Piko skipped a footprint and the child says yes, someone says "Let's check." and the footprints are
+  counted again by hand.
+
+**Removed compared with Eulentour**
+- Piko saying "I can fly. On foot you need a bridge.": nobody has a special role (concept).
+- First grade extras: number stones from eleven to twenty over there (E3, E4), and the beetle on the stones (E9).
+  They may come back later, as at the picnic and the playground.
+- "Which board reaches across?" as a guess before trying (G1 predict): the brook asks this already with its long
+  board, so here it is a claim that is tried out (M1 check) instead.
+
+**Kept from Eulentour:** the path ends at the ditch, the flowers over there, the pile of three boards, ordering
+them by length, the short board that does not reach, the longest board laid across, the wet footprints and
+"How many steps was that?", each friend needing a different number of steps, the board left as a bridge, and
+"Jemand hat die Bretter aufgeräumt." on a later visit.
+
+**New**
+- The flowers on both sides (N1 more and fewer, roughly). The youngest children have had no question for just
+  "more" or "fewer" so far.
+- Pushing two boards flush to see which is longer (M1 do), instead of only laying them in order.
+- A friend's row of boards that may have two swapped (M2 check). Ordering by hand is at the staircase at home.
+- The short board slips into the water and is fished out.
+- Piko counts the footprints and sometimes skips one (N6 check).
+- A new scene, the ditch: a path from the left, the ditch with water across the middle, the meadow with flowers
+  on the right, and the pile of boards by the path. The boards are tapped or dragged, and their targets are
+  magnetic.
+
+**Built** (the activity "Over the ditch", one pull request). Changed while building:
+
+- "Jemand hat die Bretter aufgeräumt." on a later visit is left out for now: the world's memory does not keep the
+  board yet (content/model/memory.js). It can come with the memory of the bridge.
+- The flowers here stand at the edge of the ditch behind the path (two or three), the many over there on the
+  meadow (six to eight, at least twice as many).
+- The boards are 1, 1.5 and 3 fields long (and 1.9 from the big group on, only a little shorter than the ditch is
+  wide). The stick on the meadow is the line the boards are pushed to.
+- Two boards compared at the stick are clearly different for the youngest (the shortest and the longest) and
+  nearly the same later.
+- The flowers, the two boards and the row only come before a board lies across the ditch.

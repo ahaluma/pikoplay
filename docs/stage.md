@@ -163,3 +163,17 @@ bed. The fallen steps lie at `lie:0` to `lie:4`, blocks roll to `under:bed`, and
 the bed's left edge): `stairsFor(n)` in `src/stations/home/scene.js` gives the places of n steps, each one block
 higher than the one before, the top one reaching the bed frame. The thing `stair` (colour times ten plus the
 blocks, plus 100 when it lies on its side; `STAIR_COLOURS`, `stairSize`) is in `src/stage/things.js`.
+
+## The ditch
+
+`src/stage/backdrops/ditch.js` is the ditch past the pond (Eulentour T2), its own backdrop: a sandy path comes
+from the left and ends at a ditch with water that runs across the meadow from the back to the front (`DITCH`,
+`ditchAt(y)` says where its banks are at height y); over there the path goes on. The friends stand at `here:piko`,
+`here:player`, `here:guest` and, over there, at `there:…`; `edge:here` and `edge:there` are the ends of the board.
+The boards lie on the pile (`pile:0` to `pile:3`), on the meadow (`jumble:0` to `jumble:3`) or in rows at the stick
+(`row:0` to `row:3`, their left ends at `LINE`); `stick` is the stick, `across` a board over the ditch and `water`
+in the ditch. `flowers:here` (a few, at the edge of the ditch) and `flowers:there` (many, on the meadow) are the
+areas the child taps. The things `plank` (its length in tenths of a field; `plankSize`), `print` (a wet
+footprint), `flower` and `stick` are in `src/stage/things.js`; `src/stations/pond/ditch-scene.js` gives the places
+in script units (here the stage's own units), `GAP` (how wide the ditch is at the path) and the footprints of n
+steps (`printAt`, `stepAt`).
