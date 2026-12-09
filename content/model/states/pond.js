@@ -22,4 +22,19 @@ export default [
       'feed-ducks.land': (w) => (w.fed ? [-1, 1, 2] : [1, 2]).map((k) => withChange(w, { ducks: w.ducks + k })),
     },
   }),
+  // Over the ditch: the footprints of the first one over the board are counted, so the number is the knob.
+  sequence({
+    activity: 'cross-ditch',
+    start: ({ width }) => ({ width, across: false }),
+    samples: [{ guests: 0, width: 3 }, { guests: 1, width: 5 }, { guests: 1, width: 4 }],
+    numberOf: (w) => w.width,
+    // The flowers and the boards on the meadow only before a board lies across the ditch.
+    when: {
+      'cross-ditch.flowers': (w) => !w.across,
+      'cross-ditch.compare': (w) => !w.across,
+      'cross-ditch.row': (w) => !w.across,
+    },
+    then: { 'cross-ditch.across': (w) => withChange(w, { across: true }) },
+    situation: (w) => `up to ${rangeOf(w.width)}${w.across ? ', across' : ''}`,
+  }),
 ];

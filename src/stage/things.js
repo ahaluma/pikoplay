@@ -374,6 +374,26 @@ function stair(i) {
 export const stairSize = (k, lying = false) => (lying ? [k * STAIR_BLOCK.h / 2, STAIR_BLOCK.w / 2] : [STAIR_BLOCK.w / 2, k * STAIR_BLOCK.h / 2]);
 Object.assign(PICTURE, { stair: (i = 1) => stair(i) });
 
+// ---------- The pond: over the ditch (Eulentour T2)
+
+// A board, lying flat, seen a little from above. i: its length in tenths of a field (Q / 10 = 6 units each).
+// Origin in its middle.
+const ditchPlank = (i) => {
+  const w = Math.max(6, i) * 6, x = -w / 2;
+  let grain = '';
+  for (let k = 1; k < 4; k++) grain += `<path d="M${x + 10} ${-9 + k * 4.5} H${-x - 10 - (k % 2) * 18}" stroke="#a9743c" stroke-width="1.5" opacity=".55"/>`;
+  return `<rect x="${x}" y="-11" width="${w}" height="22" rx="4" fill="#d9a86c" stroke="#8a5a2b" stroke-width="3"/><rect x="${x}" y="7" width="${w}" height="6" rx="3" fill="#b9853f"/>${grain}`;
+};
+// A wet footprint on a board.
+const PRINT = '<ellipse cy="2" rx="5" ry="7" fill="#3d6f8f" opacity=".55"/><g fill="#3d6f8f" opacity=".55"><circle cx="-5" cy="-8" r="2.4"/><circle cx="0" cy="-10" r="2.4"/><circle cx="5" cy="-8" r="2.4"/></g>';
+// A flower on the meadow. i: the colour.
+const FLOWER_COLOURS = ['#fff', '#ffd23f', '#ff8fb3', '#b48cff'];
+const flower = (i) => `<path d="M0 12 V-6" stroke="#3f8a33" stroke-width="3"/><g fill="${FLOWER_COLOURS[i % FLOWER_COLOURS.length]}" stroke="#0002" stroke-width="1"><circle cx="-6" cy="-10" r="6"/><circle cx="6" cy="-10" r="6"/><circle cx="0" cy="-16" r="6"/><circle cx="0" cy="-4" r="6"/></g><circle cx="0" cy="-10" r="4" fill="#f2b23a"/>`;
+// The stick on the meadow the boards are pushed to, lying from the back to the front.
+const STICK = '<path d="M0 -70 L0 70" stroke="#7a5230" stroke-width="9" stroke-linecap="round"/><path d="M0 -20 l10 -12" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/>';
+Object.assign(PICTURE, { plank: (i = 20) => ditchPlank(i), print: () => PRINT, flower: (i = 0) => flower(i), stick: () => STICK });
+export const plankSize = (i) => [Math.max(6, i) * 3, 13];
+
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
 
@@ -398,7 +418,7 @@ export const THING_SIZE = {
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
-  stair: [32, 20], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
+  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

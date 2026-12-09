@@ -1,0 +1,40 @@
+// The ditch's own wording of its questions, in English. Eulentour's questions (saetze.en.js: ordnen.frage,
+// brett.welches, brett.stimmt, hinueber.schritte) where they fit the rules.
+export default {
+  'M1:do': {
+    little: ['Push the boards to the stick.', 'Both boards to the stick, please.'],
+    middle: ['Can you push the boards to the stick? Then we see it.', 'Push both boards to the stick. Then we can see which is longer.'],
+    big: ['Push both boards to the stick. Then we see which is longer.', 'Can you line the boards up at the stick? Which one is longer then?'],
+    school: ['Push both boards up to the stick, so we can see which is longer.', 'Line the boards up at the stick, then we can tell which is longer.'],
+  },
+  'M1:recognize': {
+    little: ['Which board is longer?', 'Which one is longer?'],
+    middle: ['Which board is longer?', 'Look at both boards. Which one is longer?'],
+    big: ['The boards lie side by side. Which one is longer?', 'Look at both boards closely. Which one is longer?'],
+    school: ['Compare the two boards. Which one is longer?', 'The boards start at the stick. Which one is longer?'],
+  },
+  'M2:check': {
+    little: ['{who} made a row. Is it right?', 'Is the row from {who} right?'],
+    middle: ['{who} put the boards in order. Is the row right?', '{who} says the boards are in order. Is that right?'],
+    big: ['{who} laid the boards by length. Is the row right?', '{who} is sure the boards are in order. Is that right?'],
+    school: ['{who} says the boards go from shortest to longest. Is that right?', '{who} laid the boards in order. Is the row without a mistake?'],
+  },
+  'M1:check': {
+    little: ['Is {who} right?', '{who} says so. Is that right?'],
+    middle: ['{who} says this board reaches across. Is that right?', 'Is {who} right about the board?'],
+    big: ['{who} is sure this board reaches across. Is that right?', 'Look at the board and the ditch. Is {who} right?'],
+    school: ['{who} says this board reaches across the ditch. Is that right?', 'Compare the board and the ditch. Is {who} right?'],
+  },
+  'M5:apply': {
+    little: ['How many steps was that?', 'How many steps across?'],
+    middle: ['How many steps was that?', 'Look at the footprints. How many steps was that?'],
+    big: ['There are footprints on the board. How many steps was that?', 'Look at the footprints. How many steps across the board?'],
+    school: ['The footprints show the steps. How many steps across the board?', 'Look at the wet footprints. How many steps was it across?'],
+  },
+  'N6:check': {
+    little: ['{who} counted {n}. Is that right?', '{who} says {n}. Is that right?'],
+    middle: ['{who} counted {n} footprints. Is that right?', '{who} says there are {n} footprints. Is that right?'],
+    big: ['{who} counted the footprints and says {n}. Is that right?', '{who} is done counting: {n} footprints. Is that right?'],
+    school: ['{who} counted the footprints and got {n}. Is that right?', '{who} says there are exactly {n} footprints. Is that right?'],
+  },
+};

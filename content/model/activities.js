@@ -549,4 +549,38 @@ export default [
         questions: ranged('N6:recognize', [3, 5]), layout: 'row', required: true },
     ],
   },
+  {
+    id: 'cross-ditch',
+    name: 'Over the ditch',
+    station: 'pond',
+    setting: 'cross-ditch',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5],
+    occasions: ['The path ends at a ditch. Over there, flowers are blooming.', 'The ditch is too wide to jump. We lay a board across.'],
+    orders: [
+      // The flowers over there, two boards compared, which board reaches across, the footprints.
+      ['cross-ditch.flowers', 'cross-ditch.compare', 'cross-ditch.across', 'cross-ditch.cross'],
+      // Two boards compared, the boards in a row, which board reaches across, the footprints.
+      ['cross-ditch.compare', 'cross-ditch.row', 'cross-ditch.across', 'cross-ditch.cross'],
+    ],
+    parents: {
+      why: 'Longer, shorter, the same: measuring begins with laying things side by side at one end.',
+      tip: 'Collect sticks with your child and ask: Which one is longer? How many steps long is the path?',
+    },
+    open: [],
+    end: 'the board lies across the ditch, and everybody is over there with the flowers',
+    events: [
+      { id: 'cross-ditch.flowers', what: 'Over there are many flowers, here only a few. Where are more? Where are fewer?',
+        questions: ['N1-more:recognize', 'N1-fewer:recognize', 'N1-more:check'], layout: 'side-by-side' },
+      { id: 'cross-ditch.compare', what: 'Two boards lie askew. Push them to the stick: which one is longer?',
+        questions: ['M1:do', 'M1:recognize'], layout: 'side-by-side' },
+      { id: 'cross-ditch.row', what: 'Somebody lays the boards in a row by length, sometimes with two swapped. Is the row right?',
+        questions: ['M2:check'], layout: 'row' },
+      { id: 'cross-ditch.across', what: 'Somebody says: this board reaches across. It is tried; a short one slips into the water.',
+        questions: ['M1:check'], layout: 'side-by-side', required: true },
+      { id: 'cross-ditch.cross', what: 'Everybody walks over the board and leaves wet footprints. How many steps was that?',
+        questions: ['M5:apply', ...ranged('N6:check', [3, 5])], layout: 'row', required: true },
+    ],
+  },
 ];

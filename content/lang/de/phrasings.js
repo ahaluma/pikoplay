@@ -685,4 +685,29 @@ export default {
     big: ['{who} schaut beide an und sagt: Der ist länger. Stimmt das?', '{who} ist sich sicher: Der ist länger. Stimmt das?'],
     school: ['{who} vergleicht beide und sagt: Der ist länger. Stimmt das?', '{who} behauptet: Der hier ist länger. Stimmt das?'],
   },
+  // Über den Graben (N1 mehr prüfen, M1 machen, M2 prüfen, N6 prüfen). Nach Eulentour Z1-mehr·Pr, G1·Ma, G2·Pr, Z6·Pr.
+  'N1-more:check': {
+    little: ['{who} sagt: Hier sind mehr. Stimmt das?', '{who} meint: Hier sind mehr. Stimmt das?'],
+    middle: ['{who} sagt: Hier sind mehr. Stimmt das?', '{who} zeigt hierhin und sagt: Hier sind mehr. Stimmt das?'],
+    big: ['{who} zeigt auf eine Seite und sagt: Hier sind mehr. Stimmt das?', '{who} ist sich sicher: Hier sind mehr. Stimmt das?'],
+    school: ['{who} behauptet: Auf dieser Seite sind mehr. Stimmt das?', '{who} zeigt auf eine Seite und sagt, dort sind mehr. Stimmt das?'],
+  },
+  'M1:do': {
+    little: ['Schieb sie an ein Ende.', 'Leg sie an einem Ende gleich.'],
+    middle: ['Schieb sie an ein Ende. Dann sieht man den Unterschied.', 'Leg sie an einem Ende gleich hin.'],
+    big: ['Schieb die {things} an ein Ende, damit man den Unterschied sieht.', 'Leg die {things} an einem Ende gleich. Dann sieht man den Unterschied.'],
+    school: ['Schieb die {things} an einem Ende bündig, damit man den Unterschied sieht.', 'Leg die {things} an einer Seite bündig. Dann sieht man den Unterschied.'],
+  },
+  'M2:check': {
+    little: ['{who} hat geordnet. Passt das?', '{who} ist fertig. Passt die Reihe?'],
+    middle: ['{who} hat die {things} geordnet. Passt die Reihe?', '{who} sagt: Meine Reihe ist geordnet. Stimmt das?'],
+    big: ['{who} hat die {things} der Länge nach geordnet. Passt die Reihe?', '{who} ist sich sicher: Die Reihe ist geordnet. Stimmt das?'],
+    school: ['{who} behauptet: Die {things} liegen vom kürzesten zum längsten. Stimmt das?', '{who} hat die {things} geordnet. Ist die Reihe ohne Fehler?'],
+  },
+  'N6:check': {
+    little: ['{who} sagt: {n}. Stimmt das?', '{who} hat gezählt: {n}. Stimmt das?'],
+    middle: ['{who} hat gezählt: {n}. Stimmt das?', '{who} sagt: Das sind {n} {things}. Stimmt das?'],
+    big: ['{who} hat die {things} gezählt und sagt: {n}. Stimmt das?', '{who} ist fertig mit Zählen: {n} {things}. Stimmt das?'],
+    school: ['{who} hat die {things} gezählt und kommt auf {n}. Stimmt das?', '{who} behauptet: Das sind genau {n} {things}. Stimmt das?'],
+  },
 };
