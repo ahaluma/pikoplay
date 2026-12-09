@@ -22,6 +22,10 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 - **Feeding the ducks with Piko as teacher** (step 4, first part): every question tried out in the world with
   the result said after every answer, only the guest claims (right half the time, `ctx.guestRight()`, kept over
   the days in the memory entry `claims`), the guest notices and names its own mistake, bread in geometric shapes.
+- **Over the ditch with Piko as teacher** (step 4, second part): a big bunch where there are more flowers, the
+  longer board tried first, the guest's row and board claims tried out, and the guest stepping in the footprints
+  with the child's number of steps; the footprints counted together when it does not fit ("Four footprints, four
+  steps.").
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
@@ -32,8 +36,8 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 ## Next
 
 1. **Piko as teacher** ([concept](concept.md#who-says-what-piko-the-guest-and-the-player)), in small PRs:
-   the list of every question and the shared reaction logic are done; feeding the ducks is done; next station by station,
-   each with a report first (over the ditch, crossroads with meadow, picnic, brook, playground, home): every question as a practical
+   the list of every question and the shared reaction logic are done; the pond (feeding the ducks, over the ditch) is done; next station by station,
+   each with a report first (crossroads with meadow, picnic, brook, playground, home): every question as a practical
    problem with a visible ending, the guest noticing and naming its mistake, Piko's remaining claims moved to the
    guest, and the scripts' `ctx.agreed` checks removed; then the treehouse with the guest; then docs, tests and
    device checks.

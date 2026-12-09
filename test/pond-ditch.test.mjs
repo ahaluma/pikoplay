@@ -1,6 +1,6 @@
 // Over the ditch played through the visit runner with a fake stage: every event is staged, visits end with the
 // longest board across the ditch and everybody over there; every answer plays out (a short board slips into the
-// water, the footprints are counted again), the player's character only asks, and the German is German.
+// water, the footprints are counted together; test/ditch-teacher.test.mjs has the rest), the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -23,7 +23,7 @@ const activity = model.activity['cross-ditch'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, width = 3 + (seed % 3), first = null, player = PLAYERS[seed % 4] } = {}) {
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = 1, width = 3 + (seed % 3), first = null, player = PLAYERS[seed % 4] } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
@@ -106,18 +106,6 @@ test('a short board is tried whatever the child says, slips into the water and i
     assert.ok(text.slice(i).some((t) => ['It reaches both sides.', 'It lies on both sides of the ditch.'].includes(t)), `seed ${seed}: no board across after the splash`);
   }
   assert.ok(splashed > 0);
-});
-
-test('when the footprints were counted wrong, they are counted again', async () => {
-  let recounted = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    const q = activity.events.flatMap((e) => e.questions).find((x) => model.question[x].type === 'N6:check' && model.question[x].id.includes(seed % 2 ? '-3' : '-5'));
-    const { stage, asked } = await run(seed, { first: q, width: seed % 2 ? 3 : 5, age: 5 });
-    if (!asked.includes(q)) continue;
-    const text = said(stage);
-    if (text.includes('We left one out.')) { recounted += 1; assert.ok(text.some((t) => /^That was (three|five) steps\.$/.test(t))); }
-  }
-  assert.ok(recounted > 0);
 });
 
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
