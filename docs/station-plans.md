@@ -13,9 +13,16 @@ wording** (little, middle, big, school: longer sentences for older children, at 
 examples below are the middle wording with numbers filled in. The German is taken from Eulentour where it has
 the sentence, otherwise written in German.
 
-Every station follows the [concept](concept.md): the story gives every question its reason, every answer plays
-out ("Let's check." or "I think so too."), small numbers first, tap or drag, and the player's character only
-asks or checks.
+Every station follows the [concept](concept.md): the story gives every question its reason, every question is
+one practical problem the child can try out, every answer plays out in the world without a verdict and ends with
+the correct solution seen and said, small numbers first, tap or drag, and the player's character only asks or
+says the child's answer.
+
+**What a station report says from 9 December 2026 on.** Besides skills, questions with EN and DE examples, levels,
+and what is removed or new: for each question, **its practical problem and what happens in the world after each
+answer** (when it fits, and when it does not, up to the visible ending with the correct solution), and **who
+says what** (Piko asks and leads to the solution, the guest makes the claims). If rewording a question as a
+problem changes its skill or perspective, the report says so. The data model itself does not change.
 
 The plans are the record of what was agreed, on the day it was agreed. Some rules came later and apply to every
 plan below, even where a plan still says otherwise:
@@ -25,9 +32,18 @@ plan below, even where a plan still says otherwise:
   state model's number of scenes.
 - **No word cards** (9 December 2026): the child answers by tapping things or picture cards, never cards with
   words on them (see "Built: no word cards" at the end).
-- **The speaking rules** ([concept](concept.md), 9 December 2026): always a guest except in the treehouse,
-  the friends call the child by name, agreeing has several wordings, "Let's check." never follows the player's
-  own answer, and nobody says more than two sentences in a row.
+- **The speaking rules** ([concept](concept.md), 9 December 2026): the friends call the child by name, and
+  two questions never follow each other directly.
+- **Piko as teacher, the guest as training partner** ([concept](concept.md#who-says-what-piko-the-guest-and-the-player),
+  decided 9 December 2026, later the same day; it replaces the morning's rules on agreeing, "Let's check.", equal
+  share of talk and two sentences in a row). Piko sets up, asks, acts on every answer without a verdict and leads
+  to the correct solution; she never makes a wrong claim. Exactly one guest, the treehouse included; all wrong
+  claims are the guest's, who asks the child for help ("I think that's enough. Right, Mia?"). Nobody agrees and
+  nobody says "Let's check."; after every answer the world plays it out, a wrong one is counted together with
+  Piko, and somebody says the result ("Five ducks, five pieces."). Every question has a practical problem and a
+  visible ending ([concept](concept.md#every-question-is-a-practical-problem)). The plans below still show the
+  earlier wording ("Is that right?" after a claim by anybody, "Let's check."); each station is brought in line
+  with its own report before it is rebuilt.
 
 ---
 
