@@ -61,6 +61,7 @@
  "src/core/thorough.js",
  "src/frame/children.js",
  "src/frame/day.js",
+ "src/frame/device.js",
  "src/frame/faces.js",
  "src/frame/game.js",
  "src/frame/gate.js",

@@ -48,6 +48,9 @@ function inLanguage(voices, code, preferred = []) {
   return [...front, ...all.filter((v) => !front.includes(v))];
 }
 
+// The device's voices in a language ('de'), in any order.
+export const voicesIn = (voices, code) => inLanguage(voices, code);
+
 // The one device voice for all characters: the first local one in the language, otherwise the first one in
 // the language. null without a fitting voice (then the browser's default speaks, in the right language).
 export function chooseDeviceVoice(voices, code = 'en', preferred = []) {

@@ -99,3 +99,12 @@ summary{cursor:pointer;font-weight:600}
 .say-name{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0}
 .say-name label{display:flex;align-items:center;gap:8px}
 .say-name input{width:22px;height:22px}
+
+/* Parents' area, "This device": one line per check, a calm mark in front. */
+.checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.checks li{padding-left:30px;position:relative}
+.checks li::before{position:absolute;left:0;top:0;font-weight:700}
+.checks li.ok::before{content:"✓";color:#3d8f5a}
+.checks li.warn::before{content:"!";color:#c98a1e;left:8px}
+.checks li.hint{color:var(--soft);font-size:15px}
+.checks button,.checks a{margin-left:6px}

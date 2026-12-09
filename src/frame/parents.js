@@ -16,6 +16,7 @@ import { runReport } from './run-report.js';
 import { stationName } from './model-text.js';
 import { Speaker } from '../stage/speech.js';
 import { STATION_IDS } from '../stations/index.js';
+import { deviceCheck, deviceVoices, chromeLink } from './device.js';
 
 const main = document.getElementById('parents');
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -65,10 +66,12 @@ function overview() {
     ${runSection(data)}
     ${languageSection()}
     ${dataSection(data)}
+    ${deviceSection()}
     ${helpSection()}`;
   wireLanguage();
   wireRun();
   wireData();
+  wireDevice(data);
 }
 
 // ---------- Playing it yourself: a thorough run (src/core/thorough.js) and its report
@@ -285,11 +288,59 @@ function confirmData(question, then) {
   el.querySelector('[data-c=yes]')?.addEventListener('click', then);
 }
 
+// ---------- This device: speech, a voice per language, offline (src/frame/device.js)
+
+function deviceSection() {
+  return `<section class="panel device"><h2>${t('device.h')}</h2><p>${t('device.p')}</p><ul class="checks" id="device-checks"></ul></section>`;
+}
+
+// The languages worth checking: the children's, else the device's; each one only once.
+function languagesToCheck(data) {
+  const codes = data.children.map((c) => c.state.profile.language ?? deviceLanguage());
+  return [...new Set(codes.length ? codes : [deviceLanguage()])];
+}
+
+async function offlineReady() {
+  try {
+    return Boolean((await navigator.serviceWorker?.getRegistration?.())?.active);
+  } catch {
+    return false;
+  }
+}
+
+async function wireDevice(data) {
+  const list = main.querySelector('#device-checks');
+  if (!list) return;
+  const codes = languagesToCheck(data);
+  const [voices, offline] = await Promise.all([deviceVoices(), offlineReady()]);
+  const check = deviceCheck({ codes, voices, offline });
+  const item = (ok, html) => `<li class="${ok ? 'ok' : 'warn'}">${html}</li>`;
+  const chrome = chromeLink();
+  const rows = [];
+  if (check.inApp) rows.push(item(false, `${t('device.speech.inApp')}${chrome ? ` <a class="primary" href="${esc(chrome)}">${t('device.chrome')}</a>` : ''}`));
+  else rows.push(item(check.speech === 'ok', t(check.speech === 'ok' ? 'device.speech.ok' : 'device.speech.none')));
+  if (check.speech === 'ok' && !check.inApp) {
+    for (const code of codes) {
+      const state = check.voices[code];
+      rows.push(item(state === 'ok', `${t(`device.voice.${state}`, { language: languageName(code) })} <button class="secondary" data-listen="${code}">${t('device.listen')}</button>`));
+    }
+    if (Object.values(check.voices).some((v) => v !== 'ok')) rows.push(`<li class="hint">${t('device.voice.install')}</li>`);
+  }
+  rows.push(item(check.offline, t(check.offline ? 'device.offline.ok' : 'device.offline.no')));
+  // The page may have moved on while the voices were loading.
+  if (!list.isConnected) return;
+  list.innerHTML = rows.join('');
+  for (const b of list.querySelectorAll('[data-listen]')) {
+    b.addEventListener('click', () => new Speaker({ language: b.dataset.listen }).speak('piko', t('device.sample', {}, b.dataset.listen)));
+  }
+}
+
 function helpSection() {
   const playing = ['sound', 'sideways', 'start', 'tired'].map((k) => `<li>${t(`help.playing.${k}`)}</li>`).join('');
   return `<section class="panel help"><h2>${t('help.h')}</h2>
     <details><summary>${t('help.how.h')}</summary><p>${t('help.how.p')}</p></details>
     <details><summary>${t('help.playing.h')}</summary><ul>${playing}</ul></details>
+    <details><summary>${t('help.device.h')}</summary><ul>${[1, 2, 3, 4].map((n) => `<li>${t(`help.device.${n}`)}</li>`).join('')}</ul></details>
     <details><summary>${t('help.privacy.h')}</summary><p>${t('help.privacy.p')}</p></details>
     <details><summary>${t('help.offline.h')}</summary><p>${t('help.offline.p')}</p></details>
   </section>`;
