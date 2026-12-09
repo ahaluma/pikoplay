@@ -3,7 +3,7 @@
 // never on the signpost; Piko invites the child at the end of a day it ended itself (src/stations/home/go-out.js).
 // Only Piko and the player's character are there.
 //
-//   play({ root, child, model, plan, speed, mute }) resolves to { state, brought, treehouse }
+//   play({ root, child, model, plan, speed, mute }) resolves to { state, brought, claims, treehouse }
 //   treehouse: what the treehouse remembers over the days, { stars, last } (the stars on the chalkboards, the game
 //   played last, so that nobody chooses the same one twice in a row, and how many colour games were played, so
 //   that who starts changes); the frame
@@ -40,8 +40,8 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const visit = { ...plan, boards: stars, lastGame: last, colourGames: child.memory?.treehouse?.colourGames ?? 0 };
   const result = await playVisit({
     model, sm, plan: visit, script, stage: scripted, cast: { player, guest: null },
-    state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],
+    state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought, treehouse: { ...(child.memory?.treehouse ?? {}), stars, last: visit.played ?? last, colourGames: visit.colourGames } };
+  return { state: result.state, brought: result.brought, claims: result.claims, treehouse: { ...(child.memory?.treehouse ?? {}), stars, last: visit.played ?? last, colourGames: visit.colourGames } };
 }

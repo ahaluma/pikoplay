@@ -54,6 +54,27 @@ const DUCK_UNDER = `<g opacity=".78">
 <ellipse cx="0" cy="2" rx="40" ry="7" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/>
 <ellipse cx="0" cy="2" rx="24" ry="4" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`;
 
+// Bread at the pond: crust and crumb colours, and the shapes the pieces are cut in.
+const CRUST = '#b9853f', CRUMB = '#e9c58f', LIGHT = '#f6dfb4', DARK = '#cf9f5c';
+const crumbs = '<path d="M-5 -3 l3 2 M3 2 l4 -1" stroke="#c79a5e" stroke-width="2" stroke-linecap="round"/>';
+export const BREAD_SHAPES = ['circle', 'square', 'triangle', 'rectangle', 'cube', 'cuboid'];
+const BREAD = {
+  circle: `<circle r="13" fill="${CRUMB}" stroke="${CRUST}" stroke-width="2.6"/>${crumbs}`,
+  square: `<rect x="-12" y="-12" width="24" height="24" rx="2" fill="${CRUMB}" stroke="${CRUST}" stroke-width="2.6"/>${crumbs}`,
+  triangle: `<path d="M0 -14 L14 11 L-14 11Z" fill="${CRUMB}" stroke="${CRUST}" stroke-width="2.6" stroke-linejoin="round"/>${crumbs}`,
+  rectangle: `<rect x="-16" y="-9" width="32" height="18" rx="2" fill="${CRUMB}" stroke="${CRUST}" stroke-width="2.6"/>${crumbs}`,
+  cube: `<g stroke="${CRUST}" stroke-width="2.2" stroke-linejoin="round"><path d="M-13 -6 L-7 -12 H13 L7 -6Z" fill="${LIGHT}"/><path d="M7 -6 L13 -12 V8 L7 14Z" fill="${DARK}"/><rect x="-13" y="-6" width="20" height="20" fill="${CRUMB}"/></g>`,
+  cuboid: `<g stroke="${CRUST}" stroke-width="2.2" stroke-linejoin="round"><path d="M-17 -3 L-11 -9 H17 L11 -3Z" fill="${LIGHT}"/><path d="M11 -3 L17 -9 V5 L11 11Z" fill="${DARK}"/><rect x="-17" y="-3" width="28" height="14" fill="${CRUMB}"/></g>`,
+};
+function breadBag(k) {
+  let pieces = '';
+  for (let i = 0; i < k; i += 1) {
+    const x = -27 + (i % 3) * 27, y = -18 - Math.floor(i / 3) * 26;
+    pieces += `<g transform="translate(${x} ${y}) scale(.8)">${BREAD[BREAD_SHAPES[i % BREAD_SHAPES.length]]}</g>`;
+  }
+  return `<ellipse cx="0" cy="2" rx="44" ry="7" fill="#0002"/><path d="M-43 0 L-41 -116 L41 -116 L43 0Z" fill="#fffdf8" opacity=".55"/>${pieces}<path d="M-43 0 L-41 -116 M41 -116 L43 0 M-43 0 H43" fill="none" stroke="#a9b8c4" stroke-width="3"/><path d="M-41 -116 Q-20 -127 0 -116 Q20 -127 41 -116" fill="none" stroke="#e0524a" stroke-width="3.5"/>`;
+}
+
 const PICTURE = {
   duck: () => duck(DUCK.duck),
   'mother-duck': () => duck(DUCK.mother),
@@ -66,7 +87,11 @@ const PICTURE = {
   'duck-under': () => DUCK_UNDER,
   // Flying: wings spread.
   'duck-flying': () => '<path d="M-24 4 Q-28 -8 -8 -8 H14 Q28 -8 34 -16 Q34 0 24 6 Q14 12 -6 12 Q-20 12 -24 4Z" fill="#fffdf8"/><path d="M-6 -6 Q4 -40 30 -44 Q22 -22 14 -4Z" fill="#e7e0d2"/><circle cx="-20" cy="-12" r="11" fill="#fffdf8"/><path d="M-29 -12 L-42 -9 L-29 -5Z" fill="#f2a23a"/><circle cx="-23" cy="-15" r="2.4" fill="#2b1a10"/>',
-  bread: () => '<path d="M-13 -6 Q-14 -13 -4 -12 Q6 -15 12 -9 Q16 -2 12 8 Q4 13 -8 11 Q-16 6 -13 -6Z" fill="#e9c58f" stroke="#b9853f" stroke-width="2.4"/><path d="M-6 -4 l4 3 M3 1 l5 -2 M-3 6 l3 -1" stroke="#c79a5e" stroke-width="2" stroke-linecap="round"/>',
+  // A piece of bread, cut as a geometric shape (the user, 9 December 2026): only how it looks, never asked
+  // about. i: which shape (BREAD_SHAPES), flat ones and solids drawn with depth.
+  bread: (i = 0) => BREAD[BREAD_SHAPES[i % BREAD_SHAPES.length]],
+  // A small see-through bag with k pieces of bread in it, in rows of three (the pond: which bag fits the ducks).
+  'bread-bag': (k = 3) => breadBag(k),
   // The bread board: ten places in two rows of five, coloured like every tray.
   'bread-board': () => field(5, 2, PLACE),
   bag: () => '<ellipse cx="0" cy="2" rx="22" ry="5" fill="#0002"/><path d="M-18 0 L-16 -44 L-8 -50 L0 -44 L8 -50 L16 -44 L18 0Z" fill="#d8b98a" stroke="#a9743c" stroke-width="3" stroke-linejoin="round"/><path d="M-10 -26 H10 M-10 -16 H10" stroke="#a9743c" stroke-width="2" opacity=".6"/>',
@@ -482,7 +507,7 @@ export const THINGS = Object.keys(PICTURE);
 // Half width and height of a thing, for rings and tap areas.
 export const THING_SIZE = {
   duck: [46, 42], 'mother-duck': [46, 42], duckling: [40, 38], 'duck-diving': [46, 42], 'duck-under': [48, 52], 'duck-flying': [46, 42],
-  bread: [30, 30], 'bread-board': [2.5 * PLACE, PLACE], bag: [22, 28], 'bag-empty': [22, 12],
+  bread: [30, 30], 'bread-bag': [46, 64], 'bread-board': [2.5 * PLACE, PLACE], bag: [22, 28], 'bag-empty': [22, 12],
   ...Object.fromEntries(SNACKS.map((k) => [k, [24, 24]])),
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
   napkin: [30, 30], crumpled: [26, 26], bin: [34, 40], blanket: [740, 140],

@@ -47,7 +47,7 @@
 //            "How many are on your plate?")
 import { situation, successors } from '../core/state-tree.js';
 import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
-import { groupQuestion, said, whoBrings, TEACHER, PARTNER } from '../core/cast.js';
+import { claimFits, groupQuestion, heardClaim, said, whoBrings, TEACHER, PARTNER } from '../core/cast.js';
 import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
 import { PACKS, table } from '../../content/lang/index.js';
@@ -119,7 +119,7 @@ export function fill(sentence, vars = {}, singular = {}, code = language()) {
 }
 
 // The scene context the scripts work with.
-export function makeContext({ model, plan, stage, cast, random, script, brought = [] }) {
+export function makeContext({ model, plan, stage, cast, random, script, brought = [], claims = [] }) {
   const roles = ['player', 'piko', ...(cast.guest ? ['guest'] : [])];
   const character = { player: cast.player, piko: 'piko', guest: cast.guest };
   const ctx = {
@@ -135,6 +135,15 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     talk: {},
     // Who brought what lately (the memory entry "brought"); ctx.brings() adds to it.
     brought,
+    // Whether the guest's claims the child heard lately were right (the memory entry "claims").
+    claims,
+    // Whether the guest's claim in this scene is right: drawn once per scene, about half and half over the days
+    // (src/core/cast.js, claimFits). A script draws it in show() and then makes the claim fit it: the true
+    // number, or a typical child's mistake.
+    guestRight() {
+      if (ctx.claimFits === undefined) ctx.claimFits = claimFits(ctx.claims, random);
+      return ctx.claimFits;
+    },
     asked: [],
     // Every answer of the child in this visit: { question, event, text, day, value, expected, none, correct, slow }.
     answers: [],
@@ -252,6 +261,11 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
 // Words with which a speaker speaks of themselves: such a sentence stays with them.
 const OWN = /\b(I|I'm|I'll|me|my|mine|myself|ich|mich|mir|mein\w*|\{hello\}|\{bye\})\b/i;
 
+// A yes/no claim of the guest was said: remember whether it was right, for the balance (claimFits).
+function heard(ctx, spec, who, right) {
+  if (who === PARTNER && spec.answer.kind === 'yesno') ctx.claims = heardClaim(ctx.claims, right);
+}
+
 // Answers that are said aloud. Doing something (tapping each, putting out, splitting) speaks for itself.
 const SPOKEN = ['number', 'picture', 'yesno', 'side', 'pick'];
 
@@ -322,6 +336,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
       await spec.before?.();
       ctx.claimant = who;
       await ctx.say(who, spec.claim);
+      heard(ctx, spec, who, spec.correct);
       if (who === p.asks) text = ctx.pick(talkNow().askHelp);
       await ctx.say(p.asks, named(text));
     } else {
@@ -373,6 +388,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
     await spec.before?.();
     ctx.claimant = claimant;
     await ctx.say(claimant, spec.claim);
+    heard(ctx, spec, claimant, spec.correct);
     await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular));
   } else {
     ({ asks, answers } = groupQuestion(ctx.roles, random));
@@ -392,9 +408,9 @@ async function ask(ctx, scene, { q, types, day, state }) {
   return { state, result: { mine: false, value: spec.correct, correct: true, type, spec } };
 }
 
-// Plays the visit. Returns { state, asked, answers, events, talk, brought }.
-export async function playVisit({ model, sm, plan, script, stage, cast, state, day, random = Math.random, brought = [] }) {
-  const ctx = makeContext({ model, plan, stage, cast, random, script, brought });
+// Plays the visit. Returns { state, asked, answers, events, talk, brought, claims }.
+export async function playVisit({ model, sm, plan, script, stage, cast, state, day, random = Math.random, brought = [], claims = [] }) {
+  const ctx = makeContext({ model, plan, stage, cast, random, script, brought, claims });
   let s = sm.start(plan.setup);
   ctx.world = s.world;
   await script.begin?.(ctx);
@@ -437,6 +453,7 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       ctx.byHand = false;
       ctx.countAlongSaid = false;
       ctx.invited = false;
+      ctx.claimFits = undefined;
       ctx.facts = (await scene.show?.(ctx)) ?? {};
       // The questions of this event that the situation allows and the scene can stage right now.
       const eventQuestions = model.activity[sm.activity].events.find((e) => e.id === event).questions;
@@ -464,5 +481,5 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
   // A thorough run reads the answers from the state the station returns, so every station passes them on
   // without knowing about it.
   if (plan.thorough) state = { ...state, answers: [...(state.answers ?? []), ...ctx.answers], events: [...(state.events ?? []), ...events] };
-  return { state, asked: ctx.asked, answers: ctx.answers, events, talk: ctx.talk, brought: ctx.brought };
+  return { state, asked: ctx.asked, answers: ctx.answers, events, talk: ctx.talk, brought: ctx.brought, claims: ctx.claims };
 }

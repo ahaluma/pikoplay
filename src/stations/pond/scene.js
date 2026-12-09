@@ -16,6 +16,8 @@ export const fromStage = (p) => ({ x: WATER.x + (p.x - POND_WATER.x * Q) / SCALE
 
 export const BOARD = { x: 720, y: 360 };
 export const BAG = { x: 880, y: 385 };
+// The three small bags of bread Piko brought (which bag has one piece for each duck?), right of the bread bag.
+export const BAGS = [{ x: 1000, y: 405 }, { x: 1110, y: 405 }, { x: 1220, y: 405 }];
 // Where the friends stand: player, Piko, guest. These are the seats of the pond backdrop, so a character that
 // walks there stands exactly on its seat. Off stage to the right before they arrive.
 const SEATS = layout().seats;
@@ -86,9 +88,9 @@ export const OUT_AGAIN = 560;
 // Places on the bread board: ten places in two rows of five.
 export const boardPlace = (i) => ({ x: BOARD.x - 96 + (i % 5) * 48, y: BOARD.y - 24 + Math.floor(i / 5) * 48 });
 
-const KIND = { duck: 'duck', diving: 'duck-diving', under: 'duck-under', flying: 'duck-flying', bread: 'bread', board: 'bread-board', bag: 'bag' };
+const KIND = { duck: 'duck', diving: 'duck-diving', under: 'duck-under', flying: 'duck-flying', bread: 'bread', breadBag: 'bread-bag', board: 'bread-board', bag: 'bag' };
 export const PICTURES = {
-  ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
+  ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, (i) => thingPicture(kind, i)])),
 };
 // Half width and height of each picture, for tap areas and rings.
 export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])) };

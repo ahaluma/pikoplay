@@ -16,4 +16,5 @@ export default [
   { id: 'anchors', what: 'the state of each anchor ladder (lower and upper bound)', purpose: 'direction', forget: 'never' },
   { id: 'greetings', what: 'each character\'s greeting pattern, how far it has got, and how often a borrowed word or a pattern struck the friends', purpose: 'pattern', forget: 'never' },
   { id: 'brought', what: 'who brought what lately, so that bringing things rotates', purpose: 'variety', forget: { keep: 6 } },
+  { id: 'claims', what: 'whether the guest\'s latest claims were right, so that they come out about half and half', purpose: 'variety', forget: { keep: 10 } },
 ];

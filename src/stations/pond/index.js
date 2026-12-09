@@ -1,6 +1,6 @@
 // The pond as the frame plays it: one visit of the planned activity, on the stage, through the visit runner.
 //
-//   play({ root, child, model, plan, speed, mute, timeLeft }) resolves to { state, brought }
+//   play({ root, child, model, plan, speed, mute, timeLeft }) resolves to { state, brought, claims }
 //     brought: who brought what lately, for the world's memory (bringing rotates)
 //     root   an empty element that fills the screen; the stage goes into it
 //     child  { id, name, age, character, countsTo, state, memory }; child.state.profile is { age, character, countsTo }
@@ -53,8 +53,8 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const scripted = new ScriptStage(stage, { backdrop: scene.backdrop(), toStage: scene.toStage, scale: scene.scale });
   const result = await playVisit({
     model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
-    state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],
+    state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought };
+  return { state: result.state, brought: result.brought, claims: result.claims };
 }

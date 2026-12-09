@@ -56,13 +56,13 @@ export default [
     // piece of bread for each duck; while ducks are under water, how many dived and how many there are in all;
     // from five, ducks landing or flying away.
     events: [
-      { id: 'feed-ducks.how-many', what: 'How many ducks are there?',
+      { id: 'feed-ducks.how-many', what: 'How many ducks are there? The guest fetches one piece of bread for each: the child\'s number (or bag, or count) goes on the board.',
         questions: [...ranged('N6:recognize'), ...ranged('N6:apply'), ...ranged('N4:do')], layout: 'spread', required: true },
       { id: 'feed-ducks.bread', what: 'Each duck gets one piece of bread. How many pieces do we need? Is it enough? The child puts the bread out, feeds the ducks and fetches more if some are still waiting.',
         questions: [...ranged('N8-same:apply'), ...ranged('N5:apply'), ...ranged('N5:check'), ...ranged('N8-same:check')], layout: 'spread', required: true },
-      { id: 'feed-ducks.dive', what: 'Some ducks dive for crumbs. Before they come up: how many dived, how many are under water, how many are there in all, where are more, and is a claim right?',
-        questions: ['N2:recognize', 'N2:check', ...ranged('N15:predict'), ...ranged('N7:predict'), ...ranged('N7:check'), ...ranged('N8-more:recognize')], layout: 'spread', hidden: true },
-      { id: 'feed-ducks.land', what: 'Ducks land, others fly away.',
+      { id: 'feed-ducks.dive', what: 'Some ducks dive for crumbs, and we wait until they are all back up. Before they come up: how many dived, how many are we still waiting for, how many are there in all (each gets a crumb), and is the guest right? Then they come up one by one.',
+        questions: ['N2:recognize', 'N2:check', ...ranged('N15:predict'), ...ranged('N7:predict'), ...ranged('N7:check')], layout: 'spread', hidden: true },
+      { id: 'feed-ducks.land', what: 'Ducks land, others fly away. Every duck gets bread: the child\'s number is the pieces (before the feeding) or the crumbs (after it).',
         questions: [...ranged('N9-more:recognize', [3, 5]), ...ranged('N9-more:apply', [3]), ...ranged('N9-fewer:recognize', [3, 5]), ...ranged('N16:apply'), ...ranged('N17:apply'), ...ranged('N16:check'), ...ranged('N17:check')], layout: 'spread', arriving: true },
     ],
   },

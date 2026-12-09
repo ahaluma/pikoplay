@@ -8,11 +8,19 @@ export default {
     big: ['Zähl die Enten, jede nur einmal, und ich zähle mit.', 'Du zählst die Enten, jede nur einmal. Ich zähle dabei mit.'],
     school: ['Zähl die Enten der Reihe nach, jede genau einmal. Ich zähle mit.', 'Zähl alle Enten, jede genau einmal. Ich zähle dabei mit.'],
   },
+  // Welche von Pikos drei kleinen Brottüten passt zu den Enten?
   'N6:apply': {
-    little: ['Welche Karte passt zu den Enten?', 'Schau die Enten an. Welche Karte passt?'],
-    middle: ['Hier sind die Enten. Welche Karte passt zu ihnen?', 'Welche Karte passt zu diesen Enten?'],
-    big: ['Schau dir die Enten an. Welche Karte passt zu ihnen?', 'Hier sind Enten. Welche der Karten passt zu ihnen?'],
-    school: ['Welche Karte passt genau zu den Enten hier?', 'Hier sind Enten. Welche Karte passt genau zu ihnen?'],
+    little: ['Welche Tüte passt zu den Enten?', 'Schau die Enten an. Welche Tüte passt?'],
+    middle: ['Welche Brottüte passt zu den Enten?', 'Schau dir die Enten an. Welche Tüte reicht genau?'],
+    big: ['Schau dir die Enten und die Tüten an. Welche Tüte passt?', 'In welcher Tüte ist genau genug Brot für die Enten?'],
+    school: ['Welche Tüte hat genau die richtige Menge Brot für diese Enten?', 'Schau dir die Enten an. Welche Brottüte passt genau zu ihnen?'],
+  },
+  // Eulentour erste.C1: „Wie viele Enten sind auf dem Teich?“ Der Gast holt gleich das Brot.
+  'N6:recognize': {
+    little: ['Wie viele Enten sind auf dem Teich?', 'Wie viele Enten wollen Brot?'],
+    middle: ['Wie viele Enten sind auf dem Teich?', 'Wie viele Enten warten auf Brot?'],
+    big: ['Wie viele Enten warten auf Brot?', 'Wie viele Enten schwimmen auf dem Teich?'],
+    school: ['Wie viele Enten warten auf dem Teich auf Brot?', 'Wie viele Enten sind es? Dann wissen wir, wie viel Brot wir holen.'],
   },
   // Eulentour brot.jede: "Jede Ente soll ein Brotstück bekommen." (gross: "…, sonst gibt es Streit.",
   // schule: "Ein Stück pro Ente, das ist die Regel.")
@@ -52,10 +60,10 @@ export default {
   },
   // Ein, zwei oder drei Enten tauchen: wie viele sind getaucht? Direkt gefragt, mit Punktkarten.
   'N2:recognize': {
-    little: ['Platsch! Wie viele Enten sind getaucht?', 'Abgetaucht! Wie viele Enten sind abgetaucht?', 'Ein paar Enten sind unter Wasser. Wie viele?'],
-    middle: ['Ein paar Enten sind getaucht. Wie viele?', 'Platsch! Wie viele Enten sind unter Wasser?', 'Wie viele Enten sind gerade abgetaucht?'],
-    big: ['Ein paar Enten tauchen nach Krümeln. Wie viele sind getaucht?', 'Platsch, schon sind sie unten! Wie viele Enten sind unter Wasser?', 'Hast du sie tauchen sehen? Wie viele waren es?'],
-    school: ['Ein paar Enten sind jetzt unter Wasser. Wie viele sind getaucht?', 'Platsch, ein paar Enten suchen unten nach Krümeln. Wie viele?', 'Du hast sie eben abtauchen sehen. Wie viele Enten waren es?'],
+    little: ['Platsch! Wie viele Enten sind getaucht? Auf die warten wir.', 'Abgetaucht! Wie viele Enten sind abgetaucht?', 'Ein paar Enten sind unter Wasser. Wie viele?'],
+    middle: ['Ein paar Enten sind getaucht. Auf wie viele warten wir?', 'Platsch! Wie viele Enten sind unter Wasser?', 'Wie viele Enten sind gerade abgetaucht? Wir warten, bis sie wieder da sind.'],
+    big: ['Ein paar Enten tauchen nach Krümeln. Wie viele sind getaucht?', 'Platsch, schon sind sie unten! Wie viele Enten sind unter Wasser?', 'Wir warten, bis alle wieder oben sind. Wie viele sind getaucht?'],
+    school: ['Ein paar Enten sind jetzt unter Wasser. Wie viele sind getaucht?', 'Platsch, ein paar Enten suchen unten nach Krümeln. Auf wie viele warten wir?', 'Du hast sie eben abtauchen sehen. Wie viele Enten waren es?'],
   },
   // Somebody says how many dived.
   'N2:check': {
@@ -66,17 +74,17 @@ export default {
   },
   // The ones on top are visible; how many are under the water?
   'N15:predict': {
-    little: ['Es sind {n} Enten. {m} sind oben. Wie viele sind unter Wasser?', 'Es waren {n} Enten. {m} sind noch oben. Wie viele sind getaucht?'],
-    middle: ['Es sind {n} Enten, {m} schwimmen oben. Wie viele sind unter Wasser?', '{n} Enten insgesamt, {m} sind oben. Wie viele sind getaucht?'],
-    big: ['Es waren {n} Enten, {m} sind noch oben. Wie viele sind unter Wasser?', '{n} Enten sind es, aber nur {m} schwimmen oben. Wie viele sind getaucht?'],
-    school: ['{n} Enten waren da, und {m} sind oben geblieben. Wie viele sind jetzt unter Wasser?', 'Von {n} Enten schwimmen {m} oben. Wie viele tauchen gerade nach Krümeln?'],
+    little: ['Es sind {n} Enten. {m} sind oben. Auf wie viele warten wir?', 'Es waren {n} Enten. {m} sind noch oben. Wie viele sind getaucht?'],
+    middle: ['Es sind {n} Enten, {m} schwimmen oben. Auf wie viele warten wir noch?', '{n} Enten insgesamt, {m} sind oben. Wie viele sind unter Wasser?'],
+    big: ['Es waren {n} Enten, {m} sind noch oben. Auf wie viele warten wir noch?', '{n} Enten sind es, aber nur {m} schwimmen oben. Wie viele sind getaucht?'],
+    school: ['{n} Enten waren da, und {m} sind oben geblieben. Auf wie viele warten wir noch?', 'Von {n} Enten schwimmen {m} oben. Wie viele sind gerade unter Wasser?'],
   },
   // The ones under the water still count: how many are there in all?
   'N7:predict': {
-    little: ['Gleich kommen alle wieder hoch. Wie viele Enten sind es dann?', 'Bald sind alle Enten wieder oben. Wie viele sind das dann?'],
-    middle: ['Wenn alle wieder oben sind, wie viele Enten sind es?', 'Gleich sind alle Enten wieder oben. Wie viele sind es dann?'],
-    big: ['Gleich tauchen sie wieder auf. Wie viele Enten sind es dann?', 'Denk auch an die Enten unter Wasser. Wie viele Enten sind es insgesamt?'],
-    school: ['Ein paar sind unter Wasser. Wenn alle wieder oben sind, wie viele Enten sind es?', 'Zähl die Enten unter Wasser mit. Wie viele Enten sind es insgesamt?'],
+    little: ['Gleich kommen alle wieder hoch und kriegen Krümel. Wie viele Enten sind es dann?', 'Bald sind alle Enten wieder oben. Wie viele sind das dann?'],
+    middle: ['Wenn alle wieder oben sind, gibt es Krümel. Wie viele Enten sind es dann?', 'Gleich kommen die Enten zum Krümelessen hoch. Wie viele sind es dann?'],
+    big: ['Gleich tauchen sie wieder auf, und dann gibt es Krümel. Wie viele Enten sind es dann?', 'Denk auch an die Enten unter Wasser. Wie viele Enten wollen Krümel?'],
+    school: ['Ein paar sind unter Wasser. Wenn alle wieder oben sind, gibt es Krümel. Wie viele Enten sind es dann?', 'Zähl die Enten unter Wasser mit. Wie viele Enten wollen insgesamt Krümel?'],
   },
   // A claim about all the ducks while some are under the water.
   'N7:check': {
@@ -84,13 +92,6 @@ export default {
     middle: ['{who} sagt: Jetzt sind es nur noch {n} Enten. Stimmt das?', '{who} meint, es sind jetzt {n} Enten insgesamt. Stimmt das?'],
     big: ['{who} schaut aufs Wasser und sagt: Jetzt sind es {n} Enten. Stimmt das?', '{who} ist sicher, es sind jetzt {n} Enten insgesamt. Stimmt das?'],
     school: ['{who} behauptet, auf dem Teich sind jetzt {n} Enten. Stimmt das?', '{who} sagt, mit denen unter Wasser sind es {n} Enten. Stimmt das?'],
-  },
-  // More on top, or more under the water?
-  'N8-more:recognize': {
-    little: ['Sind oben mehr Enten oder unter Wasser?', 'Wo sind mehr Enten, oben oder unten im Wasser?'],
-    middle: ['Sind mehr Enten oben oder unter Wasser?', 'Wo sind mehr Enten, oben oder unter Wasser?'],
-    big: ['Ein paar sind oben, ein paar unter Wasser. Wo sind mehr Enten?', 'Denk auch an die Enten, die getaucht sind. Sind mehr oben oder unter Wasser?'],
-    school: ['Vergleiche die Enten oben mit denen unter Wasser. Wo sind mehr?', 'Ein paar sind oben geblieben, ein paar getaucht. Welche Gruppe hat mehr Enten?'],
   },
   // Enten landen oder fliegen weg (ab fünf), erzählt wie am Teich, nicht als Rechnung. Eulentour: landen.*.
   'N16:apply': {
