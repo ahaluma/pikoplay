@@ -164,7 +164,7 @@ test('the player\'s character never answers a group question in the child\'s pla
     const { stage } = await run(seed);
     const lines = stage.log;
     for (let i = 1; i < lines.length; i++) {
-      if (/(Yes, that is right|I do not think so|is missing|are missing)/.test(lines[i].text ?? '') && /\?$/.test(lines[i - 1].text ?? '')) {
+      if (/(Yes, that is right|Yes, that's right|I do not think so|I don't think so|is missing|are missing)/.test(lines[i].text ?? '') && /\?$/.test(lines[i - 1].text ?? '')) {
         assert.notEqual(lines[i].character, 'fox', `seed ${seed}: the player's character answered "${lines[i].text}"`);
       }
     }
@@ -238,7 +238,7 @@ test('a claim is said by the one who makes it before anybody asks about it, and 
         // Whoever answers, agrees, says "Let's check." or counts next is somebody else (unless Piko is alone).
         const after = said.slice(i + 1, i + 5).filter((x) => x.text && !/\?$/.test(x.text));
         if (guest) for (const x of after.slice(0, 3)) {
-          if (/^(Yes, that is right|Hmm, I do not think so|I think so too|Let us count)/.test(x.text)) assert.notEqual(x.character, claim.character, `seed ${seed}: ${x.character} judges their own claim "${claim.text}" with "${x.text}"`);
+          if (/^(Yes, that is right|Yes, that's right|Hmm, I do not think so|I don't think so|I think so too|Let us count|Let's count)/.test(x.text)) assert.notEqual(x.character, claim.character, `seed ${seed}: ${x.character} judges their own claim "${claim.text}" with "${x.text}"`);
         }
       });
     }

@@ -26,7 +26,7 @@ export default {
 
   // ---------- Arriving (Eulentour ankommen.*, decke.*, auspacken.*, saft.*)
   arrive: [
-    [['a', 'This is a nice spot.'], ['b?', 'And the grass is so soft.'], ['p', 'Shall we stay here?'], ['a', 'Yes, we stay here.']],
+    [['a', 'This is a nice spot.'], ['b?', 'And the grass is so soft.'], ['p', 'Shall we stay here?'], ['a', "Yes, let's stay here."]],
     [['a', 'It is lovely here.'], ['p', 'Is there room for all of us?'], ['a', 'Yes, plenty of room.']],
     [['a', 'The sun is shining here.'], ['b?', 'I like it here.'], ['p', 'Can I stand next to you?'], ['a', 'Of course.']],
     [['a', 'I am hungry.'], ['p', 'Shall we have our picnic here?'], ['a', 'Yes, this is a good spot.']],
@@ -39,7 +39,7 @@ export default {
   unpack: [
     [['a', 'I will get my plate.'], ['b?', 'My napkin is here too.']],
     [['a', 'Here is my plate.'], ['p', 'Where is mine?'], ['a', 'Right in front of you.']],
-    [['a', 'Now we unpack.'], ['b?', 'I am done already.']],
+    [['a', "Let's unpack."], ['b?', 'I am done already.']],
   ],
   // Who brought the snack (Eulentour tablett.*). broughtMine: the player's character brought it, and only asks.
   brought: [
@@ -53,11 +53,11 @@ export default {
   ],
 
   // ---------- The tray
-  onTray: ['I will put them on the tray.', 'Onto the tray with them.'],
+  onTray: ['I will put them on the tray.', 'They go on the tray.'],
   whyCount: {
     little: ['Everybody wants some.', 'They are for all of us.'],
     middle: ['Everybody should get some.', 'We want to share them.'],
-    big: ['Everybody should get some, so let us see how many there are.', 'We want to share them fairly.'],
+    big: ["Everybody should get some. Let's see how many there are.", 'We want to share them fairly.'],
   },
   soMany: ['That is a lot of {snacks}.', 'So many {snacks}!'],
   keepForLater: { little: ['The others stay in the box.', 'Some go back in the box.'], middle: ['That is too many for now. The others go back in the box.', 'We keep some for later.'] },
@@ -72,7 +72,7 @@ export default {
     [['a', 'Who shares them out today?'], ['p', 'Can I share them out?'], ['a', 'Yes, please.']],
     [['a', 'You share them out today.'], ['b?', 'Good idea.']],
   ],
-  iShare: ['I will share them out. One for you, one for me.', 'I will share them out, one each, round and round.'],
+  iShare: ['I will share them out. One for you, one for me.', "I'll give everybody one, then another, round and round."],
   iHelp: ['I will help you.', 'I will share out the rest.'],
   eachHas: ['Everybody has {k}.', 'Now everybody has {k}.'],
   thanks: ['Thank you.', 'That looks delicious.', 'I am happy with that.'],
@@ -81,8 +81,8 @@ export default {
   canIHaveOne: ['Can I have one?', 'May I have one of yours?'],
   forYou: 'Here, this one is for you.',
   forName: (name) => `This one is for ${name}.`,
-  putBack: ['We put this one back. Then everybody has {k}.', 'This one goes back on the tray, so everybody has {k}.'],
-  putBackMany: ['We put these back. Then everybody has {k}.', 'These go back on the tray, so everybody has {k}.'],
+  putBack: ["Let's put this one back. Then everybody has {k}.", 'This one goes back on the tray, so everybody has {k}.'],
+  putBackMany: ["Let's put these back. Then everybody has {k}.", 'These go back on the tray, so everybody has {k}.'],
   leftOver: (n) => (n === 0 ? 'None are left over.' : `${W(n)} ${n === 1 ? 'is' : 'are'} left over.`),
 
   // ---------- One more, comparing, spreading out
@@ -95,16 +95,16 @@ export default {
   iHaveMore: 'I have more.',
   me: 'me',
   bothHave: (mine, name, theirs) => `You have ${word(mine, 'en')}, ${name} has ${word(theirs, 'en')}.`,
-  lookPlates: ['Let us look at our plates.', 'How did it come out?'],
+  lookPlates: ['Let us look at our plates.', "Let's see how many everybody has."],
   claimSame: ['I think we all have the same number.', 'We all have the same number, I think.'],
-  meToo: 'Then we take one more from the box too. Now it is fair again.',
+  meToo: "Then we'll each take one more from the box too. Now it's fair again.",
   spreadMine: 'I will spread mine out.',
   claimSpread: (n) => `Now I have ${word(n, 'en')}.`,
-  stillN: (n) => `Still ${word(n, 'en')}. They are only spread out.`,
+  stillN: (n) => `Still ${word(n, 'en')}. They're just spread out more.`,
 
   // ---------- Eating and tidying up (Eulentour appetit.*, satt.*, tuecher.*, aufraeumen.*, weiter.*)
-  takeRest: ['We take the rest along.', 'We will eat the rest later.'],
-  appetit: ['Enjoy your meal!', 'Let us eat.', 'Now we eat.'],
+  takeRest: ["Let's take the rest with us.", 'We will eat the rest later.'],
+  appetit: ['Enjoy your meal!', 'Let us eat.', 'Time to eat!'],
   full: ['That was delicious.', 'I am full.', 'They were so sweet.', 'That was lovely.'],
   napkins: [
     [['a', 'Who takes the napkins to the bin?'], ['b?', 'I will take mine.']],
@@ -112,15 +112,15 @@ export default {
     [['a', 'The napkins go in the bin.'], ['b?', 'Thank you.']],
   ],
   tidy: [
-    [['a', 'Now we tidy up.'], ['b?', 'My things are packed.'], ['a', 'Mine too.']],
+    [['a', "Now let's tidy up."], ['b?', 'My things are packed.'], ['a', 'Mine too.']],
     [['a', 'I will pack my plate.'], ['p', 'Where does the tray go?'], ['a', 'Into the backpack.']],
-    [['a', 'I will roll up the blanket.'], ['b?', 'Good. Then we do not forget anything.']],
+    [['a', 'I will roll up the blanket.'], ['b?', "Good. Then we won't forget anything."]],
   ],
   moveOn: [
-    [['a', 'Let us go on.'], ['p', 'Where are we going now?'], ['a', 'Let us look at the signpost.']],
+    [['a', "Let's keep going."], ['p', 'Where are we going now?'], ['a', 'Let us look at the signpost.']],
     [['a', 'That was a lovely picnic.'], ['p', 'Shall we go on?'], ['a', 'Yes, come on.']],
   ],
 
   letUsCount: 'Let us count.',
-  right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
+  right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 };

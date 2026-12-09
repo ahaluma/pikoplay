@@ -38,7 +38,7 @@ export default {
     [['a', 'Ich habe Hunger.'], ['p', 'Machen wir hier Picknick?'], ['a', 'Ja, hier ist eine gute Stelle.']],
   ],
   blanket: [
-    [['a', 'Ich breite die Decke aus.'], ['b?', 'Ich halte die Ecke.']],
+    [['a', 'Ich breite die Decke aus.'], ['b?', 'Ich halte die Ecke fest.']],
     [['a', 'Ich habe die Decke dabei.'], ['p', 'Ist die weich?'], ['a', 'Ganz weich.']],
     [['p', 'Soll ich bei der Decke helfen?'], ['a', 'Danke. Jetzt liegt sie gerade.']],
   ],
@@ -59,7 +59,7 @@ export default {
   ],
 
   // ---------- Das Tablett
-  onTray: ['Ich lege sie auf das Tablett.', 'Ab auf das Tablett.'],
+  onTray: ['Ich lege sie auf das Tablett.', 'Ab aufs Tablett.'],
   whyCount: {
     little: ['Jeder will welche.', 'Die sind für uns alle.'],
     middle: ['Jeder soll welche bekommen.', 'Wir wollen sie teilen.'],
@@ -79,7 +79,7 @@ export default {
     [['a', 'Wer verteilt heute?'], ['p', 'Darf ich austeilen?'], ['a', 'Ja, gerne.']],
     [['a', 'Du verteilst sie heute.'], ['b?', 'Gute Idee.']],
   ],
-  iShare: ['Ich teile aus. {Einer} für dich, {einer} für mich.', 'Ich verteile sie, immer reihum.'],
+  iShare: ['Ich teile aus. {Einer} für dich, {einer} für mich.', 'Ich verteile sie der Reihe nach.'],
   // Eulentour helfe.A1
   iHelp: ['Ich helfe dir.', 'Ich verteile den Rest.'],
   // Eulentour einigen.A1, P2a.jederHat
@@ -108,7 +108,7 @@ export default {
   iHaveMore: 'Ich habe mehr.',
   me: 'ich',
   bothHave: (mine, name, theirs) => `Du hast ${word(mine, 'de')}, ${name.nom ?? name} hat ${word(theirs, 'de')}.`,
-  lookPlates: ['Schauen wir mal auf unsere Teller.', 'Wie ist es ausgegangen?'],
+  lookPlates: ['Schauen wir mal auf unsere Teller.', 'Mal sehen, wie viele jeder hat.'],
   // Eulentour 6c.C1
   claimSame: ['Ich glaube, wir haben alle gleich viele.', 'Wir haben alle gleich viele, glaube ich.'],
   meToo: 'Dann nehmen wir uns auch noch {einen} aus der Dose. Jetzt ist es wieder gerecht.',
@@ -127,7 +127,7 @@ export default {
     [['a', 'Die Papiertücher kommen in den Mülleimer.'], ['b?', 'Danke.']],
   ],
   tidy: [
-    [['a', 'Jetzt räumen wir auf.'], ['b?', 'Meine Sachen sind drin.'], ['a', 'Meine auch.']],
+    [['a', 'Jetzt räumen wir auf.'], ['b?', 'Meine Sachen sind schon eingepackt.'], ['a', 'Meine auch.']],
     [['a', 'Ich packe meinen Teller ein.'], ['p', 'Wohin kommt das Tablett?'], ['a', 'Das Tablett kommt in den Rucksack.']],
     [['a', 'Die Decke rolle ich ein.'], ['b?', 'Gut. Dann vergessen wir nichts.']],
   ],
