@@ -32,9 +32,9 @@ export default {
 
   // ---------- Ankommen (Eulentour ankommen.*, decke.*, auspacken.*, saft.*)
   arrive: [
-    [['a', 'Hier ist eine schöne Stelle.'], ['b?', 'Lass uns hier sitzen.'], ['p', 'Bleiben wir hier?'], ['a', 'Ja, hier bleiben wir.']],
+    [['a', 'Hier ist eine schöne Stelle.'], ['b?', 'Und das Gras ist so weich.'], ['p', 'Bleiben wir hier?'], ['a', 'Ja, hier bleiben wir.']],
     [['a', 'Hier ist es schön.'], ['p', 'Ist hier Platz für uns alle?'], ['a', 'Ja, Platz genug.']],
-    [['a', 'Hier scheint die Sonne.'], ['b?', 'Hier will ich sitzen.'], ['p', 'Darf ich mich daneben setzen?'], ['a', 'Na klar.']],
+    [['a', 'Hier scheint die Sonne.'], ['b?', 'Hier gefällt es mir.'], ['p', 'Darf ich mich neben dich stellen?'], ['a', 'Na klar.']],
     [['a', 'Ich habe Hunger.'], ['p', 'Machen wir hier Picknick?'], ['a', 'Ja, hier ist eine gute Stelle.']],
   ],
   blanket: [
@@ -47,11 +47,6 @@ export default {
     [['a', 'Hier ist mein Teller.'], ['p', 'Wo ist meiner?'], ['a', 'Direkt vor dir.']],
     [['a', 'Jetzt packen wir aus.'], ['b?', 'Ich bin schon fertig.']],
   ],
-  juice: [
-    [['a', 'Wer hat Durst?'], ['b?', 'Ich, bitte.'], ['a', 'Apfelsaft gibt es nachher.']],
-    [['a', 'Ich habe Apfelsaft dabei.'], ['p', 'Ist der Saft für uns alle?'], ['a', 'Ja, jeder bekommt einen Becher voll.']],
-    [['p', 'Hat jemand Saft dabei?'], ['a', 'Ja, im Korb. Den trinken wir nachher.']],
-  ],
   // Eulentour tablett.*
   brought: [
     [['a', 'Ich habe heute {snacks} dabei.'], ['b?', 'Schön, ich liebe {snacks}.'], ['p', 'Essen wir sie gleich?'], ['a', 'Ja, gleich.']],
@@ -59,7 +54,7 @@ export default {
     [['p', 'Was ist in deiner Dose?'], ['a', 'Heute gibt es {snacks}.'], ['b?', 'Ich liebe {snacks}.']],
   ],
   broughtMine: [
-    [['a', 'Du hast heute eine Dose dabei.'], ['p', 'Soll ich sie aufmachen?'], ['a', '{Snacks}! Die mag ich am liebsten.']],
+    [['a', 'Du hast heute eine Dose dabei.'], ['p', 'Schauen wir mal rein?'], ['a', '{Snacks}! Die mag ich am liebsten.']],
     [['a', 'Was hast du mitgebracht?'], ['p', 'Essen wir meine {snacks}?'], ['a', 'Oh ja, die mag ich sehr.']],
   ],
 
@@ -98,12 +93,14 @@ export default {
   forYou: 'Hier, {der} ist für dich.',
   forName: (name) => `{Der} ist für ${name.acc ?? name}.`,
   putBack: ['{Den} legen wir zurück. Dann hat jeder {k}.', '{Der} kommt zurück auf das Tablett. So hat jeder {k}.'],
+  putBackMany: ['Die legen wir zurück. Dann hat jeder {k}.', 'Die kommen zurück auf das Tablett. So hat jeder {k}.'],
   // Eulentour 6f.uebrig
   leftOver: (n) => (n === 0 ? 'Nichts ist übrig.' : n === 1 ? '{Einer} ist übrig.' : `${W(n)} sind übrig.`),
 
   // ---------- Noch einer, vergleichen, auseinanderlegen
   // Eulentour 6d.wenn, 6d.dannHabe
   oneLeft: 'Auf dem Tablett liegt noch {einer}. {Den} kannst du haben.',
+  someLeft: 'Auf dem Tablett liegen noch welche. Du kannst noch {einen} haben.',
   moreInBox: 'In der Dose sind noch welche. Du bekommst noch {einen}.',
   thenIHave: (n) => `Dann habe ich ${word(n, 'de')}.`,
   youHave: (n) => `Du hast ${word(n, 'de')}.`,
@@ -131,7 +128,7 @@ export default {
   ],
   tidy: [
     [['a', 'Jetzt räumen wir auf.'], ['b?', 'Meine Sachen sind drin.'], ['a', 'Meine auch.']],
-    [['a', 'Ich packe meinen Teller ein.'], ['p', 'Wohin kommt das Tablett?'], ['a', 'Das Tablett kommt in den Korb.']],
+    [['a', 'Ich packe meinen Teller ein.'], ['p', 'Wohin kommt das Tablett?'], ['a', 'Das Tablett kommt in den Rucksack.']],
     [['a', 'Die Decke rolle ich ein.'], ['b?', 'Gut. Dann vergessen wir nichts.']],
   ],
   moveOn: [

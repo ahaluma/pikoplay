@@ -166,6 +166,12 @@ events['pour-juice.which-more'] = {
     for (const r of ctx.roles) await pour(ctx, 'bottle', cupOf(ctx, r), amounts[r] ?? (less + more) / 2);
     return { other, wide, rich, poor: rich === 'player' ? other : 'player', give: (more - less) / 2 };
   },
+  // With three cups on the blanket, the two the question is about are pointed at.
+  async prepare(ctx, type) {
+    if (type !== 'M4:recognize') return;
+    ctx.stage.point?.(cupOf(ctx, 'player'));
+    ctx.stage.point?.(cupOf(ctx, ctx.facts.other));
+  },
   questions: {
     // Only the child is asked (childOnly): "I have more" is the child's answer; a friend would speak of their own cup.
     'M4:recognize': (ctx) => {
@@ -189,6 +195,10 @@ events['pour-juice.which-more'] = {
       }
       ctx.stage.point?.(cupOf(ctx, f.rich));
       await ctx.say(who, f.rich === 'player' ? L().moreInYours : f.rich === who ? L().moreInMine : L().moreIn(ctx.name(f.rich)));
+    } else if (f.wide) {
+      // Everybody agreed: the wide cup still goes into one like the others, so "the same" can be seen in the end.
+      await ctx.say(f.other, L().pourIntoSame);
+      await changeCup(ctx, f.other, false);
     }
     // It is poured fair: the one with more gives some over; the child's juice is poured by a friend.
     if (f.rich === 'player') await ctx.say(f.other, L().pourFromYours);
@@ -203,11 +213,12 @@ events['pour-juice.pour-over'] = {
   async show(ctx) {
     await pourForAll(ctx);
     const who = friends(ctx).find((r) => !ctx.juice.cups[cupOf(ctx, r)].wide) ?? ctx.friend();
-    if (ctx.juice.cups[cupOf(ctx, who)].wide) {
+    const hadWide = ctx.juice.cups[cupOf(ctx, who)].wide;
+    if (hadWide) {
       await ctx.say(who, L().pourBack);
       await changeCup(ctx, who, false);
     }
-    await ctx.say(who, ctx.pick(L().wantWide));
+    await ctx.say(who, ctx.pick(hadWide ? L().wideAgain : L().wantWide));
     const wide = await newCup(ctx, true, BESIDE[who]);
     return { who, wide };
   },
