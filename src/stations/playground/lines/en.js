@@ -16,17 +16,17 @@ export default {
   meSay: 'Me.',
   nameSay: (n) => `${cap(n)}.`,
   numberSay: (n) => `${cap(NUMBER[n])}.`,
-  right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
+  right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 
   // ---------- Arriving (Eulentour r.ankommen.*)
   arrive: [
-    [['a', '{Look|Look}, the slide has new steps, made of blocks.'], ['b?', 'Some are waiting already.'], ['p', 'Can we slide too?'], ['a', 'Yes. Then we join the line.']],
+    [['a', '{Look|Look}, the slide has new steps, made of blocks.'], ['b?', 'Some are waiting already.'], ['p', 'Can we slide too?'], ['a', "Yes. Let's get in line."]],
     [['a', 'I want to slide.'], ['b?', 'The steps are made of soft blocks now.'], ['p', 'Do we have to wait?'], ['a', 'Yes, we wait for our turn.']],
   ],
 
   // ---------- Who is first (Eulentour r.vorne, r.vorneIst)
   lineThere: ['{Look|Look} how many want to slide.', 'There is a line on the steps.'],
-  frontIsTop: 'Whoever stands at the top is first.',
+  frontIsTop: 'The one at the very top is first.',
   frontIs: (n) => `${cap(n)} is first.`,
 
   // ---------- The steps of blocks (new in PikoPlay)
@@ -56,20 +56,20 @@ export default {
   stillWaiting: (n) => (n === 1 ? 'Now only one is waiting.' : `Now ${NUMBER[n]} are still waiting.`),
 
   // ---------- Joining the line (Eulentour r.komm, r.stell, r.zwischen, r.vor, r.ichStelle, r.hierStelle)
-  weJoin: ['Now we join the line.', 'Let us stand in the line too.'],
-  comeHere: ['Come, here is room.', 'You can stand here.'],
+  weJoin: ["Now let's get in line too.", "Let's line up too."],
+  comeHere: ["Come, there's room here.", 'You can stand here.'],
   standHere: 'Here.',
   placeName: (i) => `the ${ORDINAL[i]} place`,
   inFrontOf: (n) => `in front of ${n}`,
   between: (a, b) => `between ${a} and ${b}`,
   claimPlace: (i) => `I am in the ${ORDINAL[i]} place.`,
   hereIs: (i) => `Here is the ${ORDINAL[i]} place.`,
-  roomBetween: (a, b) => `Here is the room, between ${a} and ${b}.`,
-  roomInFront: (n) => `Here is the room, in front of ${n}.`,
+  roomBetween: (a, b) => `There's room here, between ${a} and ${b}.`,
+  roomInFront: (n) => `There's room here, in front of ${n}.`,
   isInPlace: (n, i) => `${cap(n)} is in the ${ORDINAL[i]} place.`,
 
   // ---------- Waiting (Eulentour r.werVor, r.stehtVor, r.ichVor)
-  waiting: ['Waiting is not easy.', 'It will be our turn soon.'],
+  waiting: ['Waiting is hard.', 'It will be our turn soon.'],
   relPlace: (dir) => side[dir],
   iAm: (dir) => `I am standing ${side[dir]}.`,
   isRel: (n, dir) => `${cap(n)} is standing ${side[dir]}.`,
@@ -82,7 +82,7 @@ export default {
   yourTurn: 'Now it is your turn.',
   myTurn: 'My turn!',
   moveOn: [
-    [['a', 'That was fast.'], ['b?', 'Again!'], ['p', 'Can we come back tomorrow?'], ['a', 'Yes. Come, we go back over the bridge.']],
+    [['a', 'That was fast.'], ['b?', 'Again!'], ['p', 'Can we come back tomorrow?'], ['a', "Yes. Come on, let's go back over the bridge."]],
     [['a', 'Everybody had a turn.'], ['p', 'Shall we go back?'], ['a', 'Yes. Back over the bridge.']],
   ],
 };

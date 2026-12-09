@@ -16,7 +16,7 @@ export default {
   meSay: 'Ich.',
   nameSay: (n) => `${cap(n.nom)}.`,
   numberSay: (n) => `${cap(ZAHL[n])}.`,
-  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Hm, ich glaube nicht.'),
+  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 
   // ---------- Ankommen (Eulentour r.ankommen.*)
   arrive: [
@@ -26,7 +26,7 @@ export default {
 
   // ---------- Wer ist vorne (Eulentour r.vorne, r.vorneIst)
   lineThere: ['{Schau|Schaut} mal, wie viele rutschen wollen.', 'Auf der Treppe steht schon eine Reihe.'],
-  frontIsTop: 'Vorne ist, wer ganz oben steht.',
+  frontIsTop: 'Wer ganz oben steht, ist der Erste.',
   frontIs: (n) => `${cap(n.nom)} steht vorne.`,
 
   // ---------- Die Treppe aus Blöcken (neu in PikoPlay, direkt auf Deutsch)
@@ -64,8 +64,8 @@ export default {
   between: (a, b) => `zwischen ${a.acc} und ${b.acc}`,
   claimPlace: (i) => `Ich stehe an ${TER[i]} Stelle.`,
   hereIs: (i) => `Hier ist die ${TE[i]} Stelle.`,
-  roomBetween: (a, b) => `Hier ist der Platz, zwischen ${a.dat} und ${b.dat}.`,
-  roomInFront: (n) => `Hier ist der Platz, vor ${n.dat}.`,
+  roomBetween: (a, b) => `Hier ist Platz, zwischen ${a.dat} und ${b.dat}.`,
+  roomInFront: (n) => `Hier ist Platz, vor ${n.dat}.`,
   isInPlace: (n, i) => `${cap(n.nom)} steht an ${TER[i]} Stelle.`,
 
   // ---------- Warten (Eulentour r.werVor, r.stehtVor, r.ichVor)
