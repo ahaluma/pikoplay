@@ -112,6 +112,7 @@ export default {
   longer: { me: 'Deine Reihe ist länger.', piko: 'Meine Reihe ist länger.' },
   longerSay: { me: 'Meine Reihe ist länger.', piko: 'Deine Reihe ist länger.' },
   morePairs: (n) => (n === 1 ? 'Ein Paar mehr.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][n] ?? n} Paare mehr.`),
+  moreBalls: (n) => (n === 1 ? 'Eine Kugel mehr.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][n] ?? n} Kugeln mehr.`),
   // ---------- Perlen verstecken (Eulentour pe.*)
   beadsOn: (n) => `An der Kette sind ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n} Perlen.`,
   cover: {

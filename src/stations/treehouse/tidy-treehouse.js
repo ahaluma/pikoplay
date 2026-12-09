@@ -292,12 +292,14 @@ events['tidy-treehouse.missing'] = {
       await ctx.say('piko', L().empty(missing));
     }
     // Under the nest: the player's character goes and brings the balls (it takes its turn in bringing).
-    await tell(ctx, 'underNest');
-    await ctx.stage.walk(ctx.character('player'), NEST.next, 900);
+    // The balls roll into sight first, so there is something to see under the nest when somebody says so.
     for (let j = n - missing; j < n; j++) {
       await ctx.stage.add(ballId(j), P.ball(j % 3), { x: NEST.under.x + (j - n + missing) * 18, y: NEST.under.y + 20 }, { size: SIZE.ball, layer: 'front' });
       v.balls.push(ballId(j));
     }
+    ctx.stage.point?.(ballId(n - missing));
+    await tell(ctx, 'underNest');
+    await ctx.stage.walk(ctx.character('player'), NEST.next, 900);
     await ctx.stage.walk(ctx.character('player'), STAND.player, 900);
     for (let j = n - missing; j < n; j++) await ctx.stage.move(ballId(j), HOLLOW(j, n), 350);
     v.inTrack = n;

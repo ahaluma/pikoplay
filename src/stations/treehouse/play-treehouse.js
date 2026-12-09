@@ -219,6 +219,8 @@ events['play-treehouse.left'] = {
 
 // After memory, when somebody has more: how many more pairs is that (N19 recognize)? Piko shows the pairs past the
 // end of the shorter row. (Eulentour d.wieviele, d.mehr)
+// After the colour game the rows hold balls, not pairs.
+const moreSay = (ctx, n) => (ctx.v.choice === 'colours' ? L().moreBalls(n) : L().morePairs(n));
 events['play-treehouse.more'] = {
   async show(ctx) {
     const g = ctx.v.game, long = g.me.length > g.piko.length ? 'me' : 'piko', short = long === 'me' ? 'piko' : 'me';
@@ -231,13 +233,13 @@ events['play-treehouse.more'] = {
     'N19:recognize': (ctx) => (ctx.facts.diff >= 1 ? {
       childOnly: true,
       answer: { kind: 'number', options: numberCards(ctx.facts.diff, ctx.facts.shift ?? 1, { min: 1, max: 6 }) },
-      correct: ctx.facts.diff, say: (n) => L().morePairs(n),
+      correct: ctx.facts.diff, say: (n) => moreSay(ctx, n),
     } : null),
   },
   async reveal(ctx, result) {
     if (result && ctx.agreed) return;
     for (const id of ctx.facts.extra) ctx.stage.point?.(id);
-    await ctx.say('piko', L().morePairs(ctx.facts.diff));
+    await ctx.say('piko', moreSay(ctx, ctx.facts.diff));
   },
 };
 

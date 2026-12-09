@@ -110,6 +110,7 @@ export default {
   longer: { me: 'Your row is longer.', piko: 'My row is longer.' },
   longerSay: { me: 'My row is longer.', piko: 'Your row is longer.' },
   morePairs: (n) => (n === 1 ? 'One more pair.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six'][n] ?? n} more pairs.`),
+  moreBalls: (n) => (n === 1 ? 'One more ball.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six'][n] ?? n} more balls.`),
   // ---------- Hiding beads (Eulentour pe.*)
   beadsOn: (n) => `There are ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? n} beads on the string.`,
   cover: {
