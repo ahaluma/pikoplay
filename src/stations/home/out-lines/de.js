@@ -6,14 +6,14 @@ export default {
   // Was das Kind antippt, sagt seine Figur.
   yes: 'Ja.',
   no: 'Nein.',
-  goOut: ['Dann gehen wir wieder zur Kreuzung.', 'Gut. Zurück zum Wegweiser.'],
+  goOut: ['Dann gehen wir wieder zur Kreuzung.', 'Gut. Wir gehen zurück zum Wegweiser.'],
   stay: ['Dann bleiben wir zu Hause.', 'Gut, dann bleiben wir hier.'],
   guestGoes: ['Dann gehe ich jetzt nach Hause.', 'Dann gehe ich jetzt heim.'],
   getHome: ['Komm gut nach Hause.', 'Tschüss! Komm gut heim.'],
   sleep: {
     little: ['Ich schlafe jetzt. Bis morgen.', 'Ich gehe schlafen. Bis morgen.'],
     middle: ['Ich schlafe mich jetzt aus. Bis morgen.', 'Ich fliege jetzt in mein Baumhaus. Bis morgen.'],
-    big: ['Ich schlafe mich jetzt gründlich aus. Bis morgen.', 'Ich fliege jetzt in mein Baumhaus und schlafe. Bis morgen.'],
+    big: ['Ich schlafe jetzt ganz lange. Bis morgen.', 'Ich fliege jetzt in mein Baumhaus und schlafe. Bis morgen.'],
   },
   // Piko lädt ins Baumhaus ein (Eulentour js/stationen/kreuzung/saetze.js und saetze-alter.js: bh.*).
   secret: {
@@ -24,13 +24,13 @@ export default {
   },
   invite: ['Spielst du mit mir im Baumhaus?'],
   inviteYes: {
-    little: ['Komm mit. Hinter das Haus.'],
+    little: ['Komm mit. Es ist hinter dem Haus.'],
     middle: ['Komm mit. Es ist hinter dem Haus.'],
     big: ['Komm mit. Es ist hinter dem Haus versteckt.'],
-    school: ['Komm mit. Es ist hinter dem Haus versteckt, gut getarnt.'],
+    school: ['Komm mit. Es ist hinter dem Haus versteckt, da sieht es keiner.'],
   },
   inviteNo: {
-    little: ['Dann morgen. Bis morgen.'],
-    middle: ['Dann ein anderes Mal. Bis morgen.'],
+    little: ['Dann spielen wir morgen. Bis morgen.'],
+    middle: ['Dann spielen wir ein anderes Mal. Bis morgen.'],
   },
 };

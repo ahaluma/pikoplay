@@ -1,18 +1,18 @@
 // Shall we go out again? From Eulentour's home (z.raus, z.rausJa, z.bleiben, z.heim, z.bisMorgenGast,
 // z.bisMorgen). The same keys as out-lines/de.js. The ask to the child is the same in every group.
 export default {
-  ask: ['Shall we go out again?', 'Do we go outside once more?'],
+  ask: ['Shall we go out again?', 'Shall we go outside one more time?'],
   // What the child taps, its character says.
   yes: 'Yes.',
   no: 'No.',
-  goOut: ['Then let us go back to the crossroads.', 'All right. Back to the signpost.'],
-  stay: ['Then we will stay at home.', 'All right, then we stay here.'],
-  guestGoes: ['Then I will go home now.', 'Then I am off home now.'],
+  goOut: ["Then let's go back to the crossroads.", "All right. Let's go back to the signpost."],
+  stay: ["Then we'll stay at home.", 'All right, then we stay here.'],
+  guestGoes: ["Then I'll go home now.", "I'm going home now. Bye!"],
   getHome: ['Get home safely.', 'Bye! Get home safely.'],
   sleep: {
-    little: ['I will sleep now. See you tomorrow.', 'I am off to bed. See you tomorrow.'],
-    middle: ['I will have a good sleep now. See you tomorrow.', 'I will fly to my treehouse now. See you tomorrow.'],
-    big: ['I will have a long, good sleep now. See you tomorrow.', 'I will fly to my treehouse and sleep now. See you tomorrow.'],
+    little: ["I'm going to sleep now. See you tomorrow.", "I'm off to bed. See you tomorrow."],
+    middle: ["I'm going to have a good sleep now. See you tomorrow.", "I'll fly to my treehouse now. See you tomorrow."],
+    big: ["I'm going to have a long, good sleep now. See you tomorrow.", "I'll fly to my treehouse and sleep now. See you tomorrow."],
   },
   // Piko invites the child to the treehouse (Eulentour js/stationen/kreuzung/saetze.en.js: bh.*).
   secret: {
@@ -23,13 +23,13 @@ export default {
   },
   invite: ['Will you play with me in the treehouse?'],
   inviteYes: {
-    little: ['Come with me. Behind the house.'],
-    middle: ['Come with me. It is behind the house.'],
-    big: ['Come with me. It is hidden behind the house.'],
-    school: ['Come with me. It is hidden behind the house, well out of sight.'],
+    little: ["Come with me. It's behind the house."],
+    middle: ["Come with me. It's behind the house."],
+    big: ["Come with me. It's hidden behind the house."],
+    school: ["Come with me. It's hidden behind the house, where nobody can see it."],
   },
   inviteNo: {
-    little: ['Then tomorrow. See you tomorrow.'],
-    middle: ['Then another time. See you tomorrow.'],
+    little: ["Then let's play tomorrow. See you tomorrow."],
+    middle: ["Then let's play another time. See you tomorrow."],
   },
 };
