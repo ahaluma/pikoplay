@@ -17,6 +17,7 @@ import { language, SOURCE } from '../../core/languages.js';
 import { PICKABLE } from '../../../content/characters.js';
 import { pickSpeaker } from '../../core/cast.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { goOut } from './go-out.js';
 import { LINES } from './table-lines.js';
 import PHRASINGS from './table-phrasings.js';
 import {
@@ -733,8 +734,7 @@ export default {
       v.seated.delete(role);
       await stage.walk(c, { x: OFF.left.x - i * 120, y: OFF.left.y }, 1600);
     }
-    await talk(ctx, 'moveOn');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
+    await goOut(ctx, () => talk(ctx, 'moveOn'));
   },
   events,
 };

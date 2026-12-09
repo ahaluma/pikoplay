@@ -997,3 +997,9 @@ signpost choice: the group comes back, Piko yawns, and everybody says goodbye (`
 shows only the evening pictures afterwards, until the parents give more time and a new visit opens the day again.
 The tired-faces screen stays only as the fallback when the crossroads cannot be loaded.
 
+**Built in the third step** (9 December 2026): the way home. The frame gives every visit `askOut()` (false when
+the friends are about to get tired); home passes it on as `plan.out`, and all four home activities end with
+`goOut` (`src/stations/home/go-out.js`, lines in `out-lines/`) instead of their own moveOn conversation. After
+"no", home returns `stay`, the outing is `ended`, and the evening pictures follow. "Play again today" in the
+parents' area opens an ended day again (`restartToday`).
+

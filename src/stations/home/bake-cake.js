@@ -15,6 +15,7 @@ import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { cartonPlace } from '../../stage/things.js';
 import { SHORT_BY } from '../../../content/model/states/home.js';
+import { goOut } from './go-out.js';
 import { LINES } from './bake-lines.js';
 import PHRASINGS from './bake-phrasings.js';
 import { STAND, OFF, RECIPE, CARTON, BOWL, TIN, OVEN, IN_OVEN, FRIDGE, BY, EGG, PILE_AT, SPLIT, PICTURES as P, SIZE } from './scene.js';
@@ -552,8 +553,7 @@ export default {
     await stage.walk(ctx.character(who), STAND[who], 900);
     await tell(ctx, 'hot');
     await tell(ctx, 'pieceEach');
-    await talk(ctx, v.short ? 'moveOnShort' : 'moveOn');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
+    await goOut(ctx, () => talk(ctx, v.short ? 'moveOnShort' : 'moveOn'));
   },
   events,
 };
