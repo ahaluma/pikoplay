@@ -157,7 +157,10 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // Whoever has spoken least says it (of the given roles, default all present). Never the player's
     // character: it only asks, or says "Let's check." (docs/concept.md).
     async anyone(text, among = roles) {
-      const who = pickSpeaker(among.filter((r) => roles.includes(r) && r !== 'player'), ctx.talk, random) ?? 'piko';
+      // What anybody may say is said by somebody other than the one who spoke last, if there is somebody.
+      const may = among.filter((r) => roles.includes(r) && r !== 'player');
+      const others = may.filter((r) => r !== ctx.turn?.who);
+      const who = pickSpeaker(others.length ? others : may, ctx.talk, random) ?? 'piko';
       await ctx.say(who, text);
       return who;
     },
@@ -171,7 +174,19 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // Somebody who shows or counts: the least talkative one. Never the player's character: it only
     // asks, or says "Let's check." (docs/concept.md).
     friend(except = null) {
-      return pickSpeaker(roles.filter((r) => r !== except && r !== 'player'), ctx.talk, random) ?? 'piko';
+      // Not the one who spoke last, if somebody else could: whoever acts next usually says so too.
+      return pickSpeaker(ctx.rested(roles.filter((r) => r !== except && r !== 'player'), 1), ctx.talk, random) ?? 'piko';
+    },
+    // The other friend, to split what two can say between them: not `who`, not the player's character and
+    // not somebody passing by or visiting. `who` again if there is nobody else.
+    other(who) {
+      return roles.find((r) => r !== who && r !== 'player' && !r.startsWith('visitor')) ?? who;
+    },
+    // A dialogue, never a monologue: of those who could speak or act next, not the one who has just said two
+    // sentences in a row (or `after` sentences), if somebody else could.
+    rested(candidates, after = 2) {
+      const others = candidates.filter((r) => !(ctx.turn?.who === r && ctx.turn.n >= after));
+      return others.length ? others : candidates;
     },
     // Who shows how it is after an answer: the one whose turn it is to check (after "Let's check."), otherwise
     // the least talkative friend.
@@ -179,7 +194,7 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
       if (ctx.checker && ctx.checker !== except) return ctx.checker;
       // Whoever said "Let's check." does not check themselves, if somebody else is there.
       const others = roles.filter((r) => r !== 'player' && r !== except && r !== ctx.checkSaidBy);
-      if (ctx.checkSaidBy && others.length) return pickSpeaker(others, ctx.talk, random);
+      if (ctx.checkSaidBy && others.length) return pickSpeaker(ctx.rested(others), ctx.talk, random);
       // Whoever claimed something does not check it themselves, if somebody else is there.
       return roles.some((r) => r !== 'player' && r !== except) ? ctx.friend(except) : ctx.friend();
     },
@@ -279,6 +294,12 @@ async function ask(ctx, scene, { q, types, day, state }) {
     const spec = scene.questions[type](ctx);
     const p = phrase(model, q, { group: plan.group, present: ctx.roles, talk: ctx.talk, last: ctx.lastSentence?.[type], random, language: language(), own: ctx.own(type), notAsking: spec.who });
     ctx.lastSentence = { ...ctx.lastSentence, [type]: p.sentence };
+    // A dialogue, never a monologue: whoever has just said two sentences does not ask as well, if another
+    // friend may ask this question (a question about a claim keeps its asker: the claimant is somebody else).
+    if (!p.claims && !spec.claim) {
+      const may = model.question[q].asks.filter((c) => ctx.roles.includes(c) && c !== 'player' && c !== spec.who);
+      if (may.includes(p.asks)) p.asks = pickSpeaker(ctx.rested(may).includes(p.asks) ? [p.asks] : ctx.rested(may), ctx.talk, random);
+    }
     const who = spec.who ?? p.claims ?? ctx.friend(p.asks);
     const text = fill(p.sentence, { ...vars, ...spec.vars, who: ctx.name(who) }, w.singular);
     await stage.look?.(ctx.character(p.asks), 'player');

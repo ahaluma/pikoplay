@@ -121,7 +121,7 @@ const events = {};
 events['frog-pond.count'] = {
   async show(ctx) {
     await bringInto(ctx, 'count');
-    const counter = ctx.pick(ctx.roles.filter((r) => r !== 'player'));
+    const counter = ctx.pick(ctx.rested(ctx.roles.filter((r) => r !== 'player'), 1));
     const from = ctx.v.pip, to = from + (home(ctx) > 5 ? 3 : 2), skips = ctx.random() < 0.5;
     await ctx.say(counter, L().iCount);
     // Pip hops; the counter names each pad, and skips one if they slip.
@@ -377,7 +377,7 @@ events['frog-pond.back'] = {
   async show(ctx) {
     await bringInto(ctx, 'back');
     const p = ctx.v.pip, k = oneOrMore(ctx, 'frog-pond.back', ['N9-fewer'], ['N17'], Math.max(2, hopsUpTo(ctx, p)), p);
-    await tell(ctx, 'flyBehind');
+    await tell(ctx, 'flyBehind', ctx.other(caller(ctx)));
     await flyTo(ctx, Math.max(0, p - 1), { high: true });
     await ctx.say(caller(ctx), L().padsBack(k));
     return { p, k, q: p - k, shift: Math.floor(ctx.random() * 3), vars: { n: p, k, things: L().things.pads } };

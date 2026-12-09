@@ -289,7 +289,7 @@ events['who-comes-along.way'] = {
     const x = ctx.cross, side = SIDE[x.dest], to = L().to[x.dest];
     await ctx.say('visitor', L().lookingFor(to));
     const reader = ctx.friend('visitor');
-    await ctx.say(reader, ctx.pick(L().signShows));
+    await ctx.say(ctx.other(reader), ctx.pick(L().signShows));
     // Everybody turns round and looks the way the child looks: now their left is the child's left.
     for (const c of row(ctx)) await ctx.stage.turn(c, true);
     ctx.stage.point(`sign:${x.dest}`);

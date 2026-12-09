@@ -90,8 +90,9 @@ async function tryBoard(ctx, j) {
   }
   await moveBoard(ctx, j, WATER, 'water', 400);
   await ctx.anyone(L().splash);
-  await tell(ctx, 'tooShort');
+  // One says it is too short, the other fishes it out.
   const fisher = ctx.shower();
+  await tell(ctx, 'tooShort', ctx.friend(fisher));
   await tell(ctx, 'fishOut', fisher);
   await walk(ctx, fisher, EDGE.here, 500);
   await moveBoard(ctx, j, JUMBLE[j % JUMBLE.length], 'jumble', 500);
@@ -332,7 +333,8 @@ events['cross-ditch.cross'] = {
     else if (!(ctx.agreed && counted)) {
       // Counted again, footprint by footprint (by hand after "Let's check.").
       const who = ctx.shower();
-      if (result.type === 'N6:check' && skip >= 0) await ctx.say(who, L().skipped);
+      // One friend says what went wrong, the other counts again.
+      if (result.type === 'N6:check' && skip >= 0) await ctx.say(ctx.friend(who), L().skipped);
       await tell(ctx, 'iCount', who);
       await ctx.count(who, prints);
       await ctx.say(who, L().were(n));
