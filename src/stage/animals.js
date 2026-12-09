@@ -1,9 +1,10 @@
 // The animals on the meadow (docs/station-plans.md, the meadow): sheep, cows and blackbirds as SVG text, origin in
 // the middle, seen from the side with the head on the left. This file does not touch the DOM.
 //
-//   animalPicture(kind, { flying, right })   kind: 'sheep' | 'cows' | 'blackbirds' (the meadow's kinds) or
+//   animalPicture(kind, { flying, right, straw })   kind: 'sheep' | 'cows' | 'blackbirds' (the meadow's kinds) or
 //                                            'sheep' | 'cow' | 'blackbird'; flying: a blackbird with open wings;
-//                                            right: the head points right (it walks or flies that way)
+//                                            right: the head points right (it walks or flies that way);
+//                                            straw: a bit of straw on its back (a leaf for a blackbird)
 //   ANIMAL_SIZE[kind]                        [half width, half height] for tapping and pointing
 
 const SHADOW = (rx) => `<ellipse cx="0" cy="24" rx="${rx}" ry="5" fill="#0002"/>`;
@@ -47,10 +48,17 @@ const blackbird = (flying) => (flying
 const KIND = { sheep: 'sheep', cows: 'cow', cow: 'cow', blackbirds: 'blackbird', blackbird: 'blackbird' };
 const DRAW = { sheep, cow, blackbird: () => blackbird(false) };
 
-export function animalPicture(kind, { flying = false, right = false } = {}) {
+// A bit of straw on the back (a leaf for a blackbird): the ones that just came out of the shed (or the bush).
+const STRAW = {
+  sheep: '<path d="M-16 -20 L10 -28 M-8 -16 L18 -26 M-12 -26 L4 -12 M0 -28 L14 -16" stroke="#e2b93b" stroke-width="4" stroke-linecap="round"/>',
+  cow: '<path d="M-10 -20 L18 -28 M-2 -16 L26 -26 M-4 -28 L10 -14 M8 -30 L22 -18" stroke="#e2b93b" stroke-width="4.5" stroke-linecap="round"/>',
+  blackbird: '<path d="M-8 -9 Q4 -24 14 -10 Q4 -3 -8 -9Z M-8 -9 L14 -10" fill="#6fae3c" stroke="#3f7a22" stroke-width="1.4"/>',
+};
+
+export function animalPicture(kind, { flying = false, right = false, straw = false } = {}) {
   const k = KIND[kind];
   if (!k) throw new Error(`Unknown animal ${kind}`);
-  const body = k === 'blackbird' && flying ? blackbird(true) : DRAW[k]();
+  const body = (k === 'blackbird' && flying ? blackbird(true) : DRAW[k]()) + (straw ? STRAW[k] : '');
   return right ? `<g transform="scale(-1 1)">${body}</g>` : body;
 }
 

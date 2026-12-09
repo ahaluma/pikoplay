@@ -10,6 +10,8 @@ const W = (n) => { const x = w(n); return x.charAt(0).toUpperCase() + x.slice(1)
 const ONE = { sheep: 'sheep', cows: 'cow', blackbirds: 'blackbird' };
 const MANY = { sheep: 'sheep', cows: 'cows', blackbirds: 'blackbirds' };
 const PLACE = { sheep: 'behind the shed', cows: 'behind the shed', blackbirds: 'in the tree' };
+// Where the food lies: on the fence, or by the shed and under the tree for the ones that were hidden.
+const LYING = { fence: 'on the fence', shed: 'by the shed', tree: 'under the tree' };
 
 // One piece of the apple, or one berry on a blackbird day.
 const food = (n, kind) => (kind === 'blackbirds' ? (n === 1 ? 'one berry' : `${w(n)} berries`) : (n === 1 ? 'one piece' : `${w(n)} pieces`));
@@ -156,9 +158,26 @@ export default {
     blackbirds: ['Here you are, blackbirds!', 'Come and get your berries!'],
   },
   noticeWaiting: (k, kind) => (k === 1 ? `That ${ONE[kind]} hasn't got ${kind === 'blackbirds' ? 'a berry' : 'anything'} yet!` : `${W(k)} ${MANY[kind]} haven't got ${kind === 'blackbirds' ? 'a berry' : 'anything'} yet!`),
-  noticeLeft: (k, kind) => (k === 1 ? `There's still ${food(1, kind).replace(/^one/, 'a')} on the fence.` : `There are still ${food(k, kind)} on the fence.`),
+  noticeLeft: (k, kind, at = 'fence') => (k === 1 ? `There's still ${food(1, kind).replace(/^one/, 'a')} ${LYING[at]}.` : `There are still ${food(k, kind)} ${LYING[at]}.`),
   keepIt: (k) => (k === 1 ? "I'll keep it for later." : "I'll keep them for later."),
   more: (k, kind) => `I'll put out ${food(k, kind).replace(/^one/, 'one more').replace(/^(\w+) (pieces|berries)$/, '$1 more $2')}.`,
   mistake: { miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'], skipped: ['Oh, I left one out.', 'Oh, I skipped one.'], twice: ['Oh, I counted one twice.', 'Oops, I counted one two times.'] },
   result: (n, kind) => (n === 1 ? `One ${ONE[kind]}, ${food(1, kind)}.` : `${W(n)} ${MANY[kind]}, ${food(n, kind)}. One for each.`),
+  // Bringing animals out (B3): the guest put out a piece too many, or a few.
+  tooMuchFood: (k, m, kind) => `Oops, I put out ${food(k, kind)}. But there ${m === 1 ? `is only one ${ONE[kind]}` : `are only ${w(m)} ${MANY[kind]}`}.`,
+  // The hidden ones get theirs by the shed or under the tree (B5).
+  hiddenGet: {
+    sheep: ['The ones behind the shed get a piece too.', "The ones behind the shed mustn't miss out."],
+    cows: ['The ones behind the shed get a piece too.', "The ones behind the shed mustn't miss out."],
+    blackbirds: ['The ones in the tree get a berry too.', "The ones in the tree mustn't miss out."],
+  },
+  putThere: (n, kind) => `Then I'll put ${food(n, kind)} ${kind === 'blackbirds' ? 'under the tree' : 'by the shed'}.`,
+  hideResult: (m, h, kind) => `${W(m)} here, ${w(h)} ${PLACE[kind]}. ${W(m + h)} ${m + h === 1 ? ONE[kind] : MANY[kind]}.`,
+  // The ones that came while we looked away (B6): straw on their backs, a leaf for a blackbird.
+  newNeed: {
+    sheep: ["The new ones have straw on their backs. They haven't had a piece yet.", "The ones with straw haven't had any apple yet."],
+    cows: ["The new ones have straw on their backs. They haven't had a piece yet.", "The ones with straw haven't had any apple yet."],
+    blackbirds: ["The new ones have a leaf on their backs. They haven't had a berry yet.", "The ones with a leaf haven't had a berry yet."],
+  },
+  changedResult: (m, k, kind) => `${W(m)} and ${w(k)} more. ${W(m + k)} ${MANY[kind]}.`,
 };

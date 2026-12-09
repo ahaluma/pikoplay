@@ -1,8 +1,8 @@
-// On the meadow with Piko as teacher (plans/crossroads-teacher-report.md, B1 to B4, decided 9 December 2026):
-// every animal gets one piece of the apple (one berry), the child's number is how many go on the fence, the
-// animals come and eat, and Piko says the result after every answer; only the guest claims, right about half
-// the time, and names its own mistake only after the count. Hiding, what changed and bringing animals out come
-// in the next step.
+// On the meadow with Piko as teacher (plans/crossroads-teacher-report.md, B, decided 9 December 2026): every
+// animal gets one piece of the apple (one berry), the child's number is how many go on the fence (by the shed for
+// the hidden ones), the animals come and eat, and Piko says the result after every answer; only the guest claims,
+// right about half the time, and names its own mistake only after the count. When the guest put out too many,
+// the child lets animals out until every piece has one.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -16,8 +16,7 @@ import { seeded } from '../tools/simulate.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'meadow');
 const KINDS = ['sheep', 'cows', 'blackbirds'];
-// The questions of this step: not hiding, what changed or bringing animals out.
-const ASKED = model.activity.meadow.events.flatMap((e) => e.questions).filter((q) => !/^N15|:do$/.test(q));
+const ASKED = model.activity.meadow.events.flatMap((e) => e.questions);
 
 async function visit(seed, { claims = [], lang = 'en', answer = null } = {}) {
   setLanguage(lang);
@@ -30,8 +29,11 @@ async function visit(seed, { claims = [], lang = 'en', answer = null } = {}) {
       setup: { ...p.setup, guests: 1, animals: 2 + (seed % 7), kind: KINDS[seed % 3] },
     });
     const stage = fakeStage({ answer: answer ?? ((spec, first) => (spec.kind === 'yesno' ? r0() < 0.5 : spec.kind === 'number' ? spec.options[Math.floor(r0() * spec.options.length)] : first(spec))) });
+    const pictures = [];
+    const change = stage.change.bind(stage);
+    stage.change = (id, svg) => { pictures.push(svg); return change(id, svg); };
     const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest: 'bear' }, state: { profile: { age } }, day: '2027-01-01', random, claims });
-    return { ...r, stage, said: stage.log.filter((l) => l.text || l.answer) };
+    return { ...r, stage, pictures, said: stage.log.filter((l) => l.text || l.answer) };
   } finally {
     setLanguage('en');
   }
@@ -74,14 +76,14 @@ test('only the guest claims, and asks the child for help; Piko never claims', as
 });
 
 test('every answer plays out at the fence and ends with Piko\'s result, the same sentence whatever was answered', async () => {
-  const RESULT = /^(One (sheep|cow|blackbird), one (piece|berry)\.|\w+ (sheep|cows|blackbirds), \w+ (pieces|berries)\. One for each\.)$/;
+  const RESULT = /^(One (sheep|cow|blackbird), one (piece|berry)\.|\w+ (sheep|cows|blackbirds), \w+ (pieces|berries)\. One for each\.|\w+ here, \w+ (behind the shed|in the tree)\. \w+ (sheep|cows|blackbirds)\.|\w+ and \w+ more\. \w+ (sheep|cows|blackbirds)\.)$/;
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
     const { said } = await visit(seed);
     said.forEach((l, i) => {
-      if (!['number', 'yesno', 'countAlong'].includes(l.answer) || /count along\.$/.test(said[i - 1]?.text ?? '')) return;
+      if (!['number', 'yesno', 'countAlong', 'putOut'].includes(l.answer) || /count along\.$/.test(said[i - 1]?.text ?? '')) return;
       const rest = said.slice(i + 1);
-      const next = rest.findIndex((x) => ['number', 'yesno'].includes(x.answer) || (x.answer === 'countAlong' && !/count along\.$/.test(rest[rest.indexOf(x) - 1]?.text ?? '')));
+      const next = rest.findIndex((x) => ['number', 'yesno', 'putOut'].includes(x.answer) || (x.answer === 'countAlong' && !/count along\.$/.test(rest[rest.indexOf(x) - 1]?.text ?? '')));
       const until = next < 0 ? rest : rest.slice(0, next);
       const result = until.find((x) => x.text && RESULT.test(x.text));
       assert.ok(result, `seed ${seed}: no result after "${said[i - 1]?.text}"`);
@@ -90,6 +92,41 @@ test('every answer plays out at the fence and ends with Piko\'s result, the same
     });
   }
   assert.ok(endings > 300, `endings ${endings}`);
+});
+
+test('hiding, what changed and bringing animals out: each has its practical problem and its visible ending', async () => {
+  const seen = { hide: 0, changed: 0, out: 0 };
+  for (let seed = 1; seed <= 200; seed++) {
+    const { said, stage } = await visit(seed);
+    const texts = said.map((l) => l.text ?? '');
+    texts.forEach((t, i) => {
+      // The hidden ones get theirs by the shed or under the tree, and are always counted.
+      if (/get a (piece|berry) too\.$|mustn't miss out\.$/.test(t)) {
+        seen.hide += 1;
+        const rest = said.slice(i);
+        const put = rest.findIndex((x) => /^Then I'll put \w+ (pieces?|berry|berries) (by the shed|under the tree)\.$/.test(x.text ?? ''));
+        const count = rest.findIndex((x) => x.answer === 'countAlong');
+        const result = rest.findIndex((x) => /here, \w+ (behind the shed|in the tree)\./.test(x.text ?? ''));
+        assert.ok(put > 0 && count > put && result > count, `seed ${seed}: hide ending`);
+      }
+      // The ones that came while we looked away have straw (a leaf) and still need a piece; counting on.
+      if (/haven't had (a piece|any apple|a berry) yet\.$/.test(t)) {
+        seen.changed += 1;
+        const rest = said.slice(i);
+        const before = rest.findIndex((x) => /^Before, there (was|were) \w+\.$/.test(x.text ?? ''));
+        const result = rest.findIndex((x) => /^\w+ and \w+ more\./.test(x.text ?? ''));
+        assert.ok(before > 0 && result > before, `seed ${seed}: changed ending`);
+      }
+      // The guest put out too many pieces: the child lets animals out.
+      if (/^Oops, I put out /.test(t)) {
+        seen.out += 1;
+        assert.equal(said[i].character, 'bear');
+        assert.ok(said.slice(i).some((x) => x.answer === 'putOut'), `seed ${seed}: the child lets them out`);
+      }
+    });
+    assert.ok(!stage.log.some((l) => /Let's check/.test(l.text ?? '')));
+  }
+  assert.ok(seen.hide > 5 && seen.changed > 5 && seen.out > 5, JSON.stringify(seen));
 });
 
 test('when the child went along with a wrong claim, the world shows it and the guest names its mistake only after the count', async () => {
@@ -101,7 +138,7 @@ test('when the child went along with a wrong claim, the world shows it and the g
       seen += 1;
       const before = said.slice(0, i).reverse();
       const count = before.findIndex((x) => x.answer === 'countAlong');
-      const notice = before.findIndex((x) => /yet!$|on the fence\.$/.test(x.text ?? ''));
+      const notice = before.findIndex((x) => /yet!$|(on the fence|by the shed|under the tree)\.$/.test(x.text ?? ''));
       assert.ok(count >= 0 && notice > count, `seed ${seed}: noticed, counted, then the mistake`);
     });
   }
@@ -118,4 +155,17 @@ test('nobody agrees, says "Let\'s check." or praises, and the German is German',
       }
     }
   }
+});
+
+test('the ones that came while we looked away have straw on their backs (a leaf for a blackbird)', async () => {
+  const { animalPicture } = await import('../src/stage/animals.js');
+  for (const kind of KINDS) assert.notEqual(animalPicture(kind, { straw: true }), animalPicture(kind));
+  let seen = 0;
+  for (let seed = 1; seed <= 200 && !seen; seed++) {
+    const { pictures, said } = await visit(seed);
+    if (!said.some((l) => /haven't had (a piece|any apple|a berry) yet\.$/.test(l.text ?? ''))) continue;
+    seen += 1;
+    assert.ok(pictures.some((svg) => /e2b93b|6fae3c/.test(svg)), `seed ${seed}: no straw on the stage`);
+  }
+  assert.ok(seen, 'no visit with what changed');
 });
