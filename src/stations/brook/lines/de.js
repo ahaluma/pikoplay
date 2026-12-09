@@ -1,9 +1,9 @@
 // Was die Freunde am Bach sagen, auf Deutsch. Aus Eulentours Brücke (js/stationen/bach/saetze.js: ankommen.*,
 // schaden.*, kiste.*, sort.*, gel.*, hin.*, weiter.*), wo es dort einen Satz gibt, sonst auf Deutsch
 // geschrieben, nicht aus dem Englischen übersetzt. Dieselben Schlüssel wie lines/en.js.
-const F = ['rot', 'blau', 'gelb', 'grün'];
-const FE = ['rote', 'blaue', 'gelbe', 'grüne'];
-const FEN = ['roten', 'blauen', 'gelben', 'grünen'];
+const F = ['rot', 'blau', 'gelb', 'lila'];
+const FE = ['rote', 'blaue', 'gelbe', 'lila'];
+const FEN = ['roten', 'blauen', 'gelben', 'lila'];
 const TE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte'];
 const TEN = ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften', 'sechsten', 'siebten', 'achten'];
 const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];

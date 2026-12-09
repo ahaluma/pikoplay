@@ -1,7 +1,7 @@
 // What the friends say at the brook, in English (docs/languages.md). The same keys in every language; a test
 // checks it. Conversations are lists of turns [who, line]: 'a' a friend, 'b' another friend ('b?' only when
 // there is one), 'p' the player's character (it only asks). {Look|Look} the form for one listener or several.
-const COLOUR = ['red', 'blue', 'yellow', 'green'];
+const COLOUR = ['red', 'blue', 'yellow', 'purple'];
 const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
