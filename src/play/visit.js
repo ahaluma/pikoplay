@@ -227,7 +227,12 @@ async function react(ctx, spec, got, correct) {
     const others = friends.filter((r) => r !== ctx.claimant);
     // Alone with their own claim, nobody agrees with themselves: the scene simply shows how it is.
     if (!others.length) return;
-    await ctx.say(pickSpeaker(others, ctx.talk, random), talk.agree);
+    // One of several ways to agree: not the one said last, and not the words the player's character just said
+    // ("Yes, that is right." is not answered with "That is right.").
+    const said = spec.say(got).toLowerCase();
+    const fresh = talk.agree.filter((a) => a !== ctx.lastAgree && !said.includes(a.toLowerCase().replace(/\.$/, '')));
+    ctx.lastAgree = ctx.pick(fresh.length ? fresh : talk.agree);
+    await ctx.say(pickSpeaker(others, ctx.talk, random), ctx.lastAgree);
     ctx.agreed = true;
     return;
   }

@@ -1,10 +1,10 @@
-// What the friends say in every station. "Das prüfen wir." comes from Eulentour; "Das glaube ich auch." is
-// written in German.
+// What the friends say in every station. "Das prüfen wir." and "Das stimmt." come from Eulentour (pruef.an,
+// pruef.stimmt); the other ways to agree are written in German.
 export default {
   letsCheck: 'Das prüfen wir.',
   // Eulentour P2a.zaehl, frage.mit: das Kind zählt mit dem Finger, der Freund zählt mit.
   countAlong: 'Zähl du, ich zähle mit.',
-  agree: 'Das glaube ich auch.',
+  agree: ['Das glaube ich auch.', 'Das stimmt.', 'Das sehe ich auch so.', 'Das denke ich auch.', 'Ja, finde ich auch.'],
   isThatRight: 'Stimmt das?',
   labels: { scene: 'Die Szene', yes: 'Ja', no: 'Nein', next: 'Weiter' },
   // Jede Figur grüßt und verabschiedet sich mit ihren eigenen Worten (Eulentour js/skript/saetze.js: gruss.*,
