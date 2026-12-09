@@ -18,7 +18,7 @@ import { tree } from './state-tree.js';
 import { newProbe, done, middleStep, recordStep } from './anchor-probe.js';
 import { ageGroup } from './age-group.js';
 import { RANGES } from './ranges.js';
-import { pickSpeaker } from './cast.js';
+import { whoAsks, whoClaims } from './cast.js';
 
 // Core skills this many years below the child's age count as known without asking.
 export const AGE_GAP = 2;
@@ -373,25 +373,18 @@ export function chooseQuestion(p, sit, { asked = [] } = {}) {
 }
 
 // How the question sounds: one of the equally hard phrasings of the age group (not the one said last), who asks
-// and, in check questions, who claims. Both are chosen by share of talk among the characters present
-// (cast.js), so nobody leads; the claimant is somebody other than the asker when possible.
+// and, in check questions, who claims. Both follow from the role (cast.js): Piko asks where she may, and only
+// the guest claims. out.claims is null when nobody present may claim (no guest).
 //   present  characters in the scene, e.g. ['player', 'piko', 'guest']
-//   talk     how much each has spoken in this scene so far
 //   last     the phrasing of this question type said last (memory, variety)
 // own: the station's own wording for the question type, in this language (content/model/index.js, phrasingsFor).
 // notAsking: who must not ask (the one the question is about: nobody names themselves).
-export function phrase(m, questionId, { group = 'middle', present = ['player', 'piko'], talk = {}, last = null, random = Math.random, language = 'en', own = null, notAsking = null } = {}) {
+export function phrase(m, questionId, { group = 'middle', present = ['player', 'piko'], last = null, random = Math.random, language = 'en', own = null, notAsking = null } = {}) {
   const q = m.question[questionId];
   const all = phrasingsFor(q, group, language, own);
   const others = all.filter((s) => s !== last);
   const out = { question: questionId, type: q.type, group, sentence: pick(others.length ? others : all, random) };
-  const askers = q.asks.filter((c) => present.includes(c));
-  const free = askers.filter((c) => c !== notAsking);
-  out.asks = pickSpeaker(free.length ? free : askers, talk, random);
-  if (q.claims) {
-    const claimants = q.claims.filter((c) => present.includes(c));
-    const notAsker = claimants.filter((c) => c !== out.asks);
-    out.claims = pickSpeaker(notAsker.length ? notAsker : claimants, talk, random);
-  }
+  out.asks = whoAsks(q.asks.filter((c) => present.includes(c)), { notAsking });
+  if (q.claims) out.claims = whoClaims(q.claims.filter((c) => present.includes(c)));
   return out;
 }

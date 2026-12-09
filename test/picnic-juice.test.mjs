@@ -13,6 +13,7 @@ import { SCRIPTS } from '../src/stations/picnic/index.js';
 import { JUICE_LINES } from '../src/stations/picnic/lines.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { takenUp } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'pour-juice');
 const activity = model.activity['pour-juice'];
@@ -97,7 +98,7 @@ test('as many cups come out as the child says; too few get one more, too many go
   assert.ok(fewer > 0 && more > 0, `fewer ${fewer}, more ${more}`);
 });
 
-test('a wrong answer plays out: "Let\'s check." and somebody else shows it by pouring', async () => {
+test('a wrong answer plays out: Piko takes it up without a verdict, and somebody shows it by pouring', async () => {
   let checks = 0, tried = 0, poured = 0;
   for (let seed = 1; seed <= 80; seed++) {
     // Always the wrong one: yes to the claim, "as high" when pouring over, the cup for later, the cup with less.
@@ -109,13 +110,8 @@ test('a wrong answer plays out: "Let\'s check." and somebody else shows it by po
     };
     const { stage } = await run(seed, { answer, age: 5 + (seed % 2) });
     const log = stage.log.filter((l) => l.text);
-    log.forEach((l, i) => {
-      if (l.text !== "Let's check.") return;
-      checks += 1;
-      // With two friends, the one who says it does not check; with Piko alone, Piko says it.
-      const two = new Set(log.map((x) => x.character)).size > 2;
-      if (log[i + 1] && two) assert.notEqual(log[i + 1].character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
-    });
+    // Piko takes every answer up without a verdict; nobody agrees and nobody says "Let's check.".
+    checks += takenUp(stage.log, { seed });
     const text = log.map((l) => l.text);
     if (text.includes('The cup.')) {
       tried += 1;
@@ -129,7 +125,7 @@ test('a wrong answer plays out: "Let\'s check." and somebody else shows it by po
   assert.ok(checks > 0 && tried > 0 && poured > 0, `checks ${checks}, tried ${tried}, poured ${poured}`);
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   let asked = 0, answered = 0;
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
@@ -138,7 +134,6 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
         if (!l.text || l.character !== 'fox') return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
         if (afterAnswer) answered += 1;
-        else if (["Let's check.", 'Das prüfen wir.'].includes(l.text)) return;
         else if (/\?$/.test(l.text)) asked += 1;
         else assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });

@@ -121,14 +121,17 @@ test('no question twice in a visit, anchors first; a plan made by hand may cap t
   assert.equal(chooseQuestion(p, sit, { asked: ['a', 'b'] }), null);
 });
 
-test('phrase: the sentence fits the age, the asker is whoever spoke least, the claimant somebody else', () => {
-  const r = phrase(m, 'N16-5:check', { group: 'little', present: ['player', 'piko', 'guest'], talk: { piko: 3, guest: 1 }, random: fixed(0) });
+test('phrase: the sentence fits the age, Piko asks, only the guest claims (by role)', () => {
+  const r = phrase(m, 'N16-5:check', { group: 'little', present: ['player', 'piko', 'guest'], random: fixed(0) });
   assert.ok(m.question['N16-5:check'].phrasings.little.includes(r.sentence));
-  assert.equal(r.asks, 'guest');
-  assert.equal(r.claims, 'piko');
+  assert.equal(r.asks, 'piko');
+  assert.equal(r.claims, 'guest');
+  // The question is about what Piko did: the guest asks.
+  assert.equal(phrase(m, 'N6-5:recognize', { present: ['player', 'piko', 'guest'], notAsking: 'piko', random: fixed(0) }).asks, 'guest');
+  // Without a guest nobody present may claim: Piko never does.
   const alone = phrase(m, 'N16-5:check', { present: ['player', 'piko'], random: fixed(0) });
   assert.equal(alone.asks, 'piko');
-  assert.equal(alone.claims, 'piko');
+  assert.equal(alone.claims, null);
   const varied = phrase(m, 'N6-5:recognize', { last: m.question['N6-5:recognize'].phrasings.middle[0], random: fixed(0) });
   assert.equal(varied.sentence, m.question['N6-5:recognize'].phrasings.middle[1]);
 });

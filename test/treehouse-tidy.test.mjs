@@ -92,7 +92,7 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       assert.equal(v.trackOn, false, `seed ${seed}: the track is away`);
       assert.ok(!r.stage.things.has('track'));
       assert.ok(r.stage.things.get(`fig:${r.player}`).at.y > 540, `seed ${seed}: the player climbed down`);
-      // The player's character only asks or says the child's answer; in the treehouse Piko says "Let's check."
+      // The player's character only asks or says the child's answer, never "Let's check."
       for (const l of said(r.stage).filter((x) => x.character === r.player)) {
         assert.match(l.text, /\?$|^(I guess|Ich rate|The|With|Die|Zu|Yes|No|Ja|Nein|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
       }

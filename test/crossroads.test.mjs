@@ -15,6 +15,7 @@ import { crossroadsBackdrop, PLACES, SIGNS } from '../src/stage/backdrops/crossr
 import { seatOf } from '../src/stage/stage.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { takenUp } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'who-comes-along');
 const activity = model.activity['who-comes-along'];
@@ -86,7 +87,7 @@ test('nobody leads: the friends other than the player\'s character speak about t
   }
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   let asked = 0, answered = 0;
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
@@ -95,7 +96,6 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
         if (!l.text || l.character !== 'fox') return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
         if (afterAnswer) answered += 1;
-        else if (["Let's check.", 'Das prüfen wir.'].includes(l.text)) return;
         else if (/\?$/.test(l.text)) asked += 1;
         else assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
@@ -104,21 +104,14 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
   assert.ok(asked > 0 && answered > 0, `asked ${asked}, answered ${answered}`);
 });
 
-test('a wrong answer plays out: "Let\'s check." and somebody else counts', async () => {
+test('a wrong answer plays out: Piko takes it up without a verdict, and the world shows it', async () => {
   let checks = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const answer = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : spec.kind === 'side' ? 'right' : first(spec));
     // A guest is always there at the crossroads (docs/concept.md, "Always a guest").
     const { stage } = await run(seed, { answer, guest: 'bear' });
-    const said = stage.log.filter((l) => l.text);
-    said.forEach((l, i) => {
-      if (l.text !== "Let's check.") return;
-      checks += 1;
-      // With two friends, the one who says it does not check; with Piko alone, Piko says it.
-      const two = new Set(said.map((x) => x.character)).size > 2;
-      const then = said[i + 1];
-      if (then && two) assert.notEqual(then.character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
-    });
+    // Piko takes every answer up without a verdict; nobody agrees and nobody says "Let's check.".
+    checks += takenUp(stage.log, { seed });
   }
   assert.ok(checks > 0);
 });
@@ -153,20 +146,22 @@ test('the crossroads backdrop has a seat for everybody, every place resolves, an
   assert.match(b.paint(b.layout).world, /way-sign grey/);
 });
 
-test('after an answer that does not fit, the child counts us along: every tap is the next one, a friend says the numbers', async () => {
-  let along = 0;
+test('after the child\'s answer, the child counts us along: every tap is the next one, Piko says the numbers', async () => {
+  let along = 0, piko = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const answer = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
     const { stage } = await run(seed, { answer });
     stage.log.forEach((l, i) => {
       if (l.answer !== 'countAlong') return;
       along += 1;
-      assert.equal(stage.log[i - 1].text, "You count them, and I'll count with you.", `seed ${seed}`);
+      assert.ok(stage.log[i - 1].text.endsWith("You count, and I'll count along."), `seed ${seed}`);
       assert.equal(stage.log[i + 1].text, 'One.', `seed ${seed}`);
+      // Piko counts along; where a script still has Piko make the claim herself, another friend does.
       assert.notEqual(stage.log[i + 1].character, 'fox', `seed ${seed}`);
+      if (stage.log[i + 1].character === 'piko') piko += 1;
     });
   }
-  assert.ok(along > 0);
+  assert.ok(along > 0 && piko > along / 2, `${piko} of ${along}`);
 });
 
 test('the guest and the one passing by greet in their own words, and no greeting placeholder is left', async () => {

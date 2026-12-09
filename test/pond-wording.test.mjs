@@ -37,6 +37,12 @@ test('the station wording replaces the shared one; the shared one stays for ever
   assert.notDeepEqual(phrasingsFor(q, 'little', 'en'), PHRASINGS.en['N8-same:apply'].little);
 });
 
-test('"Let\'s check." is there in every language', () => {
-  for (const l of Object.values(TALK)) assert.ok(l.letsCheck);
+test('taking up an answer and looking together are there in every language, and "Let\'s check." is gone', () => {
+  for (const l of Object.values(TALK)) {
+    for (const kind of ['number', 'other', 'doubt']) assert.ok(l.takeUp[kind].length >= 2, kind);
+    assert.ok(l.takeUp.number.every((t) => t.includes('{n}')));
+    assert.ok(l.lookTogether.length >= 2 && l.askHelp.length >= 2 && l.countTogether && l.countAlong);
+    assert.equal(l.letsCheck, undefined);
+    assert.equal(l.agree, undefined);
+  }
 });

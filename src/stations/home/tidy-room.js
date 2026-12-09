@@ -7,8 +7,6 @@
 // notices ("That has wheels. It goes with the cars.") and moves it; a block put to a hole it does not fit stays
 // on top; the ball and the teddy stay where the child put them until somebody moves them; the friends look where
 // the child points, and find nobody there (docs/concept.md, "Every answer counts").
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { TOY_KINDS, BLOCK_SHAPES } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut } from './go-out.js';
@@ -20,8 +18,6 @@ import {
 import { HOLE_AT } from '../../stage/things.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 
 const tell = (ctx, key, who = null, vars = {}) => {
   const t = storyText(ctx, LINES, key, vars);
@@ -29,18 +25,6 @@ const tell = (ctx, key, who = null, vars = {}) => {
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
-
-// After an answer by doing (toys, the ball, the teddy) nobody says the answer aloud, so the script says "Let's
-// check." itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The toys
 
@@ -165,7 +149,7 @@ events['tidy-room.toys'] = {
     }
     await putAway(ctx);
     if (v.toys.every((t) => t.box === boxOf(ctx, t))) { await tell(ctx, 'allInBoxes'); return; }
-    await letsCheck(ctx);
+    await ctx.lookTogether();
     await checkBoxes(ctx, ctx.shower());
     await tell(ctx, 'allInBoxes');
   },
@@ -265,7 +249,7 @@ events['tidy-room.ball'] = {
       return;
     }
     if (v.ball === where) { await ctx.anyone(L().ballIs[where]); return; }
-    await letsCheck(ctx);
+    await ctx.lookTogether();
     const who = ctx.shower();
     await ctx.say(who, L().ballIs[v.ball]);
     await ctx.say(who, L().ballBelongs[where]);
@@ -301,7 +285,7 @@ events['tidy-room.teddy'] = {
       return;
     }
     if (v.teddy === where) { await ctx.anyone(L().teddyIs[where]); return; }
-    await letsCheck(ctx);
+    await ctx.lookTogether();
     const who = ctx.shower();
     await ctx.say(who, L().teddyIs[v.teddy]);
     await ctx.say(who, L().teddyBelongs[where]);

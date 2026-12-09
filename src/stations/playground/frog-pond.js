@@ -14,7 +14,7 @@
 // talk about his name; once the pattern is suspected, the guest says what he is called today: is that right?
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
-import { HAND_WAIT_MS } from '../../play/visit.js';
+import { HAND_WAIT_MS, byHandVoice } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, lineOf, numberCards, oneOrMore } from '../story.js';
 import { frogName, planName, rememberName } from '../../core/frog-name.js';
 import { LINES } from './pond-lines.js';
@@ -37,7 +37,7 @@ const home = (ctx) => ctx.v.home;
 // ---------- Pip hops
 
 // Pip hops pad by pad to the pad `to`. say: 'numbers' (somebody names the number of each pad), 'hops'
-// (somebody counts the hops; after "Let's check." the child counts by hand), or null (quietly). counted: the
+// (somebody counts the hops; after the child's answer the child counts by hand), or null (quietly). counted: the
 // hops made before, when the counting goes on instead of starting at one again.
 async function hop(ctx, to, say = null, who = ctx.friend(), counted = 0) {
   const v = ctx.v, step = to > v.pip ? 1 : -1, pads = [];
@@ -45,9 +45,10 @@ async function hop(ctx, to, say = null, who = ctx.friend(), counted = 0) {
   if (!pads.length) return;
   const one = async (i) => { v.pip = i; await ctx.stage.move('pip', PIP_AT(i, home(ctx)), HOP); };
   if (say === 'hops' && ctx.byHand) {
-    // The child taps for each hop; the friend says the number. After a while without a tap the friend goes on.
+    // The child taps for each hop; Piko says the number. After a while without a tap she goes on.
+    who = byHandVoice(ctx) ?? who;
     let done = 0;
-    if (!ctx.countAlongSaid) { ctx.countAlongSaid = true; await ctx.say(who, talkLines().countAlong); }
+    if (!ctx.countAlongSaid) { ctx.countAlongSaid = true; await ctx.say(who, (ctx.invited ? talkLines().countAlong : `${talkLines().countTogether} ${talkLines().countAlong}`)); }
     await ctx.stage.answer({ kind: 'countAlong', ids: pads.map(padId), wait: HAND_WAIT_MS, onCount: async (n) => { if (n > done) { done = n; await one(pads[n - 1]); await ctx.stage.say(ctx.character(who), L().numberSay(counted + n)); } } });
     for (let n = done + 1; n <= pads.length; n++) { await one(pads[n - 1]); await ctx.say(who, L().numberSay(counted + n)); }
     return;
@@ -464,7 +465,7 @@ events['frog-pond.name'] = {
     if (phase === 'guess' && result?.mine) {
       right = result.correct;
       await named(ctx, 'nameToday', 'piko');
-      // After "Let's check." Piko says how she calls him; she still says he simply has several names.
+      // After the child's answer Piko says how she calls him; she still says he simply has several names.
       if (ctx.checking) {
         const [a, b, c] = plan.names;
         await ctx.say('piko', lineOf(ctx, L().namePattern[plan.pattern], { a, b: b ?? a, c: c ?? a }));

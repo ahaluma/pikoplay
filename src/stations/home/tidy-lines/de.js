@@ -60,7 +60,7 @@ export default {
   hidePlace: { curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' },
   hideSay: { curtain: 'Hinter dem Vorhang.', chest: 'In der Kiste.', tent: 'Hinter dem Zelt.', bed: 'Unter dem Hochbett.' },
   iThink: (name, guess) => `Ich glaube, ${name} ist ${{ curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' }[guess]}.`,
-  rightSay: (yes) => (yes ? 'Ja, das glaube ich auch.' : 'Nein, das glaube ich nicht.'),
+  rightSay: (yes) => (yes ? 'Ja, ich glaube schon.' : 'Nein, ich glaube, das stimmt nicht.'),
   nobody: 'Hier ist niemand.',
   notThere: 'Hihi. Da bin ich nicht!',
   found: 'Du hast mich gefunden.',

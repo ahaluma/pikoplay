@@ -158,7 +158,7 @@ async function confirmOrCount(ctx, result, ids, text) {
     await ctx.say(who, text);
     return;
   }
-  // After "Let's check.", the counting is the check itself.
+  // After the child's answer (ctx.checking), the counting is the check itself.
   if (!ctx.checking) await ctx.say(proposer(ctx, who), L().letUsCount);
   await ctx.count(who, ids);
   await ctx.say(who, text);

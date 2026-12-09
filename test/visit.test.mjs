@@ -1,5 +1,5 @@
-// The pond played through the visit runner with a fake stage: every event is staged, visits end, the
-// no question comes twice, answers are recorded, and everybody gets a fair share of the talk.
+// The pond played through the visit runner with a fake stage: every event is staged, visits end, no question
+// comes twice, answers are recorded, and every answer is taken up without a verdict.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -12,7 +12,7 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import TALK_EN from '../content/lang/en/talk.js';
 import TALK_DE from '../content/lang/de/talk.js';
-const AGREE = TALK_EN.agree;
+import { takenUp, isTakeUp, VERDICT } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'feed-ducks');
 const activity = model.activity['feed-ducks'];
@@ -57,29 +57,19 @@ test('200 visits end, ask no question twice and record every answer', async () =
   assert.ok(asked.size >= 5, `only ${[...asked].join(', ')} were asked`);
 });
 
-test('nobody leads: the friends other than the player\'s character speak about the same share', async () => {
-  for (let seed = 1; seed <= 60; seed++) {
-    const { talk: all } = await run(seed);
-    const talk = Object.fromEntries(Object.entries(all).filter(([who]) => who !== 'player'));
-    const values = Object.values(talk), mean = values.reduce((a, b) => a + b, 0) / values.length;
-    for (const [who, n] of Object.entries(talk)) assert.ok(n <= mean * 1.5 + 2, `seed ${seed}: ${who} speaks ${n} of ${JSON.stringify(all)}`);
-  }
-});
-
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer (docs/concept.md)', async () => {
-  let asked = 0, checked = 0, answered = 0;
+test('the player\'s character only asks or says the child\'s answer, never "Let\'s check." (docs/concept.md)', async () => {
+  let asked = 0, answered = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const { stage } = await run(seed);
     stage.log.forEach((l, i) => {
       if (!l.text || l.character !== 'fox') return;
       const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
       if (afterAnswer) answered += 1;
-      else if (l.text === "Let's check.") checked += 1;
       else if (/\?$/.test(l.text)) asked += 1;
       else assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
     });
   }
-  assert.ok(asked > 0 && checked > 0 && answered > 0, `asked ${asked}, checked ${checked}, answered ${answered}`);
+  assert.ok(asked > 0 && answered > 0, `asked ${asked}, answered ${answered}`);
 });
 
 test('a duck lands before the feeding: how many pieces now? The child\'s number is put out, and it is not asked again', async () => {
@@ -115,10 +105,10 @@ test('no fixed number of questions to the child, and never one question straight
     // Between two questions the child answers in words (doing something is not a question) the situation changes: something happens on the stage, or a friend
     // says something that is neither a question nor the reaction to the answer.
     const turns = stage.log.map((l, i) => (['number', 'picture', 'yesno', 'side', 'pick'].includes(l.answer) ? i : -1)).filter((i) => i >= 0);
-    const reaction = [TALK_EN.agree, TALK_EN.letsCheck, TALK_EN.countAlong].flat();
+    const reaction = (t) => isTakeUp(t) || t.endsWith(TALK_EN.countAlong);
     for (let k = 1; k < turns.length; k++) {
       const between = stage.log.slice(turns[k - 1] + 1, turns[k]);
-      const changed = between.some((l) => (l.text ? l.character !== 'fox' && !/\?$/.test(l.text) && !reaction.includes(l.text) && !/^\w+\.$/.test(l.text) : !l.answer));
+      const changed = between.some((l) => (l.text ? l.character !== 'fox' && !/\?$/.test(l.text) && !reaction(l.text) && !/^\w+\.$/.test(l.text) : !l.answer));
       assert.ok(changed, `seed ${seed}: one question straight after another`);
     }
   }
@@ -127,36 +117,42 @@ test('no fixed number of questions to the child, and never one question straight
   assert.ok(most >= 3, `at most ${most} questions in a visit`);
 });
 
-test('after the child\'s answer: right, a friend agrees; wrong, "Let\'s check." and somebody else checks', async () => {
-  let agreed = 0, checks = 0;
-  const ways = new Set();
+test('after the child\'s answer Piko takes it up the same way, right or wrong: nobody agrees, nobody says "Let\'s check."', async () => {
+  const lines = { right: new Set(), wrong: new Set() };
+  let taken = 0, results = 0, numbers = 0;
   for (let seed = 1; seed <= 60; seed++) {
     for (const wrong of [false, true]) {
       // The "child" answers the first option, or one that does not fit.
       const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec)) : null;
-      const { stage } = await run(seed, { answer });
-      const said = stage.log.filter((l) => l.text);
+      const { stage, answers } = await run(seed, { answer });
+      taken += takenUp(stage.log, { seed });
+      const said = stage.log.filter((l) => l.text || l.answer);
+      // Which line followed an answer that fitted, and one that did not: the same lines can come after both.
+      let k = 0;
       said.forEach((l, i) => {
-        if (l.character !== 'fox' || /\?$/.test(l.text) || l.text === "Let's check.") return;
-        const next = said[i + 1];
-        if (!next) return;
-        if (AGREE.includes(next.text)) { agreed += 1; ways.add(next.text); assert.ok(!l.text.toLowerCase().includes(next.text.toLowerCase().replace(/\.$/, '')), `"${l.text}" answered with "${next.text}"`); assert.notEqual(next.character, 'fox'); }
-        if (next.text === "Let's check.") {
-          checks += 1;
-          const then = said[i + 2];
-          // Never the player's character after its own answer. With two friends, the one who says it does not
-          // check; with Piko alone, Piko says it and the child counts along.
-          assert.notEqual(next.character, 'fox', `seed ${seed}: the player's character says "Let's check." to its own answer`);
-          const two = new Set(said.map((x) => x.character)).size > 2;
-          if (then && two) assert.notEqual(then.character, next.character, `seed ${seed}: the one who says "Let's check." checks too: "${then.text}"`);
-        }
+        if (!isTakeUp(l.text)) return;
+        const a = answers.filter((x) => !x.none)[k++];
+        if (a) lines[a.correct ? 'right' : 'wrong'].add(l.text.replace(/(then|Okay,|All right,) [a-z-]+\./, '$1 N.'));
+      });
+      // After a number answer, the right number is said before the next question: the result, the same after a
+      // right answer and after a wrong one that was counted again.
+      const qs = said.map((l, i) => (l.answer && said[i + 1]?.character === 'fox' ? i : -1)).filter((i) => i >= 0);
+      answers.filter((a) => !a.none).forEach((a, j) => {
+        if (typeof a.expected !== 'number' || qs[j] === undefined) return;
+        numbers += 1;
+        const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+        const after = said.slice(qs[j] + 2, qs[j + 1] ?? said.length).filter((l) => l.text && l.character !== 'fox' && !isTakeUp(l.text) && !/^\w+\.$/.test(l.text));
+        if (after.some((l) => new RegExp(`\\b(${a.expected}|${words[a.expected]})\\b`, 'i').test(l.text))) results += 1;
       });
     }
   }
-  assert.ok(agreed > 0 && checks > 0, `agreed ${agreed}, checks ${checks}`);
-  // Agreeing sounds different from time to time, in both languages the same number of ways.
-  assert.ok(ways.size >= 3, [...ways].join(' '));
-  assert.equal(TALK_DE.agree.length, AGREE.length);
+  assert.ok(taken > 50, `taken up ${taken}`);
+  for (const t of lines.right) assert.ok(lines.wrong.has(t), `"${t}" only after right answers`);
+  for (const t of lines.wrong) assert.ok(lines.right.has(t), `"${t}" only after wrong answers`);
+  assert.equal(results, numbers, `the result is said after ${results} of ${numbers} number answers`);
+  // Taking up sounds different from time to time, in both languages the same number of ways.
+  for (const kind of ['number', 'other', 'doubt']) assert.equal(TALK_DE.takeUp[kind].length, TALK_EN.takeUp[kind].length);
+  assert.ok(!TALK_EN.agree && !TALK_EN.letsCheck && !TALK_DE.agree && !TALK_DE.letsCheck);
 });
 
 test('the player\'s character never answers a group question in the child\'s place', async () => {
@@ -220,30 +216,28 @@ test('under five there is no landing scene, and only the easy diving question (d
   }
 });
 
-test('a claim is said by the one who makes it before anybody asks about it, and nobody judges or checks their own', async () => {
-  let claims = 0, alone = 0;
+test('only the guest claims, says it before anybody asks about it, asks the child for help, and does not check it', async () => {
+  let claims = 0;
   for (let seed = 1; seed <= 200; seed++) {
-    for (const guest of ['penguin', null]) {
-      const { stage } = await run(seed, { guest });
-      const said = stage.log.filter((l) => l.text || l.answer);
-      said.forEach((l, i) => {
-        if (!/Is that right\?$/.test(l.text ?? '')) return;
-        claims += 1;
-        const claim = said[i - 1];
-        assert.ok(claim?.text && !/\?$/.test(claim.text), `seed ${seed}: no claim before "${l.text}"`);
-        assert.notEqual(claim.character, 'fox', `seed ${seed}: the player's character claimed "${claim.text}"`);
-        // Only the claimant alone may ask about their own words, and then with nothing but "Is that right?".
-        if (l.character === claim.character) { alone += 1; assert.equal(l.text, 'Is that right?', `seed ${seed}`); assert.equal(guest, null); }
-        else assert.match(l.text, /\b(says|thinks|claims|is sure|counts|looks|works|watched|saw|put|adds)\b/, `seed ${seed}: "${l.text}" does not name who`);
-        // Whoever answers, agrees, says "Let's check." or counts next is somebody else (unless Piko is alone).
-        const after = said.slice(i + 1, i + 5).filter((x) => x.text && !/\?$/.test(x.text));
-        if (guest) for (const x of after.slice(0, 3)) {
-          if (/^(Yes, that is right|Yes, that's right|Hmm, I do not think so|I don't think so|I think so too|Let us count|Let's count)/.test(x.text)) assert.notEqual(x.character, claim.character, `seed ${seed}: ${x.character} judges their own claim "${claim.text}" with "${x.text}"`);
-        }
-      });
-    }
+    const { stage } = await run(seed, { guest: 'penguin' });
+    const said = stage.log.filter((l) => l.text || l.answer);
+    said.forEach((l, i) => {
+      if (!said[i + 1]?.answer || said[i + 1].answer !== 'yesno' || l.character === 'fox') return;
+      claims += 1;
+      const claim = said[i - 1];
+      assert.ok(claim?.text && !/\?$/.test(claim.text), `seed ${seed}: no claim before "${l.text}"`);
+      assert.notEqual(claim.character, 'fox', `seed ${seed}: the player's character claimed "${claim.text}"`);
+      // The guest asks for help with the guest's own claim, in a few words ("Penguin... Is that right?").
+      if (claim.character === 'penguin') {
+        assert.equal(l.character, 'penguin', `seed ${seed}`);
+        assert.ok(TALK_EN.askHelp.some((h) => l.text.endsWith(h.charAt(0).toLowerCase() + h.slice(1)) || l.text.endsWith(h)), `seed ${seed}: "${l.text}"`);
+      } else assert.match(l.text, /\b(says|thinks|claims|is sure|counts|looks|works|watched|saw|put|adds)\b/, `seed ${seed}: "${l.text}" does not name who`);
+      // Whoever counts or shows next is somebody else.
+      const after = said.slice(i + 2).filter((x) => x.text && x.character !== 'fox' && !/\?$/.test(x.text));
+      for (const x of after.slice(1, 3)) if (/^(One|Let's count)/.test(x.text)) assert.notEqual(x.character, claim.character, `seed ${seed}: ${x.character} checks their own claim`);
+    });
   }
-  assert.ok(claims > 50 && alone > 0, `claims ${claims}, alone ${alone}`);
+  assert.ok(claims > 30, `claims ${claims}`);
 });
 
 test('every check question of the pond comes with the claim somebody says first', () => {

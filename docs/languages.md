@@ -34,7 +34,7 @@ A German text is not a translation of the English one. A sentence for a child of
 | Question phrasings | `content/lang/<code>/phrasings.js` | same question types and age groups as `content/model/phrasings.js`; `phrasingsFor(question, group, code)` picks |
 | Terms | `content/lang/<code>/terms.js` | the same term ids, found in that language ("three more" is "drei dazu") |
 | A station's own question wording | `src/stations/<id>/phrasings/<code>.js` | optional; one file per language with the same question types and every age group; `checkOwnPhrasings` holds it to the same rules |
-| What the friends say in every station | `content/lang/<code>/talk.js` | same keys ("Let's check."), and the labels for screen readers |
+| What the friends say in every station | `content/lang/<code>/talk.js` | same keys (taking up an answer, "Shall we look together?"), and the labels for screen readers |
 | Number words | `content/lang/<code>/numbers.js` | up to twenty; `word(n)` in `src/play/visit.js` |
 | Grammar | `content/lang/<code>/grammar.js` | what the game needs when it puts sentences together: the verb after the number 1 (`one`), and what a question must not do in this language (`sentence`: question tag, negative question, verdict, operating words), and optionally words some device voices say wrongly, written the way they should sound (`ear`, only for the speech engine; the caption keeps the real spelling) |
 | What the characters say in a station | `src/stations/<id>/lines/<code>.js` | one file per language, same keys; `words` holds what the questions fill in (things, the singular, the figure with its cases, place) |

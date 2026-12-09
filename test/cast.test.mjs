@@ -1,22 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickSpeaker, said, shares, groupQuestion, whoBrings } from '../src/core/cast.js';
+import { groupQuestion, whoBrings, whoAsks, whoClaims } from '../src/core/cast.js';
 import { seeded } from '../tools/simulate.mjs';
 
-test('turns rotate: everybody speaks about the same share', () => {
-  const present = ['player', 'piko', 'guest'];
-  const random = seeded(3);
-  let talk = {};
-  for (let i = 0; i < 30; i++) talk = said(talk, pickSpeaker(present, talk, random));
-  for (const s of Object.values(shares(present, talk))) assert.ok(Math.abs(s - 1 / 3) < 0.01);
+test('who speaks follows from the role: Piko asks the child, only the guest claims', () => {
+  assert.equal(whoAsks(['piko', 'guest']), 'piko');
+  // Nobody names themselves: a question about what Piko did is asked by the guest.
+  assert.equal(whoAsks(['piko', 'guest'], { notAsking: 'piko' }), 'guest');
+  assert.equal(whoAsks(['guest']), 'guest');
+  assert.equal(whoClaims(['piko', 'guest']), 'guest');
+  assert.equal(whoClaims(['piko']), null);
 });
 
-test('the player\'s character asks group questions too, and somebody else answers', () => {
-  const r = groupQuestion(['player', 'piko', 'guest'], { piko: 2, guest: 2 }, seeded(1));
-  assert.equal(r.asks, 'player');
-  assert.ok(['piko', 'guest'].includes(r.answers));
-  const two = groupQuestion(['player', 'piko'], { player: 0, piko: 5 }, seeded(1));
-  assert.deepEqual(two, { asks: 'player', answers: 'piko' });
+test('the player\'s character asks group questions too, and somebody else answers, never the player\'s character', () => {
+  const askers = new Set(), random = seeded(1);
+  for (let i = 0; i < 40; i++) {
+    const r = groupQuestion(['player', 'piko', 'guest'], random);
+    askers.add(r.asks);
+    assert.notEqual(r.answers, 'player');
+    assert.notEqual(r.answers, r.asks);
+  }
+  assert.ok(askers.has('player'));
+  assert.deepEqual(groupQuestion(['player', 'piko'], seeded(1)), { asks: 'player', answers: 'piko' });
 });
 
 test('bringing things rotates and never repeats right away', () => {

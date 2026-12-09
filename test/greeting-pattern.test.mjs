@@ -177,7 +177,7 @@ test('the player\'s character only asks or says the child\'s answer, and the Ger
         if (lang === 'de') assert.doesNotMatch(l.text, /\{|\}|undefined|\b(the|is|says|hello|pattern)\b/, `seed ${seed}: "${l.text}"`);
         if (l.character !== 'fox') return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }

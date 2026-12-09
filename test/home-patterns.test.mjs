@@ -15,6 +15,7 @@ import { LINES } from '../src/stations/home/patterns-lines.js';
 import { homeBackdrop } from '../src/stage/backdrops/home.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'soft-patterns');
 const activity = model.activity['soft-patterns'];
@@ -121,7 +122,7 @@ test('the copy is compared with the plan, and the jumps go on when there are too
     const text = said(stage);
     if (text.some((t) => /^At the top, there is/.test(t))) {
       fixed += 1;
-      assert.ok(text.slice(0, text.findIndex((t) => /^At the top, there is/.test(t))).includes("Let's check."), `seed ${seed}`);
+      assert.ok(text.slice(0, text.findIndex((t) => /^At the top, there is/.test(t))).some(startsCheck), `seed ${seed}`);
     }
     if (asked.some((q) => q.startsWith('N5-'))) {
       assert.ok(text.includes('That was three jumps.') && text.includes('Five!'), `seed ${seed}`);
@@ -131,7 +132,7 @@ test('the copy is compared with the plan, and the jumps go on when there are too
   assert.ok(fixed > 0 && wentOn > 0, `${fixed} fixed, ${wentOn} jumped on`);
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage, player } = await run(seed, { lang, answer: seed % 2 ? WRONG : undefined });
@@ -140,7 +141,7 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
         assert.ok(l.character, `seed ${seed}: nobody said "${l.text}"`);
         if (l.character !== player) return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }

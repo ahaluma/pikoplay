@@ -9,8 +9,6 @@
 // out; a swapped row stays until somebody swaps the two; the footprints are counted again by hand (docs/concept.md,
 // "Every answer counts").
 import { CHARACTERS } from '../../../content/characters.js';
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './ditch-lines.js';
 import PHRASINGS from './ditch-phrasings.js';
@@ -19,8 +17,6 @@ import {
 } from './ditch-scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 
 const tell = (ctx, key, who = null, vars = {}) => {
   const t = storyText(ctx, LINES, key, vars);
@@ -29,18 +25,6 @@ const tell = (ctx, key, who = null, vars = {}) => {
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
 const walk = (ctx, who, at, ms = 800) => ctx.stage.walk(ctx.character(who), at, ms);
-
-// After an answer by doing (pushing the boards) nobody says the answer aloud, so the script says "Let's check."
-// itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  if (ctx.checking) return;
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The boards
 
@@ -213,7 +197,7 @@ events['cross-ditch.compare'] = {
     if (!(flush(ctx, top) && flush(ctx, bottom))) {
       // Still sticking out: somebody says so and pushes them to the stick.
       if (result?.mine) {
-        await letsCheck(ctx);
+        await ctx.lookTogether();
         await ctx.say(ctx.shower(), L().sticksOut);
       }
       await Promise.all([toRow(ctx, top, 0), toRow(ctx, bottom, 1)]);
@@ -331,7 +315,7 @@ events['cross-ditch.cross'] = {
     const counted = result?.type === 'N6:check' ? skip < 0 : result?.correct;
     if (!result) await ctx.anyone(L().were(n));
     else if (!(ctx.agreed && counted)) {
-      // Counted again, footprint by footprint (by hand after "Let's check.").
+      // Counted again, footprint by footprint (by hand after the child's answer).
       const who = ctx.shower();
       // One friend says what went wrong, the other counts again.
       if (result.type === 'N6:check' && skip >= 0) await ctx.say(ctx.friend(who), L().skipped);

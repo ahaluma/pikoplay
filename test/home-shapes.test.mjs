@@ -16,6 +16,7 @@ import { homeBackdrop } from '../src/stage/backdrops/home.js';
 import { thingPicture, SOLIDS } from '../src/stage/things.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'soft-shapes');
 const activity = model.activity['soft-shapes'];
@@ -96,7 +97,7 @@ test('a block in the wrong basket stays there until somebody looks into the bask
     if (!asked.includes('P1:do')) continue;
     const text = said(stage);
     const i = text.findIndex((t) => / goes with the /.test(t));
-    assert.ok(i > 0 && text.slice(0, i).includes("Let's check."), `seed ${seed}`);
+    assert.ok(i > 0 && text.slice(0, i).some(startsCheck), `seed ${seed}`);
     moved += 1;
   }
   assert.ok(moved > 0);
@@ -124,7 +125,7 @@ test('the block on the slope is let go, the little cube is tried on top, and too
   assert.ok(rolled > 0 && fell > 0 && wentOn > 0, `${rolled} rolled, ${fell} fell, ${wentOn} jumped on`);
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage, player } = await run(seed, { lang, answer: seed % 2 ? WRONG : undefined });
@@ -133,7 +134,7 @@ test('the player\'s character only asks, says "Let\'s check." or says the child\
         assert.ok(l.character, `seed ${seed}: nobody said "${l.text}"`);
         if (l.character !== player) return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }

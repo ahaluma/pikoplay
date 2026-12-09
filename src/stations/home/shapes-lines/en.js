@@ -38,7 +38,7 @@ export default {
   takeOut: ["I'll take one out of every basket.", 'Look, one of every shape.'],
   thisOne: 'This one.',
   claim: (k) => `That is ${A[k]}.`,
-  rightSay: (yes) => (yes ? 'Yes, I think so too.' : "No, I don't think so."),
+  rightSay: (yes) => (yes ? 'Yes, I think so.' : "No, I don't think that's right."),
   thatIs: (k) => `That is ${A[k]}.`,
   isHere: (k) => `The ${NAME[k]} is here.`,
   about: {

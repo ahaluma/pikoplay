@@ -2,7 +2,7 @@
 
 PikoPlay is the clean rebuild of the preschool maths game that grew up as *Eulentour Vorschule* (repository `ahaluma/eulentour-vs`, state of 6 December 2026). Most ideas and a lot of code come from there. This document says what PikoPlay is, what stays, what changes, and how we get to Version 1.
 
-Where this document and the code disagree, the code wins and this document is fixed. One exception for now: the roles of Piko and the guest, the reactions to an answer and the practical problem (decided 9 December 2026) are written here first and come to the code in the next pull requests (shared reaction logic, then station by station, then the treehouse). Until then the code still follows the earlier rules (equal share of talk, agreeing, "Let's check."), and [stations](stations.md) and [controller](controller.md) describe the code as it is.
+Where this document and the code disagree, the code wins and this document is fixed. One exception for now: the roles of Piko and the guest, the reactions to an answer and the practical problem (decided 9 December 2026) are written here first and come to the code in steps. The shared part is in the code (December 2026: Piko takes up every answer without a verdict, nobody agrees or says "Let's check.", every answer's ending is shown, Piko counts along, speakers by role, claims for the child only from the guest; [stations](stations.md#after-the-childs-answer)). Still to come station by station: every question as a practical problem with a visible ending, the guest noticing what does not fit and naming its own mistake, and the places where a script still lets Piko make a claim; then the treehouse with a guest.
 
 ## In one sentence
 

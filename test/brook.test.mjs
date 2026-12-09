@@ -18,6 +18,7 @@ import { brookBackdrop, PLACES } from '../src/stage/backdrops/brook.js';
 import { seatOf } from '../src/stage/stage.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
+import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'mend-railing');
 const activity = model.activity['mend-railing'];
@@ -113,20 +114,20 @@ test('a slat the child puts in stays until somebody checks; then it is swapped',
     const { stage, railing, asked } = await run(seed, { answer, first: ['P2:do', 'P3:do', 'P4:do', 'P6:do'][seed % 4], age: 6 });
     const said = stage.log.filter((l) => l.text).map((l) => l.text);
     assert.deepEqual(railing.have, railing.want, `seed ${seed}`);
-    if (said.includes("Let's check.")) swapped += 1;
+    if (said.some(startsCheck)) swapped += 1;
     assert.ok(asked.length > 0);
   }
   assert.ok(swapped > 0);
 });
 
-test('the player\'s character only asks, says "Let\'s check." or says the child\'s answer', async () => {
+test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage } = await run(seed, { lang });
       stage.log.forEach((l, i) => {
         if (!l.text || l.character !== 'fox') return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
-        if (afterAnswer || ["Let's check.", 'Das prüfen wir.'].includes(l.text) || /\?$/.test(l.text)) return;
+        if (afterAnswer || /\?$/.test(l.text)) return;
         assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
       });
     }

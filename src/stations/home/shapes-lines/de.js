@@ -43,7 +43,7 @@ export default {
   takeOut: ['Ich nehme aus jedem Korb einen heraus.', 'Schau mal, von jeder Form einer.'],
   thisOne: 'Der hier.',
   claim: (k) => `Das ist ${FORM[k].ein}.`,
-  rightSay: (yes) => (yes ? 'Ja, das glaube ich auch.' : 'Nein, das glaube ich nicht.'),
+  rightSay: (yes) => (yes ? 'Ja, ich glaube schon.' : 'Nein, ich glaube, das stimmt nicht.'),
   thatIs: (k) => `Das ist ${FORM[k].ein}.`,
   isHere: (k) => `${gross(FORM[k].nom)} ist hier.`,
   about: {

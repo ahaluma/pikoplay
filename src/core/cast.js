@@ -1,40 +1,59 @@
-// The cast of a scene: who speaks, who asks, who brings what. PikoPlay has no leading character. Piko the owl
-// is one friend among others, and turns rotate so that every character present speaks about
-// 1 / (number of characters) of the time (docs/concept.md, "The group: everyone takes turns").
+// The cast of a scene: who speaks, who asks, who claims, who brings what (docs/concept.md, "Who says what").
+// Who speaks follows from the role, not from a share of talk (decided 9 December 2026):
+//   piko    the special teacher: sets up the situation, asks the maths questions, takes up every answer
+//           without a verdict, invites the child to count or look together, counts along and says the result.
+//           She never makes a wrong claim.
+//   guest   the child's training partner: brings things, tries first, notices, makes all the claims (right
+//           about half the time) and asks the child for help with them.
+//   player  the child's own character: asks questions that come from the story, or says the child's answer.
+// Bringing things still rotates through everybody present, the player's character included.
 //
-// Pure: talk counts and memory come in, new ones go out, randomness comes from outside.
+// Pure: memory comes in, new memory goes out, randomness comes from outside.
 //
 //   present  the characters in the scene, e.g. ['player', 'piko', 'guest']
-//   talk     { character: units spoken in this scene }; a unit is one sentence
 import { GROUP_ASKS } from '../../content/model/figures.js';
 
-// Everybody's share of the talk so far (0 to 1). Characters without talk have 0.
-export function shares(present, talk = {}) {
-  const total = present.reduce((n, c) => n + (talk[c] ?? 0), 0);
-  return Object.fromEntries(present.map((c) => [c, total ? (talk[c] ?? 0) / total : 0]));
-}
+// The teacher and the training partner (docs/concept.md).
+export const TEACHER = 'piko';
+export const PARTNER = 'guest';
 
-// Of the candidates, the one who has spoken least so far; on a tie, chance. null without candidates.
-export function pickSpeaker(candidates, talk = {}, random = Math.random) {
+// Of the candidates, the one with the lowest count; on a tie, chance. null without candidates. Used where
+// something should be shared out evenly (bringing things), not for who speaks.
+export function pickSpeaker(candidates, counts = {}, random = Math.random) {
   if (!candidates.length) return null;
-  const least = Math.min(...candidates.map((c) => talk[c] ?? 0));
-  const tied = candidates.filter((c) => (talk[c] ?? 0) === least);
+  const least = Math.min(...candidates.map((c) => counts[c] ?? 0));
+  const tied = candidates.filter((c) => (counts[c] ?? 0) === least);
   return tied[Math.floor(random() * tied.length)];
 }
 
-// Counts what somebody said. Returns new talk counts.
+// Counts what somebody said. Returns new talk counts. Only kept to look at afterwards (tests, the preview):
+// nobody is chosen by it.
 export const said = (talk, who, units = 1) => ({ ...talk, [who]: (talk[who] ?? 0) + units });
 
-// A question that is not the child's goes to the group: anybody present may ask it, the player's character
-// too, and somebody else answers. Returns { asks, answers }.
-export function groupQuestion(present, talk = {}, random = Math.random) {
-  // The player's character never answers for the child in a group question: the answer is not the child's.
-  // So somebody asks who leaves an answerer other than the player (with two present, the player asks).
+// Who asks the child a maths question: Piko, unless she may not (the question is about what she did; nobody
+// names themselves) or is not there; then the guest. askers: who the model lets ask it.
+export function whoAsks(askers, { notAsking = null } = {}) {
+  const free = askers.filter((c) => c !== notAsking);
+  const from = free.length ? free : askers;
+  return from.includes(TEACHER) ? TEACHER : from[0] ?? null;
+}
+
+// Who makes a claim the child judges: the guest, if the model lets the guest claim and the guest is there.
+// Piko never claims anything (decided 9 December 2026). null when nobody fits: the question is then asked
+// about somebody else's claim only where a script pins one (spec.who).
+export function whoClaims(claimants) {
+  return claimants.includes(PARTNER) ? PARTNER : null;
+}
+
+// A question that is not the child's goes to the group: the player's character asks (its questions come from
+// the story) or a friend does, and somebody else answers; never the player's character, which would answer
+// for the child. Returns { asks, answers }.
+export function groupQuestion(present, random = Math.random) {
   const answerers = (asks) => present.filter((c) => c !== asks && c !== 'player');
-  const askers = GROUP_ASKS.filter((c) => present.includes(c));
-  const fitting = askers.filter((c) => answerers(c).length);
-  const asks = pickSpeaker(fitting.length ? fitting : askers, talk, random);
-  const answers = pickSpeaker(answerers(asks), talk, random) ?? pickSpeaker(present.filter((c) => c !== asks), talk, random);
+  const askers = GROUP_ASKS.filter((c) => present.includes(c) && answerers(c).length);
+  const asks = askers.length ? askers[Math.floor(random() * askers.length)] : present[0];
+  const could = answerers(asks);
+  const answers = could.length ? could[Math.floor(random() * could.length)] : present.find((c) => c !== asks) ?? asks;
   return { asks, answers };
 }
 

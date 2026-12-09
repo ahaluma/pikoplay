@@ -11,7 +11,6 @@
 // counts them against the recipe and puts some back or fetches more; the order the child picks is tried; the
 // eggs the child splits between the two cartons stay where they are (docs/concept.md, "Every answer counts").
 import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards, oneOrMore } from '../story.js';
 import { cartonPlace } from '../../stage/things.js';
 import { SHORT_BY } from '../../../content/model/states/home.js';
@@ -21,24 +20,10 @@ import PHRASINGS from './bake-phrasings.js';
 import { STAND, OFF, RECIPE, CARTON, BOWL, TIN, OVEN, IN_OVEN, FRIDGE, BY, EGG, PILE_AT, SPLIT, PICTURES as P, SIZE, TABLE_PICTURES, TABLE_SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 
 const tell = (ctx, key, who = null, vars = {}) => (who ? ctx.say(who, storyText(ctx, LINES, key, vars)) : ctx.anyone(storyText(ctx, LINES, key, vars)));
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
-
-// After an answer by doing (taking eggs out, splitting them) nobody says the answer aloud, so the script says
-// "Let's check." itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-  ctx.byHand = true;
-}
 
 // ---------- The eggs
 
@@ -254,7 +239,7 @@ events['bake-cake.fetch'] = {
       if (byHand) await tell(ctx, 'justRight', null, { n: v.eggs });
       return;
     }
-    if (!ctx.checking) await letsCheck(ctx);
+    if (!ctx.checking) await ctx.lookTogether();
     const who = ctx.shower();
     ctx.stage.point?.('recipe');
     await ctx.say(who, L().recipeSays(v.eggs));
@@ -417,7 +402,7 @@ events['bake-cake.two-cartons'] = {
       const { left, right } = result.value;
       if (left === a) {
         // The same as before: somebody shows another way by moving one egg across.
-        await letsCheck(ctx);
+        await ctx.lookTogether();
         const who = ctx.shower(ctx.facts.who);
         await ctx.say(who, L().sameAsMine(a, b));
         const to = a > 0 ? [a - 1, b + 1] : [a + 1, b - 1];

@@ -24,7 +24,7 @@ export default {
   hereGoes: (k) => `${cap(A[k])} goes here.`,
   claimNext: (k) => `Next comes ${A[k]}.`,
   pickSay: (k) => `${cap(A[k])}.`,
-  rightSay: (yes) => (yes ? 'Yes, I think so too.' : "No, I don't think so."),
+  rightSay: (yes) => (yes ? 'Yes, I think so.' : "No, I don't think that's right."),
   together: ["Let's lay the rest together.", 'And on it goes.'],
   snakeDone: ['The snake is finished.', 'Look how long the snake is!'],
 

@@ -10,8 +10,6 @@
 // right (docs/concept.md, "Every answer counts"). The ice cream is a gift whatever was answered: we mended the
 // chain together.
 import { PICKABLE } from '../../../content/characters.js';
-import { table } from '../../../content/lang/index.js';
-import { language, SOURCE } from '../../core/languages.js';
 import { characterName } from '../../play/visit.js';
 import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './van-lines.js';
@@ -19,8 +17,6 @@ import PHRASINGS from './van-phrasings.js';
 import { STAND, OFF, KIDS, QUEUE_SPOT, SELLER, HOLDER, COUNTER, CHAIN, HOOK, LOOSE, BENCH_SPOT, TREAT, BIN, VAN_PICTURES as P, VAN_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
-const TALK = table('talk');
-const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const MOVE = 320;
 
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
@@ -32,17 +28,6 @@ const me = (ctx) => ctx.character('player');
 
 // The seller speaks from the van; the seller is not one of us, so the cast does not count them.
 const sell = (ctx, text) => ctx.stage.say(ctx.v.seller, fillLine(ctx, text));
-
-// After an answer by doing (a ring into the gap, scoops onto the cones) nobody says the answer aloud, so the
-// script says "Let's check." itself (src/play/visit.js, react, does it for answers that are said).
-async function letsCheck(ctx) {
-  const fr = friends(ctx);
-  const says = fr.length >= 2 ? ctx.friend() : 'player';
-  ctx.checker = fr.length >= 2 ? ctx.friend(says) : fr[0] ?? 'piko';
-  ctx.checkSaidBy = says;
-  await ctx.say(says, talkLines().letsCheck);
-  ctx.checking = true;
-}
 
 // ---------- The queue
 
@@ -280,7 +265,7 @@ events['ice-cream-van.chain'] = {
   async reveal(ctx, result) {
     const c = ctx.v.chain;
     if (c.mode === 'swapped') {
-      // The swapped ring: the seller made a mistake. After "Let's check." somebody says the pattern first.
+      // The swapped ring: the seller made a mistake. After the child's answer somebody says the pattern first.
       if (result && ctx.checking) await sayPattern(ctx, ctx.shower());
       ctx.stage.point?.(c.have[c.at]);
       await sell(ctx, L().myMistake);
@@ -288,7 +273,7 @@ events['ice-cream-van.chain'] = {
     } else {
       // The ring the child picked or put in hangs there first.
       if (c.mode !== 'gap' && result?.value && c.loose.includes(result.value)) await hang(ctx, result.value);
-      if (result?.mine && !result.none && !result.correct && !ctx.checking) await letsCheck(ctx);
+      if (result?.mine && !result.none && !result.correct && !ctx.checking) await ctx.lookTogether();
       if (!chainWhole(ctx)) {
         await sayPattern(ctx, ctx.shower());
         await hangRight(ctx);
@@ -375,7 +360,7 @@ events['ice-cream-van.scoops'] = {
         await scoopOnto(ctx, v.scoops[0], cone);
       }
       if (!v.cones.every((x) => x.n === goal)) {
-        if (!ctx.checking) await letsCheck(ctx);
+        if (!ctx.checking) await ctx.lookTogether();
         const who = ctx.shower();
         let talked = false;
         while (!v.cones.every((x) => x.n === goal)) {

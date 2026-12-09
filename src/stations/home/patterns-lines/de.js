@@ -23,7 +23,7 @@ export default {
   hereGoes: (k) => `Hier gehört ${EIN[k]} hin.`,
   claimNext: (k) => `Als Nächstes kommt ${EIN[k]}.`,
   pickSay: (k) => `${gross(EIN[k])}.`,
-  rightSay: (yes) => (yes ? 'Ja, das glaube ich auch.' : 'Nein, das glaube ich nicht.'),
+  rightSay: (yes) => (yes ? 'Ja, ich glaube schon.' : 'Nein, ich glaube, das stimmt nicht.'),
   together: ['Den Rest legen wir zusammen.', 'Und weiter geht es.'],
   snakeDone: ['Die Schlange ist fertig.', 'Schau, wie lang die Schlange ist!'],
 
