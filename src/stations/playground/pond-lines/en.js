@@ -13,7 +13,7 @@ export default {
   words: { things: 'lily pads', figure: 'Pip', place: 'on the pond', singular: { 'lily pads': '1 lily pad', pads: '1 pad', hops: '1 hop' } },
   things: { pads: 'lily pads', hops: 'hops' },
   numberSay: (n) => `${cap(NUMBER[n])}.`,
-  right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
+  right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 
   // ---------- Arriving (Eulentour f.ankommen.*, f.zuhause, f.zahlen, f.klein, f.helfen)
   arrive: [
@@ -55,7 +55,7 @@ export default {
 
   // ---------- Bigger (Eulentour f.vorne, f.istGroesser)
   fliesAhead: ['A fly is buzzing up ahead. {baby} wants to go forward.', 'There is a fly further along. {baby} wants to go there.'],
-  noFlyHere: ['No fly here.', 'There is no fly back here.'],
+  noFlyHere: ['There is no fly here.', 'There is no fly back here.'],
   isBigger: (a, b) => `${cap(the(a))} is bigger than ${the(b)}.`,
   isSmaller: (a, b) => `${cap(the(a))} is smaller than ${the(b)}.`,
 
@@ -74,7 +74,7 @@ export default {
 
   // ---------- Tired (Eulentour f.muede, f.fehlt)
   tired: ['{baby} is getting a little tired.', '{baby} is tired from all that hopping.'],
-  missingHops: (n) => (n === 1 ? 'One more hop.' : `${cap(hops(n))} more.`),
+  missingHops: (n) => (n === 1 ? 'One more hop to go.' : `${cap(hops(n))} more to go.`),
   hopHome: 'And now hop home, {baby}!',
 
   // ---------- Home and splash (Eulentour f.daheim, f.danke, f.abtauchen, f.dreiZweiEins, f.platsch)
@@ -93,11 +93,11 @@ export default {
   nameIs: ['That is {baby}.', 'His name is {baby}.'],
   nameHello: ['Hello, {baby}.', 'Good day, little {baby}.'],
   nameHow: ['How do you know his name?', 'Do you know him then?'],
-  nameSees: { little: ['You can just see it.', 'I know him. That is {baby}.'], middle: ['You can just see it. He looks like {baby}.', 'I know him. That is {baby}.'] },
+  nameSees: { little: ['You can tell just by looking at him.', 'I know him. That is {baby}.'], middle: ['You can tell just by looking. He looks like {baby}.', 'I know him. That is {baby}.'] },
   nameDoubt: ['Is his name really {baby}? Last time he was {before}.', 'Last time he was {before}. Do you really know his name?'],
-  playerDoubt: ['Was he not called {before} last time?', 'Did he not have another name last time?'],
-  nameSure: { little: ['Today he is {baby}.'], middle: ['Today he is {baby}. I am quite sure.', 'Today he is {baby}. You can just see it.'] },
-  nameAsk: ['Can we not just ask him?', 'Why do we not ask him?'],
+  playerDoubt: ["Wasn't he called {before} last time?", "Didn't he have another name last time?"],
+  nameSure: { little: ['Today he is {baby}.'], middle: ['Today he is {baby}. I am quite sure.', 'Today he is {baby}. You can tell just by looking.'] },
+  nameAsk: ["Can't we just ask him?", "Why don't we ask him?"],
   nameCroak: {
     little: ['He only says croak.'],
     middle: ['He cannot talk yet. He only says croak.'],
@@ -105,10 +105,10 @@ export default {
     school: ['He cannot talk yet. To be honest, frogs only ever say croak.'],
   },
   nameHunch: { little: ['I know that name.'], middle: ['He was called {baby} once before.', 'I know the name {baby} already.'] },
-  playerHunch: ['Was he not called {baby} once before?', 'Do we not know the name {baby} already?'],
+  playerHunch: ["Wasn't he called {baby} once before?", "Don't we know the name {baby} already?"],
   nameAgain: { little: ['The names come back.'], middle: ['Piko keeps saying the same names.', 'His names keep coming back.'] },
-  playerAgain: ['Do his names not keep coming back?', 'Do you not always say the same names?'],
-  nameLast: { little: ['That was his name.'], middle: ['That is what he was called lately.', 'That is what I called him lately.'] },
+  playerAgain: ["Don't his names keep coming back?", "Don't you always say the same names?"],
+  nameLast: { little: ['That was his name.'], middle: ['That is what he was called the last few times.', 'That is what I called him lately.'] },
   nameOne: (name) => `${name}.`,
   nameSuspect: {
     little: ['That is a pattern.'],
@@ -117,15 +117,15 @@ export default {
     school: ['The names repeat in a fixed order. That is a pattern.'],
   },
   playerSuspect: ['Do the names come in a pattern?', 'Is there a pattern in it?'],
-  nameWatch: { little: ['We will listen well.'], middle: ['Next time we will pay attention.', 'Let us see what his name is next time.'] },
+  nameWatch: { little: ['We will listen well.'], middle: ["Next time we'll listen really well.", 'Let us see what his name is next time.'] },
   nameSeeIf: { little: ['We will listen well.'], middle: ['Let us see if the names follow the pattern again.', 'Let us see what Piko calls him today.'] },
   nameClaim: (name) => `Today he is ${name}, I am sure.`,
   nameToday: ['Today his name is {baby}.'],
   namePattern: {
-    AB: { little: ['Once {a}. Once {b}.'], middle: ['Once {a}, once {b}. That is what I call him.'] },
+    AB: { little: ['One time {a}. Next time {b}.'], middle: ['One time {a}, the next time {b}. That is what I call him.'] },
     AAB: { little: ['{a} two times. Then {b}.'], middle: ['{a} two times, then {b} one time. That is what I call him.'] },
     ABB: { little: ['{a} one time. {b} two times.'], middle: ['{a} one time, then {b} two times. That is what I call him.'] },
-    ABC: { little: ['{a}, {b}, {c}. Always like that.'], middle: ['First {a}, then {b}, then {c}. And again from the start.'] },
+    ABC: { little: ['{a}, {b}, {c}. Always like that.'], middle: ['First {a}, then {b}, then {c}. And then all over again.'] },
   },
   nameMany: {
     little: ['His name is this, then that.'],
@@ -138,6 +138,6 @@ export default {
     little: ['Then he has a new name now.'],
     middle: ['Then from now on he has a different name.'],
     big: ['Then from now on he has a different name. That will be trickier.'],
-    school: ['Then from now on he has a different name. That will be harder to crack.'],
+    school: ['Then from now on he has a different name. That will be harder to work out.'],
   },
 };

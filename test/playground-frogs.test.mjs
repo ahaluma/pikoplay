@@ -185,7 +185,7 @@ test('at the pond the name of the day is said, and in the guess phase the guest 
     assert.ok(text.some((t) => t.includes(today)), `seed ${seed}: today's name is said`);
     assert.ok(!text.some((t) => t.includes('{baby}')), `seed ${seed}`);
     if (r.answers.some((a) => a.question === 'P3:check')) asked += 1;
-    if (text.some((t) => /^Once \w+, once \w+\. That is what I call him\.$/.test(t))) checked += 1;
+    if (text.some((t) => /^One time \w+, the next time \w+\. That is what I call him\.$/.test(t))) checked += 1;
     assert.equal(r.plan.frogName.visits, e.visits + 1, 'the visit is counted');
   }
   assert.equal(asked, 40);

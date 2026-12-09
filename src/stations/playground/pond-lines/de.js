@@ -11,7 +11,7 @@ export default {
   words: { things: 'Seerosen', figure: 'Pip', place: 'auf dem Teich', singular: { Seerosen: 'eine Seerose', Blätter: 'ein Blatt', Sprünge: 'ein Sprung' } },
   things: { pads: 'Seerosen', hops: 'Sprünge' },
   numberSay: (n) => `${cap(ZAHL[n])}.`,
-  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Hm, ich glaube nicht.'),
+  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 
   // ---------- Ankommen (Eulentour f.ankommen.*, f.zuhause, f.zahlen, f.klein, f.helfen)
   arrive: [
@@ -41,7 +41,7 @@ export default {
   after: (a, b) => `Nach der ${NAME[a]} kommt die ${NAME[b]}.`,
 
   // ---------- Wo ist die Vier (Eulentour f.wohin, f.hier, f.ichDa)
-  whereTo: ['{baby} weiß nicht, wohin.', '{baby} schaut sich um. Wohin soll er hüpfen?'],
+  whereTo: ['{baby} weiß nicht, wohin er hüpfen soll.', '{baby} schaut sich um. Wohin soll er hüpfen?'],
   thereIs: (n) => `Da ist die ${NAME[n]}.`,
   thisIs: (n) => `Das ist die ${NAME[n]}.`,
   hereIs: (n) => `Hier ist die ${NAME[n]}.`,
@@ -95,7 +95,7 @@ export default {
   nameDoubt: ['Heißt er wirklich {baby}? Letztes Mal hieß er {before}.', 'Letztes Mal hieß er {before}. Weißt du wirklich, wie er heißt?'],
   playerDoubt: ['Hieß er letztes Mal nicht {before}?', 'Letztes Mal hieß er doch anders, oder nicht?'],
   nameSure: { little: ['Heute heißt er {baby}.'], middle: ['Heute heißt er {baby}. Ganz bestimmt.', 'Heute ist er {baby}. Das sieht man doch.'] },
-  nameAsk: ['Können wir ihn nicht einfach fragen?', 'Fragen wir ihn doch selbst?'],
+  nameAsk: ['Können wir ihn nicht einfach fragen?', 'Warum fragen wir ihn nicht einfach?'],
   nameCroak: {
     little: ['Er sagt nur Quak.'],
     middle: ['Er kann noch nicht sprechen. Er sagt nur Quak.'],
@@ -136,6 +136,6 @@ export default {
     little: ['Dann heißt er jetzt anders.'],
     middle: ['Dann heißt er ab jetzt anders.'],
     big: ['Dann heißt er ab jetzt eben anders. Das wird kniffliger.'],
-    school: ['Dann heißt er ab jetzt anders. Das wird schwerer zu knacken.'],
+    school: ['Dann heißt er ab jetzt anders. Das wird schwerer herauszufinden.'],
   },
 };
