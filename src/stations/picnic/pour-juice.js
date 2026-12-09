@@ -11,6 +11,7 @@ import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../
 import { JUICE_LINES as LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { STAND, OFF, BLANKET, CUP, BESIDE, BASKET, BOTTLE, JUICE, PICTURES, SIZE } from './scene.js';
+import { packUp, takeOut, putIn } from './packs.js';
 
 const L = () => linesFor(LINES);
 const MOVE = 420;
@@ -326,12 +327,14 @@ export default {
     await stage.add('bottle', PICTURES.bottle(JUICE.bottle), BOTTLE, { size: SIZE.bottle, layer: 'things' });
     for (const id of ['blanket', 'basket', 'bottle']) stage.show(id, false);
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
+    // Everybody brings a backpack (src/stations/picnic/packs.js); who carries the blanket and the basket with
+    // the cups is chance.
+    const packs = packUp(ctx, ['blanket', 'basket']);
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
     // Finding a spot, spreading the blanket (Eulentour ankommen.*, decke.*), being thirsty (saft.A*).
     await talk(ctx, 'arrive');
-    await talk(ctx, 'blanket');
-    stage.show('blanket', true);
-    stage.show('basket', true);
+    await Promise.all([talk(ctx, 'blanket', packs.blanket), takeOut(ctx, 'blanket', packs.blanket, BLANKET)]);
+    await takeOut(ctx, 'basket', packs.basket, BASKET);
     await talk(ctx, 'thirsty');
     // Who brought the juice: it rotates through everybody, the player's character too. It only asks, so when
     // it brought the juice, a friend says so (Eulentour saft.B*). Whoever brought it pours; if that is the
@@ -339,7 +342,8 @@ export default {
     const bringer = ctx.brings('juice');
     const speaker = bringer === 'player' ? ctx.friend() : bringer;
     ctx.juice.pourer = speaker;
-    stage.show('bottle', true);
+    ctx.juice.bringer = bringer;
+    await takeOut(ctx, 'bottle', bringer, BOTTLE);
     await talk(ctx, bringer === 'player' ? 'broughtJuiceMine' : 'broughtJuice', speaker);
   },
   async end(ctx) {
@@ -351,7 +355,9 @@ export default {
     await tell(ctx, 'yummy');
     await talk(ctx, 'tidy');
     for (const id of Object.keys(j.cups)) await putAway(ctx, id);
-    for (const id of ['bottle', 'basket', 'blanket']) stage.show(id, false);
+    // The bottle, the basket and the blanket go back into the backpacks they came out of.
+    await Promise.all([putIn(ctx, 'bottle', j.bringer), putIn(ctx, 'basket', ctx.packs.basket)]);
+    await putIn(ctx, 'blanket', ctx.packs.blanket);
     await talk(ctx, 'moveOn');
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.right.x + i * 120, y: STAND.player.y })));
   },

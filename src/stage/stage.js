@@ -11,6 +11,7 @@ import { Input } from './input.js';
 import { Speaker } from './speech.js';
 import { language, SOURCE } from '../core/languages.js';
 import { PACKS } from '../../content/lang/index.js';
+import { packFront, packBack, opening, hasPouch } from './packs.js';
 
 // From back to front.
 export const LAYERS = ['world', 'ground', 'water', 'figures', 'front', 'things', 'bubbles', 'hints', 'rings'];
@@ -20,7 +21,7 @@ export const GESTURES = Object.keys(GESTURE);
 // The methods a station may use.
 export const INTERFACE = [
   'showStation', 'addCharacter', 'clearAnswers',
-  'walkTo', 'flyTo', 'look', 'gesture', 'turnAround', 'pause',
+  'walkTo', 'flyTo', 'look', 'gesture', 'turnAround', 'wearPack', 'packOpening', 'pause',
   'bring', 'take', 'carry', 'put', 'pack', 'change', 'slide', 'slideBack', 'glow',
   'view', 'say', 'thinks', 'hush',
   'showTap', 'cards', 'thumbs', 'next', 'tap', 'drag',
@@ -255,8 +256,30 @@ export class Stage {
     const f = this.character(key), old = f.querySelector('.back');
     if (!!old === back) return;
     if (old) old.remove();
-    else (f.querySelector('.breathe') ?? f).append(svg('g', { class: 'back' }, BACK[this.figure[key]]()));
+    else {
+      const colour = f.dataset.pack;
+      (f.querySelector('.breathe') ?? f).append(svg('g', { class: 'back' }, BACK[this.figure[key]]() + (colour ? packBack(this.figure[key], colour) : '')));
+    }
     await wait(250);
+  }
+
+  // The character wears a backpack in this colour (src/stage/packs.js); the kangaroo has its pouch instead.
+  wearPack(key, colour) {
+    const f = this.character(key), figure = this.figure[key];
+    f.dataset.pack = colour;
+    if (hasPouch(figure) || f.querySelector('.pack')) return;
+    const { behind, straps } = packFront(figure, colour), inner = f.querySelector('.breathe') ?? f;
+    inner.insertAdjacentHTML('afterbegin', behind);
+    const head = inner.querySelector(':scope > .head');
+    if (head) head.insertAdjacentHTML('beforebegin', straps);
+    else inner.insertAdjacentHTML('beforeend', straps);
+  }
+
+  // Where things come out of the character's backpack or pouch, on the stage: { x, y, front }. front: the thing
+  // comes out in front of the character (the pouch), not from behind it.
+  packOpening(key) {
+    const p = positionOf(this.character(key)), o = opening(this.figure[key]);
+    return { x: p.x + o.x * p.s, y: p.y + o.y * p.s, front: o.front };
   }
 
   // The scene stands still for a moment, so everybody can look.

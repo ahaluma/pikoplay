@@ -131,8 +131,11 @@ From Eulentour PK "Picknick", the picnic that runs in Eulentour's day. Eulentour
 (laying the table) and P2a to P2d (biscuit games) never ran in the day; they are not carried over. The juice in
 see-through cups is new in the concept and comes as its own activity in the next step.
 
-**Story.** The friends find a nice spot, spread the blanket and unpack. Whoever's turn it is to bring the snack
-(it rotates, the player's character too) puts it on the tray: biscuits, grapes, strawberries, cherries,
+**Story.** The friends find a nice spot, spread the blanket and unpack. Everybody comes with a backpack, the
+player's character too; the kangaroo carries its things in its pouch. Each friend takes their own plate and napkin
+out of it, and who carries the blanket and the tray is chance on every visit (`src/stations/picnic/packs.js`). When
+we tidy up, everything goes back into the backpack it came from. Whoever's turn it is to bring the snack
+(it rotates, the player's character too) takes the box out of their backpack and puts the snack on the tray: biscuits, grapes, strawberries, cherries,
 blueberries, apple or mandarin pieces, never the same as on the two visits before. We count them, because
 everybody should get some. The child shares them out onto the plates by hand (tap or drag). Then the friends
 talk about how it came out, sort it out, eat, and tidy up.
@@ -187,7 +190,8 @@ as story (saft.*); its cup counting belonged to P1 (laying the table), which nev
 second activity at the picnic, next to sharing the snack: the controller chooses one of the two per visit.
 
 **Story.** After unpacking, somebody is thirsty. Whoever's turn it is brought the juice (it rotates, the
-player's character too). How many cups do we need? The cups come out, the juice is poured, and the friends
+player's character too) and takes the bottle out of their backpack; who carried the blanket and the basket with
+the cups is chance, as at the snack. How many cups do we need? The cups come out, the juice is poured, and the friends
 notice that not every cup looks the same. Who got more? Is that fair? A friend pours from one cup into
 another to show it. Then everybody drinks, and the cups go back into the basket.
 
