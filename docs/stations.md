@@ -2,7 +2,7 @@
 
 A visit puts three things together:
 
-1. **The plan** from the controller (`src/core/controller.js`): activity, setup (how many ducks, how much bread; a guest always comes along, except in the treehouse), the questions the child should get, and the limit.
+1. **The plan** from the controller (`src/core/controller.js`): activity, setup (how many ducks, how much bread; a guest always comes along, except in the treehouse), and the questions the child should get.
 2. **The state model** of the activity (`content/model/states/`): which events can come in which order. The visit walks one path through it.
 3. **The station script** (`src/stations/<station>/<activity>.js`): how each event looks and sounds.
 
@@ -65,7 +65,7 @@ A question spec says what the child does and what fits:
 
 **Languages.** Everything a script says comes from its `lines.js`, one table per language with the same keys ([languages](languages.md)). The German lines come from Eulentour wherever it has them. A new station brings its lines in English and German.
 
-The tests (`test/visit.test.mjs`) play many visits with a fake stage and check that every event has a scene, every question type is staged or explained, the limit holds, answers are recorded, and the talk is shared fairly.
+The tests (`test/visit.test.mjs`) play many visits with a fake stage and check that every event has a scene, every question type is staged or explained, no question comes twice and none follows straight after another, answers are recorded, and the talk is shared fairly.
 
 ## The stage
 

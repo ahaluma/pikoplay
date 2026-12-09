@@ -8,7 +8,7 @@
 //
 //   model       the data model (content/model/index.js)
 //   sm          the activity's state model
-//   plan        from controller.plan(): setup, questions to the child, limit, age group
+//   plan        from controller.plan(): setup, questions to the child, age group
 //   script      the station script: { words, phrasings, begin, end, events: { eventId: scene } }; words: per
 //               language { things, singular, figure } (the defaults for the placeholders, see fill);
 //               phrasings: optional, per language { questionType: { group: [sentences] } }, the station's own

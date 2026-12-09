@@ -31,7 +31,7 @@ The bold part is new in PikoPlay. The review found that in Eulentour three corre
 2. **goals**: open skills (not known, all requirements known). Practising first, then new ones (youngest first, at most one year above the age), shaky ones last. Plus one anchor question per ladder whose border is not found, starting near the age.
 3. **rankActivities**: the activities where most goals can come up; anchor questions weigh 10, goals by rank. Avoids stations already visited today and the activity last played there.
 4. **chooseSetup**: the target range comes from the first goal the activity can ask. Learning knobs take values inside that range, and the state tree decides which values make most goals possible. Memory knobs keep their value for a week.
-5. **chooseQuestion** and **phrase**: in each situation, an anchor question first, then the goals in order, at most the station's limit per visit, none twice. `phrase` picks a phrasing of the child's age group (not the one said last), who asks and who claims.
+5. **chooseQuestion** and **phrase**: in each situation, an anchor question first, then the goals in order, none twice. There is no fixed number per visit (decided 9 December 2026): every scene asks one question at most, and the situation changes before the next. `phrase` picks a phrasing of the child's age group (not the one said last), who asks and who claims.
 
 `plan` runs steps 1 to 4 and returns `{ station, activity, setup, range, anchorQuestions, questions, most, group }`. `rememberVisit` updates the memory afterwards.
 

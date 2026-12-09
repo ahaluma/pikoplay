@@ -64,7 +64,6 @@ test('the meadow is a script of the crossroads, and every event stages its quest
     assert.ok(scene, `no scene for ${e.id}`);
     for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
   }
-  assert.equal(activity.limit.questions, 3);
 });
 
 test('the own wording follows the rules, and every line is there in every language', () => {
