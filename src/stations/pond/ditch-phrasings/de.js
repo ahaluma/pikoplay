@@ -1,11 +1,24 @@
 // Die eigenen Formulierungen am Graben, auf Deutsch. Aus Eulentours Graben (saetze.js: ordnen.frage,
 // brett.welches, brett.stimmt, hinueber.schritte) und den Formulierungen G1, G2, G5 und Z6, wo sie passen.
 export default {
+  // The two sides are the two sides of the ditch: here, and over there.
+  'N1-more:recognize': {
+    little: ['Hier oder drüben? Wo sind mehr {things}?', 'Auf welcher Seite sind mehr {things}?'],
+    middle: ['Wo sind mehr {things}, hier oder drüben?', 'Schau über den Graben. Wo sind mehr {things}?'],
+    big: ['Hier sind {things} und drüben auch. Wo sind mehr?', 'Schau dir beide Seiten vom Graben an. Wo sind mehr {things}?'],
+    school: ['Vergleich die beiden Seiten vom Graben. Wo sind mehr {things}?', 'Auf beiden Seiten vom Graben sind {things}. Auf welcher Seite sind es mehr?'],
+  },
+  'N1-fewer:recognize': {
+    little: ['Hier oder drüben? Wo sind weniger {things}?', 'Auf welcher Seite sind weniger {things}?'],
+    middle: ['Wo sind weniger {things}, hier oder drüben?', 'Schau über den Graben. Wo sind weniger {things}?'],
+    big: ['Hier sind {things} und drüben auch. Wo sind weniger?', 'Schau dir beide Seiten vom Graben an. Wo sind weniger {things}?'],
+    school: ['Vergleich die beiden Seiten vom Graben. Wo sind weniger {things}?', 'Auf beiden Seiten vom Graben sind {things}. Auf welcher Seite sind es weniger?'],
+  },
   // Jemand zeigt auf ein Ufer und sagt, dort sind mehr: der Satz nennt keine Seite, das Zeigen zeigt sie.
   'N1-more:check': {
-    little: ['{who} sagt, wo mehr sind. Stimmt das?', '{who} zeigt hin und sagt: mehr. Stimmt das?'],
-    middle: ['{who} sagt, wo mehr sind. Stimmt das?', '{who} zeigt auf eine Seite und sagt: Dort sind mehr. Stimmt das?'],
-    big: ['{who} zeigt auf eine Seite und sagt: Dort sind mehr. Stimmt das?', '{who} ist sich sicher, wo mehr sind. Stimmt das?'],
+    little: ['{who} sagt, wo mehr Blumen sind. Stimmt das?', '{who} zeigt hin: mehr Blumen. Stimmt das?'],
+    middle: ['{who} sagt, wo mehr Blumen sind. Stimmt das?', '{who} zeigt auf eine Seite: Dort sind mehr Blumen. Stimmt das?'],
+    big: ['{who} zeigt auf eine Seite: Dort sind mehr Blumen. Stimmt das?', '{who} ist sich sicher, wo mehr sind. Stimmt das?'],
     school: ['{who} behauptet: Auf der Seite sind mehr Blumen. Stimmt das?', '{who} zeigt auf eine Seite und sagt, dort sind mehr. Stimmt das?'],
   },
   'M1:do': {
@@ -27,7 +40,7 @@ export default {
     school: ['{who} behauptet: Die Bretter liegen vom kürzesten zum längsten. Stimmt das?', '{who} hat die Bretter geordnet. Ist die Reihe ohne Fehler?'],
   },
   'M1:check': {
-    little: ['Hat {who} recht?', '{who} sagt das. Stimmt das?'],
+    little: ['Hat {who} recht mit dem Brett?', '{who} sagt: Das Brett reicht. Stimmt das?'],
     middle: ['{who} sagt: Das Brett reicht hinüber. Stimmt das?', 'Hat {who} recht mit dem Brett?'],
     big: ['{who} ist sich sicher: Das Brett reicht. Stimmt das?', 'Schau dir das Brett und den Graben an. Hat {who} recht?'],
     school: ['{who} sagt, das Brett reicht über den Graben. Stimmt das?', 'Vergleich das Brett mit dem Graben. Hat {who} recht?'],
@@ -39,7 +52,7 @@ export default {
     school: ['Die Fußspuren zeigen die Schritte. Wie viele Schritte waren es hinüber?', 'Schau dir die nassen Fußspuren an. Wie viele Schritte waren es?'],
   },
   'N6:check': {
-    little: ['{who} hat {n} gezählt. Stimmt das?', '{who} sagt: {n}. Stimmt das?'],
+    little: ['{who} hat {n} Fußspuren gezählt. Stimmt das?', '{who} sagt: {n} Fußspuren. Stimmt das?'],
     middle: ['{who} hat {n} Fußspuren gezählt. Stimmt das?', '{who} sagt: Das sind {n} Fußspuren. Stimmt das?'],
     big: ['{who} hat die Fußspuren gezählt und sagt: {n}. Stimmt das?', '{who} ist fertig mit Zählen: {n} Fußspuren. Stimmt das?'],
     school: ['{who} hat die Fußspuren gezählt und kommt auf {n}. Stimmt das?', '{who} behauptet: Das sind genau {n} Fußspuren. Stimmt das?'],
