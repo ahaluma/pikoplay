@@ -2,6 +2,18 @@
 // rings, the scoops. Eulentour's questions (saetze.en.js: e.letzter, e.vorUns, e.naechste, e.legstDu, e.wo,
 // e.fuer, e.wieViele) where they fit the rules.
 export default {
+  'N12:do': {
+    little: ['Share the {things}. Same number for all.', 'Same number of {things} for all.'],
+    middle: ['Share out the {things}, the same number for us all.', 'Can you share out the {things}? All get the same number.'],
+    big: ['Share out the {things} so we all get the same number.', 'Can you share out the {things}? Everybody should get the same number.'],
+    school: ['Share out the {things} fairly, so that everybody gets the same number.', 'Can you share the {things} out so we all get the same number?'],
+  },
+  'N19:recognize': {
+    little: ['How many more {things} than {who}?', 'You have more {things} than {who}. How many more?'],
+    middle: ['How many more {things} do you have than {who}?', 'Look at your {things} and at {who}. How many more do you have?'],
+    big: ['Compare your {things} with those of {who}. How many more do you have?', 'How many more {things} do you have than {who} has?'],
+    school: ['Compare your {things} with those of {who}. How many more do you have?', 'You and {who} both have some {things}. How many more do you have?'],
+  },
   'N11:recognize': {
     little: ['Who is last in the queue?', 'Who is right at the back?'],
     middle: ['Who is the last one in the queue?', 'Look at the queue. Who is last?'],

@@ -2,6 +2,12 @@
 // Enten und einer Reihe Schwimmender sprechen): die Reihe an der Rutsche, die Kinder darin. Aus Eulentour
 // (js/stationen/spielplatz/saetze.js: r.vorne, r.gleich, r.wieJetzt, r.wieNoch, r.wievielte), wo es passt.
 export default {
+  'S2:check': {
+    little: ['{who} sagt, wer wo steht. Stimmt das?', 'Wer steht wo? {who} sagt es. Stimmt das?'],
+    middle: ['{who} sagt, wer wo in der Reihe steht. Stimmt das?', '{who} hat gesagt, wer wo in der Reihe steht. Stimmt das?'],
+    big: ['{who} hat sich die Reihe angeschaut und gesagt, wer wo steht. Stimmt das?', '{who} ist sich sicher, wer wo in der Reihe steht. Stimmt das?'],
+    school: ['{who} behauptet zu wissen, wer wo in der Reihe steht. Stimmt das?', '{who} hat die Reihe entlanggeschaut und gesagt, wer wo steht. Stimmt das?'],
+  },
   'N11:check': {
     little: ['{who} nennt die Stelle. Stimmt das?', '{who} sagt die Stelle. Stimmt das?'],
     middle: ['{who} sagt, welche Stelle das ist. Stimmt das?', '{who} nennt die Stelle in der Reihe. Stimmt das?'],
@@ -9,40 +15,40 @@ export default {
     school: ['{who} nennt eine Stelle in der Reihe. Stimmt die Stelle?', '{who} behauptet, die Stelle in der Reihe zu kennen. Stimmt das?'],
   },
   'N11:recognize': {
-    little: ['Wer ist der Erste?', 'Wer steht als Erster an?'],
+    little: ['Wer ist Erster in der Reihe?', 'Wer steht ganz oben als Erster?'],
     middle: ['Wer ist der Erste in der Reihe?', 'Schau ganz nach oben. Wer ist der Erste?'],
     big: ['Alle warten in einer Reihe. Wer ist der Erste?', 'Schau, wo die Reihe anfängt. Wer ist der Erste?'],
     school: ['Alle warten in einer Reihe die Treppe hinauf. Wer ist der Erste?', 'Schau, wo die Reihe oben auf der Treppe anfängt. Wer ist der Erste?'],
   },
   'N16:apply': {
-    little: ['{m} warten. {k} kommen dazu. Wie viele jetzt?', '{m} warten, {k} dazu. Wie viele jetzt?'],
-    middle: ['{m} warten, und {k} kommen dazu. Wie viele warten jetzt?', '{m} {things} stehen in der Reihe. {k} kommen dazu. Wie viele jetzt?'],
-    big: ['{m} {things} warten, dann kommen {k} dazu. Wie viele warten jetzt?', 'In der Reihe waren {m}, und {k} kommen dazu. Wie viele jetzt?'],
+    little: ['{m} {things} warten. {k} kommen dazu. Wie viele jetzt?', '{m} {things} warten, {k} dazu. Wie viele jetzt?'],
+    middle: ['{m} {things} warten, und {k} kommen dazu. Wie viele warten jetzt?', '{m} {things} stehen in der Reihe. {k} kommen dazu. Wie viele jetzt?'],
+    big: ['{m} {things} warten, dann kommen {k} dazu. Wie viele warten jetzt?', 'In der Reihe waren {m} {things}, und {k} kommen dazu. Wie viele jetzt?'],
     school: ['{m} {things} warten an der Rutsche. Dann kommen {k} dazu. Wie viele warten jetzt?', 'In der Reihe stehen {m} {things}. Dann kommen {k} dazu. Wie viele warten jetzt?'],
   },
   'N17:apply': {
-    little: ['{n} warten. {k} gehen heim. Wie viele noch?', '{k} gehen nach Hause. Wie viele warten noch?'],
-    middle: ['{n} haben gewartet, und {k} gehen nach Hause. Wie viele warten noch?', '{n} {things} waren in der Reihe. {k} gehen heim. Wie viele warten noch?'],
-    big: ['Es warteten {n} {things}, dann gehen {k} nach Hause. Wie viele warten noch?', '{n} standen in der Reihe, und {k} gehen heim. Wie viele warten noch?'],
+    little: ['{n} {things} warten. {k} gehen heim. Wie viele noch?', '{k} {things} gehen nach Hause. Wie viele warten noch?'],
+    middle: ['{n} {things} haben gewartet, und {k} gehen nach Hause. Wie viele warten noch?', '{n} {things} waren in der Reihe. {k} gehen heim. Wie viele warten noch?'],
+    big: ['Es warteten {n} {things}, dann gehen {k} nach Hause. Wie viele warten noch?', '{n} {things} standen in der Reihe, und {k} gehen heim. Wie viele warten noch?'],
     school: ['{n} {things} haben an der Rutsche gewartet. Dann gehen {k} nach Hause. Wie viele warten noch?', 'In der Reihe standen {n} {things}. {k} gehen heim. Wie viele warten noch?'],
   },
 };
 
 export const MOVE_UP = {
   'N11:recognize': {
-    little: ['An welcher Stelle stehst du jetzt?', 'Wo stehst du in der Reihe?'],
-    middle: ['Die Reihe ist weitergerückt. An welcher Stelle stehst du jetzt?', 'Zähl von oben. An welcher Stelle stehst du jetzt?'],
-    big: ['Ein paar sind schon gerutscht. An welcher Stelle stehst du jetzt?', 'Zähl von oben her. An welcher Stelle stehst du jetzt?'],
-    school: ['Die Reihe ist vorgerückt. Von oben gezählt: An welcher Stelle stehst du?', 'Ein paar Kinder sind schon gerutscht. An welcher Stelle stehst du jetzt?'],
+    little: ['Zähl von oben. An welcher Stelle stehst du?', 'Fang oben an. Wo stehst du in der Reihe?'],
+    middle: ['Die Reihe ist weitergerückt. Von oben gezählt: An welcher Stelle stehst du?', 'Zähl von oben. An welcher Stelle stehst du jetzt?'],
+    big: ['Ein paar sind schon gerutscht. Von oben gezählt: An welcher Stelle stehst du?', 'Zähl von oben her. An welcher Stelle stehst du jetzt?'],
+    school: ['Die Reihe ist vorgerückt. Von oben gezählt: An welcher Stelle stehst du?', 'Ein paar Kinder sind schon gerutscht. An welcher Stelle stehst du, von oben gezählt?'],
   },
 };
 
 // Neu in PikoPlay, die Treppe aus Blöcken: direkt auf Deutsch geschrieben.
 export const WHICH_STEP = {
   'N11:recognize': {
-    little: ['Auf welcher Stufe steht {place}?', 'Wo steht {place}? Auf welcher Stufe?'],
-    middle: ['Auf der wievielten Stufe steht {place}?', 'Zähl die Stufen. Auf der wievielten steht {place}?'],
-    big: ['{place} wartet auf der Treppe. Auf der wievielten Stufe?', 'Zähl von unten. Auf der wievielten Stufe steht {place}?'],
+    little: ['Zähl von unten. Auf welcher Stufe steht {place}?', 'Fang unten an. Auf welcher Stufe steht {place}?'],
+    middle: ['Von unten gezählt: Auf der wievielten Stufe steht {place}?', 'Zähl die Stufen von unten. Auf der wievielten steht {place}?'],
+    big: ['{place} wartet auf der Treppe. Auf der wievielten Stufe von unten?', 'Zähl von unten. Auf der wievielten Stufe steht {place}?'],
     school: ['Von unten gezählt: Auf der wievielten Stufe steht {place}?', '{place} wartet auf der Treppe. Auf welcher Stufe, von unten gezählt?'],
   },
 };
@@ -68,17 +74,17 @@ export const NEXT_STEP = {
 // Erst kommt eins dazu oder geht eins weg, später mehrere (N16:apply, N17:apply oben).
 export const COME_ONE = {
   'N9-more:recognize': {
-    little: ['{m} warten. Eins mehr kommt. Wie viele jetzt?', '{m} warten, eins mehr dazu. Wie viele jetzt?'],
-    middle: ['{m} warten, und eins mehr kommt dazu. Wie viele warten jetzt?', '{m} {things} stehen in der Reihe. Eins mehr kommt. Wie viele jetzt?'],
-    big: ['{m} {things} warten, dann kommt eins mehr dazu. Wie viele warten jetzt?', 'In der Reihe waren {m}, und eins mehr kommt. Wie viele jetzt?'],
+    little: ['{m} {things} warten. Eins mehr kommt. Wie viele jetzt?', '{m} {things} warten, eins mehr dazu. Wie viele jetzt?'],
+    middle: ['{m} {things} warten, und eins mehr kommt dazu. Wie viele warten jetzt?', '{m} {things} stehen in der Reihe. Eins mehr kommt. Wie viele jetzt?'],
+    big: ['{m} {things} warten, dann kommt eins mehr dazu. Wie viele warten jetzt?', 'In der Reihe waren {m} {things}, und eins mehr kommt. Wie viele jetzt?'],
     school: ['{m} {things} warten an der Rutsche. Dann kommt eins mehr dazu. Wie viele warten jetzt?', 'In der Reihe stehen {m} {things}. Dann kommt noch eins mehr dazu. Wie viele warten jetzt?'],
   },
 };
 export const GO_ONE = {
   'N9-fewer:recognize': {
-    little: ['{n} warten. Eins geht heim. Wie viele noch?', 'Eins geht nach Hause. Wie viele warten noch?'],
-    middle: ['{n} haben gewartet, und eins geht nach Hause. Wie viele warten noch?', '{n} {things} waren in der Reihe. Eins geht heim. Wie viele warten noch?'],
-    big: ['Es warteten {n} {things}, dann geht eins nach Hause. Wie viele warten noch?', '{n} standen in der Reihe, und eins geht heim. Wie viele warten noch?'],
+    little: ['{n} {things} warten. Eins geht heim. Wie viele noch?', 'Ein Kind geht nach Hause. Wie viele warten noch?'],
+    middle: ['{n} {things} haben gewartet, und eins geht nach Hause. Wie viele warten noch?', '{n} {things} waren in der Reihe. Eins geht heim. Wie viele warten noch?'],
+    big: ['Es warteten {n} {things}, dann geht eins nach Hause. Wie viele warten noch?', '{n} {things} standen in der Reihe, und eins geht heim. Wie viele warten noch?'],
     school: ['{n} {things} haben an der Rutsche gewartet. Dann geht eins nach Hause. Wie viele warten noch?', 'In der Reihe standen {n} {things}. Eins geht heim. Wie viele warten noch?'],
   },
 };
