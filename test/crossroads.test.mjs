@@ -18,12 +18,14 @@ import { seeded } from '../tools/simulate.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'who-comes-along');
 const activity = model.activity['who-comes-along'];
+const only = { ...model, activities: model.activities.filter((a) => a.id === 'who-comes-along') };
 
 async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, lang = 'en' } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
-    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['crossroads'], random });
+    // The crossroads has two activities; this test plays "Who comes along?" (the meadow: test/meadow.test.mjs).
+    const p = plan(only, { age, anchors: {}, knowledge: {} }, { stations: ['crossroads'], random });
     const stage = fakeStage({ answer });
     const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest }, state: { profile: { age } }, day: '2027-01-01', random });
     return { ...r, plan: p, stage };
@@ -134,7 +136,8 @@ test('the day begins at the crossroads, then only places', () => {
   assert.ok(STATION_IDS.includes('treehouse') && !PLACE_IDS.includes('treehouse'));
   assert.deepEqual(stationsNow({ today: [] }, ['pond']), ['pond']);
   const p = plan(model, { age: 4 }, { stations: stationsNow({}), random: seeded(3) });
-  assert.equal(p.activity, 'who-comes-along');
+  assert.equal(p.station, 'crossroads');
+  assert.ok(['who-comes-along', 'meadow'].includes(p.activity), p.activity);
 });
 
 test('the crossroads backdrop has a seat for everybody, every place resolves, and unbuilt places are grey', () => {

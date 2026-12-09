@@ -160,6 +160,12 @@ export default {
     big: ['Under {hideout} are {m}, and {who} adds {k} more. How many are there now?', 'You can hardly see them: {m} and {k} more. How many now?'],
     school: ['Under {hideout} are {m}. {who} pushes {k} more under. How many are under it now?', 'Without looking: {m} {things} and {k} more. How many are there now?'],
   },
+  'N16:do': {
+    little: ['Here are {m}. Add more until there are {n}.', 'Add more. There should be {n}.'],
+    middle: ['Here are {m}. Add more so there are {n}.', 'There are {m} {things}. Add more until there are {n}.'],
+    big: ['There are {m} {things}. Add more so there are {n}.', 'There should be {n} {things}. Add more, as needed.'],
+    school: ['There are {m} {things}. Add exactly enough more to make {n}.', 'There should be exactly {n} {things}. Add more until it fits.'],
+  },
   'N16:check': {
     little: ['{m} and {k} more. {who} says {n}. Is that right?', '{who} adds {k} more: {n}. Is that right?'],
     middle: ['{m} and {k} more. {who} says: {n}. Is that right?', '{who} works it out: {m} and {k} more make {n}. Is that right?'],
@@ -324,6 +330,30 @@ export default {
     middle: ['{n} {things}. One goes away. How many are there now?', 'Here are {n} {things}, and one goes away. How many now?'],
     big: ['There are {n} {things}, and one goes away. How many are there now?', 'One of the {n} {things} goes away. How many are there now?'],
     school: ['There were {n} {things}. Then one went away. How many are there now?', 'One of the {n} {things} goes away. How many are there now?'],
+  },
+  'N9-more:check': {
+    little: ['{n} and one more. {who} says {m}. Is that right?', 'One more came. {who} says {m}. Is that right?'],
+    middle: ['{n} and one more. {who} says {m}. Is that right?', 'One more comes to the {n}. {who} says {m}. Is that right?'],
+    big: ['There were {n}, and one more came. {who} says {m} now. Is that right?', '{who} works it out: {n} and one more make {m}. Is that right?'],
+    school: ['One more comes to the {n} {things}. {who} says there are {m} now. Is that right?', '{who} claims that {n} and one more make {m}. Is that right?'],
+  },
+  'N9-more:do': {
+    little: ['Here are {n}. Make one more.', 'Make it one more.'],
+    middle: ['Here are {n} {things}. Make it one more.', 'There are {n} {things}. Put out one more.'],
+    big: ['There are {n} {things}. Make it exactly one more.', 'There are {n} {things}. There should be one more.'],
+    school: ['There are {n} {things}. Make sure there is exactly one more.', '{n} {things} should become one more. Make it so.'],
+  },
+  'N9-fewer:predict': {
+    little: ['{n} {things}. One will go. How many then?', 'One goes soon. How many then?'],
+    middle: ['There are {n}. One will go away. How many will there be?', 'If one goes away, how many {things} will there be?'],
+    big: ['There are {n} {things}. If one goes away, how many will there be?', 'One of the {n} will go soon. How many will there be then?'],
+    school: ['There are {n} {things}. One will go away. How many will there be then?', 'Think ahead: {n} {things} and one goes away. How many will that make?'],
+  },
+  'N9-fewer:check': {
+    little: ['{n} and one gone. {who} says {m}. Is that right?', 'One went away. {who} says {m}. Is that right?'],
+    middle: ['{n} and one gone. {who} says {m}. Is that right?', 'One of the {n} goes away. {who} says {m}. Is that right?'],
+    big: ['There were {n}, and one went away. {who} says {m} now. Is that right?', '{who} works it out: {n} and one gone make {m}. Is that right?'],
+    school: ['One of the {n} {things} goes away. {who} says there are {m} now. Is that right?', '{who} claims that {n} and one gone make {m}. Is that right?'],
   },
   // N17 take away, before it happens
   'N17:predict': {

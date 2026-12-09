@@ -6,6 +6,7 @@
 //   twins       activities that practise the same in another setting; never on the same day
 //   guests      [from, to]
 //   ranges      number ranges the activity can be played in
+//   limit       optional { questions }: at most this many to the child, instead of the station's limit
 //   occasions   why we do it today (at least two); for the model and the parents' view. What the friends say
 //               on arrival is the station's own conversation (its lines.js)
 //   orders      the orders events are played in; events no order names come after, in data order
@@ -102,6 +103,55 @@ export default [
         questions: ['S3:apply'], layout: 'row' },
       { id: 'who-comes-along.leaves', what: 'The one passing by goes on. How many will we be then, and how many are we now?',
         questions: [...ranged('N9-fewer:predict', [3]), ...ranged('N9-fewer:recognize', [3])], layout: 'row', required: true, arriving: true },
+    ],
+  },
+  {
+    // The meadow by the crossroads (docs/station-plans.md, the meadow): sheep, cows or magpies, one kind per
+    // visit. Animals come and go in two steps: first always one (N9 one more, one fewer), later several (N16
+    // add to, N17 take away); the skills' requirements keep that order. Hiding behind the shed and "what
+    // changed" only from about 5½.
+    id: 'meadow',
+    name: 'On the meadow',
+    station: 'crossroads',
+    setting: 'meadow',
+    twins: [],
+    guests: [0, 1],
+    ranges: [3, 5, 10],
+    limit: { questions: 3 },
+    occasions: ['Sheep, cows or magpies are on the meadow by the signpost today.', 'The friends watch the animals at the fence before they set off.'],
+    orders: [
+      // We count the animals first. Then they come and go, one or several at a time; which question the child
+      // gets (one more before several more) is the controller's choice. The orders let the numbers stay small
+      // (two become three and then one, one becomes three), and each of the rarer scenes (magpies flying past,
+      // hiding, what changed) comes early in one of them.
+      ['meadow.how-many', 'meadow.fly-past', 'meadow.one-comes', 'meadow.several-go', 'meadow.several-come', 'meadow.hide'],
+      ['meadow.how-many', 'meadow.hide', 'meadow.one-goes', 'meadow.several-come', 'meadow.one-comes', 'meadow.several-go'],
+      ['meadow.how-many', 'meadow.one-comes', 'meadow.one-goes', 'meadow.changed', 'meadow.several-go', 'meadow.fly-past'],
+    ],
+    parents: {
+      why: 'When animals come and go, your child sees that one more or one fewer changes the number, and later that several do.',
+      tip: 'When you see birds or animals outside, ask: How many are there? And when one flies away, how many are left?',
+    },
+    open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the magpies hop about.' }],
+    end: 'the animals graze on, and the friends go back to the signpost',
+    events: [
+      { id: 'meadow.how-many', what: 'Sheep, cows or magpies are on the meadow. How many are there? Count each once.',
+        questions: [...ranged('N6:recognize'), ...ranged('N4:do'), ...ranged('N6:check')], layout: 'spread', required: true },
+      { id: 'meadow.fly-past', what: 'A few magpies fly past and land in the tree. How many were there?',
+        questions: ['N2:recognize'], layout: 'spread', arriving: true },
+      { id: 'meadow.one-comes', what: 'One more animal comes onto the meadow. How many are there now, or will there be?',
+        questions: [...ranged('N9-more:recognize'), ...ranged('N9-more:predict'), ...ranged('N9-more:check'), ...ranged('N9-more:do', [3, 5])],
+        layout: 'spread', arriving: true, required: true },
+      { id: 'meadow.one-goes', what: 'One animal goes into the shed or flies away. How many are there now, or will there be?',
+        questions: [...ranged('N9-fewer:recognize'), ...ranged('N9-fewer:predict'), ...ranged('N9-fewer:check')], layout: 'spread', arriving: true },
+      { id: 'meadow.several-come', what: 'Several animals come onto the meadow. How many are there now, or will there be?',
+        questions: [...ranged('N16:apply'), ...ranged('N16:predict'), ...ranged('N16:check'), ...ranged('N16:do', [3, 5])], layout: 'spread', arriving: true },
+      { id: 'meadow.several-go', what: 'Several animals go into the shed or fly away. How many are left, or will be?',
+        questions: [...ranged('N17:apply'), ...ranged('N17:predict'), ...ranged('N17:check')], layout: 'spread', arriving: true },
+      { id: 'meadow.hide', what: 'Some animals are behind the shed or in the tree. We know how many there are; how many are hidden?',
+        questions: ranged('N15:predict', [3, 5]), layout: 'spread', hidden: true },
+      { id: 'meadow.changed', what: 'While the friends look at the signpost, more animals come. Before there were some, now more: how many came?',
+        questions: ranged('N15:apply', [3, 5]), layout: 'spread', arriving: true },
     ],
   },
   {

@@ -165,6 +165,11 @@ export const activities = {
     why: 'Eine Treppe sind Türme von klein nach groß: Jede Stufe ist einen Klotz höher als die davor.',
     tip: 'Bauen Sie mit Ihrem Kind Türme und fragen Sie: Welcher ist höher? Welcher kommt als nächster?',
   },
+  meadow: {
+    name: 'Auf der Wiese',
+    why: 'Wenn Tiere kommen und gehen, sieht Ihr Kind: Eins mehr oder eins weniger ändert die Zahl, später auch mehrere.',
+    tip: 'Wenn Sie draußen Vögel oder Tiere sehen, fragen Sie: Wie viele sind das? Und wenn einer wegfliegt: Wie viele sind noch da?',
+  },
   'cross-ditch': {
     name: 'Über den Graben',
     why: 'Länger, kürzer, gleich lang: Messen beginnt mit Nebeneinanderlegen.',
