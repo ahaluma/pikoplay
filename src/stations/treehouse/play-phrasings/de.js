@@ -1,6 +1,6 @@
 // Die eigenen Fragen beim Spielen im Baumhaus, auf Deutsch. Eulentours Fragen (js/stationen/baumhaus/saetze.js:
 // ku.noch, d.legst, d.fehlen), wo sie zu den Regeln passen. Zwei Fragen haben denselben Typ (wie viele fehlen):
-// beim Automaten (machine) und danach in der Bahn (left).
+// beim Automaten (game) und danach in der Bahn (left).
 export const machine = {
   'N15:apply': {
     little: ['Wie viele Kugeln brauchst du noch?', 'Wie viele brauchst du noch?'],
@@ -18,6 +18,18 @@ export const left = {
   },
 };
 export default {
+  'N8-more:recognize': {
+    little: ['Wer hat mehr Paare?', 'Wer hat mehr gefunden?'],
+    middle: ['Wer hat mehr Paare?', 'Schau die Reihen an. Wer hat mehr Paare?'],
+    big: ['Schau die beiden Reihen an. Wer hat mehr Paare?', 'Wer hat mehr Paare, du oder ich?'],
+    school: ['Vergleich die beiden Reihen. Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden, du oder ich?'],
+  },
+  'N19:recognize': {
+    little: ['Wie viele Paare sind es mehr?', 'Wie viele Paare mehr?'],
+    middle: ['Wie viele Paare sind es mehr?', 'Schau die Reihen an. Wie viele Paare mehr?'],
+    big: ['Schau, wo die kürzere Reihe aufhört. Wie viele Paare mehr?', 'Wie viele Paare sind es in der langen Reihe mehr?'],
+    school: ['Schau, wo die kürzere Reihe aufhört. Wie viele Paare sind es mehr?', 'Vergleich die Reihen. Wie viele Paare hat die lange mehr?'],
+  },
   'N5:do': {
     little: ['Legst du {n} Kugeln hinein?', '{n} Kugeln in die Bahn, bitte.'],
     middle: ['Legst du {n} Kugeln hinein?', 'Legst du {n} Kugeln in die Bahn?'],

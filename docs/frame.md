@@ -42,7 +42,7 @@ The game is landscape only; there is no portrait layout.
 
 `src/stations/index.js` lists the stations that have a playable script. The data model (`content/model/stations.js`) says what a station is; the registry says which ones the browser can play. The controller is only asked among registered stations, so a station that exists only as data is never planned.
 
-**Secret stations.** A station with `secret: true` (the treehouse) can be played but is not a place of the day: it is not in `PLACE_IDS`, so the controller never plans it, the signpost has no sign for it and no friend wishes for it. The frame plays it only by invitation (`visit(id, ['treehouse'], { secret: true })`). The treehouse returns `treehouse` (the stars on its chalkboards), which the frame keeps in `child.memory.treehouse`.
+**Secret stations.** A station with `secret: true` (the treehouse) can be played but is not a place of the day: it is not in `PLACE_IDS`, so the controller never plans it, the signpost has no sign for it and no friend wishes for it. The frame plays it only by invitation (`visit(id, ['treehouse'], { secret: true })`). The treehouse returns `treehouse` (the stars on its chalkboards and the game played last), which the frame keeps in `child.memory.treehouse`.
 
 **Adding a station:** build `src/stations/<id>/index.js`, add one line to `STATIONS`, run `node tools/offline-files.mjs`. The landing page lists it as "Play now" by itself, and the game plans it. Nothing else in the frame changes.
 

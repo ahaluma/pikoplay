@@ -7,10 +7,10 @@ import de, { machine as deMachine, left as deLeft } from './play-phrasings/de.js
 export default { en, de };
 // The same question type in other words for one event: { eventId: { language: { type: … } } }.
 export const EVENT_PHRASINGS = {
-  'play-treehouse.machine': { en: enMachine, de: deMachine },
+  'play-treehouse.game': { en: enMachine, de: deMachine },
   'play-treehouse.left': { en: enLeft, de: deLeft },
 };
 
 // Questions whose wording here uses other terms than the shared wording.
 export const TERMS = {};
-export const EVENT_TERMS = { 'play-treehouse.machine': {}, 'play-treehouse.left': { 'N15:apply': ['how many', 'missing'] } };
+export const EVENT_TERMS = { 'play-treehouse.game': {}, 'play-treehouse.left': { 'N15:apply': ['how many', 'missing'] } };

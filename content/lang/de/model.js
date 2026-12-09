@@ -177,8 +177,8 @@ export const activities = {
   },
   'play-treehouse': {
     name: 'Baumhaus: spielen und danach',
-    why: 'Ein Spiel gegeneinander und danach ein kurzes Gespräch: Wie viele brauchst du noch, wie viele fehlen?',
-    tip: 'Fragen Sie nach einem Spiel: Wie viele brauchst du noch zum Gewinnen? Wie viele fehlen noch?',
+    why: 'Ein Spiel gegeneinander und danach ein kurzes Gespräch: Wer hat mehr, wie viele mehr, wie viele fehlen?',
+    tip: 'Fragen Sie nach einem Spiel: Wer hat mehr Karten? Wie viele mehr? Wie viele fehlen noch?',
   },
   'feed-ducks': {
     name: 'Enten füttern',

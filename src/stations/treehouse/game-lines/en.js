@@ -4,9 +4,9 @@
 // player's character only says what the child answers.
 export default {
   words: { things: 'balls', singular: { balls: 'ball' } },
-  things: { balls: 'balls' },
+  things: { balls: 'balls', pairs: 'pairs' },
   // ---------- A game (Eulentour heute.*)
-  today: { balls: 'Today we will use the balls.' },
+  today: { balls: 'Today we will use the balls.', cards: 'Today we will use the cards.', beads: 'Today we will use the beads.' },
   // ---------- The ball machine (Eulentour ku.*)
   rules: {
     little: ['Blue for you. Red for me.'],
@@ -72,4 +72,44 @@ export default {
     big: ['Everything is back in its place. That is how I like my treehouse.'],
     school: ['Everything is back in its place. The treehouse looks as if nothing had happened.'],
   },
+  // ---------- Which game (Eulentour w.*)
+  which: ['Which game shall we play?'],
+  take: { balls: 'I will take the balls.', cards: 'I will take the cards.', beads: 'I will take the beads.' },
+  then: ['Then we will play that.'],
+  starBoth: ['We both get a star.', 'A star goes on the board for each of us.'],
+  // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
+  cardsRule: {
+    little: ['We look for two cards that are the same.'],
+    middle: ['We look for two cards that are the same.'],
+    big: ['We look for two cards that are the same. If you remember where they are, you find more.'],
+    school: ['We look for two cards that are the same. If you remember the places, you find more pairs.'],
+  },
+  youStart: ['You start.', 'You go first.'],
+  pairYou: ['Two the same. That pair is yours.'],
+  pairMe: ['Two the same. That pair is mine.'],
+  different: {
+    little: ['They are different.'],
+    middle: ['They are different.'],
+    big: ['They are different. I will remember where they are.'],
+    school: ['They are different. I will remember both places for later.'],
+  },
+  myCards: ['Now it is my turn.', 'I will turn over two cards.'],
+  yourCards: ['Now it is your turn.', 'It is your turn again.'],
+  score: (me, piko) => `You have ${pairs(me)}. I have ${pairs(piko)}.`,
+  cardsWon: {
+    me: { little: ['You have more pairs.'], middle: ['You found more pairs.', 'You remembered more cards.'], big: ['You found more pairs. You have a strong memory.', 'You remembered more cards than me.'], school: ['You found more pairs. Your memory works like a camera.', 'You remembered more cards than me.'] },
+    piko: { little: ['I have more pairs.'], middle: ['This time I was lucky.', 'This time I found more.'], big: ['This time I was lucky turning them over.', 'This time I found more. That can change quickly.'], school: ['This time I was lucky turning them over.', 'This time I found more. In memory that can turn round quickly.'] },
+    both: ['We have the same number of pairs.'],
+  },
+  rows: {
+    little: ['My pairs are at the top. Yours are at the bottom.'],
+    middle: ['My pairs are at the top. Yours are at the bottom.'],
+    big: ['My pairs are at the top, yours at the bottom. That makes them easy to compare.'],
+    school: ['My pairs are at the top, yours at the bottom. Side by side you see at once which row is longer.'],
+  },
+  longer: { me: 'Your row is longer.', piko: 'My row is longer.' },
+  longerSay: { me: 'My row is longer.', piko: 'Your row is longer.' },
+  morePairs: (n) => (n === 1 ? 'One more pair.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six'][n] ?? n} more pairs.`),
 };
+
+const pairs = (n) => (n === 0 ? 'no pair yet' : n === 1 ? 'one pair' : `${['', '', 'two', 'three', 'four', 'five', 'six'][n] ?? n} pairs`);

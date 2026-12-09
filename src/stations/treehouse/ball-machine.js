@@ -6,52 +6,22 @@
 // Whoever's tray is full first is done first, and a star goes on the game's chalkboard.
 //
 // Used by both treehouse activities: the game of the day after tidying, and the game in "Playing in the treehouse".
-// ctx.v.game holds the game; ctx.plan.boards the stars on the three chalkboards ({ balls: { piko, me }, ... }).
-import { linesFor, fillLine } from '../story.js';
-import { LINES } from './game-lines.js';
-import { STAND, BOX, SLOT, BOARD, MACHINE, MACHINE_OUT, TRAY, IN_TRAY, PICTURES as P, SIZE } from './scene.js';
+// ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
+import { L, piko, TURN_MS, fetchBox, putBack, star } from './games.js';
+import { MACHINE, MACHINE_OUT, TRAY, IN_TRAY, BOX, PICTURES as P, SIZE } from './scene.js';
 
-export const L = () => linesFor(LINES);
-const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
-// How long Piko waits for the child's turn before she turns for the child.
-export const TURN_MS = 15000;
+export { L, piko, TURN_MS };
 export const COLOURS = ['blue', 'red', 'yellow'];
 export const MACHINE_HOLDS = { blue: 5, red: 4, yellow: 3 };
 const OWNER = { blue: 'me', red: 'piko' };
-// The game boxes: 0 balls, 1 cards, 2 beads. The chalkboard of a game has its number.
-export const GAMES = ['balls', 'cards', 'beads'];
-
-// A line: a string, a list (one is picked) or a table by age group.
-export function line(ctx, v, vars = {}) {
-  if (v && !Array.isArray(v) && typeof v === 'object') {
-    let g = ctx.plan.group ?? 'middle';
-    while (g && !v[g]) g = SIMPLER[g];
-    v = v[g] ?? v.middle;
-  }
-  return fillLine(ctx, Array.isArray(v) ? ctx.pick(v) : v, vars);
-}
-export const piko = (ctx, v, vars) => ctx.say('piko', line(ctx, v, vars));
-
-// The stars on the chalkboards, kept over the days (src/stations/treehouse/index.js passes them in plan.boards).
-export const boards = (ctx) => {
-  ctx.plan.boards ??= {};
-  for (const g of GAMES) ctx.plan.boards[g] ??= { piko: 0, me: 0 };
-  return ctx.plan.boards;
-};
-export async function addBoards(ctx) {
-  for (const [j, g] of GAMES.entries()) await ctx.stage.add(`stars-${j}`, P.stars(boards(ctx)[g].piko, boards(ctx)[g].me), BOARD[j], { size: SIZE.stars, layer: 'back' });
-}
 
 const shuffle = (ctx, list) => list.map((x) => [ctx.random(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
 const ballId = (k) => `mball-${k}`;
 
-// Piko takes the box of balls from wherever it stands down onto the floor, and the machine and the trays come out.
+// Piko takes the box of balls from the shelf down onto the floor, and the machine and the trays come out.
 export async function setUp(ctx, target) {
   const { stage } = ctx;
-  await stage.walk(ctx.character('piko'), { x: SLOT[0].x + 60, y: STAND.piko.y }, 700);
-  await stage.move('box-0', BOX[0], 600);
-  if (ctx.v.boxes) Object.assign(ctx.v.boxes[0], { where: 'floor', at: BOX[0] });
-  await stage.walk(ctx.character('piko'), STAND.piko, 700);
+  await fetchBox(ctx, 'balls');
   await stage.add('machine', P.machine(0), BOX[0], { size: SIZE.machine, layer: 'front' });
   await stage.move('machine', MACHINE, 500);
   for (const side of ['me', 'piko']) await stage.add(`tray-${side}`, P.tray(target, side), TRAY[side], { size: SIZE.tray(target), layer: 'front' });
@@ -108,28 +78,11 @@ export async function finish(ctx) {
   await star(ctx, 'balls', g.winner);
 }
 
-// A star on the game's chalkboard for whoever won ('me' or 'piko'). Piko goes to the board and draws it.
-export async function star(ctx, game, winner) {
-  const j = GAMES.indexOf(game), b = boards(ctx)[game];
-  b[winner] += 1;
-  await ctx.stage.walk(ctx.character('piko'), { x: BOARD[j].x, y: STAND.piko.y }, 700);
-  ctx.stage.change(`stars-${j}`, P.stars(b.piko, b.me));
-  ctx.stage.point?.(`stars-${j}`);
-  await piko(ctx, winner === 'me' ? L().starYou : L().starMe);
-  await ctx.stage.walk(ctx.character('piko'), STAND.piko, 700);
-}
-
 // Everything of the game goes into its box, and the box goes back onto the shelf.
 export async function putAway(ctx, { say = true } = {}) {
   const g = ctx.v.game;
   if (!g?.out) return;
-  if (say) await piko(ctx, L().away);
-  const ids = [...g.me, ...g.piko, ...(g.track ?? [])];
-  for (const id of ids) { await ctx.stage.move(id, BOX[0], 120); ctx.stage.remove(id); }
-  for (const id of ['machine', 'tray-me', 'tray-piko', 'track']) ctx.stage.remove(id);
-  for (const id of g.hollows ?? []) ctx.stage.remove(id);
-  await ctx.stage.move('box-0', SLOT[0], 600);
-  if (ctx.v.boxes) Object.assign(ctx.v.boxes[0], { where: 'slot:0', at: SLOT[0] });
+  for (const id of ['machine', 'tray-me', 'tray-piko', 'track', ...(g.hollows ?? [])]) ctx.stage.remove(id);
+  await putBack(ctx, 'balls', [...g.me, ...g.piko, ...(g.track ?? [])], { say });
   Object.assign(g, { me: [], piko: [], track: [], hollows: [], out: false });
-  if (say) await piko(ctx, L().inPlace);
 }

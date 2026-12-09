@@ -14,8 +14,8 @@ export default [
       'tidy-treehouse.shelf': () => null,
     },
   }),
-  // Playing in the treehouse. World: how many balls win at the ball machine (the track has as many places). The
-  // balls to put back are two or three, or four on the way to ten.
+  // Playing in the treehouse. World: how big the game is (5 or 10 balls at the machine, the track as long; 3 or 6
+  // pairs at memory). The balls to put back are two or three, or four on the way to ten.
   sequence({
     activity: 'play-treehouse',
     start: ({ target }) => ({ target }),

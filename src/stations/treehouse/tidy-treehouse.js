@@ -2,7 +2,7 @@
 // the treehouse). Piko and the player's character climb up the ladder. Balls, cards and beads lie all over the
 // rug: they go into their boxes by kind, the boxes go onto the shelf (one under the nest, or between the other two),
 // and the balls go into the ball track to see whether they are all there. They are not: some lie under the nest.
-// Then there is room, and the game of the day is played (the ball machine, src/stations/treehouse/ball-machine.js).
+// Then there is room, and the game of the day is played (games.js: the ball machine or memory).
 //
 // Nobody judges an answer. Every answer plays out: a thing the child puts into the wrong box lies there until
 // Piko looks ("It rolls. So it goes with the balls.") and moves it; a box stands where the child put it until Piko
@@ -15,7 +15,9 @@ import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../
 import { KINDS } from '../../stage/backdrops/treehouse.js';
 import { LINES } from './tidy-lines.js';
 import PHRASINGS from './tidy-phrasings.js';
-import { L as GAME, piko, setUp, play, finish, putAway as putAwayGame, addBoards } from './ball-machine.js';
+import { L as GAME, piko, addBoards, nextGame } from './games.js';
+import * as balls from './ball-machine.js';
+import * as cards from './memory-game.js';
 import { STAND, BELOW, HATCH, SPOT, BOX, SLOT, BOX_AT, NEST, TRACK, HOLLOW, PICTURES as P, SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
@@ -358,14 +360,22 @@ export default {
     await clearTrack(ctx);
     await shelveAll(ctx);
     await tell(ctx, 'room');
-    // The game of the day follows, without questions (Eulentour B1, Teil 5). Today it is the ball machine.
-    await piko(ctx, GAME().today.balls);
-    await setUp(ctx, ctx.v.track >= 10 ? 10 : 5);
-    await piko(ctx, GAME().rules);
-    await piko(ctx, GAME().first, { n: ctx.v.game.target });
-    await play(ctx);
-    await finish(ctx);
-    await putAwayGame(ctx);
+    // The game of the day follows, without questions (Eulentour B1, Teil 5): the one whose turn it is.
+    const game = nextGame(ctx), size = ctx.v.track >= 10 ? 10 : 5;
+    await piko(ctx, GAME().today[game]);
+    if (game === 'cards') {
+      await cards.setUp(ctx, size === 10 ? 6 : 3);
+      await cards.play(ctx);
+      await cards.finish(ctx);
+      await cards.putAway(ctx);
+    } else {
+      await balls.setUp(ctx, size);
+      await piko(ctx, GAME().rules);
+      await piko(ctx, GAME().first, { n: size });
+      await balls.play(ctx);
+      await balls.finish(ctx);
+      await balls.putAway(ctx);
+    }
     // Goodbye: the player's character climbs down, Piko goes to the nest (Eulentour ab.*).
     await talk(ctx, 'bye');
     await stage.gesture(ctx.character('player'), 'wave');
