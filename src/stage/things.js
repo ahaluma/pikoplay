@@ -374,6 +374,21 @@ function stair(i) {
 export const stairSize = (k, lying = false) => (lying ? [k * STAIR_BLOCK.h / 2, STAIR_BLOCK.w / 2] : [STAIR_BLOCK.w / 2, k * STAIR_BLOCK.h / 2]);
 Object.assign(PICTURE, { stair: (i = 1) => stair(i) });
 
+// ---------- The playground: the steps up to the slide
+
+// One soft block of the steps: i is the number of steps (3, 5 or 10) times ten plus the colour. Its size comes
+// from the number of steps (slideBlockSize): the more steps, the smaller and flatter the blocks. Origin in the
+// middle.
+const SLIDE_BLOCK = { 3: [80, 71], 5: [64, 42.6], 10: [48, 21.3] };
+export const slideBlockSize = (n) => SLIDE_BLOCK[n] ?? SLIDE_BLOCK[5];
+function slideBlock(i) {
+  const n = Math.floor(i / 10), c = i % 10 % STAIR_COLOURS.length, [w, h] = slideBlockSize(n);
+  const r = Math.min(9, h / 4);
+  return `<rect x="${-w / 2 + 1.5}" y="${-h / 2 + 1.5}" width="${w - 3}" height="${h - 3}" rx="${r}" fill="${STAIR_COLOURS[c]}" stroke="${STAIR_DARK[c]}" stroke-width="3"/>`
+    + `<rect x="${-w / 2 + 6}" y="${-h / 2 + 5}" width="${w - 12}" height="${Math.max(3, h * 0.2)}" rx="3" fill="#fff" opacity=".35"/>`;
+}
+Object.assign(PICTURE, { 'slide-block': (i = 50) => slideBlock(i) });
+
 // ---------- The pond: over the ditch (Eulentour T2)
 
 // A board, lying flat, seen a little from above. i: its length in tenths of a field (Q / 10 = 6 units each).
@@ -418,7 +433,7 @@ export const THING_SIZE = {
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
-  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
+  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

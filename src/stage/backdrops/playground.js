@@ -21,6 +21,17 @@ export const SLIDE = { ladder: 16.3, top: 2.75, platform: 16.9, end: 19.6 };
 // The line: place 0 stands at the ladder, the others one step further left each. Spread out, they stand
 // further apart.
 export const LINE = { front: 15.3, step: 1.45, wide: 2.1, places: 8 };
+// The steps up to the slide, made of soft blocks: step 1 has one block, step 2 two, up to 3, 5 or 10 steps. The
+// top step stands where the ladder stood and reaches the platform. A block is as wide as BLOCK_WIDE (in stage
+// units, by the number of steps) and as high as the platform's height shared out among the steps.
+export const STEP_COUNTS = [3, 5, 10];
+const BLOCK_WIDE = { 3: 80, 5: 64, 10: 48 };
+export const blockSize = (n) => ({ w: BLOCK_WIDE[n] / Q, h: (GROUND - SLIDE.top) / n });
+// Step i (1 to n): the middle of its tower and the height of its top, in fields.
+const stepX = (n, i) => SLIDE.ladder - (n - i) * blockSize(n).w;
+const stepTop = (n, i) => GROUND - i * blockSize(n).h;
+// Who waits below the steps stands on the path left of step 1.
+const belowX = (n, k) => stepX(n, 1) - blockSize(n).w / 2 - 0.75 - k * LINE.step;
 // Seats for the children of the playground (side characters): they already stand in the line.
 export const KIDS = 6;
 // The ice-cream van: its body, the window with the counter, where the seller stands, the chain on its side.
@@ -66,8 +77,11 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'sand:0'..'sand:2'  standing at the sandpit              'heap'    the heap of sand   'mould'  the mould
 //   'bucket:0', 'bucket:1'  the small and the big bucket      'over:mould', 'over:bucket'  pouring
 //   'cake:0'..'cake:5'  sand cakes on the rim                 'share:0:2'  the third cake in front of whoever stands at sand:0
+//   'step:5:2'  standing on top of step 2 of 5           'block:5:2:0'  the bottom block of step 2 of 5
+//   'tower:5:2' the middle of the whole step 2 of 5       'below:5:1'  the second place on the path below the steps
+//   'fallen:5'  where a block that fell off lies, in front of the steps
 //   'left', 'right'   outside the picture
-export const PLACES = ['line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
+export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
 export const RINGS = 7;
 const RIDE_Y = { level: 0, down: 1, up: -1 };
 function ride(parts) {
@@ -76,9 +90,23 @@ function ride(parts) {
   const dir = side === '0' ? -1 : 1, f = inner ? 0.5 : 0.88;
   return field(SEESAW.x + dir * SEESAW.arm * f, SEESAW.y - 0.12 + RIDE_Y[how] * SEESAW.tilt * f, 0.5, 0.3);
 }
+// The steps: 'step:n:i', 'tower:n:i', 'block:n:i:j', 'below:n:k', 'fallen:n'.
+function steps(parts) {
+  const [a, ...rest] = parts, nums = rest.map(Number), n = nums[0];
+  if (!STEP_COUNTS.includes(n) || !nums.every(Number.isInteger)) return null;
+  const { w, h } = blockSize(n), i = nums[1];
+  const isStep = rest.length >= 2 && i >= 1 && i <= n;
+  if (a === 'step' && rest.length === 2 && isStep) return field(stepX(n, i), stepTop(n, i), w / 2, 0.3);
+  if (a === 'tower' && rest.length === 2 && isStep) return field(stepX(n, i), GROUND - (i * h) / 2, w / 2, (i * h) / 2);
+  if (a === 'block' && rest.length === 3 && isStep && nums[2] >= 0 && nums[2] <= n) return field(stepX(n, i), GROUND - (nums[2] + 0.5) * h, w / 2, h / 2);
+  if (a === 'below' && rest.length === 2 && i >= 0 && i < LINE.places) return field(belowX(n, i), GROUND, 0.6, 0.4);
+  if (a === 'fallen' && rest.length === 1) return field(stepX(n, 1) + 0.2, GROUND + 0.75, w / 2, h / 2);
+  return null;
+}
 export function place(name, L) {
   const parts = String(name).split(':');
   if (parts[0] === 'ride') return ride(parts);
+  if (['step', 'tower', 'block', 'below', 'fallen'].includes(parts[0])) return steps(parts);
   if (parts[0] === 'share' && parts.length === 3) {
     const r = Number(parts[1]), j = Number(parts[2]);
     if (![0, 1, 2].includes(r) || !Number.isInteger(j) || j < 0 || j > 3) return null;
@@ -122,14 +150,12 @@ export function place(name, L) {
 
 export const LAYER = {};
 
-// The slide: the ladder with its rungs, the platform with a rail, and the red chute curving down to the sand.
+// The slide: the platform with a rail, its post, and the red chute curving down to the sand. The steps up to it
+// are things (soft blocks, src/stage/things.js), so that blocks can fall off and be counted.
 function slide() {
   const S = SLIDE, lx = S.ladder * Q, top = S.top * Q, foot = GROUND * Q, px = S.platform * Q, ex = S.end * Q;
-  let rungs = '';
-  for (let y = foot - 40; y > top + 10; y -= 42) rungs += `<path d="M${lx - 26} ${y} H${lx + 26}" />`;
   return `<ellipse cx="${(lx + ex) / 2}" cy="${foot + 8}" rx="${(ex - lx) / 2 + 60}" ry="16" fill="#e9d29f"/>
-  <g stroke="#7d8b98" stroke-width="9" stroke-linecap="round"><path d="M${lx - 26} ${foot} V${top - 4} M${lx + 26} ${foot} V${top - 4}"/>${rungs}
-  <path d="M${px + 30} ${foot} V${top}" /></g>
+  <g stroke="#7d8b98" stroke-width="9" stroke-linecap="round"><path d="M${px + 30} ${foot} V${top}" /></g>
   <rect x="${lx - 34}" y="${top - 6}" width="${px - lx + 70}" height="14" rx="5" fill="#5aa3e8" stroke="#2f7fd0" stroke-width="3"/>
   <path d="M${lx - 30} ${top - 6} V${top - 52} H${px + 34} V${top - 6}" fill="none" stroke="#2f7fd0" stroke-width="7" stroke-linejoin="round"/>
   <path d="M${px + 30} ${top + 4} C${px + 120} ${top + 20} ${ex - 110} ${foot - 40} ${ex + 20} ${foot - 8}" fill="none" stroke="#c23b38" stroke-width="30" stroke-linecap="round"/>
@@ -214,7 +240,7 @@ export function paint(L, part = 'slide') {
     return { world, ground: '', front: '' };
   }
   const world = `${sky(L.horizon)}${path}
-  ${flowers(53, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > SLIDE.ladder - 1 && x < SLIDE.end + 1.5), 1, 80, L.horizon)}
+  ${flowers(53, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > SLIDE.ladder - 1 && x < SLIDE.end + 1.5) && !(x > 7 && fy < GROUND), 1, 80, L.horizon)}
   ${tree()}${slide()}`;
   return { world, ground: '', front: '' };
 }
