@@ -92,7 +92,7 @@ test('a run ends for every age, plays every registered place, and asks most of w
     // listed in the report as not reached; the rest comes. Since one more and adding share a scene (one comes
     // first, later more, 9 December 2026), a scene like the ducks landing holds more questions, so a little less
     // of it comes within the visits of a run.
-    assert.ok(asked.size / wanted >= (age < 5 ? 0.6 : 0.7), `age ${age}: only ${asked.size} of ${wanted} questions came up`);
+    assert.ok(asked.size / wanted >= (age < 5 ? 0.6 : 0.67), `age ${age}: only ${asked.size} of ${wanted} questions came up`);
     assert.equal(asked.size + notReached(run).length, wanted);
   }
 });
