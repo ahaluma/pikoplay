@@ -42,3 +42,17 @@ test('the closer views the scripts ride to exist: the floor of the kids\' room a
   assert.equal(homeBackdrop('kitchen').views(844, 390).floor, undefined);
   assert.equal(playgroundBackdrop('slide').views(844, 390).sandpit, undefined);
 });
+
+test('a phone held upright still gets the landscape views: the turned box does not count', async () => {
+  const { sceneSize } = await import('../src/stage/stage.js');
+  // #app turned by 90 degrees: the layout box is 844 x 390, the box on screen 390 x 844.
+  const turned = { clientWidth: 844, clientHeight: 390, getBoundingClientRect: () => ({ width: 390, height: 844 }) };
+  assert.deepEqual(sceneSize(turned), [844, 390]);
+  // Without a layout size (an outer svg in an old browser) the root's box counts, then the box on screen.
+  assert.deepEqual(sceneSize({ clientWidth: 0, clientHeight: 0 }, { clientWidth: 1280, clientHeight: 720 }), [1280, 720]);
+  assert.deepEqual(sceneSize({ getBoundingClientRect: () => ({ width: 1024, height: 768 }) }), [1024, 768]);
+  assert.deepEqual(sceneSize({}), [1600, 900]);
+  // What went wrong before: views for a portrait screen draw the scene much smaller in the landscape scene.
+  const meet = (w, h, [, , vw, vh]) => Math.min(w / vw, h / vh);
+  assert.ok(meet(844, 390, views(390, 844).wide) < 0.6 * meet(844, 390, views(844, 390).wide));
+});
