@@ -138,9 +138,11 @@ export class ScriptStage {
   }
 
   // The character is at `at` at once, without walking there (hide and seek: it hid while we looked away).
-  put(c, at) {
+  // hidden: it cannot be seen there (inside the chest, behind the tent), until it is put again.
+  put(c, at, { hidden = false } = {}) {
     const g = this.stage.character(this.key(c)), p = this.toStage(at);
     place(g, p.x, p.y, positionOf(g).s);
+    g.style.opacity = hidden ? '0' : '';
   }
 
   // The character turns round and looks the way the child looks (back = false: it faces us again). Then its

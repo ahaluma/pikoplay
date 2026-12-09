@@ -763,8 +763,9 @@ under the bed and the teddy between the pillows, hide and seek, the guest going 
 
 **Built in the third step: tidying up** (the activity "Tidying up the bedroom", PR 38). Changed while building:
 
-- The hiding places are the wardrobe, the long curtain and the curtain under the loft bed instead of the box and
-  the tent.
+- The hiding places were first the wardrobe, the long curtain and the curtain under the loft bed. Since the kids'
+  room is Eulentour's 1:1 (girl's or boy's room), they are Eulentour's four again: behind the curtain, in the chest,
+  behind the tent and under the loft bed.
 - Balls and cuddly toys are not toy kinds of the boxes: the ball and the teddy have their own places.
 - With Piko alone, Piko hides and giggles "Not there!" when the child points to the wrong place.
 - When the child puts many toys into the wrong boxes, the friend names two of them and moves the rest quietly.

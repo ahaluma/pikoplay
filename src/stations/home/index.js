@@ -36,7 +36,9 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
   const stage = new Stage(root, { speaker });
   speaker.wake();
-  const scripted = new ScriptStage(stage, { backdrop: homeBackdrop(ROOM[plan.activity]), toStage, scale: SCALE });
+  // The kids' room is the boy's or the girl's room, as in Eulentour (the girl's when the parents gave no sex).
+  const backdrop = homeBackdrop(ROOM[plan.activity], { boy: profile.sex === 'boy' });
+  const scripted = new ScriptStage(stage, { backdrop, toStage, scale: SCALE });
   const out = { ask: askOut ?? (() => false), invite, stay: false, treehouse: false };
   const result = await playVisit({
     model, sm, plan: { ...plan, out }, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },

@@ -143,10 +143,14 @@ Visitors use the seats `visitor0` to `visitor2`. The things `dish` (1 with soup)
 `spoons` (the box), `chair`, `sandwiches`, `cake` (pieces it was cut into times a hundred plus the pieces still on
 it, 0 whole) and `piece` are in `src/stage/things.js`; the napkin is the picnic's.
 
-The bedroom (tidying up) has the wardrobe on the left, the window with a long curtain and
-the loft bed on the right with a curtain hanging under it. The wardrobe, the long curtain and the loft bed are
-painted in the front layer, so a character standing behind them is hidden: `hide:wardrobe`, `hide:curtain`,
-`hide:bed`, with `by:wardrobe`, `by:curtain` and `by:bed` to stand beside them. The friends stand at `room:piko`,
+The bedroom (tidying up) is Eulentour's kids' room, taken over 1:1 (`src/stage/backdrops/kids-room.js`): the loft
+bed with its ladder and the curtain under it on the left, the world map, the shelf with the kangaroo, the window
+with its long curtain, the door to the kitchen, the round rug, the tent and the chest. It comes as the girl's room
+(castle, dressing table, dollhouse, pool) or the boy's room (knight's castle, police station, airport, car park):
+`homeBackdrop('bedroom', { boy })`, from the child's sex in the profile, the girl's room when none is given. A
+character hiding stands at `hide:curtain`, `hide:chest`, `hide:tent` or `hide:bed` (and cannot be seen there:
+`ScriptStage.put(c, at, { hidden: true })`); `hideout:*` is the hiding place to tap and `seek:*` where somebody
+looking there stands. The friends stand at `room:piko`,
 `room:player` and `room:guest`. On the floor in front: the toy boxes `box:0` to `box:2`, the toys `toy:0` to
 `toy:8`, the shape box `shapes` with its blocks `block:0` to `block:3`, the ball (`ball`) and the teddy (`teddy`).
 The ball can lie `ball:under`, `ball:on` or `ball:next` (to the loft bed); the teddy can sit `teddy:between`,
