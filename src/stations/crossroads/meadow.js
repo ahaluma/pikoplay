@@ -4,16 +4,20 @@
 // several (add to, take away). A few blackbirds fly past into the tree; some animals hide behind the shed or in the
 // tree; and while the friends go over to the signpost, more animals come.
 //
-// Nobody judges an answer. Every answer plays out: an animal announced comes whatever the child said, and
-// somebody counts what is there now; animals the child brings onto the meadow stay until somebody sees one too
-// many and it goes back, or one still waiting at the door comes too; hidden animals come out and are counted
-// (docs/concept.md, "Every answer counts").
+// Piko as teacher (plans/crossroads-teacher-report.md, B): whoever brought it put an apple on the fence (berries
+// on a blackbird day), and every animal gets one piece. The child's number is how many pieces the guest lays on
+// the fence; the animals come up and eat, and one still waiting or a piece left over shows how it fits. The
+// guest notices, the child counts the animals with Piko, and Piko says the result after every answer ("Four
+// sheep, four pieces. One for each."). Only the guest claims, right about half the time (ctx.guestRight()), and
+// names its own mistake after the count. Newcomers want a piece too, the ones that stay get a piece, and the
+// blackbirds flying past get a berry each.
 import { table } from '../../../content/lang/index.js';
 import { Word } from '../../play/visit.js';
+import { TEACHER, PARTNER } from '../../core/cast.js';
 import { linesFor, fillLine, numberCards } from '../story.js';
 import { LINES } from './meadow-lines.js';
 import PHRASINGS from './meadow-phrasings.js';
-import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, ON_FENCE, BY_SIGNPOST, PICTURES as P, SIZE } from './meadow-scene.js';
+import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, ON_FENCE, BY_SIGNPOST, PICTURES as P, SIZE, FEED_PLACES, ON_RAIL, AT_FENCE, FOOD, FOOD_SIZE } from './meadow-scene.js';
 
 const L = () => linesFor(LINES);
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
@@ -128,86 +132,184 @@ function readyToGo(ctx, k) {
 // Somebody counts the animals on the meadow aloud (by hand after the child's answer).
 const countThem = (ctx, who, ids = row(ctx), from = 1) => ctx.count(who, ids, { from });
 
-// After an answer, how it is: nothing more when a friend agreed with the child, or after a friend's answer that
-// nobody doubted; otherwise somebody counts them.
-async function confirmOrCount(ctx, result, n, sayIt) {
-  if (ctx.agreed) return;
-  if (!result) { await ctx.anyone(sayIt(n)); return; }
-  if (!result.mine && !ctx.checking) return;
-  const who = ctx.shower();
-  if (result.mine && result.correct) {
-    await ctx.say(who, sayIt(n));
-    return;
-  }
-  await countThem(ctx, who);
-  await ctx.say(who, sayIt(n));
-}
+// ---------- Who does what (docs/concept.md, "Who says what")
 
-// A claim: right, or one off (never below one).
-function claimed(ctx, n) {
-  if (ctx.random() < 0.5) return n;
+// Piko asks, takes up, invites to count, counts along and says the result. The guest lays the food out, claims,
+// notices and names its own mistake.
+const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
+const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend());
+// A line (a string or a list) said by the guest or by Piko: it stays with them.
+const words = (ctx, v) => fillLine(ctx, Array.isArray(v) ? ctx.pick(v) : v, { things: things(ctx) });
+const guestSays = (ctx, v) => ctx.say(guest(ctx), words(ctx, v), { keep: true });
+const pikoSays = (ctx, v) => ctx.say(piko(ctx), words(ctx, v), { keep: true });
+// What was answered: the child's answer, or the friend's in a group question; null when nothing was asked.
+const answered = (result) => (result && !result.none ? result.value : null);
+
+// The guest's claim, right about half the time: the true number, or one off (never below one).
+function claimFor(ctx, n) {
+  if (!ctx.roles.includes(PARTNER)) return null;
+  if (ctx.guestRight()) return n;
   return n <= 1 || ctx.random() < 0.5 ? n + 1 : n - 1;
 }
 
-// A check question about a claim: the claimant says it, somebody asks, and the answer is yes or no.
-const checkSpec = (ctx, vars, claim, right) => ({
-  who: ctx.facts.claimant, vars, claim, answer: { kind: 'yesno' }, correct: right, say: (yes) => L().rightSay(yes),
+// A check question about the guest's claim: the guest says it and asks the child for help; yes or no.
+const checkSpec = (ctx, vars, claim, right) => (ctx.facts.claim == null ? null : {
+  who: PARTNER, vars, claim, answer: { kind: 'yesno' }, correct: right, say: (yes) => L().rightSay(yes),
 });
+
+// The child counts, Piko counts along (every tap anywhere is the next one).
+async function countTogether(ctx, ids, from = 1) {
+  ctx.byHand = true;
+  if (!ctx.checker || !ctx.roles.includes(ctx.checker)) ctx.checker = piko(ctx);
+  await ctx.count(piko(ctx), ids, { from });
+}
+
+// ---------- Feeding at the fence (plans/crossroads-teacher-report.md, B)
+
+async function foodOnRail(ctx, kind, slot) {
+  const id = `food-${ctx.v.made++}`;
+  await ctx.stage.add(id, FOOD(kind), ctx.stage.where?.('gift') ?? ON_FENCE, { size: FOOD_SIZE, layer: 'front' });
+  await ctx.stage.move(id, ON_RAIL(kind, slot), 280);
+  return id;
+}
+
+// The guest lays k pieces (berries) on the fence, the animals (eaters) come up to it, and each one in front of a
+// piece eats it. Then the ending, the same whatever was answered: one still waiting, or a piece left over, the
+// guest notices, the child counts the animals with Piko (countOn: { m, ids }: Piko says how many were there
+// before and the child counts on over the newcomers), and the guest puts it right. mistake: the guest's own
+// claim did not fit, and the guest says so after the count. Then Piko says the result, and the animals go back.
+async function feed(ctx, k, { eaters = row(ctx), kind = ctx.v.kind, mistake = null, countOn = null, back = true } = {}) {
+  const n = eaters.length, places = FEED_PLACES(kind), slot = (j) => Math.min(j, places - 1);
+  k = Math.max(0, Math.min(k, places));
+  const food = [];
+  for (let i = 0; i < k; i++) food.push(await foodOnRail(ctx, kind, i));
+  await ctx.anyone(words(ctx, L().comeEat[kind]));
+  await Promise.all(eaters.map((id, j) => ctx.stage.move(id, AT_FENCE(kind, slot(j)), 800)));
+  const fed = new Set();
+  for (const [j, id] of eaters.entries()) {
+    if (j >= k) continue;
+    ctx.stage.remove(food[j]);
+    ctx.stage.nod?.(id);
+    fed.add(id);
+  }
+  const left = food.slice(Math.min(k, n));
+  const waiting = eaters.filter((id) => !fed.has(id));
+  let counted = false;
+  const countThem = async () => {
+    await ctx.lookTogether();
+    if (countOn) {
+      await pikoSays(ctx, L().before(countOn.m, kind));
+      await countTogether(ctx, countOn.ids, countOn.m + 1);
+    } else await countTogether(ctx, eaters);
+    await pikoSays(ctx, L().are(n, kind));
+    counted = true;
+    if (mistake) await guestSays(ctx, L().mistake[mistake]);
+  };
+  if (waiting.length) {
+    for (const id of waiting) ctx.stage.point?.(id);
+    await guestSays(ctx, L().noticeWaiting(waiting.length, kind));
+    await countThem();
+    await guestSays(ctx, L().more(waiting.length, kind));
+    for (const id of waiting) {
+      const piece = await foodOnRail(ctx, kind, slot(eaters.indexOf(id)));
+      ctx.stage.remove(piece);
+      ctx.stage.nod?.(id);
+    }
+  }
+  if (left.length) {
+    for (const id of left) ctx.stage.point?.(id);
+    await guestSays(ctx, L().noticeLeft(left.length, kind));
+    if (!counted) await countThem();
+    await guestSays(ctx, L().keepIt(left.length));
+    for (const id of left) { await ctx.stage.move(id, ctx.stage.where?.('gift') ?? ON_FENCE, 280); ctx.stage.remove(id); }
+  }
+  await pikoSays(ctx, L().result(n, kind));
+  if (back) await Promise.all(eaters.map((id) => ctx.stage.move(id, SPOTS[ctx.v.spot[id]], 800)));
+}
+
+// After a check question: "yes", and what the guest said is laid out; "no", and the child counts the animals
+// with Piko first, the guest names its mistake, and the right number is laid out.
+async function afterClaim(ctx, v, { claim, n, mistake, eaters = row(ctx), countOn = null }) {
+  const wrong = claim !== n;
+  if (v === true) {
+    await guestSays(ctx, L().putOut(claim, ctx.v.kind));
+    await feed(ctx, claim, { eaters, mistake: wrong ? mistake : null, countOn });
+    return;
+  }
+  if (v === false) {
+    if (countOn) {
+      await pikoSays(ctx, L().before(countOn.m, ctx.v.kind));
+      await countTogether(ctx, countOn.ids, countOn.m + 1);
+    } else await countTogether(ctx, eaters);
+    await pikoSays(ctx, L().are(n, ctx.v.kind));
+    if (wrong) await guestSays(ctx, L().mistake[mistake]);
+  }
+  await guestSays(ctx, L().putOut(n, ctx.v.kind));
+  await feed(ctx, n, { eaters, countOn });
+}
 
 // ---------- The events
 
 const events = {};
 
-// How many are there (N6 recognize)? Count each once (N4 do). Somebody counts and may skip one (N6 check).
+// How many are there (N6 recognize)? Count each once (N4 do). The guest counts and may skip one or count one
+// twice (N6 check). Every animal gets a piece: the number is how many pieces go on the fence (B1).
 events['meadow.how-many'] = {
   async show(ctx) {
-    await tell(ctx, 'whyCount');
+    await guestSays(ctx, lineOf(ctx, 'cutRule'));
     const n = ctx.v.on.length;
-    const skip = n >= 3 && ctx.random() < 0.5 ? 1 + Math.floor(ctx.random() * (n - 2)) : -1;
-    return { n, skip, claimant: ctx.friend(), shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
+    // The guest's count, right about half the time; wrong, it skips one or counts one twice (with two, twice).
+    const right = ctx.roles.includes(PARTNER) ? ctx.guestRight() : true;
+    const slip = right ? null : n >= 3 && ctx.random() < 0.5 ? 'skipped' : 'twice';
+    const at = slip ? Math.floor(ctx.random() * (n - (slip === 'skipped' ? 1 : 0))) : -1;
+    return { n, slip, at, claim: ctx.roles.includes(PARTNER) ? (slip === 'skipped' ? n - 1 : slip === 'twice' ? n + 1 : n) : null, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
   },
   questions: {
     'N6:recognize': (ctx) => ({ answer: { kind: 'number', options: cards(ctx, ctx.facts.n) }, correct: ctx.facts.n, say: say.are(ctx) }),
     // Counting along (docs/concept.md, "Counting by hand"): every tap anywhere is the next animal.
     'N4:do': (ctx) => ({ answer: { kind: 'countAlong', ids: row(ctx), countAloud: true }, check: (v) => v.counted === ctx.facts.n }),
     'N6:check': (ctx) => {
-      const { n, skip, claimant } = ctx.facts, said = skip >= 0 ? n - 1 : n;
-      return {
-        ...checkSpec(ctx, { n: said }, L().are(said, ctx.v.kind), skip < 0),
+      const { claim, slip, at } = ctx.facts;
+      const spec = checkSpec(ctx, { n: claim }, `${L().are(claim, ctx.v.kind)} ${L().soFood(claim, ctx.v.kind)}`, !slip);
+      return spec && {
+        ...spec,
+        // The guest counts aloud, pointing: one skipped, or one counted twice.
         before: async () => {
           let k = 1;
           for (const [j, id] of row(ctx).entries()) {
-            if (j === skip) continue;
-            ctx.stage.point?.(id);
-            await ctx.say(claimant, `${Word(k++)}.`);
+            if (slip === 'skipped' && j === at) continue;
+            for (let t = 0; t < (slip === 'twice' && j === at ? 2 : 1); t++) {
+              ctx.stage.point?.(id);
+              await ctx.say(PARTNER, `${Word(k++)}.`);
+            }
           }
         },
       };
     },
   },
   async reveal(ctx, result) {
-    const { n, skip, claimant } = ctx.facts;
+    const { n, slip, claim } = ctx.facts, v = answered(result);
     if (result?.type === 'N4:do') {
-      if (result.mine && result.correct) await ctx.say(ctx.shower(), L().are(n, ctx.v.kind));
+      // The count ends with the total; if the child stopped before the last one, Piko counts on to the end.
+      const counted = Math.min(v?.counted ?? 0, n);
+      if (counted < n) await ctx.count(piko(ctx), row(ctx).slice(counted), { from: counted + 1 });
+      await pikoSays(ctx, L().are(n, ctx.v.kind));
+      await guestSays(ctx, L().putOut(n, ctx.v.kind));
+      await feed(ctx, n);
       return;
     }
     if (result?.type === 'N6:check') {
-      // Counted right: everybody saw it, nothing more to show.
-      if (skip < 0 && (ctx.agreed || result.correct)) return;
-      if (!ctx.agreed && !result.mine && !ctx.checking) return;
-      // The one who counted notices it when somebody agreed that one was skipped; otherwise after the count.
-      if (ctx.agreed) await ctx.say(claimant, ctx.pick(L().skipped));
-      const who = ctx.shower(claimant);
-      await countThem(ctx, who);
-      await ctx.say(who, L().are(n, ctx.v.kind));
-      if (!ctx.agreed && skip >= 0) await ctx.say(claimant, ctx.pick(L().skipped));
+      await afterClaim(ctx, v, { claim, n, mistake: slip ?? 'miscounted' });
       return;
     }
-    await confirmOrCount(ctx, result, n, say.are(ctx));
+    const k = typeof v === 'number' ? v : n;
+    await guestSays(ctx, L().putOut(k, ctx.v.kind));
+    await feed(ctx, k);
   },
 };
 
-// A few blackbirds fly past and vanish into the crown of the tree. How many were there (N2 recognize)?
+// A few blackbirds fly past and vanish into the crown of the tree. How many were there (N2 recognize)? They will
+// come down for a berry each: the number is how many berries go on the fence (B2).
 events['meadow.fly-past'] = {
   async show(ctx) {
     const k = 1 + Math.floor(ctx.random() * 3);
@@ -221,20 +323,18 @@ events['meadow.fly-past'] = {
     await Promise.all(ids.map((id, i) => ctx.stage.move(id, BRANCHES[i], 900)));
     for (const id of ids) ctx.stage.show(id, false);
     await tell(ctx, k === 1 ? 'inTheTreeOne' : 'inTheTree');
+    await guestSays(ctx, L().berryEach);
     return { k, ids, shift: 0 };
   },
   questions: {
     'N2:recognize': (ctx) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true }, correct: ctx.facts.k, say: (n) => L().are(n, 'blackbirds') }),
   },
   async reveal(ctx, result) {
-    const { k, ids } = ctx.facts;
-    // They hop out onto the branches, and somebody counts them.
+    const { k, ids } = ctx.facts, v = answered(result), b = typeof v === 'number' ? v : k;
+    // They hop out of the tree and come down to the fence, one by one.
     for (const id of ids) { ctx.stage.change(id, P.animal('blackbirds')); ctx.stage.show(id, true); }
-    if (result && !(ctx.agreed || (!result.mine && !ctx.checking))) {
-      const who = ctx.shower();
-      await ctx.count(who, ids);
-      await ctx.say(who, L().are(k, 'blackbirds'));
-    } else if (!result) await ctx.anyone(L().are(k, 'blackbirds'));
+    await guestSays(ctx, L().putOut(b, 'blackbirds'));
+    await feed(ctx, b, { eaters: ids, kind: 'blackbirds', back: false });
     await tell(ctx, k === 1 ? 'flyOnOne' : 'flyOn');
     for (const id of ids) ctx.stage.change(id, P.animal('blackbirds', { flying: true, right: true }));
     await Promise.all(ids.map((id) => ctx.stage.move(id, SKY.right, 900)));
@@ -253,9 +353,11 @@ function coming(step) {
     async show(ctx) {
       const m = ctx.v.on.length, k = (ctx.next?.animals ?? m + 1) - m;
       ctx.v.later = false;
-      await waitInSight(ctx, k);
+      const ids = await waitInSight(ctx, k);
       await tell(ctx, step === 'one' ? 'oneComing' : 'severalComing');
-      return { m, k, claimant: ctx.friend(), claim: claimed(ctx, m + k), shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
+      // The newcomers want a piece too (B3).
+      await guestSays(ctx, lineOf(ctx, 'newOnesToo'));
+      return { m, k, ids, claim: claimFor(ctx, m + k), shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
     },
     async prepare(ctx, type) {
       if (type === types.predict || type === types.do) return;
@@ -276,7 +378,7 @@ function coming(step) {
       } : null),
       [types.check]: (ctx) => (ctx.v.later ? null : checkSpec(ctx,
         step === 'one' ? { n: ctx.facts.m, k: 1, m: ctx.facts.claim } : { m: ctx.facts.m, k: ctx.facts.k, n: ctx.facts.claim },
-        L().claimNow(ctx.facts.claim, ctx.v.kind), ctx.facts.claim === total(ctx))),
+        `${L().claimNow(ctx.facts.claim, ctx.v.kind)} ${L().soFood(ctx.facts.claim, ctx.v.kind)}`, ctx.facts.claim === total(ctx))),
       // The child brings them onto the meadow, by tap or drag, then says it is done.
       [types.do]: (ctx) => (ctx.v.coming.length ? {
         vars: step === 'one' ? { n: ctx.facts.m, k: 1 } : { m: ctx.facts.m, n: total(ctx) },
@@ -291,7 +393,7 @@ function coming(step) {
       } : null),
     },
     async reveal(ctx, result) {
-      const n = total(ctx);
+      const n = total(ctx), f = ctx.facts, v = answered(result);
       if (result?.type === types.do) {
         await sortOut(ctx, result, n);
         return;
@@ -301,14 +403,15 @@ function coming(step) {
         await tell(ctx, 'hereTheyCome');
         await comeIn(ctx);
       }
+      // Adding several, the child counts on from the ones that were there (B3).
+      const countOn = step === 'several' ? { m: f.m, ids: f.ids.filter((id) => ctx.v.on.includes(id)) } : null;
       if (result?.type === types.check) {
-        if (!(ctx.agreed && ctx.facts.claim === n)) {
-          if (!ctx.agreed) await countThem(ctx, ctx.shower());
-          await ctx.say(ctx.shower(), L().now(n, ctx.v.kind));
-        }
+        await afterClaim(ctx, v, { claim: f.claim, n, mistake: 'miscounted', countOn });
         return;
       }
-      await confirmOrCount(ctx, result, n, say.now(ctx));
+      const k = typeof v === 'number' ? v : n;
+      await guestSays(ctx, L().putOut(k, ctx.v.kind));
+      await feed(ctx, k, { countOn });
     },
   };
 }
@@ -351,7 +454,9 @@ function going(step) {
       ctx.v.later = false;
       readyToGo(ctx, k);
       await tell(ctx, step === 'one' ? 'oneGoing' : 'severalGoing');
-      return { n, k, claimant: ctx.friend(), claim: claimed(ctx, n - k), shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
+      // The ones that stay get a piece (B4).
+      await guestSays(ctx, lineOf(ctx, 'stayersGet'));
+      return { n, k, claim: claimFor(ctx, n - k), shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
     },
     async prepare(ctx, type) {
       if (type === types.predict) return;
@@ -370,22 +475,21 @@ function going(step) {
       } : null),
       [types.check]: (ctx) => (ctx.v.later ? null : checkSpec(ctx,
         step === 'one' ? { n: ctx.facts.n, k: 1, m: ctx.facts.claim } : { n: ctx.facts.n, k: ctx.facts.k, m: ctx.facts.claim },
-        step === 'one' ? L().claimNow(ctx.facts.claim, ctx.v.kind) : L().claimLeft(ctx.facts.claim, ctx.v.kind), ctx.facts.claim === ctx.facts.n - ctx.facts.k)),
+        `${step === 'one' ? L().claimNow(ctx.facts.claim, ctx.v.kind) : L().claimLeft(ctx.facts.claim, ctx.v.kind)} ${L().soFood(ctx.facts.claim, ctx.v.kind)}`, ctx.facts.claim === ctx.facts.n - ctx.facts.k)),
     },
     async reveal(ctx, result) {
-      const left = ctx.facts.n - ctx.facts.k;
+      const left = ctx.facts.n - ctx.facts.k, v = answered(result);
       if (ctx.v.going.length) {
         await tell(ctx, 'bye');
         await goAway(ctx, ctx.v.going);
       }
       if (result?.type === types.check) {
-        if (!(ctx.agreed && ctx.facts.claim === left)) {
-          if (!ctx.agreed) await countThem(ctx, ctx.shower());
-          await ctx.say(ctx.shower(), sayIt(ctx)(left));
-        }
+        await afterClaim(ctx, v, { claim: ctx.facts.claim, n: left, mistake: 'miscounted' });
         return;
       }
-      await confirmOrCount(ctx, result, left, sayIt(ctx));
+      const k = typeof v === 'number' ? v : left;
+      await guestSays(ctx, L().putOut(k, ctx.v.kind));
+      await feed(ctx, k);
     },
   };
 }

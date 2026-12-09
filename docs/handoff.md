@@ -29,6 +29,9 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 - **Who comes along? with Piko as teacher** (step 5, first part): pretzels for the way, sun stickers from the guest
   and the bench wet with dew, one for each of us, so every number the child says is handed out or wiped dry and
   the result is said after every answer; the one passing by walks the way the child showed and has no maths lines.
+- **On the meadow with Piko as teacher** (step 5, second part): an apple on the fence, one piece for each animal;
+  every number the child says goes on the fence, the animals eat, and the result is said after every answer
+  (counting, flying past, one or several coming and going). Hiding, what changed and bringing animals out next.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
