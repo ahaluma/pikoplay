@@ -1,9 +1,10 @@
 // Home as the frame plays it: one visit of the planned activity, on the stage, through the visit runner. The same
 // contract as the pond (src/stations/pond/index.js).
 //
-//   play({ root, child, model, plan, speed, mute, askOut }) resolves to { state, brought, stay }
+//   play({ root, child, model, plan, speed, mute, askOut, invite }) resolves to { state, brought, stay, treehouse }
 //   askOut: () => true when Piko may ask at the end whether we go out again (src/stations/home/go-out.js);
-//   stay: the child said no, so the day ends at home.
+//   invite: when the child says no, Piko invites it to the treehouse first;
+//   stay: the child said no, so the day ends at home; treehouse: and then said yes to the treehouse.
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
@@ -25,7 +26,7 @@ const ROOM = { 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedr
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random, askOut = null }) {
+export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random, askOut = null, invite = false }) {
   const script = SCRIPTS[plan.activity];
   if (!script) throw new Error(`Home has no script for ${plan.activity}`);
   const sm = stateModels.find((s) => s.activity === plan.activity);
@@ -36,11 +37,11 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const stage = new Stage(root, { speaker });
   speaker.wake();
   const scripted = new ScriptStage(stage, { backdrop: homeBackdrop(ROOM[plan.activity]), toStage, scale: SCALE });
-  const out = { ask: askOut ?? (() => false), stay: false };
+  const out = { ask: askOut ?? (() => false), invite, stay: false, treehouse: false };
   const result = await playVisit({
     model, sm, plan: { ...plan, out }, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought, stay: out.stay };
+  return { state: result.state, brought: result.brought, stay: out.stay, treehouse: out.treehouse };
 }

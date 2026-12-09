@@ -15,4 +15,22 @@ export default {
     middle: ['Ich schlafe mich jetzt aus. Bis morgen.', 'Ich fliege jetzt in mein Baumhaus. Bis morgen.'],
     big: ['Ich schlafe mich jetzt gründlich aus. Bis morgen.', 'Ich fliege jetzt in mein Baumhaus und schlafe. Bis morgen.'],
   },
+  // Piko lädt ins Baumhaus ein (Eulentour js/stationen/kreuzung/saetze.js und saetze-alter.js: bh.*).
+  secret: {
+    little: ['Warte. Ich habe noch ein Geheimnis.'],
+    middle: ['Warte. Ich habe noch ein Geheimnis.'],
+    big: ['Warte. Ich habe noch ein Geheimnis, das kennt sonst keiner.'],
+    school: ['Warte. Ich habe noch ein Geheimnis, das kennt bis jetzt niemand.'],
+  },
+  invite: ['Spielst du mit mir im Baumhaus?'],
+  inviteYes: {
+    little: ['Komm mit. Hinter das Haus.'],
+    middle: ['Komm mit. Es ist hinter dem Haus.'],
+    big: ['Komm mit. Es ist hinter dem Haus versteckt.'],
+    school: ['Komm mit. Es ist hinter dem Haus versteckt, gut getarnt.'],
+  },
+  inviteNo: {
+    little: ['Dann morgen. Bis morgen.'],
+    middle: ['Dann ein anderes Mal. Bis morgen.'],
+  },
 };

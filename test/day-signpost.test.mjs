@@ -7,7 +7,7 @@ import { plan } from '../src/core/controller.js';
 import { setLanguage } from '../src/core/languages.js';
 import { atSignpost, tiredAtSignpost } from '../src/stations/crossroads/signpost.js';
 import { LINES } from '../src/stations/crossroads/signpost-lines.js';
-import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, NO_GUEST, isTired, MIN_PLACES } from '../src/frame/day.js';
+import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, NO_GUEST, isTired, MIN_PLACES, invites, INVITE_AGAIN } from '../src/frame/day.js';
 import { STATION_IDS, DAY_START } from '../src/stations/index.js';
 import { SIGNS } from '../src/stage/backdrops/crossroads.js';
 import { chooseGuest } from '../src/stations/pond/index.js';
@@ -214,4 +214,11 @@ test('the friends get tired only when the time is up and the child has been to t
   assert.equal(isTired(0, ['crossroads', 'pond', 'pond']), false);
   assert.equal(isTired(0, ['crossroads', 'pond', 'picnic']), true);
   assert.equal(isTired(1000, ['crossroads', 'pond', 'picnic']), false);
+});
+
+test('Piko invites to the treehouse the first time the child ends a day, later in one case of three', () => {
+  assert.equal(invites({}, () => 0.99), true);
+  assert.equal(invites({ endings: 0 }, () => 0.99), true);
+  assert.equal(invites({ endings: 1 }, () => 0.99), false);
+  assert.equal(invites({ endings: 2 }, () => INVITE_AGAIN - 0.01), true);
 });

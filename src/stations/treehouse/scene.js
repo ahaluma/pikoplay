@@ -1,0 +1,28 @@
+// The treehouse as the script sees it: places in script units, which here are the stage's own units (the backdrop
+// src/stage/backdrops/treehouse.js).
+import { layout, place, hollowAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
+
+export const SCALE = 1;
+export const toStage = (p) => ({ x: p.x, y: p.y });
+
+const L = layout();
+const at = (name) => { const p = place(name, L); return { x: p.x, y: p.y }; };
+
+export const STAND = Object.fromEntries(Object.entries(L.seats).map(([role, p]) => [role, { ...p }]));
+export const OFF = { left: at('left'), right: at('right') };
+// The ladder: below the picture, and the hatch in the floor where it comes up.
+export const BELOW = at('below');
+export const HATCH = at('hatch');
+export const SPOT = Array.from({ length: 9 }, (_, i) => at(`spot:${i}`));
+export const BOX = [0, 1, 2].map((j) => at(`box:${j}`));
+export const SLOT = [0, 1, 2].map((j) => at(`slot:${j}`));
+// Where a box can stand: on the shelf (slot:j), in front of it, beside it; under, on and next to the nest.
+export const BOX_AT = {
+  front: at('shelf:front'), beside: at('shelf:beside'), under: at('nest:under'), on: at('nest:on'), next: at('nest:next'),
+};
+export const NEST = { on: at('nest:on'), under: at('nest:under'), next: at('nest:next') };
+export const TRACK = at('track');
+export const HOLLOW = (j, n) => hollowAt(j, n);
+
+export const PICTURES = TREEHOUSE_PICTURES;
+export const SIZE = { ...TREEHOUSE_SIZE, place: [34, 28] };

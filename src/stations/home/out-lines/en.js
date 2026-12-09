@@ -14,4 +14,22 @@ export default {
     middle: ['I will have a good sleep now. See you tomorrow.', 'I will fly to my treehouse now. See you tomorrow.'],
     big: ['I will have a long, good sleep now. See you tomorrow.', 'I will fly to my treehouse and sleep now. See you tomorrow.'],
   },
+  // Piko invites the child to the treehouse (Eulentour js/stationen/kreuzung/saetze.en.js: bh.*).
+  secret: {
+    little: ['Wait. I have a secret.'],
+    middle: ['Wait. I have one more secret.'],
+    big: ['Wait. I have one more secret, and nobody else knows it.'],
+    school: ['Wait. I have one more secret, and so far nobody knows it.'],
+  },
+  invite: ['Will you play with me in the treehouse?'],
+  inviteYes: {
+    little: ['Come with me. Behind the house.'],
+    middle: ['Come with me. It is behind the house.'],
+    big: ['Come with me. It is hidden behind the house.'],
+    school: ['Come with me. It is hidden behind the house, well out of sight.'],
+  },
+  inviteNo: {
+    little: ['Then tomorrow. See you tomorrow.'],
+    middle: ['Then another time. See you tomorrow.'],
+  },
 };

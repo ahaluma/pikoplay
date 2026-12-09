@@ -11,7 +11,7 @@ import { Speaker } from '../../stage/speech.js';
 import { beat } from '../../stage/tools.js';
 import { crossroadsBackdrop } from '../../stage/backdrops/crossroads.js';
 import { chooseGuest } from '../pond/index.js';
-import { STATION_IDS } from '../index.js';
+import { PLACE_IDS } from '../index.js';
 import { toStage, SCALE } from './scene.js';
 import whoComesAlong from './who-comes-along.js';
 import { atSignpost, tiredAtSignpost } from './signpost.js';
@@ -36,7 +36,7 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   speaker.wake();
   // The signs of places that cannot be played yet are grey. The brook is reached by the playground sign: the
   // bridge is on the way to the playground (docs/station-plans.md, the brook).
-  const scripted = new ScriptStage(stage, { backdrop: crossroadsBackdrop(signsOf(STATION_IDS)), toStage, scale: SCALE });
+  const scripted = new ScriptStage(stage, { backdrop: crossroadsBackdrop(signsOf(PLACE_IDS)), toStage, scale: SCALE });
   const result = await playVisit({
     model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [],

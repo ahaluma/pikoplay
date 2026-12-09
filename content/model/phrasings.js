@@ -650,6 +650,13 @@ export default {
     big: ['Look closely. Which {things} does this belong with?', 'Where does this one belong, do you think?'],
     school: ['Look at what it is. Which {things} does it belong with?', 'Which {things} does this one belong with?'],
   },
+  // Which box does this go into (P1 apply): the treehouse.
+  'P1:apply': {
+    little: ['Which box is this for?', 'Where does this go?'],
+    middle: ['Which box does this go into?', 'Here is another one. Which box is it for?'],
+    big: ['Look at what it is. Which box does it go into?', 'Which box does this one belong in?'],
+    school: ['Look at what it is. Which of the boxes does it go into?', 'Which box does this one belong in, do you think?'],
+  },
   'S1:do': {
     little: ['Put it {place}.', 'Can you put it {place}?'],
     middle: ['Can you put it {place}, please?', 'Put it {place}, please.'],

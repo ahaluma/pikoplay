@@ -16,20 +16,25 @@ import { seeded } from '../tools/simulate.mjs';
 
 const GROUP = ['little', 'middle', 'big', 'school'];
 
-async function run(activity, seed, { ask = true, yes = true, lang = 'en', guest = 'bear' } = {}) {
+async function run(activity, seed, { ask = true, yes = true, lang = 'en', guest = 'bear', invite = false, come = true } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
     const p = plan(model, { age: 3 + (seed % 4), anchors: {}, knowledge: {} }, { stations: ['home'], random });
-    const out = { ask: () => ask, stay: false };
+    const out = { ask: () => ask, invite, stay: false, treehouse: false };
     Object.assign(p, { activity, group: GROUP[seed % 4], setup: { ...p.setup, guests: guest ? 1 : 0, ...(activity === 'build-stairs' ? { steps: 3 } : {}) }, out });
     let asked = 0;
     // The child answers every other question at once; the go-out question by `yes`.
-    const answer = (spec, first) => (spec.kind === 'yesno' && ++asked && stageRef.log.at(-2)?.text && LINES.en.ask.concat(LINES.de.ask).includes(stageRef.log.at(-2).text) ? yes : first(spec));
+    const before = () => stageRef.log.at(-2)?.text;
+    const answer = (spec, first) => {
+      if (spec.kind === 'yesno' && ++asked && LINES.en.ask.concat(LINES.de.ask).includes(before())) return yes;
+      if (spec.kind === 'yesno' && LINES.en.invite.concat(LINES.de.invite).includes(before())) return come;
+      return first(spec);
+    };
     const stageRef = fakeStage({ answer });
     const sm = stateModels.find((s) => s.activity === activity);
     await playVisit({ model, sm, plan: p, script: SCRIPTS[activity], stage: stageRef, cast: { player: 'fox', guest }, state: { profile: { age: 4 } }, day: '2027-01-01', random });
-    return { stage: stageRef, stay: out.stay, said: stageRef.log.filter((l) => l.text) };
+    return { stage: stageRef, stay: out.stay, treehouse: out.treehouse, said: stageRef.log.filter((l) => l.text) };
   } finally {
     setLanguage('en');
   }
@@ -92,4 +97,31 @@ test('without the ask, a home visit ends as before', async () => {
 test('"Play again today" opens a day that ended with the goodbye', () => {
   const d = { children: [{ id: 'a', today: { day: 'x', ms: 1 }, memory: { outing: { day: 'x', ended: true } } }] };
   assert.equal(restartToday(d, 'a').children[0].memory.outing.ended, false);
+});
+
+test('no, and the treehouse: Piko tells a secret and invites the child; yes, and both go there', async () => {
+  for (const activity of Object.keys(SCRIPTS)) {
+    const r = await run(activity, 4, { yes: false, invite: true, come: true });
+    const i = r.said.findIndex((l) => LINES.en.invite.includes(l.text));
+    assert.ok(i > 0, `${activity}: no invitation`);
+    assert.equal(r.said[i].character, 'piko');
+    assert.ok(Object.values(LINES.en.secret).flat().includes(r.said[i - 1].text));
+    assert.deepEqual([r.said[i + 1].character, r.said[i + 1].text], ['fox', 'Yes.']);
+    assert.ok(Object.values(LINES.en.inviteYes).flat().includes(r.said[i + 2].text));
+    assert.equal(r.stay, true);
+    assert.equal(r.treehouse, true);
+    for (const c of ['piko', 'fox']) assert.ok(r.stage.things.get(`fig:${c}`).at.x < 0, `${activity}: ${c} went to the treehouse`);
+    // The guest went home before the secret.
+    assert.ok(r.said.slice(0, i).some((l) => l.character === 'bear' && LINES.en.guestGoes.includes(l.text)));
+  }
+});
+
+test('no to the treehouse: another time, Piko goes, the player\'s character stays', async () => {
+  const r = await run('lay-table', 5, { yes: false, invite: true, come: false, lang: 'de' });
+  const i = r.said.findIndex((l) => LINES.de.invite.includes(l.text));
+  assert.deepEqual([r.said[i + 1].character, r.said[i + 1].text], ['fox', 'Nein.']);
+  assert.ok(Object.values(LINES.de.inviteNo).flat().includes(r.said.at(-1).text));
+  assert.equal(r.treehouse, false);
+  assert.ok(r.stage.things.get('fig:fox').at.x > 0);
+  assert.ok(r.stage.things.get('fig:piko').at.x < 0);
 });

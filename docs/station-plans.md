@@ -1003,3 +1003,190 @@ the friends are about to get tired); home passes it on as `plan.out`, and all fo
 "no", home returns `stay`, the outing is `ended`, and the evening pictures follow. "Play again today" in the
 parents' area opens an ended day again (`restartToday`).
 
+## Treehouse and patterns (approved 9 December 2026)
+
+Step 7 of the concept: the secret treehouse with its three games, and the two patterns to discover, the changing
+greetings and the baby frog with its names. From Eulentour: B1 and B2 (`js/stationen/baumhaus/`, rules in
+`js/baumhaus.js`, sentences in `saetze.js` and `saetze-alter.js`), the greeting riddle (`js/grussmuster.js`,
+`js/skript/gruss.js`, `js/skript/raetsel-saetze.js`) and the frog's names (`js/froschname.js`). Eulentour's codes
+map to PikoPlay's: sort M1 → P1, positions R1/R2 → S1/S2, Z5 → N5, Z8 → N8, Z15 → N15, Z19 → N19, the pattern
+skills M3/M5 → P3/P5.
+
+### Part 1: the treehouse
+
+**Getting there.** The treehouse is not on the signpost. Piko invites the child at the end of a day, as in
+Eulentour: only when the child ends the day itself (the home sign, then "no" to "Shall we go out again?"), never
+when the friends are tired. After the first such day she always asks, later in one case of three. It never
+depends on how well the child answered.
+
+| Moment | Example EN | Example DE (Eulentour bh.*) |
+| --- | --- | --- |
+| Instead of going home | Wait. I have a secret. | Warte. Ich habe noch ein Geheimnis. |
+| The invitation | Will you play with me in the treehouse? | Spielst du mit mir im Baumhaus? |
+| Yes / no | Come with me. It is behind the house. / Then another time. See you tomorrow. | Komm mit. Es ist hinter dem Haus. / Dann ein anderes Mal. Bis morgen. |
+
+The child answers with thumbs up or down; its character says "Yes." or "No.". The guest has gone home by then,
+so in the treehouse it is only Piko and the player's character. Piko is the one who plays against the child.
+
+**Story.** Up the rope ladder; "Hier wohne ich." / "Hier oben sieht uns keiner." (an.*). Inside: a nest, a
+shelf with three game boxes, three chalkboards with stars, a window with the evening sky. At the end: "Es wird
+schon dunkel." "Schlaf gut. Bis morgen." (ab.*), the child's character climbs down, and the evening pictures
+follow.
+
+Two visits, as in Eulentour. The first time, and whenever the floor is messy, it is **tidying first** (B1). Otherwise
+it is **playing and after** (B2). At most 3 questions per visit.
+
+#### Tidying first (B1)
+
+"Der Boden liegt voll. So können wir hier nicht spielen." Balls, cards and beads lie on the rug, and three boxes
+stand by them.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Into the boxes | P1 sort (do) | Can you put everything away? | Räumst du alles ein? (r.raeumst) | 6 things, then 9 |
+| One box | P1 sort (recognize) | What goes into this box? | Was gehört in diese Kiste? (r.wasGehoert) | 6, then 9 |
+| One thing | P1 sort (apply) | Which box does this go into? | In welche Kiste gehört das? (r.welche) | 6, then 9 |
+| Onto the shelf | S1 position (do) | Can you push the box under the nest? | Schiebst du die Kiste unter das Nest? (r.unter) | under, on, next to |
+| Onto the shelf | S2 position (do) | Can you put the box between the other two? | Stellst du die Kiste zwischen die beiden? (r.zwischen) | between, in front, behind |
+| A ball is missing | N15 missing part (recognize) | How many balls are missing? | Wie viele Kugeln fehlen? (k.fehlen) | track of 3, 5 or 10; 1 missing (up to 3 at 10) |
+
+Every answer counts: a ball put into the card box stays there until Piko notices, and she says why: "Die ist rund.
+Die kommt zu den Kugeln." (r.falsch.*). The box goes where the child pushed it, and Piko moves it. For a missing
+ball, the empty places are shown one by one, and the player's character finds the ball under the nest. Then:
+"Jetzt ist Platz. Wir spielen." The game of the day follows. In B1 its after-talk is left out.
+
+#### Playing and after (B2)
+
+"Welches Spiel spielen wir?" (w.welches). The child taps a box on the shelf. This choice is open and is not
+scored. Without a tap, Piko takes the game whose turn it is (each child has its own fixed order of the three).
+
+**The three games** (Eulentour's rules stay):
+
+- **Ball machine.** Blue balls are the child's, red ones Piko's, and yellow ones are nobody's. The machine holds
+  5 blue, 4 red and 3 yellow, so the child wins a little more often. The child and Piko take turns turning the
+  knob, and the child starts. A tap anywhere turns it. Whoever's jar fills first finishes first. The target is
+  5, or 10 after an easy win; children aged 3 always get 5.
+- **Memory.** Dice pictures in pairs, 3 pairs or 6 after an easy win. The child and Piko take turns, and Piko
+  remembers cards only half as well as she would need to.
+- **Hiding beads.** A string with beads, and two rounds. First Piko hides some under a cloth, and the child says
+  how many. Then the child hides some while Piko turns round, and Piko guesses. A right guess gets a star.
+
+At the end of each game, a star goes on that game's chalkboard for whoever won, or for both when it is a draw.
+The stars stay over the days. Nothing is scored.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Ball machine, during | N15 missing part (apply) | How many balls do you still need? | Wie viele Kugeln brauchst du noch? (ku.noch) | target 5 or 10 |
+| Beads, Piko hid some | N15 missing part (recognize) | How many beads did I hide? | Wie viele Perlen habe ich versteckt? (pe.wieviele) | string of 4 or 5 (1 or 2 hidden), 10 (1 to 4) |
+| After memory | N8 more (recognize) | Who has more pairs? | Wer hat mehr Paare? (d.wer) | 3 pairs, 6 pairs |
+| After memory | N19 difference (recognize) | How many more pairs is that? | Wie viele Paare sind es mehr? (d.wieviele) | difference 1 to 3 |
+| After the ball machine | N5 give an amount (do) | Can you put three balls in? | Legst du drei Kugeln hinein? (d.legst) | 1 to 4 |
+| After the ball machine | N15 missing part (apply) | How many balls are still missing? | Wie viele Kugeln fehlen noch? (d.fehlen) | track of 5 or 10 |
+
+Every answer counts: the balls the child puts in stay in the track, and Piko says how many are there and evens it
+out. When the child says how many beads Piko hid, Piko puts them back and counts aloud. After memory, the pairs lie
+in two rows, Piko's above and the child's below, so whose row is longer shows who has more.
+
+**Talk with two.** Only Piko and the player's character are there. As in the concept: when the child's answer
+fits, nothing more is said, or Piko nods. When it does not fit, the player's character says "Let's check." and
+Piko checks, by counting or showing.
+
+#### Removed compared with Eulentour
+
+- The owl flying up: Piko climbs the ladder too, because nobody has a special role and this is just her house.
+- First-grade variants and Nepali.
+- The impatient guest: there is no guest in the treehouse.
+
+#### New compared with Eulentour
+
+- A second wording for every question to the child, per age group.
+- Smaller numbers where they fit: a string of 4 or 5 beads first, then 10. A track of 3 for "how many are missing"
+  at range 3.
+- Turning the knob and turning over a card both work with a tap anywhere, so nothing small has to be hit.
+
+### Part 2: the baby frog with its names
+
+At the frog pond (Pip and the lily pads), Piko calls the baby frog by a name on every visit, and the names follow
+a pattern. It uses two or three of seven names: Pip, Lilo, Fips, Quaki, Mo, Kiki, Bobo. The first pattern is
+always AB. Piko acts as if she knows, and never says she makes the names up. The baby only croaks. What the others
+say changes over the visits (Eulentour `js/froschname.js`):
+
+| Visits | Phase | What happens (DE from Eulentour) |
+| --- | --- | --- |
+| 1–2 | sure | „Das ist Pip.“ – „Hallo, Pip.“ |
+| 3–4 | doubt | „Heißt er wirklich Lilo? Letztes Mal hieß er Pip.“ – „Heute heißt er Lilo. Ganz bestimmt.“ |
+| 5 | hunch | „Pip hieß er doch schon einmal.“ |
+| from 6 | suspicion | Once the whole pattern has been heard twice, Piko lists the last names, and someone says: „Ich glaube, die Namen kommen nach einem Muster.“ |
+| then | guessing | the question below |
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Before Piko names him | P3 continue AB (check) | *The guest: "Today he is Lilo."* Is that right? | *„Heute heißt er Lilo.“* Stimmt das? | AB pattern |
+| Before Piko names him | P5 longer patterns (check) | *"Today he is Fips."* Is that right? | *„Heute heißt er Fips.“* Stimmt das? | AAB, ABB, ABC |
+
+The guest's guess is right about half the time. Then Piko names him, which shows the answer. After "Let's check.",
+someone reads the row of names: "Once Pip, once Lilo. That's what Piko calls him." Piko just says: "Er hat eben
+mehrere Namen." After two right answers, the pattern is cracked ("Dann heißt er ab jetzt anders."), and a new
+pattern with new names begins. With a new pattern, the others doubt right away.
+
+### Part 3: the changing greetings
+
+**First, own words.** Today the friends say "Good morning, Bear." Each character now gets its own greeting and its
+own goodbye.
+
+- **German** comes from Eulentour for the nine animals and Smiley: Bär „Servus.“, Fuchs „Moin.“, Katze „Grüezi.“,
+  Igel „Grüß Gott.“, Frosch „Moin moin.“ and so on. Piko always says „Hallo.“
+- **The new characters** get German words written directly, for example Känguru „Hallihallo.“, Pinguin „Guten
+  Tag, guten Tag.“, Einhorn „Huhu, ihr Lieben.“
+- **English** gets English words, as Eulentour has them: Howdy, Hiya, G'day, ...
+
+People greet each other when they meet: the guest of the day in the morning at the crossroads, the visitor who
+passes by, the guest at the goodbye, and visitors at home.
+
+**The pattern.** Every animal borrows the words of other animals and changes them in a pattern of its own (AB,
+AAB, ABB or ABC). The patterns are handed out at the first game, with more AB patterns for children under 4. The
+pattern comes to light slowly, at most one step a day (Eulentour raetsel.*):
+
+1. **Hunch** (twice): "Moin moin sagt doch sonst der Frosch." – "Das Wort gefällt mir."
+2. **Suspicion** (twice): Piko says the last greetings in a row. "Ich glaube, da steckt ein Muster drin." – "Das
+   ist mein Geheimnis."
+3. **Riddle:** only once the pattern has been heard twice in full.
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Before the guest greets | P3 continue AB (predict) | How will the bear greet us today? | Wie grüßt der Bär heute? (raetsel.frage) | AB |
+| Before the guest greets | P5 longer patterns (predict) | How will the bear greet us today? | Wie grüßt der Bär heute? | AAB, ABB, ABC |
+
+The faces whose words came last are shown in a row at the top. The child taps a face, the player's character says
+the guess ("Ich glaube, er sagt Moin."), and then the guest really greets. After two right predictions, the
+pattern is cracked: "Mein Geheimnis ist geknackt." The animal thinks up a new pattern.
+
+**Removed compared with Eulentour:**
+
+- The player's character's own greeting pattern ("Wie grüßt du mich heute?"). In PikoPlay, the player's character
+  says nothing by itself, so it does not greet on its own and has no pattern to guess.
+- The nine smileys (queen, cook, ...): they are gone in PikoPlay.
+
+### Building, one pull request each
+
+1. Treehouse: the room, the invitation, climbing up and down, tidying first (B1) with the missing ball.
+2. The ball machine, with its after-talk.
+3. Memory, with its after-talk.
+4. Hiding beads.
+5. The baby frog's names.
+6. Own greetings for every character, and where they are said.
+7. The greeting pattern and the riddle.
+
+**Built in the first step** (9 December 2026): the treehouse room, the invitation, climbing up and down, and
+tidying first (the activity "Tidying the treehouse", `src/stations/treehouse/`, backdrop
+`src/stage/backdrops/treehouse.js`). The treehouse is a secret station (`secret: true` in `src/stations/index.js`):
+it is not in `PLACE_IDS`, so it is never planned for the day, never on the signpost and never a friend's wish.
+After "no" at home, `goOut` lets Piko tell her secret and invite the child when the frame allows it
+(`invites()` in `src/frame/day.js`: the first time the child ends a day, later in one case of three; counted in
+`outing.endings`). "Yes", and the frame plays the treehouse visit, then the evening pictures. Changed while
+building:
+- Piko climbs the ladder with the player's character, and the player's character asks on arrival ("Wohnst du hier
+  oben?"), since it says nothing else by itself. The goodbye is a short talk too ("Darf ich wiederkommen?").
+- The second position question offers between, in front of the shelf and beside it.
+- Until the games are built, tidying ends with "Morgen spielen wir hier oben." instead of a game.
+- The track and the shelf are optional events, as in every activity, so a visit may leave one out.

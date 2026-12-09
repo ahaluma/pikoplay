@@ -10,7 +10,7 @@ import { setLanguage } from '../src/core/languages.js';
 import script from '../src/stations/crossroads/who-comes-along.js';
 import PHRASINGS, { TERMS } from '../src/stations/crossroads/phrasings.js';
 import { LINES } from '../src/stations/crossroads/lines.js';
-import { stationsNow, STATION_IDS } from '../src/stations/index.js';
+import { stationsNow, STATION_IDS, PLACE_IDS } from '../src/stations/index.js';
 import { crossroadsBackdrop, PLACES, SIGNS } from '../src/stage/backdrops/crossroads.js';
 import { seatOf } from '../src/stage/stage.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
@@ -129,7 +129,9 @@ test('in German everything said is German, with no placeholder left', async () =
 
 test('the day begins at the crossroads, then only places', () => {
   assert.deepEqual(stationsNow({}), ['crossroads']);
-  assert.deepEqual(stationsNow({ today: ['crossroads'] }), STATION_IDS.filter((id) => id !== 'crossroads'));
+  assert.deepEqual(stationsNow({ today: ['crossroads'] }), STATION_IDS.filter((id) => id !== 'crossroads' && id !== 'treehouse'));
+  // The treehouse is a secret place: never planned for the day.
+  assert.ok(STATION_IDS.includes('treehouse') && !PLACE_IDS.includes('treehouse'));
   assert.deepEqual(stationsNow({ today: [] }, ['pond']), ['pond']);
   const p = plan(model, { age: 4 }, { stations: stationsNow({}), random: seeded(3) });
   assert.equal(p.activity, 'who-comes-along');
