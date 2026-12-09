@@ -162,3 +162,15 @@ test('after an answer that does not fit, the child counts us along: every tap is
   }
   assert.ok(along > 0);
 });
+
+test('the guest and the one passing by greet in their own words, and no greeting placeholder is left', async () => {
+  let penguin = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const r = await run(seed, { guest: 'penguin', lang: seed % 2 ? 'de' : 'en' });
+    const lines = r.stage.log.filter((l) => l.text);
+    for (const l of lines) assert.doesNotMatch(l.text, /\{(hello|bye)\}/, `seed ${seed}: "${l.text}"`);
+    if (lines.some((l) => l.character === 'penguin' && /^(Good day, good day\.|Guten Tag, guten Tag\.)/.test(l.text))) penguin += 1;
+    for (const l of lines.filter((x) => x.character === 'piko')) assert.doesNotMatch(l.text, /^(Good morning|Guten Morgen)/);
+  }
+  assert.ok(penguin > 10, `the penguin greeted in its own words ${penguin} times`);
+});

@@ -1257,3 +1257,11 @@ who kept more (N8 recognize), how many more (N19 recognize). Decided with the pl
 Changed while building: the wording of "how many more" names the things of the game (`{things}`: pairs or
 balls); G13 predict got shared wordings, since it had none.
 
+**Built: own greetings** (9 December 2026). Every character greets and says goodbye in its own words
+(`greetings` in `content/lang/<code>/talk.js`; German and English from Eulentour `gruss.*`, `tschuess.*`; the
+kangaroo, the unicorn and the penguin got new words). Piko always says "Hallo." A line with `{hello}` or `{bye}`
+gets the words of whoever says it (`withGreeting` in `src/play/visit.js`, applied in every `ctx.say`). Where:
+the morning and the guest of the day at the crossroads, the one passing by (greeting and goodbye), the guest's
+goodbye at the signpost and at home, and the visitors at dinner (greeting and goodbye). The player's character
+does not greet by itself; it waves. The pattern in the greetings comes in the next step.
+

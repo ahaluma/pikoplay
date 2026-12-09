@@ -67,7 +67,7 @@ export default {
     big: ['We will meet again tomorrow, here at the signpost.', 'Tomorrow our outing goes on, I promise.'],
   },
   guestHome: ['I am going home now too.', 'I am off home too.'],
-  bye: ['Bye!', 'See you!'],
+  bye: ['{bye}', '{bye} See you!'],
   byeGuest: ['See you tomorrow, {guest}.', 'Bye, {guest}. See you tomorrow.'],
   seeYou: ['See you tomorrow.', 'Sleep well. See you tomorrow.'],
 };
