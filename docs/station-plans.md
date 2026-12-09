@@ -38,7 +38,7 @@ crumbs; from five, ducks land or fly away.
 | Bread | N8 the same number (check) | *"I think that is enough."* Is that right? | *„Ich glaube, das reicht."* Stimmt das? | 3, 5, 10 |
 | Diving | N2 at a glance (recognize) | Some ducks dived. How many? | Ein paar Enten sind getaucht. Wie viele? | 1 to 3 |
 | Diving | N2 at a glance (check) | *"I think two dived."* Is that right? | *„Ich glaube, zwei sind getaucht."* Stimmt das? | 1 to 3 |
-| Diving | N15 missing part (predict) | There are 5 ducks, and you see 3. How many are under the water? | Es sind fünf Enten, du siehst drei. Wie viele sind unter Wasser? | 3, 5, 10 |
+| Diving | N15 missing part (predict) | There are 5 ducks, and 3 swim on top. How many are under the water? | Es sind fünf Enten, drei schwimmen oben. Wie viele sind unter Wasser? | 3, 5, 10 |
 | Diving | N7 amount stays the same (predict) | When all come up again, how many ducks are there? | Wenn alle wieder oben sind, wie viele Enten sind es? | 3, 5, 10 |
 | Diving | N7 amount stays the same (check) | *"Now there are only 3 ducks."* Is that right? | *„Jetzt sind es nur noch drei Enten."* Stimmt das? | 3, 5, 10 |
 | Diving | N8 more (recognize) | Are more ducks on top or under the water? | Sind mehr Enten oben oder unter Wasser? | 3, 5, 10 |

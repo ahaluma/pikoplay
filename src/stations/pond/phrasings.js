@@ -11,8 +11,8 @@
 // N5:check {who} who put the bread out, {n} {things} pieces of bread, {figure}; N8-same:check {who};
 // N15:predict {n} ducks in all, {m} on top; N7:check {who}, {n} the claim.
 //
-// Other terms than the shared wording, where the pond asks more simply (TERMS): the divers are out of sight,
-// so "Which card shows as many?" would compare with something the child no longer sees. The pond asks
+// Other terms than the shared wording, where the pond asks more simply (TERMS): the divers are under the water
+// (seen through it, pale and deep), so "Which card shows as many?" would compare with ducks that are down there. The pond asks
 // "How many dived?" instead (decided 8 December 2026). All its phrasings of that question use the same terms.
 //
 // One file per language in phrasings/, one line here.

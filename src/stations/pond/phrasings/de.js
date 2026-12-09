@@ -32,9 +32,9 @@ export default {
   },
   // Ein, zwei oder drei Enten tauchen: wie viele sind getaucht? Direkt gefragt, mit Punktkarten.
   'N2:recognize': {
-    little: ['Platsch! Wie viele sind getaucht?', 'Weg sind sie! Wie viele?', 'Ein paar sind unter Wasser. Wie viele?'],
+    little: ['Platsch! Wie viele sind getaucht?', 'Abgetaucht! Wie viele?', 'Ein paar sind unter Wasser. Wie viele?'],
     middle: ['Ein paar Enten sind getaucht. Wie viele?', 'Platsch! Wie viele Enten sind unter Wasser?', 'Wie viele Enten sind gerade abgetaucht?'],
-    big: ['Ein paar Enten tauchen nach Krümeln. Wie viele sind getaucht?', 'Platsch, schon sind sie weg! Wie viele Enten sind unter Wasser?', 'Hast du sie tauchen sehen? Wie viele waren es?'],
+    big: ['Ein paar Enten tauchen nach Krümeln. Wie viele sind getaucht?', 'Platsch, schon sind sie unten! Wie viele Enten sind unter Wasser?', 'Hast du sie tauchen sehen? Wie viele waren es?'],
     school: ['Ein paar Enten sind jetzt unter Wasser. Wie viele sind getaucht?', 'Platsch, ein paar Enten suchen unten nach Krümeln. Wie viele?', 'Du hast sie eben abtauchen sehen. Wie viele Enten waren es?'],
   },
   // Somebody says how many dived.
@@ -47,9 +47,9 @@ export default {
   // The ones on top are visible; how many are under the water?
   'N15:predict': {
     little: ['{n} Enten, {m} oben. Wie viele sind unter Wasser?', 'Es waren {n}. {m} sind hier. Wie viele sind getaucht?'],
-    middle: ['Es sind {n} Enten, du siehst {m}. Wie viele sind unter Wasser?', '{n} Enten insgesamt, {m} sind oben. Wie viele sind getaucht?'],
-    big: ['Es waren {n} Enten, {m} sind noch oben. Wie viele sind unter Wasser?', '{n} Enten sind es, aber du siehst nur {m}. Wie viele sind getaucht?'],
-    school: ['{n} Enten waren da, und {m} sind oben geblieben. Wie viele sind jetzt unter Wasser?', 'Von {n} Enten siehst du {m}. Wie viele tauchen gerade nach Krümeln?'],
+    middle: ['Es sind {n} Enten, {m} schwimmen oben. Wie viele sind unter Wasser?', '{n} Enten insgesamt, {m} sind oben. Wie viele sind getaucht?'],
+    big: ['Es waren {n} Enten, {m} sind noch oben. Wie viele sind unter Wasser?', '{n} Enten sind es, aber nur {m} schwimmen oben. Wie viele sind getaucht?'],
+    school: ['{n} Enten waren da, und {m} sind oben geblieben. Wie viele sind jetzt unter Wasser?', 'Von {n} Enten schwimmen {m} oben. Wie viele tauchen gerade nach Krümeln?'],
   },
   // The ones under the water still count: how many are there in all?
   'N7:predict': {
