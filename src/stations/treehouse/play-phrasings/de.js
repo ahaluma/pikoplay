@@ -3,29 +3,29 @@
 // beim Automaten (game) und danach in der Bahn (left).
 export const machine = {
   'N15:recognize': {
-    little: ['Wie viele Perlen habe ich versteckt?', 'Wie viele sind in meinem Beutel?'],
-    middle: ['Wie viele Perlen habe ich versteckt?', 'Schau die Kette an. Wie viele habe ich versteckt?'],
-    big: ['An der Kette waren {n}. Wie viele habe ich versteckt?', 'Schau die leeren Plätze an. Wie viele Perlen habe ich versteckt?'],
-    school: ['An der Kette waren genau {n} Perlen. Wie viele habe ich versteckt?', 'Schau die leeren Plätze an der Kette an. Wie viele sind in meinem Beutel?'],
+    little: ['Wie viele Perlen habe ich versteckt?', 'Wie viele Perlen sind im Beutel?'],
+    middle: ['Wie viele Perlen habe ich versteckt?', 'Schau die Kette an. Wie viele Perlen habe ich versteckt?'],
+    big: ['An der Kette waren {n} Perlen. Wie viele habe ich versteckt?', 'Schau die leeren Plätze an. Wie viele Perlen habe ich versteckt?'],
+    school: ['An der Kette waren genau {n} Perlen. Wie viele habe ich versteckt?', 'Schau die leeren Plätze an der Kette an. Wie viele Perlen sind im Beutel?'],
   },
   'N15:apply': {
-    little: ['Wie viele Kugeln brauchst du noch?', 'Wie viele brauchst du noch?'],
-    middle: ['Wie viele Kugeln brauchst du noch?', 'Du hast {m}. Wie viele brauchst du noch?'],
-    big: ['Du brauchst {n} und hast {m}. Wie viele noch?', 'In deine Dose passen {n}. Wie viele brauchst du noch?'],
+    little: ['Wie viele Kugeln brauchst du noch?', 'Wie viele Kugeln noch, bis voll?'],
+    middle: ['Wie viele Kugeln brauchst du noch?', 'Du hast {m} Kugeln. Wie viele brauchst du noch?'],
+    big: ['Du brauchst {n} Kugeln und hast {m}. Wie viele noch?', 'In deine Dose passen {n} Kugeln. Wie viele brauchst du noch?'],
     school: ['Du brauchst {n} Kugeln und hast schon {m}. Wie viele noch?', 'In deine Dose passen {n}. Wie viele Kugeln brauchst du noch?'],
   },
 };
 export const left = {
   'N15:apply': {
-    little: ['Wie viele Kugeln fehlen noch?', 'Wie viele fehlen noch?'],
-    middle: ['Wie viele Kugeln fehlen noch?', 'Schau die Bahn an. Wie viele fehlen noch?'],
-    big: ['In die Bahn passen {n}. Wie viele fehlen noch?', 'Schau die leeren Plätze an. Wie viele fehlen noch?'],
+    little: ['Wie viele Kugeln fehlen noch?', 'Wie viele Kugeln fehlen der Bahn?'],
+    middle: ['Wie viele Kugeln fehlen noch?', 'Schau die Bahn an. Wie viele Kugeln fehlen noch?'],
+    big: ['In die Bahn passen {n} Kugeln. Wie viele fehlen noch?', 'Schau die leeren Plätze an. Wie viele Kugeln fehlen noch?'],
     school: ['In die Bahn passen genau {n}. Wie viele Kugeln fehlen noch?', 'Es liegen {m} in der Bahn. Wie viele fehlen noch bis {n}?'],
   },
 };
 export default {
   'N8-more:recognize': {
-    little: ['Wer hat mehr Paare?', 'Wer hat mehr gefunden?'],
+    little: ['Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden?'],
     middle: ['Wer hat mehr Paare?', 'Schau die Reihen an. Wer hat mehr Paare?'],
     big: ['Schau die beiden Reihen an. Wer hat mehr Paare?', 'Wer hat mehr Paare, du oder ich?'],
     school: ['Vergleich die beiden Reihen. Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden, du oder ich?'],
@@ -46,7 +46,7 @@ export default {
 // Rate die Farbe: vor dem Raten (colour) und danach in den Reihen (kept).
 export const colour = {
   'N8-more:recognize': {
-    little: ['Von welcher Farbe sind die meisten?', 'Welche Farbe gibt es am meisten?'],
+    little: ['Welche Farbe haben die meisten Kugeln?', 'Welche Farbe gibt es am meisten?'],
     middle: ['Von welcher Farbe sind die meisten Kugeln drin?', 'Schau in den Automaten. Welche Farbe gibt es am meisten?'],
     big: ['Schau genau in den Automaten. Von welcher Farbe sind die meisten drin?', 'Welche Farbe ist am häufigsten im Automaten?'],
     school: ['Schau genau in den Automaten. Von welcher Farbe sind die meisten Kugeln drin?', 'Welche Farbe kommt im Automaten am häufigsten vor?'],
@@ -60,7 +60,7 @@ export const colour = {
 };
 export const kept = {
   'N8-more:recognize': {
-    little: ['Wer hat mehr Kugeln?', 'Wer hat mehr behalten?'],
+    little: ['Wer hat mehr Kugeln?', 'Wer hat mehr Kugeln behalten?'],
     middle: ['Wer hat mehr Kugeln behalten?', 'Schau die Reihen an. Wer hat mehr Kugeln?'],
     big: ['Schau die beiden Reihen an. Wer hat mehr Kugeln behalten?', 'Wer hat mehr Kugeln, du oder ich?'],
     school: ['Vergleich die beiden Reihen. Wer hat mehr Kugeln behalten?', 'Wer hat mehr Kugeln behalten, du oder ich?'],
