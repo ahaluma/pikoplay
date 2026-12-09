@@ -2,19 +2,19 @@
 // Treppe; die Sätze sind direkt auf Deutsch geschrieben (docs/languages.md), das Ordnen nach Eulentour G2.
 export default {
   'M2:do': {
-    little: ['Erst klein, dann groß. Stell sie auf.', 'Stellst du die Stufen auf? Klein nach groß.'],
+    little: ['Erst klein, dann groß. Stell die Stufen auf.', 'Stellst du die Stufen auf? Klein nach groß.'],
     middle: ['Stellst du die Stufen auf, von klein nach groß?', 'Stell die Stufen der Größe nach auf.'],
     big: ['Stellst du die Stufen der Größe nach auf?', 'Stell die Stufen in eine Reihe, von der kleinsten bis zur größten.'],
     school: ['Stellst du die Stufen der Größe nach auf, von der kleinsten bis zur größten?', 'Bau die Treppe wieder auf: die Stufen der Größe nach, die kleinste vorne.'],
   },
   'M2:recognize': {
-    little: ['Welche Stufe kommt hierhin?', 'Welche kommt hierhin?'],
+    little: ['Welche Stufe kommt hierhin?', 'Welche Stufe passt an diese Stelle?'],
     middle: ['Welche Stufe kommt als nächste?', 'Schau dir die Stufen an. Welche kommt hierhin?'],
     big: ['Schau dir die Stufen genau an. Welche kommt als nächste?', 'Von klein nach groß: Welche Stufe kommt hierhin?'],
     school: ['Die Stufen gehen von klein nach groß. Welche kommt als nächste?', 'Schau dir die Treppe an. Welche Stufe gehört an diese Stelle?'],
   },
   'M1:check': {
-    little: ['Hat {who} recht?', '{who} sagt das. Stimmt das?'],
+    little: ['{who} sagt: Die Stufe ist höher. Stimmt das?', '{who} meint, diese Stufe ist höher. Stimmt das?'],
     middle: ['{who} sagt: Die ist höher. Stimmt das?', 'Hat {who} recht mit den Stufen?'],
     big: ['{who} ist sich sicher: Die ist höher. Stimmt das?', 'Schau dir beide Stufen an. Hat {who} recht?'],
     school: ['{who} sagt: Diese Stufe ist höher als die da. Stimmt das?', 'Schau dir beide Stufen genau an. Hat {who} recht?'],
@@ -32,8 +32,8 @@ export default {
     school: ['Die Stufe braucht {n} Klötze, hat aber nur {m}. Wie viele Klötze fehlen noch?', 'Die oberste Stufe soll {n} Klötze haben. Sie hat {m}. Wie viele fehlen?'],
   },
   'N6:recognize': {
-    little: ['Wie viele Stufen sind es?', 'Wie viele Stufen bis zur Plattform?'],
-    middle: ['Wie viele Stufen sind es bis zur Plattform?', 'Schau dir die Treppe an. Wie viele Stufen sind es?'],
+    little: ['Wie viele Stufen hat die Treppe?', 'Wie viele Stufen bis zur Plattform?'],
+    middle: ['Wie viele Stufen sind es bis zur Plattform?', 'Schau dir die Treppe an. Wie viele Stufen hat sie?'],
     big: ['Schau dir die Treppe an. Wie viele Stufen sind es bis zur Plattform?', 'Wie viele Stufen steigen wir bis zur Plattform hinauf?'],
     school: ['Schau dir die ganze Treppe an. Wie viele Stufen führen zur Plattform hinauf?', 'Wie viele Stufen müssen wir bis zur Plattform hinaufsteigen?'],
   },

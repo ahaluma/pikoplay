@@ -2,6 +2,24 @@
 // cake. Eulentour's questions (saetze.en.js: t.holstTeller, t.stuehle, t.wieVieleStuehle, t.tellerJetzt,
 // t.kommenNoch, t.gleich, t.wieVieleJeder) where they fit the rules.
 export default {
+  'N9-more:apply': {
+    little: ['One more is here. How many {things} now?', 'One more came. How many {things} now?'],
+    middle: ['One more has come. How many {things} do we need now?', 'Now one more is here. How many {things} do we need?'],
+    big: ['One more has come along. How many {things} do we need now?', 'There is one more of us now. How many {things} do we need?'],
+    school: ['One more person has come along. How many {things} do we need now?', 'Now we are one more than before. How many {things} do we need?'],
+  },
+  'S3:do': {
+    little: ['Put {things} right of the plates.', 'Lay {things} right of the plates.'],
+    middle: ['Can you put the {things} right of the plates?', 'Put the {things} down right of the plates, please.'],
+    big: ['Can you put the {things} down to the right of the plates?', 'The {things} belong right of the plate. Can you put them there?'],
+    school: ['The {things} belong to the right of the plate. Can you put them there?', 'Can you put the {things} right of the plates, as you see it?'],
+  },
+  'S3:check': {
+    little: ['{who} says: {things} right of plates. True?', 'Right of the plates, says {who}. True?'],
+    middle: ['{who} says all the {things} are right of the plates. Is that true?', '{who} thinks all the {things} are right of the plates. True?'],
+    big: ['{who} put the {things} down and says: all right of the plates. Is that true?', '{who} is sure all the {things} are right of the plates. Is that true?'],
+    school: ['{who} put the {things} down and says they are all right of the plates. Is that true?', '{who} is sure that all the {things} are to the right of the plates. Is that true?'],
+  },
   'N5:do': {
     little: ['A plate for each, please.', 'Get a plate for each one.'],
     middle: ['Can you get a plate for each of us?', 'Each one needs a plate. Can you get them?'],
@@ -21,7 +39,7 @@ export default {
     school: ['There are {n} plates on the table, but only {m} chairs at it. How many are missing?', 'For {n} plates there are {m} chairs at the table. How many chairs are missing?'],
   },
   'N16:apply': {
-    little: ['{m} and {k} more. How many plates?', 'We are {m}. {k} more came. How many?'],
+    little: ['{m} and {k} more. How many plates?', 'We are {m}. {k} more came. How many plates?'],
     middle: ['We are {m}, and {k} more came in. How many plates now?', '{m} of us, and {k} more came. How many plates do we need?'],
     big: ['We are {m}, and {k} more came in. How many plates do we need now?', 'There are {m} of us, and {k} more have come. How many plates now?'],
     school: ['There are {m} of us at home, and {k} more came in. How many plates now?', 'We were {m}, then {k} more came in. How many plates do we need now?'],
@@ -33,7 +51,7 @@ export default {
     school: ['{m} are already sitting at the table. How many are still coming to the table?', 'There are {n} places, and {m} are sitting already. How many are still coming?'],
   },
   'N12:do': {
-    little: ['Each gets the same number, please.', 'Give each the same number.'],
+    little: ['Same number of pieces for each.', 'Share the pieces. Each the same number.'],
     middle: ['Can you give each of us the same number?', 'Share the pieces: each one gets the same number.'],
     big: ['Can you share the pieces so each gets the same number?', 'Give each one the same number of pieces, please.'],
     school: ['Share the pieces fairly, so that each one gets the same number.', 'Can you share out the pieces so each of us has the same number?'],

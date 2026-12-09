@@ -2,6 +2,12 @@
 // Eulentour's questions (saetze.en.js: a.raeumst, a.welcheKiste, a.welcherKlotz, a.drehen, a.teddy, v.wo) where
 // they fit the rules.
 export default {
+  'S1:do': {
+    little: ['Put the ball {place}.', 'Can you put the ball {place}?'],
+    middle: ['Can you put the ball {place}, please?', 'Put the ball {place}, please.'],
+    big: ['The ball belongs {place}. Can you put it there?', 'Can you put the ball {place} for us?'],
+    school: ['The ball belongs {place}. Can you put it exactly there?', 'Can you put the ball exactly {place}?'],
+  },
   'P1:do': {
     little: ['Every toy has its box. Put them away?', 'Each toy in its box, please.'],
     middle: ['Every toy has its box. Can you put them away?', 'Can you put each toy in its box?'],
@@ -9,9 +15,9 @@ export default {
     school: ['Every toy has its own box. Can you put all the toys away?', 'Can you put each toy into the box with its kind?'],
   },
   'P1:recognize': {
-    little: ['Which box does this go in?', 'Where does this toy go?'],
-    middle: ['Which box does this toy go in?', 'Look at the boxes. Where does this go?'],
-    big: ['Look at the pictures on the boxes. Where does this go?', 'Which box does this toy belong in?'],
+    little: ['Which box is for this toy?', 'Where does this toy go?'],
+    middle: ['Which box is for this toy?', 'Look at the boxes. Where does this toy go?'],
+    big: ['Look at the pictures on the boxes. Where does this toy go?', 'Which box does this toy belong in?'],
     school: ['Look at the pictures on the boxes. Which box does this belong in?', 'Which of the boxes does this toy belong in?'],
   },
   'S4:recognize': {
@@ -39,7 +45,7 @@ export default {
     school: ['Look closely. Where is {figure} hiding?', 'Where could {figure} have hidden? Show me.'],
   },
   'S2:check': {
-    little: ['{who} thinks so. Is that right?', 'Is {who} right?'],
+    little: ['{who} thinks {figure} is there. Is that right?', 'Is {figure} where {who} says?'],
     middle: ['{who} thinks {figure} is there. Is that right?', 'Is {who} right about where {figure} is?'],
     big: ['{who} is sure where {figure} is hiding. Is that right?', 'Is {who} right about the hiding place?'],
     school: ['{who} is sure about the hiding place. Is that right?', 'Is {who} right about where {figure} is hiding?'],

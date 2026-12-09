@@ -2,6 +2,12 @@
 // Eulentours Fragen (saetze.js: a.raeumst, a.welcheKiste, a.welcherKlotz, a.drehen, a.teddy, v.wo), wo sie zu den
 // Regeln passen.
 export default {
+  'S1:do': {
+    little: ['Leg den Ball {place}.', 'Legst du den Ball {place}?'],
+    middle: ['Legst du den Ball bitte {place}?', 'Leg den Ball bitte {place}.'],
+    big: ['Der Ball gehört {place}. Legst du ihn dorthin?', 'Legst du den Ball für uns {place}?'],
+    school: ['Der Ball gehört {place}. Legst du ihn genau dorthin?', 'Legst du den Ball genau {place}?'],
+  },
   'P1:do': {
     little: ['Jedes Ding hat seine Kiste. Räumst du ein?', 'Jedes Spielzeug in seine Kiste, bitte.'],
     middle: ['Jedes Ding hat seine Kiste. Räumst du die Spielsachen ein?', 'Räumst du jedes Spielzeug in seine Kiste?'],
@@ -9,9 +15,9 @@ export default {
     school: ['Jedes Spielzeug hat seine eigene Kiste. Räumst du alle Spielsachen ein?', 'Räumst du jedes Spielzeug in die Kiste mit seiner Sorte?'],
   },
   'P1:recognize': {
-    little: ['In welche Kiste gehört das?', 'Wohin kommt das Spielzeug?'],
-    middle: ['In welche Kiste gehört das Spielzeug?', 'Schau dir die Kisten an. Wohin gehört das?'],
-    big: ['Schau dir die Bilder auf den Kisten an. Wohin gehört das?', 'In welche Kiste gehört dieses Spielzeug?'],
+    little: ['In welche Kiste gehört das Spielzeug?', 'Wohin kommt das Spielzeug?'],
+    middle: ['In welche Kiste gehört das Spielzeug?', 'Schau dir die Kisten an. Wohin gehört das Spielzeug?'],
+    big: ['Schau dir die Bilder auf den Kisten an. Wohin gehört das Spielzeug?', 'In welche Kiste gehört dieses Spielzeug?'],
     school: ['Schau dir die Bilder auf den Kisten an. In welche Kiste gehört das?', 'In welche von den Kisten gehört dieses Spielzeug?'],
   },
   'S4:recognize': {
@@ -39,7 +45,7 @@ export default {
     school: ['Schau genau hin. Wo versteckt sich {figure}?', 'Wo könnte sich {figure} versteckt haben? Zeig es mir.'],
   },
   'S2:check': {
-    little: ['{who} glaubt das. Stimmt das?', 'Hat {who} recht?'],
+    little: ['{who} glaubt, {figure} ist dort. Stimmt das?', 'Ist {figure} dort, wo {who} sagt?'],
     middle: ['{who} glaubt, {figure} ist dort. Stimmt das?', 'Hat {who} recht, wo {figure} ist?'],
     big: ['{who} ist sicher, wo sich {figure} versteckt. Stimmt das?', 'Hat {who} mit dem Versteck recht?'],
     school: ['{who} ist sich beim Versteck sicher. Stimmt das?', 'Hat {who} recht, wo sich {figure} versteckt hat?'],
