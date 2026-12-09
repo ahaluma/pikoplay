@@ -232,7 +232,7 @@ export class ScriptStage {
     try {
       switch (spec.kind) {
         case 'number': return await this.until(() => s.cards(spec.options, { ms }));
-        case 'words': return await this.until(() => s.input.words(spec.options, { ms }));
+        case 'picture': return await this.until(() => s.input.pictures(spec.options, { ms }));
         case 'yesno': return await this.until(() => s.thumbs({ ms }));
         case 'side': {
           const areas = Object.entries(spec.areas).map(([side, a]) => ({ at: this.region(a), value: side }));

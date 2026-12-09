@@ -11,7 +11,7 @@ How PikoPlay shows a station: one scene that fills the screen, with the characte
 | `src/stage/voices.js` | a voice per character, the one device voice, speech pace by age group | `js/stimmen.js` |
 | `src/stage/speech.js` | the speaker: speaks a sentence in a character's voice | `js/quer/sprechen.js` |
 | `src/stage/things.js` | ducks, bread, the bread board, the bag; dot pictures, cards, round buttons | `js/quer/dinge.js`, `teichdinge.js` |
-| `src/stage/input.js` | cards, words, thumbs, next, tap, drag, and the tap help | `js/quer/eingabe.js` |
+| `src/stage/input.js` | cards, picture cards, thumbs, next, tap, drag, and the tap help | `js/quer/eingabe.js` |
 | `src/stage/stage.js` | the stage: layers, seats, places, movement, gaze, speech, bubbles | `js/quer/buehne.js`, `blasen.js`, `tiere.js` |
 | `src/stage/script-stage.js` | the narrow API station scripts use, mapped onto the stage | new |
 | `src/stage/tools.js` | SVG, the beat, movement, address switches, seeded chance | `js/quer/werkzeug.js` |
@@ -49,7 +49,7 @@ Handling is shown, never said. What the child may tap or move glows: a thing pul
 | Input | Returns |
 | --- | --- |
 | `cards(numbers)` | the number |
-| `words(options)` | the chosen option |
+| `pictures(options)` | the chosen option; each option `{ value, picture, label }`, the picture an `<svg>`. No card ever shows a word: the children cannot read yet (the label is for screen readers only) |
 | `thumbs()` | `true` (fits) or `false` (does not fit) |
 | `next()` | `true` |
 | `tap(targets)` | the target's value |

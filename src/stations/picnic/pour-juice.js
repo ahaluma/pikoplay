@@ -224,11 +224,17 @@ events['pour-juice.pour-over'] = {
     return { who, wide };
   },
   questions: {
-    'M4:predict': (ctx) => ({
-      who: ctx.facts.who,
-      answer: { kind: 'words', options: ['lower', 'same', 'higher'].map((value) => ({ value, label: L().level[value] })) },
-      correct: 'lower', say: (v) => L().levelSay[v],
-    }),
+    // Three picture cards: the wide cup with the juice lower than now, as high, or higher (a dashed line shows
+    // how high it stands in the tall cup now). No words on the cards: the children cannot read yet.
+    'M4:predict': (ctx) => {
+      const s = sipsOf(ctx, cupOf(ctx, ctx.facts.who));
+      const wide = { lower: s, same: 2 * s, higher: 3 * s };
+      return {
+        who: ctx.facts.who,
+        answer: { kind: 'picture', options: ['lower', 'same', 'higher'].map((value) => ({ value, label: L().level[value], picture: PICTURES.juiceCard(wide[value], s) })) },
+        correct: 'lower', say: (v) => L().levelSay[v],
+      };
+    },
   },
   async reveal(ctx, result) {
     const f = ctx.facts;

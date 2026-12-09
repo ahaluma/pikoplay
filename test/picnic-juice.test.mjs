@@ -103,7 +103,7 @@ test('a wrong answer plays out: "Let\'s check." and somebody else shows it by po
     // Always the wrong one: yes to the claim, "as high" when pouring over, the cup for later, the cup with less.
     const answer = (spec, first) => {
       if (spec.kind === 'yesno') return true;
-      if (spec.kind === 'words') return 'same';
+      if (spec.kind === 'picture') return 'same';
       if (spec.kind === 'pick') return spec.ids.at(-1) === 'bottle' ? spec.ids[0] : spec.ids.at(-1);
       return first(spec);
     };

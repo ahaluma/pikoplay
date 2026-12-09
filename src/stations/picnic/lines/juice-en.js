@@ -63,6 +63,7 @@ export default {
   // ---------- Pouring over, tall and wide
   wantWide: ['I would like the wide cup.', 'May I have the wide cup?'],
   wideAgain: ['And now I will pour it into the wide cup again. Watch.', 'Now back into the wide cup. Watch the juice.'],
+  // Only for screen readers: the cards show the cups, never a word.
   level: { lower: 'lower', same: 'as high', higher: 'higher' },
   levelSay: { lower: 'Lower than now.', same: 'As high as now.', higher: 'Higher than now.' },
   lowerSame: 'It is lower now. But it is the same juice.',

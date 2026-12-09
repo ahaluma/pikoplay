@@ -164,7 +164,7 @@ async function order(ctx) {
     v.flavour[r] = Math.floor(ctx.random() * 3);
     await ctx.say(r, L().iTake(v.flavour[r]));
   }
-  const got = await ctx.stage.answer({ kind: 'words', options: [0, 1, 2].map((f) => ({ value: f, label: L().flavourLabel(f) })), wait: 20000 });
+  const got = await ctx.stage.answer({ kind: 'picture', options: [0, 1, 2].map((f) => ({ value: f, label: L().flavourLabel(f), picture: P.flavourCard(f) })), wait: 20000 });
   v.flavour.player = typeof got === 'number' ? got : Math.floor(ctx.random() * 3);
   if (typeof got === 'number') await ctx.say('player', L().iTake(got));
   await sell(ctx, L().gladly(v.flavour.player));

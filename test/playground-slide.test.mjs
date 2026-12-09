@@ -83,7 +83,7 @@ test('200 visits end, ask every question somewhere, and everybody slides in the 
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 200; seed++) {
     const wrong = seed % 3 === 0;
-    const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'words' ? spec.options.at(-1).value : spec.kind === 'number' ? spec.options.at(-1) : first(spec)) : undefined;
+    const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'picture' ? spec.options.at(-1).value : spec.kind === 'number' ? spec.options.at(-1) : first(spec)) : undefined;
     const r = await run(seed, { answer });
     assert.ok(r.asked.length <= r.plan.most);
     for (const q of r.asked) asked.add(model.question[q].type);
@@ -165,4 +165,16 @@ test('in German everything said is German, with no placeholder left', async () =
       assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|Let us|line|place|first|waiting)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
+});
+
+test('ordinal questions are answered by tapping somebody, and sometimes the one asked about is the child itself', async () => {
+  let me = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    // The child taps its own character whenever it can.
+    const answer = (spec, first) => (spec.kind === 'pick' && spec.ids.includes('fox') ? 'fox' : first(spec));
+    const r = await run(seed, { answer, waiting: 4 });
+    assert.ok(!r.stage.log.some((l) => l.answer === 'words'), `seed ${seed}`);
+    if (r.stage.log.some((l) => l.character === 'fox' && l.text === 'Me.')) me += 1;
+  }
+  assert.ok(me > 0);
 });

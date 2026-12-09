@@ -119,8 +119,6 @@ export default {
   getMore: (k) => `I get ${word(k, 'en')} more from the bag.`,
   // Diving
   underWater: (n) => `${W(n)} ${n === 1 ? 'is' : 'are'} under the water.`,
-  onTop: 'On top',
-  under: 'Under the water',
   moreOnTop: 'More are on top.',
   moreUnder: 'More are under the water.',
   onTopAndUnder: (m, k) => `${W(m)} stayed on top, ${word(k, 'en')} ${k === 1 ? 'was' : 'were'} under the water.`,

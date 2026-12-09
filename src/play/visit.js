@@ -33,7 +33,7 @@
 //
 // A question spec:
 //   vars     values for the placeholders: { n, m, k, place, hideout, things, figure }
-//   answer   what the child does: { kind: 'number' | 'words' | 'yesno' | 'side' | 'pick' | 'countAlong' | 'tapEach' | 'putOut' | 'split', ... }
+//   answer   what the child does: { kind: 'number' | 'picture' | 'yesno' | 'side' | 'pick' | 'countAlong' | 'tapEach' | 'putOut' | 'split', ... }
 //   correct  the right value, or check(value) => bool
 //   claim    check questions: the claimed value, shown by the claimant
 //   say      (value) => text: how somebody in the group says the answer
@@ -238,7 +238,7 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
 const OWN = /\b(I|I'm|I'll|me|my|mine|myself|ich|mich|mir|mein\w*|\{hello\}|\{bye\})\b/i;
 
 // Answers that are said aloud. Doing something (tapping each, putting out, splitting) speaks for itself.
-const SPOKEN = ['number', 'words', 'yesno', 'side', 'pick'];
+const SPOKEN = ['number', 'picture', 'yesno', 'side', 'pick'];
 
 // After the child's answer (docs/concept.md, "Every answer counts"): the player's character says it, pointing
 // where it points. Right: a friend agrees, and the scene goes on with it. Wrong: somebody says "Let's check."

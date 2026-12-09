@@ -67,10 +67,10 @@ export default {
     ? `${cap(COLOUR[cs[0]])} and ${COLOUR[cs[1]]}. Then again ${COLOUR[cs[0]]} and ${COLOUR[cs[1]]}.`
     : `${cap(list(cs.map((c) => COLOUR[c])))}. Then from the start again.`),
 
-  // ---------- The wobbling slat (Eulentour gel.wackelt, gel.te, gel.locker)
-  wobbles: 'One of them wobbles.',
-  ordinalSay: (i) => `The ${ORDINAL[i]}.`,
-  ordinalLabel: (i) => ORDINAL[i],
+  // ---------- The wobbling slat (Eulentour gel.wackelt, gel.ichTe, gel.te, gel.locker)
+  feelsLoose: (i) => `Something wobbles when I lean on it. It is the ${ORDINAL[i]} slat from the left.`,
+  thisOne: 'This one.',
+  thisHolds: 'This one holds.',
   countOrdinal: (i) => `${cap(ORDINAL[i])}.`,
   wasLoose: (i) => `The ${ORDINAL[i]} one was loose. Now it holds.`,
 

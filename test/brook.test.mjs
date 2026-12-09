@@ -87,7 +87,7 @@ test('200 visits end, ask every question somewhere, and leave the railing whole'
   const asked = new Set(), events = new Set(), modes = new Set();
   for (let seed = 1; seed <= 200; seed++) {
     const wrong = seed % 3 === 0;
-    const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'words' ? spec.options.at(-1).value : first(spec)) : undefined;
+    const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'picture' ? spec.options.at(-1).value : first(spec)) : undefined;
     const r = await run(seed, { answer });
     assert.ok(r.asked.length <= r.plan.most);
     for (const q of r.asked) asked.add(model.question[q].type);
@@ -140,4 +140,19 @@ test('in German everything said is German, with no placeholder left', async () =
       assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|Let us|slats?|red|blue|yellow|green|purple)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
+});
+
+test('which slat wobbles: the child taps a slat; a wrong one is tried and holds, then somebody counts from the first', async () => {
+  const q = activity.events.find((e) => e.id === 'mend-railing.wobble').questions[0];
+  let held = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // The fake child taps the first slat, which never wobbles (the loose one is the second to the fifth).
+    const r = await run(seed, { first: q });
+    const texts = r.stage.log.filter((l) => l.text).map((l) => l.text);
+    const i = texts.indexOf('This one holds.');
+    if (i < 0) continue;
+    held += 1;
+    assert.equal(texts[i + 1], 'First.', `seed ${seed}: ${texts.slice(i, i + 3)}`);
+  }
+  assert.ok(held > 0);
 });

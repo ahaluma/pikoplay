@@ -142,11 +142,8 @@ async function putBlock(ctx, id, i, ms = 600) {
   q.stacks[i].push(id);
 }
 
-// How the friends say a place: "the third place".
-const ordinalCards = (k, shift, most = MOST_PLACE) => {
-  const from = Math.max(0, Math.min(k - shift, most - 2));
-  return [from, from + 1, from + 2].map((i) => ({ value: i, label: L().ordinalLabel(i) }));
-};
+// How the player's character says whom it tapped: "Me." for itself, otherwise the name ("The fox.").
+const sayWho = (ctx, c) => (c === me(ctx) ? L().meSay : L().nameSay(nameOf(c)));
 
 // ---------- The events
 
@@ -177,25 +174,32 @@ events['queue-slide.front'] = {
   },
 };
 
-// Which step does a child of the playground stand on, counted from the bottom? Afterwards somebody counts the
-// steps from the bottom: "First. Second. Third." (new in PikoPlay: the steps of blocks)
+// Who stands on the third step, counted from the bottom? The child taps somebody on the steps. Afterwards,
+// if it did not fit, the one tapped is where they are, and somebody counts the steps from the bottom: "First.
+// Second. Third." (new in PikoPlay: the steps of blocks; asked by name so the child answers by tapping)
 events['queue-slide.which-step'] = {
   async show(ctx) {
     await tell(ctx, 'stepsLook');
-    const who = ctx.pick(kidsOnSteps(ctx));
-    return { who, k: stepOf(ctx, who), shift: Math.floor(ctx.random() * 3) };
+    const who = ctx.pick(kidsOnSteps(ctx)), k = stepOf(ctx, who);
+    return { who, k, vars: { place: L().stepWord(k) } };
   },
   questions: {
     'N11:recognize': (ctx) => ({
-      vars: { place: nameOf(ctx.facts.who) },
-      answer: { kind: 'words', options: ordinalCards(ctx.facts.k - 1, ctx.facts.shift, ctx.q.n) },
-      correct: ctx.facts.k - 1, say: (v) => L().stepSay(v + 1), pointAt: () => ctx.facts.who,
+      answer: { kind: 'pick', ids: onSteps(ctx) },
+      correct: ctx.facts.who, say: (v) => sayWho(ctx, v), pointAt: (v) => v,
     }),
   },
   async reveal(ctx, result) {
     const { who, k } = ctx.facts;
     if (ctx.agreed) return;
-    if (result && ctx.checking) await countSteps(ctx, ctx.shower(), k);
+    const tapped = result?.value;
+    if (tapped && tapped !== who && ctx.checking) {
+      const shower = ctx.shower();
+      ctx.stage.point?.(tapped);
+      await ctx.say(shower, L().onStep(nameOf(tapped), stepOf(ctx, tapped)));
+      await countSteps(ctx, shower, k);
+    }
+    ctx.stage.point?.(who);
     await ctx.anyone(L().onStep(nameOf(who), k));
   },
 };
@@ -558,8 +562,9 @@ events['queue-slide.higher'] = {
   },
 };
 
-// The line moves up: the front ones slide, one after another. Which place are you in now? (Eulentour
-// r.wievielte, r.duJetzt)
+// The line moves up: the front ones slide, one after another. Who is in the second place now? Often it is the
+// child's own character, then the child taps itself (Eulentour r.wievielte, r.duJetzt; asked by name so the
+// child answers by tapping, not reading).
 events['queue-slide.move-up'] = {
   async show(ctx) {
     const { q } = ctx, i = q.line.indexOf(me(ctx));
@@ -568,20 +573,25 @@ events['queue-slide.move-up'] = {
     await tell(ctx, 'movesUp');
     for (let k = 0; k < s && q.line[0] !== me(ctx); k++) await slideDown(ctx, q.line[0]);
     await lineUp(ctx);
-    return { k: q.line.indexOf(me(ctx)), shift: Math.floor(ctx.random() * 3) };
+    const k = q.line.indexOf(me(ctx));
+    // The place asked about: the child's own in half of the visits, otherwise the one just in front or behind.
+    const near = [k - 1, k + 1].filter((t) => t >= 0 && t < q.line.length && t <= MOST_PLACE);
+    const t = !near.length || ctx.random() < 0.5 ? k : near[Math.floor(ctx.random() * near.length)];
+    return { k, t, vars: { place: L().placeWord(t) } };
   },
   questions: {
     'N11:recognize': (ctx) => ({
       childOnly: true,
-      answer: { kind: 'words', options: ordinalCards(ctx.facts.k, ctx.facts.shift) },
-      correct: ctx.facts.k, say: (v) => L().placeSay(v),
+      answer: { kind: 'pick', ids: [...ctx.q.line] },
+      correct: ctx.q.line[ctx.facts.t], say: (v) => sayWho(ctx, v), pointAt: (v) => v,
     }),
   },
   async reveal(ctx, result) {
     if (!result || ctx.agreed || !ctx.checking) return;
-    const who = ctx.shower();
-    await countPlaces(ctx, who, ctx.facts.k);
-    await ctx.say(who, L().youAreIn(ctx.facts.k));
+    const { t } = ctx.facts, who = ctx.shower();
+    await countPlaces(ctx, who, t);
+    const there = ctx.q.line[t];
+    await ctx.say(who, there === me(ctx) ? L().youAreIn(t) : L().isInPlace(nameOf(there), t));
   },
 };
 

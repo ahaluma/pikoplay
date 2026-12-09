@@ -39,20 +39,20 @@ export default {
 // in other words (src/play/visit.js, eventPhrasings).
 export const MOVE_UP = {
   'N11:recognize': {
-    little: ['Count from the top. Which place are you in?', 'Start at the top. Where are you in line?'],
-    middle: ['The line moved up. Counting from the top, which place are you in?', 'Count from the top. Which place are you in now?'],
-    big: ['Some have slid down already. Counting from the top, which place are you in?', 'Count from the top. Which place are you in now?'],
-    school: ['The line has moved up. Counting from the top, which place are you in?', 'Some children have slid down. Which place are you in, counting from the top?'],
+    little: ['Count from the top. Who is {place} now?', 'Start at the top. Who is {place} in line?'],
+    middle: ['The line moved up. Counting from the top, who is {place} now?', 'Count from the top. Who is in the {place} place now?'],
+    big: ['Some have slid down already. Counting from the top, who is {place}?', 'Count from the top down. Who is {place} in the line now?'],
+    school: ['The line has moved up. Counting from the top, who is in the {place} place?', 'Some children have slid down. Who is {place} now, counting from the top?'],
   },
 };
 
 // Which step is somebody standing on, counted from the bottom ({place}: who)?
 export const WHICH_STEP = {
   'N11:recognize': {
-    little: ['Count from the bottom. Which step is {place} on?', 'Start at the bottom. On which step is {place}?'],
-    middle: ['Counting from the bottom, which step is {place} on?', 'Count the steps from the bottom. Which step is {place} on?'],
-    big: ['{place} is waiting on the steps. Which step is it, from the bottom?', 'Count from the bottom. Which step is {place} standing on?'],
-    school: ['Counting from the bottom, which step is {place} standing on?', '{place} is waiting on the steps. Which step is that, from the bottom?'],
+    little: ['Count from the bottom. Who is on the {place} step?', 'Start at the bottom. Who stands on the {place} step?'],
+    middle: ['Counting from the bottom, who is on the {place} step?', 'Count the steps from the bottom. Who is on the {place} one?'],
+    big: ['Children are waiting on the steps. Who is on the {place} step from the bottom?', 'Count from the bottom. Who is standing on the {place} step?'],
+    school: ['Counting from the bottom, who is standing on the {place} step?', 'Children are waiting on the steps. Who is on the {place} step, from the bottom?'],
   },
 };
 

@@ -1,7 +1,7 @@
 // The playground as the script sees it: places in script units, which here are the stage's own units (the
 // backdrop src/stage/backdrops/playground.js).
 import { layout, place, LINE, KIDS, QUEUE, RINGS, STEP_COUNTS } from '../../stage/backdrops/playground.js';
-import { thingPicture, THING_SIZE, slideBlockSize } from '../../stage/things.js';
+import { thingPicture, cardPicture, THING_SIZE, slideBlockSize } from '../../stage/things.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -67,6 +67,8 @@ export const VAN_PICTURES = {
   ring: (c) => thingPicture('ring', c), gap: () => thingPicture('ring-gap'), hook: () => thingPicture('hook'),
   cone: (flavour, scoops) => thingPicture('cone', flavour * 10 + scoops), scoop: (flavour) => thingPicture('scoop', flavour),
   napkin: () => thingPicture('crumpled'),
+  // A card: a cone with one scoop of the flavour, so the child chooses by colour, not by reading.
+  flavourCard: (flavour) => cardPicture('cone', flavour * 10 + 1),
 };
 export const VAN_SIZE = { ring: THING_SIZE.ring, gap: THING_SIZE['ring-gap'], hook: THING_SIZE.hook, cone: THING_SIZE.cone, scoop: THING_SIZE.scoop, napkin: THING_SIZE.crumpled };
 

@@ -98,10 +98,10 @@ export default {
     school: ['{who} behauptet, das Geländer besteht immer wieder aus diesem Stück. Stimmt das?', '{who} sagt, diese Latten kommen immer wieder. Stimmt das?'],
   },
   'N11:recognize': {
-    little: ['Die erste Latte ist links. Welche wackelt?', 'Fang links bei der ersten an. Welche Latte wackelt?'],
-    middle: ['Eine Latte wackelt. Von links ab der ersten gezählt: Die wievielte ist das?', 'Zähl von links, ab der ersten Latte. Die wievielte wackelt?'],
-    big: ['Eine der Latten wackelt. Von links ab der ersten gezählt: Die wievielte ist es?', 'Fang links bei der ersten Latte an. Die wievielte wackelt?'],
-    school: ['Im Geländer wackelt eine Latte. Von links ab der ersten gezählt: Die wievielte ist es?', 'Zähl die Latten von links, ab der ersten. Die wievielte wackelt?'],
+    little: ['Fang links bei der ersten an. Welche ist die {place}?', 'Links ist die erste Latte. Wo ist die {place}?'],
+    middle: ['Von links ab der ersten gezählt: Wo ist die {place}?', 'Zähl von links, ab der ersten Latte. Wo ist die {place}?'],
+    big: ['Die erste Latte ist ganz links. Welche ist dann die {place}?', 'Fang links bei der ersten Latte an. Welche ist die {place}?'],
+    school: ['Von links ab der ersten gezählt: Welche Latte im Geländer ist die {place}?', 'Zähl die Latten von links, ab der ersten. Welche ist die {place}?'],
   },
   'M1:predict': {
     little: ['Welches Brett ist lang genug?', 'Welches Brett reicht über das Loch?'],

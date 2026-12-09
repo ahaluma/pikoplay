@@ -107,8 +107,6 @@ export default {
   getMore: () => 'Ich hole noch Brot aus der Tüte.',
   // Eulentour tauchen.kruemel, tauchen.sind, tauchen.ich1, tauchen.wieder
   underWater: (n) => (n === 1 ? 'Eine ist unter Wasser.' : `${W(n)} sind unter Wasser.`),
-  onTop: 'Oben',
-  under: 'Unter Wasser',
   moreOnTop: 'Oben sind mehr.',
   moreUnder: 'Unter Wasser sind mehr.',
   onTopAndUnder: (m, k) => `${m === 1 ? 'Eine ist' : `${W(m)} sind`} oben geblieben, ${k === 1 ? 'eine war' : `${word(k, 'de')} waren`} unter Wasser.`,
