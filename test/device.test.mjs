@@ -95,6 +95,27 @@ test('iPhone and iPad are sent to Safari, everybody else to Chrome', () => {
 test('the game wakes speech before it waits for anything, so Safari lets it speak', async () => {
   const { readFileSync } = await import('node:fs');
   const game = readFileSync(new URL('../src/frame/game.js', import.meta.url), 'utf8');
-  assert.equal((game.match(/\.wake\(\);\s*\n\s*await enterFullscreen\(\);/g) ?? []).length, 2, 'both starts wake speech first');
+  assert.equal((game.match(/\.wake\(\);\s*\n\s*await enterFullscreen\(\);/g) ?? []).length, 1, 'the one start wakes speech first');
+  assert.equal((game.match(/startOnce\(\(\) => (visit|runVisit)\(id\)\)/g) ?? []).length, 2, 'a child and a parents\' run both start through it');
   assert.doesNotMatch(game, /await enterFullscreen\(\);[^}]*\.wake\(\)/, 'never after the await');
+});
+
+test('a second tap while the page turns does not start a second visit', async () => {
+  const { readFileSync } = await import('node:fs');
+  const game = readFileSync(new URL('../src/frame/game.js', import.meta.url), 'utf8');
+  assert.match(game, /async function startOnce\(play\) \{\s*if \(started\) return;\s*started = true;/);
+});
+
+test('the game does not wait for an orientation lock that never answers', async () => {
+  const { enterFullscreen } = await import('../src/frame/screen.js');
+  const saved = { document: globalThis.document, screen: globalThis.screen };
+  globalThis.document = { fullscreenElement: {} };
+  globalThis.screen = { orientation: { lock: () => new Promise(() => {}) } };
+  try {
+    const t0 = Date.now();
+    await enterFullscreen({});
+    assert.ok(Date.now() - t0 < 2500, 'went on after the wait');
+  } finally {
+    Object.assign(globalThis, saved);
+  }
 });

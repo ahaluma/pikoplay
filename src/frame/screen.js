@@ -20,11 +20,16 @@ export async function enterFullscreen(el = document.documentElement) {
     // refused (iPhone, or not after a tap): the game still fills the window
   }
   try {
-    await screen.orientation?.lock?.('landscape');
+    // Some Android versions answer the lock only after the turn, or not at all: the game does not wait longer
+    // than LOCK_WAIT for it.
+    const lock = screen.orientation?.lock?.('landscape');
+    lock?.catch?.(() => {});
+    await Promise.race([lock, new Promise((ok) => setTimeout(ok, LOCK_WAIT))]);
   } catch {
     // no lock on this device: the page turns itself when held upright
   }
 }
+const LOCK_WAIT = 1500;
 
 // The website pages (landing page, parents' area, install page) follow the device: upright when it is held
 // upright. Unlocking alone is not enough on Android: an installed app falls back to the orientation it was

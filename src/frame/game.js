@@ -78,14 +78,22 @@ function homeScreenTip() {
 
 // ---------- Playing
 
-async function start(id) {
+// A tap starts the game once. On Android the lock to landscape turns the page while the first tap is still
+// being handled; a child who taps again would start a second visit beside the first, and two stations would
+// talk at once over one picture. Going home loads the page fresh, so nothing needs to be reset.
+let started = false;
+async function startOnce(play) {
+  if (started) return;
+  started = true;
   // Speech, full screen and the screen lock only work inside a tap, so they come first. Speech before
   // anything is awaited: Safari lets a page speak only right inside the tap.
   new Speaker({ mute, tempo: speed }).wake();
   await enterFullscreen();
   awake.on();
-  visit(id);
+  play();
 }
+
+const start = (id) => startOnce(() => visit(id));
 
 // The game screen: the house to go home, and an empty stage for the station.
 function gameScreen() {
@@ -310,12 +318,8 @@ function runScreen(id) {
        <a class="corner home-button" href="parents.html" aria-label="${t('game.forParents')}">${HOUSE}</a>`
     : `<div class="empty">${face('piko', { label: 'Piko' })}<p>${t('run.done')}</p><a class="big" href="${reportLink(run)}">${t('run.toReport')}</a></div>`;
   keepAddressLanguage(app);
-  app.querySelector('.again .round')?.addEventListener('click', async () => {
-    new Speaker({ mute, tempo: speed }).wake();
-    await enterFullscreen();
-    awake.on();
-    runVisit(id);
-  });
+  started = false; // between two visits of a run the button may start the next one
+  app.querySelector('.again .round')?.addEventListener('click', () => startOnce(() => runVisit(id)));
 }
 
 async function runVisit(id) {
