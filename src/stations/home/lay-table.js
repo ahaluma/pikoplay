@@ -566,10 +566,11 @@ events['lay-table.doorbell'] = {
     return { k, shift: Math.floor(ctx.random() * 3), vars: { n: v.plates, m: v.people, k, things: L().things.plates } };
   },
   questions: {
-    'N9-more:apply': (ctx) => ({
+    // One came along: one more; two or more: adding (decided 9 December 2026, first one, later more).
+    'N9-more:apply': (ctx) => (ctx.facts.k === 1 ? {
       answer: { kind: 'number', options: numberCards(ctx.v.total, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
       correct: ctx.v.total, say: (n) => L().needPlatesNow(n),
-    }),
+    } : null),
     'N16:apply': (ctx) => (ctx.facts.k >= 2 ? {
       answer: { kind: 'number', options: numberCards(ctx.v.total, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
       correct: ctx.v.total, say: (n) => L().needPlatesNow(n),

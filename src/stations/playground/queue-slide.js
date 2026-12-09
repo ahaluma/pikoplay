@@ -15,7 +15,7 @@ import { PICKABLE } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { characterName, HAND_WAIT_MS } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { linesFor, text as storyText, talk as storyTalk, numberCards, oneOrMore } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './phrasings.js';
 import {
@@ -245,20 +245,10 @@ events['queue-slide.next-step'] = {
   },
 };
 
-// How many come or go: first one (one more, one fewer), later more than one (decided 9 December 2026). One
-// when the child's plan wants the one-more question of this event and not yet the other; two when it wants the
-// other; otherwise either. Never more than `most`.
-function howManyMove(ctx, one, many, most) {
-  const own = ctx.model.activity['queue-slide'].events.find((e) => e.id === ctx.event)?.questions ?? [];
-  const wants = (family) => own.some((q) => q.startsWith(`${family}-`) && ctx.plan.questions?.includes(q) && !ctx.asked?.includes(q));
-  const k = wants(one) && !wants(many) ? 1 : wants(many) && !wants(one) ? 2 : 1 + Math.floor(ctx.random() * 2);
-  return Math.max(1, Math.min(k, most));
-}
-
 // More children come and join the back of the line. How many are waiting now? (Eulentour r.kommen*, r.wieJetzt)
 events['queue-slide.come'] = {
   async show(ctx) {
-    const m = kidsWaiting(ctx).length, k = howManyMove(ctx, 'N9-more', 'N16', Math.min(2, 5 - m));
+    const m = kidsWaiting(ctx).length, k = oneOrMore(ctx, 'queue-slide.come', ['N9-more'], ['N16'], 2, Math.min(2, 5 - m));
     await tell(ctx, 'moreCome');
     for (let i = 0; i < k; i++) {
       const c = await newKid(ctx, OFF.left);
@@ -291,7 +281,7 @@ events['queue-slide.come'] = {
 events['queue-slide.go'] = {
   async show(ctx) {
     const kids = kidsWaiting(ctx), n = kids.length;
-    const k = howManyMove(ctx, 'N9-fewer', 'N17', Math.min(2, n - 1));
+    const k = oneOrMore(ctx, 'queue-slide.go', ['N9-fewer'], ['N17'], 2, Math.min(2, n - 1));
     // Those at the back go: the front ones are nearly there.
     const going = kids.slice(-k);
     await tell(ctx, 'calledHome');

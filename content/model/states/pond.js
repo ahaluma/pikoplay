@@ -18,8 +18,9 @@ export default [
     },
     then: {
       'feed-ducks.bread': (w) => withChange(w, { fed: true }),
-      // Ducks land; once they are fed, some may fly away instead. At least two stay.
-      'feed-ducks.land': (w) => (w.fed ? [-1, 1, 2] : [1, 2]).map((k) => withChange(w, { ducks: w.ducks + k })),
+      // Ducks land; once they are fed, some may fly away instead. At least two stay. One or two: one for one
+      // more or one fewer, two for adding and taking away (the script prefers which, src/stations/pond/feed-ducks.js).
+      'feed-ducks.land': (w) => (w.fed ? [-2, -1, 1, 2] : [1, 2]).filter((k) => w.ducks + k >= 2).map((k) => withChange(w, { ducks: w.ducks + k })),
     },
   }),
   // Over the ditch: the footprints of the first one over the board are counted, so the number is the knob.

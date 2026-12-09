@@ -97,4 +97,17 @@ export default {
     big: ['Es waren {n}, und {k} sind weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} ist sicher, dass {m} Enten übrig sind. Stimmt das?'],
     school: ['Von {n} Enten sind {k} weggeflogen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} zählt, was übrig ist, und sagt: {m}. Stimmt das?'],
   },
+  // Eine Ente landet oder fliegt weg (eins mehr, eins weniger); zwei und mehr sind N16 und N17 oben.
+  'N9-more:recognize': {
+    little: ['Platsch, eine mehr! Wie viele Enten jetzt?', '{n} Enten, eine mehr landet. Wie viele jetzt?'],
+    middle: ['{n} Enten waren da, eine mehr kam dazu. Wie viele sind es jetzt?', 'Da landet noch eine mehr. Wie viele Enten sind es jetzt?'],
+    big: ['{n} Enten waren schon da, und eine mehr kam dazu. Wie viele sind es jetzt?', 'Die hat das Brot gerochen: eine Ente mehr. Wie viele Enten sind es jetzt?'],
+    school: ['Erst waren {n} Enten auf dem Teich, dann kam eine mehr dazu. Wie viele sind es jetzt?', 'Zu unseren {n} Enten kommt eine mehr dazu. Wie viele Enten sind es jetzt?'],
+  },
+  'N9-fewer:recognize': {
+    little: ['{n} Enten. Eine fliegt weg. Wie viele jetzt?', 'Tschüss, Ente! Wie viele sind es jetzt?'],
+    middle: ['{n} Enten waren da, eine ist weggeflogen. Wie viele sind es jetzt?', 'Da fliegt eine weg, die hat genug. Wie viele Enten sind es jetzt?'],
+    big: ['Es waren {n} Enten, und eine ist weggeflogen. Wie viele sind es jetzt?', 'Eine Ente hat genug Brot und fliegt davon. Wie viele sind es jetzt?'],
+    school: ['Erst waren {n} Enten da, dann ist eine weggeflogen. Wie viele sind es jetzt?', 'Von unseren {n} Enten ist eine satt davongeflogen. Wie viele sind es jetzt?'],
+  },
 };

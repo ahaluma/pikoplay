@@ -7,8 +7,8 @@
 // geht.frage, weg.frage), not translated from the English.
 //
 // The values each question gets come from who-comes-along.js (vars): N9-more:recognize and N9-fewer:recognize
-// {n} how many we were; N16:apply {m} how many we were, {k} how many came; N17:predict {n} how many we are,
-// {k} how many will go; N17:apply {n} how many we were, {k} how many went; N4:check {who} who counted;
+// {n} how many we were; N9-fewer:predict {n} how many we are (one will go: only one passes by, so adding and
+// taking away more than one do not come here, decided 9 December 2026); N4:check {who} who counted;
 // S3:apply {place} left or right.
 //
 // One file per language in phrasings/, one line here.
@@ -18,4 +18,4 @@ import de from './phrasings/de.js';
 export default { en, de };
 
 // Questions whose wording here uses other terms than the shared wording (checked by checkOwnPhrasings). None.
-export const TERMS = {};
+export const TERMS = { 'N9-fewer:predict': ['how many'] };

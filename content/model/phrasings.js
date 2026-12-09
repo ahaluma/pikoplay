@@ -313,6 +313,12 @@ export default {
     big: ['There are {n} {things}. If one more comes, how many will there be?', 'One more is coming to the {n}. How many will there be then?'],
     school: ['There are {n} {things}. One more will come. How many will there be then?', 'Think ahead: {n} {things} and one more. How many will that make?'],
   },
+  'N9-fewer:predict': {
+    little: ['{n} and one goes. How many then?', 'One will go soon. How many then?'],
+    middle: ['There are {n}. One will go soon. How many will there be?', 'If one goes away, how many {things} will there be?'],
+    big: ['There are {n} {things}. If one goes away, how many will there be?', 'One of the {n} will go soon. How many will there be then?'],
+    school: ['There are {n} {things}. One will go away soon. How many will there be then?', 'Think ahead: {n} {things}, and one goes. How many will that leave?'],
+  },
   'N9-fewer:recognize': {
     little: ['{n} {things}. One goes away. How many now?', 'One is gone. How many are there now?'],
     middle: ['{n} {things}. One goes away. How many are there now?', 'Here are {n} {things}, and one goes away. How many now?'],
