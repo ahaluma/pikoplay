@@ -3,16 +3,16 @@
 export default {
   // The two sides are the two sides of the ditch: here, and over there.
   'N1-more:recognize': {
-    little: ['Hier oder drüben? Wo sind mehr {things}?', 'Auf welcher Seite sind mehr {things}?'],
-    middle: ['Wo sind mehr {things}, hier oder drüben?', 'Schau über den Graben. Wo sind mehr {things}?'],
-    big: ['Hier sind {things} und drüben auch. Wo sind mehr?', 'Schau dir beide Seiten vom Graben an. Wo sind mehr {things}?'],
-    school: ['Vergleich die beiden Seiten vom Graben. Wo sind mehr {things}?', 'Auf beiden Seiten vom Graben sind {things}. Auf welcher Seite sind es mehr?'],
+    little: ['Wir wollen einen großen Strauß. Wo sind mehr {things}, hier oder drüben?', 'Ein großer Strauß! Auf welcher Seite sind mehr {things}?'],
+    middle: ['Wir wollen einen großen Strauß pflücken. Wo sind mehr {things}, hier oder drüben?', 'Für einen großen Strauß: Wo sind mehr {things}, hier oder drüben?'],
+    big: ['Wir wollen einen großen Strauß pflücken. Wo sind mehr {things}, hier oder drüben?', 'Ein großer Strauß fürs Nest: Auf welcher Seite vom Graben sind mehr {things}?'],
+    school: ['Wir wollen einen großen Strauß fürs Nest. Auf welcher Seite vom Graben sind mehr {things}?', 'Für einen großen Strauß: Vergleich die beiden Seiten vom Graben. Wo sind mehr {things}?'],
   },
   'N1-fewer:recognize': {
-    little: ['Hier oder drüben? Wo sind weniger {things}?', 'Auf welcher Seite sind weniger {things}?'],
-    middle: ['Wo sind weniger {things}, hier oder drüben?', 'Schau über den Graben. Wo sind weniger {things}?'],
-    big: ['Hier sind {things} und drüben auch. Wo sind weniger?', 'Schau dir beide Seiten vom Graben an. Wo sind weniger {things}?'],
-    school: ['Vergleich die beiden Seiten vom Graben. Wo sind weniger {things}?', 'Auf beiden Seiten vom Graben sind {things}. Auf welcher Seite sind es weniger?'],
+    little: ['Wo nur wenige {things} sind, lassen wir sie stehen. Wo sind weniger?', 'Wo wenige stehen, dürfen sie bleiben. Wo sind weniger {things}?'],
+    middle: ['Wo nur wenige {things} sind, lassen wir sie stehen. Wo sind weniger, hier oder drüben?', 'Wo wenige stehen, dürfen sie bleiben. Wo sind weniger {things}, hier oder drüben?'],
+    big: ['Wo nur wenige {things} sind, lassen wir sie stehen, damit sie wachsen. Wo sind weniger?', 'Wo wenige stehen, dürfen sie bleiben. Auf welcher Seite vom Graben sind weniger {things}?'],
+    school: ['Die Seite mit weniger {things} lassen wir stehen, damit sie wachsen. Wo sind weniger?', 'Wo wenige stehen, dürfen sie weiterwachsen. Auf welcher Seite vom Graben sind weniger {things}?'],
   },
   // Jemand zeigt auf ein Ufer und sagt, dort sind mehr: der Satz nennt keine Seite, das Zeigen zeigt sie.
   'N1-more:check': {
@@ -28,15 +28,15 @@ export default {
     school: ['Schieb beide Bretter bis an den Stock, damit man sieht, welches länger ist.', 'Leg beide Bretter genau an den Stock, dann sieht man, welches länger ist.'],
   },
   'M1:recognize': {
-    little: ['Welches Brett ist länger?', 'Welches ist länger?'],
-    middle: ['Welches Brett ist länger?', 'Schau dir beide Bretter an. Welches ist länger?'],
-    big: ['Die Bretter liegen nebeneinander. Welches ist länger?', 'Schau dir beide Bretter genau an. Welches ist länger?'],
-    school: ['Vergleich die beiden Bretter. Welches ist länger?', 'Beide Bretter fangen am Stock an. Welches ist länger?'],
+    little: ['Wir brauchen das längere Brett. Welches nehmen wir?', 'Welches Brett ist länger? Das nehmen wir.'],
+    middle: ['Für den Graben brauchen wir das längere Brett. Welches nehmen wir?', 'Wir brauchen das längere Brett. Welches ist es?'],
+    big: ['Für den Graben brauchen wir das längere Brett. Schau genau: Welches nehmen wir?', 'Die Bretter liegen nebeneinander. Wir brauchen das längere. Welches ist es?'],
+    school: ['Nur das längere Brett könnte hinüberreichen. Welches nehmen wir?', 'Beide Bretter fangen am Stock an. Wir brauchen das längere: Welches nehmen wir?'],
   },
   'M2:check': {
-    little: ['{who} hat die Bretter in eine Reihe gelegt. Passt das?', '{who} ist fertig. Passt die Reihe?'],
-    middle: ['{who} hat die Bretter geordnet. Passt die Reihe?', '{who} sagt: Die Bretter sind geordnet. Stimmt das?'],
-    big: ['{who} hat die Bretter der Länge nach gelegt. Passt die Reihe?', '{who} ist sich sicher: Die Bretter liegen der Länge nach. Stimmt das?'],
+    little: ['{who} hat die Bretter in eine Reihe gelegt. Ist das letzte das längste?', '{who} ist fertig. Passt die Reihe?'],
+    middle: ['{who} hat die Bretter geordnet. Passt die Reihe?', '{who} sagt: Das letzte Brett ist das längste. Stimmt das?'],
+    big: ['{who} hat die Bretter vom kurzen zum langen gelegt. Passt die Reihe?', '{who} ist sich sicher: Das letzte Brett ist das längste. Stimmt das?'],
     school: ['{who} behauptet: Die Bretter liegen vom kürzesten zum längsten. Stimmt das?', '{who} hat die Bretter geordnet. Stimmt die Reihe ganz genau?'],
   },
   'M1:check': {
@@ -46,10 +46,10 @@ export default {
     school: ['{who} sagt, das Brett reicht über den Graben. Stimmt das?', 'Vergleich das Brett mit dem Graben. Hat {who} recht?'],
   },
   'M5:apply': {
-    little: ['Wie viele Schritte waren das?', 'Wie viele Schritte waren es hinüber?'],
-    middle: ['Wie viele Schritte waren das?', 'Schau dir die Fußspuren an. Wie viele Schritte waren das?'],
-    big: ['Auf dem Brett sind Fußspuren. Wie viele Schritte waren das?', 'Schau dir die Fußspuren an. Wie viele Schritte waren es hinüber?'],
-    school: ['Die Fußspuren zeigen die Schritte. Wie viele Schritte waren es hinüber?', 'Schau dir die nassen Fußspuren an. Wie viele Schritte waren es?'],
+    little: ['Wie viele Schritte braucht {who} in den Fußspuren?', 'Schau dir die Fußspuren an. Wie viele Schritte braucht {who}?'],
+    middle: ['{who} will genau in die Fußspuren treten. Wie viele Schritte sind das?', 'Schau dir die Fußspuren an. Wie viele Schritte braucht {who} hinüber?'],
+    big: ['{who} will genau in die nassen Spuren treten. Wie viele Schritte werden das?', 'Schau dir die Fußspuren auf dem Brett an. Wie viele Schritte braucht {who}?'],
+    school: ['{who} tritt genau in die Fußspuren. Wie viele Schritte braucht es bis hinüber?', 'Die Fußspuren zeigen die Schritte. Wie viele Schritte braucht {who} hinüber?'],
   },
   'N6:check': {
     little: ['{who} hat {n} Fußspuren gezählt. Stimmt das?', '{who} sagt: Das sind {n} Fußspuren. Stimmt das?'],

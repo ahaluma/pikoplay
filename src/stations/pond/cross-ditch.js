@@ -4,11 +4,14 @@
 // compare two boards at the stick, lay the boards in a row, try which board reaches across, and walk over it;
 // every step leaves a wet footprint on the board. The board stays as a bridge, and everybody walks on.
 //
-// Nobody judges an answer. Every answer plays out: the boards stay where the child pushes them until somebody
-// pushes them flush; the board the child picks is tried first; a short board slips into the water and is fished
-// out; a swapped row stays until somebody swaps the two; the footprints are counted again by hand (docs/concept.md,
-// "Every answer counts").
-import { CHARACTERS } from '../../../content/characters.js';
+// Piko as teacher (decided 9 December 2026, plans/pond-teacher-report.md, section B): every question is a
+// practical problem that plays out in the world, and the result is said after every answer. The guest makes every
+// claim (right about half the time, ctx.guestRight()), tries things first, notices what does not fit and names its
+// own mistake once the world has shown it. Piko asks, invites the child to count or look together, and says the
+// result; she never claims anything. A big bunch is picked where there are more flowers; the board the child picks
+// is tried first and a short one slips into the water; the guest takes the last board of its row; the guest steps
+// in the footprints with the child's number of steps.
+import { TEACHER, PARTNER } from '../../core/cast.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './ditch-lines.js';
 import PHRASINGS from './ditch-phrasings.js';
@@ -23,7 +26,18 @@ const tell = (ctx, key, who = null, vars = {}) => {
   return who ? ctx.say(who, t) : ctx.anyone(t);
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
-const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
+const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
+const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
+// One of several wordings (a list is picked); a sentence the speaker says of themselves stays with them.
+const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
+const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
+const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+// The child counts, Piko counts along (every tap anywhere is the next one); the total is said next.
+async function countTogether(ctx, ids) {
+  ctx.byHand = true;
+  if (!ctx.checker || !ctx.roles.includes(ctx.checker)) ctx.checker = piko(ctx);
+  await ctx.count(piko(ctx), ids);
+}
 const walk = (ctx, who, at, ms = 800) => ctx.stage.walk(ctx.character(who), at, ms);
 
 // ---------- The boards
@@ -60,8 +74,8 @@ async function carry(ctx, j, k) {
   await walk(ctx, who, HERE[who], 600);
 }
 
-// A board is carried to the ditch and laid across. A short one slips into the water and is fished out; then
-// a longer one is tried. Returns when a board lies on both banks.
+// A board is carried to the ditch and laid across. A short one slips into the water; the guest notices it is too
+// short and fishes it out, and the longest is tried. Returns when a board lies on both banks.
 async function tryBoard(ctx, j) {
   const v = ctx.v, who = ctx.brings('boards');
   await walk(ctx, who, EDGE.here, 700);
@@ -72,22 +86,21 @@ async function tryBoard(ctx, j) {
     await walk(ctx, who, HERE[who], 600);
     return;
   }
+  v.splashed = true;
   await moveBoard(ctx, j, WATER, 'water', 400);
   await ctx.anyone(L().splash);
-  // One says it is too short, the other fishes it out.
-  const fisher = ctx.shower();
-  await tell(ctx, 'tooShort', ctx.friend(fisher));
-  await tell(ctx, 'fishOut', fisher);
-  await walk(ctx, fisher, EDGE.here, 500);
+  const g = guest(ctx);
+  await guestSays(ctx, L().tooShort);
+  await guestSays(ctx, L().fishOut);
+  await walk(ctx, g, EDGE.here, 500);
   await moveBoard(ctx, j, JUMBLE[j % JUMBLE.length], 'jumble', 500);
-  await Promise.all([walk(ctx, fisher, HERE[fisher], 600), walk(ctx, who, HERE[who], 600)]);
-  await tell(ctx, 'longer');
+  await Promise.all([walk(ctx, g, HERE[g], 600), who === g ? null : walk(ctx, who, HERE[who], 600)]);
+  await pikoSays(ctx, L().longest);
   await tryBoard(ctx, longest(ctx));
 }
 
 // ---------- Footprints
 
-const tall = (ctx, role) => CHARACTERS[ctx.character(role)]?.height ?? 200;
 const printId = (who, j) => `print-${who}-${j}`;
 // Somebody walks over the board; with prints, every step leaves a wet footprint.
 async function walkAcross(ctx, who, n, prints = true) {
@@ -106,47 +119,92 @@ async function walkAcross(ctx, who, n, prints = true) {
 }
 const dry = (ctx, ids) => { for (const id of ids) ctx.stage.remove(id); };
 
+// The guest steps in the footprints with x steps. Too few: the guest stops on the board ("I'm not across yet!");
+// too many: the guest is across and steps on the grass ("Oh, I'm already across."). Returns whether x fitted;
+// stepOn() takes the rest of the steps after the footprints were counted.
+async function stepIn(ctx, x, n) {
+  const g = guest(ctx);
+  await walk(ctx, g, EDGE.here, 600);
+  for (let j = 0; j < Math.min(x, n); j++) await walk(ctx, g, stepAt(j, n), 350);
+  const rest = async () => {
+    for (let j = Math.min(x, n); j < n; j++) await walk(ctx, g, stepAt(j, n), 350);
+    await walk(ctx, g, EDGE.there, 300);
+  };
+  if (x < n) {
+    await guestSays(ctx, L().notYet);
+    return { fits: false, rest };
+  }
+  await walk(ctx, g, EDGE.there, 300);
+  for (let j = n; j < x; j++) await walk(ctx, g, { x: EDGE.there.x + 40 * (j - n + 1), y: EDGE.there.y }, 300);
+  await guestSays(ctx, x > n ? L().already : L().made);
+  return { fits: x === n, rest: async () => {} };
+}
+
 // ---------- The events
 
 const events = {};
 
-// Over there are many flowers, here only a few: where are more (N1 more recognize), where are fewer (N1 fewer
-// recognize)? Somebody says: there are more here (N1 more check). (Eulentour graben.A1, drueben.A1)
+// We want to pick a big bunch of flowers: where are more (N1 more recognize)? We leave the side with fewer alone
+// (N1 fewer recognize, the only place in the game that trains it). The guest: there are more here, let's pick
+// here (N1 more check). The side the child chose is tried: here the bunch stays tiny. Result: "Over there are
+// more flowers." (Eulentour graben.A1, drueben.A1)
 events['cross-ditch.flowers'] = {
   async show(ctx) {
     await tell(ctx, 'lookFlowers');
-    const side = ctx.random() < 0.7 ? 'there' : 'here';
-    return { side, claimant: ctx.friend(), vars: { things: L().things.flowers } };
+    await guestSays(ctx, L().wantBunch);
+    return { vars: { things: L().things.flowers } };
   },
   questions: {
-    'N1-more:recognize': (ctx) => ({
+    'N1-more:recognize': () => ({
       answer: { kind: 'pick', ids: ['flowers-here', 'flowers-there'] },
       correct: 'flowers-there', say: (id) => L().sideSay[id.split('-')[1]], pointAt: (id) => id,
     }),
-    'N1-fewer:recognize': (ctx) => ({
+    'N1-fewer:recognize': () => ({
       answer: { kind: 'pick', ids: ['flowers-here', 'flowers-there'] },
       correct: 'flowers-here', say: (id) => L().sideSay[id.split('-')[1]], pointAt: (id) => id,
     }),
-    'N1-more:check': (ctx) => ({
-      who: ctx.facts.claimant, claim: L().claimMore[ctx.facts.side],
-      before: async () => { ctx.stage.point?.(`flowers-${ctx.facts.side}`); },
-      answer: { kind: 'yesno' }, correct: ctx.facts.side === 'there', say: (yes) => L().rightSay(yes),
-    }),
+    'N1-more:check': (ctx) => {
+      // The guest's claim: right ("more over there") or wrong ("more here"), half and half.
+      const side = (ctx.facts.side ??= ctx.guestRight() ? 'there' : 'here');
+      return {
+        who: guest(ctx), claim: one(ctx, L().claimMore[side]),
+        before: async () => { ctx.stage.point?.(`flowers-${side}`); },
+        answer: { kind: 'yesno' }, correct: side === 'there', say: (yes) => L().rightSay(yes),
+      };
+    },
   },
   async reveal(ctx, result) {
-    if (result && !ctx.agreed) {
-      // Somebody points at both sides.
-      const who = ctx.shower();
-      ctx.stage.point?.('flowers-here');
-      await ctx.say(who, L().fewHere(ctx.v.flowers.here));
-      ctx.stage.point?.('flowers-there');
+    const g = guest(ctx), v = ctx.v;
+    // Where the guest goes picking: the side the child said has more, the side the guest claimed when the
+    // child agreed, or the other side from the one the child leaves alone.
+    let pickHere = null, fewer = false;
+    if (result?.value != null) {
+      const side = typeof result.value === 'string' ? result.value.split('-')[1] : result.value ? ctx.facts.side : null;
+      if (result.type === 'N1-fewer:recognize') { fewer = true; pickHere = side === 'there'; } else if (side) pickHere = side === 'here';
     }
+    if (pickHere) {
+      // The guest starts picking here: there is hardly anything.
+      if (fewer) await guestSays(ctx, L().pickHere);
+      await walk(ctx, g, { x: FLOWERS.here.x, y: HERE[g].y }, 600);
+      ctx.stage.point?.('flowers-here');
+      await guestSays(ctx, fewer ? L().hardlyAny : L().tinyBunch);
+      await walk(ctx, g, HERE[g], 600);
+    } else if (pickHere === false) {
+      if (fewer) await guestSays(ctx, L().leaveHere);
+      await guestSays(ctx, L().needAcross);
+    } else if (result?.mine && result.value === false) await ctx.lookTogether();
+    // Piko shows both sides and says the result.
+    ctx.stage.point?.('flowers-here');
+    await pikoSays(ctx, L().fewHere(v.flowers.here));
+    ctx.stage.point?.('flowers-there');
+    await pikoSays(ctx, fewer ? L().fewerHere : L().moreThere);
     await tell(ctx, 'goThere');
   },
 };
 
-// Two boards lie askew: push them to the stick (M1 do). They lie flush: which one is longer (M1 recognize)?
-// Clearly different for the youngest, nearly the same later. (Eulentour ordnen.sehen, ordnen.gut)
+// Two boards lie askew: push them to the stick (M1 do). They lie flush: we need the longer board for the ditch,
+// which one shall we take (M1 recognize)? Clearly different for the youngest, nearly the same later. The board
+// the child picks is tried first at the ditch. (Eulentour ordnen.sehen, ordnen.gut)
 events['cross-ditch.compare'] = {
   async show(ctx) {
     const v = ctx.v, near = ['big', 'school'].includes(ctx.plan.group);
@@ -183,161 +241,164 @@ events['cross-ditch.compare'] = {
   },
   async reveal(ctx, result) {
     const v = ctx.v, { top, bottom } = ctx.facts, long = Math.max(top, bottom);
-    if (result?.type === 'M1:recognize') {
-      // The board the child picked (or the one a friend said) is tried first.
-      if (result.value) v.first = jOf(result.value);
-      if (!ctx.agreed) {
-        const who = ctx.shower();
-        ctx.stage.point?.(boardId(long));
-        await ctx.say(who, L().thisLonger);
-      }
-      if (v.first !== undefined) { ctx.stage.point?.(boardId(v.first)); await tell(ctx, 'tryFirst'); }
+    if (result?.type === 'M1:recognize' && result.value) {
+      // The board the child picked is the one we take: it is tried first at the ditch, where the result is said.
+      v.first = jOf(result.value);
+      ctx.stage.point?.(boardId(v.first));
+      await tell(ctx, 'tryFirst');
       return;
     }
     if (!(flush(ctx, top) && flush(ctx, bottom))) {
-      // Still sticking out: somebody says so and pushes them to the stick.
-      if (result?.mine) {
-        await ctx.lookTogether();
-        await ctx.say(ctx.shower(), L().sticksOut);
-      }
+      // Still sticking out: Piko says so and pushes them to the stick.
+      if (result?.mine) await ctx.lookTogether();
+      await pikoSays(ctx, L().sticksOut);
       await Promise.all([toRow(ctx, top, 0), toRow(ctx, bottom, 1)]);
     }
     await tell(ctx, 'nowSee');
     ctx.stage.point?.(boardId(long));
-    await ctx.anyone(L().thisLonger);
+    await pikoSays(ctx, L().thisLonger);
   },
 };
 
-// Somebody lays the boards in a row by length, sometimes with two swapped. Is the row right (M2 check)?
-// (Eulentour ordnen.kurz, ordnen.dann, ordnen.lang)
+// The guest lays the boards in a row from short to long, and two are swapped about half the time: "The last one
+// is the longest. Right?" (M2 check). The guest takes the last board; where two are swapped it notices one that
+// is shorter than the one before, and the two are swapped back. Result: "Each board is longer than the one
+// before." (Eulentour ordnen.kurz, ordnen.dann, ordnen.lang)
 events['cross-ditch.row'] = {
   async show(ctx) {
-    const v = ctx.v, who = ctx.friend();
-    await tell(ctx, 'iOrder', who);
+    const v = ctx.v;
+    await guestSays(ctx, L().iOrder);
     const order = v.boards.map((_, j) => j);
-    const swapped = ctx.random() < 0.5;
+    const swapped = !ctx.guestRight();
     const pair = Math.floor(ctx.random() * (order.length - 1));
     if (swapped) [order[pair], order[pair + 1]] = [order[pair + 1], order[pair]];
     for (const [i, j] of order.entries()) await toRow(ctx, j, i, 0, 400);
-    return { who, swapped, pair, order, vars: { things: L().things.boards } };
+    return { swapped, pair, order, vars: { things: L().things.boards } };
   },
   questions: {
     'M2:check': (ctx) => ({
-      who: ctx.facts.who, claim: ctx.pick(L().rowClaim),
+      who: guest(ctx), claim: ctx.pick(L().rowClaim),
       answer: { kind: 'yesno' }, correct: !ctx.facts.swapped, say: (yes) => L().rowSay(yes),
     }),
   },
   async reveal(ctx, result) {
     const { swapped, pair, order } = ctx.facts;
-    if (!swapped) {
-      if (result && !ctx.agreed) await tell(ctx, 'rowFits', ctx.shower());
-      return;
+    if (result?.mine && result.value === false) await ctx.lookTogether();
+    if (swapped) {
+      // The guest goes along the row and finds one shorter than the one before; the two are swapped.
+      const [x, y] = [order[pair], order[pair + 1]];
+      ctx.stage.point?.(boardId(y));
+      await guestSays(ctx, L().shorterThanBefore);
+      await Promise.all([toRow(ctx, x, pair + 1), toRow(ctx, y, pair)]);
+      await guestSays(ctx, L().mistakeRow);
     }
-    // The two swapped boards are laid side by side and swapped.
-    const who = result ? ctx.shower() : ctx.facts.who;
-    const [x, y] = [order[pair], order[pair + 1]];
-    ctx.stage.point?.(boardId(x));
-    await ctx.say(who, L().swapped);
-    await Promise.all([toRow(ctx, x, pair + 1), toRow(ctx, y, pair)]);
-    await tell(ctx, 'nowRow', who);
+    ctx.stage.point?.(boardId(longest(ctx)));
+    await guestSays(ctx, L().takeLast);
+    await pikoSays(ctx, L().rowFits);
   },
 };
 
-// Somebody says: this board reaches across. Is that right (M1 check)? It is tried: a short one slips into the
-// water. Clearly too short for the youngest, only a little later. (Eulentour brett.kurze, brett.stimmt,
+// The guest: "This one will reach for sure. Right?" (M1 check), about the long board or a short one, half and
+// half. Whatever the child says, the guest's board is tried: a short one slips into the water. Without the
+// question, the board the child picked when comparing is tried first. Result: "The long board reaches across."
+// Clearly too short for the youngest, only a little later. (Eulentour brett.kurze, brett.stimmt,
 // brett.probieren, brett.zuKurz, brett.laenger, brett.liegt)
 events['cross-ditch.across'] = {
   async show(ctx) {
-    const v = ctx.v, near = ['big', 'school'].includes(ctx.plan.group);
-    const short = near ? v.boards.length - 2 : 0;
-    // The board the child chose when comparing is the one somebody is sure about; otherwise a short or the longest one.
-    const claimed = v.first ?? (ctx.random() < 0.7 ? short : longest(ctx));
-    return { claimed, claimant: ctx.friend(), vars: { things: L().things.boards } };
+    return { vars: { things: L().things.boards } };
   },
   questions: {
-    'M1:check': (ctx) => ({
-      who: ctx.facts.claimant, claim: ctx.pick(ctx.facts.claimed === longest(ctx) ? L().claimLong : L().claimShort),
-      before: async () => { ctx.stage.point?.(boardId(ctx.facts.claimed)); },
-      answer: { kind: 'yesno' }, correct: reaches(ctx, ctx.facts.claimed), say: (yes) => L().reachSay(yes),
-    }),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v;
-    // Whatever the child says, the board somebody named is tried; otherwise the one the child picked before,
-    // otherwise the longest.
-    let j = result ? ctx.facts.claimed : v.first;
-    if (j === undefined || j === null) {
-      await tell(ctx, 'longest');
-      j = longest(ctx);
-    } else await tell(ctx, 'letsTry');
-    await tryBoard(ctx, j);
-  },
-};
-
-// Everybody walks over the board and leaves wet footprints: how many steps was that (M5 apply)? Somebody counts
-// them and sometimes skips one: is that right (N6 check)? Each friend needs a different number of steps.
-// (Eulentour hinueber.vor, hinueber.schritte, hinueber.waren, hinueber.zaehle)
-events['cross-ditch.cross'] = {
-  async show(ctx) {
-    const v = ctx.v;
-    if (v.across === null) await tryBoard(ctx, longest(ctx));
-    const n = v.width, first = ctx.friend();
-    await tell(ctx, 'goFirst', first);
-    const prints = await walkAcross(ctx, first, n);
-    v.over.push(first);
-    // Somebody counts them aloud for the check, and sometimes skips one.
-    const skip = n >= 3 && ctx.random() < 0.5 ? 1 + Math.floor(ctx.random() * (n - 2)) : -1;
-    return { n, first, prints, skip, claimant: ctx.friend(), shift: Math.floor(ctx.random() * 3), vars: { things: L().things.footprints } };
-  },
-  questions: {
-    'M5:apply': (ctx) => ({
-      answer: { kind: 'number', options: numberCards(ctx.facts.n, ctx.facts.shift ?? 1, { min: 2, max: 7 }) },
-      correct: ctx.facts.n, say: (x) => L().stepsSay(x), pointAt: () => ctx.facts.prints[0],
-    }),
-    'N6:check': (ctx) => {
-      const { n, skip, prints, claimant } = ctx.facts, claimed = skip >= 0 ? n - 1 : n;
+    // The board the child picked is tried without a claim; the guest claims only about a board nobody chose.
+    'M1:check': (ctx) => {
+      if (ctx.v.first !== undefined) return null;
+      // The guest claims about the long board or a short one, half and half.
+      const near = ['big', 'school'].includes(ctx.plan.group);
+      const claimed = (ctx.facts.claimed ??= ctx.guestRight() ? longest(ctx) : near ? ctx.v.boards.length - 2 : 0);
       return {
-        who: claimant, claim: L().counted(claimed), vars: { n: claimed },
-        before: async () => {
-          let k = 0;
-          for (const [j, id] of prints.entries()) {
-            if (j === skip) continue;
-            ctx.stage.point?.(id);
-            await ctx.say(claimant, L().numbers[k++]);
-          }
-        },
-        answer: { kind: 'yesno' }, correct: skip < 0, say: (yes) => L().rightSay(yes),
+        who: guest(ctx), claim: ctx.pick(claimed === longest(ctx) ? L().claimLong : L().claimShort),
+        before: async () => { ctx.stage.point?.(boardId(claimed)); },
+        answer: { kind: 'yesno' }, correct: reaches(ctx, claimed), say: (yes) => L().reachSay(yes),
       };
     },
   },
   async reveal(ctx, result) {
-    const v = ctx.v, { n, first, prints, skip } = ctx.facts;
-    const counted = result?.type === 'N6:check' ? skip < 0 : result?.correct;
-    if (!result) await ctx.anyone(L().were(n));
-    else if (!(ctx.agreed && counted)) {
-      // Counted again, footprint by footprint (by hand after the child's answer).
-      const who = ctx.shower();
-      // One friend says what went wrong, the other counts again.
-      if (result.type === 'N6:check' && skip >= 0) await ctx.say(ctx.friend(who), L().skipped);
-      await tell(ctx, 'iCount', who);
-      await ctx.count(who, prints);
-      await ctx.say(who, L().were(n));
+    const v = ctx.v, claimed = result ? ctx.facts.claimed : undefined;
+    let j = claimed ?? v.first;
+    if (j === undefined) {
+      await tell(ctx, 'longest');
+      j = longest(ctx);
+    } else await tell(ctx, 'letsTry');
+    await tryBoard(ctx, j);
+    if (claimed !== undefined && !reaches(ctx, claimed)) await guestSays(ctx, L().thoughtReach);
+    await pikoSays(ctx, L().reachResult);
+  },
+};
+
+// Piko walks across first and leaves wet footprints. The guest wants to step exactly in the footprints: how many
+// steps does it need (M5 apply)? Or the guest counts them aloud, sometimes skipping one or counting one twice,
+// and says how many steps it needs (N6 check). The guest walks that many steps; if it does not fit, the footprints
+// are counted together. Result: "Four footprints, four steps." (Eulentour hinueber.vor, hinueber.schritte,
+// hinueber.waren, hinueber.zaehle)
+events['cross-ditch.cross'] = {
+  async show(ctx) {
+    const v = ctx.v;
+    if (v.across === null) await tryBoard(ctx, longest(ctx));
+    const n = v.width, first = piko(ctx);
+    await pikoSays(ctx, L().goFirst);
+    const prints = await walkAcross(ctx, first, n);
+    v.over.push(first);
+    await guestSays(ctx, L().stepInPrints);
+    return { n, first, prints, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.footprints } };
+  },
+  questions: {
+    'M5:apply': (ctx) => ({
+      who: guest(ctx),
+      answer: { kind: 'number', options: numberCards(ctx.facts.n, ctx.facts.shift ?? 1, { min: 2, max: 7 }) },
+      correct: ctx.facts.n, say: (x) => L().stepsSay(x), pointAt: () => ctx.facts.prints[0],
+    }),
+    'N6:check': (ctx) => {
+      // The guest counts right, or skips one, or counts one twice (typical mistakes), half and half.
+      const f = ctx.facts;
+      if (f.slip === undefined) Object.assign(f, ctx.guestRight() ? { slip: null, at: -1 } : { slip: ctx.random() < 0.5 ? 'skipped' : 'twice', at: 1 + Math.floor(ctx.random() * (f.n - 2)) });
+      const { n, slip, at, prints } = f, claimed = slip === 'skipped' ? n - 1 : slip === 'twice' ? n + 1 : n;
+      return {
+        who: guest(ctx), claim: L().needSteps(claimed), vars: { n: claimed },
+        before: async () => {
+          let k = 0;
+          for (const [j, id] of prints.entries()) {
+            if (slip === 'skipped' && j === at) continue;
+            const times = slip === 'twice' && j === at ? 2 : 1;
+            for (let t = 0; t < times; t++) {
+              ctx.stage.point?.(id);
+              await ctx.say(guest(ctx), L().numbers[k++], { keep: true });
+            }
+          }
+          await ctx.say(guest(ctx), L().counted(claimed), { keep: true });
+        },
+        answer: { kind: 'yesno' }, correct: !slip, say: (yes) => L().rightSay(yes),
+      };
+    },
+  },
+  async reveal(ctx, result) {
+    const v = ctx.v, { n, prints } = ctx.facts, g = guest(ctx);
+    // How many steps the guest takes: the child's number, or the guest's own count.
+    let x = n;
+    if (result?.type === 'M5:apply' && typeof result.value === 'number') x = result.value;
+    if (result?.type === 'N6:check') x = ctx.facts.slip === 'skipped' ? n - 1 : ctx.facts.slip === 'twice' ? n + 1 : n;
+    if (result?.mine && result.value === false) await ctx.lookTogether();
+    const { fits, rest } = await stepIn(ctx, x, n);
+    if (!fits) {
+      // The footprints are counted together, and the guest names its own counting mistake.
+      await countTogether(ctx, prints);
+      await pikoSays(ctx, L().counted(n));
+      if (result?.type === 'N6:check' && ctx.facts.slip) await guestSays(ctx, L().mistakeCount[ctx.facts.slip]);
+      await rest();
     }
+    await walk(ctx, g, THERE[g], 600);
+    if (!v.over.includes(g)) v.over.push(g);
+    await pikoSays(ctx, L().printsSteps(n));
     await tell(ctx, 'dry');
     dry(ctx, prints);
-    // A second friend needs another number of steps over the same board.
-    const second = friends(ctx).find((r) => r !== first);
-    if (second) {
-      // Who is taller takes bigger steps, and so fewer; the same height, either. Where the plank leaves no
-      // room for that (three steps cannot become two, five not six), the second one only says the number.
-      const taller = Math.sign(tall(ctx, second) - tall(ctx, first));
-      const m = n === 5 ? 4 : n === 3 ? 4 : taller > 0 ? n - 1 : taller < 0 ? n + 1 : ctx.random() < 0.5 ? n - 1 : n + 1;
-      const ids = await walkAcross(ctx, second, m);
-      v.over.push(second);
-      const fits = taller === 0 || (m < n) === (taller > 0);
-      await ctx.say(second, !fits ? L().mySteps(m) : m > n ? L().smallSteps(m) : L().bigSteps(m));
-      dry(ctx, ids);
-    }
     await crossAll(ctx);
   },
 };

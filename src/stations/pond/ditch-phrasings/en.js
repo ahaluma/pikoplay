@@ -3,16 +3,16 @@
 export default {
   // The two sides are the two sides of the ditch: here, and across it.
   'N1-more:recognize': {
-    little: ['Here or over there? Where are more {things}?', 'Which side has more {things}?'],
-    middle: ['Where are more {things}, here or across the ditch?', 'Look across the ditch. Where are more {things}?'],
-    big: ['There are {things} here and across the ditch. Where are more?', 'Look at both sides of the ditch. Where are there more {things}?'],
-    school: ['Compare the two sides of the ditch. Where are there more {things}?', 'There are {things} on both sides of the ditch. Which side has more?'],
+    little: ['We want a big bunch. Where are more {things}, here or over there?', 'A big bunch of flowers! Which side has more {things}?'],
+    middle: ['We want a big bunch of flowers. Where are more {things}, here or over there?', 'For a big bunch: where are more {things}, here or across the ditch?'],
+    big: ['We want to pick a big bunch. Where are more {things}, here or across the ditch?', 'A big bunch for the nest: which side of the ditch has more {things}?'],
+    school: ['We want a big bunch for the nest. Which side of the ditch has more {things}?', 'To pick a big bunch, compare the two sides of the ditch. Where are more {things}?'],
   },
   'N1-fewer:recognize': {
-    little: ['Here or over there? Where are fewer {things}?', 'Which side has fewer {things}?'],
-    middle: ['Where are fewer {things}, here or across the ditch?', 'Look across the ditch. Where are fewer {things}?'],
-    big: ['There are {things} here and across the ditch. Where are fewer?', 'Look at both sides of the ditch. Where are there fewer {things}?'],
-    school: ['Compare the two sides of the ditch. Where are there fewer {things}?', 'There are {things} on both sides of the ditch. Which side has fewer?'],
+    little: ['We leave the side with fewer {things} alone. Where are fewer?', 'Where there are only a few, we pick none. Where are fewer {things}?'],
+    middle: ['We leave the side with fewer {things} alone. Where are fewer, here or over there?', 'Where there are only a few, we pick none. Where are fewer {things}, here or over there?'],
+    big: ['We leave the side with fewer {things} alone, so they can grow. Where are fewer?', 'Where there are only a few, we pick none. Which side of the ditch has fewer {things}?'],
+    school: ['The side with fewer {things} stays as it is, so they can grow. Which side has fewer?', 'We pick none where there are only a few. Which side of the ditch has fewer {things}?'],
   },
   // Somebody points at one bank and says there are more: the wording names no side, the pointing shows it.
   'N1-more:check': {
@@ -28,15 +28,15 @@ export default {
     school: ['Push both boards up to the stick, so we can see which is longer.', 'Line the boards up at the stick, then we can tell which is longer.'],
   },
   'M1:recognize': {
-    little: ['Which board is longer?', 'Which one is longer?'],
-    middle: ['Which board is longer?', 'Look at both boards. Which one is longer?'],
-    big: ['The boards lie side by side. Which one is longer?', 'Look at both boards closely. Which one is longer?'],
-    school: ['Compare the two boards. Which one is longer?', 'The boards start at the stick. Which one is longer?'],
+    little: ['We need the longer board. Which one shall we take?', 'Which board is longer? That one we take.'],
+    middle: ['We need the longer board for the ditch. Which one shall we take?', 'For the ditch we need the longer board. Which one is it?'],
+    big: ['We need the longer board for the ditch. Look closely: which one shall we take?', 'The boards lie side by side. We need the longer one. Which is it?'],
+    school: ['Only the longer board might reach across. Which one shall we take?', 'Both boards start at the stick. We need the longer one: which shall we take?'],
   },
   'M2:check': {
-    little: ['{who} put the boards in a row. Is the row right?', 'Is the row that {who} made right?'],
-    middle: ['{who} put the boards in order. Is the row right?', '{who} says the boards are in order. Is that right?'],
-    big: ['{who} laid the boards by length. Is the row right?', '{who} is sure the boards are in order. Is that right?'],
+    little: ['{who} put the boards in a row. Is the last one the longest?', 'Is the row that {who} made right?'],
+    middle: ['{who} put the boards in order. Is the row right?', '{who} says the last board is the longest. Is that right?'],
+    big: ['{who} laid the boards from short to long. Is the row right?', '{who} is sure the last board is the longest. Is that right?'],
     school: ['{who} says the boards go from shortest to longest. Is that right?', '{who} laid the boards in order. Is the row right all the way?'],
   },
   'M1:check': {
@@ -46,10 +46,10 @@ export default {
     school: ['{who} says this board reaches across the ditch. Is that right?', 'Compare the board and the ditch. Is {who} right?'],
   },
   'M5:apply': {
-    little: ['How many steps was that?', 'How many steps was it across the board?'],
-    middle: ['How many steps was that?', 'Look at the footprints. How many steps was that?'],
-    big: ['There are footprints on the board. How many steps was that?', 'Look at the footprints. How many steps across the board?'],
-    school: ['The footprints show the steps. How many steps across the board?', 'Look at the wet footprints. How many steps was it across?'],
+    little: ['How many steps does {who} need, stepping in the footprints?', 'Look at the footprints. How many steps does {who} need?'],
+    middle: ['{who} wants to step exactly in the footprints. How many steps is that?', 'Look at the footprints. How many steps does {who} need to get across?'],
+    big: ['{who} wants to step exactly in the wet footprints. How many steps will that be?', 'Look at the footprints on the board. How many steps does {who} need?'],
+    school: ['{who} steps exactly in the footprints. How many steps does it take to cross?', 'The footprints show the steps. How many steps does {who} need to get across?'],
   },
   'N6:check': {
     little: ['{who} counted {n} footprints. Is that right?', '{who} says there are {n} footprints. Is that right?'],
