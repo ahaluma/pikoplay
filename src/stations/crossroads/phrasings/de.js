@@ -38,4 +38,17 @@ export default {
     big: ['Wir waren {n}, und einer geht weiter. Wie viele sind wir jetzt?', 'Von unserer Gruppe mit {n} geht einer weg. Wie viele sind wir jetzt?'],
     school: ['Wir waren {n}. Dann ging einer allein weiter. Wie viele sind wir jetzt?', 'Von uns {n} geht einer weiter. Wie viele sind wir jetzt?'],
   },
+  // Wie grüßt der Gast heute? (Eulentour raetsel.frage „Wie grüßt {gast} heute?“) {who}: wer gleich grüßt.
+  'P3:predict': {
+    little: ['Wie grüßt {who} heute?', 'Was sagt {who} heute?'],
+    middle: ['Wie grüßt uns {who} heute?', 'Was meinst du: Wie grüßt {who} heute?'],
+    big: ['Denk an das Muster. Wie grüßt {who} heute?', 'Was sagt {who} heute zur Begrüßung?'],
+    school: ['Denk an das Muster der Grüße. Wie grüßt {who} heute?', 'Welchen Gruß sagt {who} heute, wenn das Muster weitergeht?'],
+  },
+  'P5:predict': {
+    little: ['Wie grüßt {who} heute?', 'Was sagt {who} heute?'],
+    middle: ['Wie grüßt uns {who} heute?', 'Was meinst du: Wie grüßt {who} heute?'],
+    big: ['Denk an das Muster. Wie grüßt {who} heute?', 'Was sagt {who} heute zur Begrüßung?'],
+    school: ['Denk an das Muster der Grüße. Wie grüßt {who} heute?', 'Welchen Gruß sagt {who} heute, wenn das Muster weitergeht?'],
+  },
 };

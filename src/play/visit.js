@@ -51,6 +51,7 @@ import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
 import { PACKS, table } from '../../content/lang/index.js';
 import { language, SOURCE } from '../core/languages.js';
+import { greetingsNow, speak } from '../core/greeting-pattern.js';
 
 // Without an answer for this long the scene goes on, and nothing is recorded.
 export const WAIT_MS = 30000;
@@ -78,12 +79,23 @@ export function characterName(c, code = language()) {
 
 // A character's own greeting or goodbye in the language that holds (talk.greetings): kind 'hello' or 'bye'.
 // Unknown characters use Piko's words.
+// With the greetings that hold now (src/core/greeting-pattern.js) the character may say words it borrowed from
+// somebody else, in its own pattern; every call is one greeting said, and the pattern counts on.
 export function greeting(c, kind = 'hello', code = language()) {
+  const g = greetingsNow();
+  return greetingWords(g ? speak(g, c, kind) : c, kind, code);
+}
+// The words a character's greeting or goodbye has, without counting anything.
+export function greetingWords(c, kind = 'hello', code = language()) {
   const all = (TALK[code] ?? TALK[SOURCE]).greetings ?? {};
   return (all[c] ?? all.piko)?.[kind] ?? '';
 }
 // A line with {hello} or {bye} gets the words of whoever says it.
-export const withGreeting = (text, c) => String(text).replaceAll('{hello}', greeting(c, 'hello')).replaceAll('{bye}', greeting(c, 'bye'));
+export function withGreeting(text, c) {
+  let t = String(text);
+  for (const kind of ['hello', 'bye']) if (t.includes(`{${kind}}`)) t = t.replaceAll(`{${kind}}`, greeting(c, kind));
+  return t;
+}
 
 // Fills the placeholders of a sentence. {figure.dat} takes the case of a value that has cases (a name, the
 // station's figure); {figure} is who does something. Numbers are written as digits. After the number 1 a

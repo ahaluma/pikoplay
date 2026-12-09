@@ -19,6 +19,7 @@ export default [
   // whether somebody passing by is with us right now.
   sequence({
     activity: 'who-comes-along',
+    most: 6,
     start: ({ guests }) => ({ friends: 2 + guests, visitor: false }),
     samples: [{ guests: 0 }, { guests: 1 }],
     numberOf: (w) => w.friends,
@@ -26,6 +27,8 @@ export default [
     when: {
       // Somebody who counts us can only forget themselves when there are at least three.
       'who-comes-along.miscount': (w) => w.friends >= 3,
+      // Only a guest greets: Piko always says the same, and the player's character does not greet by itself.
+      'who-comes-along.greet': (w) => w.friends >= 3,
       'who-comes-along.arrives': (w) => !w.visitor,
       'who-comes-along.way': (w) => w.visitor,
       'who-comes-along.leaves': (w) => w.visitor,
@@ -39,6 +42,7 @@ export default [
       'who-comes-along.arrives': (w) => w.friends + 1,
       'who-comes-along.leaves': (w) => w.friends - 1,
       'who-comes-along.way': () => null,
+      'who-comes-along.greet': () => null,
     },
   }),
   // On the meadow. World: which animals, how many stand on the meadow, the most that fit, and the visit's number

@@ -36,4 +36,17 @@ export default {
     big: ['We were {n}, and one of us went on. How many are we now?', 'One went away from our group of {n}. How many are we now?'],
     school: ['There were {n} of us. Then one went on alone. How many are we now?', 'One of the {n} of us went on. How many are we now?'],
   },
+  // How will the guest say hello today? {who}: who is about to greet.
+  'P3:predict': {
+    little: ['How will {who} say hello?', 'What will {who} say today?'],
+    middle: ['How will {who} say hello today?', 'What do you think {who} will say today?'],
+    big: ['Think of the pattern. How will {who} say hello today?', 'What will {who} say to greet us today?'],
+    school: ['Think of the pattern of greetings. How will {who} say hello today?', 'Which greeting will {who} use today, if the pattern goes on?'],
+  },
+  'P5:predict': {
+    little: ['How will {who} say hello?', 'What will {who} say today?'],
+    middle: ['How will {who} say hello today?', 'What do you think {who} will say today?'],
+    big: ['Think of the pattern. How will {who} say hello today?', 'What will {who} say to greet us today?'],
+    school: ['Think of the pattern of greetings. How will {who} say hello today?', 'Which greeting will {who} use today, if the pattern goes on?'],
+  },
 };

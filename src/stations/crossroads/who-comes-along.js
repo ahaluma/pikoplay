@@ -7,9 +7,12 @@
 // Nobody judges an answer. Every answer plays out, and afterwards somebody shows how it is (docs/concept.md,
 // "Every answer counts").
 import { PICKABLE } from '../../../content/characters.js';
-import { characterName } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { characterName, greetingWords } from '../../play/visit.js';
+import { greetingsNow, stepFor, nextWord, noticed, planRiddle, recent, wordsOf, crack, PATTERNS, ROUNDS_BEFORE } from '../../core/greeting-pattern.js';
+import { stamp } from '../../stage/figures.js';
+import { linesFor, lineOf, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './lines.js';
+import { LINES as GREET } from './greet-lines.js';
 import PHRASINGS from './phrasings.js';
 import { STAND, ROW, BENCH, OFF, MARKS, SIDE, WAYS } from './scene.js';
 
@@ -62,9 +65,147 @@ async function leave(ctx) {
   await ctx.stage.walk(x.visitor, OFF[SIDE[x.dest]]);
 }
 
+// ---------- The guest's greeting (src/core/greeting-pattern.js)
+//
+// Every character but Piko greets with words borrowed from others, in a pattern of its own. When the guest on
+// the bench greets, at most one step a morning: a friend notices a borrowed word (hunch); Piko reads the last
+// greetings and the player's character asks about a pattern (suspicion); then the riddle: how will the guest
+// say hello today? The faces of the last greetings stand in a row at the top, the child taps one of the faces
+// below, and then the guest really greets.
+
+const G = () => linesFor(GREET);
+const say = (ctx, who, v) => ctx.say(who, lineOf(ctx, v, names(ctx)));
+// A greeting without its full stop, to go into a sentence ("Howdy").
+const bare = (c) => greetingWords(c, 'hello').replace(/[.!?]+$/u, '');
+const FACE = (i, n) => ({ x: 620 + (i - (n - 1) / 2) * 92, y: 105 });
+const CARD = (i, n) => ({ x: 640 + (i - (n - 1) / 2) * 150, y: 270 });
+const SLOT = '<circle r="27" fill="#fffaf0" fill-opacity=".8" stroke="#8a6248" stroke-width="3" stroke-dasharray="7 5"/><text y="11" text-anchor="middle" font-size="30" font-weight="700" fill="#8a6248">?</text>';
+
+// The row of the last greetings at the top, with an empty place for today's.
+async function showRow(ctx, history, slot) {
+  const n = history.length + (slot ? 1 : 0);
+  for (const [i, c] of history.entries()) await ctx.stage.add(`said-${i}`, stamp(c), FACE(i, n), { size: [54, 54], layer: 'front' });
+  if (slot) await ctx.stage.add('said-next', SLOT, FACE(history.length, n), { size: [54, 54], layer: 'front' });
+  return n;
+}
+async function readRow(ctx, history) {
+  for (const [i, c] of history.entries()) {
+    ctx.stage.point?.(`said-${i}`);
+    await ctx.say('piko', greetingWords(c, 'hello'));
+  }
+}
+function clearRow(ctx, n) {
+  for (let i = 0; i < n; i++) ctx.stage.remove(`said-${i}`);
+  ctx.stage.remove('said-next');
+}
+// The guest stands up, comes over and greets: whose words, and counts on.
+async function greets(ctx) {
+  const g = greetingsNow(), c = ctx.character('guest');
+  const today = g ? nextWord(g, c) : c;
+  await ctx.stage.walk(c, STAND.guest);
+  await ctx.say('guest', '{hello}');
+  return today;
+}
+async function welcome(ctx) {
+  await say(ctx, 'piko', G().welcome);
+}
+
 // ---------- The events
 
 const events = {};
+
+events['who-comes-along.greet'] = {
+  async show(ctx) {
+    const step = ctx.cross.greet;
+    if (!step) return {};
+    const g = greetingsNow(), c = ctx.character('guest');
+    await say(ctx, 'piko', G().sees);
+    if (step !== 'riddle') return { step, c };
+    const riddle = planRiddle(g, c, { easy: ctx.plan.group === 'little' }, ctx.random);
+    await say(ctx, 'piko', G().various(c));
+    ctx.cross.row = await showRow(ctx, riddle.history, true);
+    await say(ctx, 'piko', G().lastTime(c));
+    await readRow(ctx, riddle.history);
+    await say(ctx, 'piko', G().joke(c));
+    return { step, c, riddle };
+  },
+  // The faces to choose from, when the riddle is asked.
+  async prepare(ctx, type) {
+    const r = ctx.facts.riddle;
+    if (!r || !type?.endsWith(':predict')) return;
+    for (const [i, w] of r.cards.entries()) await ctx.stage.add(`card-${w}`, `<g transform="scale(1.3)">${stamp(w)}</g>`, CARD(i, r.cards.length), { size: [70, 70], layer: 'front' });
+    ctx.cross.cards = true;
+  },
+  questions: {
+    'P3:predict': (ctx) => riddleSpec(ctx, 'P3'),
+    'P5:predict': (ctx) => riddleSpec(ctx, 'P5'),
+  },
+  async reveal(ctx, result) {
+    const f = ctx.facts, g = greetingsNow();
+    if (!f.step) return;
+    const c = f.c;
+    if (f.step === 'hunch') {
+      const today = await greets(ctx);
+      if (today !== c) {
+        // Piko notices the borrowed word (the player's character only asks).
+        await say(ctx, 'piko', G().hunch(bare(today), today));
+        await say(ctx, 'guest', G().hunchAnswer);
+        noticed(g, 'hunch');
+      }
+      await welcome(ctx);
+      return;
+    }
+    if (f.step === 'suspicion') {
+      await greets(ctx);
+      const history = recent(g, c, ROUNDS_BEFORE * PATTERNS[g.animals[c].pattern].row.length);
+      await say(ctx, 'piko', G().various(c));
+      const n = await showRow(ctx, history, false);
+      await say(ctx, 'piko', G().lastTime(c));
+      await readRow(ctx, history);
+      await say(ctx, 'player', G().askPattern);
+      await say(ctx, 'guest', G().secret);
+      await say(ctx, 'piko', G().listen);
+      clearRow(ctx, n);
+      noticed(g, 'suspicion');
+      await welcome(ctx);
+      return;
+    }
+    // The riddle: the guest really greets, with today's words.
+    const r = f.riddle;
+    if (ctx.cross.cards) for (const w of r.cards) ctx.stage.remove(`card-${w}`);
+    const asked = result && !result.none && result.mine;
+    if (!asked) await say(ctx, 'piko', G().soon);
+    const today = await greets(ctx);
+    ctx.stage.change?.('said-next', stamp(today));
+    const right = asked && result.value === `card-${today}`;
+    if (right) {
+      if (!ctx.agreed) await say(ctx, 'piko', G().predicted);
+    } else await say(ctx, 'piko', G().soToday(c, bare(today)));
+    // The guest explains the pattern and where the borrowed word comes from.
+    const [a, b, d] = wordsOf(g, c);
+    await say(ctx, 'guest', G().explain[r.pattern](bare(a), bare(b), bare(d ?? a)));
+    await say(ctx, 'guest', G().from(bare(b), b));
+    if (right && crack(g, c, ctx.random)) {
+      await say(ctx, 'guest', G().cracked);
+      await say(ctx, 'guest', G().newOne);
+      await say(ctx, 'piko', G().again);
+    } else await say(ctx, 'piko', G().nextTime(c, bare(r.after)));
+    clearRow(ctx, ctx.cross.row ?? 0);
+    await welcome(ctx);
+  },
+};
+// How will the guest say hello today? Only in the riddle, and only for the skill the guest's pattern trains.
+function riddleSpec(ctx, skill) {
+  const r = ctx.facts.riddle;
+  if (!r || r.skill !== skill) return null;
+  return {
+    // {who} in the question is the guest, who does not ask about themselves.
+    childOnly: true, who: 'guest',
+    answer: { kind: 'pick', ids: r.cards.map((w) => `card-${w}`) },
+    correct: `card-${r.today}`, pointAt: (id) => id,
+    say: (id) => G().guess(ctx.facts.c, bare(String(id).replace(/^card-/, ''))),
+  };
+}
 
 // How many are we today?
 events['who-comes-along.how-many'] = {
@@ -215,7 +356,10 @@ export default {
     await Promise.all(['piko', 'player'].map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
     // The guest still waits on the bench and joins in with their own conversation.
     await talk(ctx, 'morning', 'piko', ['guest']);
-    if (ctx.roles.includes('guest')) {
+    // Once the greetings show their pattern, the guest's greeting is a scene of its own (who-comes-along.greet).
+    const g = greetingsNow();
+    ctx.cross.greet = ctx.roles.includes('guest') && g ? stepFor(g, ctx.character('guest')) : null;
+    if (ctx.roles.includes('guest') && !ctx.cross.greet) {
       await talk(ctx, 'guestWaiting', 'piko', ['guest']);
       await stage.walk(ctx.character('guest'), STAND.guest);
     }
