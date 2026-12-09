@@ -110,7 +110,7 @@ test('steps put in the wrong order stand there until somebody climbs up and find
     const { stage, asked } = await run(seed, { first: 'M2:do' });
     if (!asked.includes('M2:do')) continue;
     const text = said(stage);
-    const i = text.indexOf('This one is smaller. It goes further forward.');
+    const i = text.indexOf('This one is smaller. It goes in front.');
     assert.ok(i > 0 && text.slice(0, i).includes("Let's check."), `seed ${seed}`);
     mended += 1;
   }

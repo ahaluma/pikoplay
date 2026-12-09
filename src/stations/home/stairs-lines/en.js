@@ -23,10 +23,10 @@ export default {
   colourSay: ['The red one.', 'The yellow one.', 'The blue one.', 'The green one.', 'The pink one.'],
   together: ['We stand them up together.', 'Everybody helps. One step each.'],
   restSteps: ['We stand the others up together.', 'And now the others.'],
-  looksLikeStairs: ['Small to big. That is a staircase.', 'Now it looks like a staircase again.'],
+  looksLikeStairs: ['From small to big. Now it is a staircase.', 'Now it looks like a staircase again.'],
   tryIt: ['I will try it.', 'I will climb up and see.'],
-  tooHigh: 'This one is too high. My foot does not reach.',
-  smallerForward: 'This one is smaller. It goes further forward.',
+  tooHigh: "This one is too high. My foot can't reach.",
+  smallerForward: 'This one is smaller. It goes in front.',
   nowStairs: ['Now every step is one block higher.', 'Now I can climb up, step by step.'],
 
   // ---------- Two steps compared
@@ -51,7 +51,7 @@ export default {
     [['p', 'Can I get them from under the platform?'], ['a', 'Yes. It is your turn.']],
   ],
   oneMore: (k) => `The step before has ${blocks(k - 1)}. This one needs ${blocks(k)}.`,
-  tooManyBlocks: (x) => (x === 1 ? 'One block too many. It comes off.' : `${cap(NUMBER[x])} blocks too many. They come off.`),
+  tooManyBlocks: (x) => (x === 1 ? 'That is one block too many. It comes off.' : `That is ${NUMBER[x]} blocks too many. They come off.`),
   tooFewBlocks: (x) => (x === 1 ? 'One block is still missing.' : `${cap(NUMBER[x])} blocks are still missing.`),
   fitsNow: ['Now it is one block higher than the one before.', 'That fits. One more than the step before.'],
 
@@ -66,6 +66,6 @@ export default {
   // ---------- Going on
   moveOn: [
     [['a', 'That was a great jump.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Back to the crossroads.']],
-    [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'We go to the crossroads.']],
+    [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };
