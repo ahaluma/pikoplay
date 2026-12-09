@@ -91,7 +91,8 @@ async function showRow(ctx, history, slot) {
 async function readRow(ctx, history) {
   for (const [i, c] of history.entries()) {
     ctx.stage.point?.(`said-${i}`);
-    await ctx.say('piko', greetingWords(c, 'hello'));
+    // Piko reads the row out, greeting after greeting: that belongs together and stays with her.
+    await ctx.say('piko', greetingWords(c, 'hello'), { keep: true });
   }
 }
 function clearRow(ctx, n) {

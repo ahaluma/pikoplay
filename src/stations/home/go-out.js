@@ -35,17 +35,17 @@ export async function goOut(ctx, talk, asking = asks(ctx)) {
     return fillLine(ctx, Array.isArray(v) ? ctx.pick(v) : v);
   };
   await stage.look('piko', 'player');
-  await ctx.say('piko', line(L.ask));
+  await ctx.say('piko', line(L.ask), { keep: true });
   const yes = await stage.answer({ kind: 'yesno' });
   if (yes !== null) await ctx.say('player', yes ? L.yes : L.no);
   if (yes !== false) {
-    await ctx.say('piko', line(L.goOut));
+    await ctx.say('piko', line(L.goOut), { keep: true });
     await walkOut(ctx.roles);
     return;
   }
   // We stay at home: the day ends here.
   out.stay = true;
-  await ctx.say('piko', line(L.stay));
+  await ctx.say('piko', line(L.stay), { keep: true });
   if (ctx.roles.includes('guest')) {
     const g = ctx.character('guest');
     await ctx.say('guest', line(L.guestGoes));

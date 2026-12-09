@@ -138,7 +138,19 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     facts: {},
     pick: (list) => list[Math.floor(random() * list.length)],
     // Somebody says a sentence. role: 'player' | 'piko' | 'guest'.
-    async say(role, text) {
+    // keep: the sentence stays with this speaker whatever was said before (a script pins what only they can say).
+    async say(role, text, { keep = false } = {}) {
+      // A dialogue, never a monologue (docs/concept.md): nobody says more than two sentences in a row. A third
+      // one goes to another friend, unless it speaks of the speaker themselves ("I will get the spoons.") or
+      // belongs to what they are doing (counting).
+      const counting = /^[\p{L}-]+[.!]$/u.test(text);
+      // Only Piko and the guest hand over to each other: somebody passing by or selling speaks for themselves.
+      const FRIENDS = ['piko', 'guest'];
+      if (ctx.turn?.who === role && ctx.turn.n >= 2 && FRIENDS.includes(role) && !keep && !counting && !ctx.keepSpeaker && !OWN.test(text)) {
+        const other = FRIENDS.find((r) => r !== role && roles.includes(r));
+        if (other) role = other;
+      }
+      if (!counting) ctx.turn = ctx.turn?.who === role ? { who: role, n: ctx.turn.n + 1 } : { who: role, n: 1 };
       ctx.talk = said(ctx.talk, role);
       await stage.say(character[role], withGreeting(text, character[role]));
     },
@@ -206,6 +218,9 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
   };
   return ctx;
 }
+
+// Words with which a speaker speaks of themselves: such a sentence stays with them.
+const OWN = /\b(I|I'm|I'll|me|my|mine|myself|ich|mich|mir|mein\w*|\{hello\}|\{bye\})\b/i;
 
 // Answers that are said aloud. Doing something (tapping each, putting out, splitting) speaks for itself.
 const SPOKEN = ['number', 'words', 'yesno', 'side', 'pick'];
@@ -405,7 +420,14 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       const q = chooseQuestion(plan, { questions: allowed }, { asked: ctx.asked });
       let result = null;
       await scene.prepare?.(ctx, q ? model.question[q].type : null);
-      if (types.length) ({ state, result } = await ask(ctx, scene, { q, types, day, state }));
+      // Who claims, asks, answers and says "Let's check." is chosen with care, so those sentences stay with
+      // their speakers.
+      ctx.keepSpeaker = true;
+      try {
+        if (types.length) ({ state, result } = await ask(ctx, scene, { q, types, day, state }));
+      } finally {
+        ctx.keepSpeaker = false;
+      }
       await scene.reveal?.(ctx, result);
       // The script may choose the way on (the follow-up comes only when bread is really short).
       if (scene.next) chosen = scene.next(ctx, options.filter((o) => o.event === event)) ?? chosen;
