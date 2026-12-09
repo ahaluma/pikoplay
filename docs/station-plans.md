@@ -807,6 +807,25 @@ again) in their own PR.
   character jump once and a friend counts along. Too many jumps are more fun; too few, and the friend says how many
   are still to go. Then everybody jumps wildly.
 
+### Snakes in the jumping room (new, approved 9 December 2026)
+
+The second step of part 2 B: the patterns of soft blocks, activity "Snakes in the jumping room"
+(`src/stations/home/soft-patterns.js`). The supply lies on the baskets: one block of each kind, and whatever the
+child takes, a new one of that kind lies there again. The youngest get sphere and cube only; from five any two of
+sphere, cube and cylinder, and the third lies there too, to tell apart.
+
+- A friend lays a snake: sphere, cube, sphere, cube. How does it go on? Lay the next blocks (P3 do, by tap or
+  drag), which block comes next (P3 recognize), which block goes at the very end, past the gap (P3 predict), or a
+  friend says "next comes a sphere" (P3 check). The block the child lays stays; then somebody says the snake aloud,
+  "sphere, cube, sphere, cube", and swaps the wrong one. The rest is laid together.
+- One block in a long snake is wrong: which one (P4 recognize)? Or one is missing: fill the gap (P4 do). A block
+  the child points at that is right is looked at and stays; the wrong one is swapped after saying the snake aloud.
+- A trickier snake: cube, cube, sphere, or cube, sphere, sphere; from five also sphere, cube, cylinder. Lay the
+  next blocks (P5 do) or which block goes at the very end (P5 predict).
+- A friend lays a short snake at the back (four blocks, six from five): build the same snake in front (P2 do).
+  Somebody compares it with the plan, block by block: "At the top there is a cube here. So a cube goes here too."
+- At the end the snakes are cleared away and everybody jumps on the mat, as with the shapes (the same scene).
+
 ## Pond: over the ditch (approved 9 December 2026)
 
 From Eulentour T2 "Über den Graben" (`js/stationen/teich/T2.js`, sentences in `js/stationen/teich/saetze.js`:

@@ -96,9 +96,10 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'basket:0' to 'basket:3'   the baskets of soft blocks, one per shape      'solid:0' to 'solid:7'   blocks on the floor
 //   'row:0' to 'row:4'   blocks standing in a row      'slope', 'slope:top', 'slope:end', 'slope:away'   the soft
 //                        slope, a block on top of it, at its foot, rolled on
+//   'snake:0' to 'snake:8'   a snake of blocks on the floor   'plan:0' to 'plan:8'   the snake to copy, behind it
 export const PLACES = ['recipe', 'carton', 'bowl', 'tin', 'egg', 'pile', 'oven', 'in', 'fridge', 'by', 'stand', 'left', 'right',
   'seat', 'wait', 'dish', 'napkin', 'spoon', 'chair', 'spare', 'dishes', 'spoons', 'cake', 'sandwiches', 'table', 'door',
-  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'play', 'lie', 'sit', 'under', 'mat', 'basket', 'solid', 'row', 'slope'];
+  'room', 'box', 'toy', 'block', 'shapes', 'ball', 'teddy', 'hide', 'hideout', 'seek', 'play', 'lie', 'sit', 'under', 'mat', 'basket', 'solid', 'row', 'slope', 'snake', 'plan'];
 export function place(name, L) {
   const parts = String(name).split(':');
   const [a, b, c] = parts, i = Number(b), j = Number(c);
@@ -126,6 +127,7 @@ export function place(name, L) {
   if (a === 'basket') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < BASKETS.length ? field(BASKETS[i], 7.45, 0.7, 0.5) : null;
   if (a === 'solid') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < SOLID_AT.length ? field(SOLID_AT[i][0], SOLID_AT[i][1], 0.4, 0.4) : null;
   if (a === 'row') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < 5 ? field(5.8 + 1.5 * i, 6.2, 0.45, 0.45) : null;
+  if (a === 'snake' || a === 'plan') return parts.length === 2 && Number.isInteger(i) && i >= 0 && i < 9 ? field(3.2 + 1.05 * i, a === 'plan' ? 5.3 : 6.15, 0.45, 0.45) : null;
   if (a === 'slope' && SLOPE[b ?? 'base']) return field(...SLOPE[b ?? 'base'], 0.45, 0.4);
   if (a === 'mat') return parts.length === 2 && ON_MAT[b] !== undefined ? field(ON_MAT[b], 6.55, 0.6, 0.4) : null;
   if (a === 'room') return parts.length === 2 && ROOM_WAIT[b] !== undefined ? field(ROOM_WAIT[b], ROOM_FLOOR, 0.6, 0.4) : null;

@@ -24,6 +24,7 @@ import layTable from '../src/stations/home/lay-table.js';
 import tidyRoom from '../src/stations/home/tidy-room.js';
 import buildStairs from '../src/stations/home/build-stairs.js';
 import softShapes from '../src/stations/home/soft-shapes.js';
+import softPatterns from '../src/stations/home/soft-patterns.js';
 import crossDitch from '../src/stations/pond/cross-ditch.js';
 import meadow from '../src/stations/crossroads/meadow.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
@@ -31,7 +32,7 @@ import { seeded } from '../tools/simulate.mjs';
 
 import tidyTreehouse from '../src/stations/treehouse/tidy-treehouse.js';
 import playTreehouse from '../src/stations/treehouse/play-treehouse.js';
-const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'share-snack': shareSnack, 'pour-juice': pourJuice, 'who-comes-along': whoComesAlong, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'cross-ditch': crossDitch, meadow };
+const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'share-snack': shareSnack, 'pour-juice': pourJuice, 'who-comes-along': whoComesAlong, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow };
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {
