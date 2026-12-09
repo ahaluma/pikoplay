@@ -147,6 +147,8 @@ The rebuild does not copy everything at once. It takes over one part at a time, 
 
 Every step is its own pull request, is playable or testable, and is accepted before the next one starts.
 
+**Where it stands (9 December 2026):** steps 1 to 7 are done, and German is done for every station. Next are Nepali (step 8) and the test with children (step 9). The current state is in [the state of the work](handoff.md).
+
 1. **Concept** (this document).
 2. **Data model and controller:** skills, questions, phrasing by age, setup knobs, memory, anchors, state trees, the controller with the review fixes, the rotating cast. Tests and checks in GitHub Actions.
 3. **First station, in English:** the pond (feeding the ducks), from start to end, in the one station format, with the rotating cast and the real controller. This fixes the station format. Three pull requests, because the pond needs the whole stage first:

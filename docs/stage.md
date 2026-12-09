@@ -107,13 +107,13 @@ Eulentour's staircase of posts is not a part to mend here; the steps are part of
 
 ## The playground
 
-`src/stage/backdrops/playground.js` is the playground on the shared grid, for now with the slide: a ladder up to
+`src/stage/backdrops/playground.js` is the playground on the shared grid, in four parts. The slide part has a ladder up to
 a platform and a red chute down to the sand on the right. Whoever waits stands in a line on the path, from the
 ladder to the left (places `line:i`, or `wide:i` when they stand far apart), so the first is the one at the
 ladder. The children of the playground are side characters with seats of their own (`kid0` to `kid5`): animals
 that are neither the player's character nor the guest. Whoever slides walks to `ladder`, up to `top`, down to
-`bottom` and runs off to `away`. `playgroundBackdrop(part)` paints one part of the playground: `'slide'` or
-`'van'`. The van part has the ice-cream van with the seller (seat `seller`) in its window; the lower body is in
+`bottom` and runs off to `away`. `playgroundBackdrop(part)` paints one part of the playground: `'slide'`, `'van'`,
+`'pond'` or `'seesaw'`. The van part has the ice-cream van with the seller (seat `seller`) in its window; the lower body is in
 front of the seller. Places: the queue on the path (`queue:i`, the first at the van), the cone holders on the
 counter (`holder:0` to `holder:3`), scoops on the counter (`counter:0` to `counter:8`), the chain of rings under
 the roof (`chain:0` to `chain:6`, with `hook:0` and `hook:1`), spare rings (`loose:0` to `loose:2`), the bench
