@@ -6,7 +6,7 @@ import { CHARACTERS, PICKABLE, PIKO } from '../content/characters.js';
 import { CHARACTERS as ROLES } from '../content/model/figures.js';
 import { DRAWING, BACK, FIGURES, HEAD_Y, HEAD_H, HALF_WIDTH, SCALE, stamp } from '../src/stage/figures.js';
 import { voiceOf, distinct, chooseDeviceVoice, PACE, speakingRate, MIN_RATE } from '../src/stage/voices.js';
-import { Speaker, forEar } from '../src/stage/speech.js';
+import { Speaker, forEar, sayAs } from '../src/stage/speech.js';
 import { THINGS, THING_SIZE, thingPicture, dotPicture, SIDEWAYS } from '../src/stage/things.js';
 import { magnet, pulled, tapRadius, handMove, MIN_TARGET } from '../src/stage/input.js';
 import { Stage, INTERFACE, seatOf, namedPlace } from '../src/stage/stage.js';
@@ -75,6 +75,9 @@ test('the speaker speaks in the character\'s voice, and waits without sound', as
   assert.equal(spoken.length, 1);
   assert.throws(() => s.speak('queen', 'Hi.'), /No voice/);
   assert.equal(forEar('One …  two.'), 'One two.');
+  assert.equal(sayAs('Schau mal, Elstern! Eine Elster fliegt weg.', 'de'), 'Schau mal, Els-tern! Eine Els-ter fliegt weg.');
+  assert.equal(sayAs('Die Eltern schauen zu.', 'de'), 'Die Eltern schauen zu.');
+  assert.equal(sayAs('Look, magpies!', 'en'), 'Look, magpies!');
 });
 
 test('every thing has a picture and a size; dot pictures go to twenty', () => {
