@@ -19,14 +19,15 @@ export default {
   // ---------- Ankommen (Eulentour ankommen.*, schaden.*)
   arrive: [
     [['a', '{Schau|Schaut}, die Brücke ist kaputt.'], ['b?', 'Das Hochwasser war in der Nacht hier.'], ['p', 'Wie kommen wir jetzt hinüber?'], ['a', 'Wir reparieren sie. Dort steht die Brückenkiste.']],
-    [['a', 'Da fehlt etwas an der Brücke.'], ['b?', 'Das Wasser hat es mitgenommen.'], ['p', 'Können wir das reparieren?'], ['a', 'Ja. In der Kiste ist alles, was wir brauchen.']],
+    [['a', 'Mit der Brücke stimmt etwas nicht.'], ['b?', 'Das Wasser hat es mitgenommen.'], ['p', 'Können wir das reparieren?'], ['a', 'Ja. In der Kiste ist alles, was wir brauchen.']],
   ],
   damage: ['Im Geländer fehlen Latten.', 'Im Geländer sind Lücken.'],
+  damageSwapped: ['Das Geländer sieht anders aus als sonst.', 'Das Hochwasser hat am Geländer gerüttelt.'],
   get: ['Ich hole die Latten heraus.', 'Ich mache die Kiste auf.'],
-  getMine: [[['p', 'Soll ich die Latten herausholen?'], ['a', 'Ja, bitte. Da sind sie.']]],
+  getMine: [[['p', 'Soll ich die Latten herausholen?'], ['a', 'Ja, bitte. Mach die Kiste auf.']]],
 
   // ---------- Sortieren (Eulentour sort.*)
-  muddled: ['In der Kiste liegt alles durcheinander. So finden wir keine.', 'So ein Durcheinander. So finden wir keine.'],
+  muddled: ['Die Latten liegen alle durcheinander. So finden wir keine.', 'So ein Durcheinander. So finden wir keine.'],
   iSort: ['Ich lege gleiche Farben zusammen.', 'Ich sortiere sie.'],
   sorted: (c) => `Jetzt liegt ${cap(F[c])} bei ${cap(F[c])}.`,
   claimSorted: 'Alles sortiert.',
@@ -75,7 +76,7 @@ export default {
   // ---------- Der Boden (Eulentour boden.*, hin.*)
   damageFloor: ['Im Boden ist ein Loch.', 'Im Boden fehlen Bretter.'],
   getBoards: ['Ich hole die Bretter heraus.', 'Ich mache die Kiste auf.'],
-  getBoardsMine: [[['p', 'Soll ich die Bretter herausholen?'], ['a', 'Ja, bitte. Da sind sie.']]],
+  getBoardsMine: [[['p', 'Soll ich die Bretter herausholen?'], ['a', 'Ja, bitte. Mach die Kiste auf.']]],
   twoBoards: ['Das hier ist lang, und das hier ist kurz.', 'Hier sind zwei Bretter.'],
   boardSay: (long) => (long ? 'Das lange.' : 'Das kurze.'),
   tryIt: 'Ich probiere es aus.',
@@ -92,9 +93,9 @@ export default {
   leftOverBoards: (k) => (k === 1 ? 'Ein Brett ist übrig. Das kommt zurück in die Kiste.' : `${cap(ZAHL[k])} Bretter sind übrig. Die kommen zurück in die Kiste.`),
   holeFits: (n) => `${cap(ZAHL[n])} Bretter passen hinein.`,
   floorWhole: 'Jetzt ist der Boden wieder ganz.',
-  upToHole: (n) => `Bis zum Loch lagen schon ${ZAHL[n]} Bretter.`,
+  upToHole: (n) => (n === 1 ? 'Vor den neuen Brettern lag schon ein altes Brett.' : `Vor den neuen Brettern lagen schon ${ZAHL[n]} alte Bretter.`),
   numberSay: (n) => `${cap(ZAHL[n])}.`,
-  togetherIs: (t) => `Zusammen sind es ${ZAHL[t]} Bretter.`,
+  togetherIs: (t) => `Mit den neuen sind es ${ZAHL[t]} Bretter.`,
   standOn: (i) => `Ich stehe auf dem ${TEN[i]} Brett.`,
   placeBoard: (i) => `das ${TE[i]} Brett`,
   thisBoard: 'Das hier.',
@@ -104,8 +105,13 @@ export default {
   // ---------- Hinüber (Eulentour hin.*, weiter.*)
   holds: ['Die Brücke hält.', 'Die Brücke wackelt gar nicht mehr.'],
   moveOn: [
-    [['a', 'Das haben wir zusammen geschafft.'], ['b?', 'Ja. Die Brücke ist wieder heil.'], ['p', 'Gehen wir hinüber?'], ['a', 'Dann los.']],
-    [['a', 'Die Kiste bleibt hier. Für das nächste Mal.'], ['p', 'Können wir jetzt hinüber?'], ['a', 'Ja, komm.']],
+    [['a', 'Das haben wir zusammen geschafft.'], ['b?', 'Ja. Die Brücke ist wieder heil.'], ['p', 'Probieren wir sie aus?'], ['a', 'Dann los.']],
+    [['a', 'Die Kiste bleibt hier. Für das nächste Mal.'], ['p', 'Können wir jetzt drauf?'], ['a', 'Ja, komm.']],
+  ],
+  // Der Spielplatz liegt hinter der Brücke. Heute gehen sie zurück zum Wegweiser.
+  goBack: [
+    [['p', 'Gehen wir jetzt weiter zum Spielplatz?'], ['a', 'Das Reparieren hat lange gedauert. Erst mal zurück zum Wegweiser.'], ['b?', 'Der Weg zum Spielplatz ist jetzt wieder frei.']],
+    [['a', 'Jetzt kommen alle wieder zum Spielplatz.'], ['p', 'Und wohin gehen wir?'], ['a', 'Zurück zum Wegweiser. Dann sehen wir weiter.']],
   ],
 
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),

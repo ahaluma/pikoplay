@@ -10,7 +10,7 @@
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { SLATS, BOARDS, STAND, OFF, SLOT, SHELF, BOX, BOARD, ON, ACROSS, PICTURES, SIZE } from './scene.js';
+import { SLATS, BOARDS, STAND, OFF, SLOT, SHELF, BOX, BOARD, ON, PICTURES, SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
 const MOVE = 360;
@@ -23,7 +23,7 @@ const open = (ctx) => ctx.floor.hole.filter((i) => !ctx.floor.laid[i]);
 
 // ---------- Boards
 
-async function newBoard(ctx, at, kind = 'board') {
+async function newBoard(ctx, at, kind = 'fresh') {
   const f = ctx.floor, id = `board-${(f.next += 1)}`;
   await ctx.stage.add(id, PICTURES[kind](), BOX, { size: SIZE[kind], layer: 'things' });
   await ctx.stage.move(id, at, MOVE);
@@ -250,9 +250,12 @@ export default {
     if (f.model) await back(ctx, f.model);
     stage.change('box', PICTURES.box());
     await talk(ctx, 'moveOn');
+    // Everybody tries the bridge: it holds. The playground behind it is for another outing, so they walk
+    // back the way they came, to the signpost.
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), ON[3 + i], 1600 + i * 250)));
     await tell(ctx, 'holds');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: ACROSS.x + 400 + i * 120, y: ACROSS.y })));
+    await talk(ctx, 'goBack');
+    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y })));
   },
   events,
 };

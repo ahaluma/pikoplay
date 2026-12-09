@@ -247,8 +247,9 @@ the bridge is only broken when it has something for the child.
 cannot get across like this." The bridge box stands on the bank with the plan and the parts. On each visit one
 part is broken, not the same as last time: the **railing** (slats are missing) or the **floor** (there is a hole).
 Whoever's turn it is gets the parts out of the box (it rotates, the player's character too: "Shall I get the
-slats out?"). The child puts the slats or boards in by tap or drag; the gaps pull them in. Then everybody walks
-across, and the bridge holds.
+slats out?"). The child puts the slats or boards in by tap or drag; the gaps pull them in. Then everybody steps
+onto the bridge, and it holds. The playground behind it is for another outing: they say so and walk back to the
+signpost. New boards are lighter than the old ones, so one sees what was laid today.
 
 **Skills:** P1 to P7 patterns (sort, copy, continue, gaps and mistakes, longer patterns, transfer, the core),
 M1 compare length, M5 measure with units, N18 count on, N11 ordinal numbers.
