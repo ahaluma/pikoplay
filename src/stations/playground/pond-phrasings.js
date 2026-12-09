@@ -8,4 +8,4 @@ export default { en, de };
 
 // Questions whose wording here uses other terms than the shared wording: where Pip lands, not how many there are
 // then; how many hops Pip needs to the fly; how many hops are still missing to get home.
-export const TERMS = { 'N16:predict': [], 'N17:predict': [], 'N15:recognize': ['how many'], 'N15:apply': ['how many', 'missing'] };
+export const TERMS = { 'N16:predict': [], 'N17:predict': [], 'N9-more:predict': [], 'N9-fewer:predict': [], 'N15:recognize': ['how many'], 'N15:apply': ['how many', 'missing'] };

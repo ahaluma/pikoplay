@@ -13,17 +13,20 @@ import pond from '../src/stations/pond/feed-ducks.js';
 import whoComesAlong from '../src/stations/crossroads/who-comes-along.js';
 import bakeCake from '../src/stations/home/bake-cake.js';
 import layTable from '../src/stations/home/lay-table.js';
+import frogPond from '../src/stations/playground/frog-pond.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS = { 'feed-ducks': pond, 'who-comes-along': whoComesAlong, 'bake-cake': bakeCake, 'lay-table': layTable };
+const SCRIPTS = { 'feed-ducks': pond, 'who-comes-along': whoComesAlong, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond };
 const ONE = /^N9-(more|fewer)-/, MORE = /^N1[67]-/;
 // The events where something comes or goes.
-const EVENTS = ['feed-ducks.land', 'who-comes-along.arrives', 'who-comes-along.leaves', 'bake-cake.new-carton', 'bake-cake.crack', 'lay-table.doorbell'];
+const EVENTS = ['feed-ducks.land', 'who-comes-along.arrives', 'who-comes-along.leaves', 'bake-cake.new-carton', 'bake-cake.crack', 'lay-table.doorbell', 'frog-pond.forward', 'frog-pond.back'];
+// Pip's hops name the pad he sits on, which may be the 1: only the questions about one hop are checked there.
+const PADS = ['frog-pond.forward', 'frog-pond.back'];
 
 async function answersOf(age, seed) {
   const random = seeded(seed);
-  let run = newRun(model, { age, stations: ['pond', 'crossroads', 'home'], now: 1 });
+  let run = newRun(model, { age, stations: ['pond', 'crossroads', 'home', 'playground'], now: 1 });
   const out = [];
   let p;
   while ((p = thoroughPlan(model, run, { random }))) {
@@ -42,8 +45,8 @@ test('one more and one fewer say one; adding and taking away bring more than one
   for (const age of [4, 5, 6]) {
     for (const a of await answersOf(age, age * 7)) {
       if (!EVENTS.includes(a.event)) continue;
-      if (ONE.test(a.question)) { seen.one += 1; assert.match(a.text, /\b(one|One|eins|Eins|eine|Eine|einer|ein Ei)\b/, `${a.question}: ${a.text}`); }
-      if (MORE.test(a.question)) { seen.more += 1; assert.doesNotMatch(a.text, /\b1\b/, `${a.question}: ${a.text}`); }
+      if (ONE.test(a.question)) { seen.one += 1; assert.match(a.text, /\b(one|One|eins|Eins|eine|Eine|einer|ein Ei|ein Blatt)\b/, `${a.question}: ${a.text}`); }
+      if (MORE.test(a.question) && !PADS.includes(a.event)) { seen.more += 1; assert.doesNotMatch(a.text, /\b1\b/, `${a.question}: ${a.text}`); }
     }
   }
   assert.ok(seen.one > 0 && seen.more > 0, JSON.stringify(seen));

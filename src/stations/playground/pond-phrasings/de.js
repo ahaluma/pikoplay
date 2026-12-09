@@ -62,6 +62,19 @@ export default {
     big: ['{figure} sitzt auf der {n} und hüpft {k} Blätter zurück. Wo landet er?', 'Von der {n} hüpft {figure} {k} Blätter zurück. Wo landet er?'],
     school: ['{figure} sitzt auf der {n}. Er hüpft {k} Blätter zurück. Auf welcher Seerose landet er?', 'Von der {n} hüpft {figure} {k} Blätter zurück. Wo landet er?'],
   },
+  // Erst ein Blatt, später mehr (9. Dezember 2026): ein Sprung nach vorne oder zurück.
+  'N9-more:predict': {
+    little: ['{figure} sitzt auf der {m}. Ein Blatt nach vorne. Wo dann?', 'Er hüpft ein Blatt nach vorne. Wo landet er?'],
+    middle: ['{figure} hüpft von der {m} ein Blatt nach vorne. Wo landet er?', '{figure} hüpft ein Blatt nach vorne. Wo landet er?'],
+    big: ['{figure} sitzt auf der {m} und hüpft ein Blatt nach vorne. Wo landet er?', 'Von der {m} hüpft {figure} ein Blatt nach vorne. Wo landet er?'],
+    school: ['{figure} sitzt auf der {m}. Er hüpft ein Blatt nach vorne. Auf welcher Seerose landet er?', 'Von der {m} hüpft {figure} nur ein Blatt nach vorne. Wo landet er?'],
+  },
+  'N9-fewer:predict': {
+    little: ['{figure} sitzt auf der {n}. Ein Blatt zurück. Wo dann?', 'Er hüpft ein Blatt zurück. Wo landet er?'],
+    middle: ['{figure} sitzt auf der {n} und hüpft ein Blatt zurück. Wo landet er?', '{figure} hüpft ein Blatt zurück. Wo landet er?'],
+    big: ['{figure} sitzt auf der {n} und hüpft ein Blatt zurück. Wo landet er?', 'Von der {n} hüpft {figure} ein Blatt zurück. Wo landet er?'],
+    school: ['{figure} sitzt auf der {n}. Er hüpft ein Blatt zurück. Auf welcher Seerose landet er?', 'Von der {n} hüpft {figure} nur ein Blatt zurück. Wo landet er?'],
+  },
   'N15:recognize': {
     little: ['Wie viele Sprünge bis zur Fliege?', 'Wie viele Sprünge braucht {figure}?'],
     middle: ['Wie viele Sprünge braucht {figure} bis zur Fliege?', 'Die Fliege sitzt auf der {n}. Wie viele Sprünge braucht {figure}?'],

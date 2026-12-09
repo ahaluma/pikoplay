@@ -62,6 +62,19 @@ export default {
     big: ['{figure} sits on the {n} and hops {k} pads back. Where will he land?', 'From the {n}, {figure} hops {k} pads back. Where will he land?'],
     school: ['{figure} sits on the {n}. He hops {k} pads back. Which pad will he land on?', 'From the {n}, {figure} hops {k} pads back. Where will he land?'],
   },
+  // One pad first, later more (decided 9 December 2026): one hop forward or back.
+  'N9-more:predict': {
+    little: ['{figure} is on the {m}. One hop forward. Where then?', 'He hops one pad forward. Where then?'],
+    middle: ['{figure} is on the {m} and hops one pad forward. Where will he land?', '{figure} hops one pad forward. Where will he land?'],
+    big: ['{figure} sits on the {m} and hops one pad forward. Where will he land?', 'From the {m}, {figure} hops one pad forward. Where will he land?'],
+    school: ['{figure} sits on the {m}. He hops one pad forward. Which pad will he land on?', 'From the {m}, {figure} hops just one pad forward. Where will he land?'],
+  },
+  'N9-fewer:predict': {
+    little: ['{figure} is on the {n}. One hop back. Where then?', 'He hops one pad back. Where then?'],
+    middle: ['{figure} is on the {n} and hops one pad back. Where will he land?', '{figure} hops one pad back. Where will he land?'],
+    big: ['{figure} sits on the {n} and hops one pad back. Where will he land?', 'From the {n}, {figure} hops one pad back. Where will he land?'],
+    school: ['{figure} sits on the {n}. He hops one pad back. Which pad will he land on?', 'From the {n}, {figure} hops just one pad back. Where will he land?'],
+  },
   'N15:recognize': {
     little: ['How many hops to the fly?', 'How many hops does {figure} need?'],
     middle: ['How many hops does {figure} need to the fly?', 'The fly is on the {n}. How many hops for {figure}?'],

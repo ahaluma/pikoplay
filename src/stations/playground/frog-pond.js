@@ -15,7 +15,7 @@
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { HAND_WAIT_MS } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk, lineOf, numberCards } from '../story.js';
+import { linesFor, text as storyText, talk as storyTalk, lineOf, numberCards, oneOrMore } from '../story.js';
 import { frogName, planName, rememberName } from '../../core/frog-name.js';
 import { LINES } from './pond-lines.js';
 import PHRASINGS from './pond-phrasings.js';
@@ -303,13 +303,20 @@ events['frog-pond.bigger'] = {
 events['frog-pond.forward'] = {
   async show(ctx) {
     await bringInto(ctx, 'forward');
-    const p = ctx.v.pip, k = hopsUpTo(ctx, home(ctx) - 1 - p);
+    // One pad first, later more (decided 9 December 2026): one for a child who practises one more.
+    const p = ctx.v.pip, most = home(ctx) - 1 - p;
+    const k = oneOrMore(ctx, 'frog-pond.forward', ['N9-more'], ['N16'], Math.max(2, hopsUpTo(ctx, most)), most);
     ctx.stage.point?.(padId(p));
     await ctx.say(caller(ctx), L().padsForward(k));
     return { p, k, q: p + k, shift: Math.floor(ctx.random() * 3), vars: { m: p, k, things: L().things.pads } };
   },
   questions: {
-    'N16:predict': (ctx) => ({
+    'N9-more:predict': (ctx) => (ctx.facts.k === 1 ? {
+      vars: { m: ctx.facts.p },
+      answer: { kind: 'number', options: cards(ctx, ctx.facts.q) },
+      correct: ctx.facts.q, say: (v) => L().landsOn(v),
+    } : null),
+    'N16:predict': (ctx) => (ctx.facts.k < 2 ? null : {
       vars: { m: ctx.facts.p, k: ctx.facts.k },
       answer: { kind: 'number', options: cards(ctx, ctx.facts.q) },
       correct: ctx.facts.q, say: (v) => L().landsOn(v),
@@ -363,14 +370,19 @@ events['frog-pond.fly'] = {
 events['frog-pond.back'] = {
   async show(ctx) {
     await bringInto(ctx, 'back');
-    const p = ctx.v.pip, k = hopsUpTo(ctx, p);
+    const p = ctx.v.pip, k = oneOrMore(ctx, 'frog-pond.back', ['N9-fewer'], ['N17'], Math.max(2, hopsUpTo(ctx, p)), p);
     await tell(ctx, 'flyBehind');
     await flyTo(ctx, Math.max(0, p - 1), { high: true });
     await ctx.say(caller(ctx), L().padsBack(k));
     return { p, k, q: p - k, shift: Math.floor(ctx.random() * 3), vars: { n: p, k, things: L().things.pads } };
   },
   questions: {
-    'N17:predict': (ctx) => ({
+    'N9-fewer:predict': (ctx) => (ctx.facts.k === 1 ? {
+      vars: { n: ctx.facts.p },
+      answer: { kind: 'number', options: cards(ctx, ctx.facts.q) },
+      correct: ctx.facts.q, say: (v) => L().landsOn(v),
+    } : null),
+    'N17:predict': (ctx) => (ctx.facts.k < 2 ? null : {
       vars: { n: ctx.facts.p, k: ctx.facts.k },
       answer: { kind: 'number', options: cards(ctx, ctx.facts.q) },
       correct: ctx.facts.q, say: (v) => L().landsOn(v),
