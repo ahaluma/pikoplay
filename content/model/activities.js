@@ -336,11 +336,12 @@ export default [
     orders: [
       // Pip hops along the lily pads, a number track, from 0 to his home: counting along first, then reading and
       // finding numbers, then hopping forward and back, and at last how many hops are still missing to get home.
-      ['frog-pond.count', 'frog-pond.further', 'frog-pond.find', 'frog-pond.read', 'frog-pond.leaf', 'frog-pond.bigger',
+      // His name comes first: Piko names him, and once the pattern is suspected, is today's name right?
+      ['frog-pond.name', 'frog-pond.count', 'frog-pond.further', 'frog-pond.find', 'frog-pond.read', 'frog-pond.leaf', 'frog-pond.bigger',
         'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
       // For the hopping (Eulentour's first-grade level): finding a number first, then forward, the fly, back and
       // home, so a visit of five scenes reaches them.
-      ['frog-pond.find', 'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
+      ['frog-pond.name', 'frog-pond.find', 'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
     ],
     parents: {
       why: 'Lily pads with numbers are a number track: each number has its place, the next one is one further, and a bigger number lies further along. Hopping forward and back is adding and taking away before any plus or minus sign.',
@@ -349,6 +350,8 @@ export default [
     open: [{ id: 'frog-pond.home', what: 'Pip hops home; he and his mum dive into the water.' }],
     end: 'Pip is home and dived with his mum',
     events: [
+      { id: 'frog-pond.name', what: 'Piko calls the baby frog by a name, a different one on each visit, in a pattern. Once the pattern is suspected, the guest says his name for today. Is that right?',
+        questions: ['P3:check', 'P5:check'], layout: 'row', required: true },
       { id: 'frog-pond.count', what: 'A friend counts the pads while Pip hops, and sometimes skips a number. Did they count right?',
         questions: ranged('N3:check', [5, 10]), layout: 'row' },
       { id: 'frog-pond.further', what: 'Pip hops one pad further each time; we count along. Where does he hop now?',

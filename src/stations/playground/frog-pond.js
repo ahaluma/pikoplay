@@ -8,10 +8,15 @@
 // "two pads forward". Nobody judges an answer. Every answer plays out: Pip hops to the pad the child taps, or as
 // many hops as the child says, and lands there; afterwards somebody reads the pad ("This is the five.") or
 // counts the hops, and Pip hops on to the right one (docs/concept.md, "Every answer counts").
+//
+// The baby frog's name changes from visit to visit in a pattern (src/core/frog-name.js): "Pip" in the lines is
+// written {baby}, and everything said here gets today's name (begin wraps ctx.say). Before he hops, the friends
+// talk about his name; once the pattern is suspected, the guest says what he is called today: is that right?
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { HAND_WAIT_MS } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { linesFor, text as storyText, talk as storyTalk, lineOf, numberCards } from '../story.js';
+import { frogName, planName, rememberName } from '../../core/frog-name.js';
 import { LINES } from './pond-lines.js';
 import PHRASINGS from './pond-phrasings.js';
 import { STAND, OFF, PAD, PIP_AT, MUM_AT, FLY_AT, NUMBER_AT, BUZZ, WIND, UNDER, POND_PICTURES as P, POND_SIZE as SIZE } from './scene.js';
@@ -405,16 +410,131 @@ events['frog-pond.tired'] = {
   },
 };
 
+// ---------- What is he called today?
+
+// What is the baby frog called today (Eulentour wieHeisstEr)? Piko calls him by a name as if she knew it for sure.
+// What the others say depends on the phase: first nothing, then doubt, then a name comes back, then the
+// suspicion of a pattern. Only then, with a guest, the guest says what he is called today: is that right (P3 or
+// P5 check)? Piko names him, which shows it. The baby only croaks. Without a guest the player's character says
+// the guest's lines, but only those that are questions; the claim needs the guest.
+const named = (ctx, key, who, vars = {}) => ctx.say(who, storyText(ctx, LINES, key, { baby: ctx.v.baby, ...vars }));
+// The guest says it; without a guest the player's character asks its own question (key: the player's line).
+const guestOr = (ctx, key, playerKey, vars) => (ctx.roles.includes('guest') ? named(ctx, key, 'guest', vars) : playerKey ? named(ctx, playerKey, 'player', vars) : null);
+async function readOut(ctx, history) {
+  await named(ctx, 'nameLast', 'piko');
+  for (const name of history) { ctx.stage.point?.('pip'); await ctx.sayRaw('piko', L().nameOne(name)); }
+}
+events['frog-pond.name'] = {
+  async show(ctx) {
+    const plan = ctx.v.name, { phase } = plan;
+    await ctx.stage.look('piko', 'player');
+    ctx.stage.point?.('pip');
+    if (phase === 'guess' && ctx.roles.includes('guest')) {
+      await named(ctx, 'nameSeeIf', 'guest');
+      await readOut(ctx, plan.history);
+    }
+    return { vars: {} };
+  },
+  questions: {
+    // The skill of the pattern: AB is P3, the longer ones P5. The other type stages nothing.
+    'P3:check': (ctx) => claimFor(ctx, 'P3'),
+    'P5:check': (ctx) => claimFor(ctx, 'P5'),
+  },
+  async reveal(ctx, result) {
+    const plan = ctx.v.name, { phase } = plan, guest = ctx.roles.includes('guest');
+    let right = false;
+    if (phase === 'guess' && result?.mine) {
+      right = result.correct;
+      await named(ctx, 'nameToday', 'piko');
+      // After "Let's check." Piko says how she calls him; she still says he simply has several names.
+      if (ctx.checking) {
+        const [a, b, c] = plan.names;
+        await ctx.say('piko', lineOf(ctx, L().namePattern[plan.pattern], { a, b: b ?? a, c: c ?? a }));
+      }
+      await named(ctx, 'nameMany', 'piko');
+    } else if (phase === 'guess' || phase === 'suspicion') {
+      // The names keep coming back. Piko reads out what she called him last.
+      await guestOr(ctx, 'nameAgain', 'playerAgain');
+      await readOut(ctx, plan.history);
+      await named(ctx, 'nameIs', 'piko');
+      await guestOr(ctx, 'nameSuspect', 'playerSuspect');
+      await named(ctx, 'nameSure', 'piko');
+      await named(ctx, 'nameWatch', guest ? 'guest' : 'piko');
+    } else {
+      await named(ctx, 'nameIs', 'piko');
+      if (phase === 'sure') {
+        if (guest) await named(ctx, 'nameHello', 'guest');
+      } else if (phase === 'doubt') {
+        // Does Piko really know his name?
+        if (plan.before && plan.before !== plan.today) {
+          await guestOr(ctx, 'nameDoubt', 'playerDoubt', { before: plan.before });
+          await named(ctx, 'nameSure', 'piko');
+        } else {
+          await named(ctx, 'nameHow', guest ? 'guest' : 'player');
+          await named(ctx, 'nameSees', 'piko');
+        }
+        if (guest) await named(ctx, 'nameAsk', 'player');
+      } else {
+        // The name is not new. Nobody thinks of a pattern yet.
+        await guestOr(ctx, 'nameHunch', 'playerHunch');
+        await named(ctx, 'nameSure', 'piko');
+      }
+    }
+    await ctx.stage.gesture?.(ctx.character('piko'), 'wonder');
+    await named(ctx, 'nameCroak', 'piko');
+    const { state, cracked } = rememberName(ctx.v.nameState, { today: plan.today, right, phase }, ctx.plan.group === 'little' ? 3 : 5, ctx.random);
+    ctx.plan.frogName = state;
+    if (cracked && guest) {
+      await named(ctx, 'nameCracked', 'guest');
+      await named(ctx, 'nameNew', 'piko');
+    }
+    // Then the story goes on: where he lives, the numbers, and that he does not know them yet.
+    await intro(ctx);
+  },
+};
+// The guest's claim, in the guess phase, when the pattern trains this skill. Right about half the time.
+function claimFor(ctx, skill) {
+  const plan = ctx.v.name;
+  if (plan.phase !== 'guess' || plan.guess?.skill !== skill || !ctx.roles.includes('guest')) return null;
+  const { candidate } = plan.guess;
+  return {
+    childOnly: true, who: 'guest', claim: L().nameClaim(candidate),
+    answer: { kind: 'yesno' }, correct: candidate === plan.today, say: (v) => L().right(v),
+  };
+}
+async function intro(ctx) {
+  const H = ctx.v.home;
+  ctx.stage.point?.('frog-mum');
+  await tell(ctx, 'livesThere', 'piko');
+  await ctx.say('piko', L().numbers(H));
+  ctx.stage.point?.('pip');
+  await tell(ctx, 'small', 'piko');
+  await tell(ctx, 'help', ctx.roles.includes('guest') ? 'guest' : 'piko');
+}
+
+// The questions name the frog by the station's figure; it is today's name, set when the visit begins (one visit
+// at a time plays).
+let babyToday = 'Pip';
+const withFigure = (words) => Object.defineProperty({ ...words }, 'figure', { get: () => babyToday, enumerable: true });
+
 // ---------- Arriving, going home, diving and going on
 
 export default {
   activity: 'frog-pond',
-  words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
+  words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, withFigure(l.words)])),
   phrasings: PHRASINGS,
   unstaged: {},
   async begin(ctx) {
     const { stage } = ctx, H = ctx.world.home;
-    ctx.v = { home: H, pip: 0, fly: false, leaf: false };
+    // Today's name: from what the pond remembers (ctx.plan.frogName), counted on after the name scene.
+    const nameState = frogName(ctx.plan.frogName ?? null, ctx.plan.group === 'little' ? 3 : 5, ctx.random);
+    const name = planName(nameState, ctx.random);
+    ctx.v = { home: H, pip: 0, fly: false, leaf: false, nameState, name, baby: name.today };
+    babyToday = name.today;
+    // Every line says {baby} for the frog; it gets today's name here. sayRaw: a name as it is (the names read out).
+    const say = ctx.say.bind(ctx);
+    ctx.sayRaw = say;
+    ctx.say = (who, t) => say(who, String(t).replaceAll('{baby}', ctx.v.baby));
     stage.backdrop();
     for (let i = 0; i <= H; i++) await stage.add(padId(i), P.pad(i), PAD(i, H), { size: SIZE.pad, layer: 'front' });
     await stage.add('frog-mum', P.mum(), MUM_AT(H), { size: SIZE.mum, layer: 'front' });
@@ -423,12 +543,7 @@ export default {
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
     // Somebody croaks: a very small frog who cannot find home (Eulentour f.ankommen.*).
     await talk(ctx, 'arrive');
-    ctx.stage.point?.('frog-mum');
-    await tell(ctx, 'livesThere', 'piko');
-    await ctx.say('piko', L().numbers(H));
-    ctx.stage.point?.('pip');
-    await tell(ctx, 'small', 'piko');
-    await tell(ctx, 'help', ctx.roles.includes('guest') ? 'guest' : 'piko');
+    // The name scene (frog-pond.name) comes first in every order and goes on with the story.
   },
   async end(ctx) {
     const { stage, v } = ctx;

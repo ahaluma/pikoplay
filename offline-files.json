@@ -53,6 +53,7 @@
  "src/core/anchor-probe.js",
  "src/core/cast.js",
  "src/core/controller.js",
+ "src/core/frog-name.js",
  "src/core/languages.js",
  "src/core/ranges.js",
  "src/core/state-tree.js",

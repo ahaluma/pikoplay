@@ -459,7 +459,7 @@ child shares stay; if one has more, a friend pushes one across.
 - The ice-cream queue of five to nine animals: now at most three in front of us and one or two behind, so the
   numbers stay small. Which place somebody is in is asked mostly at the slide, not twice.
 - Pip's changing names and the friends guessing the pattern: they come with the patterns step (concept: the
-  baby frog with its names). Pip keeps one name for now.
+  baby frog with its names). They came with the treehouse and patterns step (see there).
 - Piko flying onto the slide tower, up the line and onto the measuring stick: nobody has a special role
   (concept); Piko walks and slides like the others.
 - Two or three playground parts per visit: now one activity per visit, so a visit stays short.
@@ -1229,6 +1229,18 @@ chalkboard. All three games can now be chosen, and tidying can end with any of t
 - After an answer that does not fit, the player's character says "Let's check." and the child counts the beads
   back by hand.
 - The 10 after an easy win (Eulentour `merkePerlen`) is the station's `target` knob here, as for the other games.
+
+**Built in the fifth step** (9 December 2026): the baby frog's names (`src/core/frog-name.js`, the scene
+`frog-pond.name` in `src/stations/playground/frog-pond.js`). The name scene comes first in every visit to the frog
+pond. Piko names the frog; the phases follow Eulentour (sure, doubt, hunch, suspicion, guess). In the guess phase,
+with a guest, Piko reads out the last names, the guest says "Today he is Lilo, I am sure.", and the child is asked
+whether that is right (P3 check for AB, P5 check for AAB, ABB, ABC); Piko names him, and after "Let's check." she
+says how she calls him ("Einmal Pip, einmal Lilo. So nenne ich ihn."). Two right answers crack the pattern, and new
+names begin. The state is kept in `child.memory.frogName`. Changed while building:
+- Without a guest the player's character says the guest's doubts only as questions ("Hieß er letztes Mal nicht
+  Pip?"), since it says nothing else by itself; and nobody claims a name, so the question needs a guest.
+- Eulentour's "Das hast du dir gemerkt." is left out: after a right answer a friend simply agrees.
+- The lines say `{baby}` for the frog; the script fills in the name of the day.
 
 **Added: guess the colour** (9 December 2026, the user's idea, approved the same day; plan in
 `/mnt/project-files/plans/rate-die-farbe-plan.md`; `src/stations/treehouse/colour-game.js`). A fourth game at the
