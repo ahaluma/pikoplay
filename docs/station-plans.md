@@ -493,6 +493,30 @@ measuring stick, the see-through buckets and mould with a line for each part, th
   scene (a station may now word a question per event).
 - How many are still waiting is said with "still waiting", not "left over".
 
+**Changed: the steps up to the slide are made of blocks** (9 December 2026, the user's idea, approved the same
+day; plan in `/mnt/project-files/plans/rutschentreppe-plan.md`). The ladder is gone: step 1 has one soft block,
+step 2 two, up to 3, 5 or 10 steps by the range (the activity now has the range 10 too). The children of the
+playground wait on the steps, the first at the top; who does not fit waits on the path below. The place in the
+line is counted from the top, the step from the bottom. New questions:
+
+| Scene | Skill (perspective) | Example EN | Example DE | Levels |
+| --- | --- | --- | --- | --- |
+| Which step | N11 ordinal numbers (recognize) | Which step is the rabbit standing on? | Auf der wievielten Stufe steht der Hase? | 3, 5, 10 steps |
+| A step and its blocks | N6 find how many (recognize) | How many blocks are under the rabbit? | Wie viele Blöcke sind unter dem Hasen? | 3, 5, 10 |
+| The next step | N9 one more (predict) | The next step has one block more. How many blocks does it have? | Die nächste Stufe hat einen Block mehr. Wie viele Blöcke hat sie? | 3, 5, 10 |
+| A block fell off | P4 find mistakes (recognize) | A block fell down. Which step is missing a block now? | Ein Block ist heruntergefallen. Welcher Stufe fehlt jetzt ein Block? | 3, 5, 10 steps |
+| Two on the steps | N19 difference (recognize) | How many steps higher is the fox than the mouse? | Wie viele Stufen höher steht der Fuchs als die Maus? | 5, 10 |
+
+- Removed: moving closer, "are there still as many?" (N7): on the steps nobody can move closer.
+- The fallen block: the child puts it onto a step by tap or by drag, and it stays there. Then somebody points at
+  the step with one block too many and at the step missing one, and moves it back.
+- Somebody comes or goes (decided 9 December 2026, a rule for every station): first one (N9 one more, one fewer:
+  "One more comes. How many now?"), later more than one (N16 add to, N17 take away). The scene brings one when
+  the child's plan wants the question about one, two when it wants the other.
+- Three orders of scenes, so that a visit of five scenes still reaches the end of the line.
+- Asking about a step or its blocks needs a child of the playground on the steps; the next step, somebody from
+  step 2 up (never "1 blocks"); the fallen block, a step nobody stands on.
+
 **Built in the second step: the ice-cream van** (the activity "At the ice-cream van")
 
 - The van stands on its own part of the playground and does not drive off: the backdrop van cannot move, so in
