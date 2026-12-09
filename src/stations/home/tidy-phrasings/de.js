@@ -9,7 +9,7 @@ export default {
     school: ['Der Ball gehört {place}. Legst du ihn genau dorthin?', 'Legst du den Ball genau {place}?'],
   },
   'P1:do': {
-    little: ['Jedes Ding hat seine Kiste. Räumst du ein?', 'Jedes Spielzeug in seine Kiste, bitte.'],
+    little: ['Jedes Ding hat seine Kiste. Räumst du die Sachen ein?', 'Jedes Spielzeug in seine Kiste, bitte.'],
     middle: ['Jedes Ding hat seine Kiste. Räumst du die Spielsachen ein?', 'Räumst du jedes Spielzeug in seine Kiste?'],
     big: ['Jedes Spielzeug hat seine eigene Kiste. Räumst du sie ein?', 'Räumst du jedes Spielzeug in die Kiste, wo es hingehört?'],
     school: ['Jedes Spielzeug hat seine eigene Kiste. Räumst du alle Spielsachen ein?', 'Räumst du jedes Spielzeug in die Kiste mit seiner Sorte?'],
@@ -27,7 +27,7 @@ export default {
     school: ['Schau dir die Form vom Loch genau an. Welcher Klotz passt hinein?', 'Welcher Klotz hat dieselbe Form wie dieses Loch?'],
   },
   'S6:predict': {
-    little: ['Passt er, wenn wir ihn drehen?', 'Gedreht, passt er dann?'],
+    little: ['Passt er, wenn wir ihn drehen?', 'Wir drehen den Klotz. Passt er dann?'],
     middle: ['Passt der Klotz, wenn wir ihn drehen?', 'Und wenn wir den Klotz drehen? Passt er dann?'],
     big: ['Schau dir den Klotz an. Passt er, wenn wir ihn drehen?', 'Wenn wir den Klotz drehen, passt er dann?'],
     school: ['Schau dir die Form vom Klotz an. Passt er, wenn wir ihn drehen?', 'Wenn wir den Klotz drehen, passt er dann ins Loch?'],

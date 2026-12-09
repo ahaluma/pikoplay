@@ -49,7 +49,7 @@ export default {
     [['p', 'Darf ich sie unter der Plattform hervorholen?'], ['a', 'Ja. Du bist dran.']],
   ],
   oneMore: (k) => `Die Stufe davor hat ${ZAHL[k - 1]}. Diese braucht ${ZAHL[k]}.`,
-  tooManyBlocks: (x) => (x === 1 ? 'Ein Klotz zu viel. Der kommt wieder runter.' : `${gross(ZAHL[x])} Klötze zu viel. Die kommen wieder runter.`),
+  tooManyBlocks: (x) => (x === 1 ? 'Das ist ein Klotz zu viel. Der kommt wieder runter.' : `Das sind ${ZAHL[x]} Klötze zu viel. Die kommen wieder runter.`),
   tooFewBlocks: (x) => (x === 1 ? 'Ein Klotz fehlt noch.' : `Es fehlen noch ${ZAHL[x]} Klötze.`),
   fitsNow: ['Jetzt ist sie einen Klotz höher als die davor.', 'Das passt. Einer mehr als die Stufe davor.'],
 

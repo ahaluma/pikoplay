@@ -64,7 +64,7 @@ test('the home sign: the player\'s character invites, and Piko answers', async (
   for (const group of ALL) {
     const r = await run({ group, answer: (spec) => (spec.kind === 'pick' ? 'sign:home' : true) });
     const fox = r.said.find((e) => e.character === 'fox').text;
-    assert.match(fox, /Come on, let us play at my place\./, group);
+    assert.match(fox, /Come on, let's play at my place\./, group);
     assert.equal(r.said.at(-1).character, 'piko');
     assert.ok(LINES.en.atYours.includes(r.said.at(-1).text));
   }

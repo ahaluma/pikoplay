@@ -15,7 +15,7 @@ export default {
 
   // ---------- Ankommen und anstellen (Eulentour e.ankommen.*, e.lang, e.nochWelche)
   arrive: [
-    [['a', 'Der Eiswagen ist da!'], ['b?', 'Es ist so heiß heute.'], ['p', 'Holen wir uns ein Eis?'], ['a', 'Ja. Dann holen wir uns ein Eis.']],
+    [['a', 'Der Eiswagen ist da!'], ['b?', 'Es ist so heiß heute.'], ['p', 'Holen wir uns ein Eis?'], ['a', 'Au ja, das machen wir.']],
     [['a', '{Schau|Schaut}, da kommt der Eiswagen.'], ['b?', 'Ich möchte ein Eis.'], ['p', 'Gehen wir hin?'], ['a', 'Ja. Wir gehen hin und stellen uns an.']],
   ],
   longQueue: ['Wir sind nicht die Ersten. Wir stellen uns hinten an.', 'Andere wollen auch ein Eis. Wir stellen uns hinten an.'],

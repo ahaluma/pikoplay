@@ -117,7 +117,7 @@ test('the missing balls: the number the child says is looked at, and they are fo
     for (let seed = 1; seed <= 30; seed++) {
       const r = await run(seed, { track, first: `N15-${track}:recognize`, answer: seed % 2 ? WRONG : undefined });
       const lines = said(r.stage).map((l) => l.text);
-      const i = lines.findIndex((t) => /The track is not full|There is still room in the track/.test(t));
+      const i = lines.findIndex((t) => /The track isn't full|There's still room in the track/.test(t));
       if (i < 0) continue;
       seen += 1;
       const after = lines.slice(i);

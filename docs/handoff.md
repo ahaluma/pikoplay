@@ -49,5 +49,5 @@ Where the port of the Eulentour stations (`ahaluma/eulentour-vs`) into PikoPlay 
     fit. Feed answers are scored by the spec's `check()` and checked by the script's own `letsCheck`.
   - Add every new script to `SCRIPTS` in `test/thorough.test.mjs`; run `node tools/offline-files.mjs` after
     adding files.
-- **Checks:** `npm test` and `npm run check` (model validation: word limits per age group, terms, at least two
+- **Checks:** `npm test` and `npm run check` (model validation: sentences per age group, terms, at least two
   wordings each) must pass. The visuals have not been looked at in a browser; say so in every PR.

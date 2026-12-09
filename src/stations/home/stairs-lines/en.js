@@ -23,10 +23,10 @@ export default {
   colourSay: ['The red one.', 'The yellow one.', 'The blue one.', 'The green one.', 'The pink one.'],
   together: ['We stand them up together.', 'Everybody helps. One step each.'],
   restSteps: ['We stand the others up together.', 'And now the others.'],
-  looksLikeStairs: ['Small to big. That is a staircase.', 'Now it looks like a staircase again.'],
-  tryIt: ['I will try it.', 'I will climb up and see.'],
-  tooHigh: 'This one is too high. My foot does not reach.',
-  smallerForward: 'This one is smaller. It goes further forward.',
+  looksLikeStairs: ["From small to big. Now it's a staircase.", 'Now it looks like a staircase again.'],
+  tryIt: ["I'll try it.", "I'll climb up and see."],
+  tooHigh: "This one is too high. My foot can't reach.",
+  smallerForward: 'This one is smaller. It goes in front.',
   nowStairs: ['Now every step is one block higher.', 'Now I can climb up, step by step.'],
 
   // ---------- Two steps compared
@@ -34,38 +34,38 @@ export default {
   thisStep: 'Here, this step.',
   thatStep: 'And there, that one.',
   higherClaim: ['This step is higher than that one.', 'This one is higher than that one.'],
-  higherSay: (yes) => (yes ? 'Yes, it is higher.' : 'No, it is lower.'),
+  higherSay: (yes) => (yes ? "Yes, it's higher." : "No, it's lower."),
   thisHigher: 'This one is higher.',
   thatHigher: 'That one is higher.',
   blocksMore: (d, mine = null) => `${mine === null ? 'It' : mine ? 'This one' : 'That one'} has ${blocks(d)} more.`,
 
   // ---------- The top step wobbles
-  tryTop: ['I will try the stairs.', 'I will climb up.'],
-  wobbles: ['Whoa! It wobbles.', 'Oops! It is falling apart.'],
+  tryTop: ["I'll try the stairs.", "I'll climb up."],
+  wobbles: ['Whoa! It wobbles.', "Oops! It's falling apart."],
   rolled: (d) => (d === 1 ? 'A block rolled under the platform.' : `${cap(NUMBER[d])} blocks rolled under the platform.`),
   needSay: (x) => `It needs ${blocks(x)}.`,
   missingSay: (x) => (x === 1 ? 'One is missing.' : `${cap(NUMBER[x])} are missing.`),
-  getBlocks: ['I will get the blocks from under the platform.', 'I will get them.'],
+  getBlocks: ["I'll get the blocks from under the platform.", "I'll get them."],
   getBlocksMine: [
     [['p', 'Shall I get the blocks?'], ['a', 'Yes, please. They are under the platform.']],
-    [['p', 'Can I get them from under the platform?'], ['a', 'Yes. It is your turn.']],
+    [['p', 'Can I get them from under the platform?'], ['a', "Yes. It's your turn."]],
   ],
   oneMore: (k) => `The step before has ${blocks(k - 1)}. This one needs ${blocks(k)}.`,
-  tooManyBlocks: (x) => (x === 1 ? 'One block too many. It comes off.' : `${cap(NUMBER[x])} blocks too many. They come off.`),
+  tooManyBlocks: (x) => (x === 1 ? "That's one block too many. It comes off." : `That is ${NUMBER[x]} blocks too many. They come off.`),
   tooFewBlocks: (x) => (x === 1 ? 'One block is still missing.' : `${cap(NUMBER[x])} blocks are still missing.`),
-  fitsNow: ['Now it is one block higher than the one before.', 'That fits. One more than the step before.'],
+  fitsNow: ["Now it's one block higher than the one before.", 'That fits. One more than the step before.'],
 
   // ---------- Up to the platform, and down onto the mat
   standsNow: ['The staircase stands.', 'Now the staircase is ready.'],
   stepsSay: (x) => (x === 1 ? 'One step.' : `${cap(NUMBER[x])} steps.`),
   upWeGo: ['Up we go!', 'Up to the platform!'],
-  upTop: ['It is high up here.', 'Now we are all up at the top.'],
+  upTop: ["It's high up here.", "Now we're all up at the top."],
   jumpNow: ['And now we jump onto the mat!', 'Ready, steady, jump!'],
   landed: ['Hooray! That was great!', 'Whee! The mat is so soft.'],
 
   // ---------- Going on
   moveOn: [
     [['a', 'That was a great jump.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Back to the crossroads.']],
-    [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'We go to the crossroads.']],
+    [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };

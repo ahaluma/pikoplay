@@ -26,7 +26,7 @@ export default {
   joke: (c) => [`Vielleicht sagt ${er(c)} heute Kikeriki.`, `Vielleicht brummt ${er(c)} heute nur.`, `Vielleicht singt ${er(c)} heute ein Lied.`],
   guess: (c, word) => `Ich glaube, ${er(c)} sagt ${word}.`,
   soon: 'Gleich hören wir es.',
-  predicted: ['Das hast du vorhergesagt.', 'Genau das hast du gesagt.'],
+  predicted: ['Das hast du schon vorher gewusst!', 'Genau das hast du gesagt.'],
   soToday: (c, word) => [`Heute sagt ${er(c)} also ${word}.`, `Heute ist also ein ${word}-Tag.`],
   // Wer gegrüßt hat, erklärt sein Muster (raetsel.AB, AAB, ABB, ABC, raetsel.von, raetsel.naechstes).
   explain: {
@@ -38,7 +38,7 @@ export default {
   from: (word, b) => [`${word} sagt sonst ${der(b)}.`, `Das ${word} habe ich mir bei ${dem(b)} abgeschaut.`],
   nextTime: (c, word) => [`Dann sagt ${er(c)} beim nächsten Mal ${word}.`, `Beim nächsten Mal kommt bestimmt ${word}.`],
   // Zum zweiten Mal vorhergesagt (raetsel.geknackt, raetsel.neues, raetsel.wiederRaten).
-  cracked: ['Mein Geheimnis ist geknackt.', 'Jetzt kennt ihr mein Muster.'],
+  cracked: ['Ihr habt mein Geheimnis herausgefunden!', 'Jetzt kennt ihr mein Muster.'],
   newOne: ['Ab jetzt grüße ich mit einem neuen Muster.', 'Ich denke mir ein neues Muster aus.'],
   again: ['Dann gibt es bald wieder etwas zu raten.', 'Das neue finden wir auch noch heraus.'],
 

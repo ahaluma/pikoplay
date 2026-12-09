@@ -32,15 +32,15 @@ export default {
     school: ['Vergleiche beide Eimer. Mit welchem ist die Form schneller voll?', 'Mit welchem Eimer wird die Form früher voll?'],
   },
   'M5:apply': {
-    little: ['Wie oft schüttet der Eimer noch?', 'Die Form soll voll werden. Wie oft noch schütten?'],
-    middle: ['Ein Teil ist voll. Wie oft muss der kleine Eimer noch schütten?', 'Wie oft muss der kleine Eimer noch schütten?'],
-    big: ['Ein Teil ist schon voll. Wie oft muss der kleine Eimer noch schütten?', 'Wie oft muss der kleine Eimer schütten, bis die Form voll ist?'],
-    school: ['Ein Teil der Form ist voll. Wie oft muss der kleine Eimer noch schütten?', 'Wie oft muss der kleine Eimer noch schütten, damit die Form voll wird?'],
+    little: ['Wie oft müssen wir den Eimer noch ausschütten?', 'Die Form soll voll werden. Wie oft müssen wir noch schütten?'],
+    middle: ['Ein Teil ist voll. Wie oft müssen wir den kleinen Eimer noch ausschütten?', 'Wie oft müssen wir den kleinen Eimer noch ausschütten?'],
+    big: ['Ein Teil ist schon voll. Wie oft müssen wir den kleinen Eimer noch ausschütten?', 'Wie oft müssen wir den kleinen Eimer ausschütten, bis die Form voll ist?'],
+    school: ['Ein Teil der Form ist voll. Wie oft müssen wir den kleinen Eimer noch ausschütten?', 'Wie oft müssen wir den kleinen Eimer noch ausschütten, damit die Form voll wird?'],
   },
   'M5:recognize': {
-    little: ['Der große Eimer soll voll werden. Wie oft schüttet der kleine?', 'Der kleine Eimer füllt den großen. Wie oft passt er hinein?'],
+    little: ['Der große Eimer soll voll werden. Wie oft schütten wir den kleinen hinein?', 'Der kleine Eimer füllt den großen. Wie oft passt er hinein?'],
     middle: ['Wie oft passt der kleine Eimer in den großen?', 'Wie oft passt er in den großen Eimer?'],
     big: ['Schau beide Eimer an. Wie oft passt der kleine in den großen?', 'Wie oft geht der kleine Eimer in den großen?'],
-    school: ['Vergleiche beide Eimer. Wie oft passt der kleine in den großen?', 'Wie oft muss der kleine Eimer schütten, bis der große voll ist?'],
+    school: ['Vergleiche beide Eimer. Wie oft passt der kleine in den großen?', 'Wie oft müssen wir den kleinen Eimer ausschütten, bis der große voll ist?'],
   },
 };

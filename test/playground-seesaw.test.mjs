@@ -106,7 +106,7 @@ test('the bucket the child picks fills the mould, and a friend counts each pour'
     const { stage, asked } = await run(seed, { answer: WRONG, first: 'M5:predict', age: 4 });
     if (!asked.includes('M5:predict')) continue;
     const text = said(stage);
-    if (text.includes('Four buckets. The mould is full.') && text.includes('With the big bucket it only takes two.')) shown += 1;
+    if (text.includes('Four buckets. The mould is full.') && text.includes('With the big bucket, it only takes two.')) shown += 1;
   }
   assert.ok(shown > 0, 'the small bucket never filled the mould');
 });
@@ -118,7 +118,7 @@ test('the small bucket pours as often as the child says, then once more if a par
     const { stage, asked } = await run(seed, { answer, first: 'M5:apply', age: 6 });
     if (!asked.includes('M5:apply')) continue;
     const text = said(stage);
-    if (text.includes('One part is still empty. It pours again.')) more += 1;
+    if (text.includes('One part is still empty. We pour again.')) more += 1;
   }
   assert.ok(more > 0, 'never poured again');
 });
@@ -128,7 +128,7 @@ test('cakes the child puts on one pile are pushed across until all have the same
   for (let seed = 1; seed <= 60; seed++) {
     const { stage, asked } = await run(seed, { first: 'N12:do', age: 5 });
     if (!asked.includes('N12:do')) continue;
-    if (said(stage).includes('This one has more. I will push one across.')) pushed += 1;
+    if (said(stage).includes("This one has more. I'll push one across.")) pushed += 1;
   }
   assert.ok(pushed > 0, 'nobody pushed a cake across');
 });

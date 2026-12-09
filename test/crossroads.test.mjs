@@ -161,7 +161,7 @@ test('after an answer that does not fit, the child counts us along: every tap is
     stage.log.forEach((l, i) => {
       if (l.answer !== 'countAlong') return;
       along += 1;
-      assert.equal(stage.log[i - 1].text, 'You count them, I will count along.', `seed ${seed}`);
+      assert.equal(stage.log[i - 1].text, "You count them, and I'll count with you.", `seed ${seed}`);
       assert.equal(stage.log[i + 1].text, 'One.', `seed ${seed}`);
       assert.notEqual(stage.log[i + 1].character, 'fox', `seed ${seed}`);
     });

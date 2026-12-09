@@ -14,8 +14,8 @@ export default {
   },
   first: {
     little: ['Wer hat zuerst {n} Kugeln?'],
-    middle: ['Wessen Dose zuerst {n} Kugeln hat, ist als Erstes fertig.'],
-    school: ['Wessen Dose zuerst {n} Kugeln hat, ist als Erstes fertig. Der Automat entscheidet, nicht wir.'],
+    middle: ['Wer zuerst {n} Kugeln in der Dose hat, gewinnt.'],
+    school: ['Wer zuerst {n} Kugeln in der Dose hat, gewinnt. Der Automat entscheidet, nicht wir.'],
   },
   turn: ['Drehst du am Knopf?'],
   yourTurn: ['Jetzt bist du dran.', 'Du bist wieder dran.'],
@@ -26,8 +26,8 @@ export default {
     yellow: {
       little: ['Gelb. Die ist für keinen.', 'Eine gelbe. Die zählt nicht.'],
       middle: ['Gelb. Die ist für keinen.', 'Eine gelbe. Die zählt nicht.'],
-      big: ['Gelb. Die gehört keinem von uns, sie zählt nicht.'],
-      school: ['Gelb. Die gehört keinem von uns, sie zählt also für niemanden.'],
+      big: ['Gelb. Die gehört keinem von uns. Also zählt sie nicht.'],
+      school: ['Gelb. Die gehört keinem von uns. Also bekommt sie keiner.'],
     },
   },
   empty: (n) => (n === 1 ? 'Ein Platz ist noch leer.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun'][n] ?? n} Plätze sind noch leer.`),
@@ -44,7 +44,7 @@ export default {
       little: ['Meine Dose ist voll.', 'Meine Dose ist voll. Glück gehabt.'],
       middle: ['Meine Dose ist voll. Das war Zufall.', 'Meine Dose ist voll. Ich hatte Glück.', 'Dieses Mal war ich schneller als du.'],
       big: ['Meine Dose ist voll. Das war reiner Zufall.', 'Meine Dose ist voll. Beim Drehen hatte ich Glück.', 'Dieses Mal war ich schneller. Nächstes Mal bist es vielleicht du.'],
-      school: ['Meine Dose ist voll. Das war reiner Zufall, mit Können hat das nichts zu tun.', 'Meine Dose ist voll. Beim Drehen kann jeder Glück haben, heute war ich es.', 'Dieses Mal war ich schneller. Beim nächsten Mal kann es genau andersherum sein.'],
+      school: ['Meine Dose ist voll. Das war reines Glück. Das hat nichts damit zu tun, wer besser spielt.', 'Meine Dose ist voll. Beim Drehen kann jeder Glück haben. Heute war ich es.', 'Dieses Mal war ich schneller. Beim nächsten Mal kann es genau andersherum sein.'],
     },
   },
   close: {
@@ -65,17 +65,17 @@ export default {
     little: ['Das Spiel kommt in die Kiste.'],
     middle: ['Wir räumen das Spiel in die Kiste.'],
     big: ['Wir räumen das Spiel in seine Kiste. Dann finden wir es morgen wieder.'],
-    school: ['Wir räumen das Spiel in seine Kiste. Dann ist es morgen vollständig.'],
+    school: ['Wir räumen das Spiel in seine Kiste. Dann fehlt morgen nichts.'],
   },
   inPlace: {
     little: ['Alles ist aufgeräumt.'],
     middle: ['Alles ist wieder an seinem Platz.'],
     big: ['Alles ist wieder an seinem Platz. So mag ich mein Baumhaus.'],
-    school: ['Alles ist wieder an seinem Platz. Das Baumhaus sieht aus, als wäre nichts gewesen.'],
+    school: ['Alles ist wieder an seinem Platz. Das Baumhaus sieht aus, als hätten wir gar nicht gespielt.'],
   },
   // ---------- Welches Spiel (Eulentour w.*)
   which: ['Welches Spiel spielen wir?'],
-  take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.', colours: 'Ich nehme Farbe raten.' },
+  take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.', colours: 'Ich möchte Farben raten.' },
   then: ['Dann spielen wir das.'],
   starBoth: ['Wir bekommen beide einen Stern.', 'Für jeden von uns kommt ein Stern an die Tafel.'],
   // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
@@ -86,8 +86,8 @@ export default {
     school: ['Wir suchen zwei gleiche Karten. Wer sich die Plätze merkt, findet mehr Paare.'],
   },
   youStart: ['Fang du an.', 'Du fängst an.'],
-  pairYou: ['Zwei gleiche. Das Paar gehört dir.'],
-  pairMe: ['Zwei gleiche. Das Paar gehört mir.'],
+  pairYou: ['Die sind gleich. Das Paar gehört dir.'],
+  pairMe: ['Die sind gleich. Das Paar gehört mir.'],
   different: {
     little: ['Die sind verschieden.'],
     middle: ['Die sind verschieden.'],
@@ -99,7 +99,7 @@ export default {
   score: (me, piko) => `Du hast ${pairs(me)}. Ich habe ${pairs(piko)}.`,
   cardsWon: {
     me: { little: ['Du hast mehr Paare.'], middle: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt.'], big: ['Du hast mehr Paare gefunden. Dein Gedächtnis ist stark.', 'Du hast dir mehr Karten gemerkt als ich.'], school: ['Du hast mehr Paare gefunden. Dein Gedächtnis arbeitet wie ein Fotoapparat.', 'Du hast dir mehr Karten gemerkt als ich.'] },
-    piko: { little: ['Ich habe mehr Paare.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gefunden.'], big: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Beim Memory kann sich das schnell drehen.'] },
+    piko: { little: ['Ich habe mehr Paare.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gefunden.'], big: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Bei diesem Spiel kann sich das schnell ändern.'] },
     both: ['Wir haben gleich viele Paare.'],
   },
   rows: {
@@ -116,7 +116,7 @@ export default {
   // ---------- Perlen verstecken (Eulentour pe.*)
   beadsOn: (n) => `An der Kette sind ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n} Perlen.`,
   cover: {
-    little: ['Ich decke zu. Ich verstecke Perlen.'],
+    little: ['Ich decke die Perlen zu. Dann verstecke ich ein paar.'],
     middle: ['Ich decke sie zu und verstecke welche.'],
     big: ['Ich decke die Kette zu und verstecke ein paar Perlen im Beutel.'],
     school: ['Ich decke die Kette zu und verstecke ein paar Perlen im Beutel. Wie viele, verrate ich nicht.'],
@@ -131,7 +131,7 @@ export default {
     little: ['Jetzt drehe ich mich um.'],
     middle: ['Jetzt drehe ich mich um und schaue nicht hin.'],
     big: ['Jetzt drehe ich mich um und schaue nicht hin. Ehrenwort.'],
-    school: ['Jetzt drehe ich mich um. Ich könnte zwar über die Schulter schauen, aber ich tue es nicht.'],
+    school: ['Jetzt drehe ich mich um. Ich könnte über die Schulter schauen, aber das mache ich nicht.'],
   },
   youHide: ['Versteckst du welche?', 'Jetzt versteckst du welche in deinem Beutel.'],
   guess: (n) => (n === 1 ? 'Hast du eine Perle versteckt?' : `Hast du ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'][n] ?? n} Perlen versteckt?`),
@@ -146,17 +146,17 @@ export default {
     both: ['Wir haben gleich viele Sterne.'],
   },
   // ---------- Rate die Farbe (neu, die Idee des Nutzers vom 9. Dezember 2026; nicht aus Eulentour)
-  raceOrColours: ['Wettrennen oder Farbe raten?', 'In der Kiste sind zwei Spiele. Wettrennen oder Farbe raten?'],
-  takeMachine: { balls: 'Ich nehme das Wettrennen.', colours: 'Ich nehme Farbe raten.' },
+  raceOrColours: ['Spielen wir Wettrennen oder Farben raten?', 'In der Kiste sind zwei Spiele. Spielen wir Wettrennen oder Farben raten?'],
+  takeMachine: { balls: 'Ich möchte Wettrennen spielen.', colours: 'Ich möchte Farben raten.' },
   colourRule: {
-    little: ['Wir raten die Farbe. Richtig geraten, dann darfst du die Kugel behalten.'],
+    little: ['Wir raten die Farbe. Wenn du richtig rätst, darfst du die Kugel behalten.'],
     middle: ['Wir raten, welche Farbe herauskommt. Wer richtig rät, behält die Kugel.'],
-    big: ['Wir raten abwechselnd, welche Farbe herauskommt. Wer richtig rät, behält die Kugel. Sieben Runden.'],
-    school: ['Wir raten abwechselnd, welche Farbe herauskommt. Wer richtig rät, behält die Kugel, sonst bekommt sie keiner. Sieben Runden.'],
+    big: ['Wir raten abwechselnd, welche Farbe herauskommt. Wer richtig rät, behält die Kugel. Wir spielen sieben Runden.'],
+    school: ['Wir raten abwechselnd, welche Farbe herauskommt. Wer richtig rät, behält die Kugel. Sonst bekommt sie keiner. Wir spielen sieben Runden.'],
   },
   iStart: ['Ich fange an.', 'Heute fange ich an.'],
   fillFirst: { little: ['Schau mal, was drin ist.'], middle: ['Ich fülle den Automaten. Schau genau, was drin ist.'] },
-  fillAgain: ['Ich mische neu.', 'Neue Kugeln.', 'Ich fülle neu.'],
+  fillAgain: ['Ich mische die Kugeln neu.', 'Hier sind neue Kugeln.', 'Ich fülle den Automaten neu.'],
   yourGuess: ['Welche Farbe rätst du?', 'Was rätst du?'],
   iGuess: { blue: 'Ich rate Blau.', red: 'Ich rate Rot.', yellow: 'Ich rate Gelb.' },
   guessForYou: { blue: 'Dann rate ich für dich: Blau.', red: 'Dann rate ich für dich: Rot.', yellow: 'Dann rate ich für dich: Gelb.' },
@@ -170,8 +170,8 @@ export default {
   nobody: { blue: ['Blau. Die bekommt keiner.', 'Eine blaue. Die kommt zurück in die Kiste.'], red: ['Rot. Die bekommt keiner.', 'Eine rote. Die kommt zurück in die Kiste.'], yellow: ['Gelb. Die bekommt keiner.', 'Eine gelbe. Die kommt zurück in die Kiste.'] },
   kept: (me, piko) => `Du hast ${balls(me)} behalten. Ich habe ${balls(piko)}.`,
   colourWon: {
-    me: { little: ['Du hast mehr Kugeln.'], middle: ['Du hast mehr Kugeln behalten.', 'Du hast öfter richtig geraten.'], big: ['Du hast öfter richtig geraten als ich.', 'Du hast mehr Kugeln behalten. Heute warst du dran mit Glück.'] },
-    piko: { little: ['Ich habe mehr Kugeln.'], middle: ['Dieses Mal hatte ich Glück.', 'Ich habe öfter richtig geraten.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Ich habe öfter richtig geraten. Das kann beim nächsten Mal anders sein.'], school: ['Dieses Mal hatte ich Glück. Auch wenn man klug rät, entscheidet am Ende der Zufall.'] },
+    me: { little: ['Du hast mehr Kugeln.'], middle: ['Du hast mehr Kugeln behalten.', 'Du hast öfter richtig geraten.'], big: ['Du hast öfter richtig geraten als ich.', 'Du hast mehr Kugeln behalten. Heute hattest du Glück.'] },
+    piko: { little: ['Ich habe mehr Kugeln.'], middle: ['Dieses Mal hatte ich Glück.', 'Ich habe öfter richtig geraten.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Ich habe öfter richtig geraten. Das kann beim nächsten Mal anders sein.'], school: ['Dieses Mal hatte ich Glück. Man kann klug raten, aber am Ende entscheidet das Glück.'] },
     both: ['Wir haben gleich viele Kugeln.', 'Unentschieden. Wir haben gleich viele.'],
   },
   ballRows: {
@@ -181,14 +181,14 @@ export default {
   },
   colourName: { blue: 'Blau', red: 'Rot', yellow: 'Gelb' },
   colourBalls: { blue: 'blaue Kugeln', red: 'rote Kugeln', yellow: 'gelbe Kugeln' },
-  mostSay: { blue: 'Von Blau sind die meisten.', red: 'Von Rot sind die meisten.', yellow: 'Von Gelb sind die meisten.' },
+  mostSay: { blue: 'Die meisten sind blau.', red: 'Die meisten sind rot.', yellow: 'Die meisten sind gelb.' },
   countColour: (c, n) => `${{ blue: 'Blau', red: 'Rot', yellow: 'Gelb' }[c]}: ${n === 0 ? 'keine' : ['', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n}.`,
-  canSay: (yes) => (yes ? 'Ja, die können kommen.' : 'Nein, die können nicht kommen.'),
+  canSay: (yes) => (yes ? 'Ja, die können herauskommen.' : 'Nein, die können nicht herauskommen.'),
   canShow: (c, n, all) => {
     const adj = { blue: 'blaue', red: 'rote', yellow: 'gelbe' }[c];
-    if (n === 0) return `Es sind gar keine ${adj}n drin. Eine ${adj} kann nicht kommen.`;
-    if (n === all) return `Es sind nur ${adj} drin. Es kommt ganz sicher eine ${adj}.`;
-    return n === 1 ? `Eine ${adj} ist drin. Die kann kommen.` : `Es sind ${adj} drin. Eine ${adj} kann kommen.`;
+    if (n === 0) return `Es sind gar keine ${adj}n drin. Eine ${adj} kann nicht herauskommen.`;
+    if (n === all) return `Es sind nur ${adj} drin. Es kommt ganz sicher eine ${adj} heraus.`;
+    return n === 1 ? `Eine ${adj} ist drin. Die kann herauskommen.` : `Es sind ${adj} drin. Eine ${adj} kann herauskommen.`;
   },
 };
 

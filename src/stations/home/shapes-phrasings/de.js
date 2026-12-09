@@ -2,7 +2,7 @@
 // der Matte. Eulentour hat kein Hüpfzimmer: Die Sätze sind direkt auf Deutsch geschrieben (docs/languages.md).
 export default {
   'S4:check': {
-    little: ['{who} nennt die Form vom Block. Stimmt das?', 'Stimmt die Form, die {who} sagt?'],
+    little: ['{who} sagt, welche Form dieser Block hat. Stimmt das?', 'Stimmt die Form, die {who} sagt?'],
     middle: ['{who} sagt, welche Form der Block hat. Stimmt das?', 'Hat {who} mit der Form vom Block recht?'],
     big: ['{who} ist sich bei der Form vom Block sicher. Stimmt das?', 'Schau dir die Form vom Block an. Hat {who} recht?'],
     school: ['{who} ist sich sicher, welche Form der Block hat. Stimmt das?', 'Schau dir die Form vom Block genau an. Hat {who} recht?'],
@@ -14,19 +14,19 @@ export default {
     school: ['Schau dir die Form vom Block an. Rollt er die Schräge hinunter?', 'Rollt dieser Block die Schräge hinunter, oder bleibt er liegen?'],
   },
   'G8:recognize': {
-    little: ['Auf welchem Block hält noch einer?', 'Auf welchen Block passt noch einer?'],
+    little: ['Auf welchem Block bleibt noch einer liegen?', 'Auf welchen Block passt noch einer?'],
     middle: ['Auf welchen Block können wir noch einen stellen?', 'Auf welchem Block bleibt ein Block oben liegen?'],
     big: ['Schau dir die Formen an. Auf welchen Block können wir einen stellen?', 'Auf welchem Block bleibt ein zweiter Block oben liegen?'],
     school: ['Schau dir die Formen genau an. Auf welchen Block können wir noch einen stellen?', 'Auf welchem von diesen Blöcken bleibt ein zweiter Block oben liegen?'],
   },
   'G8:check': {
-    little: ['{who} sagt: Da hält ein Block. Stimmt das?', 'Da bleibt einer oben, sagt {who}. Stimmt das?'],
+    little: ['{who} sagt, da bleibt ein Block oben. Stimmt das?', '{who} meint, da bleibt einer oben liegen. Stimmt das?'],
     middle: ['{who} sagt, da bleibt ein Block oben. Stimmt das?', '{who} meint, auf dem Block hält noch einer. Stimmt das?'],
     big: ['{who} ist sich sicher, dass dort ein Block oben bleibt. Stimmt das?', 'Schau dir die Form vom Block an. Hat {who} recht?'],
     school: ['{who} ist sich sicher, dass dort noch ein Block oben bleibt. Stimmt das?', 'Bleibt dort ein Block oben, wie {who} sagt? Schau auf die Form.'],
   },
   'P1:do': {
-    little: ['Räumst du die Blöcke ein?', 'Die Blöcke in die Körbe, bitte.'],
+    little: ['Räumst du die Blöcke ein?', 'Leg die Blöcke in die Körbe, bitte.'],
     middle: ['Räumst du die Blöcke in die richtigen Körbe?', 'Schau auf die Körbe. Räumst du die Blöcke ein?'],
     big: ['Auf den Körben sind Formen. Räumst du die Blöcke richtig ein?', 'Räumst du die Blöcke in den Korb mit ihrer Form?'],
     school: ['Auf den Körben sind Formen. Räumst du alle Blöcke richtig ein?', 'Räumst du die Blöcke ein, immer in den Korb mit ihrer Form?'],

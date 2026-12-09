@@ -10,7 +10,7 @@ export default {
   words: { things: 'Sandkuchen', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'im Sandkasten', singular: { Sandkuchen: 'ein Sandkuchen', Eimer: 'ein Eimer' } },
   things: { sides: 'Seiten', buckets: 'Eimer', cakes: 'Sandkuchen' },
   numberSay: (n) => `${cap(ZAHL[n])}.`,
-  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Hm, ich glaube nicht.'),
+  right: (ja) => (ja ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 
   // ---------- Ankommen (Eulentour w.ankommen.*)
   arrive: [
@@ -53,14 +53,14 @@ export default {
   ],
   mustBeFull: ['Die Form muss voll werden.', 'Zuerst muss die Form voll Sand sein.'],
   onePart: 'Ein Eimer. Ein Teil ist voll.',
-  oneInBig: 'Ein kleiner Eimer ist im großen.',
+  oneInBig: 'Ein kleiner Eimer voll ist schon im großen.',
   theBig: 'Der große.',
   theSmall: 'Der kleine.',
   timesMore: (n) => `Noch ${mal(n)}.`,
   timesSay: (n) => `${cap(mal(n))}.`,
   pours: (n) => `${cap(EIN[n])} Eimer. Die Form ist voll.`,
   bigIsFaster: (n) => `Mit dem großen Eimer braucht man nur ${ZAHL[n]}.`,
-  stillEmpty: 'Ein Teil ist noch leer. Er schüttet noch einmal.',
+  stillEmpty: 'Ein Teil ist noch leer. Wir schütten noch einmal.',
   alreadyFull: 'Die Form ist schon voll.',
   morePours: (n) => `Noch ${EIN[n]} Eimer. Die Form ist voll.`,
   bigNotFull: 'Der große ist noch nicht voll.',
@@ -69,7 +69,7 @@ export default {
   oneBigFull: 'Ein großer Eimer. Die Form ist voll.',
 
   // ---------- Die Sandkuchen (Eulentour w.jederGleich, w.schiebe, w.fuerDich)
-  turnOut: ['Umdrehen, abheben. Ein Sandkuchen nach dem anderen!', 'Form umstürzen und hochheben. Immer wieder.'],
+  turnOut: ['Umdrehen, abheben. Ein Sandkuchen nach dem anderen!', 'Form umdrehen und hochheben. Immer wieder.'],
   pushAcross: 'Hier sind es mehr. Ich schiebe einen hinüber.',
   sameNow: 'Jetzt hat jeder gleich viele.',
   oneForYou: 'Einer für dich. Einer für mich.',

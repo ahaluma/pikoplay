@@ -11,7 +11,7 @@ export default {
   words: { things: 'sand cakes', figure: 'us', place: 'in the sandpit', singular: { 'sand cakes': '1 sand cake', buckets: '1 bucket' } },
   things: { sides: 'sides', buckets: 'buckets', cakes: 'sand cakes' },
   numberSay: (n) => `${cap(NUMBER[n])}.`,
-  right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
+  right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 
   // ---------- Arriving (Eulentour w.ankommen.*)
   arrive: [
@@ -24,54 +24,54 @@ export default {
   // ---------- On the seesaw (Eulentour w.welche, w.wer, w.unten, w.ichSchwerer, w.istSchwerer, w.soNicht, w.dazu,
   // w.jetzt)
   mySide: 'My side.',
-  sideOf: (n) => `The side of ${n}.`,
-  downIsHeavier: 'Whoever sits down there is heavier.',
-  meHeavier: 'I am heavier.',
+  sideOf: (n) => `${cap(n)}'s side.`,
+  downIsHeavier: 'The side that goes down is the heavier one.',
+  meHeavier: "I'm heavier.",
   isHeavier: (n) => `${cap(n)} is heavier.`,
-  youAreHeavier: 'You are heavier.',
-  heavierThanYou: 'I am heavier than you.',
-  notLikeThis: 'It does not go up and down like this.',
-  stuck: (down) => (down ? 'Hey, I am stuck down here.' : 'Hey, I am stuck up here.'),
-  iJoin: ['I will sit with you.', 'Wait, I will help.'],
+  youAreHeavier: "You're heavier.",
+  heavierThanYou: "I'm heavier than you.",
+  notLikeThis: "It doesn't go up and down like this.",
+  stuck: (down) => (down ? "Hey, I'm stuck down here." : "Hey, I'm stuck up here."),
+  iJoin: ["I'll sit with you.", "Wait, I'll help."],
   nowItGoes: ['Now it seesaws!', 'Up and down, up and down!'],
 
   // ---------- The measuring stick (Eulentour w.gross, w.reicht, w.reichtNicht)
   bigEnough: 'Am I big enough for the big slide?',
   reachSay: (yes) => (yes ? 'Yes, it reaches.' : 'No, not yet.'),
   reaches: 'The head reaches the line.',
-  notQuite: 'There is still a little bit missing to the line.',
+  notQuite: "It doesn't quite reach the line yet.",
   hooray: ['Hooray! Then I can go on the big slide.', 'Yes! The big slide, here I come.'],
-  nextYear: ['Then next year.', 'I will grow a bit more first.'],
+  nextYear: ['Then next year.', "I'll grow a bit more first."],
   byeKid: 'Thank you. Bye!',
 
   // ---------- In the sand (Eulentour w.backen, w.voll, w.mal, w.einTeil, w.noch, w.einKleiner, w.grossVoll,
   // w.formVoll)
-  bake: ['Let us bake a sand cake.', 'We will bake sand cakes.'],
-  getBuckets: ['I will get the buckets and the mould.', 'I will fetch the buckets.'],
+  bake: ["Let's bake a sand cake.", "Let's make sand cakes."],
+  getBuckets: ["I'll get the buckets and the mould.", "I'll fetch the buckets."],
   getBucketsMine: [
     [['p', 'Shall I get the buckets?'], ['a', 'Yes, please. And the mould too.']],
-    [['p', 'Can I fetch the buckets?'], ['a', 'Yes. It is your turn.']],
+    [['p', 'Can I fetch the buckets?'], ['a', "Yes. It's your turn."]],
   ],
-  mustBeFull: ['The mould has to be full.', 'First the mould must be full of sand.'],
-  onePart: 'One bucket. One part is full.',
-  oneInBig: 'One small bucket is in the big one.',
+  mustBeFull: ['The mould has to be full.', 'First the mould has to be full of sand.'],
+  onePart: 'That was one bucket. One part of the mould is full.',
+  oneInBig: 'The small bucket went into the big one once.',
   theBig: 'The big one.',
   theSmall: 'The small one.',
   timesMore: (n) => (n <= 2 ? `${cap(times(n))} more.` : `${cap(NUMBER[n])} more times.`),
   timesSay: (n) => `${cap(times(n))}.`,
   pours: (n) => `${cap(NUMBER[n])} buckets. The mould is full.`,
-  bigIsFaster: (n) => `With the big bucket it only takes ${NUMBER[n]}.`,
-  stillEmpty: 'One part is still empty. It pours again.',
+  bigIsFaster: (n) => `With the big bucket, it only takes ${NUMBER[n]}.`,
+  stillEmpty: 'One part is still empty. We pour again.',
   alreadyFull: 'The mould is full already.',
   morePours: (n) => (n === 1 ? 'One more bucket. The mould is full.' : `${cap(NUMBER[n])} more buckets. The mould is full.`),
-  bigNotFull: 'The big one is not full yet.',
+  bigNotFull: "The big one isn't full yet.",
   bigAlreadyFull: 'The big one is full already.',
   smallInBig: (n) => `${cap(NUMBER[n])} small buckets. The big one is full.`,
   oneBigFull: 'One big bucket. The mould is full.',
 
   // ---------- The sand cakes (Eulentour w.jederGleich, w.schiebe, w.fuerDich)
   turnOut: ['Turn it over, lift it off. One sand cake after the other!', 'Upside down, and lift. Again and again.'],
-  pushAcross: 'This one has more. I will push one across.',
+  pushAcross: "This one has more. I'll push one across.",
   sameNow: 'Now everybody has the same number.',
   oneForYou: 'One for you, one for me.',
 
@@ -82,11 +82,11 @@ export default {
   ],
   // They were in the sandpit, but no cakes stand there.
   moveOnSand: [
-    [['a', 'I have sand in my shoes.'], ['p', 'Shall we go back?'], ['a', 'Yes. Shake it off, then we go back to the bridge.']],
+    [['a', 'I have sand in my shoes.'], ['p', 'Shall we go back?'], ['a', "Yes. Shake it out, then let's go back to the bridge."]],
     [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'Back over the bridge.']],
   ],
   moveOnCakes: [
     [['a', 'The cakes stay here.'], ['b?', 'Maybe somebody will be happy to find them.'], ['p', 'Shall we go back?'], ['a', 'Yes. Back to the bridge.']],
-    [['a', 'I have sand in my shoes.'], ['p', 'Shall we go back?'], ['a', 'Yes. Shake it off, then we go back to the bridge.']],
+    [['a', 'I have sand in my shoes.'], ['p', 'Shall we go back?'], ['a', "Yes. Shake it out, then let's go back to the bridge."]],
   ],
 };

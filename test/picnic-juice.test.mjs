@@ -87,7 +87,7 @@ test('as many cups come out as the child says; too few get one more, too many go
     const k = ['one', 'two', 'three', 'four', 'five'].indexOf(/take (\w+)/.exec(text[i])[1]) + 1;
     if (k < n) {
       fewer += 1;
-      assert.ok(text.includes('I have no cup yet.') || text.includes('You have no cup yet.'), `seed ${seed}: ${text.join(' | ')}`);
+      assert.ok(text.includes("I don't have a cup yet.") || text.includes("You don't have a cup yet."), `seed ${seed}: ${text.join(' | ')}`);
       assert.ok(text.some((t) => /^I will get (one|two) more\.$/.test(t)), `seed ${seed}`);
     } else if (k > n) {
       more += 1;
@@ -121,9 +121,9 @@ test('a wrong answer plays out: "Let\'s check." and somebody else shows it by po
       tried += 1;
       assert.ok(text.includes('The cup is full, and there is still juice in the bottle.'), `seed ${seed}`);
     }
-    if (text.includes('Yes, that is right.') && text.some((t) => /^(My juice is higher|Look, mine is higher)/.test(t))) {
+    if (text.includes("Yes, that's right.") && text.some((t) => /^(My juice is higher|Look, mine is higher)/.test(t))) {
       poured += 1;
-      assert.ok(text.includes('Now both are the same height. It is the same juice.'), `seed ${seed}: ${text.join(' | ')}`);
+      assert.ok(text.includes("Now both are just as high. It's the same juice."), `seed ${seed}: ${text.join(' | ')}`);
     }
   }
   assert.ok(checks > 0 && tried > 0 && poured > 0, `checks ${checks}, tried ${tried}, poured ${poured}`);

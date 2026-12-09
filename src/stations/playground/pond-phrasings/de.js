@@ -40,7 +40,7 @@ export default {
   },
   'N10:recognize': {
     little: ['Welche Zahl ist unter dem Blatt?', 'Was ist unter dem Blatt?'],
-    middle: ['Welche Zahl ist unter dem Blatt?', 'Das Blatt deckt eine Zahl zu. Welche?'],
+    middle: ['Welche Zahl ist unter dem Blatt?', 'Das Blatt deckt eine Zahl zu. Welche ist es?'],
     big: ['Schau die Seerosen daneben an. Welche Zahl ist unter dem Blatt?', 'Das Blatt deckt eine Seerose zu. Welche Zahl ist es?'],
     school: ['Schau dir die Zahlen auf beiden Seiten an. Welche ist unter dem Blatt?', 'Das Blatt versteckt eine Zahl in der Reihe. Welche ist es?'],
   },
@@ -51,26 +51,26 @@ export default {
     school: ['{figure} will nach vorne. Such eine Seerose mit einer Zahl, die größer ist als {n}.', 'Wo ist eine Seerose mit einer Zahl, die größer ist als {n}?'],
   },
   'N16:predict': {
-    little: ['{figure} sitzt auf der {m}. {k} Blätter nach vorne. Wo dann?', 'Er hüpft {k} Blätter nach vorne. Wo landet er?'],
+    little: ['{figure} sitzt auf der {m} und hüpft {k} Blätter nach vorne. Wo landet er?', 'Er hüpft {k} Blätter nach vorne. Wo landet er?'],
     middle: ['{figure} hüpft von der {m} {k} Blätter nach vorne. Wo landet er?', '{figure} hüpft {k} Blätter nach vorne. Wo landet er?'],
     big: ['{figure} sitzt auf der {m} und hüpft {k} Blätter nach vorne. Wo landet er?', 'Von der {m} hüpft {figure} {k} Blätter nach vorne. Wo landet er?'],
     school: ['{figure} sitzt auf der {m}. Er hüpft {k} Blätter nach vorne. Auf welcher Seerose landet er?', 'Von der {m} hüpft {figure} {k} Blätter nach vorne. Wo landet er?'],
   },
   'N17:predict': {
-    little: ['{figure} sitzt auf der {n}. {k} Blätter zurück. Wo dann?', 'Er hüpft {k} Blätter zurück. Wo landet er?'],
+    little: ['{figure} sitzt auf der {n} und hüpft {k} Blätter zurück. Wo landet er?', 'Er hüpft {k} Blätter zurück. Wo landet er?'],
     middle: ['{figure} hüpft von der {n} {k} Blätter zurück. Wo landet er?', '{figure} hüpft {k} Blätter zurück. Wo landet er?'],
     big: ['{figure} sitzt auf der {n} und hüpft {k} Blätter zurück. Wo landet er?', 'Von der {n} hüpft {figure} {k} Blätter zurück. Wo landet er?'],
     school: ['{figure} sitzt auf der {n}. Er hüpft {k} Blätter zurück. Auf welcher Seerose landet er?', 'Von der {n} hüpft {figure} {k} Blätter zurück. Wo landet er?'],
   },
   // Erst ein Blatt, später mehr (9. Dezember 2026): ein Sprung nach vorne oder zurück.
   'N9-more:predict': {
-    little: ['{figure} sitzt auf der {m}. Ein Blatt nach vorne. Wo dann?', 'Er hüpft ein Blatt nach vorne. Wo landet er?'],
+    little: ['{figure} sitzt auf der {m} und hüpft ein Blatt nach vorne. Wo landet er?', 'Er hüpft ein Blatt nach vorne. Wo landet er?'],
     middle: ['{figure} hüpft von der {m} ein Blatt nach vorne. Wo landet er?', '{figure} hüpft ein Blatt nach vorne. Wo landet er?'],
     big: ['{figure} sitzt auf der {m} und hüpft ein Blatt nach vorne. Wo landet er?', 'Von der {m} hüpft {figure} ein Blatt nach vorne. Wo landet er?'],
     school: ['{figure} sitzt auf der {m}. Er hüpft ein Blatt nach vorne. Auf welcher Seerose landet er?', 'Von der {m} hüpft {figure} nur ein Blatt nach vorne. Wo landet er?'],
   },
   'N9-fewer:predict': {
-    little: ['{figure} sitzt auf der {n}. Ein Blatt zurück. Wo dann?', 'Er hüpft ein Blatt zurück. Wo landet er?'],
+    little: ['{figure} sitzt auf der {n} und hüpft ein Blatt zurück. Wo landet er?', 'Er hüpft ein Blatt zurück. Wo landet er?'],
     middle: ['{figure} sitzt auf der {n} und hüpft ein Blatt zurück. Wo landet er?', '{figure} hüpft ein Blatt zurück. Wo landet er?'],
     big: ['{figure} sitzt auf der {n} und hüpft ein Blatt zurück. Wo landet er?', 'Von der {n} hüpft {figure} ein Blatt zurück. Wo landet er?'],
     school: ['{figure} sitzt auf der {n}. Er hüpft ein Blatt zurück. Auf welcher Seerose landet er?', 'Von der {n} hüpft {figure} nur ein Blatt zurück. Wo landet er?'],
@@ -82,7 +82,7 @@ export default {
     school: ['{figure} sitzt auf der {m}, die Fliege auf der {n}. Wie viele Sprünge braucht er?', 'Wie viele Sprünge braucht {figure} von der {m} bis zur Fliege?'],
   },
   'N15:apply': {
-    little: ['Nach Hause: Wie viele Sprünge fehlen?', 'Wie viele Sprünge fehlen noch?'],
+    little: ['Wie viele Sprünge fehlen noch bis nach Hause?', 'Wie viele Sprünge fehlen noch?'],
     middle: ['Wie viele Sprünge fehlen {figure} noch bis nach Hause?', 'Sein Zuhause ist die {n}. Wie viele Sprünge fehlen noch?'],
     big: ['{figure} ist müde. Wie viele Sprünge fehlen ihm noch bis nach Hause?', 'Sein Zuhause ist die {n}. Wie viele Sprünge fehlen noch?'],
     school: ['{figure} ist müde. Wie viele Sprünge fehlen ihm noch bis zur {n}, seinem Zuhause?', 'Sein Zuhause ist die {n}. Wie viele Sprünge fehlen {figure} noch?'],

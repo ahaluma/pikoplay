@@ -107,8 +107,8 @@ test('the eggs the child takes out stay on the table until somebody counts them 
     const { stage, asked, after } = await run(seed, { first: 'N5-3:do', age: 4, eggs: 2 + (seed % 2) });
     if (!asked.includes('N5-3:do')) continue;
     const text = said(stage);
-    if (after.eggs === 2) { assert.ok(text.includes('That is too many. I will put some back.'), `seed ${seed}`); fixed += 1; }
-    else { assert.ok(!text.includes('That is too many. I will put some back.'), `seed ${seed}`); right += 1; }
+    if (after.eggs === 2) { assert.ok(text.includes("That's too many. I'll put some back."), `seed ${seed}`); fixed += 1; }
+    else { assert.ok(!text.includes("That's too many. I'll put some back."), `seed ${seed}`); right += 1; }
   }
   assert.ok(fixed > 0 && right > 0, `${fixed} put back, ${right} right`);
 });

@@ -18,21 +18,21 @@ export default {
 
   // ---------- The morning (Eulentour morgen.*)
   morning: [
-    [['a', '{hello}'], ['p', 'Are we going on an outing today?'], ['a', 'Yes. I am looking forward to it.']],
-    [['a', '{hello} The sun is already shining.'], ['b?', 'It is going to be a lovely day.'], ['p', 'Where shall we go?']],
-    [['a', 'There is the signpost already.'], ['p', 'Is this where our outing starts?'], ['a', 'Yes, right here.']],
+    [['a', '{hello}'], ['p', 'Are we going on an outing today?'], ['a', "Yes. I can't wait!"]],
+    [['a', '{hello} The sun is already shining.'], ['b?', "It's going to be a lovely day."], ['p', 'Where shall we go?']],
+    [['a', "There's the signpost already."], ['p', 'Is this where our outing starts?'], ['a', 'Yes, right here.']],
   ],
   // The guest has been waiting on the bench (Eulentour gast.*).
   guestWaiting: [
     [['guest', '{hello} I have been waiting for you.'], ['a', '{hello} Come with us, {guest}.']],
     [['a', 'Look, {guest} is sitting there.'], ['guest', 'May I come along?'], ['a', 'Yes, of course.']],
-    [['p', 'Is that {guest} on the bench?'], ['guest', '{hello} I am coming with you today.']],
+    [['p', 'Is that {guest} on the bench?'], ['guest', "{hello} I'm coming with you today."]],
   ],
   // Why we count: who is coming along today.
   whyCount: {
     little: ['Who is here today?', 'Everybody is here.'],
-    middle: ['Let us see who is coming along today.', 'Everybody is here now.'],
-    big: ['Let us see who is coming along on our outing today.', 'Everybody is here now. What a nice group.'],
+    middle: ["Let's see who is coming with us today.", 'Everybody is here now.'],
+    big: ["Let's see who is coming on our outing today.", 'Everybody is here now. What a nice group.'],
   },
   // Somebody passing by.
   someoneComing: { little: ['{Look|Look}, somebody is coming!', 'Who is that?'], middle: ['{Look|Look}, somebody is coming.', 'Somebody is coming along the path.'], big: ['{Look|Look}, somebody is coming along the path.', 'I can see somebody coming down the path.'] },
@@ -41,25 +41,25 @@ export default {
     [['visitor', '{hello} Nice to see you all.'], ['p', 'Are you coming with us?'], ['visitor', 'Just for a little while.']],
     [['a', '{hello} There is {visitor}.'], ['visitor', '{hello} May I stand with you?'], ['b?', 'Yes, come and join us.']],
   ],
-  biggerGroup: { little: ['Now we are more.', 'Our group is bigger.'], middle: ['Our group is getting bigger.', 'Now there are more of us.'], big: ['Our group is getting bigger. That makes the outing more fun.', 'Now there are more of us.'] },
+  biggerGroup: { little: ['Now there are more of us.', 'Our group is bigger now.'], middle: ['Our group is getting bigger.', 'Now there are more of us.'], big: ['Our group is getting bigger. That makes the outing more fun.', 'Now there are more of us.'] },
   // Somebody counts us (Eulentour zaehlen.ich).
-  letMeCount: { little: ['I will count us.', 'Is everybody here?'], middle: ['I will count us.', 'Let me see if everybody is here.'], big: ['I will count us, so we know everybody is here.', 'Let me check that everybody is here.'] },
-  forgotMe: ['Right. I forgot to count myself.', 'Oh, I forgot myself!'],
+  letMeCount: { little: ["I'll count us.", 'Is everybody here?'], middle: ["I'll count us.", 'Let me see if everybody is here.'], big: ["I'll count us, so we know everybody is here.", 'Let me check that everybody is here.'] },
+  forgotMe: ['Oh right. I forgot to count myself.', 'Oh no, I left myself out!'],
   // Asking the way (Eulentour weg.*).
-  lookingFor: (to) => (to === 'home' ? 'I am looking for the way home.' : `I am looking for the way ${to}.`),
-  signShows: ['The signpost shows it.', 'Let us look at the signpost.'],
+  lookingFor: (to) => (to === 'home' ? "I'm looking for the way home." : `I'm looking for the way ${to}.`),
+  signShows: ['The signpost shows it.', "Let's look at the signpost."],
   wayGoes: (to, side) => `The way ${to} goes ${side}.`,
   toSide: (side) => `That way, to the ${side}.`,
-  thereIs: (side) => `There is ${side}.`,
-  thanks: ['Thank you. Now I know the way.', 'Thanks! Now I will not get lost.'],
+  thereIs: (side) => `That way is ${side}.`,
+  thanks: ['Thank you. Now I know the way.', "Thanks! Now I won't get lost."],
   // Going on (Eulentour geht.*).
   mustGo: (to) => `I have to go on now, ${to}.`,
   bye: ['{bye}'],
   byeVisitor: (name) => `{bye} See you, ${name}.`,
-  asBefore: (n) => `One came, and one went. Now we are ${word(n, 'en')} again, as many as before.`,
+  asBefore: (n) => `One came, and one went. Now there are ${word(n, 'en')} of us again, as many as before.`,
 
-  weAre: (n) => `We are ${word(n, 'en')}.`,
+  weAre: (n) => `There are ${word(n, 'en')} of us.`,
   areLeft: (n) => `${W(n)} ${n === 1 ? 'is' : 'are'} left.`,
-  letUsCount: 'Let us count.',
-  right: (yes) => (yes ? 'Yes, that is right.' : 'Hmm, I do not think so.'),
+  letUsCount: "Let's count.",
+  right: (yes) => (yes ? "Yes, that's right." : "Hmm, I don't think so."),
 };

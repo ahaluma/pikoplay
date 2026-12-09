@@ -138,7 +138,7 @@ test('the child\'s character goes to the place the child taps; then somebody cou
     if (!q.includes('N11:do')) continue;
     asked += 1;
     const text = said(stage);
-    if (text.includes("Let's check.") && text.includes('First.') && text.some((t) => /^Here is the (second|third|fourth|fifth) place\.$/.test(t))) counted += 1;
+    if (text.includes("Let's check.") && text.includes('First.') && text.some((t) => /^Here's the (second|third|fourth|fifth) place\.$/.test(t))) counted += 1;
   }
   assert.ok(asked > 0, 'N11:do never asked');
   assert.ok(counted > 0, 'nobody counted from the top');

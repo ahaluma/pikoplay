@@ -122,7 +122,7 @@ test('scoops the child puts on one cone are passed over until all have the same'
   for (let seed = 1; seed <= 80; seed++) {
     const { stage, asked: q } = await run(seed, { first: 'N12:do', age: 5 });
     if (!q.includes('N12:do')) continue;
-    if (said(stage).includes('This one has more. I will pass one over.')) evened += 1;
+    if (said(stage).includes("This one has more. I'll pass one over.")) evened += 1;
   }
   assert.ok(evened > 0, 'nobody passed a scoop over');
 });

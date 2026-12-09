@@ -2,7 +2,7 @@
 // Eulentour has no jumping room: the sentences are new.
 export default {
   'S4:check': {
-    little: ['{who} names this block shape. Is that right?', 'Is {who} right about the shape?'],
+    little: ['{who} says what shape this block is. Is that right?', 'Is {who} right about the shape?'],
     middle: ['{who} says what shape the block is. Is that right?', 'Is {who} right about the shape of the block?'],
     big: ['{who} is sure about the shape of the block. Is that right?', 'Look at the shape of the block. Is {who} right?'],
     school: ['{who} is sure what shape this block is. Is that right?', 'Look at the shape of the block closely. Is {who} right?'],
@@ -14,19 +14,19 @@ export default {
     school: ['Look at the shape of the block. Will it roll down the slope?', 'Will this block roll down the slope or stay put?'],
   },
   'G8:recognize': {
-    little: ['Which block can hold another block?', 'On which block can we stack?'],
+    little: ['Which block can hold another block?', 'Which block can we put another block on top of?'],
     middle: ['Which block can we put another block on?', 'On which block will a block stay on top?'],
     big: ['Look at the shapes. Which block can we put another block on?', 'On which block will another block stay on top?'],
     school: ['Look at the shapes closely. Which block can we put another block on?', 'On which of these blocks will another block stay on top?'],
   },
   'G8:check': {
-    little: ['{who} says: a block stays there. Right?', 'One stays on top, says {who}. Right?'],
+    little: ['{who} says a block stays on top there. Is that right?', '{who} thinks a block stays on top. Is that right?'],
     middle: ['{who} says a block stays on top. Is that right?', '{who} thinks this block can hold another. Is that right?'],
     big: ['{who} is sure a block stays on top there. Is that right?', 'Look at the shape of the block. Is {who} right?'],
     school: ['{who} is sure another block will stay on top there. Is that right?', 'Will a block stay on top there, as {who} says? Look at the shape.'],
   },
   'P1:do': {
-    little: ['Can you put the blocks away?', 'The blocks go in the baskets.'],
+    little: ['Can you put the blocks away?', 'Put the blocks in the baskets, please.'],
     middle: ['Can you put the blocks in the right baskets?', 'Look at the baskets. Can you put the blocks away?'],
     big: ['The baskets show shapes. Can you put the blocks in the right ones?', 'Can you put the blocks in the basket with their shape?'],
     school: ['The baskets show shapes. Can you put all the blocks in the right ones?', 'Can you put the blocks away, always in the basket with their shape?'],
@@ -47,6 +47,6 @@ export default {
     little: ['Jump {n} times!', 'Can you jump {n} times?'],
     middle: ['Can you jump {n} times on the mat?', 'Jump {n} times on the mat, please.'],
     big: ['Jump exactly {n} times on the mat!', 'Can you jump exactly {n} times?'],
-    school: ['Can you jump on the mat exactly {n} times?', 'Jump exactly {n} times. We will count along.'],
+    school: ['Can you jump on the mat exactly {n} times?', "Jump exactly {n} times. We'll count with you."],
   },
 };

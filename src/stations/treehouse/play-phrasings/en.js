@@ -31,13 +31,13 @@ export default {
     school: ['Compare the two rows. Who has more pairs?', 'Who found more pairs, you or me?'],
   },
   'N19:recognize': {
-    little: ['How many more {things} is that?', 'How many more {things}?'],
-    middle: ['How many more {things} is that?', 'Look at the rows. How many more {things}?'],
-    big: ['Look where the shorter row ends. How many more {things}?', 'How many more {things} are in the long row?'],
-    school: ['Look where the shorter row ends. How many more {things} is that?', 'Compare the rows. How many more {things} has the long one?'],
+    little: ['How many more {things} is that?', 'How many more {things} are there?'],
+    middle: ['How many more {things} is that?', 'Look at the rows. How many more {things} are there?'],
+    big: ['Look where the shorter row ends. How many more {things} are there?', 'How many more {things} are in the long row?'],
+    school: ['Look where the shorter row ends. How many more {things} is that?', 'Compare the rows. How many more {things} does the long one have?'],
   },
   'N5:do': {
-    little: ['Can you put {n} balls in?', '{n} balls in the track, please.'],
+    little: ['Can you put {n} balls in?', 'Put {n} balls in the track, please.'],
     middle: ['Can you put {n} balls in?', 'Can you put {n} balls in the track?'],
     big: ['Can you put exactly {n} balls in the track?', 'Take your balls. Can you put {n} in?'],
     school: ['Can you put exactly {n} of your balls in the track?', 'Take your balls. Can you put exactly {n} in?'],
@@ -52,7 +52,7 @@ export const colour = {
     school: ['Look closely in the machine. Which colour has the most balls?', 'Which colour comes up most often in the machine?'],
   },
   'G13:predict': {
-    little: ['Can {things} come out?', 'Might {things} come out?'],
+    little: ['Can {things} come out?', 'Could {things} come out?'],
     middle: ['Can {things} come out now?', 'Look in the machine. Can {things} come out?'],
     big: ['Look in the machine. Can {things} come out?', 'Is it possible that {things} come out?'],
     school: ['Look in the machine. Is it possible that {things} come out?', 'Can {things} come out at all now?'],

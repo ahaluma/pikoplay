@@ -51,7 +51,7 @@ export default {
   iPour: ['Ich schenke den Saft ein.', 'Ich schenke allen ein.'],
   wideCupMine: ['Ich möchte den breiten Becher.', 'Ich nehme heute den breiten Becher.'],
   letUsLook: 'Wir schauen mal genau hin.',
-  pourIntoSame: 'Ich gieße ihn in einen Becher wie deinen. Dann sieht man es.',
+  pourIntoSame: 'Ich gieße ihn in einen Becher wie deinen. Dann sieht man, wer mehr hat.',
   moreInYours: 'In deinem Becher ist mehr Saft.',
   moreInMine: 'In meinem Becher ist mehr Saft.',
   moreIn: (name) => `${cap(bei(name))} ist mehr Saft im Becher.`,
