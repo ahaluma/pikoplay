@@ -107,7 +107,7 @@ A state model (`states/`) describes what *is* in an activity and how events chan
 
 ## Memory
 
-A few entries, each with a purpose (`direction`, `believable`, `pattern`, `variety`) and a rule to **forget**: `{ keep: n }`, `{ days: n }` or `'never'`. Memory for later features (bridge, baby frog, greetings) comes with them.
+A few entries, each with a purpose (`direction`, `believable`, `pattern`, `variety`) and a rule to **forget**: `{ keep: n }`, `{ days: n }` or `'never'`. Memory for later features comes with them; `greetings` holds each character's greeting pattern (`src/core/greeting-pattern.js`).
 
 ## Anchor ladders
 

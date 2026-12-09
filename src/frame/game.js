@@ -26,6 +26,7 @@ import { enterFullscreen, KeepAwake } from './screen.js';
 import { registerOffline } from './offline.js';
 import { translatePage, deviceLanguage, childLanguage, keepAddressLanguage, t } from './i18n.js';
 import { setLanguage } from '../core/languages.js';
+import { useGreetings, greetingsNow, clearGreetings } from '../core/greeting-pattern.js';
 
 const params = new URLSearchParams(location.search);
 const speed = params.has('fast') ? 0.03 : 1;
@@ -112,6 +113,8 @@ async function visit(id, stations = null, { secret = false } = {}) {
   if (!station) return notReady(child);
   running = { id, started: Date.now() };
   let state = child.state, brought = memory.brought, stay = false, treehouse = false, kept = null;
+  // Whoever greets in this visit counts on in their own pattern (src/core/greeting-pattern.js).
+  useGreetings(memory.greetings, child.state?.profile?.age);
   const left = () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now()));
   try {
     const result = await station.play({
@@ -131,6 +134,7 @@ async function visit(id, stations = null, { secret = false } = {}) {
   } catch (e) {
     console.error(e); // a broken visit must not lose what was played before
   }
+  kept = { ...kept, greetings: greetingsNow() };
   const played = Date.now() - running.started;
   running = null;
   // We stay at home: the goodbye was there, so the day ends with the evening pictures.
@@ -167,6 +171,7 @@ async function signpost(id, from) {
   const side = sideOf(from);
   const root = gameScreen();
   running = { id, started: Date.now() };
+  useGreetings(memory.greetings, child.state?.profile?.age);
   let chosen = null;
   try {
     chosen = await crossroads.signpost({
@@ -180,7 +185,7 @@ async function signpost(id, from) {
   running = null;
   update((d) => {
     const next = addPlayTime(d, id, played);
-    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, memory: { ...memory, outing: chosen ? afterChoice(outing, chosen.who, { returned: Boolean(side) }) : outing } } : c)) };
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, memory: { ...memory, greetings: greetingsNow(), outing: chosen ? afterChoice(outing, chosen.who, { returned: Boolean(side) }) : outing } } : c)) };
   });
   if (!chosen) return between(id);
   visit(id, placesOf(chosen.sign, places));
@@ -207,12 +212,13 @@ async function tired(child, from) {
   if (crossroads?.tired) {
     const root = gameScreen();
     awake.on();
+    useGreetings(memory.greetings, child.state?.profile?.age);
     try {
       await crossroads.tired({ root, child: { ...child, memory }, outing: memory.outing, from: sideOf(from), signs: signsHere(), speed, mute });
     } catch (e) {
       console.error(e);
     }
-    update((d) => ({ ...d, children: d.children.map((c) => (c.id === child.id ? { ...c, memory: { ...memory, outing: { ...memory.outing, ended: true } } } : c)) }));
+    update((d) => ({ ...d, children: d.children.map((c) => (c.id === child.id ? { ...c, memory: { ...memory, greetings: greetingsNow(), outing: { ...memory.outing, ended: true } } } : c)) }));
   } else if (!memory.outing.ended) {
     await sleepyFaces(child);
   }
@@ -302,6 +308,7 @@ async function runVisit(id) {
   const profile = { age: run.age, character: 'smiley', countsTo: null, sex: null, language: deviceLanguage() };
   const memory = run.memory ?? {};
   running = null; // no play time: going home simply leaves the visit
+  clearGreetings(); // everybody greets with their own words: the run keeps nothing
   let visit = { answers: [], events: [] }, brought = memory.brought;
   try {
     const result = await station.play({

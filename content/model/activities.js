@@ -83,8 +83,9 @@ export default [
       // We count ourselves first. Somebody passes by, asks the way and goes on the way the signpost shows:
       // they come before they ask, and they leave after. Somebody counting us fits before they come or while
       // they are with us.
-      ['who-comes-along.how-many', 'who-comes-along.arrives', 'who-comes-along.miscount', 'who-comes-along.way', 'who-comes-along.leaves'],
-      ['who-comes-along.how-many', 'who-comes-along.miscount', 'who-comes-along.arrives', 'who-comes-along.way', 'who-comes-along.leaves'],
+      // The guest on the bench greets first: once the greetings follow a pattern, how will they greet today?
+      ['who-comes-along.greet', 'who-comes-along.how-many', 'who-comes-along.arrives', 'who-comes-along.miscount', 'who-comes-along.way', 'who-comes-along.leaves'],
+      ['who-comes-along.greet', 'who-comes-along.how-many', 'who-comes-along.miscount', 'who-comes-along.arrives', 'who-comes-along.way', 'who-comes-along.leaves'],
     ],
     parents: {
       why: 'When friends meet, your child counts who is there, and sees that one more or one fewer changes the number.',
@@ -93,6 +94,8 @@ export default [
     open: [{ id: 'who-comes-along.wave', what: 'The friends greet whoever comes by and wave goodbye.' }],
     end: 'setting off',
     events: [
+      { id: 'who-comes-along.greet', what: 'The guest on the bench greets us, with words borrowed from others in a pattern of their own (src/core/greeting-pattern.js). Once the pattern is suspected: how will the guest say hello today?',
+        questions: ['P3:predict', 'P5:predict'], layout: 'row', required: true },
       { id: 'who-comes-along.how-many', what: 'How many are we today?',
         questions: ranged('N6:recognize', [3]), layout: 'row', required: true },
       { id: 'who-comes-along.arrives', what: 'Somebody passing by joins us. How many are we now?',

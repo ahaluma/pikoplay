@@ -22,7 +22,7 @@ Where the port of the Eulentour stations (`ahaluma/eulentour-vs`) into PikoPlay 
 4. **Treehouse and patterns (step 7).** Approved on 9 December 2026, plan in
    [station plans](station-plans.md#treehouse-and-patterns-approved-9-december-2026). Seven pull requests: the
    treehouse with the invitation and tidying first (PR 44), the ball machine (PR 45), memory with the choice of the game (PR 46), hiding beads (PR 47), the baby frog's names (PR 48), guess the colour (PR 49), own
-   greetings (PR 50), the steps of blocks at the slide (PR 53), the greeting pattern and riddle.
+   greetings (PR 50), the steps of blocks at the slide (PR 53), the greeting pattern and riddle (PR 65).
 
 ## How the work is done
 

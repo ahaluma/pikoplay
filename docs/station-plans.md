@@ -1335,6 +1335,21 @@ the morning and the guest of the day at the crossroads, the one passing by (gree
 goodbye at the signpost and at home, and the visitors at dinner (greeting and goodbye). The player's character
 does not greet by itself; it waves. The pattern in the greetings comes in the next step.
 
+**Built: the greeting pattern and the riddle** (9 December 2026). `src/core/greeting-pattern.js` hands out a
+pattern to every character but Piko at the first visit (more AB under 4) and keeps it in `child.memory.greetings`.
+Every `{hello}` or `{bye}` said in any station is one greeting and counts on (`greeting` in `src/play/visit.js`;
+the frame sets the greetings before every visit, signpost and goodbye, and keeps them afterwards). The steps
+happen when the guest on the bench greets in the morning at the crossroads (new first event
+`who-comes-along.greet`, so "Who comes along?" now has up to six scenes, still at most three questions): a hunch
+(twice: the guest says a borrowed word, Piko notices: "Moin moin sagt doch sonst der Frosch."), a suspicion (twice,
+once the pattern was heard twice in full: Piko reads the last greetings from the row of faces at the top, the
+player's character asks "Grüßt du nach einem Muster?", the guest: "Das ist mein Geheimnis."), then the riddle
+(P3 predict for AB, P5 predict for AAB, ABB, ABC): the child taps one of two faces (little) or three, the player's
+character says the guess, the guest really greets, explains the pattern and where the borrowed word comes from,
+and Piko says the next one. Two right predictions crack it, and the guest thinks up a new pattern. At most one
+step a morning. Changed from the plan: the friends notice and Piko reads the row, since the player's character
+only asks; the riddle is only about the guest of the day, not about the one passing by.
+
 ## Crossroads: on the meadow (approved 9 December 2026)
 
 The user's idea (9 December 2026): right at the crossroads there is a meadow. On it stand, at random, sheep, cows
