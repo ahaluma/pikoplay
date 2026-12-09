@@ -990,3 +990,10 @@ guest from `plan.guest`. The morning at the crossroads no longer ends with every
 front of the signpost, and the first choice follows there. The rest after a long silence comes after every second
 ask without a tap.
 
+**Built in the second step** (9 December 2026): getting tired. When the play time is over and the child has been
+to two places today (`isTired` in `src/frame/day.js`), the frame plays `tired()` of the crossroads instead of the
+signpost choice: the group comes back, Piko yawns, and everybody says goodbye (`tiredAtSignpost` in
+`src/stations/crossroads/signpost.js`). The evening pictures follow. The outing remembers `ended`, so the same day
+shows only the evening pictures afterwards, until the parents give more time and a new visit opens the day again.
+The tired-faces screen stays only as the fallback when the crossroads cannot be loaded.
+

@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
 import { plan } from '../src/core/controller.js';
 import { setLanguage } from '../src/core/languages.js';
-import { atSignpost } from '../src/stations/crossroads/signpost.js';
+import { atSignpost, tiredAtSignpost } from '../src/stations/crossroads/signpost.js';
 import { LINES } from '../src/stations/crossroads/signpost-lines.js';
-import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, NO_GUEST } from '../src/frame/day.js';
+import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, NO_GUEST, isTired, MIN_PLACES } from '../src/frame/day.js';
 import { STATION_IDS, DAY_START } from '../src/stations/index.js';
 import { SIGNS } from '../src/stage/backdrops/crossroads.js';
 import { chooseGuest } from '../src/stations/pond/index.js';
@@ -41,7 +41,8 @@ test('every sign has its lines, and every ask has at least two wordings in every
   for (const lines of Object.values(LINES)) {
     for (const s of Object.keys(SIGNS)) assert.ok(lines.go[s] && lines.wish[s] && lines.to[s], s);
     for (const k of ['whereTo', 'tapSign', 'whichRather', 'agree', 'atYours', 'awake']) assert.ok(lines[k].length >= 2, k);
-    for (const k of ['thereAgain', 'nextTime', 'rest', ...Object.keys(SIGNS).map((s) => `wish.${s}`)]) {
+    for (const k of ['guestHome', 'bye', 'byeGuest', 'seeYou', 'letUsGoHome']) assert.ok(lines[k].length >= 2, k);
+    for (const k of ['thereAgain', 'nextTime', 'rest', 'tired', 'tomorrow', ...Object.keys(SIGNS).map((s) => `wish.${s}`)]) {
       const t = k.startsWith('wish.') ? lines.wish[k.slice(5)] : lines[k];
       for (const g of ['little', 'middle', 'big']) assert.ok(t[g]?.length >= 2, `${k} ${g}`);
     }
@@ -170,4 +171,47 @@ test('the friend wishes for a place where the child\'s goals can come up, not on
   }
   assert.deepEqual(placesOf('playground', PLACES).sort(), ['brook', 'playground']);
   assert.deepEqual(placesOf('pond', PLACES), ['pond']);
+});
+
+async function tiredRun({ guest = 'bear', lang = 'en', from = 'left', group = 'middle', seed = 1 } = {}) {
+  setLanguage(lang);
+  try {
+    const stage = fakeStage();
+    await tiredAtSignpost({ stage, cast: { player: 'fox', guest }, random: seeded(seed), from, group });
+    return { stage, said: stage.log.filter((e) => e.text) };
+  } finally {
+    setLanguage('en');
+  }
+}
+
+test('getting tired: Piko yawns and says so, everybody says goodbye, the guest goes right, the others home', async () => {
+  const r = await tiredRun({ lang: 'de' });
+  const de = LINES.de;
+  assert.equal(r.said[0].character, 'piko');
+  assert.ok(de.tired.middle.includes(r.said[0].text));
+  assert.equal(r.said[1].character, 'bear');
+  assert.ok(de.letUsGoHome.includes(r.said[1].text));
+  assert.ok(de.tomorrow.middle.includes(r.said[2].text));
+  assert.ok(r.said.some((e) => e.character === 'bear' && de.guestHome.includes(e.text)));
+  assert.ok(r.said.some((e) => e.character === 'piko' && /Bär/.test(e.text)), 'Piko says goodbye to the guest by name');
+  assert.ok(de.seeYou.includes(r.said.at(-1).text));
+  assert.equal(r.said.filter((e) => e.character === 'fox').length, 0, 'the player\'s character only waves');
+  assert.ok(r.stage.things.get('fig:bear').at.x > 1600, 'the guest goes their way');
+  for (const c of ['piko', 'fox']) assert.ok(r.stage.things.get(`fig:${c}`).at.x < 0, `${c} walks home`);
+});
+
+test('getting tired without a guest: Piko says it all, in every age group', async () => {
+  for (const group of ALL) {
+    const r = await tiredRun({ guest: null, group, from: null });
+    assert.ok(r.said.every((e) => e.character === 'piko'), group);
+    assert.ok(LINES.en.letUsGoHome.includes(r.said[1].text));
+  }
+});
+
+test('the friends get tired only when the time is up and the child has been to two places today', () => {
+  assert.equal(MIN_PLACES, 2);
+  assert.equal(isTired(0, ['crossroads', 'pond']), false);
+  assert.equal(isTired(0, ['crossroads', 'pond', 'pond']), false);
+  assert.equal(isTired(0, ['crossroads', 'pond', 'picnic']), true);
+  assert.equal(isTired(1000, ['crossroads', 'pond', 'picnic']), false);
 });

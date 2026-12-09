@@ -58,4 +58,21 @@ export default {
     big: ['Ich ruhe mich kurz aus. Meine Flügel sind ganz schwer.', 'Ich mache kurz die Augen zu. Weckst du mich?'],
   },
   awake: ['Oh, da bist du ja.', 'Jetzt bin ich wieder wach.'],
+
+  // ---------- Müde werden (muede.*) und der Abschied (heim.*)
+  tired: {
+    little: ['Ich bin müde.', 'Ich bin müde. Ich muss schlafen.'],
+    middle: ['Ich bin langsam müde und muss schlafen.', 'Ich bin ein Nachttier. Am Tag schlafe ich.'],
+    big: ['Ich bin langsam müde und muss schlafen.', 'Ich bin ein Nachttier. Wenn die Sonne scheint, schlafe ich.'],
+  },
+  letUsGoHome: ['Dann gehen wir nach Hause.', 'Dann ist für heute Schluss.'],
+  tomorrow: {
+    little: ['Morgen treffen wir uns wieder.', 'Morgen spielen wir weiter.'],
+    middle: ['Morgen treffen wir uns wieder.', 'Morgen geht unser Ausflug weiter.'],
+    big: ['Morgen treffen wir uns wieder hier am Wegweiser.', 'Morgen geht unser Ausflug weiter, versprochen.'],
+  },
+  guestHome: ['Ich gehe jetzt auch nach Hause.', 'Ich gehe jetzt auch heim.'],
+  bye: ['Tschüss!', 'Bis bald!'],
+  byeGuest: ['Bis morgen, {guest}.', 'Tschüss, {guest}. Bis morgen.'],
+  seeYou: ['Bis morgen.', 'Schlaf gut. Bis morgen.'],
 };

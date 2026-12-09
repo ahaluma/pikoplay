@@ -14,7 +14,7 @@ import { chooseGuest } from '../pond/index.js';
 import { STATION_IDS } from '../index.js';
 import { toStage, SCALE } from './scene.js';
 import whoComesAlong from './who-comes-along.js';
-import { atSignpost } from './signpost.js';
+import { atSignpost, tiredAtSignpost } from './signpost.js';
 import { signOf } from '../../frame/day.js';
 
 export const SCRIPTS = { 'who-comes-along': whoComesAlong };
@@ -49,6 +49,24 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
 //   signpost({ root, child, outing, from, signs, wish, speed, mute }) resolves to { sign, who }
 //   outing: today's outing (src/frame/day.js); from: the side the group comes back from, or null.
 export async function signpost({ root, child, outing, from = null, signs, wish = [], speed = 1, mute = false, random = Math.random }) {
+  const { stage, scripted, cast, group } = signpostStage({ root, child, outing, signs, speed, mute });
+  const result = await atSignpost({
+    stage: scripted, cast, group, random, from, back: outing.back, signs,
+    turn: outing.turn, chooser: outing.chooser, wish,
+  });
+  stage.hush();
+  return result;
+}
+
+// The play time is over: the friends get tired at the signpost and say goodbye (tiredAtSignpost).
+//   tired({ root, child, outing, from, signs, speed, mute })
+export async function tired({ root, child, outing, from = null, signs, speed = 1, mute = false, random = Math.random }) {
+  const { stage, scripted, cast, group } = signpostStage({ root, child, outing, signs, speed, mute });
+  await tiredAtSignpost({ stage: scripted, cast, group, random, from });
+  stage.hush();
+}
+
+function signpostStage({ root, child, outing, signs, speed, mute }) {
   const profile = child.state?.profile ?? { age: child.age, character: child.character };
   const player = profile.character ?? child.character ?? 'smiley';
   const group = ageGroup(profile.age ?? child.age);
@@ -58,10 +76,5 @@ export async function signpost({ root, child, outing, from = null, signs, wish =
   speaker.wake();
   const scripted = new ScriptStage(stage, { backdrop: crossroadsBackdrop(signs), toStage, scale: SCALE });
   const guest = outing.guest && outing.guest !== player ? outing.guest : null;
-  const result = await atSignpost({
-    stage: scripted, cast: { player, guest }, group, random, from, back: outing.back, signs,
-    turn: outing.turn, chooser: outing.chooser, wish,
-  });
-  stage.hush();
-  return result;
+  return { stage, scripted, cast: { player, guest }, group };
 }

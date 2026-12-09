@@ -53,4 +53,21 @@ export default {
     big: ['I will rest for a moment. My wings feel so heavy.', 'I will close my eyes for a moment. Will you wake me?'],
   },
   awake: ['Oh, there you are.', 'Now I am awake again.'],
+
+  // ---------- Getting tired (Eulentour muede.*) and the goodbye (heim.*)
+  tired: {
+    little: ['I am sleepy.', 'I am sleepy. I need to sleep.'],
+    middle: ['I am getting sleepy. I need to sleep.', 'I am a night bird. In the daytime I sleep.'],
+    big: ['I am getting sleepy. I need to sleep.', 'I am a night bird. When the sun shines, I sleep.'],
+  },
+  letUsGoHome: ['Then let us go home.', 'Then that is all for today.'],
+  tomorrow: {
+    little: ['We will meet again tomorrow.', 'Tomorrow we play again.'],
+    middle: ['We will meet again tomorrow.', 'Tomorrow our outing goes on.'],
+    big: ['We will meet again tomorrow, here at the signpost.', 'Tomorrow our outing goes on, I promise.'],
+  },
+  guestHome: ['I am going home now too.', 'I am off home too.'],
+  bye: ['Bye!', 'See you!'],
+  byeGuest: ['See you tomorrow, {guest}.', 'Bye, {guest}. See you tomorrow.'],
+  seeYou: ['See you tomorrow.', 'Sleep well. See you tomorrow.'],
 };
