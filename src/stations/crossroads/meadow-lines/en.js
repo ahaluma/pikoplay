@@ -81,17 +81,17 @@ export default {
   flyOnOne: ['Now it flies on.', 'Off it goes again.'],
   // One or several come.
   oneComing: {
-    sheep: ['{Look|Look}, another sheep is in the door.', 'One more is coming out of the shed.'],
-    cows: ['{Look|Look}, another cow is in the door.', 'One more is coming out of the shed.'],
+    sheep: ['{Look|Look}, another sheep is in the doorway.', 'One more is coming out of the shed.'],
+    cows: ['{Look|Look}, another cow is in the doorway.', 'One more is coming out of the shed.'],
     magpies: ['Listen, another magpie is coming.', 'One more is flying over.'],
   },
   severalComing: {
-    sheep: ['{Look|Look}, more sheep in the door!', 'Some more want to come out.'],
-    cows: ['{Look|Look}, more cows in the door!', 'Some more want to come out.'],
+    sheep: ['{Look|Look}, more sheep at the door!', 'Some more want to come out.'],
+    cows: ['{Look|Look}, more cows at the door!', 'Some more want to come out.'],
     magpies: ['Listen! More magpies.', 'Some more are flying over.'],
   },
   hereTheyCome: {
-    sheep: ['Here they come.', 'Out onto the grass.'],
+    sheep: ['Here they come.', 'Out they come onto the grass.'],
     cows: ['Here they come.', 'Slowly, slowly onto the grass.'],
     magpies: ['Here they come.', 'Down they fly.'],
   },
@@ -107,8 +107,8 @@ export default {
     magpies: ['Some are flapping their wings.', 'A few want to fly off.'],
   },
   bye: {
-    sheep: ['Bye, sheep!', 'Off into the shed.'],
-    cows: ['Bye, cows!', 'Off into the shed.'],
+    sheep: ['Bye, sheep!', 'Off you go into the shed.'],
+    cows: ['Bye, cows!', 'Off you go into the shed.'],
     magpies: ['Bye, magpies!', 'Up and away.'],
   },
   // Some hide.
@@ -122,7 +122,7 @@ export default {
     cows: ['One is walking round the shed.', '{Look|Look}, one is going round the shed.'],
     magpies: ['One is hopping into the tree.', '{Look|Look}, one flies up into the tree.'],
   },
-  whereAreThey: ['Now I cannot see them all.', 'Now some are out of sight.'],
+  whereAreThey: ["Now I can't see them all.", 'Now some of them are hiding.'],
   comeOut: {
     sheep: ['Here they come back.', 'They are coming out again.'],
     cows: ['Here they come back.', 'They are coming out again.'],
@@ -135,10 +135,10 @@ export default {
   },
   // While the friends go over to the signpost, more come.
   lookAtSignpost: ['Where shall we go today? Let us go and look at the signpost.', 'Let us go over to the signpost for a moment.'],
-  moreNow: ['{Look|Look}, the meadow has changed!', 'Has something happened on the meadow?'],
+  moreNow: ['{Look|Look}, the meadow has changed!', 'Has something changed on the meadow?'],
   goodbye: {
-    sheep: [[['a', 'Bye, sheep!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Now we set off.'], ['b?', 'Bye, sheep!']]],
-    cows: [[['a', 'Bye, cows!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Now we set off.'], ['b?', 'Bye, cows!']]],
-    magpies: [[['a', 'Bye, magpies!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Now we set off.'], ['b?', 'Bye, magpies!']]],
+    sheep: [[['a', 'Bye, sheep!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, sheep!']]],
+    cows: [[['a', 'Bye, cows!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, cows!']]],
+    magpies: [[['a', 'Bye, magpies!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, magpies!']]],
   },
 };

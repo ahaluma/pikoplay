@@ -53,7 +53,7 @@ export default {
     ],
     magpies: [
       [['a', '{Schau|Schaut} mal, Elstern!'], ['p', 'Sind die schwarz und weiß?'], ['b?', 'Ja, und sie haben einen langen Schwanz.']],
-      [['a', '{Hör|Hört} mal, die Elstern schackern.'], ['p', 'Wo sind sie denn?'], ['a', 'Da, auf der Wiese.']],
+      [['a', '{Hör|Hört} mal, wie die Elstern rufen.'], ['p', 'Wo sind sie denn?'], ['a', 'Da, auf der Wiese.']],
       [['p', 'Was sind das für Vögel auf der Wiese?'], ['a', 'Elstern. Die hüpfen den ganzen Tag herum.']],
     ],
   },
@@ -117,7 +117,7 @@ export default {
     cows: ['Eine geht um den Stall herum.', '{Schau|Schaut}, eine läuft um den Stall herum.'],
     magpies: ['Eine hüpft in den Baum.', '{Schau|Schaut}, eine fliegt hoch in den Baum.'],
   },
-  whereAreThey: ['Jetzt sehe ich nicht mehr alle.', 'Jetzt sind nicht mehr alle zu sehen.'],
+  whereAreThey: ['Jetzt sehe ich nicht mehr alle.', 'Ein paar haben sich versteckt.'],
   comeOut: {
     sheep: ['Da kommen sie wieder.', 'Jetzt kommen sie wieder raus.'],
     cows: ['Da kommen sie wieder.', 'Jetzt kommen sie wieder raus.'],
