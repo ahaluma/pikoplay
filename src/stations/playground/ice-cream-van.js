@@ -9,7 +9,7 @@
 // the child puts them; afterwards somebody says the pattern ring by ring or passes a scoop over, and it is put
 // right (docs/concept.md, "Every answer counts"). The ice cream is a gift whatever was answered: we mended the
 // chain together.
-import { PICKABLE } from '../../../content/characters.js';
+import { PICKABLE, POLAR_BEAR } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { characterName } from '../../play/visit.js';
@@ -457,8 +457,9 @@ export default {
   async begin(ctx) {
     const { stage } = ctx, w = ctx.world;
     const ours = ctx.roles.map((r) => ctx.character(r));
-    // The seller: the bear; if the bear is with us, the hedgehog, otherwise the fox (Eulentour S2).
-    const seller = ['bear', 'hedgehog', 'fox'].find((c) => !ours.includes(c));
+    // The seller: the polar bear by default. It is a side character, never one of us; should it ever be with
+    // us, the hedgehog sells, otherwise the fox (as in Eulentour S2).
+    const seller = [POLAR_BEAR, 'hedgehog', 'fox'].find((c) => !ours.includes(c));
     ctx.v = {
       queue: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c) && c !== seller)), seller,
       colour: {}, chain: null, flavour: {}, ordered: false, cones: [], scoops: [], gift: false, onBench: false, next: 0,

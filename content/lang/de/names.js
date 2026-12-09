@@ -10,6 +10,7 @@
 export default {
   piko: { name: 'Piko', nom: 'Piko', acc: 'Piko', dat: 'Piko', pronoun: 'sie' },
   bear: { name: 'Bär', nom: 'der Bär', acc: 'den Bären', dat: 'dem Bären', pronoun: 'er' },
+  polarbear: { name: 'Eisbär', nom: 'der Eisbär', acc: 'den Eisbären', dat: 'dem Eisbären', pronoun: 'er' },
   kangaroo: { name: 'Känguru', nom: 'das Känguru', acc: 'das Känguru', dat: 'dem Känguru', pronoun: 'es' },
   dino: { name: 'Dino', nom: 'der Dino', acc: 'den Dino', dat: 'dem Dino', pronoun: 'er' },
   unicorn: { name: 'Einhorn', nom: 'das Einhorn', acc: 'das Einhorn', dat: 'dem Einhorn', pronoun: 'es' },

@@ -148,6 +148,16 @@ DRAWING.unicorn = () => `<g class="breathe"><path d="M38 -30 Q96 -20 98 -70 Q104
     <path class="mouth" d="M-10 -116 Q0 -108 10 -116" fill="none" stroke="#8a4a6a" stroke-width="3" stroke-linecap="round"/>${cheeks(30, -134)}</g></g>`;
 
 
+// Polar bear: the ice-cream seller (content/characters.js, SIDE). White fur with a soft grey edge so that it
+// shows on light backdrops, small round ears, a long snout with a black nose.
+const ICE = '#f7f9f8', ICE_EDGE = '#c7d3da', ICE_SHADE = '#e3eaee';
+DRAWING.polarbear = () => `<g class="breathe"><ellipse cx="0" cy="-60" rx="62" ry="62" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><ellipse cx="0" cy="-50" rx="36" ry="40" fill="${ICE_SHADE}"/>
+    <g class="head"><circle cx="-36" cy="-178" r="13" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><circle cx="36" cy="-178" r="13" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><circle cx="-36" cy="-178" r="6" fill="${ICE_SHADE}"/><circle cx="36" cy="-178" r="6" fill="${ICE_SHADE}"/>
+    <circle cx="0" cy="-140" r="50" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><ellipse cx="0" cy="-120" rx="27" ry="20" fill="#ffffff" stroke="${ICE_EDGE}" stroke-width="2"/><ellipse cx="0" cy="-130" rx="10" ry="7" fill="#1d1d22"/>
+    <path class="mouth" d="M-9 -114 Q0 -106 9 -114" fill="none" stroke="#1d1d22" stroke-width="3" stroke-linecap="round"/>
+    ${eyes(18, -152)}${lids(18, -152, 14, ICE)}${cheeks(30, -128)}</g>
+    <ellipse cx="-30" cy="-4" rx="22" ry="11" fill="${ICE_SHADE}" stroke="${ICE_EDGE}" stroke-width="3"/><ellipse cx="30" cy="-4" rx="22" ry="11" fill="${ICE_SHADE}" stroke="${ICE_EDGE}" stroke-width="3"/></g>`;
+
 
 // The same characters from behind: what lies over the drawing covers face and belly. They stand like this when
 // they look the same way as the player, for example at the signpost. Then their left is the player's left.
@@ -159,6 +169,7 @@ export const BACK = {
     <path d="M-22 -8 L0 14 L22 -8Z" fill="#6e4429"/>`,
   hare: () => '<ellipse cx="0" cy="-54" rx="52" ry="56" fill="#d9d4cc"/><circle cx="0" cy="-130" r="44" fill="#d9d4cc"/><circle cx="0" cy="-22" r="15" fill="#f4f1ea"/>',
   bear: () => '<ellipse cx="0" cy="-60" rx="62" ry="62" fill="#a86b3c"/><circle cx="0" cy="-140" r="50" fill="#a86b3c"/><circle cx="-38" cy="-180" r="17" fill="#a86b3c"/><circle cx="38" cy="-180" r="17" fill="#a86b3c"/><circle cx="0" cy="-20" r="12" fill="#8f5a31"/>',
+  polarbear: () => `<ellipse cx="0" cy="-60" rx="62" ry="62" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><circle cx="-36" cy="-178" r="13" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><circle cx="36" cy="-178" r="13" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><circle cx="0" cy="-140" r="50" fill="${ICE}" stroke="${ICE_EDGE}" stroke-width="3"/><circle cx="0" cy="-20" r="11" fill="${ICE_SHADE}"/>`,
   hedgehog: () => {
     let sp = '';
     for (let i = 0; i < 9; i += 1) sp += `M${-40 + (i % 5) * 20 + (i > 4 ? 10 : 0)} ${i > 4 ? -44 : -68} l5 -18 l5 18Z `;
@@ -189,11 +200,11 @@ export const FIGURES = Object.keys(DRAWING);
 
 // Where the head sits (for the stamp), how tall the character is with ears (for bubbles) and half the width of
 // the body (for tap areas and rings), in drawing units.
-export const HEAD_Y = { kangaroo: 168, unicorn: 146, penguin: 118, piko: 168, dino: 146, hare: 128, bear: 140, hedgehog: 64, fox: 132, cat: 124, squirrel: 108, frog: 100, mouse: 80, smiley: 96 };
-export const HEAD_H = { kangaroo: 242, unicorn: 250, penguin: 162, piko: 250, dino: 232, hare: 150, bear: 175, hedgehog: 100, fox: 160, cat: 170, squirrel: 150, frog: 140, mouse: 124, smiley: 154 };
-export const HALF_WIDTH = { kangaroo: 56, unicorn: 52, penguin: 56, piko: 92, dino: 60, hare: 52, bear: 62, hedgehog: 80, fox: 60, cat: 50, squirrel: 46, frog: 66, mouse: 40, smiley: 62 };
+export const HEAD_Y = { kangaroo: 168, unicorn: 146, penguin: 118, piko: 168, dino: 146, hare: 128, bear: 140, polarbear: 140, hedgehog: 64, fox: 132, cat: 124, squirrel: 108, frog: 100, mouse: 80, smiley: 96 };
+export const HEAD_H = { kangaroo: 242, unicorn: 250, penguin: 162, piko: 250, dino: 232, hare: 150, bear: 175, polarbear: 170, hedgehog: 100, fox: 160, cat: 170, squirrel: 150, frog: 140, mouse: 124, smiley: 154 };
+export const HALF_WIDTH = { kangaroo: 56, unicorn: 52, penguin: 56, piko: 92, dino: 60, hare: 52, bear: 62, polarbear: 64, hedgehog: 80, fox: 60, cat: 50, squirrel: 46, frog: 66, mouse: 40, smiley: 62 };
 // How tall the drawing really is, with ears and spines.
-const DRAWN = { kangaroo: 242, unicorn: 246, penguin: 162, piko: 250, bear: 197, dino: 232, fox: 204, hare: 252, cat: 186, squirrel: 170, hedgehog: 156, frog: 140, mouse: 124, smiley: 154 };
+const DRAWN = { kangaroo: 242, unicorn: 246, penguin: 162, piko: 250, bear: 197, polarbear: 194, dino: 232, fox: 204, hare: 252, cat: 186, squirrel: 170, hedgehog: 156, frog: 140, mouse: 124, smiley: 154 };
 // The scale of each character, so that they stand in the order of their height (content/characters.js): the
 // bear tallest, Smiley smallest. A backdrop multiplies its own scale with this one.
 export const SCALE = Object.fromEntries(FIGURES.map((f) => [f, CHARACTERS[f].height / DRAWN[f]]));

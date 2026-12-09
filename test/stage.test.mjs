@@ -2,7 +2,7 @@
 // (index.html) shows the rest in a browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHARACTERS, PICKABLE, PIKO } from '../content/characters.js';
+import { CHARACTERS, PICKABLE, PIKO, SIDE, POLAR_BEAR } from '../content/characters.js';
 import { CHARACTERS as ROLES } from '../content/model/figures.js';
 import { DRAWING, BACK, FIGURES, HEAD_Y, HEAD_H, HALF_WIDTH, SCALE, stamp } from '../src/stage/figures.js';
 import { voiceOf, distinct, chooseDeviceVoice, PACE, speakingRate, MIN_RATE } from '../src/stage/voices.js';
@@ -18,6 +18,9 @@ import { seeded, switches } from '../src/stage/tools.js';
 test('Piko and thirteen characters to pick, each drawn from the front and the back, with sizes', () => {
   assert.equal(PICKABLE.length, 13);
   assert.ok(!PICKABLE.includes(PIKO));
+  // The polar bear is drawn and has a voice, but is a side character: the ice-cream seller, never picked.
+  assert.deepEqual(SIDE, [POLAR_BEAR]);
+  assert.ok(!PICKABLE.includes(POLAR_BEAR) && FIGURES.includes(POLAR_BEAR));
   assert.deepEqual([...FIGURES].sort(), Object.keys(CHARACTERS).sort());
   for (const f of FIGURES) {
     for (const part of ['class="breathe"', 'class="head"', 'class="lid"', 'class="mouth"']) assert.ok(DRAWING[f]().includes(part), `${f}: ${part}`);
