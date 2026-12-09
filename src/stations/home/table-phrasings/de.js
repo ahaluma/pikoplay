@@ -2,6 +2,24 @@
 // Fragen (saetze.js: t.holstTeller, t.stuehle, t.wieVieleStuehle, t.tellerJetzt, t.kommenNoch, t.gleich,
 // t.wieVieleJeder), wo sie zu den Regeln passen.
 export default {
+  'N9-more:apply': {
+    little: ['Einer mehr ist da. Wie viele {things} jetzt?', 'Einer mehr am Tisch. Wie viele {things} jetzt?'],
+    middle: ['Jetzt ist einer mehr da. Wie viele {things} brauchen wir jetzt?', 'Einer mehr ist gekommen. Wie viele {things} brauchen wir?'],
+    big: ['Da ist einer mehr mitgekommen. Wie viele {things} brauchen wir jetzt?', 'Jetzt sind wir einer mehr. Wie viele {things} brauchen wir?'],
+    school: ['Da ist noch einer mehr mitgekommen. Wie viele {things} brauchen wir jetzt?', 'Jetzt sind wir einer mehr als vorher. Wie viele {things} brauchen wir?'],
+  },
+  'S3:do': {
+    little: ['Die {things} kommen rechts vom Teller.', 'Die {things} rechts vom Teller, bitte.'],
+    middle: ['Legst du die {things} rechts neben die Teller?', 'Die {things} kommen rechts vom Teller. Legst du sie hin?'],
+    big: ['Die {things} gehören auf die rechte Seite vom Teller. Legst du sie hin?', 'Legst du die {things} rechts neben die Teller?'],
+    school: ['Die {things} gehören auf die rechte Seite vom Teller. Legst du sie dorthin?', 'Legst du die {things} rechts neben die Teller, so wie du es siehst?'],
+  },
+  'S3:check': {
+    little: ['{who} sagt: alle rechts vom Teller. Stimmt das?', 'Alle rechts vom Teller, sagt {who}. Stimmt das?'],
+    middle: ['{who} sagt, alle {things} liegen rechts vom Teller. Stimmt das?', '{who} meint, alle {things} liegen rechts vom Teller. Stimmt das?'],
+    big: ['{who} hat die {things} hingelegt und sagt: alle rechts vom Teller. Stimmt das?', '{who} ist sicher, dass alle {things} rechts vom Teller liegen. Stimmt das?'],
+    school: ['{who} hat die {things} hingelegt und sagt, alle liegen rechts vom Teller. Stimmt das?', '{who} ist sicher, dass alle {things} rechts neben den Tellern liegen. Stimmt das?'],
+  },
   'N5:do': {
     little: ['Für jeden einen Teller, bitte.', 'Hol für jeden einen Teller.'],
     middle: ['Holst du für jeden einen Teller?', 'Jeder braucht einen Teller. Holst du sie?'],
@@ -21,7 +39,7 @@ export default {
     school: ['Auf dem Tisch stehen {n} Teller, aber am Tisch nur {m} Stühle. Wie viele fehlen?', 'Für {n} Teller stehen {m} Stühle am Tisch. Wie viele Stühle fehlen?'],
   },
   'N16:apply': {
-    little: ['{m} und {k} dazu. Wie viele Teller?', 'Wir sind {m}. {k} kamen dazu. Wie viele?'],
+    little: ['{m} und {k} dazu. Wie viele Teller?', 'Wir sind {m}. {k} kamen dazu. Wie viele Teller?'],
     middle: ['Wir sind {m}, und {k} kamen dazu. Wie viele Teller jetzt?', 'Wir sind {m}, {k} kamen dazu. Wie viele Teller brauchen wir?'],
     big: ['Wir sind {m}, und {k} sind dazu gekommen. Wie viele Teller brauchen wir jetzt?', 'Zu uns {m} kamen {k} dazu. Wie viele Teller brauchen wir jetzt?'],
     school: ['Zu Hause sind wir {m}, und {k} kamen noch dazu. Wie viele Teller jetzt?', 'Erst waren wir {m}, dann kamen {k} dazu. Wie viele Teller brauchen wir jetzt?'],
@@ -33,7 +51,7 @@ export default {
     school: ['Es gibt {n} Plätze, und {m} sitzen schon. Wie viele kommen noch an den Tisch?', 'Am Tisch sitzen schon {m}. Wie viele von uns kommen noch an den Tisch?'],
   },
   'N12:do': {
-    little: ['Gib jedem gleich viele.', 'Jeder bekommt gleich viele, bitte.'],
+    little: ['Gib jedem gleich viele Stücke.', 'Jeder bekommt gleich viele Stücke, bitte.'],
     middle: ['Gibst du jedem gleich viele Stücke?', 'Verteil die Stücke: Jeder bekommt gleich viele.'],
     big: ['Verteilst du die Stücke so, dass jeder gleich viele bekommt?', 'Gib bitte jedem gleich viele Stücke.'],
     school: ['Verteil die Stücke gerecht, sodass jeder gleich viele bekommt.', 'Verteilst du die Stücke so, dass jeder von uns gleich viele hat?'],

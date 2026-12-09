@@ -8,19 +8,19 @@ export default {
     school: ['Look closely how the snake goes. Can you lay the next blocks?', 'Can you make the snake longer, so it goes on the same way?'],
   },
   'P3:recognize': {
-    little: ['Which block comes next?', 'What comes now?'],
+    little: ['Which block comes next?', 'Which block comes now?'],
     middle: ['Which block comes next in the snake?', 'Look at the snake. Which block comes now?'],
     big: ['Look how the snake goes. Which block comes next?', 'Which block comes next, do you think?'],
     school: ['Look closely how the snake goes. Which block comes next?', 'Which of the blocks comes next in the snake?'],
   },
   'P3:predict': {
-    little: ['Which block goes at the end?', 'And at the very end?'],
+    little: ['Which block goes at the end?', 'Which block at the very end?'],
     middle: ['Think ahead. Which block goes at the end?', 'Which block goes at the very end of the snake?'],
     big: ['Look past the empty places. Which block goes at the very end?', 'Think ahead: which block goes at the end of the snake?'],
     school: ['Think ahead past the empty places. Which block goes at the very end?', 'Which block goes at the end, if the snake goes on the same way?'],
   },
   'P3:check': {
-    little: ['{who} says so. Is that right?', 'Is {who} right?'],
+    little: ['{who} says the next block. Is that right?', 'Is {who} right about the block?'],
     middle: ['{who} says what comes next. Is that right?', 'Is {who} right about the next block?'],
     big: ['{who} is sure about the next block. Is that right?', 'Look at the snake. Is {who} right?'],
     school: ['{who} is sure which block comes next. Is that right?', 'Look closely how the snake goes. Is {who} right?'],
@@ -38,13 +38,13 @@ export default {
     school: ['Look closely how the snake goes. Which block goes in the gap?', 'Can you put the right block in the gap of the snake?'],
   },
   'P5:do': {
-    little: ['How does it go on?', 'Can you lay the next blocks?'],
+    little: ['How does this snake go on?', 'Can you lay the next blocks?'],
     middle: ['How does this snake go on? Can you lay it?', 'Look at the snake. Can you lay the next blocks?'],
     big: ['Look how this snake goes. Can you lay the next blocks?', 'Can you make this snake longer, just the same way?'],
     school: ['Look closely how this snake goes. Can you lay the next blocks?', 'Can you make this snake longer, so it goes on the same way?'],
   },
   'P5:predict': {
-    little: ['Which block goes at the end?', 'And at the very end?'],
+    little: ['Which block goes at the end?', 'Which block at the very end?'],
     middle: ['Think ahead. Which block goes at the end?', 'Which block goes at the very end of this snake?'],
     big: ['Look past the empty places. Which block goes right at the end?', 'Think ahead: which block goes at the end of this snake?'],
     school: ['Think ahead past the empty places. Which block goes right at the end?', 'Which block goes at the end, if this snake goes on the same way?'],

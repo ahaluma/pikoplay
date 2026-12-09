@@ -2,19 +2,19 @@
 // staircase; the wording is new and follows the rules of the shared phrasings.
 export default {
   'M2:do': {
-    little: ['Small, then big. Stand them up.', 'Steps from small to big, please.'],
+    little: ['Small, then big. Stand the steps up.', 'Steps from small to big, please.'],
     middle: ['Can you stand the steps up, from small to big?', 'Put the steps in a row, from small to big.'],
     big: ['Can you put the steps in order, from the smallest one up?', 'Stand the steps in a row, from the smallest to the biggest.'],
     school: ['Can you put the steps in order, from the smallest up to the biggest?', 'Build the staircase: stand the steps in order, starting with the smallest.'],
   },
   'M2:recognize': {
-    little: ['Which step goes here?', 'Which one comes here?'],
+    little: ['Which step goes here?', 'Which step fits in this place?'],
     middle: ['Which step comes next?', 'Look at the steps. Which one goes here?'],
     big: ['Look at the steps closely. Which one comes next?', 'From small to big: which step goes here?'],
     school: ['The steps go from small to big. Which one comes next?', 'Look at the staircase. Which step belongs in this place?'],
   },
   'M1:check': {
-    little: ['Is {who} right?', '{who} says so. Is that right?'],
+    little: ['{who} says: this step is higher. Is that right?', '{who} thinks this step is higher. Is that right?'],
     middle: ['{who} says this step is higher. Is that right?', 'Is {who} right about the two steps?'],
     big: ['{who} is sure this step is higher. Is that right?', 'Look at both steps. Is {who} right?'],
     school: ['{who} says this step is higher than that one. Is that right?', 'Look closely at both steps. Is {who} right?'],
@@ -32,8 +32,8 @@ export default {
     school: ['This step needs {n} blocks, but it only has {m}. How many blocks are missing?', 'The top step should have {n} blocks. It has {m}. How many are missing?'],
   },
   'N6:recognize': {
-    little: ['How many steps to the platform?', 'How many steps are there?'],
-    middle: ['How many steps go up to the platform?', 'Look at the staircase. How many steps are there?'],
+    little: ['How many steps to the platform?', 'How many steps has the staircase?'],
+    middle: ['How many steps go up to the platform?', 'Look at the staircase. How many steps does it have?'],
     big: ['Look at the staircase. How many steps go up to the platform?', 'How many steps do we climb up to the platform?'],
     school: ['Look at the whole staircase. How many steps lead up to the platform?', 'How many steps do we have to climb up to the platform?'],
   },
