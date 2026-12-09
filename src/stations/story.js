@@ -18,7 +18,10 @@ export function fillLine(ctx, t, vars = {}) {
 
 // A story line: a string, a list or a table by age group.
 export function text(ctx, LINES, key, vars = {}) {
-  let v = linesFor(LINES)[key];
+  return lineOf(ctx, linesFor(LINES)[key], vars, key);
+}
+// The same for a line given itself (a string, a list or a table by age group), not by its key.
+export function lineOf(ctx, v, vars = {}, key = '') {
   if (v && !Array.isArray(v) && typeof v === 'object') {
     let g = ctx.plan.group ?? 'middle';
     while (g && !v[g]) g = SIMPLER[g];
