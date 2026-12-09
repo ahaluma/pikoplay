@@ -86,7 +86,7 @@ export const OUT_AGAIN = 560;
 // Places on the bread board: ten places in two rows of five.
 export const boardPlace = (i) => ({ x: BOARD.x - 96 + (i % 5) * 48, y: BOARD.y - 24 + Math.floor(i / 5) * 48 });
 
-const KIND = { duck: 'duck', diving: 'duck-diving', flying: 'duck-flying', bread: 'bread', board: 'bread-board', bag: 'bag' };
+const KIND = { duck: 'duck', diving: 'duck-diving', under: 'duck-under', flying: 'duck-flying', bread: 'bread', board: 'bread-board', bag: 'bag' };
 export const PICTURES = {
   ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
 };

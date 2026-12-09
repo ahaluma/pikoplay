@@ -32,7 +32,7 @@ export default {
   'N2:recognize': {
     little: ['Splash! How many dived?', 'Some are under water. How many?', 'Look, they dived! How many?'],
     middle: ['Some ducks dived. How many?', 'Splash! How many ducks are under the water?', 'How many ducks dived just now?'],
-    big: ['Some ducks dived for crumbs. How many dived?', 'Splash, they are gone! How many ducks are under the water?', 'Did you see them dive? How many were there?'],
+    big: ['Some ducks dived for crumbs. How many dived?', 'Splash, down they go! How many ducks are under the water?', 'Did you see them dive? How many were there?'],
     school: ['Some ducks are under the water now. How many dived?', 'Splash, a few ducks went down for crumbs. How many?', 'You saw them dive just now. How many ducks was that?'],
   },
   // Somebody says how many dived.
@@ -45,9 +45,9 @@ export default {
   // The ones on top are visible; how many are under the water?
   'N15:predict': {
     little: ['{n} ducks, {m} on top. How many under water?', 'There were {n}. {m} are here. How many dived?'],
-    middle: ['There are {n} ducks, and you see {m}. How many are under the water?', '{n} ducks in all, {m} on top. How many dived?'],
-    big: ['There were {n} ducks, and {m} are still on top. How many are under the water?', '{n} ducks in all, but you only see {m}. How many dived?'],
-    school: ['{n} ducks were there, and {m} stayed on top. How many are under the water now?', 'Of {n} ducks, you can see {m}. How many dived for crumbs?'],
+    middle: ['There are {n} ducks, and {m} swim on top. How many are under the water?', '{n} ducks in all, {m} on top. How many dived?'],
+    big: ['There were {n} ducks, and {m} are still on top. How many are under the water?', '{n} ducks in all, but only {m} swim on top. How many dived?'],
+    school: ['{n} ducks were there, and {m} stayed on top. How many are under the water now?', 'Of {n} ducks, {m} are still swimming on top. How many dived for crumbs?'],
   },
   // The ones under the water still count: how many are there in all?
   'N7:predict': {

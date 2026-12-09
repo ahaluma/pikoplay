@@ -293,7 +293,8 @@ events['feed-ducks.dive'] = {
     await talk(ctx, 'whatAreTheyDoing');
     for (const id of ids) ctx.stage.change(id, PICTURES.diving());
     await ctx.stage.wait(500);
-    for (const id of ids) ctx.stage.show(id, false);
+    // Under water, not gone: the child sees them down there, through the water (decided 9 December 2026).
+    for (const id of ids) ctx.stage.change(id, PICTURES.under());
     // Why we ask: we watch out that they all come back up.
     await tell(ctx, 'watchThem');
     // How many dived, as somebody claims it: right, or one off.
@@ -314,7 +315,7 @@ events['feed-ducks.dive'] = {
   },
   async reveal(ctx, result) {
     const f = ctx.facts, p = ctx.pond;
-    for (const id of f.ids) { ctx.stage.change(id, PICTURES.duck()); ctx.stage.show(id, true); }
+    for (const id of f.ids) ctx.stage.change(id, PICTURES.duck());
     if (ctx.agreed) return;
     const who = ctx.shower();
     if (!ctx.checking) await ctx.say(who, L().letUsCount);

@@ -90,7 +90,7 @@ export function place(name, L) {
 }
 
 // Swimming things lie under the characters and behind the reeds; flat things on the ground.
-export const LAYER = { duck: 'water', 'mother-duck': 'water', duckling: 'water', 'duck-diving': 'water', 'bread-board': 'ground' };
+export const LAYER = { duck: 'water', 'mother-duck': 'water', duckling: 'water', 'duck-diving': 'water', 'duck-under': 'water', 'bread-board': 'ground' };
 
 const stalk = (x, y, h) => `<path d="M${x} ${y} q-6 ${-h / 2} 2 ${-h}" stroke="#4f8f3a" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="${x + 2}" cy="${y - h - 12}" rx="6" ry="16" fill="#7a5230"/>`;
 const bucket = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="${0.5 * Q}" ry="8" fill="#0002"/><path d="M-24 0 L-30 -66 H30 L24 0Z" fill="#6f7f8c" stroke="#4c5a66" stroke-width="3" stroke-linejoin="round"/><rect x="-34" y="-74" width="68" height="12" rx="5" fill="#4c5a66"/></g>`;

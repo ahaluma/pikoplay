@@ -74,7 +74,7 @@ export default {
   // The ducks go for the crumbs that sank, and why we watch them.
   whatAreTheyDoing: [[['p', 'What are they doing?'], ['a', 'They are diving for the crumbs that sank.']], [['a', '{Look|Look}, they are diving for crumbs!']]],
   watchThem: {
-    little: ['Will they come back?', 'Where did they go?'],
+    little: ['Will they come back?', 'How long can they stay down there?'],
     middle: ['I hope they all come back up.', 'Let us keep an eye on them.'],
     big: ['I want to make sure they all come back up.', 'Let us keep watch until they are back.'],
   },

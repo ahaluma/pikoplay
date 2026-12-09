@@ -34,12 +34,36 @@ const duck = ([body, wing, head]) => `<ellipse cx="2" cy="14" rx="34" ry="6" fil
   <circle cx="-23" cy="-21" r="2.6" fill="#2b1a10"/>${WAVE}`;
 const DUCK = { duck: ['#fffdf8', '#e7e0d2', '#fffdf8'], mother: ['#b98a5a', '#96693c', '#8a6248'], duckling: ['#ffe27a', '#f2c84a', '#ffe27a'] };
 
+// The water the duck is seen through: the pond's blue (src/stage/backdrops/pond.js, #8fcbe6).
+const DUCK_UNDER = `<g opacity=".78">
+  <ellipse cx="4" cy="34" rx="40" ry="16" fill="#2f7fb0" opacity=".22"/>
+  <g transform="translate(4 30) rotate(-28)">
+    <path d="M30 2 l12 -8 l-2 10 l8 4 l-12 2Z M24 8 l10 2 l-4 8 l-8 -6Z" fill="#e2a868" opacity=".8"/>
+    <path d="M-24 6 Q-30 -12 -8 -12 H14 Q30 -12 36 -24 Q38 -4 26 8 Q16 16 -6 16 Q-20 16 -24 6Z" fill="#cfe7f0"/>
+    <path d="M-2 -6 Q12 -10 24 -4 Q16 8 2 8 Q-6 4 -2 -6Z" fill="#b2d6e4"/>
+    <circle cx="-20" cy="-18" r="12" fill="#cfe7f0"/><path d="M-30 -18 L-44 -14 L-30 -10Z" fill="#e2a868"/>
+    <circle cx="-23" cy="-21" r="2.6" fill="#3d5a6b"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45">
+    <path d="M-40 22 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0"/><path d="M-36 38 q8 -4 16 0 t16 0 t16 0 t16 0"/>
+  </g>
+</g>
+<g fill="none" stroke="#fff" stroke-width="2">
+  <circle cx="-26" cy="0" r="3" opacity=".8"/><circle cx="-20" cy="-12" r="2.2" opacity=".7"/><circle cx="-28" cy="-20" r="1.6" opacity=".6"/>
+</g>
+<ellipse cx="0" cy="2" rx="40" ry="7" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/>
+<ellipse cx="0" cy="2" rx="24" ry="4" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+
 const PICTURE = {
   duck: () => duck(DUCK.duck),
   'mother-duck': () => duck(DUCK.mother),
   duckling: () => `<g transform="scale(.55)">${duck(DUCK.duckling)}</g>`,
   // Diving: only the tail shows.
   'duck-diving': () => '<path d="M-12 12 Q-8 -22 6 -30 Q12 -10 12 12Z" fill="#fffdf8" stroke="#e7e0d2" stroke-width="2"/><ellipse cx="0" cy="13" rx="24" ry="5" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>',
+  // Under water: the same duck seen through the water, head down and paddling, a little deeper than a swimming
+  // duck. Its colours are mixed with the water's blue and it is half see-through, light ripples run over it,
+  // bubbles rise and a ring spreads on the surface where it went down. Clearly a duck, clearly under water.
+  'duck-under': () => DUCK_UNDER,
   // Flying: wings spread.
   'duck-flying': () => '<path d="M-24 4 Q-28 -8 -8 -8 H14 Q28 -8 34 -16 Q34 0 24 6 Q14 12 -6 12 Q-20 12 -24 4Z" fill="#fffdf8"/><path d="M-6 -6 Q4 -40 30 -44 Q22 -22 14 -4Z" fill="#e7e0d2"/><circle cx="-20" cy="-12" r="11" fill="#fffdf8"/><path d="M-29 -12 L-42 -9 L-29 -5Z" fill="#f2a23a"/><circle cx="-23" cy="-15" r="2.4" fill="#2b1a10"/>',
   bread: () => '<path d="M-13 -6 Q-14 -13 -4 -12 Q6 -15 12 -9 Q16 -2 12 8 Q4 13 -8 11 Q-16 6 -13 -6Z" fill="#e9c58f" stroke="#b9853f" stroke-width="2.4"/><path d="M-6 -4 l4 3 M3 1 l5 -2 M-3 6 l3 -1" stroke="#c79a5e" stroke-width="2" stroke-linecap="round"/>',
@@ -410,7 +434,7 @@ Object.assign(PICTURE, { plank: (i = 20) => ditchPlank(i), print: () => PRINT, f
 export const plankSize = (i) => [Math.max(6, i) * 3, 13];
 
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
-export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying']);
+export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying', 'duck-under']);
 
 // A thing, origin in its middle (the bag: at the bottom). i chooses a variant where a thing has some.
 export function thingPicture(kind, i = 0) {
@@ -421,7 +445,7 @@ export const THINGS = Object.keys(PICTURE);
 
 // Half width and height of a thing, for rings and tap areas.
 export const THING_SIZE = {
-  duck: [46, 42], 'mother-duck': [46, 42], duckling: [40, 38], 'duck-diving': [46, 42], 'duck-flying': [46, 42],
+  duck: [46, 42], 'mother-duck': [46, 42], duckling: [40, 38], 'duck-diving': [46, 42], 'duck-under': [48, 52], 'duck-flying': [46, 42],
   bread: [30, 30], 'bread-board': [2.5 * PLACE, PLACE], bag: [22, 28], 'bag-empty': [22, 12],
   ...Object.fromEntries(SNACKS.map((k) => [k, [24, 24]])),
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],

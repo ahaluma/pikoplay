@@ -65,7 +65,7 @@ export default {
   },
   whatAreTheyDoing: [[['p', 'Was machen die denn da?'], ['a', 'Sie tauchen nach den Krümeln.']], [['a', '{Schau|Schaut}, sie tauchen nach den Krümeln!']]],
   watchThem: {
-    little: ['Kommen sie wieder?', 'Wo sind sie hin?'],
+    little: ['Kommen sie wieder?', 'Wie lange bleiben die da unten?'],
     middle: ['Hoffentlich kommen alle wieder hoch.', 'Ich passe auf, dass alle wiederkommen.'],
     big: ['Ich passe auf, dass alle wieder hochkommen.', 'Wir passen auf, bis alle wieder oben sind.'],
   },
