@@ -4,6 +4,7 @@
 //   one       after or before the number 1 the verb becomes singular ("1 ist versteckt", "Da fliegt 1 weg")
 //   ear       only for the speech engine, never the caption: words some device voices say wrongly are
 //             written the way they should sound
+//   address   a question to the child with the child's name in front
 //   sentence  no "oder?" at the end, no "Ist das nicht …?", no sounds the speech engine spells or that
 //             judge, no words on how to operate the game
 const SINGULAR = { landen: 'landet', kommen: 'kommt', kamen: 'kam', fliegen: 'fliegt', gehen: 'geht', sitzen: 'sitzt' };
@@ -21,6 +22,9 @@ export default {
   ],
   // "Elstern" came out as "Eltern" on a device (user, 9 December 2026): the hyphen keeps the s in "Els".
   ear: [[/\bElster(n?)\b/gu, 'Els-ter$1']],
+  // Eine Frage an das Kind beginnt mit seinem Namen: "Mia, wie viele Enten sind auf dem Teich?" Nach dem Namen
+  // geht der Satz klein weiter, außer er beginnt mit einem Hauptwort oder einem Namen.
+  address: (name, text) => `${name}, ${/^(Hast|Habt|Siehst|Seht|Weißt|Wisst|Bist|Seid|Kannst|Könnt|Willst|Wollt|Magst|Wie|Wo|Was|Wer|Wen|Wem|Wann|Wohin|Woher|Welche[rsnm]?|Ist|Sind|Hat|Haben|Kann|Können|Stimmt|Reicht|Reichen|Liegen|Liegt|Gibt|Schau|Zähl|Leg|Zeig|Gib|Teil|Hör|Stell|Such|Nimm|Hol|Bring|Hilf|Häng|Füll|Sortier|Räum|Geh|Hüpf|Jetzt|Hier|Da|Dort|Das|Der|Die|Den|Dem|Diese[rsnm]?|Jede[rsnm]?|Ein|Eine|Einer|Eines|Einen|Zwei|Drei|Vier|Fünf|Für|In|Im|Auf|An|Am|Nach|Vor|Bei|Mit|Von|Bis|Wir|Du|Es|Noch|Nur|Und|Aber|Dann|Genau|Alle|Manche|Gleich|Vorhin|Unsere?|Deine?|Meine?|Jemand|Soll|Sollen|War|Waren|Geschätzt)\b/.test(text) ? text[0].toLowerCase() + text.slice(1) : text}`,
   sentence: {
     tag: /, (oder|ne|gell|nicht wahr)\?$/i,
     negative: (t) => /(^|[.:!] )(Ist|Sind|Hat|Haben|Kann|Können|Gibt|Stimmt|Reicht|Reichen)\b[^?]*\bnicht\b[^?]*\?/.test(t),

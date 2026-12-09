@@ -108,6 +108,8 @@ async function visit(id, stations = null, { secret = false } = {}) {
   const memory = { ...base, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
   const p = plan(model, childOf(child.state), { stations: stations ?? stationsNow(memory), memory, now });
   if (p) p.guest = secret ? null : memory.outing.guest;
+  // The friends call the child by name when they ask it something, unless the parents switched that off.
+  if (p) p.callName = child.state?.profile?.sayName === false ? null : child.name;
   const root = gameScreen();
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);

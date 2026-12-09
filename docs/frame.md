@@ -51,7 +51,7 @@ A station module exports `async play(ctx)` and resolves to `{ state, brought }` 
 | ctx | |
 | --- | --- |
 | `root` | an empty element that fills the screen (`id="stage"`) |
-| `child` | `{ id, name, state, memory }`; `state.profile` is `{ age, character, countsTo, sex, language }`; `memory.today` is reset per day |
+| `child` | `{ id, name, state, memory }`; `state.profile` is `{ age, character, countsTo, sex, language, sayName }`; `memory.today` is reset per day |
 | `model` | the data model |
 | `plan` | the controller's plan for this visit |
 | `speed` | 1, or 0.03 with `?fast` |
@@ -67,6 +67,7 @@ Up to six children per device (`MAX_CHILDREN`, `src/frame/children.js`). Each ha
 | Field | Values | Effect |
 | --- | --- | --- |
 | Name | required, at most 20 characters, letters, hyphen, space | the friends call the child by it |
+| Say the name | on, off (on by default) | when Piko or the guest asks the child something, the question begins with the name ("Mia, how many ducks are there?"). "Hear the name" says it with a friend's voice in the child's language; if the device says it wrongly, the parents switch it off and the friends say "you" |
 | Sex | girl, boy, not given | the voice of the player's character ([stage](stage.md#speech)); guests sound different from it |
 | Age | 3, 4, 5, 6 | starting point for the controller, speech pace |
 | Play time | 5, 10, 15, 20 minutes per day | then the friends get tired |

@@ -6,7 +6,7 @@
 //   name      how the friends call the child
 //   minutes   play time per day; after it the group gets tired
 //   state     what the controller reads (childOf in src/core/controller.js): profile, knowledge, anchors
-//             profile: { age, character, countsTo, sex, language }; sex: 'girl', 'boy' or null (not
+//             profile: { age, character, countsTo, sex, language, sayName }; sex: 'girl', 'boy' or null (not
 //             given): the voice of the player's character; language: what the friends speak with the child
 //             (src/core/languages.js)
 //   memory    what the world remembers (rememberVisit): stations visited, knobs
@@ -38,7 +38,7 @@ export const today = (now = new Date()) => {
 const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
 
 // A new child. Throws when there is no valid name: the form never sends one without.
-export function newChild({ name, age = 4, character = 'smiley', minutes = 10, countsTo = 0, sex = null, language = SOURCE }, { id, now = Date.now() } = {}) {
+export function newChild({ name, age = 4, character = 'smiley', minutes = 10, countsTo = 0, sex = null, language = SOURCE, sayName = true }, { id, now = Date.now() } = {}) {
   const clean = cleanName(name);
   if (!clean) throw new Error('A child needs a name');
   return {
@@ -46,14 +46,17 @@ export function newChild({ name, age = 4, character = 'smiley', minutes = 10, co
     name: clean,
     minutes: pick(minutes, MINUTES, 10),
     created: now,
-    state: { profile: profileOf({ age, character, countsTo, sex, language }), knowledge: {}, anchors: {} },
+    state: { profile: profileOf({ age, character, countsTo, sex, language, sayName }), knowledge: {}, anchors: {} },
     memory: {},
     today: null,
   };
 }
 
-function profileOf({ age, character, countsTo, sex, language }) {
+function profileOf({ age, character, countsTo, sex, language, sayName }) {
   return {
+    // The friends call the child by name, unless the parents switched it off because the device voice says the
+    // name wrongly (docs/concept.md, "Everyone asks").
+    sayName: sayName !== false,
     language: cleanLanguage(language) ?? SOURCE,
     sex: SEXES.includes(sex) ? sex : null,
     age: pick(age, AGES, 4),
@@ -89,12 +92,12 @@ const replace = (data, id, f) => ({ ...data, children: data.children.map((c) => 
 
 // Changes name, age, character, sex, language, play time or "counts to". What the child has shown stays: the controller
 // reads the new age as a new starting point, its knowledge state wins over the age anyway.
-export function editChild(data, id, { name, age, character, minutes, countsTo, sex, language }) {
+export function editChild(data, id, { name, age, character, minutes, countsTo, sex, language, sayName }) {
   return replace(data, id, (c) => ({
     ...c,
     name: cleanName(name) || c.name,
     minutes: pick(minutes, MINUTES, c.minutes),
-    state: { ...c.state, profile: profileOf({ ...c.state.profile, ...defined({ age, character, countsTo, sex, language }) }) },
+    state: { ...c.state, profile: profileOf({ ...c.state.profile, ...defined({ age, character, countsTo, sex, language, sayName }) }) },
   }));
 }
 

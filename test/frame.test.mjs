@@ -29,7 +29,7 @@ test('names are cleaned: letters, hyphen, space, at most 20', () => {
 
 test('a new child starts fresh, with the profile the controller reads', () => {
   const c = child();
-  assert.deepEqual(c.state, { profile: { language: 'en', sex: null, age: 4, character: 'fox', countsTo: null }, knowledge: {}, anchors: {} });
+  assert.deepEqual(c.state, { profile: { sayName: true, language: 'en', sex: null, age: 4, character: 'fox', countsTo: null }, knowledge: {}, anchors: {} });
   assert.equal(childOf(c.state).age, 4);
   assert.equal(newChild({ name: 'A', character: 'dragon', age: 9, minutes: 7 }).state.profile.character, 'smiley');
 });
