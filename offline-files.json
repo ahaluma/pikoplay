@@ -211,6 +211,7 @@
  "src/stations/pond/scene.js",
  "src/stations/story.js",
  "src/stations/treehouse/ball-machine.js",
+ "src/stations/treehouse/beads-game.js",
  "src/stations/treehouse/game-lines.js",
  "src/stations/treehouse/game-lines/de.js",
  "src/stations/treehouse/game-lines/en.js",

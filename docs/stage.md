@@ -195,5 +195,8 @@ trays, `trayAt(side, j, n)`: hollow j of a tray of n) and `track:high` (the trac
 pictures `machine` (how often the knob turned), `tray` (n hollows, a blue or red rim) and `stars` (the stars on a
 chalkboard: Piko's column with a red dot, the child's with a blue one). For memory, `cardAt(i, n)` is card i of n on
 the rug (two rows), `pile:me` and `pile:piko` the pairs found, `pairAt(side, j)` pair j in its row afterwards, and
-`row:me`, `row:piko` the rows to tap; `card(0)` is the back of a card.
+`row:me`, `row:piko` the rows to tap; `card(0)` is the back of a card. For hiding beads, `string` is the string
+across the rug (`beadAt(j, n)`: bead j of n on it), `bag:me` and `bag:piko` the bags at its ends, and
+`starAt(side, k)` star k beside a bag; the pictures `string` (n light marks, so a gap shows), `bag` (a blue or red
+ribbon), `cloth` (covers a string of n) and `star`.
 `src/stations/treehouse/scene.js` gives the places in script units (here the stage's own units).

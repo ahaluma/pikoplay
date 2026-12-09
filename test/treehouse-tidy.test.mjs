@@ -94,7 +94,7 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       assert.ok(r.stage.things.get(`fig:${r.player}`).at.y > 540, `seed ${seed}: the player climbed down`);
       // The player's character only asks, says "Let's check." or says the child's answer.
       for (const l of said(r.stage).filter((x) => x.character === r.player)) {
-        assert.match(l.text, /\?$|^(Let's check\.|Das prüfen wir\.)|^(The|With|Die|Zu|Yes|No|Ja|Nein|One|Two|Three|Four|Five|Eine|Zwei|Drei|Vier|Fünf)\b/, `seed ${seed}: "${l.text}"`);
+        assert.match(l.text, /\?$|^(Let's check\.|Das prüfen wir\.)|^(The|With|Die|Zu|Yes|No|Ja|Nein|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
       }
       for (const l of said(r.stage)) assert.doesNotMatch(l.text, /\{|\}|undefined|NaN/, `seed ${seed}: "${l.text}"`);
     }

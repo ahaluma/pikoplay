@@ -1,6 +1,6 @@
 // The treehouse as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/treehouse.js).
-import { layout, place, hollowAt, trayAt, cardAt, pairAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
+import { layout, place, hollowAt, trayAt, cardAt, pairAt, beadAt, starAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -35,6 +35,11 @@ export const CARD = (i, n) => cardAt(i, n);
 export const PILE = { me: at('pile:me'), piko: at('pile:piko') };
 export const PAIR = (side, j) => pairAt(side, j);
 export const ROW = { me: at('row:me'), piko: at('row:piko') };
+// Hiding beads: the string, bead j of n on it, the bags, and star k of a side beside its bag.
+export const STRING = at('string');
+export const BEAD = (j, n) => beadAt(j, n);
+export const BAG = { me: at('bag:me'), piko: at('bag:piko') };
+export const STAR = (side, k) => starAt(side, k);
 
 export const PICTURES = TREEHOUSE_PICTURES;
 export const SIZE = { ...TREEHOUSE_SIZE, place: [34, 28] };

@@ -633,8 +633,8 @@ export default [
     open: [],
     end: 'a game was played, the game is back in its box on the shelf, and the player has climbed down',
     events: [
-      { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory: afterwards the pairs lie in two rows; who has more pairs?',
-        questions: [...ranged('N15:apply', [5, 10]), ...ranged('N8-more:recognize', [5, 10])], layout: 'track', required: true },
+      { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory: afterwards the pairs lie in two rows; who has more pairs? Hiding beads: Piko hid some under a cloth; how many did she hide?',
+        questions: [...ranged('N15:apply', [5, 10]), ...ranged('N8-more:recognize', [5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
       { id: 'play-treehouse.back', what: 'After the ball machine: the balls go back into the ball track. Put this many in.',
         questions: ranged('N5:do', [3, 5]), layout: 'track' },
       { id: 'play-treehouse.left', what: 'Only after the balls went back: Piko adds hers, and places stay empty. How many balls are still missing?',

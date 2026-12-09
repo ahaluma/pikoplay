@@ -30,6 +30,10 @@ const TRACK_HIGH = 5.3;
 export const MEMORY = { x: 6.6, gap: 0.85, rows: [5.55, 6.6] };
 const PAIRS = { x: 3.4, gap: 0.85, y: { piko: 5.55, me: 6.6 } };
 const BOARDS = [11.0, 12.7, 14.4];
+// Hiding beads: the string lies across the rug, the two bags lie at its ends, the child's on the left and Piko's
+// on the right, and the stars of the game lie in a row beside each bag.
+export const STRING = { x: 6.6, y: 5.7, gap: 0.55 };
+export const BAG = { me: { x: 3.2, y: 6.65 }, piko: { x: 10.0, y: 6.65 } };
 
 export function layout() {
   const y = FLOOR * Q;
@@ -49,7 +53,8 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'machine', 'machine:out'       the ball machine, where a ball comes out
 //   'tray:me', 'tray:piko'         the trays of the ball machine          'track:high'   the track where the machine stood
 //   'pile:me', 'pile:piko'         the pairs found at memory              'row:me', 'row:piko'   the rows of pairs afterwards
-export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'left', 'right'];
+//   'string'                       the string of beads                    'bag:me', 'bag:piko'   the bags to hide beads in
+export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
@@ -74,6 +79,8 @@ export function place(name, L) {
   if (a === 'tray') return TRAY[b] ? field(TRAY[b].x, TRAY[b].y, 1.4, 0.5) : null;
   if (a === 'pile') return TRAY[b] ? field(TRAY[b].x, TRAY[b].y, 0.5, 0.5) : null;
   if (a === 'row') return PAIRS.y[b] ? field(PAIRS.x + 2.5 * PAIRS.gap, PAIRS.y[b], 3.0, 0.5) : null;
+  if (a === 'string' && b === undefined) return field(STRING.x, STRING.y, 3.0, 0.35);
+  if (a === 'bag') return BAG[b] ? field(BAG[b].x, BAG[b].y, 0.6, 0.55) : null;
   if (a === 'board') return index(3) ? field(BOARDS[i], 1.45, 0.7, 0.55) : null;
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: FLOOR * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: FLOOR * Q, rx: 40, ry: 20 };
@@ -180,10 +187,37 @@ function starsPicture(piko = 0, me = 0) {
   return `<circle cx="-18" cy="-18" r="4" fill="${BALL_COLOURS[1]}"/><circle cx="18" cy="-18" r="4" fill="${BALL_COLOURS[0]}"/>${column(piko, -18)}${column(me, 18)}`;
 }
 
-export const TREEHOUSE_PICTURES = { ball: ballPicture, card: cardPicture, bead: beadPicture, box: boxPicture, track: trackPicture, machine: machinePicture, tray: trayPicture, stars: starsPicture };
+// Hiding beads: the string with n places (a light mark where a bead can sit, so a gap shows), a bag to hide beads
+// in (side: 'me' blue ribbon, 'piko' red), the cloth that covers the string while Piko hides some, and a star.
+const stringWidth = (n) => (n - 1) * STRING.gap * Q + 40;
+function stringPicture(n = 5) {
+  const w = stringWidth(n);
+  let marks = '';
+  for (let j = 0; j < n; j += 1) marks += `<circle cx="${(-w / 2 + 20 + j * STRING.gap * Q).toFixed(1)}" cy="0" r="7" fill="#fff3d6" opacity=".8"/>`;
+  return `<path d="M${-w / 2} 0 H${w / 2}" stroke="#6e4429" stroke-width="4" stroke-linecap="round"/>${marks}
+    <circle cx="${-w / 2}" cy="0" r="6" fill="#6e4429"/><circle cx="${w / 2}" cy="0" r="6" fill="#6e4429"/>`;
+}
+function bagPicture(side = 'me') {
+  const ribbon = side === 'me' ? BALL_COLOURS[0] : BALL_COLOURS[1];
+  return `<ellipse cy="27" rx="26" ry="5" fill="#3b241633"/><path d="M-12 -18 Q-30 4 -24 20 Q0 32 24 20 Q30 4 12 -18Z" fill="#c9955c" stroke="#8a6248" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-12 -18 L-18 -28 M-4 -19 L-4 -30 M4 -19 L5 -30 M12 -18 L18 -28" stroke="#8a6248" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-14 -16 Q0 -10 14 -16" fill="none" stroke="${ribbon}" stroke-width="6" stroke-linecap="round"/>`;
+}
+function clothPicture(n = 5) {
+  const w = stringWidth(n) + 30;
+  return `<path d="M${-w / 2} 16 Q${-w / 2 + 4} -18 ${-w / 4} -20 Q0 -26 ${w / 4} -20 Q${w / 2 - 4} -18 ${w / 2} 16 Q${w / 4} 22 0 18 Q${-w / 4} 22 ${-w / 2} 16Z" fill="#8ab6e8" stroke="#5a86c0" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${-w / 4} -18 Q${-w / 4 - 6} 0 ${-w / 4 + 2} 18 M${w / 4} -18 Q${w / 4 + 6} 0 ${w / 4 - 2} 18" stroke="#5a86c0" stroke-width="2" fill="none" opacity=".6"/>`;
+}
+const starPicture = () => '<path transform="scale(1.1)" d="M0 -10 L3 -3 L10 -3 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -3 L-3 -3Z" fill="#ffe066" stroke="#c99a12" stroke-width="1.5" stroke-linejoin="round"/>';
+
+export const TREEHOUSE_PICTURES = {
+  ball: ballPicture, card: cardPicture, bead: beadPicture, box: boxPicture, track: trackPicture, machine: machinePicture, tray: trayPicture, stars: starsPicture,
+  string: stringPicture, bag: bagPicture, cloth: clothPicture, star: starPicture,
+};
 export const TREEHOUSE_SIZE = {
   ball: [16, 16], card: [19, 25], bead: [13, 13], box: [40, 28], track: (n) => [((n - 1) * TRACK.gap * Q + 44) / 2, 22],
   machine: [46, 62], tray: (n) => [5 * TRACK.gap * Q / 2 + 12, (n > 5 ? 2 : 1) * 15 + 7], stars: [37, 27],
+  string: (n) => [stringWidth(n) / 2, 8], bag: [28, 30], cloth: (n) => [(stringWidth(n) + 30) / 2, 24], star: [12, 12],
 };
 // Where hollow j of a track of n lies (high: the track where the machine stood).
 export const hollowAt = (j, n, high = false) => ({ x: TRACK.x * Q - ((n - 1) * TRACK.gap * Q) / 2 + j * TRACK.gap * Q, y: (high ? TRACK_HIGH : TRACK.y) * Q });
@@ -195,4 +229,6 @@ export const cardAt = (i, n) => {
   return { x: (MEMORY.x + (c - (cols - 1) / 2) * MEMORY.gap) * Q, y: MEMORY.rows[r] * Q };
 };
 export const pairAt = (side, j) => ({ x: (PAIRS.x + j * PAIRS.gap) * Q, y: PAIRS.y[side] * Q });
-
+// Where bead j of a string of n lies, and where star k of a side lies beside its bag at hiding beads.
+export const beadAt = (j, n) => ({ x: STRING.x * Q - ((n - 1) * STRING.gap * Q) / 2 + j * STRING.gap * Q, y: STRING.y * Q });
+export const starAt = (side, k) => ({ x: (BAG[side].x + (side === 'me' ? 1 : -1) * (0.9 + (k % 3) * 0.42)) * Q, y: (BAG[side].y + 0.2 - Math.floor(k / 3) * 0.42) * Q });
