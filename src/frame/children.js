@@ -121,6 +121,14 @@ export function addPlayTime(data, id, ms, now = new Date()) {
   return replace(data, id, (c) => ({ ...c, today: { day: today(now), ms: playedToday(c, now) + Math.max(0, ms) } }));
 }
 
+// The friends said goodbye today (memory.outing.ended, src/frame/day.js): the game shows only the evening
+// pictures, even when play time is left, because the child ended the day at home itself.
+export const dayEnded = (child, now = new Date()) => Boolean(child.memory?.outing?.ended && child.memory.outing.day === today(now));
+
+// The parents' area offers "Play again today" when the game shows only the evening: the play time is over, or
+// the day ended with the goodbye.
+export const mayPlayAgain = (child, now = new Date()) => timeLeft(child, now) <= 0 || dayEnded(child, now);
+
 // "Play again today", from the parents' area: today's time starts again, and a day that ended with the goodbye
 // opens again (memory.outing.ended, src/frame/day.js). The knowledge state stays.
 export const restartToday = (data, id) => replace(data, id, (c) => ({
