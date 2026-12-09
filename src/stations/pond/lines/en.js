@@ -15,6 +15,8 @@ export default {
     figure: 'the ducks',
     place: 'on the pond',
     bread: (n) => (n === 1 ? 'piece of bread' : 'pieces of bread'),
+    // What the ducks get: pieces of bread at the feeding, crumbs afterwards ({food} in the landing questions).
+    food: { pieces: 'pieces of bread', crumbs: 'crumbs' },
   },
   // ---------- The story around the maths (docs/concept.md, "The story comes first"). A line is a string, a
   // list (one is picked), or a table by age group (little, middle, big, school; a missing group takes the
@@ -94,33 +96,62 @@ export default {
   ],
   moveOn: [[['a', 'That was lovely.'], ['p', 'Where shall we go now?']], [['a', 'Time to go.']], [['a', "I'll come back here soon."], ['b?', 'Me too. Come on.']]],
   ducks: (n) => `${En(n, 'duck', 'ducks')}.`,
-  letUsCount: "Let's count.",
-  eachTappedOnce: (n) => `${En(n, 'duck', 'ducks')}. We counted every one.`,
+  // ---------- Piko as teacher (decided 9 December 2026): the guest fetches, puts out and claims; it notices
+  // what does not fit and names its own mistake afterwards; Piko says the result after every answer.
+  // The guest is about to fetch bread: one piece for each duck, so we need to know how many ducks there are.
+  getBreadEach: ["I'll get the bread out. One piece for each duck.", "I'll get the bread. Every duck gets one piece."],
+  // Piko brought three small bags of bread (which bag has one piece for each duck?).
+  bagsBrought: ['I brought three little bags of bread.', 'Look, I have three little bags of bread.'],
+  thisBag: 'This bag.',
+  emptyBag: ["I'll tip it out onto the board.", "I'll empty it onto the board."],
+  // After the child counted the ducks.
+  putOutThen: (n) => `Then I'll put out ${en(n, 'piece', 'pieces')}.`,
+  // The guest tries first: puts some bread out before anybody counted.
+  tryFirst: ["I'll put some bread out already.", "I'll just put some bread out."],
+  // The guest notices what does not fit (an observation, never a verdict).
+  noticeWaiting: (k) => (k === 1 ? ["That one hasn't got anything yet!", 'Oh, that duck got nothing!'] : ["Those ones haven't got anything yet!", 'Oh, some ducks got nothing!']),
+  noticeLeft: (k) => (k === 1 ? ["Oh, there's a piece left over.", 'Look, one is still lying there.'] : [`Oh, there are ${word(k, 'en')} left over.`, `Look, ${word(k, 'en')} are still lying there.`]),
+  // The guest names its own mistake, lightly, once the world has shown it.
+  mistake: {
+    miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'],
+    guessed: ["Oh, that wasn't enough after all.", 'Oops, I only guessed.'],
+    forgot: ['Oh, I forgot the ones under the water.', 'Oops, I forgot the divers.'],
+  },
+  putBack: (k) => (k === 1 ? "I'll put one back." : `I'll put ${word(k, 'en')} back.`),
+  // The result, said after every answer: what is there, never about the child.
+  result: (n, food) => `${En(n, 'duck', 'ducks')}, ${en(n, food === 'crumbs' ? 'crumb' : 'piece', food === 'crumbs' ? 'crumbs' : 'pieces')}. One for each.`,
+  resultLeft: (n, food, k) => `${En(n, 'duck', 'ducks')}, ${en(n, food === 'crumbs' ? 'crumb' : 'piece', food === 'crumbs' ? 'crumbs' : 'pieces')}. ${W(k)} ${k === 1 ? 'is' : 'are'} left over.`,
+  eachGets: {
+    pieces: ['The new ones want bread too. Every duck gets one piece.', 'Every duck should get a piece of bread, the new ones too.'],
+    crumbs: ['The new ones want something too. Every duck gets a crumb.', 'Every duck gets one more crumb, the new ones too.'],
+    goodbye: ['The ones that stay get a goodbye crumb.', 'Every duck that stays gets one last crumb.'],
+  },
+  // Crumbs after the feeding: for newcomers, for everybody once the divers are back, or to say goodbye.
+  putOutCrumbs: (n) => `I'll put out ${en(n, 'crumb', 'crumbs')}.`,
+  claimCrumbs: (n, all) => (all ? `I'll get the crumbs. There are still ${en(n, 'duck', 'ducks')}.` : `I'll get the crumbs. Now there are only ${en(n, 'duck', 'ducks')}.`),
+  claimNowCrumbs: (n, food) => `Now there are ${en(n, 'duck', 'ducks')}. I'll get ${word(n, 'en')} ${food === 'crumbs' ? (n === 1 ? 'crumb' : 'crumbs') : (n === 1 ? 'piece' : 'pieces')}.`,
+  // Waiting for the divers to come back up.
+  waitFor: (n) => `Then we wait for ${word(n, 'en')}.`,
+  allBack: ['All back!', "They're all back up!"],
+  anotherOne: ["Oh, there's another one!", 'Look, one more is coming up!'],
+  stillOne: ['Is another one still down there?', "I'm still waiting for one."],
+  divedResult: (k) => `${k === 1 ? 'One' : W(k)} dived. Now ${k === 1 ? "it's" : "they're all"} back up.`,
+  topUnderAll: (m, k, n) => `${W(m)} on top, ${word(k, 'en')} under the water. ${En(n, 'duck', 'ducks')}.`,
   // Bread
   pieces: (n) => `${En(n, 'piece', 'pieces')}.`,
-  putOutN: (n) => `I put out ${en(n, 'piece', 'pieces')}.`,
-  // What somebody claims, said in their own words before anybody asks whether it is right (docs/concept.md,
-  // "The story comes first"). A claim may be wrong; nobody says so, the scene shows it.
+  putOutN: (n) => `I'll put out ${en(n, 'piece', 'pieces')}.`,
+  // What the guest claims, said in its own words before it asks the child for help (docs/concept.md, "The story
+  // comes first"). A claim may be wrong; nobody says so, the scene shows it.
   claimPieces: (n) => `That makes ${en(n, 'piece', 'pieces')}, one for each duck.`,
   claimEnough: { little: ["That's enough.", "I think that's enough."], middle: ["I think that's enough.", 'That should be enough for all of them.'], big: ["I think that's enough. But I'm not quite sure.", 'That should be enough for all of them.'] },
   claimDived: (n) => `I think ${n === 1 ? 'one' : word(n, 'en')} dived.`,
-  claimAll: (n, all) => (all ? `There are still ${en(n, 'duck', 'ducks')}.` : `Now there are only ${en(n, 'duck', 'ducks')}.`),
-  claimNow: (n) => `Now there are ${en(n, 'duck', 'ducks')}.`,
-  putOutSome: 'I put out some bread.',
-  right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
-  countBread: "Let's count the bread.",
+  right: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
   breadAndDucks: (b, n) => `${En(b, 'piece', 'pieces')}, and ${en(n, 'duck', 'ducks')}.`,
   feedNow: "Look, they're coming over to us. Now we can feed them.",
-  leftOver: (k) => `${En(k, 'piece is', 'pieces are')} left over.`,
   keepIt: "We'll keep it for later.",
-  justEnough: 'Every duck got one piece.',
-  gotNothing: (k) => (k === 1 ? "One duck hasn't had any yet." : "Some ducks haven't had any yet."),
   fetchMore: 'Can you get more bread from the bag?',
   getMore: (k) => `I'll get ${word(k, 'en')} more from the bag.`,
   // Diving
   underWater: (n) => `${W(n)} ${n === 1 ? 'is' : 'are'} under the water.`,
-  moreOnTop: 'More are on top.',
-  moreUnder: 'More are under the water.',
-  onTopAndUnder: (m, k) => `${W(m)} stayed on top, ${word(k, 'en')} ${k === 1 ? 'was' : 'were'} under the water.`,
   dived: (k) => (k === 1 ? 'One dived.' : `${W(k)} dived.`),
 };

@@ -6,12 +6,17 @@
 // what happens while some ducks are under water, and (from five) ducks landing or flying away. The child does
 // the work with their own hands: puts the bread out, feeds the ducks, fetches more from the bag.
 //
-// Nobody judges an answer. Every answer plays out, and afterwards somebody shows how it is (docs/concept.md,
-// "Every answer counts").
+// Piko as teacher (decided 9 December 2026, plans/pond-teacher-report.md): every question is a practical problem
+// that is tried out in the world. The child's number becomes pieces on the board, crumbs, or the divers we wait
+// for. Piko asks, takes up the answer without a verdict, invites the child to count together and says the result
+// after every answer ("Five ducks, five pieces. One for each."). The guest fetches and puts out the bread, makes
+// every claim (right about half the time, ctx.guestRight()), notices what does not fit, and names its own
+// mistake once the world has shown it. Piko never claims anything.
 import { language, SOURCE } from '../../core/languages.js';
+import { TEACHER, PARTNER } from '../../core/cast.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { PICTURES, SIZE, BAG, BOARD, STAND, OFFSTAGE, OUT_AGAIN, water, farOut, atBank, boardPlace } from './scene.js';
+import { PICTURES, SIZE, BAG, BAGS, BOARD, STAND, OFFSTAGE, OUT_AGAIN, water, farOut, atBank, boardPlace } from './scene.js';
 import { wantsOne } from '../story.js';
 
 const SWIM = 900, FLY = 1100;
@@ -105,14 +110,43 @@ const ducksSwimOver = (ctx) => swimTo(ctx, ctx.pond.ducks, water(ctx.pond.ducks.
 
 const placesOf = (ctx, ids) => ids.map((id) => ctx.stage.where(id)).filter(Boolean);
 
-// Bread on the board: puts pieces from the bag until there are n. from: where a new piece starts (the bag, or
-// where the child let it go).
+// ---------- Who does what (docs/concept.md, "Who says what")
+
+// Piko asks, takes up, invites to count, counts along and says the result. The guest fetches, puts out, claims,
+// notices and names its own mistake. Without one of them (never at the pond), another friend.
+const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
+const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend());
+// One of several wordings (a list is picked), for one listener or several.
+const one = (ctx, v) => listeners(ctx, Array.isArray(v) ? ctx.pick(v) : v);
+// The guest notices something or speaks of itself: the sentence stays with the guest.
+const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
+const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+
+// The child counts, Piko counts along (every tap anywhere is the next one), and Piko says the total next.
+async function countTogether(ctx, ids) {
+  ctx.byHand = true;
+  if (!ctx.checker || !ctx.roles.includes(ctx.checker)) ctx.checker = piko(ctx);
+  await ctx.count(piko(ctx), ids);
+}
+
+// ---------- Bread and crumbs
+
+// The pieces are cut in geometric shapes (the user, 9 December 2026): only how they look, never asked about.
+// Crumbs (after the feeding) are the same shapes, smaller.
+function piece(ctx) {
+  const p = ctx.pond, svg = PICTURES.bread(p.shape++);
+  return p.food === 'crumbs' ? `<g transform="scale(.7)">${svg}</g>` : svg;
+}
+
+// Bread on the board: puts pieces from the bag until there are n (at most 15). from: where a new piece starts
+// (the bag, or where the child let it go).
 async function breadOnBoard(ctx, n, from = BAG) {
   const p = ctx.pond;
+  n = Math.max(0, Math.min(15, n));
   while (p.board.length > n) { const id = p.board.pop(); await ctx.stage.move(id, BAG, 300); ctx.stage.remove(id); }
   while (p.board.length < n) {
     const id = newId(ctx, 'bread');
-    await ctx.stage.add(id, PICTURES.bread(), from, { size: SIZE.bread, layer: 'front' });
+    await ctx.stage.add(id, piece(ctx), from, { size: SIZE.bread, layer: 'front' });
     await ctx.stage.move(id, boardPlace(p.board.length), 320);
     p.board.push(id);
   }
@@ -120,14 +154,14 @@ async function breadOnBoard(ctx, n, from = BAG) {
 
 // One piece of bread from the board to a duck; the duck eats it. piece: the one the child took, otherwise
 // the last one on the board.
-async function feed(ctx, duck, piece = null) {
+async function feed(ctx, duck, id = null) {
   const p = ctx.pond;
   if (!p.board.length || p.fed.has(duck)) return false;
-  const id = p.board.includes(piece) ? piece : p.board.at(-1);
-  p.board.splice(p.board.indexOf(id), 1);
+  const take = p.board.includes(id) ? id : p.board.at(-1);
+  p.board.splice(p.board.indexOf(take), 1);
   p.fed.add(duck);
-  await ctx.stage.move(id, ctx.stage.where(duck), 400);
-  ctx.stage.remove(id);
+  await ctx.stage.move(take, ctx.stage.where(duck), 400);
+  ctx.stage.remove(take);
   ctx.stage.nod?.(duck);
   // It has eaten and swims out again, to a free place away from the bank. The feeding goes on meanwhile.
   const at = water(1, p.next + p.fed.size, [...p.away.values(), ...placesOf(ctx, p.ducks.filter((d) => !p.away.has(d)))], OUT_AGAIN)[0];
@@ -144,255 +178,380 @@ async function comeToBank(ctx) {
 
 const hungry = (ctx) => ctx.pond.ducks.filter((d) => !ctx.pond.fed.has(d));
 
-// After an answer, how it is: nothing more when a friend already agreed with the child; otherwise the one
-// whose turn it is to check counts it out. Nobody says right or wrong (docs/concept.md, "Every answer counts").
-// One friend proposes to count and the other counts: a friend other than the counter, and not the one whose
-// claim is counted (nobody checks their own); with nobody else there, the counter says it.
-const proposer = (ctx, counter) => ctx.roles.find((r) => r !== 'player' && r !== counter && r !== ctx.claimant) ?? counter;
-
-async function confirmOrCount(ctx, result, ids, text) {
-  if (ctx.agreed) return;
-  const who = ctx.shower();
-  if (result?.mine && result.correct) {
-    ctx.stage.nod?.(ctx.character(who));
-    await ctx.say(who, text);
-    return;
-  }
-  // After the child's answer (ctx.checking), the counting is the check itself.
-  if (!ctx.checking) await ctx.say(proposer(ctx, who), L().letUsCount);
-  await ctx.count(who, ids);
-  await ctx.say(who, text);
-}
-
-const pluralDucks = (n) => L().ducks(n);
-
-// Where are more ducks, on top or under the water? The child answers with a tap on a duck of that group; any duck
-// of the group with more is right. A friend answering for the group points at one of them.
-function moreWhere(ducks, f) {
-  const under = (id) => f.ids.includes(id);
-  const more = f.m > f.k ? ducks.filter((d) => !under(d)) : f.ids;
-  return {
-    correct: more[0], check: (v) => more.includes(v), pointAt: (v) => v,
-    say: (v) => (under(v) ? L().moreUnder : L().moreOnTop),
-  };
-}
-
-// ---------- The events
-
-const events = {};
-
-events['feed-ducks.how-many'] = {
-  async show(ctx) {
-    await ducksOnPond(ctx, ctx.world.ducks);
-    // Why we count: the bread (the question never comes from nowhere).
-    await tell(ctx, 'whyCount', host(ctx));
-    return { n: ctx.world.ducks, shift: Math.floor(ctx.random() * 3) };
-  },
-  questions: {
-    'N6:recognize': ({ facts: f }) => ({ vars: { place: L().words.place }, answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1 }) }, correct: f.n, say: pluralDucks }),
-    'N6:apply': ({ facts: f }) => ({ answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1 }), dots: true }, correct: f.n, say: pluralDucks }),
-    // Counting along (docs/concept.md, "Counting by hand"): every tap anywhere is the next duck; counted to the end.
-    'N4:do': (ctx) => ({ answer: { kind: 'countAlong', ids: [...ctx.pond.ducks], countAloud: true }, check: (v) => v.counted === ctx.pond.ducks.length }),
-  },
-  async reveal(ctx, result) {
-    // "Each one tapped once" only when it is true; otherwise somebody counts.
-    if (result?.mine && result.type === 'N4:do' && result.correct) {
-      await ctx.say(ctx.shower(), L().eachTappedOnce(ctx.facts.n));
-      return;
-    }
-    await confirmOrCount(ctx, result, ctx.pond.ducks, pluralDucks(ctx.facts.n));
-  },
-};
-
-// One piece of bread for each duck. How many pieces do we need (the child's number goes on the board)? Or the
-// child puts the bread out; or a friend puts some out and says how many, or that it is enough. Then the child
-// feeds the ducks, and fetches more from the bag while some are still waiting.
-events['feed-ducks.bread'] = {
-  async show(ctx) {
-    const n = ctx.pond.ducks.length;
-    // After "How many pieces do we need now?" (a duck landed), as many pieces are put out as the child said.
-    const bread = Math.max(1, Math.min(10, ctx.pond.need ?? ctx.world.bread));
-    // A friend other than the one who brought the bag puts the bread out.
-    const bringer = ctx.friend(ctx.pond.broughtBag);
-    // What the one who puts the bread out will say, if a claim is asked about (drawn once, here).
-    return { n, bread, bringer, enough: text(ctx, 'claimEnough') };
-  },
-  async prepare(ctx, type) {
-    const f = ctx.facts;
-    // Asked how many pieces we need, or putting them out: the question itself says "one piece for each duck",
-    // so the lead-in only opens the bag; the board stays empty for the child.
-    if (type === 'N8-same:apply' || type === 'N5:apply') return tell(ctx, 'breadTime', host(ctx));
-    // Somebody other than the one who puts the bread out says why: the two talk, nobody holds a speech.
-    await ctx.say(ctx.friend(f.bringer), text(ctx, 'onePieceEach'), { keep: true });
-    await ctx.say(f.bringer, L().putOutSome);
-    await breadOnBoard(ctx, f.bread);
-  },
-  questions: {
-    // Not asked again when the child has just said how many pieces we need (ctx.pond.need).
-    'N8-same:apply': (ctx) => (ctx.pond.board.length || ctx.pond.need != null ? null
-      : { vars: { n: ctx.facts.n }, answer: { kind: 'number', options: numberCards(ctx.facts.n, Math.floor(ctx.random() * 3), { min: 1, max: 10 }) }, correct: ctx.facts.n, say: (v) => L().pieces(v) }),
-    'N5:apply': (ctx) => (ctx.pond.board.length || ctx.pond.need != null ? null
-      : { vars: { n: ctx.facts.n }, answer: { kind: 'putOut', from: 'bag', to: 'board', picture: PICTURES.bread(), max: 10, onPut: (at) => breadOnBoard(ctx, ctx.pond.board.length + 1, at ?? BAG) }, check: (v) => v === ctx.facts.n }),
-    'N5:check': ({ facts: f }) => (Math.abs(f.bread - f.n) <= 1
-      ? { who: f.bringer, claim: L().claimPieces(f.n), vars: { n: f.n, things: L().words.bread(f.n) }, answer: { kind: 'yesno' }, correct: f.bread === f.n, say: (v) => L().right(v) }
-      : null),
-    'N8-same:check': ({ facts: f }) => ({ who: f.bringer, claim: f.enough, answer: { kind: 'yesno' }, correct: f.bread >= f.n, say: (v) => L().right(v) }),
-  },
-  async reveal(ctx, result) {
-    const p = ctx.pond, f = ctx.facts;
-    // How many pieces we need: the number that was said goes on the board, whatever it was.
-    if (result?.type === 'N8-same:apply') {
-      const v = result.value ?? f.bread;
-      await ctx.say(f.bringer, L().putOutN(v));
-      await breadOnBoard(ctx, Math.min(10, v));
-    }
-    // Somebody claimed how many pieces there are: unless a friend agreed with the child, they are counted.
-    if (result?.type === 'N5:check' && !ctx.agreed) {
-      const who = ctx.shower(f.bringer);
-      if (!ctx.checking) await ctx.say(who, L().countBread);
-      await ctx.count(who, p.board);
-      await ctx.say(who, L().breadAndDucks(p.board.length, f.n));
-    }
-    if (!p.board.length) await breadOnBoard(ctx, f.bread);
-    await Promise.all([comeToBank(ctx), ctx.say(ctx.shower(), text(ctx, 'feedNow'))]);
-    await feeding(ctx);
-    // Ducks still waiting: the child fetches more bread from the bag and feeds them; a friend helps when
-    // nothing happens for a while.
-    for (let round = 0; round < 3 && hungry(ctx).length; round++) {
-      const waiting = hungry(ctx);
-      for (const d of waiting) ctx.stage.point?.(d);
-      await ctx.say(ctx.shower(), L().gotNothing(waiting.length));
-      await ctx.say(ctx.friend(), L().fetchMore);
-      await ctx.stage.answer({ kind: 'putOut', from: 'bag', to: 'board', picture: PICTURES.bread(), max: 10, wait: 15000, onPut: (at) => breadOnBoard(ctx, p.board.length + 1, at ?? BAG) });
-      if (!p.board.length) {
-        const who = ctx.friend();
-        await ctx.say(who, L().getMore(waiting.length));
-        await breadOnBoard(ctx, waiting.length);
-      }
-      await feeding(ctx);
-    }
-    // Ducks that still got nothing after three rounds: a friend fetches the rest and feeds them.
-    if (hungry(ctx).length) {
-      const who = ctx.friend();
-      await ctx.say(who, L().getMore(hungry(ctx).length));
-      await breadOnBoard(ctx, hungry(ctx).length);
-      for (const d of hungry(ctx)) await feed(ctx, d);
-      await Promise.all(p.swimming.splice(0));
-    }
-    await tell(ctx, 'eaten');
-    if (p.board.length) await leftOver(ctx);
-    else await ctx.anyone(L().justEnough);
-  },
-};
-
 // The child feeds the ducks waiting at the bank: drags a piece from the board to a duck, or taps a piece and
 // then a duck, or just taps a duck (docs/concept.md, "Moving things"). A duck that has eaten swims out again;
-// only those still waiting at the bank are destinations and glow. Nobody did anything for a while: the friends feed the ducks that are still waiting,
-// as long as there is bread.
+// only those still waiting at the bank are destinations and glow. Nobody did anything for a while: the friends
+// feed the ducks that are still waiting, as long as there is bread.
 async function feeding(ctx) {
   const p = ctx.pond;
   if (!p.board.length || !hungry(ctx).length) return;
-  await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...p.board], targets: () => hungry(ctx), onFeed: (piece, duck) => feed(ctx, duck, piece), until: () => !p.board.length || !hungry(ctx).length });
+  await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...p.board], targets: () => hungry(ctx), onFeed: (id, duck) => feed(ctx, duck, id), until: () => !p.board.length || !hungry(ctx).length });
   for (const d of hungry(ctx)) if (p.board.length) await feed(ctx, d);
   await Promise.all(p.swimming.splice(0));
 }
 
-// Bread is left on the board: somebody says so, and it is kept for later.
-async function leftOver(ctx) {
-  const who = ctx.shower();
-  await ctx.say(who, L().leftOver(ctx.pond.board.length));
-  await ctx.say(ctx.friend(who), L().keepIt);
-  await breadOnBoard(ctx, 0);
+// The ending of every bread and crumb question: what lies on the board is handed out, and the world shows how it
+// fits. A duck still waits: the guest notices, the child counts the ducks with Piko, and more is fetched. A piece
+// is left: the guest notices, the ducks are counted, and it is kept for later. Then Piko says the result, the
+// same sentence whatever was answered ("Five ducks, five pieces. One for each."). If the guest's claim was wrong
+// (ctx.pond.mistake), the guest names it after the count and fetches what is missing itself.
+async function handOut(ctx) {
+  const p = ctx.pond, n = p.ducks.length;
+  p.fed.clear();
+  p.away.clear();
+  await Promise.all([comeToBank(ctx), ctx.say(piko(ctx), text(ctx, 'feedNow'))]);
+  await feeding(ctx);
+  let counted = false;
+  const countDucks = async () => {
+    await countTogether(ctx, p.ducks);
+    await pikoSays(ctx, L().ducks(n));
+    counted = true;
+    if (p.mistake) await guestSays(ctx, L().mistake[p.mistake]);
+  };
+  if (hungry(ctx).length) {
+    for (const d of hungry(ctx)) ctx.stage.point?.(d);
+    await guestSays(ctx, L().noticeWaiting(hungry(ctx).length));
+    await countDucks();
+    if (p.mistake) {
+      // The guest's own mistake: the guest fetches what is missing.
+      await guestSays(ctx, L().getMore(hungry(ctx).length));
+      await breadOnBoard(ctx, hungry(ctx).length);
+      await feeding(ctx);
+    }
+    // The child fetches more from the bag and feeds them; the guest helps when nothing happens for a while.
+    for (let round = 0; round < 3 && hungry(ctx).length; round++) {
+      for (const d of hungry(ctx)) ctx.stage.point?.(d);
+      await guestSays(ctx, L().fetchMore);
+      await ctx.stage.answer({ kind: 'putOut', from: 'bag', to: 'board', picture: PICTURES.bread(p.shape), max: 10, wait: 15000, onPut: (at) => breadOnBoard(ctx, p.board.length + 1, at ?? BAG) });
+      if (!p.board.length) {
+        await guestSays(ctx, L().getMore(hungry(ctx).length));
+        await breadOnBoard(ctx, hungry(ctx).length);
+      }
+      await feeding(ctx);
+    }
+    if (hungry(ctx).length) {
+      await guestSays(ctx, L().getMore(hungry(ctx).length));
+      await breadOnBoard(ctx, hungry(ctx).length);
+      for (const d of hungry(ctx)) await feed(ctx, d);
+      await Promise.all(p.swimming.splice(0));
+    }
+  }
+  if (p.board.length) {
+    const left = p.board.length;
+    await guestSays(ctx, L().noticeLeft(left));
+    if (!counted) await countDucks();
+    await pikoSays(ctx, L().resultLeft(n, p.food, left));
+    await guestSays(ctx, L().keepIt);
+    await breadOnBoard(ctx, 0);
+  } else {
+    if (!counted) await tell(ctx, 'eaten', guest(ctx));
+    await pikoSays(ctx, L().result(n, p.food));
+  }
+  p.mistake = null;
 }
 
-// Some ducks dive for crumbs. While they are under water: how many dived (ages 3 and 4: one or
-// two dive), how many are under water, how many are there in all, where are more, and is a claim right?
+// Crumbs after the feeding: the guest puts out as many as were said, and they are handed out.
+async function crumbs(ctx, k) {
+  const p = ctx.pond;
+  p.food = 'crumbs';
+  await guestSays(ctx, L().putOutCrumbs(k));
+  await breadOnBoard(ctx, k);
+  await handOut(ctx);
+}
+
+const pluralDucks = (n) => L().ducks(n);
+// What the child said: a number, a yes or no, or null when nothing was answered.
+const said = (result) => result?.value ?? null;
+
+// ---------- The events
+
+// "How many ducks?" or the bread question first: whichever of the two comes first among the child's open
+// questions (placement questions first, then goals). When it is a bread question (how many pieces, put them
+// out, is it enough), "how many ducks" is not asked, neither of the child nor among the friends: the bread
+// question is the practical problem itself (docs/concept.md), and the child's number of ducks would answer it.
+const BREAD = /^(N8-same|N5)-\d+:(apply|check)$/;
+const DUCKS = /^(N6-\d+:(recognize|apply)|N4-\d+:do)$/;
+function breadWanted(ctx) {
+  const first = [...(ctx.plan.anchorQuestions ?? []), ...(ctx.plan.questions ?? [])].find((q) => !ctx.asked.includes(q) && (BREAD.test(q) || DUCKS.test(q)));
+  return Boolean(first && BREAD.test(first));
+}
+
+const events = {};
+
+// How many ducks are there? The guest is about to fetch bread, one piece for each duck: the child's number
+// (or the bag the child picks, or the ducks the child counts) becomes the bread on the board, and the feeding
+// shows how it fits (plans/pond-teacher-report.md, A1).
+events['feed-ducks.how-many'] = {
+  async show(ctx) {
+    await ducksOnPond(ctx, ctx.world.ducks);
+    const n = ctx.world.ducks, shift = Math.floor(ctx.random() * 3);
+    // The three bags Piko brought: n-1, n and n+1 pieces, in an order that comes from the facts.
+    const bags = numberCards(n, shift, { min: 1, max: 12 });
+    return { n, shift, bags };
+  },
+  async prepare(ctx, type) {
+    const f = ctx.facts;
+    if (type === 'N6:apply') {
+      await pikoSays(ctx, L().bagsBrought);
+      for (const [i, k] of f.bags.entries()) await ctx.stage.add(`bread-bag-${i}`, PICTURES.breadBag(k), BAGS[i], { size: SIZE.breadBag, layer: 'front' });
+      return;
+    }
+    // Why we need to know: the guest is about to fetch the bread (the question never comes from nowhere).
+    if (type) await guestSays(ctx, L().getBreadEach);
+  },
+  questions: {
+    'N6:recognize': (ctx, f = ctx.facts) => (breadWanted(ctx) ? null : { vars: { place: L().words.place }, answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1 }) }, correct: f.n, say: pluralDucks }),
+    // Which bag has one piece for each duck? Only the child picks a bag; the bags are not there otherwise.
+    'N6:apply': (ctx, f = ctx.facts) => (breadWanted(ctx) ? null : {
+      childOnly: true, answer: { kind: 'pick', ids: f.bags.map((_, i) => `bread-bag-${i}`) },
+      correct: `bread-bag-${f.bags.indexOf(f.n)}`, say: () => L().thisBag, pointAt: (v) => v,
+    }),
+    // Counting along (docs/concept.md, "Counting by hand"): every tap anywhere is the next duck; counted to the end.
+    'N4:do': (ctx) => (breadWanted(ctx) ? null : { answer: { kind: 'countAlong', ids: [...ctx.pond.ducks], countAloud: true }, check: (v) => v.counted === ctx.pond.ducks.length }),
+  },
+  async reveal(ctx, result) {
+    const p = ctx.pond, f = ctx.facts;
+    if (result?.type === 'N6:apply') {
+      const i = f.bags.findIndex((_, j) => `bread-bag-${j}` === result.value);
+      const k = i >= 0 ? f.bags[i] : f.bags[1];
+      await guestSays(ctx, L().emptyBag);
+      for (const [j] of f.bags.entries()) if (j !== i) ctx.stage.remove(`bread-bag-${j}`);
+      await breadOnBoard(ctx, k, BAGS[Math.max(0, i)]);
+      ctx.stage.remove(`bread-bag-${i}`);
+      p.given = true;
+      return;
+    }
+    if (result?.type === 'N4:do') {
+      await pikoSays(ctx, L().ducks(f.n));
+      await guestSays(ctx, L().putOutThen(f.n));
+      await breadOnBoard(ctx, f.n);
+      p.given = true;
+      return;
+    }
+    // How many ducks: the number the child said is the number of pieces the guest puts out, whatever it was.
+    // Asked among the friends, Piko's answer only says how many there are; the bread scene asks the child.
+    const v = said(result);
+    if (result?.mine && typeof v === 'number') {
+      await guestSays(ctx, L().putOutN(v));
+      await breadOnBoard(ctx, v);
+      p.given = true;
+    }
+  },
+};
+
+// One piece of bread for each duck. How many pieces do we need (the child's number goes on the board)? Or the
+// child puts the bread out; or the guest puts some out first and says how many, or that it is enough. Then the
+// child feeds the ducks, and the ending shows how it fits (handOut). When the child already gave the number
+// (how many ducks, which bag, a duck landed), nothing more is asked here: the feeding shows it.
+events['feed-ducks.bread'] = {
+  async show(ctx) {
+    const p = ctx.pond, n = p.ducks.length;
+    p.food = 'pieces';
+    // A duck landed before the feeding and the child said how many pieces we need now.
+    if (p.need != null) {
+      await guestSays(ctx, L().putOutN(p.need));
+      await breadOnBoard(ctx, p.need);
+      p.need = null;
+      p.given = true;
+    }
+    // The guest's claim: right about half the time (ctx.guestRight()). Wrong, one piece is missing.
+    const right = ctx.guestRight();
+    return { n, right, bread: right ? n : n - 1, enough: text(ctx, 'claimEnough') };
+  },
+  async prepare(ctx, type) {
+    const f = ctx.facts, p = ctx.pond;
+    if (p.given) return;
+    // Asked how many pieces we need, or putting them out: the question itself says "one piece for each duck",
+    // so the lead-in only opens the bag; the board stays empty for the child.
+    if (type === 'N8-same:apply' || type === 'N5:apply') return tell(ctx, 'breadTime', host(ctx));
+    // A wrong count may also be one too many.
+    if (type === 'N5:check' && !f.right && ctx.random() < 0.5) f.bread = f.n + 1;
+    // Piko says the rule, the guest tries first.
+    await pikoSays(ctx, text(ctx, 'onePieceEach'));
+    await guestSays(ctx, L().tryFirst);
+    await breadOnBoard(ctx, f.bread);
+    f.tried = true;
+  },
+  questions: {
+    'N8-same:apply': (ctx) => (ctx.pond.given || ctx.facts.tried ? null
+      : { vars: { n: ctx.facts.n }, answer: { kind: 'number', options: numberCards(ctx.facts.n, Math.floor(ctx.random() * 3), { min: 1, max: 11 }) }, correct: ctx.facts.n, say: (v) => L().pieces(v) }),
+    'N5:apply': (ctx) => (ctx.pond.given || ctx.facts.tried ? null
+      : { vars: { n: ctx.facts.n }, answer: { kind: 'putOut', from: 'bag', to: 'board', picture: PICTURES.bread(ctx.pond.shape), max: 10, onPut: (at) => breadOnBoard(ctx, ctx.pond.board.length + 1, at ?? BAG) }, check: (v) => v === ctx.facts.n }),
+    // The guest claims; it asks the child for help (src/play/visit.js).
+    'N5:check': (ctx, f = ctx.facts) => (ctx.pond.given ? null
+      : { claim: L().claimPieces(f.n), vars: { n: f.n, things: L().words.bread(f.n) }, answer: { kind: 'yesno' }, correct: f.bread === f.n, say: (v) => L().right(v) }),
+    'N8-same:check': (ctx, f = ctx.facts) => (ctx.pond.given ? null
+      : { claim: f.enough, answer: { kind: 'yesno' }, correct: f.bread >= f.n, say: (v) => L().right(v) }),
+  },
+  async reveal(ctx, result) {
+    const p = ctx.pond, f = ctx.facts, type = result?.type, v = said(result);
+    // How many pieces we need: the number that was said goes on the board, whatever it was.
+    if (type === 'N8-same:apply' && typeof v === 'number') {
+      await guestSays(ctx, L().putOutN(v));
+      await breadOnBoard(ctx, v);
+    }
+    // A claim the child doubted: count together, and the guest puts it right.
+    if (type === 'N5:check' && v === false) {
+      await countTogether(ctx, [...p.board]);
+      await pikoSays(ctx, L().pieces(p.board.length));
+      if (p.board.length !== f.n) {
+        await guestSays(ctx, L().mistake.miscounted);
+        await guestSays(ctx, p.board.length < f.n ? L().getMore(f.n - p.board.length) : L().putBack(p.board.length - f.n));
+        await breadOnBoard(ctx, f.n);
+      }
+    } else if (type === 'N8-same:check' && v === false) {
+      await countTogether(ctx, p.ducks);
+      await pikoSays(ctx, L().breadAndDucks(p.board.length, f.n));
+      if (p.board.length < f.n) {
+        await guestSays(ctx, L().mistake.guessed);
+        await guestSays(ctx, L().getMore(f.n - p.board.length));
+        await breadOnBoard(ctx, f.n);
+      }
+    } else if (['N5:check', 'N8-same:check'].includes(type) && v === true && !result.spec.correct) {
+      // The child went along with a wrong claim: what the guest claimed happens, and the world shows it.
+      p.mistake = type === 'N5:check' ? 'miscounted' : 'guessed';
+    }
+    // Nothing on the board yet (nothing asked, nothing answered): the guest tries first.
+    if (!p.board.length) {
+      await guestSays(ctx, L().tryFirst);
+      await breadOnBoard(ctx, f.bread);
+    }
+    await handOut(ctx);
+    p.given = false;
+  },
+};
+
+// Some ducks dive for the crumbs. We wait until they are all back up. While they are under water: how many dived
+// (ages 3 and 4: one or two dive), how many are we still waiting for, how many are there in all, and is the
+// guest's claim right? The divers always come back up one by one at the end (plans/pond-teacher-report.md, A3).
 events['feed-ducks.dive'] = {
   async show(ctx) {
     const p = ctx.pond, n = p.ducks.length;
     const small = young(ctx);
     const k = Math.min(n - 1, 1 + Math.floor(ctx.random() * (small ? 2 : 3)));
     const ids = p.ducks.slice(0, k), m = n - k;
-    // The claim forgets the ones under the water, or counts them (never "1 ducks").
-    const claim = m >= 2 && ctx.random() < 0.5 ? m : n;
+    // The guest's claims, right about half the time: how many dived (one off when wrong), and how many ducks
+    // there are in all (the divers forgotten when wrong).
+    const right = ctx.guestRight();
+    const off = k === 1 ? 1 : k === 3 ? -1 : ctx.pick([-1, 1]);
+    const glance = right ? k : k + off;
+    const claim = right ? n : m;
     await tell(ctx, 'watch');
     for (const id of ids) ctx.stage.change(id, PICTURES.diving());
     await ctx.stage.wait(500);
     await talk(ctx, 'whatAreTheyDoing');
     // Under water, not gone: the child sees them down there, through the water (decided 9 December 2026).
     for (const id of ids) ctx.stage.change(id, PICTURES.under());
-    // Why we ask: we watch out that they all come back up.
+    // Why we ask: we wait until they all come back up.
     await tell(ctx, 'watchThem');
-    // How many dived, as somebody claims it: right, or one off.
-    const glance = Math.max(1, Math.min(3, k + [0, 1, -1][Math.floor(ctx.random() * 3)]));
-    // Ages 3 and 4 only get the easy question: how many dived.
-    return { n, k, m, ids, claim, glance, young: small };
+    return { n, k, m, ids, glance, claim, young: small };
   },
   questions: {
     'N2:recognize': ({ facts: f }) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true, digits: false }, correct: f.k, say: (v) => L().dived(v) }),
     'N2:check': ({ facts: f }) => ({ claim: L().claimDived(f.glance), vars: { n: f.glance }, answer: { kind: 'yesno' }, correct: f.glance === f.k, say: (v) => L().right(v) }),
     'N15:predict': ({ facts: f }) => (f.young ? null : { vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: numberCards(f.k, 1, { min: 1 }) }, correct: f.k, say: (v) => L().underWater(v) }),
     'N7:predict': ({ facts: f }) => (f.young ? null : { answer: { kind: 'number', options: numberCards(f.n, 1, { min: 1 }) }, correct: f.n, say: pluralDucks }),
-    'N7:check': ({ facts: f }) => (f.young ? null : { claim: L().claimAll(f.claim, f.claim === f.n), vars: { n: f.claim }, answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (v) => L().right(v) }),
-    'N8-more:recognize': (ctx, f = ctx.facts) => (f.young || f.m === f.k ? null : {
-      // The child taps a duck of the group it means (no word cards: the children cannot read yet).
-      answer: { kind: 'pick', ids: [...ctx.pond.ducks] },
-      ...moreWhere(ctx.pond.ducks, f),
-    }),
+    'N7:check': ({ facts: f }) => (f.young ? null : { claim: L().claimCrumbs(f.claim, f.claim === f.n), vars: { n: f.claim }, answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (v) => L().right(v) }),
   },
   async reveal(ctx, result) {
-    const f = ctx.facts, p = ctx.pond;
-    for (const id of f.ids) ctx.stage.change(id, PICTURES.duck());
-    if (ctx.agreed) return;
-    const who = ctx.shower();
-    if (!ctx.checking) await ctx.say(proposer(ctx, who), L().letUsCount);
-    if (['N7:predict', 'N7:check'].includes(result?.type)) {
-      await ctx.count(who, p.ducks);
-      await ctx.say(who, pluralDucks(f.n));
-    } else if (result?.type === 'N8-more:recognize') {
-      await ctx.count(who, f.ids);
-      await ctx.say(who, L().onTopAndUnder(f.m, f.k));
-    } else {
-      await ctx.count(who, f.ids);
-      await ctx.say(who, L().dived(f.k));
+    const f = ctx.facts, p = ctx.pond, type = result?.type, v = said(result);
+    // How many in all: every duck gets a crumb once they are all back up. The crumbs are as many as were said
+    // (or as the guest claimed); a doubt is counted first.
+    if (type === 'N7:predict' || type === 'N7:check') {
+      let k = type === 'N7:predict' ? v : f.claim;
+      if (type === 'N7:check' && v === true && f.claim !== f.n) p.mistake = 'forgot';
+      await surface(ctx);
+      if (type === 'N7:check' && v === false) {
+        await countTogether(ctx, p.ducks);
+        await pikoSays(ctx, L().ducks(f.n));
+        k = f.n;
+      }
+      await crumbs(ctx, typeof k === 'number' ? k : f.claim);
+      return;
     }
+    // How many dived, how many are we waiting for: we wait for the number that was said (or that the guest
+    // claimed). The divers come up one by one; the world shows whether it fits.
+    const wait = type === 'N2:check' ? (v === true ? f.glance : null) : typeof v === 'number' ? v : null;
+    if (wait !== null) await guestSays(ctx, L().waitFor(wait));
+    if (type === 'N2:check' && v === true && f.glance !== f.k) p.mistake = 'miscounted';
+    const fits = await surface(ctx, wait);
+    if (!fits) {
+      await countTogether(ctx, f.ids);
+      await pikoSays(ctx, L().dived(f.k));
+      if (p.mistake) await guestSays(ctx, L().mistake[p.mistake]);
+    }
+    p.mistake = null;
+    await pikoSays(ctx, type === 'N15:predict' ? L().topUnderAll(f.m, f.k, f.n) : L().divedResult(f.k));
   },
 };
 
-// From five: ducks land or fly away. How many are there now?
+// The divers come back up one by one. wait: how many we wait for. Too few: the guest says they are all back,
+// and then another one comes up. Too many: the guest still waits. Returns whether it fit.
+async function surface(ctx, wait = null) {
+  const f = ctx.facts;
+  for (const [i, id] of f.ids.entries()) {
+    if (wait !== null && i === wait && i > 0) await guestSays(ctx, L().allBack);
+    await ctx.stage.wait(700);
+    ctx.stage.change(id, PICTURES.duck());
+    ctx.stage.point?.(id);
+    if (wait !== null && i === wait && i > 0) await guestSays(ctx, L().anotherOne);
+  }
+  if (wait === null) return false;
+  if (wait > f.k) { await ctx.stage.wait(900); await guestSays(ctx, L().stillOne); return false; }
+  if (wait < f.k) return false;
+  await guestSays(ctx, L().allBack);
+  return true;
+}
+
+// From five: ducks land or fly away. Every duck gets bread: before the feeding the newcomers need pieces too,
+// after it each one gets a crumb (or a goodbye crumb). The child's number is the bread or the crumbs.
 events['feed-ducks.land'] = {
   async show(ctx) {
-    const n = ctx.world.ducks, delta = ctx.next.ducks - n, k = Math.abs(delta);
+    const n = ctx.world.ducks, delta = ctx.next.ducks - n, k = Math.abs(delta), total = ctx.next.ducks;
     // What is about to happen, so the question has a reason (docs/concept.md, "The story comes first").
     // Ducks only fly away once they are fed (the state model); newcomers come before or after the feeding.
     await tell(ctx, `${delta < 0 ? 'leaving' : ctx.world.fed ? 'landingFed' : 'landing'}${k === 1 ? 'One' : ''}`);
-    const off = [0, 1, -1][Math.floor(ctx.random() * 3)];
     // The ducks land or fly away first, so every question and every claim is about what everybody just saw.
-    ctx.facts = { k, up: delta > 0, total: ctx.next.ducks };
+    ctx.facts = { k, up: delta > 0, total };
     await change(ctx);
-    // At least two ducks stay, so nobody claims that one is left.
-    return { n, k, up: delta > 0, total: ctx.next.ducks, claim: Math.max(2, ctx.next.ducks + off) };
+    // The guest's claim, right about half the time; wrong, one off (never fewer than one).
+    const off = total <= 1 ? 1 : ctx.pick([-1, 1]);
+    const food = ctx.world.fed ? 'crumbs' : 'pieces';
+    // The practical problem: every duck gets bread (before the feeding) or a crumb (after it, a goodbye crumb
+    // when some flew away).
+    await pikoSays(ctx, L().eachGets[delta < 0 ? 'goodbye' : food]);
+    return { n, k, up: delta > 0, total, food, claim: ctx.guestRight() ? total : total + off };
   },
   questions: {
     // One lands or flies away: one more, one fewer. Two or more: adding and taking away (decided 9 December 2026).
     'N9-more:recognize': (ctx) => (ctx.facts.up && ctx.facts.k === 1 ? { vars: { n: ctx.facts.n }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
-    // One more duck before the feeding: one more piece of bread is needed (decided 9 December 2026). The number the
-    // child says is the number of pieces put out in the bread scene, and the feeding shows how it fits.
+    // One more duck before the feeding: one more piece of bread is needed (decided 9 December 2026).
     'N9-more:apply': (ctx) => (ctx.facts.up && ctx.facts.k === 1 && !ctx.world.fed ? { vars: { n: ctx.facts.total }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: (v) => L().pieces(v) } : null),
     'N9-fewer:recognize': (ctx) => (!ctx.facts.up && ctx.facts.k === 1 ? { vars: { n: ctx.facts.n }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
     'N16:apply': (ctx) => (ctx.facts.up && ctx.facts.k >= 2 ? { vars: { m: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, ctx.facts.k % 3, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
-    'N16:check': (ctx) => (ctx.facts.up && ctx.facts.k >= 2 ? { claim: L().claimNow(ctx.facts.claim), vars: { m: ctx.facts.n, k: ctx.facts.k, n: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
+    'N16:check': (ctx) => (ctx.facts.up && ctx.facts.k >= 2 ? { claim: L().claimNowCrumbs(ctx.facts.claim, ctx.facts.food), vars: { m: ctx.facts.n, k: ctx.facts.k, n: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
     'N17:apply': (ctx) => (!ctx.facts.up && ctx.facts.k >= 2 ? { vars: { n: ctx.facts.n, k: ctx.facts.k }, answer: { kind: 'number', options: numberCards(ctx.facts.total, 1, { min: 1 }) }, correct: ctx.facts.total, say: pluralDucks } : null),
-    'N17:check': (ctx) => (!ctx.facts.up && ctx.facts.k >= 2 ? { claim: L().claimNow(ctx.facts.claim), vars: { n: ctx.facts.n, k: ctx.facts.k, m: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
+    'N17:check': (ctx) => (!ctx.facts.up && ctx.facts.k >= 2 ? { claim: L().claimNowCrumbs(ctx.facts.claim, ctx.facts.food), vars: { n: ctx.facts.n, k: ctx.facts.k, m: ctx.facts.claim }, answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.total, say: (v) => L().right(v) } : null),
   },
   async reveal(ctx, result) {
-    // How many pieces we need now: nobody counts or tells. The pieces are put out as the child said, and the
-    // feeding is the check.
-    if (result?.type === 'N9-more:apply') {
-      if (result.mine && typeof result.value === 'number') ctx.pond.need = result.value;
+    if (!result) return;
+    const p = ctx.pond, f = ctx.facts, v = said(result), check = result.type.endsWith(':check');
+    let k = check ? f.claim : v;
+    if (check && v === false) {
+      // A doubt: the ducks are counted together first.
+      await countTogether(ctx, p.ducks);
+      await pikoSays(ctx, L().ducks(f.total));
+      k = f.total;
+    } else if (check && v === true && f.claim !== f.total) p.mistake = 'miscounted';
+    if (typeof k !== 'number') return;
+    // Before the feeding: the child's number is the pieces we need, handed out in the bread scene. Among the
+    // friends it only says how many there are; the bread scene asks the child.
+    if (!ctx.world.fed) {
+      if (result.mine) p.need = k;
+      p.mistake = null;
       return;
     }
-    await confirmOrCount(ctx, result, ctx.pond.ducks, pluralDucks(ctx.facts.total));
+    await crumbs(ctx, k);
   },
 };
 
@@ -415,6 +574,9 @@ export default {
   leaveOut: (ctx, event) => event === 'feed-ducks.land' && young(ctx),
   // One duck lands or flies away for a child who practises one more or one fewer, two for adding and taking away.
   prefer: (ctx, options, world) => {
+    // The child's number of ducks is on the board: the feeding comes next, so that it shows how that number
+    // fits before more ducks land.
+    if (ctx.pond.given && !world.fed && options.some((o) => o.event !== 'feed-ducks.land')) options = options.filter((o) => o.event !== 'feed-ducks.land');
     const one = wantsOne(ctx, 'feed-ducks.land', ['N9-more', 'N9-fewer'], ['N16', 'N17']);
     if (one === null) return options;
     return options.filter((o) => o.event !== 'feed-ducks.land' || (Math.abs(o.state.world.ducks - world.ducks) === 1) === one);
@@ -428,7 +590,9 @@ export default {
   unstaged: {},
   async begin(ctx) {
     const { stage } = ctx;
-    ctx.pond = { ducks: [], board: [], fed: new Set(), away: new Map(), swimming: [], next: 0 };
+    // shape: the shape of the next piece of bread; food: pieces or crumbs; given: the child's number is on the
+    // board; need: the pieces we need after a duck landed; mistake: the guest's claim was wrong and went through.
+    ctx.pond = { ducks: [], board: [], fed: new Set(), away: new Map(), swimming: [], next: 0, shape: Math.floor(ctx.random() * 6), food: 'pieces', given: false, need: null, mistake: null };
     stage.backdrop();
     const where = { player: STAND[0], piko: STAND[1], guest: STAND[2] };
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFFSTAGE, r);

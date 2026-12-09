@@ -7,11 +7,19 @@ export default {
     big: ["Count the ducks, each one just once. I'll count with you.", "You count the ducks, each one only once. I'll count along with you."],
     school: ["Count each of the ducks exactly once, none twice. I'll count with you.", "Count the ducks one after another, each exactly once. I'll count along with you."],
   },
+  // Which of Piko's three little bags of bread fits the ducks (one piece for each, said in the lead-in)?
   'N6:apply': {
-    little: ['Which card fits the ducks?', 'Look at the ducks. Which card fits?'],
-    middle: ['Here are the ducks. Which card fits them?', 'Which card fits these ducks?'],
-    big: ['Look at the ducks. Which card goes with them?', 'Here are some ducks. Which of the cards fits them?'],
-    school: ['Which card fits these ducks exactly?', 'Here are some ducks. Which card matches them exactly?'],
+    little: ['Which bag fits the ducks?', 'Look at the ducks. Which bag fits?'],
+    middle: ['Which bag of bread fits the ducks?', 'Look at the ducks. Which bag is just right?'],
+    big: ['Look at the ducks and the bags. Which bag fits them?', 'Which bag has just enough bread for the ducks?'],
+    school: ['Which bag holds just the right amount for these ducks?', 'Look at the ducks. Which bag of bread matches them exactly?'],
+  },
+  // How many ducks: the guest is about to fetch the bread, one piece for each duck (said in the lead-in).
+  'N6:recognize': {
+    little: ['How many ducks are on the pond?', 'How many ducks want bread?'],
+    middle: ['How many ducks are on the pond?', 'How many ducks are waiting for bread?'],
+    big: ['How many ducks are waiting for bread?', 'How many ducks are there on the pond?'],
+    school: ['How many ducks are waiting for bread on the pond?', 'How many ducks are there? Then we know how much bread to get.'],
   },
   // Bread for the ducks on the water (not friends who are coming).
   'N5:apply': {
@@ -50,10 +58,10 @@ export default {
   },
   // Some ducks just dived (one or two for the youngest): how many dived? Asked straight out, with dot cards.
   'N2:recognize': {
-    little: ['Splash! How many ducks dived?', 'Some ducks are under the water. How many are there?', 'Look, they dived! How many ducks went down?'],
-    middle: ['Some ducks dived. How many?', 'Splash! How many ducks are under the water?', 'How many ducks dived just now?'],
-    big: ['Some ducks dived for crumbs. How many dived?', 'Splash, down they go! How many ducks are under the water?', 'Did you see them dive? How many were there?'],
-    school: ['Some ducks are under the water now. How many dived?', 'Splash, a few ducks went down for crumbs. How many?', 'You saw them dive just now. How many ducks was that?'],
+    little: ['Splash! How many ducks dived? We wait for them.', 'Some ducks are under the water. How many are there?', 'Look, they dived! How many ducks went down?'],
+    middle: ['Some ducks dived. How many do we wait for?', 'Splash! How many ducks are under the water?', 'How many ducks dived just now? We wait until they are back.'],
+    big: ['Some ducks dived for crumbs. How many dived?', 'Splash, down they go! How many ducks are under the water?', 'We wait until they are all back up. How many dived?'],
+    school: ['Some ducks are under the water now. How many dived?', 'Splash, a few ducks went down for crumbs. How many do we wait for?', 'You saw them dive just now. How many ducks was that?'],
   },
   // Somebody says how many dived.
   'N2:check': {
@@ -64,17 +72,17 @@ export default {
   },
   // The ones on top are visible; how many are under the water?
   'N15:predict': {
-    little: ['There are {n} ducks. {m} are on top. How many are under the water?', 'There were {n} ducks. {m} are still here. How many dived?'],
-    middle: ['There are {n} ducks, and {m} are swimming on top. How many are under the water?', '{n} ducks in all, {m} on top. How many dived?'],
-    big: ['There were {n} ducks, and {m} are still on top. How many are under the water?', '{n} ducks in all, but only {m} swim on top. How many dived?'],
-    school: ['{n} ducks were there, and {m} stayed on top. How many are under the water now?', 'Of {n} ducks, {m} are still swimming on top. How many dived for crumbs?'],
+    little: ['There are {n} ducks. {m} are on top. How many are we waiting for?', 'There were {n} ducks. {m} are still here. How many dived?'],
+    middle: ['There are {n} ducks, and {m} are swimming on top. How many are we still waiting for?', '{n} ducks in all, {m} on top. How many are under the water?'],
+    big: ['There were {n} ducks, and {m} are still on top. How many are we still waiting for?', '{n} ducks in all, but only {m} swim on top. How many dived?'],
+    school: ['{n} ducks were there, and {m} stayed on top. How many are we still waiting for?', 'Of {n} ducks, {m} are still swimming on top. How many are under the water?'],
   },
   // The ones under the water still count: how many are there in all?
   'N7:predict': {
-    little: ['Soon they all come back up. How many ducks will there be?', 'Soon all the ducks are back on top. How many will there be then?'],
-    middle: ['When they all come back up, how many ducks will there be?', 'Soon the ducks come up. How many will there be in all?'],
-    big: ['In a moment they come up again. How many ducks will there be?', 'Think of the ones under the water too. How many ducks are there in all?'],
-    school: ['Some are under the water. When all are back up, how many ducks will there be?', 'Count the ones under the water too. How many ducks are there in all?'],
+    little: ['Soon they all come back up and get crumbs. How many ducks will there be?', 'Soon all the ducks are back on top. How many will there be then?'],
+    middle: ['When they all come back up, they get crumbs. How many ducks will there be?', 'Soon the ducks come up for crumbs. How many will there be in all?'],
+    big: ['In a moment they come up again, and then they get crumbs. How many ducks will there be?', 'Think of the ones under the water too. How many ducks want crumbs in all?'],
+    school: ['Some are under the water. When all are back up, they get crumbs. How many ducks will there be?', 'Count the ones under the water too. How many ducks want crumbs in all?'],
   },
   // A claim about all the ducks while some are under the water.
   'N7:check': {
@@ -82,13 +90,6 @@ export default {
     middle: ['{who} says: now there are only {n} ducks. Is that right?', '{who} thinks there are {n} ducks in all now. Is that right?'],
     big: ['{who} looks at the water and says: now there are {n} ducks. Is that right?', '{who} is sure there are {n} ducks in all now. Is that right?'],
     school: ['{who} claims the pond has {n} ducks now. Is that right?', '{who} says there are {n} ducks in all, with the ones under the water. Is that right?'],
-  },
-  // More on top, or more under the water?
-  'N8-more:recognize': {
-    little: ['Are there more ducks on top or under the water?', 'Some ducks dived. Are more up on top or down below?'],
-    middle: ['Are more ducks on top or under the water?', 'Where are more ducks, on top or under the water?'],
-    big: ['Some are on top, some under the water. Where are more ducks?', 'Think of the ones that dived. Are more on top or under the water?'],
-    school: ['Compare the ducks on top with those under the water. Where are more?', 'Some stayed on top and some dived. Which group has more ducks?'],
   },
   // Ducks land or fly away (from five), told as it happens at the pond, not as a sum.
   'N16:apply': {

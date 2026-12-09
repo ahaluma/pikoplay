@@ -67,3 +67,19 @@ export function whoBrings(present, item, brought = [], { keep = 6, random = Math
   const who = pickSpeaker(candidates, count, random);
   return { who, brought: [...brought, { who, item }].slice(-keep) };
 }
+
+// Whether the guest's next claim is right (decided 9 December 2026: about half and half, so that the child has to
+// think before answering yes or no; otherwise the yes/no questions are biased). claims: whether the latest claims
+// the child heard were right, newest last (memory entry "claims"). Never three alike in a row, and leaning
+// towards whatever was rarer lately, so that over the days it comes out even.
+export function claimFits(claims = [], random = Math.random) {
+  const [a, b] = claims.slice(-2);
+  if (claims.length >= 2 && a === b) return !a;
+  const recent = claims.slice(-10);
+  const right = recent.filter(Boolean).length, wrong = recent.length - right;
+  const p = Math.min(0.8, Math.max(0.2, 0.5 + (wrong - right) * 0.1));
+  return random() < p;
+}
+
+// The claims the child heard, kept for claimFits: the last `keep`.
+export const heardClaim = (claims = [], right, keep = 10) => [...claims, Boolean(right)].slice(-keep);

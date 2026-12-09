@@ -143,7 +143,7 @@ async function visit(id, stations = null, { secret = false } = {}) {
   const station = p && (await loadStation(p.station));
   if (!station) return notReady(child);
   running = { id, started: Date.now() };
-  let state = child.state, brought = memory.brought, stay = false, treehouse = false, kept = null;
+  let state = child.state, brought = memory.brought, claims = memory.claims, stay = false, treehouse = false, kept = null;
   // Whoever greets in this visit counts on in their own pattern (src/core/greeting-pattern.js).
   useGreetings(memory.greetings, child.state?.profile?.age);
   const left = () => timeLeft(child) - (Date.now() - (running?.started ?? Date.now()));
@@ -157,6 +157,7 @@ async function visit(id, stations = null, { secret = false } = {}) {
     });
     state = result?.state ?? state;
     brought = result?.brought ?? brought;
+    claims = result?.claims ?? claims;
     stay = Boolean(result?.stay);
     treehouse = stay && Boolean(result?.toTreehouse);
     // What the treehouse remembers over the days: the stars on its chalkboards; and the baby frog's names.
@@ -172,7 +173,7 @@ async function visit(id, stations = null, { secret = false } = {}) {
   const outing = stay ? { ...memory.outing, ended: true, endings: (memory.outing.endings ?? 0) + 1 } : memory.outing;
   const saved = update((d) => {
     const next = addPlayTime(d, id, played);
-    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}), ...(kept ?? {}) }, p, Date.now()) } : c)) };
+    return { ...next, children: next.children.map((c) => (c.id === id ? { ...c, state, memory: rememberVisit(model, { ...memory, outing, ...(brought ? { brought } : {}), ...(claims ? { claims } : {}), ...(kept ?? {}) }, p, Date.now()) } : c)) };
   });
   const after = childById(saved, id);
   if (!after) return home();
@@ -336,7 +337,7 @@ async function runVisit(id) {
   const memory = run.memory ?? {};
   running = null; // no play time: going home simply leaves the visit
   clearGreetings(); // everybody greets with their own words: the run keeps nothing
-  let visit = { answers: [], events: [] }, brought = memory.brought;
+  let visit = { answers: [], events: [] }, brought = memory.brought, claims = memory.claims;
   try {
     const result = await station.play({
       root, child: { id: run.id, name: '', state: { profile, knowledge: {}, anchors: {} }, memory }, model, plan: p, speed, mute,
@@ -344,6 +345,7 @@ async function runVisit(id) {
     });
     visit = { answers: result?.state?.answers ?? [], events: result?.state?.events ?? [] };
     brought = result?.brought ?? brought;
+    claims = result?.claims ?? claims;
   } catch (e) {
     console.error(e);
   }
@@ -351,7 +353,7 @@ async function runVisit(id) {
     const now = runById(d, id);
     if (!now) return d;
     const next = afterVisit(model, now, p, visit, Date.now());
-    return keepRun(d, { ...next, memory: { ...memory, ...(brought ? { brought } : {}) } });
+    return keepRun(d, { ...next, memory: { ...memory, ...(brought ? { brought } : {}), ...(claims ? { claims } : {}) } });
   });
   runScreen(id);
 }

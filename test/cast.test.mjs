@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { groupQuestion, whoBrings, whoAsks, whoClaims } from '../src/core/cast.js';
+import { groupQuestion, whoBrings, whoAsks, whoClaims, claimFits, heardClaim } from '../src/core/cast.js';
 import { seeded } from '../tools/simulate.mjs';
 
 test('who speaks follows from the role: Piko asks the child, only the guest claims', () => {
@@ -35,4 +35,24 @@ test('bringing things rotates and never repeats right away', () => {
   }
   for (let i = 1; i < who.length; i++) assert.notEqual(who[i], who[i - 1]);
   for (const c of present) assert.equal(who.filter((x) => x === c).length, 2);
+});
+
+test('the guest is right about half the time, never three times alike in a row (decided 9 December 2026)', () => {
+  for (let seed = 1; seed <= 20; seed++) {
+    const random = seeded(seed);
+    let claims = [];
+    const all = [];
+    for (let i = 0; i < 200; i++) {
+      const right = claimFits(claims, random);
+      all.push(right);
+      claims = heardClaim(claims, right);
+    }
+    assert.ok(claims.length <= 10, 'only the last ten are kept');
+    for (let i = 2; i < all.length; i++) assert.ok(!(all[i] === all[i - 1] && all[i] === all[i - 2]), `seed ${seed}: three alike at ${i}`);
+    const share = all.filter(Boolean).length / all.length;
+    assert.ok(share > 0.4 && share < 0.6, `seed ${seed}: right ${share}`);
+  }
+  // After two wrong claims the next is right, and the other way round.
+  assert.equal(claimFits([false, false], () => 0.99), true);
+  assert.equal(claimFits([true, true], () => 0), false);
 });

@@ -15,6 +15,7 @@ export default {
     figure: { nom: 'die Enten', acc: 'die Enten', dat: 'den Enten' },
     place: 'auf dem Teich',
     bread: (n) => (n === 1 ? 'Brotstück' : 'Brotstücke'),
+    food: { pieces: 'Brotstücke', crumbs: 'Krümel' },
   },
   // ---------- Die Geschichte um die Mathe (docs/concept.md). Eulentour: ankommen.*, erste.C1, brot.jede,
   // schauen.*, tauchen.kruemel, landen.*, weg.*, weiter.*, mit KLEIN, GROSS, SCHULE aus saetze-alter.js.
@@ -82,33 +83,56 @@ export default {
   ],
   moveOn: [[['a', 'Das war schön.'], ['p', 'Wohin gehen wir jetzt?']], [['a', '{Komm|Kommt}, wir gehen weiter.']], [['a', 'Ich komme bald wieder her.'], ['b?', 'Ich auch. {Komm|Kommt}.']]],
   ducks: (n) => `${De(n, 'eine Ente', 'Enten')}.`,
-  letUsCount: 'Wir zählen nach.',
-  eachTappedOnce: (n) => `${De(n, 'eine Ente', 'Enten')}. Wir haben jede einmal gezählt.`,
+  // ---------- Piko als Lehrerin (entschieden am 9. Dezember 2026): Der Gast holt, legt hin und behauptet; er
+  // bemerkt, was nicht passt, und benennt seinen Irrtum erst danach; Piko spricht nach jeder Antwort das
+  // Ergebnis aus. Neu auf Deutsch geschrieben, wo Eulentour keinen Satz hat.
+  getBreadEach: ['Ich hole das Brot raus, für jede Ente ein Stück.', 'Ich hole das Brot. Jede Ente kriegt ein Stück.'],
+  bagsBrought: ['Ich habe drei kleine Tüten Brot dabei.', '{Schau|Schaut} mal, drei kleine Tüten mit Brot.'],
+  thisBag: 'Diese Tüte.',
+  emptyBag: ['Ich schütte sie aufs Brett.', 'Ich kippe sie aufs Brett.'],
+  putOutThen: (n) => (n === 1 ? 'Dann lege ich ein Stück hin.' : `Dann lege ich ${word(n, 'de')} Stücke hin.`),
+  tryFirst: ['Ich lege schon mal Brot hin.', 'Ich lege mal ein bisschen Brot hin.'],
+  // Eulentour fuettern.*: „Die Ente hier hat noch nichts.“, „Ein Brotstück ist noch da.“
+  noticeWaiting: (k) => (k === 1 ? ['Die Ente hier hat noch nichts.', 'Oh, die da geht leer aus!'] : ['Die Enten hier haben noch nichts.', 'Oh, die da gehen leer aus!']),
+  noticeLeft: (k) => (k === 1 ? ['Ein Brotstück ist noch da.', 'Da liegt ja noch eins.'] : [`${W(k)} Stücke sind noch da.`, `Da liegen ja noch ${word(k, 'de')}.`]),
+  mistake: {
+    miscounted: ['Ach, da habe ich mich verzählt.', 'Hoppla, verzählt.'],
+    guessed: ['Ach, das hat doch nicht gereicht.', 'Hoppla, da habe ich nur geraten.'],
+    forgot: ['Ach, die unter Wasser habe ich vergessen.', 'Hoppla, die Taucher habe ich vergessen.'],
+  },
+  putBack: (k) => (k === 1 ? 'Ich lege eins zurück.' : `Ich lege ${word(k, 'de')} zurück.`),
+  result: (n, food) => `${De(n, 'eine Ente', 'Enten')}, ${food === 'crumbs' ? de(n, 'ein Krümel', 'Krümel') : de(n, 'ein Stück', 'Stücke')}. Für jede eins.`,
+  resultLeft: (n, food, k) => `${De(n, 'eine Ente', 'Enten')}, ${food === 'crumbs' ? de(n, 'ein Krümel', 'Krümel') : de(n, 'ein Stück', 'Stücke')}. ${k === 1 ? 'Eins ist' : `${W(k)} sind`} übrig.`,
+  eachGets: {
+    pieces: ['Die Neuen wollen auch Brot. Jede Ente kriegt ein Stück.', 'Jede Ente soll ein Brotstück bekommen, die Neuen auch.'],
+    crumbs: ['Die Neuen wollen auch etwas. Jede Ente kriegt einen Krümel.', 'Jede Ente kriegt noch einen Krümel, die Neuen auch.'],
+    goodbye: ['Wer bleibt, kriegt noch einen Abschiedskrümel.', 'Jede Ente, die bleibt, kriegt noch einen letzten Krümel.'],
+  },
+  putOutCrumbs: (n) => (n === 1 ? 'Ich lege einen Krümel hin.' : `Ich lege ${word(n, 'de')} Krümel hin.`),
+  // Eulentour tauchen.sind: „Jetzt sind es nur noch drei Enten.“
+  claimCrumbs: (n, all) => (all ? `Ich hole die Krümel. Es sind immer noch ${de(n, 'eine Ente', 'Enten')}.` : `Ich hole die Krümel. Jetzt sind es nur noch ${de(n, 'eine Ente', 'Enten')}.`),
+  claimNowCrumbs: (n, food) => `Jetzt sind es ${de(n, 'eine Ente', 'Enten')}. Ich hole ${food === 'crumbs' ? de(n, 'einen Krümel', 'Krümel') : de(n, 'ein Stück', 'Stücke')}.`,
+  waitFor: (n) => (n === 1 ? 'Dann warten wir auf eine.' : `Dann warten wir auf ${word(n, 'de')}.`),
+  allBack: ['Alle wieder da!', 'Alle sind wieder oben!'],
+  anotherOne: ['Oh, da kommt noch eine!', '{Schau|Schaut}, noch eine taucht auf!'],
+  stillOne: ['Ist da unten noch eine?', 'Ich warte noch auf eine.'],
+  divedResult: (k) => (k === 1 ? 'Eine ist getaucht. Jetzt ist sie wieder oben.' : `${W(k)} sind getaucht. Jetzt sind alle wieder oben.`),
+  topUnderAll: (m, k, n) => `${m === 1 ? 'Eine' : W(m)} oben, ${k === 1 ? 'eine' : word(k, 'de')} unter Wasser. ${De(n, 'eine Ente', 'Enten')}.`,
   // Eulentour brot.sind, brot.lege, fuettern.*
   pieces: (n) => (n === 1 ? 'Ein Brotstück.' : `${W(n)} Brotstücke.`),
   putOutN: (n) => (n === 1 ? 'Ich lege ein Brotstück hin.' : `Ich lege ${word(n, 'de')} Brotstücke hin.`),
-  // Was jemand behauptet, mit eigenen Worten gesagt, bevor jemand fragt, ob es stimmt. Eulentour: brot.glaube
-  // (mit KLEIN, GROSS und SCHULE), landen.jetzt, tauchen.sind.
+  // Was der Gast behauptet, mit eigenen Worten gesagt, bevor er das Kind um Hilfe fragt. Eulentour: brot.glaube
+  // (mit KLEIN, GROSS und SCHULE), tauchen.sind.
   claimPieces: (n) => (n === 1 ? 'Das ist ein Brotstück, für jede Ente eins.' : `Das sind ${word(n, 'de')} Brotstücke, für jede Ente eins.`),
   claimEnough: { little: ['Das reicht, glaube ich.', 'Das reicht.'], middle: ['Ich glaube, das reicht.', 'Das reicht bestimmt für alle.'], big: ['Ich glaube, das reicht. Ganz sicher bin ich mir aber nicht.', 'Das reicht bestimmt für alle.'], school: ['Ich glaube, das reicht. Geschätzt ist aber nicht gezählt.', 'Das reicht bestimmt für alle.'] },
   claimDived: (n) => (n === 1 ? 'Ich glaube, eine ist getaucht.' : `Ich glaube, ${word(n, 'de')} sind getaucht.`),
-  claimAll: (n, all) => (all ? `Es sind immer noch ${de(n, 'eine Ente', 'Enten')}.` : `Jetzt sind es nur noch ${de(n, 'eine Ente', 'Enten')}.`),
-  claimNow: (n) => (n === 1 ? 'Jetzt ist es eine Ente.' : `Jetzt sind es ${word(n, 'de')} Enten.`),
-  putOutSome: 'Ich lege Brot hin.',
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
-  countBread: 'Ich zähle das Brot.',
   breadAndDucks: (b, n) => `${De(b, 'ein Brotstück', 'Brotstücke')} und ${de(n, 'eine Ente', 'Enten')}.`,
   feedNow: '{Schau|Schaut}, sie kommen ans Ufer. Jetzt füttern wir sie.',
-  leftOver: (k) => (k === 1 ? 'Ein Brotstück ist noch da.' : `${W(k)} Brotstücke sind noch da.`),
   keepIt: 'Das heben wir für später auf.',
-  justEnough: 'Jede Ente hat ein Brotstück bekommen.',
-  gotNothing: (k) => (k === 1 ? 'Die Ente hier hat noch nichts.' : 'Die Enten hier haben noch nichts.'),
   fetchMore: 'Holst du noch Brot aus der Tüte?',
   getMore: () => 'Ich hole noch Brot aus der Tüte.',
   // Eulentour tauchen.kruemel, tauchen.sind, tauchen.ich1, tauchen.wieder
   underWater: (n) => (n === 1 ? 'Eine ist unter Wasser.' : `${W(n)} sind unter Wasser.`),
-  moreOnTop: 'Oben sind mehr.',
-  moreUnder: 'Unter Wasser sind mehr.',
-  onTopAndUnder: (m, k) => `${m === 1 ? 'Eine ist' : `${W(m)} sind`} oben geblieben, ${k === 1 ? 'eine war' : `${word(k, 'de')} waren`} unter Wasser.`,
   dived: (k) => (k === 1 ? 'Eine ist getaucht.' : `${W(k)} sind getaucht.`),
 };
