@@ -287,7 +287,9 @@ events['seesaw-sandpit.measure'] = {
       ctx.stage.point?.('stick-line');
       await ctx.say(ctx.shower(partner(ctx).role), reaches ? L().reaches : L().notQuite);
     }
-    await partnerSay(ctx, ctx.pick(reaches ? L().hooray : L().nextYear));
+    // Everybody may slide: whoever does not reach the line yet slides together with Piko.
+    await partnerSay(ctx, ctx.pick(reaches ? L().hooray : L().together));
+    if (!reaches) await ctx.say('piko', ctx.pick(L().comeTogether));
     await ctx.stage.walk(partner(ctx).c, BY[0], 1000);
   },
 };
@@ -439,9 +441,10 @@ export default {
     }
     // Heavier is whoever stands taller (content/characters.js, height); never the same.
     const heavy = heightOf(p.c) > heightOf(player) || (heightOf(p.c) === heightOf(player) && p.c < player) ? 0 : 1;
-    // The line on the measuring stick: clearly above or below the partner's head for the youngest, nearly later.
-    const near = ['big', 'school'].includes(ctx.plan.group), reaches = ctx.random() < 0.5;
-    const line = heightOf(p.c) + (reaches ? -1 : 1) * (near ? 12 : 35);
+    // The line on the measuring stick sits low, so that most heads reach it: clearly below or above the partner's
+    // head for the youngest, nearly later. Whoever does not reach it slides together with Piko.
+    const near = ['big', 'school'].includes(ctx.plan.group), reaches = ctx.random() < 0.7;
+    const line = heightOf(p.c) + (reaches ? -(near ? 18 : 45) : (near ? 12 : 30));
     ctx.v = { partner: p, heavy, reaches, line, down: null, riders: [], seated: false, rode: false, inSand: false, sand: null, cakes: null, loose: [], pile: {} };
     stage.backdrop();
     await stage.add('seesaw', P.seesaw(null), SEESAW_AT, { size: SIZE.seesaw, layer: 'front' });
