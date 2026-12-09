@@ -21,7 +21,8 @@ const sm = stateModels.find((s) => s.activity === 'who-comes-along');
 const activity = model.activity['who-comes-along'];
 const only = { ...model, activities: model.activities.filter((a) => a.id === 'who-comes-along') };
 
-async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, lang = 'en' } = {}) {
+// A guest is always there at the crossroads (guests(1, 1)); it claims, so the visits play with one.
+async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : 'bear', answer, lang = 'en' } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);

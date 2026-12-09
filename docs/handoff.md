@@ -26,6 +26,9 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   longer board tried first, the guest's row and board claims tried out, and the guest stepping in the footprints
   with the child's number of steps; the footprints counted together when it does not fit ("Four footprints, four
   steps.").
+- **Who comes along? with Piko as teacher** (step 5, first part): pretzels for the way, sun stickers from the guest
+  and the bench wet with dew, one for each of us, so every number the child says is handed out or wiped dry and
+  the result is said after every answer; the one passing by walks the way the child showed and has no maths lines.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
@@ -36,7 +39,7 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 ## Next
 
 1. **Piko as teacher** ([concept](concept.md#who-says-what-piko-the-guest-and-the-player)), in small PRs:
-   the list of every question and the shared reaction logic are done; the pond (feeding the ducks, over the ditch) is done; next station by station,
+   the list of every question and the shared reaction logic are done; the pond (feeding the ducks, over the ditch) and Who comes along? are done; next the meadow, then station by station,
    each with a report first (crossroads with meadow, picnic, brook, playground, home): every question as a practical
    problem with a visible ending, the guest noticing and naming its mistake, Piko's remaining claims moved to the
    guest, and the scripts' `ctx.agreed` checks removed; then the treehouse with the guest; then docs, tests and
