@@ -12,6 +12,11 @@ const EINS = { sheep: 'eins', cows: 'eine', blackbirds: 'eine' };
 const Eins = (kind) => (EINS[kind] === 'eins' ? 'Eins' : 'Eine');
 const MANY = { sheep: 'Schafe', cows: 'Kühe', blackbirds: 'Amseln' };
 const PLACE = { sheep: 'hinter dem Stall', cows: 'hinter dem Stall', blackbirds: 'im Baum' };
+// Wo das Futter liegt: auf dem Zaun, oder am Stall und unter dem Baum für die, die sich versteckt hatten.
+const LYING = { fence: 'auf dem Zaun', shed: 'am Stall', tree: 'unter dem Baum' };
+// Eins hier, eine hier: die Zahl allein, passend zum Tier.
+const Alone = (n, kind) => (n === 1 ? Eins(kind) : W(n));
+const alone = (n, kind) => (n === 1 ? EINS[kind] : w(n));
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 // One piece of the apple, or one berry on a blackbird day.
@@ -152,11 +157,28 @@ export default {
   noticeWaiting: (k, kind) => (k === 1
     ? { sheep: 'Das Schaf da hat noch nichts!', cows: 'Die Kuh da hat noch nichts!', blackbirds: 'Die Amsel da hat noch keine Beere!' }[kind]
     : `${W(k)} ${MANY[kind]} haben noch ${kind === 'blackbirds' ? 'keine Beere' : 'nichts'}!`),
-  noticeLeft: (k, kind) => (k === 1 ? `Da liegt ja noch ${food(1, kind)} auf dem Zaun.` : `Da liegen ja noch ${food(k, kind)} auf dem Zaun.`),
+  noticeLeft: (k, kind, at = 'fence') => (k === 1 ? `Da liegt ja noch ${food(1, kind)} ${LYING[at]}.` : `Da liegen ja noch ${food(k, kind)} ${LYING[at]}.`),
   keepIt: (k) => (k === 1 ? 'Das hebe ich für später auf.' : 'Die hebe ich für später auf.'),
   more: (k, kind) => `Ich lege noch ${food(k, kind)} hin.`,
   mistake: { miscounted: ['Ach, da habe ich mich verzählt.', 'Oh, falsch gezählt.'], skipped: ['Ach, da habe ich eins ausgelassen.', 'Oh, eins habe ich übersprungen.'], twice: ['Ach, eins habe ich doppelt gezählt.', 'Oh, eins habe ich zweimal gezählt.'] },
   result: (n, kind) => (n === 1
     ? { sheep: 'Ein Schaf, ein Stück.', cows: 'Eine Kuh, ein Stück.', blackbirds: 'Eine Amsel, eine Beere.' }[kind]
     : `${W(n)} ${MANY[kind]}, ${food(n, kind)}. Für ${kind === 'sheep' ? 'jedes' : 'jede'} ${kind === 'blackbirds' ? 'eine' : 'eins'}.`),
+  // Tiere rausholen (B3): Der Gast hat zu viel hingelegt.
+  tooMuchFood: (k, m, kind) => `Huch, ich habe ${food(k, kind)} hingelegt. Aber es ${m === 1 ? `ist nur ${ONE[kind]}` : `sind nur ${w(m)} ${MANY[kind]}`}.`,
+  // Die Versteckten bekommen ihres am Stall oder unter dem Baum (B5).
+  hiddenGet: {
+    sheep: ['Die hinter dem Stall bekommen auch ein Stück.', 'Die hinter dem Stall sollen nicht leer ausgehen.'],
+    cows: ['Die hinter dem Stall bekommen auch ein Stück.', 'Die hinter dem Stall sollen nicht leer ausgehen.'],
+    blackbirds: ['Die im Baum bekommen auch eine Beere.', 'Die im Baum sollen nicht leer ausgehen.'],
+  },
+  putThere: (n, kind) => `Dann lege ich ${food(n, kind)} ${kind === 'blackbirds' ? 'unter den Baum' : 'an den Stall'}.`,
+  hideResult: (m, h, kind) => `${Alone(m, kind)} hier, ${alone(h, kind)} ${PLACE[kind]}. ${m + h === 1 ? cap(ONE[kind]) : `${W(m + h)} ${MANY[kind]}`}.`,
+  // Die, die gekommen sind, während wir weggeschaut haben (B6): Stroh auf dem Rücken, bei der Amsel ein Blatt.
+  newNeed: {
+    sheep: ['Die Neuen haben Stroh auf dem Rücken. Die haben noch kein Stück bekommen.', 'Die mit dem Stroh haben noch keinen Apfel gehabt.'],
+    cows: ['Die Neuen haben Stroh auf dem Rücken. Die haben noch kein Stück bekommen.', 'Die mit dem Stroh haben noch keinen Apfel gehabt.'],
+    blackbirds: ['Die Neuen haben ein Blatt auf dem Rücken. Die haben noch keine Beere bekommen.', 'Die mit dem Blatt haben noch keine Beere gehabt.'],
+  },
+  changedResult: (m, k, kind) => `${Alone(m, kind)} und ${alone(k, kind)} dazu. ${W(m + k)} ${MANY[kind]}.`,
 };

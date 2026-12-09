@@ -1,6 +1,6 @@
 // The meadow as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/meadow.js).
-import { layout, place, SPOT_COUNT, BRANCH_COUNT } from '../../stage/backdrops/meadow.js';
+import { layout, place, SPOT_COUNT, BRANCH_COUNT, SHED, TREE } from '../../stage/backdrops/meadow.js';
 import { animalPicture, ANIMAL_SIZE } from '../../stage/animals.js';
 import { thingPicture, THING_SIZE } from '../../stage/things.js';
 
@@ -46,3 +46,11 @@ export const ON_RAIL = (kind, i) => ({ x: (FIRST + i * (GAP[kind] ?? 1.35)) * 60
 export const AT_FENCE = (kind, i) => ({ x: (FIRST + i * (GAP[kind] ?? 1.35)) * 60, y: RAIL_Y + (kind === 'blackbirds' ? 44 : 58) });
 export const FOOD = (kind) => thingPicture(kind === 'blackbirds' ? 'blueberry' : 'apple');
 export const FOOD_SIZE = [16, 16];
+
+// Where the ones that were hidden get their pieces (B5): on the grass in front of the shed's corner, or under the
+// tree for the blackbirds, side by side. The animal stands just behind its piece, its head over it.
+const HIDE_FIRST = { sheep: SHED.left + 0.6, cows: SHED.left + 0.8, blackbirds: TREE.x + 0.6 };
+const HIDE_STEP = (kind) => (kind === 'blackbirds' ? -(GAP.blackbirds) : (GAP[kind] ?? 1.35));
+export const HIDE_PLACES = 5;
+export const BY_HIDEOUT = (kind, i) => ({ x: (HIDE_FIRST[kind] + i * HIDE_STEP(kind)) * 60, y: (SHED.ground + 0.2) * 60 });
+export const AT_HIDEOUT = (kind, i) => { const p = BY_HIDEOUT(kind, i); return { x: p.x + (kind === 'blackbirds' ? 14 : 26), y: p.y - 6 }; };

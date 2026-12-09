@@ -9,15 +9,17 @@
 // the fence; the animals come up and eat, and one still waiting or a piece left over shows how it fits. The
 // guest notices, the child counts the animals with Piko, and Piko says the result after every answer ("Four
 // sheep, four pieces. One for each."). Only the guest claims, right about half the time (ctx.guestRight()), and
-// names its own mistake after the count. Newcomers want a piece too, the ones that stay get a piece, and the
-// blackbirds flying past get a berry each.
+// names its own mistake after the count. Newcomers want a piece too, the ones that stay get a piece, the
+// blackbirds flying past get a berry each, and the hidden ones get theirs by the shed (under the tree). When the
+// guest put out too many pieces, the child lets animals out until every piece has one; the ones that came while
+// we looked away have straw on their backs and still need a piece.
 import { table } from '../../../content/lang/index.js';
 import { Word } from '../../play/visit.js';
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { linesFor, fillLine, numberCards } from '../story.js';
 import { LINES } from './meadow-lines.js';
 import PHRASINGS from './meadow-phrasings.js';
-import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, ON_FENCE, BY_SIGNPOST, PICTURES as P, SIZE, FEED_PLACES, ON_RAIL, AT_FENCE, FOOD, FOOD_SIZE } from './meadow-scene.js';
+import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, ON_FENCE, BY_SIGNPOST, PICTURES as P, SIZE, FEED_PLACES, ON_RAIL, AT_FENCE, FOOD, FOOD_SIZE, HIDE_PLACES, BY_HIDEOUT, AT_HIDEOUT } from './meadow-scene.js';
 
 const L = () => linesFor(LINES);
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
@@ -69,7 +71,8 @@ const cards = (ctx, n, max = 10) => numberCards(n, ctx.facts.shift ?? 1, { min: 
 
 // Every animal has an id and a spot on the meadow. ctx.v.on: the ids on the meadow, in the order they came.
 const flies = (ctx) => ctx.v.kind === 'blackbirds';
-const picture = (ctx, opts) => P.animal(ctx.v.kind, opts);
+// An animal's picture; `id` keeps the straw on the back of one that just came (B6).
+const picture = (ctx, opts = {}, id = null) => P.animal(ctx.v.kind, { ...opts, straw: id != null && !!ctx.v.straw?.has(id) });
 const freeSpots = (ctx) => SPOTS.map((_, i) => i).filter((i) => !Object.values(ctx.v.spot).includes(i));
 // The animals on the meadow from left to right, as one counts them.
 const row = (ctx, ids = ctx.v.on) => [...ids].sort((a, b) => SPOTS[ctx.v.spot[a]].x - SPOTS[ctx.v.spot[b]].x);
@@ -100,7 +103,7 @@ async function comeIn(ctx, ids = ctx.v.coming, near = null) {
     const s = spotFor(ctx, near);
     ctx.v.spot[id] = s;
     await ctx.stage.move(id, SPOTS[s], flies(ctx) ? 700 : 900);
-    if (flies(ctx)) ctx.stage.change(id, picture(ctx));
+    if (flies(ctx)) ctx.stage.change(id, picture(ctx, {}, id));
     ctx.v.on.push(id);
   }
   ctx.v.coming = ctx.v.coming.filter((id) => !ids.includes(id));
@@ -109,10 +112,10 @@ async function comeIn(ctx, ids = ctx.v.coming, near = null) {
 async function goAway(ctx, ids) {
   for (const id of ids) {
     if (flies(ctx)) {
-      ctx.stage.change(id, picture(ctx, { flying: true, right: true }));
+      ctx.stage.change(id, picture(ctx, { flying: true, right: true }, id));
       await ctx.stage.move(id, SKY.right, 700);
     } else {
-      ctx.stage.change(id, picture(ctx, { right: true }));
+      ctx.stage.change(id, picture(ctx, { right: true }, id));
       await ctx.stage.move(id, WAITING(ctx.v.kind), 900);
     }
     ctx.stage.remove(id);
@@ -124,13 +127,11 @@ async function goAway(ctx, ids) {
 // Some animals get ready to go: they turn to the shed, or flap their wings.
 function readyToGo(ctx, k) {
   const ids = row(ctx).slice(-k);
-  for (const id of ids) ctx.stage.change(id, picture(ctx, { right: true, flying: flies(ctx) }));
+  for (const id of ids) ctx.stage.change(id, picture(ctx, { right: true, flying: flies(ctx) }, id));
   ctx.v.going = ids;
   return ids;
 }
 
-// Somebody counts the animals on the meadow aloud (by hand after the child's answer).
-const countThem = (ctx, who, ids = row(ctx), from = 1) => ctx.count(who, ids, { from });
 
 // ---------- Who does what (docs/concept.md, "Who says what")
 
@@ -166,11 +167,22 @@ async function countTogether(ctx, ids, from = 1) {
 
 // ---------- Feeding at the fence (plans/crossroads-teacher-report.md, B)
 
-async function foodOnRail(ctx, kind, slot) {
+// Where the food lies and where the animals eat: on the fence, or by the shed (under the tree) for the ones that
+// were hidden (B5).
+const FENCE_PLACES = { food: ON_RAIL, eat: AT_FENCE, places: FEED_PLACES, where: 'fence' };
+const HIDEOUT_PLACES = (kind) => ({ food: BY_HIDEOUT, eat: AT_HIDEOUT, places: () => HIDE_PLACES, where: kind === 'blackbirds' ? 'tree' : 'shed' });
+
+async function foodAt(ctx, kind, slot, at = FENCE_PLACES) {
   const id = `food-${ctx.v.made++}`;
   await ctx.stage.add(id, FOOD(kind), ctx.stage.where?.('gift') ?? ON_FENCE, { size: FOOD_SIZE, layer: 'front' });
-  await ctx.stage.move(id, ON_RAIL(kind, slot), 280);
+  await ctx.stage.move(id, at.food(kind, slot), 280);
   return id;
+}
+// The guest lays k pieces (berries) out, one beside the other.
+async function layOut(ctx, k, { kind = ctx.v.kind, at = FENCE_PLACES } = {}) {
+  const food = [];
+  for (let i = 0; i < Math.max(0, Math.min(k, at.places(kind))); i++) food.push(await foodAt(ctx, kind, i, at));
+  return food;
 }
 
 // The guest lays k pieces (berries) on the fence, the animals (eaters) come up to it, and each one in front of a
@@ -178,13 +190,26 @@ async function foodOnRail(ctx, kind, slot) {
 // guest notices, the child counts the animals with Piko (countOn: { m, ids }: Piko says how many were there
 // before and the child counts on over the newcomers), and the guest puts it right. mistake: the guest's own
 // claim did not fit, and the guest says so after the count. Then Piko says the result, and the animals go back.
-async function feed(ctx, k, { eaters = row(ctx), kind = ctx.v.kind, mistake = null, countOn = null, back = true } = {}) {
-  const n = eaters.length, places = FEED_PLACES(kind), slot = (j) => Math.min(j, places - 1);
-  k = Math.max(0, Math.min(k, places));
-  const food = [];
-  for (let i = 0; i < k; i++) food.push(await foodOnRail(ctx, kind, i));
+//   laid      pieces already lying there (B3, bring animals out); k is then how many
+//   fix       'food': more pieces, or the rest kept for later; 'animals': the extra ones go back in, or more come
+//   at        where: FENCE_PLACES or HIDEOUT_PLACES(kind)
+//   are       what Piko says after the count (default: "Five sheep."); result: the result line (default: "Five
+//             sheep, five pieces."); always: count together even when it fits
+async function feed(ctx, k, {
+  eaters = row(ctx), kind = ctx.v.kind, mistake = null, countOn = null, back = true,
+  laid = null, fix = 'food', at = FENCE_PLACES, are = null, result = null, always = false,
+} = {}) {
+  eaters = [...eaters];
+  const places = at.places(kind), slot = (j) => Math.min(j, places - 1);
+  const food = laid ?? await layOut(ctx, k, { kind, at });
+  k = food.length;
+  const n = eaters.length;
   await ctx.anyone(words(ctx, L().comeEat[kind]));
-  await Promise.all(eaters.map((id, j) => ctx.stage.move(id, AT_FENCE(kind, slot(j)), 800)));
+  await Promise.all(eaters.map((id, j) => {
+    ctx.stage.show(id, true);
+    return ctx.stage.move(id, at.eat(kind, slot(j)), 800);
+  }));
+  if (flies(ctx)) for (const id of eaters) ctx.stage.change(id, picture(ctx, {}, id));
   const fed = new Set();
   for (const [j, id] of eaters.entries()) {
     if (j >= k) continue;
@@ -201,7 +226,7 @@ async function feed(ctx, k, { eaters = row(ctx), kind = ctx.v.kind, mistake = nu
       await pikoSays(ctx, L().before(countOn.m, kind));
       await countTogether(ctx, countOn.ids, countOn.m + 1);
     } else await countTogether(ctx, eaters);
-    await pikoSays(ctx, L().are(n, kind));
+    await pikoSays(ctx, are ?? L().are(n, kind));
     counted = true;
     if (mistake) await guestSays(ctx, L().mistake[mistake]);
   };
@@ -209,21 +234,40 @@ async function feed(ctx, k, { eaters = row(ctx), kind = ctx.v.kind, mistake = nu
     for (const id of waiting) ctx.stage.point?.(id);
     await guestSays(ctx, L().noticeWaiting(waiting.length, kind));
     await countThem();
-    await guestSays(ctx, L().more(waiting.length, kind));
-    for (const id of waiting) {
-      const piece = await foodOnRail(ctx, kind, slot(eaters.indexOf(id)));
-      ctx.stage.remove(piece);
-      ctx.stage.nod?.(id);
+    if (fix === 'animals') {
+      // One piece too few for the animals the child let out: the extra ones go back in.
+      await guestSays(ctx, L().tooMany(waiting.length, kind));
+      await goAway(ctx, waiting);
+      eaters = eaters.filter((id) => !waiting.includes(id));
+    } else {
+      await guestSays(ctx, L().more(waiting.length, kind));
+      for (const id of waiting) {
+        const piece = await foodAt(ctx, kind, slot(eaters.indexOf(id)), at);
+        ctx.stage.remove(piece);
+        ctx.stage.nod?.(id);
+      }
     }
   }
   if (left.length) {
     for (const id of left) ctx.stage.point?.(id);
-    await guestSays(ctx, L().noticeLeft(left.length, kind));
+    await guestSays(ctx, L().noticeLeft(left.length, kind, at.where));
     if (!counted) await countThem();
-    await guestSays(ctx, L().keepIt(left.length));
-    for (const id of left) { await ctx.stage.move(id, ctx.stage.where?.('gift') ?? ON_FENCE, 280); ctx.stage.remove(id); }
+    if (fix === 'animals') {
+      // Pieces left over: the ones still waiting in the door come out and eat them.
+      while (ctx.v.coming.length < left.length) await waitInSight(ctx, left.length - ctx.v.coming.length);
+      const more = ctx.v.coming.slice(0, left.length);
+      await guestSays(ctx, L().stillWaiting(left.length, kind));
+      await comeIn(ctx, more);
+      await Promise.all(more.map((id, j) => ctx.stage.move(id, at.eat(kind, slot(n + j)), 800)));
+      for (const [j, id] of more.entries()) { ctx.stage.remove(left[j]); ctx.stage.nod?.(id); }
+      eaters.push(...more);
+    } else {
+      await guestSays(ctx, L().keepIt(left.length));
+      for (const id of left) { await ctx.stage.move(id, ctx.stage.where?.('gift') ?? ON_FENCE, 280); ctx.stage.remove(id); }
+    }
   }
-  await pikoSays(ctx, L().result(n, kind));
+  if (always && !counted) await countThem();
+  await pikoSays(ctx, result ?? L().result(eaters.length, kind));
   if (back) await Promise.all(eaters.map((id) => ctx.stage.move(id, SPOTS[ctx.v.spot[id]], 800)));
 }
 
@@ -360,7 +404,13 @@ function coming(step) {
       return { m, k, ids, claim: claimFor(ctx, m + k), shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
     },
     async prepare(ctx, type) {
-      if (type === types.predict || type === types.do) return;
+      if (type === types.do) {
+        // The guest put out too many pieces: one for each animal that should be on the meadow (B3).
+        ctx.v.laid = await layOut(ctx, total(ctx));
+        await guestSays(ctx, L().tooMuchFood(total(ctx), ctx.facts.m, ctx.v.kind));
+        return;
+      }
+      if (type === types.predict) return;
       // A group question may be any of them: sometimes they come only afterwards, and then the group asks what
       // will be.
       if (type === null && ctx.random() < 0.4) { ctx.v.later = true; return; }
@@ -395,7 +445,13 @@ function coming(step) {
     async reveal(ctx, result) {
       const n = total(ctx), f = ctx.facts, v = answered(result);
       if (result?.type === types.do) {
-        await sortOut(ctx, result, n);
+        // The animals the child let out come to the pieces: one still waiting goes back in, a piece left over
+        // and one more comes out of the door (B3).
+        const laid = ctx.v.laid ?? await layOut(ctx, n);
+        ctx.v.laid = null;
+        await feed(ctx, laid.length, { laid, fix: 'animals' });
+        for (const id of ctx.v.coming) ctx.stage.remove(id);
+        ctx.v.coming = [];
         return;
       }
       if (ctx.v.coming.length) {
@@ -414,28 +470,6 @@ function coming(step) {
       await feed(ctx, k, { countOn });
     },
   };
-}
-
-// After the child brought animals onto the meadow: one too many goes back in, or one still waiting comes too.
-// Then somebody counts. Nobody says right or wrong.
-async function sortOut(ctx, result, n) {
-  const have = ctx.v.on.length;
-  if (have !== n && result?.mine) await ctx.lookTogether();
-  const who = ctx.shower();
-  if (have > n) {
-    await ctx.say(who, L().now(have, ctx.v.kind));
-    await ctx.say(who, L().tooMany(have - n, ctx.v.kind));
-    await goAway(ctx, row(ctx).slice(n));
-  } else if (have < n) {
-    // The ones the child did not bring are still waiting in sight, or come now.
-    while (ctx.v.coming.length + ctx.v.on.length < n) await waitInSight(ctx, n - ctx.v.on.length);
-    await ctx.say(who, L().stillWaiting(n - have, ctx.v.kind));
-    await comeIn(ctx, ctx.v.coming.slice(0, n - have));
-  }
-  for (const id of ctx.v.coming) ctx.stage.remove(id);
-  ctx.v.coming = [];
-  if (!(result?.mine && result.correct)) await countThem(ctx, who);
-  await ctx.say(who, L().now(n, ctx.v.kind));
 }
 
 events['meadow.one-comes'] = coming('one');
@@ -498,18 +532,20 @@ events['meadow.one-goes'] = going('one');
 events['meadow.several-go'] = going('several');
 
 // Some animals go behind the shed, or the blackbirds hop into the tree. We know how many there are: how many are
-// hidden (N15 predict)? Then they come out again and somebody counts them.
+// hidden (N15 predict)? They get their pieces too (B5): the guest lays the child's number by the shed (under the
+// tree), the hidden ones come out to eat, and the child counts them with Piko.
 events['meadow.hide'] = {
   async show(ctx) {
     const n = ctx.v.on.length, h = 1 + Math.floor(ctx.random() * (n - 1));
     const ids = row(ctx).slice(-h), to = flies(ctx) ? BEHIND.tree : BEHIND.shed;
     await tell(ctx, h === 1 ? 'oneHides' : 'someHide');
     for (const id of ids) {
-      if (flies(ctx)) ctx.stage.change(id, picture(ctx, { flying: true }));
+      if (flies(ctx)) ctx.stage.change(id, picture(ctx, { flying: true }, id));
       await ctx.stage.move(id, to, 700);
       ctx.stage.show(id, false);
     }
     await tell(ctx, 'whereAreThey');
+    await guestSays(ctx, lineOf(ctx, 'hiddenGet'));
     return { n, h, ids, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx), hideout: L().hideout[ctx.v.kind] } };
   },
   questions: {
@@ -519,21 +555,19 @@ events['meadow.hide'] = {
     }),
   },
   async reveal(ctx, result) {
-    const { h, ids } = ctx.facts;
+    const { n, h, ids } = ctx.facts, v = answered(result), kind = ctx.v.kind;
+    const k = typeof v === 'number' ? v : h;
+    await guestSays(ctx, L().putThere(k, kind));
+    const at = HIDEOUT_PLACES(kind);
+    const laid = await layOut(ctx, k, { at });
     await tell(ctx, h === 1 ? 'comesOut' : 'comeOut');
-    const who = result && !ctx.agreed && (result.mine || ctx.checking) ? ctx.shower() : null;
-    for (const [i, id] of ids.entries()) {
-      ctx.stage.show(id, true);
-      await ctx.stage.move(id, SPOTS[ctx.v.spot[id]], 600);
-      if (flies(ctx)) ctx.stage.change(id, picture(ctx));
-      if (who) { ctx.stage.point?.(id); await ctx.say(who, `${Word(i + 1)}.`); }
-    }
-    if (who || !result) await ctx.anyone(L().hidden(h, ctx.v.kind));
+    await feed(ctx, laid.length, { eaters: ids, laid, at, are: L().hidden(h, kind), result: L().hideResult(n - h, h, kind), always: true });
   },
 };
 
-// While the friends go over to the signpost, more animals come. Before there were m, now there are n: how many
-// came (N15 apply)? Somebody counts on from m.
+// While the friends go over to the signpost, more animals come, with straw on their backs (a leaf for the
+// blackbirds). Before there were m, now there are n: how many came (N15 apply)? They still need a piece (B6):
+// the child's number goes on the fence, the ones with straw come to eat, and the child counts on from m with Piko.
 events['meadow.changed'] = {
   async show(ctx) {
     const m = ctx.v.on.length, k = (ctx.next?.animals ?? m + 1) - m;
@@ -543,10 +577,13 @@ events['meadow.changed'] = {
     await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), BY_SIGNPOST[r] ?? BY_SIGNPOST.guest, 900)));
     await Promise.all(ctx.roles.map((r) => ctx.stage.turn(ctx.character(r), true)));
     const ids = await waitInSight(ctx, k);
+    ctx.v.straw = new Set(ids);
+    for (const id of ids) ctx.stage.change(id, picture(ctx, { flying: flies(ctx) }, id));
     await comeIn(ctx, ids);
     await Promise.all(ctx.roles.map((r) => ctx.stage.turn(ctx.character(r), false)));
     await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), STAND[r] ?? STAND.guest, 900)));
     await tell(ctx, 'moreNow');
+    await guestSays(ctx, lineOf(ctx, 'newNeed'));
     return { m, k, n: m + k, ids, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
   },
   questions: {
@@ -556,14 +593,13 @@ events['meadow.changed'] = {
     }),
   },
   async reveal(ctx, result) {
-    const { m, k, ids } = ctx.facts;
-    if (ctx.agreed || (result && !result.mine && !ctx.checking)) return;
-    if (!result) { await ctx.anyone(L().came(k, ctx.v.kind)); return; }
-    // Counting on: the ones that were there are m; the new ones are counted from m + 1.
-    const who = ctx.shower();
-    await ctx.say(who, L().before(m, ctx.v.kind));
-    await countThem(ctx, who, ids, m + 1);
-    await ctx.say(who, L().came(k, ctx.v.kind));
+    const { m, k, ids } = ctx.facts, v = answered(result), kind = ctx.v.kind;
+    const pieces = typeof v === 'number' ? v : k;
+    await guestSays(ctx, L().putOut(pieces, kind));
+    await feed(ctx, pieces, { eaters: ids, countOn: { m, ids }, are: L().came(k, kind), result: L().changedResult(m, k, kind), always: true });
+    // Having eaten, they shake the straw off.
+    ctx.v.straw = null;
+    for (const id of ids) if (ctx.v.on.includes(id)) ctx.stage.change(id, picture(ctx));
   },
 };
 
@@ -577,7 +613,7 @@ export default {
   async begin(ctx) {
     const { stage } = ctx;
     const kind = ctx.world?.kind ?? ctx.plan.setup?.kind ?? 'sheep';
-    ctx.v = { kind, on: [], spot: {}, coming: [], going: [], made: 0, later: false };
+    ctx.v = { kind, on: [], spot: {}, coming: [], going: [], made: 0, later: false, laid: null, straw: null };
     stage.backdrop();
     for (const [id, m] of Object.entries(MARKS)) await stage.add(id, '', m.at, { size: m.size, layer: 'front' });
     // The animals are on the meadow already, spread out with room between them.
@@ -606,7 +642,7 @@ export default {
   // (src/stations/crossroads/signpost.js).
   async end(ctx) {
     for (const id of ctx.v.coming) ctx.stage.remove(id);
-    for (const id of ctx.v.going) ctx.stage.change(id, picture(ctx));
+    for (const id of ctx.v.going) ctx.stage.change(id, picture(ctx, {}, id));
     ctx.v.coming = [];
     ctx.v.going = [];
     await talk(ctx, 'goodbye');
