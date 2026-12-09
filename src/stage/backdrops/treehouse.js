@@ -29,7 +29,12 @@ const TRACK_HIGH = 5.3;
 // afterwards the pairs lie in two rows, Piko's above and the child's below.
 export const MEMORY = { x: 6.6, gap: 0.85, rows: [5.55, 6.6] };
 const PAIRS = { x: 3.4, gap: 0.85, y: { piko: 5.55, me: 6.6 } };
-const BOARDS = [11.0, 12.7, 14.4];
+// The chalkboards: one for each game (balls, cards, beads, guessing the colour).
+const BOARDS = [11.0, 12.7, 14.4, 16.1];
+// Guessing the colour: the colour buttons on the rug between the trays, and the two pictures to choose the game at
+// the machine (the race, guessing the colour).
+const GUESS = { x: 6.6, y: 6.7, gap: 0.9 };
+const CHOICE = { x: [5.3, 7.9], y: 5.9 };
 // Hiding beads: the string lies across the rug, the two bags lie at its ends, the child's on the left and Piko's
 // on the right, and the stars of the game lie in a row beside each bag.
 export const STRING = { x: 6.6, y: 5.7, gap: 0.55 };
@@ -53,8 +58,9 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'machine', 'machine:out'       the ball machine, where a ball comes out
 //   'tray:me', 'tray:piko'         the trays of the ball machine          'track:high'   the track where the machine stood
 //   'pile:me', 'pile:piko'         the pairs found at memory              'row:me', 'row:piko'   the rows of pairs afterwards
+//   'guess:0' to 'guess:2'         the colour buttons                     'choice:0', 'choice:1'   race or guess the colour
 //   'string'                       the string of beads                    'bag:me', 'bag:piko'   the bags to hide beads in
-export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'left', 'right'];
+export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'guess', 'choice', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
@@ -81,7 +87,9 @@ export function place(name, L) {
   if (a === 'row') return PAIRS.y[b] ? field(PAIRS.x + 2.5 * PAIRS.gap, PAIRS.y[b], 3.0, 0.5) : null;
   if (a === 'string' && b === undefined) return field(STRING.x, STRING.y, 3.0, 0.35);
   if (a === 'bag') return BAG[b] ? field(BAG[b].x, BAG[b].y, 0.6, 0.55) : null;
-  if (a === 'board') return index(3) ? field(BOARDS[i], 1.45, 0.7, 0.55) : null;
+  if (a === 'guess') return index(3) ? field(GUESS.x + (i - 1) * GUESS.gap, GUESS.y, 0.4, 0.4) : null;
+  if (a === 'choice') return index(2) ? field(CHOICE.x[i], CHOICE.y, 0.9, 0.7) : null;
+  if (a === 'board') return index(4) ? field(BOARDS[i], 1.45, 0.7, 0.55) : null;
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: FLOOR * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: FLOOR * Q, rx: 40, ry: 20 };
   return null;
@@ -157,10 +165,13 @@ function trackPicture(n) {
 }
 
 // The ball machine: a glass dome with balls of the three colours on a red stand, a knob that turns (turn: how often
-// it has turned) and a chute on the right.
-function machinePicture(turn = 0) {
-  const balls = [[-18, -38, 0], [2, -44, 1], [20, -34, 2], [-10, -20, 1], [12, -16, 0], [-24, -10, 2], [26, -12, 0], [0, -30, 0], [-4, -4, 2]]
-    .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="9" fill="${BALL_COLOURS[c]}"/>`).join('');
+// it has turned) and a chute on the right. inside: what is in the dome, as counts { blue, red, yellow } (guessing
+// the colour, so the balls can be counted); without it, a mixed heap.
+const DOME = [[-4, -4], [-22, -10], [14, -8], [-12, -24], [6, -22], [24, -24], [-26, -30], [-4, -40], [16, -40], [-16, -46]];
+function machinePicture(turn = 0, inside = null) {
+  const heap = [[-18, -38, 0], [2, -44, 1], [20, -34, 2], [-10, -20, 1], [12, -16, 0], [-24, -10, 2], [26, -12, 0], [0, -30, 0], [-4, -4, 2]];
+  const list = inside ? ['blue', 'red', 'yellow'].flatMap((c, k) => Array(inside[c] ?? 0).fill(k)).map((c, j) => [...DOME[j % DOME.length], c]) : heap;
+  const balls = list.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="9" fill="${BALL_COLOURS[c]}" stroke="#00000022" stroke-width="1.5"/>`).join('');
   const a = (turn % 4) * 45;
   return `<ellipse cy="60" rx="46" ry="6" fill="#3b241633"/>
     <path d="M-30 10 H30 L38 58 H-38Z" fill="#e0524a" stroke="#a8332c" stroke-width="4" stroke-linejoin="round"/>
@@ -208,16 +219,29 @@ function clothPicture(n = 5) {
   return `<path d="M${-w / 2} 16 Q${-w / 2 + 4} -18 ${-w / 4} -20 Q0 -26 ${w / 4} -20 Q${w / 2 - 4} -18 ${w / 2} 16 Q${w / 4} 22 0 18 Q${-w / 4} 22 ${-w / 2} 16Z" fill="#8ab6e8" stroke="#5a86c0" stroke-width="3" stroke-linejoin="round"/>
     <path d="M${-w / 4} -18 Q${-w / 4 - 6} 0 ${-w / 4 + 2} 18 M${w / 4} -18 Q${w / 4 + 6} 0 ${w / 4 - 2} 18" stroke="#5a86c0" stroke-width="2" fill="none" opacity=".6"/>`;
 }
+// A colour button: a big ball of colour c in a light ring.
+const buttonPicture = (c = 0) => `<circle r="20" fill="#fffdf8" stroke="#8a6248" stroke-width="3"/><circle r="14" fill="${BALL_COLOURS[c % 3]}"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity=".6"/>`;
+// The two games at the machine to choose from: the race (two trays filling up) and guessing the colour (three balls
+// and a question mark).
+function choicePicture(kind = 'race') {
+  const card = '<rect x="-46" y="-36" width="92" height="72" rx="12" fill="#fffdf8" stroke="#8a6248" stroke-width="4"/>';
+  if (kind === 'race') {
+    const tray = (y, c, n) => `<rect x="-36" y="${y - 10}" width="72" height="20" rx="9" fill="#c9955c" stroke="${BALL_COLOURS[c]}" stroke-width="3"/>${Array.from({ length: n }, (_, j) => `<circle cx="${-26 + j * 13}" cy="${y}" r="6" fill="${BALL_COLOURS[c]}"/>`).join('')}`;
+    return card + tray(-12, 0, 4) + tray(14, 1, 3);
+  }
+  return `${card}${[0, 1, 2].map((c) => `<circle cx="${-24 + c * 24}" cy="14" r="10" fill="${BALL_COLOURS[c]}"/>`).join('')}<text x="0" y="-6" font-size="30" font-weight="bold" text-anchor="middle" fill="#8a6248" font-family="sans-serif">?</text>`;
+}
 const starPicture = () => '<path transform="scale(1.1)" d="M0 -10 L3 -3 L10 -3 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -3 L-3 -3Z" fill="#ffe066" stroke="#c99a12" stroke-width="1.5" stroke-linejoin="round"/>';
 
 export const TREEHOUSE_PICTURES = {
   ball: ballPicture, card: cardPicture, bead: beadPicture, box: boxPicture, track: trackPicture, machine: machinePicture, tray: trayPicture, stars: starsPicture,
-  string: stringPicture, bag: bagPicture, cloth: clothPicture, star: starPicture,
+  string: stringPicture, bag: bagPicture, cloth: clothPicture, star: starPicture, button: buttonPicture, choice: choicePicture,
 };
 export const TREEHOUSE_SIZE = {
   ball: [16, 16], card: [19, 25], bead: [13, 13], box: [40, 28], track: (n) => [((n - 1) * TRACK.gap * Q + 44) / 2, 22],
   machine: [46, 62], tray: (n) => [5 * TRACK.gap * Q / 2 + 12, (n > 5 ? 2 : 1) * 15 + 7], stars: [37, 27],
   string: (n) => [stringWidth(n) / 2, 8], bag: [28, 30], cloth: (n) => [(stringWidth(n) + 30) / 2, 24], star: [12, 12],
+  button: [22, 22], choice: [48, 38],
 };
 // Where hollow j of a track of n lies (high: the track where the machine stood).
 export const hollowAt = (j, n, high = false) => ({ x: TRACK.x * Q - ((n - 1) * TRACK.gap * Q) / 2 + j * TRACK.gap * Q, y: (high ? TRACK_HIGH : TRACK.y) * Q });

@@ -719,4 +719,10 @@ export default {
     big: ['{who} counted the {things} and says: {n}. Is that right?', '{who} is done counting: {n} {things}. Is that right?'],
     school: ['{who} counted the {things} and got {n}. Is that right?', '{who} claims there are exactly {n} {things}. Is that right?'],
   },
+  'G13:predict': {
+    little: ['Can {things} come out?', 'Might {things} come out?'],
+    middle: ['Look inside. Can {things} come out?', 'Can {things} come out now?'],
+    big: ['Look at what is inside. Can {things} come out?', 'Is it possible that {things} come out?'],
+    school: ['Look at everything inside. Is it possible that {things} come out?', 'Can {things} come out at all?'],
+  },
 };

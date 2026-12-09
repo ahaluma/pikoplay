@@ -1230,3 +1230,18 @@ chalkboard. All three games can now be chosen, and tidying can end with any of t
   back by hand.
 - The 10 after an easy win (Eulentour `merkePerlen`) is the station's `target` knob here, as for the other games.
 
+**Added: guess the colour** (9 December 2026, the user's idea, approved the same day; plan in
+`/mnt/project-files/plans/rate-die-farbe-plan.md`; `src/stations/treehouse/colour-game.js`). A fourth game at the
+ball machine; the race stays. Always seven rounds; the child and Piko take turns guessing which colour comes out
+next. The balls inside can be seen; Piko refills the machine with a new mix after every guess (4 to 6 balls, up
+to 10 at the larger size; two colours for the youngest). The right colour: the guesser keeps the ball; the wrong
+one: nobody does. Piko guesses the colour there is most of and says why. A draw gives both a star. Questions:
+before a guess, which colour is there most of (N8 recognize, the child taps a colour button), can balls of this
+colour come out at all (G13 predict: impossible, possible, certain); afterwards the balls kept lie in two rows:
+who kept more (N8 recognize), how many more (N19 recognize). Decided with the plan:
+- Who starts changes from one game to the next (`child.memory.treehouse.colourGames`).
+- Both machine games live in the ball box: after the child taps it, Piko asks "Wettrennen oder Farbe raten?" and
+  the child taps one of two pictures. A fourth chalkboard is on the wall.
+Changed while building: the wording of "how many more" names the things of the game (`{things}`: pairs or
+balls); G13 predict got shared wordings, since it had none.
+
