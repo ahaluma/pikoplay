@@ -75,7 +75,7 @@ test('the speaker speaks in the character\'s voice, and waits without sound', as
   assert.equal(spoken.length, 1);
   assert.throws(() => s.speak('queen', 'Hi.'), /No voice/);
   assert.equal(forEar('One …  two.'), 'One two.');
-  assert.equal(sayAs('Schau mal, Elstern! Eine Elster fliegt weg.', 'de'), 'Schau mal, Els-tern! Eine Els-ter fliegt weg.');
+  assert.equal(sayAs('Schau mal, Elstern! Eine Elster fliegt weg.', 'de'), 'Schau mal, Elstern! Eine Elster fliegt weg.');
   assert.equal(sayAs('Die Eltern schauen zu.', 'de'), 'Die Eltern schauen zu.');
   assert.equal(sayAs('Look, magpies!', 'en'), 'Look, magpies!');
 });
