@@ -27,7 +27,7 @@ export default {
   // ---------- Die Blöcke in ihre Körbe
   eachBasket: ['Jede Form hat ihren Korb.', 'Schau, auf jedem Korb ist eine Form.'],
   whereTo: ['Und der hier?', 'Wohin kommt dieser Block?'],
-  toBasket: { sphere: 'Zu den Kugeln.', cube: 'Zu den Würfeln.', cylinder: 'Zu den Zylindern.', cuboid: 'Zu den Quadern.' },
+  toBasket: { sphere: 'Der kommt zu den Kugeln.', cube: 'Der kommt zu den Würfeln.', cylinder: 'Der kommt zu den Zylindern.', cuboid: 'Der kommt zu den Quadern.' },
   belongs: {
     sphere: ['Das ist eine Kugel. Die kommt zu den Kugeln.', 'Die ist ganz rund. Die kommt zu den Kugeln.'],
     cube: ['Das ist ein Würfel. Der kommt zu den Würfeln.', 'Der hat überall Ecken. Der kommt zu den Würfeln.'],
@@ -50,7 +50,7 @@ export default {
     sphere: 'Sie ist ganz rund.', cube: 'Er hat überall Ecken und Kanten.', cylinder: 'Er ist oben und unten rund.',
     cuboid: 'Er ist lang und eckig.', cone: 'Er hat unten einen Kreis und oben eine Spitze.',
   },
-  backIn: ['Und wieder weg damit.', 'Die räumen wir wieder weg.'],
+  backIn: ['Und jetzt räumen wir sie wieder weg.', 'Die räumen wir wieder weg.'],
 
   // ---------- Rollt er?
   onSlope: ['Ich lege einen Block oben auf die Schräge.', 'Schau, ich lege den hier oben auf die Schräge.'],
@@ -59,7 +59,7 @@ export default {
   rollsAway: (k) => `${gross(FORM[k].nom)} rollt hinunter und immer weiter!`,
   fetch: ['Ich hole den Block zurück.', 'Halt, ich hole den Block!'],
   stays: (k) => `${gross(FORM[k].nom)} bleibt liegen. ${gross(FORM[k].er)} hat Ecken.`,
-  standing: 'Der Zylinder steht auf seinem runden Boden. So rollt er nicht.',
+  standing: 'Der Zylinder steht auf seinem flachen, runden Boden. So rollt er nicht.',
   layDown: 'Und wenn wir ihn hinlegen?',
   nowRolls: 'Jetzt rollt er!',
 

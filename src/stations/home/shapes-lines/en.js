@@ -22,7 +22,7 @@ export default {
   // ---------- The blocks into their baskets
   eachBasket: ['Every shape has its basket.', 'Look, there is a shape on every basket.'],
   whereTo: ['And this one?', 'Where does this block go?'],
-  toBasket: { sphere: 'With the spheres.', cube: 'With the cubes.', cylinder: 'With the cylinders.', cuboid: 'With the cuboids.' },
+  toBasket: { sphere: 'It goes with the spheres.', cube: 'It goes with the cubes.', cylinder: 'It goes with the cylinders.', cuboid: 'It goes with the cuboids.' },
   belongs: {
     sphere: ['That is a sphere. It goes with the spheres.', 'It is round all over. It goes with the spheres.'],
     cube: ['That is a cube. It goes with the cubes.', 'It has corners everywhere. It goes with the cubes.'],
@@ -38,14 +38,14 @@ export default {
   takeOut: ['I will take one out of every basket.', 'Look, one of every shape.'],
   thisOne: 'This one.',
   claim: (k) => `That is ${A[k]}.`,
-  rightSay: (yes) => (yes ? 'Yes, I think so too.' : 'No, I do not think so.'),
+  rightSay: (yes) => (yes ? 'Yes, I think so too.' : "No, I don't think so."),
   thatIs: (k) => `That is ${A[k]}.`,
   isHere: (k) => `The ${NAME[k]} is here.`,
   about: {
     sphere: 'It is round all over.', cube: 'It has corners and edges everywhere.', cylinder: 'It is round at the top and the bottom.',
     cuboid: 'It is long and has corners.', cone: 'It has a circle at the bottom and a point at the top.',
   },
-  backIn: ['And away with them again.', 'Now we tidy them away again.'],
+  backIn: ['And now we put them away again.', 'Now we tidy them away again.'],
 
   // ---------- Does it roll?
   onSlope: ['I will put a block on top of the slope.', 'Look, I will put this one on top of the slope.'],
@@ -54,7 +54,7 @@ export default {
   rollsAway: (k) => `The ${NAME[k]} rolls down and on and on!`,
   fetch: ['I will get the block back.', 'Stop, I will get the block!'],
   stays: (k) => `The ${NAME[k]} stays put. It has corners.`,
-  standing: 'The cylinder stands on its round bottom. Like that it does not roll.',
+  standing: "The cylinder stands on its flat round bottom. Standing like that, it doesn't roll.",
   layDown: 'And if we lay it down?',
   nowRolls: 'Now it rolls!',
 
@@ -65,21 +65,21 @@ export default {
   stackClaim: (k) => `We can put a block on the ${NAME[k]}.`,
   falls: (k) => `Oops! It falls off. ${k === 'sphere' ? 'The sphere is round all over.' : `The ${NAME[k]} has a point at the top.`}`,
   holds: (k) => `It stays on top. The ${NAME[k]} is flat on top.`,
-  towerStands: ['Now the tower stands.', 'A tower of soft blocks!'],
+  towerStands: ["Now the tower is standing.", 'A tower of soft blocks!'],
 
   // ---------- Jumping wildly
   allTidy: ['Everything is tidy. Now we jump!', 'Done! Onto the mat!'],
   weJump: (n) => `We jump ${NUMBER[n]} times!`,
   count: (i) => `${cap(NUMBER[i] ?? String(i))}!`,
   jumpsWere: (n) => (n === 1 ? 'That was one jump.' : `That was ${NUMBER[n] ?? n} jumps.`),
-  moreFun: 'Even more jumps! That is fun.',
+  moreFun: "Even more jumps! That's fun.",
   goOn: (d) => (d === 1 ? 'One more to go. Jump again!' : `${cap(NUMBER[d])} more to go. Keep jumping!`),
   wild: ['And now everybody jumps wildly!', 'Now we all jump together!'],
-  whee: ['Hooray!', 'Whee, it is so soft!'],
+  whee: ['Hooray!', "Whee, it's so soft!"],
 
   // ---------- Going on
   moveOn: [
-    [['a', 'Phew, that was funny.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
-    [['a', 'I am all out of breath.'], ['p', 'Where are we going now?'], ['a', 'We go to the crossroads.']],
+    [['a', 'Phew, that was fun.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
+    [['a', 'I am all out of breath.'], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };
