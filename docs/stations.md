@@ -59,6 +59,8 @@ A question spec says what the child does and what fits:
 
 **Counting by hand** ([concept](concept.md#what-stays)). `ctx.count(role, ids)` is the one way to count. After the child's own answer did not fit, the child counts along: the answer kind `countAlong` (`src/stage/script-stage.js`) takes every tap anywhere as the next thing, which lights up while `role` says the number; without taps for 20 seconds `role` counts alone. "Count them" questions (N4:do, N21:do) use `countAlong` too.
 
+**The child is called by name.** A question to the child begins with the child's name (`plan.callName`, set by the frame from the profile; `grammar.address` of the language puts it in front and lets the sentence go on in lower case). Not with Piko alone, where nobody else could be meant, and not when the parents switched the name off: then it is just "you" ([concept](concept.md), tested in `test/call-by-name.test.mjs`).
+
 **Only the child is asked.** A question spec with `childOnly: true` is never asked as a group question, because "you" in it is the child (the picnic's "How many are on your plate?", "Who has more, you or the bear?").
 
 **Before a station is built** its plan is agreed: skills, every question with an English and a German example, its levels, and what is removed or new compared with Eulentour ([station plans](station-plans.md)).

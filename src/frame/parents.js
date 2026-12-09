@@ -14,6 +14,7 @@ import { choosable, languageFromBrowser, language, bcp } from '../core/languages
 import { newRun } from '../core/thorough.js';
 import { runReport } from './run-report.js';
 import { stationName } from './model-text.js';
+import { Speaker } from '../stage/speech.js';
 import { STATION_IDS } from '../stations/index.js';
 
 const main = document.getElementById('parents');
@@ -158,6 +159,9 @@ function form(child = null) {
     <form class="child-form" autocomplete="off">
       <label for="name">${t('form.name')}</label><input id="name" name="name" maxlength="${NAME_LENGTH}" autocapitalize="words" spellcheck="false" value="${esc(child?.name ?? '')}" required>
       <p class="note">${t('form.nameNote')}</p>
+      <div class="say-name"><label><input type="checkbox" name="sayName"${p.sayName === false ? '' : ' checked'}> <span>${t('form.sayName')}</span></label>
+        <button type="button" class="secondary" data-hear-name>${t('form.hearName')}</button></div>
+      <p class="note">${t('form.sayNameNote')}</p>
       <fieldset><legend>${t('form.sex')}</legend>${choice('sex', [...SEXES, 'none'], p.sex ?? 'none', sexText)}
         <p class="note">${t('form.sexNote')}</p></fieldset>
       <fieldset><legend>${t('form.age')}</legend>${choice('age', AGES, p.age)}</fieldset>
@@ -171,10 +175,16 @@ function form(child = null) {
       <div class="buttons"><a class="secondary" href="${child ? `#child/${esc(child.id)}` : '#'}">${t('form.cancel')}</a><button class="primary">${t(child ? 'form.save' : 'form.addButton')}</button></div>
     </form></section>`;
   const f = main.querySelector('form');
+  // The name the way a friend will say it, in the language chosen for the child: if it sounds wrong, the
+  // parents switch the name off and the friends say "you".
+  f.querySelector('[data-hear-name]').addEventListener('click', () => {
+    const name = cleanName(f.name.value);
+    if (name) new Speaker({ language: new FormData(f).get('language') }).speak('piko', `${name}.`);
+  });
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(f));
-    const fields = { name: v.name, age: Number(v.age), minutes: Number(v.minutes), countsTo: Number(v.countsTo), character: v.character, sex: v.sex === 'none' ? null : v.sex, language: v.language };
+    const fields = { name: v.name, age: Number(v.age), minutes: Number(v.minutes), countsTo: Number(v.countsTo), character: v.character, sex: v.sex === 'none' ? null : v.sex, language: v.language, sayName: v.sayName === 'on' };
     if (!cleanName(fields.name)) { f.name.focus(); return; }
     if (child) {
       update((d) => editChild(d, child.id, fields));

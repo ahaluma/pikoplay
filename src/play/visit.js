@@ -263,6 +263,9 @@ async function ask(ctx, scene, { q, types, day, state }) {
     const who = spec.who ?? p.claims ?? ctx.friend(p.asks);
     const text = fill(p.sentence, { ...vars, ...spec.vars, who: ctx.name(who) }, w.singular);
     await stage.look?.(ctx.character(p.asks), 'player');
+    // Piko and the guest call the child by name, so that it is clear who is asked. With Piko alone (the
+    // treehouse) nobody else could be meant, and "you" is enough (docs/concept.md, "Everyone asks").
+    const named = (t) => (plan.callName && ctx.roles.length > 2 ? (PACKS[language()]?.grammar?.address ?? ((n, x) => `${n}, ${x}`))(plan.callName, t) : t);
     if (spec.claim) {
       // A claim is said before anybody asks about it: what happens first (ducks land), then the claimant says
       // it in their own words, then somebody else asks whether it is right. If only the claimant is there to
@@ -270,9 +273,9 @@ async function ask(ctx, scene, { q, types, day, state }) {
       await spec.before?.();
       ctx.claimant = who;
       await ctx.say(who, spec.claim);
-      await ctx.say(p.asks, who === p.asks ? (TALK[language()] ?? TALK[SOURCE]).isThatRight : text);
+      await ctx.say(p.asks, named(who === p.asks ? (TALK[language()] ?? TALK[SOURCE]).isThatRight : text));
     } else {
-      await ctx.say(p.asks, text);
+      await ctx.say(p.asks, named(text));
       await spec.before?.();
     }
     const answer = { ...spec.answer };

@@ -96,3 +96,6 @@ summary{cursor:pointer;font-weight:600}
 @keyframes blink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.lid{animation:none}}
 @media (max-width:480px){nav a{padding:6px 8px}.brand{font-size:20px}.top{padding:10px 12px}}
+.say-name{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0}
+.say-name label{display:flex;align-items:center;gap:8px}
+.say-name input{width:22px;height:22px}
