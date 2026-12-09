@@ -108,13 +108,16 @@ test('a wrong answer plays out: "Let\'s check." and somebody else counts', async
   let checks = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const answer = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : spec.kind === 'side' ? 'right' : first(spec));
-    const { stage } = await run(seed, { answer });
+    // A guest is always there at the crossroads (docs/concept.md, "Always a guest").
+    const { stage } = await run(seed, { answer, guest: 'bear' });
     const said = stage.log.filter((l) => l.text);
     said.forEach((l, i) => {
       if (l.text !== "Let's check.") return;
       checks += 1;
+      // With two friends, the one who says it does not check; with Piko alone, Piko says it.
+      const two = new Set(said.map((x) => x.character)).size > 2;
       const then = said[i + 1];
-      if (then) assert.notEqual(then.character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
+      if (then && two) assert.notEqual(then.character, l.character, `seed ${seed}: the one who says "Let's check." checks too`);
     });
   }
   assert.ok(checks > 0);

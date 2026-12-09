@@ -5,7 +5,7 @@
 // more stars gets a star on the chalkboard, and with as many, both do.
 //
 // Every answer plays out: whatever the child says, Piko puts the beads back onto the string, one after the other,
-// and they are counted. After an answer that does not fit, the player's character says "Let's check." and the
+// and they are counted. After an answer that does not fit, Piko says "Let's check." and the
 // child counts along by hand.
 //
 // ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
@@ -91,7 +91,7 @@ export async function askHidden(ctx) {
   if (typeof v !== 'number') return null;
   ctx.stage.point?.('bag-piko');
   await ctx.say('player', L().hiddenSay(v));
-  if (v !== g.hidden) await ctx.say('player', talkLines().letsCheck);
+  if (v !== g.hidden) await piko(ctx, talkLines().letsCheck);
   return v;
 }
 

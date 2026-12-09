@@ -213,7 +213,8 @@ const SPOKEN = ['number', 'words', 'yesno', 'side', 'pick'];
 // After the child's answer (docs/concept.md, "Every answer counts"): the player's character says it, pointing
 // where it points. Right: a friend agrees, and the scene goes on with it. Wrong: somebody says "Let's check."
 // and somebody else checks (ctx.checker): with two friends, one says it and the other checks; with Piko
-// alone, the player's character says it and Piko checks. Nobody says right or wrong.
+// alone, Piko says it and the child counts along. The player's character never says it to its own answer.
+// Nobody says wrong.
 async function react(ctx, spec, got, correct) {
   if (!SPOKEN.includes(spec.answer.kind) || !spec.say) return;
   const { stage, random } = ctx;
@@ -241,7 +242,10 @@ async function react(ctx, spec, got, correct) {
     const free = friends.filter((r) => r !== (ctx.claimant ?? spec.who));
     ctx.checker = pickSpeaker(free.length ? free : friends, ctx.talk, random);
   } else ctx.checker = friends[0] ?? 'piko';
-  const says = friends.length >= 2 ? friends.find((r) => r !== ctx.checker) : 'player';
+  // Never the player's character: it has just said the answer, and "Let's check." straight after would be a
+  // monologue (docs/concept.md). With two friends, the one who does not check says it; with Piko alone (the
+  // treehouse), Piko says it and the child counts along.
+  const says = friends.find((r) => r !== ctx.checker) ?? ctx.checker;
   ctx.checkSaidBy = says;
   await ctx.say(says, talk.letsCheck);
   ctx.checking = true;

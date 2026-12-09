@@ -10,8 +10,8 @@
 // Nobody judges an answer. Every answer plays out: the game goes on whatever the child says, and Piko shows the
 // empty places in the tray; the balls the child puts into the track stay there until Piko says how many there are
 // and evens it out; the empty places in the track are shown one by one (docs/concept.md, "Every answer counts").
-// Only Piko and the player's character are in the treehouse, so after an answer that does not fit the player's
-// character says "Let's check." and Piko checks.
+// Only Piko and the player's character are in the treehouse, so after an answer that does not fit Piko
+// says "Let's check." and checks with the child.
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { talk as storyTalk, numberCards } from '../story.js';
@@ -31,12 +31,12 @@ const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const talk = (ctx, key) => storyTalk(ctx, HOUSE, key, { a: 'piko' });
 
 // After an answer by doing (balls into the track) nobody says the answer aloud, so the script says "Let's check."
-// itself: the player's character says it, and Piko checks.
+// itself: Piko says it (never the player's character after its own doing) and checks with the child.
 async function letsCheck(ctx) {
   if (ctx.checking) return;
   ctx.checker = 'piko';
-  ctx.checkSaidBy = 'player';
-  await ctx.say('player', talkLines().letsCheck);
+  ctx.checkSaidBy = 'piko';
+  await ctx.say('piko', talkLines().letsCheck);
   ctx.checking = true;
 }
 
