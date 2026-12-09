@@ -103,7 +103,7 @@ test('a short board is tried whatever the child says, slips into the water and i
     const i = text.indexOf('Splash!');
     if (i < 0) continue;
     splashed += 1;
-    assert.ok(text.slice(i).some((t) => ['It rests on both sides.', 'It lies on both banks.'].includes(t)), `seed ${seed}: no board across after the splash`);
+    assert.ok(text.slice(i).some((t) => ['It reaches both sides.', 'It lies on both sides of the ditch.'].includes(t)), `seed ${seed}: no board across after the splash`);
   }
   assert.ok(splashed > 0);
 });
@@ -115,7 +115,7 @@ test('when the footprints were counted wrong, they are counted again', async () 
     const { stage, asked } = await run(seed, { first: q, width: seed % 2 ? 3 : 5, age: 5 });
     if (!asked.includes(q)) continue;
     const text = said(stage);
-    if (text.includes('One was skipped.')) { recounted += 1; assert.ok(text.some((t) => /^(Three|Five) steps\.$/.test(t))); }
+    if (text.includes('We left one out.')) { recounted += 1; assert.ok(text.some((t) => /^That was (three|five) steps\.$/.test(t))); }
   }
   assert.ok(recounted > 0);
 });

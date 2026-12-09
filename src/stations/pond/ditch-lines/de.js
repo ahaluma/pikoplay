@@ -18,7 +18,7 @@ export default {
     [['p', 'Soll ich eins tragen?'], ['a', 'Ja, bitte.']],
     [['p', 'Darf ich auch ein Brett tragen?'], ['a', 'Ja. Du bist dran.']],
   ],
-  mixedUp: ['Durcheinander sieht man nicht, welches das längste ist.', 'So sieht man nicht, welches länger ist.'],
+  mixedUp: ['Wenn sie so durcheinander liegen, sieht man nicht, welches das längste ist.', 'So sieht man nicht, welches länger ist.'],
 
   // ---------- Die Blumen
   lookFlowers: ['Schau dir die Blumen drüben an.', 'Drüben blühen so viele Blumen.'],
@@ -26,18 +26,18 @@ export default {
   claimMore: { here: 'Hier sind mehr.', there: 'Drüben sind mehr.' },
   rightSay: (yes) => (yes ? 'Ja, das stimmt.' : 'Nein, das stimmt nicht.'),
   fewHere: (h) => `Hier sind nur ${ZAHL[h]}. Drüben sind ganz viele.`,
-  goThere: ['Da wollen wir hin.', 'Drüben riechen wir daran.'],
+  goThere: ['Da wollen wir hin.', 'Drüben können wir daran riechen.'],
 
   // ---------- Zwei Bretter (Eulentour ordnen.sehen, ordnen.gut)
-  stickHere: ['Hier liegt ein Stock. Da kommen die Bretter dran.', 'Mit dem Stock können wir vergleichen.'],
-  sticksOut: 'Das Ende steht vor. So sieht man es nicht.',
+  stickHere: ['Hier liegt ein Stock. Daran schieben wir die Bretter.', 'Mit dem Stock können wir die Bretter vergleichen.'],
+  sticksOut: 'Das Ende steht vor. So sieht man nicht, welches länger ist.',
   nowSee: ['Jetzt sieht man es gut.', 'Jetzt sieht man, welches länger ist.'],
   boardSay: ['Das obere.', 'Das untere.'],
   thisLonger: 'Das hier ist länger.',
   tryFirst: ['Das probieren wir zuerst aus.', 'Das probieren wir aus.'],
 
   // ---------- Die Reihe (Eulentour ordnen.kurz, ordnen.dann, ordnen.lang)
-  iOrder: ['Ich lege sie der Länge nach hin.', 'Ich ordne sie.'],
+  iOrder: ['Ich lege sie der Länge nach hin, vom kurzen zum langen.', 'Ich lege sie in eine Reihe.'],
   rowClaim: ['Jetzt liegen sie der Länge nach.', 'So. Vom kürzesten zum längsten.'],
   rowSay: (yes) => (yes ? 'Ja, die Reihe passt.' : 'Nein, die Reihe passt nicht.'),
   rowFits: ['Schau: Jedes Brett ist länger als das davor.', 'Jedes Brett ist ein bisschen länger als das davor.'],
@@ -63,7 +63,7 @@ export default {
   counted: (n) => (n === 1 ? 'Eine Fußspur.' : `${gross(ZAHL[n])} Fußspuren.`),
   stepsSay: (x) => (x === 1 ? 'Ein Schritt.' : `${gross(ZAHL[x])} Schritte.`),
   were: (n) => `${gross(ZAHL[n])} Schritte waren es.`,
-  skipped: 'Eine wurde übersprungen.',
+  skipped: 'Eine haben wir ausgelassen.',
   dry: ['Die Spuren trocknen schon.', 'Schau, die Spuren trocknen.'],
   mySteps: (n) => `Ich habe ${ZAHL[n]} Schritte gebraucht.`,
   smallSteps: (n) => `Ich habe ${ZAHL[n]} Schritte gebraucht. Meine Schritte sind kleiner.`,

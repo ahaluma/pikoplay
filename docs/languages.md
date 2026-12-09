@@ -41,7 +41,7 @@ A German text is not a translation of the English one. A sentence for a child of
 
 ## Sentences and checks
 
-`npm run check` holds every language's phrasings to the same rules as the English ones (`checkSentence(sentence, group, code)`): words per sentence by age group, no question tag ("oder?"), no negative question ("Ist das nicht …?"), no sounds or verdicts ("Hm", "Super", "Richtig"), no quotation marks, and no words on how to operate the game ("tipp an", "drück"). Each German phrasing uses exactly the terms of its question, so it is as hard as the English one, and only placeholders the English phrasings of the question use, because those are what a station fills in.
+`npm run check` holds every language's phrasings to the same rules as the English ones (`checkSentence(sentence, group, code)`): sentences in a row by age group (no limit on words per sentence; shorter is still better when it says the same), no question tag ("oder?"), no negative question ("Ist das nicht …?"), no sounds or verdicts ("Hm", "Super", "Richtig"), no quotation marks, and no words on how to operate the game ("tipp an", "drück"). Each German phrasing uses exactly the terms of its question, so it is as hard as the English one, and only placeholders the English phrasings of the question use, because those are what a station fills in.
 
 **Cases.** A placeholder can name a case: `{figure.dat}` ("den Enten"), `{who.acc}`. `{who}` is always who does something ("der Bär"). Character names in German come with their cases (`content/lang/de/names.js`).
 

@@ -37,7 +37,9 @@ test('nobody but the player is missing as asker, and the player never asks the c
 
 test('sentence rules', () => {
   assert.deepEqual(checkSentence('How many ducks are there?', 'little'), []);
-  assert.match(checkSentence('Tap every single one of the many many ducks now.', 'little')[0], /words/);
+  // No limit on words per sentence (decided 9 December 2026), only on sentences in a row.
+  assert.deepEqual(checkSentence('Look, every single one of the many hungry ducks is swimming over to us now.', 'little'), []);
+  assert.match(checkSentence('Look. The ducks. They come. How many?', 'little')[0], /sentences/);
   assert.match(checkSentence('Aren\'t there five?', 'middle')[0], /negative/);
   assert.match(checkSentence('Great, how many now?', 'middle')[0], /verdict/);
   assert.match(checkSentence('Tap each duck once.', 'middle')[0], /operate/);

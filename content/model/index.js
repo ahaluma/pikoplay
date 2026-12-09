@@ -91,9 +91,10 @@ export function allRequired(m, id, seen = new Set()) {
   return seen;
 }
 
-// Sentence rules per age group: words per sentence and sentences in a row. A placeholder counts as one word.
+// Sentence rules per age group: sentences in a row. There is no limit on words per sentence (decided 9 December
+// 2026): a short sentence is still better than a long one when it says the same, but clarity comes first.
 // A question may consist of a lead-in, the request and "Is that right?", hence one sentence more than talk.
-export const LIMITS = { little: { words: 6, sentences: 3 }, middle: { words: 10, sentences: 3 }, big: { words: 12, sentences: 4 }, school: { words: 14, sentences: 4 } };
+export const LIMITS = { little: { sentences: 3 }, middle: { sentences: 3 }, big: { sentences: 4 }, school: { sentences: 4 } };
 export const PLACEHOLDERS = ['things', 'figure', 'who', 'n', 'm', 'k', 'place', 'hideout'];
 // A placeholder may name a case where the language has cases: {figure.dat}, {who.acc} (src/play/visit.js, fill).
 export const CASES = ['nom', 'acc', 'dat'];
@@ -110,10 +111,6 @@ export function checkSentence(sentence, group, code = 'en') {
   const g = LIMITS[group];
   const sentences = sentence.split(/(?<=[.!?])\s+/).filter(Boolean);
   if (g && sentences.length > g.sentences) errors.push(`more than ${g.sentences} sentences.`);
-  for (const t of sentences) {
-    const n = t.split(/\s+/).filter((w) => /[\p{L}\d{]/u.test(w)).length;
-    if (g && n > g.words) errors.push(`${n} words in one sentence (at most ${g.words}).`);
-  }
   const r = PACKS[code]?.grammar?.sentence;
   if (!r) return [`no sentence rules for ${code}.`];
   for (const p of sentence.match(/\{[^}]*\}/g) ?? []) if (!placeholderBase(p)) errors.push(`unknown placeholder ${p}.`);
