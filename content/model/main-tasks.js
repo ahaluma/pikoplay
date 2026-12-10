@@ -107,6 +107,28 @@ export default [
     played: true,
   },
   {
+    // Eggs by the recipe (12b): as many eggs as the recipe shows dots (the same number as a model). Its own type,
+    // counting out by a model, not "one for each". Above
+    // it, from about 5 and a half: the muffins on the back of the recipe (a numeral, is the carton enough, how many
+    // are missing).
+    activity: 'bake-cake',
+    type: 'count-out',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'How many dots are those?' },
+      { question: 'N4:do', hint: 'Now I do not know how many dots there are.' },
+      { question: null, hint: 'Which dot has an egg already, and which not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 5]],
+    up: [
+      { event: 'bake-cake.muffins', age: 5.5, after: 5 },
+    ],
+    played: true,
+  },
+  {
     // A mat for everybody in the line (8c): up to five children wait. Above it: one goes home, one comes (the later
     // events of the visit).
     activity: 'slide-mats',

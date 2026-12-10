@@ -618,42 +618,28 @@ export default [
     setting: 'bake-cake',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5, 10],
+    ranges: [3, 5],
     occasions: ['We are baking a cake. The recipe shows how many eggs it needs.', 'The dough is started already; only the eggs are missing.'],
     orders: [
-      // A full carton: what comes first, fetch the eggs by the recipe, how many are still in the carton, crack
-      // them into the bowl, and while the cake bakes, clear up.
-      ['bake-cake.order', 'bake-cake.fetch', 'bake-cake.left', 'bake-cake.crack', 'bake-cake.carry'],
-      // The carton is nearly empty: are there enough, how many are missing, a new carton from the fridge, the
-      // eggs from two cartons, crack them, clear up.
-      ['bake-cake.enough', 'bake-cake.missing', 'bake-cake.new-carton', 'bake-cake.two-cartons', 'bake-cake.crack', 'bake-cake.carry'],
+      // What comes first (until 12a is a station of its own), then the main task (12b): as many eggs as the recipe
+      // shows. Above it, from about 5 and a half: the muffins on the back of the recipe show a numeral, and the
+      // carton may not be enough (12c).
+      ['bake-cake.order', 'bake-cake.eggs', 'bake-cake.muffins'],
     ],
     parents: {
-      why: 'An egg carton shows amounts in rows, so your child sees them at a glance. Fetching eggs by the recipe is counting out an amount; "are there enough?" is comparing.',
-      tip: 'When you bake, let your child count out the eggs and ask how many are still in the carton.',
+      why: 'Fetching eggs by the recipe is counting out an amount: as many eggs as dots. A numeral instead of dots, and "is the carton enough?", come later.',
+      tip: 'When you bake, let your child count out the eggs by the recipe, one egg for each one drawn.',
     },
     open: [{ id: 'bake-cake.stir', what: 'Who stirs? The dough is stirred until it is smooth.' }],
     end: 'the cake is baked and everybody gets a piece',
     events: [
       { id: 'bake-cake.order', what: 'Egg carton, bowl and oven: what do we do first, what comes next?',
         questions: ['M6:recognize', 'M6:predict', 'M6:check'], layout: 'row' },
-      { id: 'bake-cake.fetch', what: 'The recipe shows how many eggs. Take that many out of the carton.',
-        questions: [...ranged('N5:do'), 'N20:apply'], layout: 'row', required: true },
-      { id: 'bake-cake.left', what: 'The carton is not full any more. How many eggs are still in it?',
-        questions: [...ranged('N6:recognize', [3, 5]), 'N13:recognize'], layout: 'row' },
-      { id: 'bake-cake.enough', what: 'The carton is nearly empty. The recipe needs more: are there enough eggs?',
-        questions: ranged('N8-same:recognize'), layout: 'row', required: true },
-      { id: 'bake-cake.missing', what: 'There are not enough. How many eggs are missing?',
-        questions: ranged('N15:apply'), layout: 'row' },
-      { id: 'bake-cake.new-carton', what: 'A new carton from the fridge: the eggs we have and the missing ones. How many together?',
-        questions: [...ranged('N9-more:recognize'), ...ranged('N16:apply')], layout: 'row', arriving: true },
-      { id: 'bake-cake.two-cartons', what: 'The eggs came from two cartons. Take that many from the two cartons another way.',
-        questions: ranged('N14:do'), layout: 'side-by-side' },
-      { id: 'bake-cake.crack', what: 'Some eggs are cracked into the bowl already. How many are still lying there?',
-        questions: [...ranged('N9-fewer:recognize'), ...ranged('N17:apply')], layout: 'row' },
-      { id: 'bake-cake.carry', what: 'While the cake bakes we clear up: which is heavier to carry, the egg carton or the recipe?',
-        questions: ['M3:recognize'], layout: 'side-by-side' },
-    ],
+      { id: 'bake-cake.eggs', what: 'The recipe shows the eggs as dots. Get as many eggs out of the carton as the recipe shows; then they are cracked into the bowl, one for each dot.',
+        questions: [...ranged('N8-same:apply', [3, 5]), ...ranged('N8-same:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
+      { id: 'bake-cake.muffins', what: 'On the back of the recipe: muffins for tomorrow, with a numeral. How many eggs is that? Are the eggs left in the carton enough? How many are missing? They go on the shopping list.',
+        questions: ['N20:apply', ...ranged('N8-same:recognize', [5]), ...ranged('N15:apply', [5])], layout: 'row' },
+    ]
   },
   {
     // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js):

@@ -14,19 +14,20 @@ import whoComesAlong from '../src/stations/crossroads/who-comes-along.js';
 import bakeCake from '../src/stations/home/bake-cake.js';
 import layTable from '../src/stations/home/lay-table.js';
 import frogPond from '../src/stations/playground/frog-pond.js';
+import meadow from '../src/stations/pasture/meadow.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS = { 'feed-ducks': pond, 'who-comes-along': whoComesAlong, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond };
+const SCRIPTS = { 'feed-ducks': pond, 'who-comes-along': whoComesAlong, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond, meadow };
 const ONE = /^N9-(more|fewer)-/, MORE = /^N1[67]-/;
 // The events where something comes or goes.
-const EVENTS = ['who-comes-along.arrives', 'who-comes-along.leaves', 'bake-cake.new-carton', 'bake-cake.crack', 'frog-pond.forward', 'frog-pond.back'];
+const EVENTS = ['who-comes-along.arrives', 'who-comes-along.leaves', 'meadow.several-come', 'meadow.several-go', 'frog-pond.forward', 'frog-pond.back'];
 // Pip's hops name the pad he sits on, which may be the 1: only the questions about one hop are checked there.
 const PADS = ['frog-pond.forward', 'frog-pond.back'];
 
 async function answersOf(age, seed) {
   const random = seeded(seed);
-  let run = newRun(model, { age, stations: ['pond', 'crossroads', 'home', 'playground'], now: 1 });
+  let run = newRun(model, { age, stations: ['pond', 'crossroads', 'home', 'playground', 'pasture'], now: 1 });
   const out = [];
   let p;
   while ((p = thoroughPlan(model, run, { random }))) {
@@ -46,7 +47,10 @@ test('one more and one fewer say one; adding and taking away bring more than one
     for (const a of await answersOf(age, age * 7)) {
       if (!EVENTS.includes(a.event)) continue;
       if (ONE.test(a.question)) { seen.one += 1; assert.match(a.text, /\b(one|One|eins|Eins|eine|Eine|einer|ein Ei|ein Blatt)\b/, `${a.question}: ${a.text}`); }
-      if (MORE.test(a.question) && !PADS.includes(a.event)) { seen.more += 1; assert.doesNotMatch(a.text, /\b1\b/, `${a.question}: ${a.text}`); }
+      // At the meadow the animals there before may be one ("There was 1 cow, and 3 more came."): there only "1 more"
+      // must not be said.
+      const one = a.event.startsWith('meadow.') ? /\b(1|one) (more|fewer)\b|\b(1|One) (came|went|joined|left)\b/ : /\b1\b/;
+      if (MORE.test(a.question) && !PADS.includes(a.event)) { seen.more += 1; assert.doesNotMatch(a.text, one, `${a.question}: ${a.text}`); }
     }
   }
   assert.ok(seen.one > 0 && seen.more > 0, JSON.stringify(seen));
@@ -54,8 +58,8 @@ test('one more and one fewer say one; adding and taking away bring more than one
 
 test('the plan decides: the question about one comes first when the plan wants it first', () => {
   const ctx = (questions, asked = []) => ({ model, plan: { questions }, asked });
-  assert.equal(wantsOne(ctx(['N9-more-5:recognize', 'N16-5:apply']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), true);
-  assert.equal(wantsOne(ctx(['N16-5:apply', 'N9-more-5:recognize']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
-  assert.equal(wantsOne(ctx(['N9-more-5:recognize', 'N16-5:apply'], ['N9-more-5:recognize']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
-  assert.equal(wantsOne(ctx(['N6-3:recognize']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), null);
+  assert.equal(wantsOne(ctx(['N9-more-5:predict', 'N16-5:predict']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), true);
+  assert.equal(wantsOne(ctx(['N16-5:predict', 'N9-more-5:predict']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
+  assert.equal(wantsOne(ctx(['N9-more-5:predict', 'N16-5:predict'], ['N9-more-5:predict']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
+  assert.equal(wantsOne(ctx(['N6-3:recognize']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), null);
 });

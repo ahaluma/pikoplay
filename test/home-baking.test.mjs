@@ -1,6 +1,7 @@
-// Baking at home played through the visit runner with a fake stage: every event is staged, visits end with the
-// cake baked and as many eggs in it as the recipe needs, both ways through (a full carton, a nearly empty one)
-// are played, every answer plays out, the player's character only asks, and the German is German.
+// Eggs for the cake (12b) played through the visit runner with a fake stage: every event is staged, visits end with
+// the cake baked and an egg in it for every dot on the recipe, every answer plays out (an egg left over or a dot
+// without an egg shows how it fits; a wrong number for the muffins is counted on), the player's character only
+// asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -23,19 +24,16 @@ const sm = stateModels.find((s) => s.activity === 'bake-cake');
 const activity = model.activity['bake-cake'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
-const RANGE_EGGS = { 3: [2, 3], 5: [4, 5], 10: [6, 7, 8] };
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, player = PLAYERS[seed % 4], eggs = null } = {}) {
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = 1, first = null, player = PLAYERS[seed % 4], range = [3, 5][seed % 2] } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['home'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
-    const range = [3, 5, 10][seed % 3];
-    const e = eggs ?? RANGE_EGGS[range][seed % RANGE_EGGS[range].length];
     Object.assign(p, {
-      activity: 'bake-cake', group: GROUP(age), most: 5, anchorQuestions: [],
-      setup: { ...p.setup, guests, range, eggs: e },
+      activity: 'bake-cake', group: GROUP(age), most: 5, anchorQuestions: [], range,
+      setup: { ...p.setup, guests, range },
       questions: first ? [first, ...all.filter((q) => q !== first)] : all,
     });
     const stage = fakeStage({ answer });
@@ -81,44 +79,56 @@ test('the kitchen has the friends\' places, the table with its things, the fridg
   assert.ok(!thingPicture('recipe', 5).includes('>5<'));
 });
 
-test('300 visits end with the cake baked from as many eggs as the recipe needs, and both ways are played', async () => {
+test('300 visits end with the cake baked, an egg in it for every dot on the recipe, and nothing left on the table', async () => {
   const asked = new Set(), events = new Set();
-  let short = 0, full = 0;
   for (let seed = 1; seed <= 300; seed++) {
     const r = await run(seed, { answer: seed % 3 === 0 ? WRONG : undefined });
     assert.ok(r.asked.length <= r.plan.most);
     for (const q of r.asked) asked.add(model.question[q].type);
     for (const e of r.events) events.add(e);
     const v = r.after;
-    assert.ok(v.baking && v.cracked && v.cleared, `seed ${seed}: the cake was not baked`);
+    assert.ok(v.baking && v.cleared, `seed ${seed}: the cake was not baked`);
     assert.equal(v.yolks, v.eggs, `seed ${seed}: ${v.yolks} eggs in the dough, the recipe needs ${v.eggs}`);
+    assert.ok(v.ticked.every(Boolean), `seed ${seed}: a dot without its egg`);
     assert.deepEqual(v.row, [], `seed ${seed}: eggs left on the table`);
-    if (v.short) { short += 1; assert.ok(!r.events.includes('bake-cake.fetch')); } else { full += 1; assert.ok(r.events.includes('bake-cake.fetch')); }
+    assert.ok(r.events.includes('bake-cake.eggs'), `seed ${seed}: ${r.events}`);
   }
-  assert.ok(short > 30 && full > 30, `${short} short, ${full} full`);
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['M3:recognize', 'M6:check', 'M6:predict', 'M6:recognize', 'N13:recognize', 'N14:do', 'N15:apply', 'N16:apply', 'N17:apply', 'N20:apply', 'N5:do', 'N6:recognize', 'N8-same:recognize', 'N9-fewer:recognize', 'N9-more:recognize']);
+  assert.deepEqual([...asked].sort(), ['M6:check', 'M6:predict', 'M6:recognize', 'N15:apply', 'N20:apply', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check', 'N8-same:recognize']);
 });
 
-test('the eggs the child takes out stay on the table until somebody counts them against the recipe', async () => {
-  let fixed = 0, right = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    // The fake child takes out three eggs.
-    const { stage, asked, after } = await run(seed, { first: 'N5-3:do', age: 4, eggs: 2 + (seed % 2) });
-    if (!asked.includes('N5-3:do')) continue;
-    const text = said(stage);
-    if (after.eggs === 2) { assert.ok(text.includes("That's too many. I'll put some back."), `seed ${seed}`); fixed += 1; }
-    else { assert.ok(!text.includes("That's too many. I'll put some back."), `seed ${seed}`); right += 1; }
+test('the eggs end with every dot ticked and one result said by Piko', async () => {
+  for (let seed = 1; seed <= 60; seed++) {
+    const { stage } = await run(seed, { first: `N8-same-${[3, 5][seed % 2]}:apply`, answer: seed % 2 ? WRONG : undefined });
+    const results = stage.log.filter((l) => /^\w+ dots, \w+ eggs\. Just like the recipe\.$/.test(l.text ?? ''));
+    assert.equal(results.length, 1, `seed ${seed}`);
+    assert.equal(results[0].character, 'piko', `seed ${seed}`);
   }
-  assert.ok(fixed > 0 && right > 0, `${fixed} put back, ${right} right`);
 });
 
-test('a wrong count of the missing eggs plays out: somebody counts on from the eggs we have', async () => {
+test('too many eggs taken out: one is left over, and the guest notices', async () => {
+  let noticed = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // The fake child takes out three eggs; with five dots two dots stay without, with three it fits.
+    const { stage, asked } = await run(seed, { first: 'N8-same-5:apply', range: 5 });
+    if (!asked.includes('N8-same-5:apply')) continue;
+    const lines = stage.log.filter((l) => l.text);
+    const i = lines.findIndex((l) => /dots have no egg yet|still a dot without an egg/.test(l.text));
+    if (i < 0) continue;
+    assert.notEqual(lines[i].character, 'piko', `seed ${seed}: the guest notices`);
+    noticed += 1;
+  }
+  assert.ok(noticed > 10, `noticed ${noticed}`);
+});
+
+test('a wrong number of missing eggs for the muffins plays out: Piko counts on from the eggs in the carton', async () => {
   let counted = 0;
-  for (let seed = 1; seed <= 120; seed++) {
-    const { stage, asked } = await run(seed, { answer: WRONG, first: 'N15-3:apply', age: 6, eggs: 3 });
-    if (!asked.includes('N15-3:apply')) continue;
-    if (said(stage).includes('Two eggs. Then three. One is missing.')) counted += 1;
+  for (let seed = 1; seed <= 80; seed++) {
+    const { stage, asked } = await run(seed, { answer: WRONG, first: 'N15-5:apply', age: 6, range: 5 });
+    if (!asked.includes('N15-5:apply')) continue;
+    const text = said(stage);
+    assert.ok(text.some((t) => /enough for the muffins\.$/.test(t)), `seed ${seed}`);
+    if (text.some((t) => /^One egg\. Then .* missing\.$/.test(t))) counted += 1;
   }
   assert.ok(counted > 0, 'nobody counted on');
 });
@@ -141,7 +151,7 @@ test('in German everything said is German, with no placeholder left', async () =
   for (let seed = 1; seed <= 90; seed++) {
     const { stage } = await run(seed, { lang: 'de', answer: seed % 2 ? WRONG : undefined });
     for (const l of stage.log.filter((x) => x.text)) {
-      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|Let us|eggs?|carton|recipe|bowl|heavier)\b/, `seed ${seed}: "${l.text}"`);
+      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|Let us|eggs?|carton|recipe|bowl|dots?)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
 });
