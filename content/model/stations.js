@@ -80,8 +80,9 @@ export default [
     },
   },
   {
-    // The brook (Eulentour W1, docs/station-plans.md): the flood broke the bridge to the playground, and the
-    // friends mend it. The brook is reached by the playground sign: the bridge is on the way there.
+    // The brook (stations 6, 7 and 7c of the flow of 10 December 2026): the flood broke the bridge to the
+    // playground, and the friends mend it: the hole in the floor, the railing, or a long piece of railing with
+    // bundles. The brook is reached by the playground sign: the bridge is on the way there.
     id: 'brook', name: 'Brook', kind: 'place',
     wish: ['I want to cross the brook to the playground.', 'Let us go over the bridge to the playground.'],
     setup: {
@@ -92,7 +93,7 @@ export default [
         // How many boards the hole in the floor is wide: two or three, then up to five.
         { id: 'hole', what: 'boards missing in the floor', from: 2, to: 5, learning: true },
       ],
-      activities: ['mend-railing', 'mend-floor'],
+      activities: ['mend-floor', 'mend-railing', 'railing-bundles'],
     },
   },
   {

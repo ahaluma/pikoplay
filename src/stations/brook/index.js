@@ -14,8 +14,9 @@ import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
 import mendRailing from './mend-railing.js';
 import mendFloor from './mend-floor.js';
+import railingBundles from './railing-bundles.js';
 
-export const SCRIPTS = { 'mend-railing': mendRailing, 'mend-floor': mendFloor };
+export const SCRIPTS = { 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'railing-bundles': railingBundles };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

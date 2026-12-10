@@ -39,7 +39,6 @@ async function visit(seed, { first = null, hole = 2 + (seed % 4) } = {}) {
 const RESULT = {
   'M1:predict': (t) => t === EN.reachesLong,
   'M5:predict': (t) => /^(Two|Three|Four|Five) boards fit in\.$/.test(t),
-  'N18:predict': (t) => /^\w+ and \w+ more\. \w+ boards, \w+ hops\.$/.test(t),
   'N11:apply': (t) => /^The \w+ board\. It holds\.$/.test(t),
 };
 
@@ -82,18 +81,12 @@ test('the guest notices a hole or a board left over, and the places are counted 
   assert.ok(n > 15, `noticed ${n}`);
 });
 
-test('the guest hops the child\'s number; if it does not fit, Piko and the child count on from the old boards', async () => {
-  let n = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    const { said, asked } = await visit(seed, { first: withType('N18:predict') });
-    if (!asked.includes(withType('N18:predict'))) continue;
-    const text = said.map((l) => l.text);
-    assert.ok(text.some((t) => /^Then I'll hop/.test(t ?? '')), `seed ${seed}`);
-    const off = text.findIndex((t) => [...EN.notEnd, ...EN.tooFar].includes(t));
-    if (off < 0) continue;
-    n += 1;
-    assert.equal(said[off].character, GUEST);
-    assert.ok(said.slice(off).some((l) => l.answer === 'countAlong'), `seed ${seed}`);
+test('the visit ends with both sub-tasks brought together: "Long enough, and three boards. The hole is closed."', async () => {
+  for (let seed = 1; seed <= 40; seed++) {
+    const { said, events } = await visit(seed);
+    const text = said.map((l) => l.text).filter(Boolean);
+    const long = events.includes('mend-floor.board');
+    assert.ok(text.some((t) => (long ? /^Long enough, and \w+ boards\. The hole is closed\.$/ : /^\w+ boards\. The hole is closed\.$/).test(t)), `seed ${seed}: ${text.join(' | ')}`);
+    assert.ok(text.some((t) => EN.holdsNow.includes(t)), `seed ${seed}: no closing line`);
   }
-  assert.ok(n > 15, `counted on ${n}`);
 });

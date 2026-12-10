@@ -1,8 +1,11 @@
-// Mending the floor (content/model/activities.js): the bridge at the brook from Eulentour W1, the floor part,
-// kept small (docs/station-plans.md, the brook). The flood took boards out of the floor. Which board reaches
-// across both beams? One board is this wide: how many fit into the hole? As many come out of the box as the
-// child says, and the child lays them in. Up to the hole there were some already: how many with the new ones?
-// Then everybody walks onto the bridge: can you go to the fourth board?
+// The hole in the bridge (station 6 of the flow of 10 December 2026, plans/grober-verlauf-stationen.md). The
+// bridge has a hole, and we make it safe before anybody goes across. Which board reaches across both beams? One
+// board is this wide: how many fit into the hole? As many come out of the box as the child says, and the child
+// lays them in. Piko does the other sub-task and brings it together: "Long enough, and three boards. The hole is
+// closed." Then, if there is time, can you go to the fourth board? "Old and new boards together" is struck.
+//
+// The short frame: one line on arriving ("Oh, the bridge has a hole."), the boards lie there without talk, the
+// maths, "Now it holds.", and everybody goes across.
 //
 // Nobody judges an answer. Every answer plays out: the board the child picks is tried, as many boards come as
 // the child says, the child's character goes to the board the child taps. Afterwards somebody shows how it is
@@ -16,7 +19,7 @@
 // up to the last new board; the child's character tries the new board the child taps.
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { HAND_WAIT_MS } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { linesFor, text as storyText, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { SLATS, BOARDS, STAND, OFF, SLOT, SHELF, BOX, BOARD, ON, PICTURES, SIZE } from './scene.js';
@@ -25,7 +28,6 @@ const L = () => linesFor(LINES);
 const MOVE = 360;
 
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
-const talk = (ctx, key, a = ctx.friend()) => storyTalk(ctx, LINES, key, { a });
 const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
 const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
 const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
@@ -130,6 +132,7 @@ events['mend-floor.board'] = {
     await pikoSays(ctx, L().reachesLong);
     await ctx.stage.move(f.long, SHELF[0], MOVE);
     ctx.floor.model = f.long;
+    ctx.floor.long = true;
   },
 };
 
@@ -184,44 +187,6 @@ events['mend-floor.measure'] = {
     }
     await pikoSays(ctx, L().holeFits(n));
     await ctx.anyone(L().floorWhole);
-  },
-};
-
-// The guest wants to try the new boards: it hops onto the bridge, one hop on every board, up to the last new one.
-// Some old boards were there already and some new ones came: how many is that altogether (counting on)? The
-// guest hops that many; if it is not at the end, or too far, Piko and the child count on from the old boards.
-events['mend-floor.count-on'] = {
-  async show(ctx) {
-    const f = ctx.floor, n = f.hole[0], k = f.hole.length;
-    await guestSays(ctx, L().hopIntro);
-    return { n, k, total: n + k, shift: Math.floor(ctx.random() * 3) };
-  },
-  questions: {
-    'N18:predict': (ctx) => ({
-      vars: { n: ctx.facts.n, k: ctx.facts.k },
-      answer: { kind: 'number', options: numberCards(ctx.facts.total, ctx.facts.shift, { min: 1, max: 20 }) },
-      correct: ctx.facts.total, say: (v) => L().holeSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const { n, k, total } = ctx.facts, f = ctx.floor;
-    const hops = result?.value ?? total;
-    const g = ctx.character(guest(ctx));
-    await guestSays(ctx, L().hopN(hops));
-    for (let i = 0; i < Math.min(hops, BOARDS); i++) await ctx.stage.walk(g, ON[i], 260);
-    if (hops !== total) {
-      await guestSays(ctx, hops < total ? L().notEnd : L().tooFar);
-      // Counted on from the last old board: "Four." Then the child taps the new ones on.
-      await pikoSays(ctx, L().countOn);
-      ctx.invited = true;
-      ctx.countAlongSaid = true;
-      ctx.stage.point?.(floorId(n - 1));
-      await pikoSays(ctx, L().numberSay(n));
-      await countTogether(ctx, f.hole.map((i) => f.laid[i]), { from: n + 1 });
-      await ctx.stage.walk(g, ON[total - 1], 600);
-    }
-    await pikoSays(ctx, L().hopsResult(n, k, total));
-    await ctx.stage.walk(g, STAND[guest(ctx)] ?? STAND.guest, 800);
   },
 };
 
@@ -296,13 +261,9 @@ export default {
     }
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-    // The flood broke the bridge (Eulentour ankommen.*, schaden.boden).
-    await talk(ctx, 'arrive');
-    await tell(ctx, 'damageFloor');
-    // Who gets the boards out: it rotates through everybody, the player's character too (it only asks).
-    const getter = ctx.brings('boards');
-    if (getter === 'player') await talk(ctx, 'getBoardsMine');
-    else await tell(ctx, 'getBoards', getter);
+    await tell(ctx, 'arriveFloor', ctx.friend());
+    // Who gets the boards out: it rotates through everybody, the player's character too. No talk.
+    ctx.brings('boards');
     stage.change('box', PICTURES.boxOpen());
   },
   async end(ctx) {
@@ -312,12 +273,12 @@ export default {
     for (const i of open(ctx)) await layIn(ctx, await newBoard(ctx, SHELF[0]), i);
     if (f.model) await back(ctx, f.model);
     stage.change('box', PICTURES.box());
-    await talk(ctx, 'moveOn');
-    // Everybody tries the bridge: it holds. The playground behind it is for another outing, so they walk
-    // back the way they came, to the signpost.
+    // Piko brings both sub-tasks together: "Long enough, and three boards. The hole is closed."
+    await pikoSays(ctx, L().floorResult(f.hole.length, Boolean(f.long)));
+    await tell(ctx, 'holdsNow', ctx.friend());
+    // Everybody goes across: it holds. The playground behind it is for another outing, so they walk back the
+    // way they came, to the signpost.
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), ON[3 + i], 1600 + i * 250)));
-    await tell(ctx, 'holds');
-    await talk(ctx, 'goBack');
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y })));
   },
   events,

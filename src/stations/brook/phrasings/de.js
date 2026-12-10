@@ -29,18 +29,6 @@ const next = {
 };
 
 export default {
-  'P1:do': {
-    little: ['Legst du gleiche Latten zusammen?', 'Leg die Latten mit gleicher Farbe zusammen, bitte.'],
-    middle: ['Legst du die Latten nach Farben zusammen?', 'Leg die Latten nach Farben zusammen, bitte.'],
-    big: ['Die Latten liegen durcheinander. Legst du gleiche Farben zusammen?', 'Sortierst du die Latten nach Farben?'],
-    school: ['Die Latten liegen durcheinander. Sortierst du sie nach ihrer Farbe?', 'Sortier die Latten bitte: gleiche Farben zusammen.'],
-  },
-  'P1:check': {
-    little: ['{who} sagt: Die Latten sind sortiert. Stimmt das?', '{who} meint, alle Latten sind sortiert. Stimmt das?'],
-    middle: ['{who} sagt, die Latten sind nach Farben sortiert. Stimmt das?', '{who} meint, gleiche Latten liegen jetzt zusammen. Stimmt das?'],
-    big: ['{who} schaut auf die Latten und sagt: Alles ist sortiert. Stimmt das?', '{who} ist sicher, die Latten sind nach Farben sortiert. Stimmt das?'],
-    school: ['{who} behauptet, die Latten sind nach Farben sortiert. Stimmt das?', '{who} sagt, Latten mit gleicher Farbe liegen jetzt zusammen. Stimmt das?'],
-  },
   'P2:do': {
     little: ['Welche Latten kommen in die Lücken?', 'Schau auf den Plan. Welche Latte kommt wohin?'],
     middle: ['Schau auf den Plan. Welche Latten kommen in die Lücken?', 'Setzt du die Latten ein wie auf dem Plan?'],
@@ -97,12 +85,6 @@ export default {
     big: ['{who} zeigt auf ein paar Latten: Die kommen immer wieder. Stimmt das?', '{who} ist sicher, dieses Stück vom Geländer wiederholt sich. Stimmt das?'],
     school: ['{who} behauptet, das Geländer besteht immer wieder aus diesem Stück. Stimmt das?', '{who} sagt, diese Latten kommen immer wieder. Stimmt das?'],
   },
-  'N11:recognize': {
-    little: ['Fang links bei der ersten an. Welche ist die {place}?', 'Links ist die erste Latte. Wo ist die {place}?'],
-    middle: ['Wir zählen von links, mit der ersten Latte. Wo ist die {place}?', 'Zähl von links, ab der ersten Latte. Wo ist die {place}?'],
-    big: ['Die erste Latte ist ganz links. Welche ist dann die {place}?', 'Fang links bei der ersten Latte an. Welche ist die {place}?'],
-    school: ['Wir zählen von links, ab der ersten Latte. Welche Latte im Geländer ist die {place}?', 'Zähl die Latten von links, ab der ersten. Welche ist die {place}?'],
-  },
   'M1:predict': {
     little: ['Welches Brett ist lang genug?', 'Welches Brett reicht über das Loch?'],
     middle: ['Welches Brett ist lang genug für das Loch?', 'Schau beide an. Welches Brett reicht über das Loch?'],
@@ -114,12 +96,6 @@ export default {
     middle: ['Ein Brett ist so breit. Wie viele passen in das Loch?', 'Wie viele Bretter passen in das Loch?'],
     big: ['Ein Brett ist so breit. Wie viele Bretter passen in das Loch?', 'Bevor wir sie legen: Wie viele Bretter passen in das Loch?'],
     school: ['Ein Brett ist so breit. Wie viele davon passen in das Loch?', 'Überleg, bevor wir sie legen. Wie viele Bretter passen in das Loch?'],
-  },
-  'N18:predict': {
-    little: ['Da sind {n} alte Bretter und {k} neue. Wie viele sind es zusammen?', '{n} Bretter lagen schon da. Dann kamen {k} neue. Wie viele sind es zusammen?'],
-    middle: ['{n} alte Bretter lagen schon da. {k} neue sind dazugekommen. Wie viele Bretter sind es zusammen?', 'Es waren {n} Bretter, und {k} neue sind dazugekommen. Wie viele sind es jetzt?'],
-    big: ['{n} alte Bretter lagen schon da, und {k} neue sind dazugekommen. Wie viele Bretter sind es zusammen?', 'Zähl ab {n} weiter: {k} neue Bretter sind dazugekommen. Wie viele sind es zusammen?'],
-    school: ['Es lagen schon {n} alte Bretter da. Zähl weiter: {k} neue sind dazugekommen. Wie viele Bretter sind es zusammen?', 'Fang bei {n} an und zähl {k} weiter. Wie viele Bretter sind das zusammen?'],
   },
   'N11:apply': {
     little: ['Zähl von links und geh bitte auf {place}.', 'Zähl von links. Gehst du auf {place}?'],

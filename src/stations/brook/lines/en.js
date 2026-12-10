@@ -13,33 +13,11 @@ export default {
   // The floor's words (mend-floor.js).
   floorWords: { things: 'boards', figure: 'us', place: 'on the bridge', singular: { boards: '1 board' } },
   colour: (c) => COLOUR[c],
-  ordinal: (i) => ORDINAL[i],
 
   // ---------- Arriving (Eulentour ankommen.*, schaden.*)
-  arrive: [
-    [['a', '{Look|Look}, the bridge is broken.'], ['b?', 'There was a big flood last night.'], ['p', 'How do we get across now?'], ['a', "Let's fix it. The bridge box is over there."]],
-    [['a', 'Something is wrong with the bridge.'], ['b?', 'The water washed part of it away.'], ['p', 'Can we fix it?'], ['a', 'Yes. Everything we need is in the box.']],
-  ],
-  damage: ['Slats are missing in the railing.', 'There are gaps in the railing.'],
+  damage: ['The flood took some slats away.', 'Oh, slats are missing in the railing.'],
   // No slat is missing, but one stands in the wrong place.
   damageSwapped: ['The railing looks different from before.', 'The flood shook the railing.'],
-  // Who gets the slats out of the box: it rotates. getMine: the player's character, which only asks.
-  get: ["I'll get the slats out.", "I'll open the box."],
-  getMine: [[['p', 'Shall I get the slats out?'], ['a', 'Yes, please. Open the box.']]],
-
-  // ---------- Sorting (Eulentour sort.*)
-  muddled: ["The slats are all mixed up. We'll never find the right ones like this.", "What a mess. We can't find anything like this."],
-  iSort: ["I'll put the same colours together.", "I'll sort them."],
-  ownCloth: ['Every colour goes on its own cloth.', 'Each colour has its own cloth.'],
-  // The result after sorting: every colour with its own.
-  sorted: (cs) => `Now ${list(cs.map((c) => `${COLOUR[c]} is with ${COLOUR[c]}`))}.`,
-  claimSorted: ["I think they're all sorted now.", "I think they're all on the right cloths now."],
-  sortedSay: (yes) => (yes ? "Yes, they're sorted." : "I don't think they're sorted."),
-  iSortRest: "I'll put the rest on their cloths.",
-  takeCloths: ["I'll take the cloths to the railing.", "I'll carry the cloths over to the railing."],
-  noticeCloth: (c, m) => [`There's a ${COLOUR[c]} one with the ${COLOUR[m]} ones!`, `Oh, a ${COLOUR[c]} one is lying with the ${COLOUR[m]} ones!`],
-  lookCloths: ["Let's look at the cloths together.", 'Shall we look at the cloths together?'],
-  toItsOwn: (c) => `The ${COLOUR[c]} one goes to the ${COLOUR[c]} ones.`,
 
   // ---------- The railing (Eulentour gel.*)
   plan: ["Here's the plan.", 'The plan is in the lid.'],
@@ -59,7 +37,6 @@ export default {
   colourSay: (c) => `${cap(COLOUR[c])}.`,
   thisOne: 'This one.',
   fits: 'That one fits.',
-  takeAnother: "I'll take another one.",
   swapThis: 'We need to swap this one.',
   rest: "I'll put the others in.",
   goes: (cs) => `${cap(cs.map((c) => COLOUR[c]).join(', '))}.`,
@@ -89,14 +66,10 @@ export default {
   holdPlan: ["I'll hold the plan next to it. Look!", "Look, I'll hold the plan next to the railing."],
   pikoHoldsPlan: "I'll hold the plan under the railing.",
   // The bundles of spare slats for the next flood (P7).
-  bundles: ["For the next flood we'll keep spare slats in the box, tied in bundles. One bundle should be the piece that comes again and again.", "Let's tie spare slats into bundles for the next flood. One bundle should be the piece that comes again and again."],
   layAlong: ["I'll lay it along the railing.", "I'll hold it along the railing."],
   noticeBundle: ["Here it doesn't fit.", "Oh, here it doesn't match."],
   layRight: "Let's lay this one along.",
   mistakeBundle: ['Oh, I tied the wrong one.', 'Oops, my bundle was the wrong one.'],
-  // The wobbling slat (N11).
-  knockTight: "I'll knock it tight.",
-  countFromLeft: "Shall we count together, from the left? You tap, and I'll count along.",
   // The results, said after every answer.
   rowThen: (cs, c) => `${cap(cs.map((x) => COLOUR[x]).join(', '))}. Then comes ${COLOUR[c]}.`,
   atEnd: (cs, c) => `${cap(cs.map((x) => COLOUR[x]).join(', '))}. At the end comes ${COLOUR[c]}.`,
@@ -106,25 +79,11 @@ export default {
   // ---------- Again and again (Eulentour gel.kern*)
   coreSay: (cs) => `${cap(list(cs.map((c) => COLOUR[c])))}.`,
   claimCore: (cs) => `I've tied one already. ${cap(list(cs.map((c) => COLOUR[c])))}, again and again.`,
-  core: (cs) => (cs.length === 2
-    ? `${cap(COLOUR[cs[0]])} and ${COLOUR[cs[1]]}. Then again ${COLOUR[cs[0]]} and ${COLOUR[cs[1]]}.`
-    : `${cap(list(cs.map((c) => COLOUR[c])))}. Then it starts all over again.`),
-
-  // ---------- The wobbling slat (Eulentour gel.wackelt, gel.ichTe, gel.te, gel.locker)
-  feelsLoose: (i) => `Something wobbles when I lean on it. It's the ${ORDINAL[i]} slat from the left.`,
-  thisOne: 'This one.',
-  thisHolds: ["That one doesn't wobble.", 'That one holds.'],
-  countOrdinal: (i) => `${cap(ORDINAL[i])}.`,
-  wasLoose: (i) => `The ${ORDINAL[i]} one was loose. Now it holds.`,
 
   // ---------- The floor (Eulentour boden.*, hin.*)
-  damageFloor: ["There's a hole in the floor.", 'Boards are missing in the floor.'],
-  getBoards: ["I'll get the boards out.", "I'll open the box."],
-  getBoardsMine: [[['p', 'Shall I get the boards out?'], ['a', 'Yes, please. Open the box.']]],
   twoBoards: ['This one is long, and this one is short.', 'Here are two boards.'],
   boardSay: (long) => (long ? 'The long one.' : 'The short one.'),
   tryIt: "I'll try it.",
-  tooShort: "It's too short. It falls between the beams.",
   takeLong: "I'll take a long one.",
   oneWide: ['One board is this wide.', 'Look, one board is this wide.'],
   holeSay: (k) => (k === 1 ? 'One board.' : `${cap(NUMBER[k] ?? String(k))} boards.`),
@@ -135,7 +94,6 @@ export default {
   leftOverBoards: (k) => (k === 1 ? 'One board is left over. It goes back into the box.' : `${cap(NUMBER[k])} boards are left over. They go back into the box.`),
   holeFits: (n) => `${cap(NUMBER[n])} boards fit in.`,
   floorWhole: 'Now the floor is whole again.',
-  numberSay: (n) => `${cap(NUMBER[n])}.`,
   standOn: (i) => `I'm standing on the ${ORDINAL[i]} board.`,
   placeBoard: (i) => `the ${ORDINAL[i]} board`,
   thisBoard: 'This one.',
@@ -150,27 +108,21 @@ export default {
   noticeLeft: (k) => (k === 1 ? ['One board is left over.', "Oh, there's a board left over."] : [`${cap(NUMBER[k] ?? String(k))} boards are left over.`, `Oh, ${NUMBER[k] ?? k} boards are left over.`]),
   countHole: ["Let's count the places in the hole together.", 'Shall we count the places in the hole together?'],
   placesSay: (n) => `${cap(NUMBER[n])} places.`,
-  hopIntro: ["I want to try the new boards. I'll hop to the last new one, one hop on every board.", "Let me try the new boards! I'll hop up to the last new one, one hop on each board."],
-  hopN: (k) => (k === 1 ? "Then I'll hop once." : `Then I'll hop ${NUMBER[k] ?? k} times.`),
-  notEnd: ["I'm not at the end yet.", "Hm, I'm not at the last new one yet."],
-  tooFar: ["Oops, I've gone too far.", "Oops, I've hopped past the last new one."],
-  countOn: "Shall we count on together, from the old boards? You tap, and I'll count along.",
-  hopsResult: (n, k, t) => `${cap(NUMBER[n])} and ${NUMBER[k]} more. ${cap(NUMBER[t])} boards, ${NUMBER[t]} hops.`,
   mustHold: ['Every new board has to hold before we all go across.', 'Before we all go across, every new board has to hold.'],
   notTried: (i) => [`And the ${ORDINAL[i]} one? Nobody has tried it yet.`, `Nobody has stood on the ${ORDINAL[i]} one yet.`],
   countBoardsLeft: "Shall we count the boards together, from the left? You tap, and I'll count along.",
   boardHolds: (i) => `The ${ORDINAL[i]} board. It holds.`,
 
-  // ---------- Across (Eulentour hin.*, weiter.*)
-  holds: ['The bridge holds.', "It doesn't wobble any more."],
-  moveOn: [
-    [['a', 'We did it together.'], ['b?', 'Yes. The bridge is whole again.'], ['p', 'Shall we walk across it?'], ['a', 'Come on.']],
-    [['a', 'The box stays here, for next time.'], ['p', 'Can we step onto it now?'], ['a', 'Yes, come on.']],
-  ],
-  // The playground lies behind the bridge. Today they go back to the signpost.
-  goBack: [
-    [['p', 'Do we go on to the playground now?'], ['a', "Fixing it took a long time. Let's go back to the signpost first."], ['b?', 'The way to the playground is open again now.']],
-    [['a', 'Now everybody can get to the playground again.'], ['p', 'And where do we go?'], ['a', "Back to the signpost. Then we'll see."]],
-  ],
 
+  // ---------- The short frame and station 7c (the flow of 10 December 2026)
+  arriveFloor: ['Oh, the bridge has a hole.', 'Look, there is a hole in the bridge.'],
+  holdsNow: ['Now it holds.', 'Now the bridge holds again.'],
+  // "Long enough, and three boards. The hole is closed."
+  floorResult: (n, long) => (long ? `Long enough, and ${NUMBER[n]} boards. The hole is closed.` : `${cap(NUMBER[n])} boards. The hole is closed.`),
+  holdOn: ['Now we can hold on.', 'Now you can hold on again.'],
+  damageLong: ['Oh, a long piece of the railing is missing.', 'The flood took a long piece of the railing.'],
+  bundlesLong: ["Slat by slat takes too long. We'll always take a whole bundle out of the box.", "One slat at a time takes ages. Let's always take a whole bundle."],
+  outAgain: ["I'll take those out again.", 'Those come out again.'],
+  // "Red, blue, yellow, and again, and again. The railing is whole."
+  bundleResult: (cs) => `${cap(list(cs.map((c) => COLOUR[c])))}, and again, and again. The railing is whole.`,
 };

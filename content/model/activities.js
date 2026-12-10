@@ -334,10 +334,6 @@ export default [
     guests: [1, 1],
     ranges: [3],
     occasions: ['The flood broke the bridge. Let us mend it.', 'I want to cross the brook to the playground.'],
-    orders: [
-      ['mend-railing.sort', 'mend-railing.repair', 'mend-railing.core', 'mend-railing.wobble'],
-      ['mend-railing.sort', 'mend-railing.repair', 'mend-railing.wobble', 'mend-railing.core'],
-    ],
     parents: {
       why: 'Patterns are rules you can see: red, blue, red, blue. Whoever sees the rule can go on, find a mistake and build it with other colours.',
       tip: 'Lay a pattern with spoons and forks or with coloured blocks. Stop in the middle and ask: what comes next?',
@@ -347,15 +343,34 @@ export default [
     ],
     end: 'mended and across',
     events: [
-      { id: 'mend-railing.sort', what: 'The slats in the box are all mixed up. Same colours together.',
-        questions: ['P1:do', 'P1:check'], layout: 'spread' },
       { id: 'mend-railing.repair', what: 'Slats are missing. After the plan, or the plan stops, or one is swapped, or other colours.',
         questions: ['P2:do', 'P2:check', 'P3:do', 'P3:recognize', 'P3:predict', 'P3:check', 'P4:do', 'P4:recognize', 'P4:check',
           'P5:do', 'P5:recognize', 'P5:predict', 'P5:check', 'P6:do', 'P6:check'], layout: 'row', required: true },
-      { id: 'mend-railing.core', what: 'The railing is whole again. Which part comes again and again?',
-        questions: ['P7:recognize', 'P7:check'], layout: 'row' },
-      { id: 'mend-railing.wobble', what: 'One slat wobbles. Which one is it, counted from the start?',
-        questions: ['N11:recognize'], layout: 'row' },
+    ],
+  },
+  {
+    // A long piece of railing is missing (station 7c of the flow of 10 December 2026, from 5½). Slat by slat takes
+    // too long, so we always take a whole bundle out of the box: which bundle fits again and again? The chosen one
+    // is laid in from the left, again and again; where it does not match the plan, the guest notices.
+    id: 'railing-bundles',
+    name: 'Bundles for the railing',
+    station: 'brook',
+    setting: 'railing-bundles',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3],
+    occasions: ['The flood took a long piece of the railing. Let us mend it.', 'I want to cross the brook to the playground.'],
+    parents: {
+      why: 'Whoever finds the piece that comes again and again has found the rule of the pattern, and can build it as long as needed.',
+      tip: 'Lay a pattern with spoons and forks: spoon, fork, fork, spoon, fork, fork. Ask: which little group comes again and again?',
+    },
+    open: [
+      { id: 'railing-bundles.cross', what: 'Everybody walks across the mended bridge.' },
+    ],
+    end: 'mended and across',
+    events: [
+      { id: 'railing-bundles.bundle', what: 'A long piece is missing. Which bundle fits again and again? It is laid in from the left.',
+        questions: ['P7:recognize', 'P7:check'], layout: 'row', required: true },
     ],
   },
   {
@@ -371,7 +386,7 @@ export default [
     ranges: [3, 5],
     occasions: ['The flood broke the bridge. Let us mend it.', 'There is a hole in the bridge. We can fix it.'],
     orders: [
-      ['mend-floor.board', 'mend-floor.measure', 'mend-floor.count-on', 'mend-floor.cross'],
+      ['mend-floor.board', 'mend-floor.measure', 'mend-floor.cross'],
     ],
     parents: {
       why: 'Measuring starts with the question: how many of these fit? And a board only holds if it is long enough.',
@@ -386,8 +401,6 @@ export default [
         questions: ['M1:predict'], layout: 'side-by-side' },
       { id: 'mend-floor.measure', what: 'One board is this wide. How many fit into the hole? As many go in as the child says.',
         questions: ['M5:predict'], layout: 'row', required: true },
-      { id: 'mend-floor.count-on', what: 'Up to the hole there are some boards already. With the new ones, how many?',
-        questions: ['N18:predict'], layout: 'row' },
       { id: 'mend-floor.cross', what: 'On the mended bridge: a friend stands on one board. Can you go to the fourth?',
         questions: ['N11:apply'], layout: 'row' },
     ],
