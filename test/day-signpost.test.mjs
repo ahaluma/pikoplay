@@ -177,8 +177,8 @@ test('the guest of the day comes along to every place, and somebody always comes
   const old = plan(model, { age: 4 }, { stations: ['pond'], memory: { knobs: guestKnobs(model, {}, null, now) }, now, random: seeded(2) });
   assert.equal(old.setup.guests, 1);
   assert.ok(chooseGuest(old, 'fox', seeded(1)));
-  // Every place has a guest; only playing against Piko in the treehouse is Piko and the child on their own.
-  for (const a of model.activities) assert.deepEqual(a.guests, a.id === 'play-treehouse' ? [0, 0] : [1, 1], a.id);
+  // Every place has exactly one guest, playing in the treehouse too (memory is played by three).
+  for (const a of model.activities) assert.deepEqual(a.guests, [1, 1], a.id);
 });
 
 test('the friend wishes for a place where the child\'s goals can come up, not one visited today', () => {

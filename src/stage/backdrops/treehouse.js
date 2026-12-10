@@ -29,10 +29,12 @@ const READY = { x: 6.6, y: 6.85, gap: 0.45 };
 export const MACHINE = { x: 6.6, y: 5.0, out: { x: 7.45, y: 5.75 } };
 export const TRAY = { me: { x: 3.9, y: 6.7 }, piko: { x: 9.3, y: 6.7 } };
 const TRACK_HIGH = 5.3;
-// Memory: the cards lie in two rows on the rug; a pair found goes onto its finder's pile (where the trays lie);
-// afterwards the pairs lie in two rows, Piko's above and the child's below.
+// Memory for three: the cards lie in two rows on the rug; a pair found goes onto its finder's pile (the child's and
+// Piko's where the trays lie, the guest's at the right edge of the rug). Afterwards the pairs lie in two rows, the
+// guest's (or Piko's) above and the child's below; gap: how far apart they lie (one to one: the usual gap).
 export const MEMORY = { x: 6.6, gap: 0.85, rows: [5.55, 6.6] };
-const PAIRS = { x: 3.4, gap: 0.85, y: { piko: 5.55, me: 6.6 } };
+const PAIRS = { x: 3.4, gap: 0.85, y: { piko: 5.55, guest: 5.55, me: 6.6 } };
+const PILES = { ...TRAY, guest: { x: 10.6, y: 5.7 } };
 // The chalkboards: one for each game (balls, cards, beads, guessing the colour).
 const BOARDS = [11.0, 12.7, 14.4, 16.1];
 // Guessing the colour: the colour buttons on the rug between the trays, and the two pictures to choose the game at
@@ -62,7 +64,7 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'basket'                       the basket of balls     'ready'      the row in front of the track (17a)
 //   'machine', 'machine:out'       the ball machine, where a ball comes out
 //   'tray:me', 'tray:piko'         the trays of the ball machine          'track:high'   the track where the machine stood
-//   'pile:me', 'pile:piko'         the pairs found at memory              'row:me', 'row:piko'   the rows of pairs afterwards
+//   'pile:me', 'pile:piko', 'pile:guest'   the pairs found at memory      'row:me', 'row:piko', 'row:guest'   the rows afterwards
 //   'guess:0' to 'guess:2'         the colour buttons                     'choice:0', 'choice:1'   race or guess the colour
 //   'string'                       the string of beads                    'bag:me', 'bag:piko'   the bags to hide beads in
 export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'guess', 'choice', 'basket', 'ready', 'left', 'right'];
@@ -88,7 +90,7 @@ export function place(name, L) {
   if (a === 'machine' && b === undefined) return field(MACHINE.x, MACHINE.y, 0.9, 1.0);
   if (a === 'machine' && b === 'out') return field(MACHINE.out.x, MACHINE.out.y, 0.3, 0.3);
   if (a === 'tray') return TRAY[b] ? field(TRAY[b].x, TRAY[b].y, 1.4, 0.5) : null;
-  if (a === 'pile') return TRAY[b] ? field(TRAY[b].x, TRAY[b].y, 0.5, 0.5) : null;
+  if (a === 'pile') return PILES[b] ? field(PILES[b].x, PILES[b].y, 0.5, 0.5) : null;
   if (a === 'row') return PAIRS.y[b] ? field(PAIRS.x + 2.5 * PAIRS.gap, PAIRS.y[b], 3.0, 0.5) : null;
   if (a === 'string' && b === undefined) return field(STRING.x, STRING.y, 3.0, 0.35);
   if (a === 'bag') return BAG[b] ? field(BAG[b].x, BAG[b].y, 0.6, 0.55) : null;
@@ -261,7 +263,7 @@ export const cardAt = (i, n) => {
   const cols = n / 2, c = i % cols, r = Math.floor(i / cols);
   return { x: (MEMORY.x + (c - (cols - 1) / 2) * MEMORY.gap) * Q, y: MEMORY.rows[r] * Q };
 };
-export const pairAt = (side, j) => ({ x: (PAIRS.x + j * PAIRS.gap) * Q, y: PAIRS.y[side] * Q });
+export const pairAt = (side, j, gap = PAIRS.gap) => ({ x: (PAIRS.x + j * gap) * Q, y: PAIRS.y[side] * Q });
 // Where bead j of a string of n lies, and where star k of a side lies beside its bag at hiding beads.
 export const beadAt = (j, n) => ({ x: STRING.x * Q - ((n - 1) * STRING.gap * Q) / 2 + j * STRING.gap * Q, y: STRING.y * Q });
 export const starAt = (side, k) => ({ x: (BAG[side].x + (side === 'me' ? 1 : -1) * (0.9 + (k % 3) * 0.42)) * Q, y: (BAG[side].y + 0.2 - Math.floor(k / 3) * 0.42) * Q });

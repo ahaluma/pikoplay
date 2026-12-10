@@ -27,8 +27,8 @@ export default {
   'N8-more:recognize': {
     little: ['Who has more pairs?', 'Who found more pairs?'],
     middle: ['Who has more pairs?', 'Look at the rows. Who has more pairs?'],
-    big: ['Look at both rows. Who has more pairs?', 'Who has more pairs, you or me?'],
-    school: ['Compare the two rows. Who has more pairs?', 'Who found more pairs, you or me?'],
+    big: ['Look at both rows. Who has more pairs?', 'Who has more pairs, you or {who}?'],
+    school: ['Compare the two rows. Who has more pairs?', 'Who found more pairs, you or {who}?'],
   },
   'N19:recognize': {
     little: ['How many more {things} is that?', 'How many more {things} are there?'],

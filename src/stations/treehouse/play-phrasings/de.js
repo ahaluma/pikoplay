@@ -27,8 +27,8 @@ export default {
   'N8-more:recognize': {
     little: ['Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden?'],
     middle: ['Wer hat mehr Paare?', 'Schau die Reihen an. Wer hat mehr Paare?'],
-    big: ['Schau die beiden Reihen an. Wer hat mehr Paare?', 'Wer hat mehr Paare, du oder ich?'],
-    school: ['Vergleich die beiden Reihen. Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden, du oder ich?'],
+    big: ['Schau die beiden Reihen an. Wer hat mehr Paare?', 'Wer hat mehr Paare, du oder {who}?'],
+    school: ['Vergleich die beiden Reihen. Wer hat mehr Paare?', 'Wer hat mehr Paare gefunden, du oder {who}?'],
   },
   'N19:recognize': {
     little: ['Wie viele {things} sind es mehr?', 'Wie viele {things} mehr sind das?'],

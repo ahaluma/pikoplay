@@ -34,11 +34,12 @@ export const MACHINE = at('machine');
 export const MACHINE_OUT = at('machine:out');
 export const TRAY = { me: at('tray:me'), piko: at('tray:piko') };
 export const IN_TRAY = (side, j, n) => trayAt(side, j, n);
-// Memory: card i of n on the rug, the piles of pairs found, pair j of a side in its row afterwards, and the rows.
+// Memory: card i of n on the rug, the piles of pairs found, pair j of a side in its row afterwards (gap: how far
+// apart, the usual gap when they lie one to one), and the rows.
 export const CARD = (i, n) => cardAt(i, n);
-export const PILE = { me: at('pile:me'), piko: at('pile:piko') };
-export const PAIR = (side, j) => pairAt(side, j);
-export const ROW = { me: at('row:me'), piko: at('row:piko') };
+export const PILE = { me: at('pile:me'), piko: at('pile:piko'), guest: at('pile:guest') };
+export const PAIR = (side, j, gap) => pairAt(side, j, gap);
+export const ROW = { me: at('row:me'), piko: at('row:piko'), guest: at('row:guest') };
 // Hiding beads: the string, bead j of n on it, the bags, and star k of a side beside its bag.
 export const STRING = at('string');
 export const BEAD = (j, n) => beadAt(j, n);
