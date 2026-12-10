@@ -32,7 +32,8 @@ export function line(ctx, v, vars = {}) {
   }
   return fillLine(ctx, Array.isArray(v) ? ctx.pick(v) : v, vars);
 }
-export const piko = (ctx, v, vars) => ctx.say('piko', line(ctx, v, vars));
+// at: what Piko points at (src/play/visit.js, ctx.say).
+export const piko = (ctx, v, vars, at = null) => ctx.say('piko', line(ctx, v, vars), { at });
 
 // ---------- The stars on the chalkboards
 

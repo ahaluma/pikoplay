@@ -52,7 +52,7 @@ export default {
   noticeTwo: ["Now there are two that don't fit!", "Oh, now two don't fit!"],
   sayTogether: ["Shall we say the colours together, from the left? You tap, and I'll say them with you.", "Let's say the colours together, from the left. You tap, and I'll say them with you."],
   outThis: '{@it}This one comes out.',
-  outThese: 'These come out.',
+  outThese: '{@it}These come out.',
   // The help when a slat does not fit: how did it go, say the colours together, Piko puts in the first.
   howWasIt: ['How did it go again?', 'Hmm, how did it go again?'],
   iPutFirst: ["I'll put in the first slat.", "I'll start with the first slat."],

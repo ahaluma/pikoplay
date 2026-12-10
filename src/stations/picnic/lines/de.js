@@ -48,10 +48,10 @@ export default {
   // Eulentour dank.*
   thanks: ['Danke.', 'Das nehme ich gern.', 'Das sieht lecker aus.'],
   canIHaveOne: ['Bekomme ich {einen}?', 'Gibst du mir {einen} ab?'],
-  forYou: 'Hier, {der} ist für dich.',
-  forName: (name) => `{Der} ist für ${name.acc ?? name}.`,
-  putBack: ['{Den} legen wir zurück. Dann hat jeder {k}.', '{Der} kommt zurück auf das Tablett. So hat jeder {k}.'],
-  putBackMany: ['Die legen wir zurück. Dann hat jeder {k}.', 'Die kommen zurück auf das Tablett. So hat jeder {k}.'],
+  forYou: 'Hier, {@it}{der} ist für dich.',
+  forName: (name) => `{@it}{Der} ist für ${name.acc ?? name}.`,
+  putBack: ['{@it}{Den} legen wir zurück. Dann hat jeder {k}.', '{@it}{Der} kommt zurück auf das Tablett. So hat jeder {k}.'],
+  putBackMany: ['{@it}Die legen wir zurück. Dann hat jeder {k}.', '{@it}Die kommen zurück auf das Tablett. So hat jeder {k}.'],
   // Eulentour 6d.A1 „Du hast mehr als ich.“
   moreThanMe: (name) => (name ? `${cap(name.nom ?? name)} hat ja mehr als ich!` : 'Du hast ja mehr als ich!'),
   fewerThan: (name) => (name ? `${cap(name.nom ?? name)} hat ja weniger!` : 'Du hast ja weniger!'),
