@@ -108,8 +108,11 @@ export class ScriptStage {
     place(t.g, p.x, p.y, this.unit * f);
   }
 
+  // Where a thing is, or undefined when it is not on the stage (yet): scripts ask `where?.(id) ?? fallback`
+  // to add a place only once, the same as the fake stage in the tests.
   where(id) {
-    return { ...this.get(id).at };
+    const t = this.things.get(id);
+    return t ? { ...t.at } : undefined;
   }
 
   // A ring flashes around a thing or a character (by its drawing), so everybody looks there.

@@ -36,6 +36,15 @@ import softPatterns from '../src/stations/home/soft-patterns.js';
 import crossDitch from '../src/stations/pond/cross-ditch.js';
 import meadow, { allThere } from '../src/stations/pasture/meadow.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
+import { layout as crossroadsLayout } from '../src/stage/backdrops/crossroads.js';
+import { layout as pondLayout } from '../src/stage/backdrops/pond.js';
+import { layout as ditchLayout } from '../src/stage/backdrops/ditch.js';
+import { layout as meadowLayout } from '../src/stage/backdrops/meadow.js';
+import { layout as picnicLayout } from '../src/stage/backdrops/picnic.js';
+import { layout as brookLayout } from '../src/stage/backdrops/brook.js';
+import { layout as playgroundLayout } from '../src/stage/backdrops/playground.js';
+import { layout as homeLayout } from '../src/stage/backdrops/home.js';
+import { layout as treehouseLayout } from '../src/stage/backdrops/treehouse.js';
 import { seeded } from '../tools/simulate.mjs';
 
 import tidyTreehouse from '../src/stations/treehouse/tidy-treehouse.js';
@@ -43,6 +52,17 @@ import bakeOrder from '../src/stations/home/bake-order.js';
 import laySpoons from '../src/stations/home/lay-spoons.js';
 import playTreehouse from '../src/stations/treehouse/play-treehouse.js';
 const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'pick-flowers': pickFlowers, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'railing-bundles': railingBundles, ...SLIDE_SCRIPTS, ...VAN_SCRIPTS, 'frog-pond': frogPond, ...SEESAW_SCRIPTS, 'bake-order': bakeOrder, 'bake-cake': bakeCake, 'lay-table': layTable, 'lay-spoons': laySpoons, 'tidy-room': tidyRoom, 'hide-seek': hideSeek, 'shape-box': shapeBox, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow, 'all-there': allThere };
+
+// The seats of the backdrop each activity plays on (the stations' index.js), so a character without a seat
+// fails here as it does on the real stage.
+const ROOM = { 'bake-order': 'kitchen', 'bake-cake': 'kitchen', 'lay-table': 'dining', 'lay-spoons': 'dining', 'tidy-room': 'bedroom', 'hide-seek': 'bedroom', 'shape-box': 'bedroom', 'build-stairs': 'jumping', 'soft-shapes': 'jumping', 'soft-patterns': 'jumping' };
+const BY_STATION = { crossroads: crossroadsLayout, pasture: meadowLayout, picnic: picnicLayout, brook: brookLayout, playground: playgroundLayout, treehouse: treehouseLayout };
+export function seatsOf(activity) {
+  if (ROOM[activity]) return homeLayout(ROOM[activity]).seats;
+  if (['pick-flowers', 'cross-ditch'].includes(activity)) return ditchLayout().seats;
+  const station = model.activity[activity].station;
+  return (station === 'pond' ? pondLayout : BY_STATION[station])().seats;
+}
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {
@@ -62,7 +82,7 @@ async function playRun(age, seed, stations = STATION_IDS) {
   while ((p = thoroughPlan(model, run, { random }))) {
     plans.push(p);
     const sm = stateModels.find((s) => s.activity === p.activity);
-    const r = await playVisit({ model, sm, plan: p, script: SCRIPTS[p.activity], stage: fakeStage({ answer: chance(random) }), cast: { player: 'smiley', guest: p.setup.guests ? 'bear' : null }, state: { profile: { age } }, day: '2027-01-01', random });
+    const r = await playVisit({ model, sm, plan: p, script: SCRIPTS[p.activity], stage: fakeStage({ answer: chance(random), seats: seatsOf(p.activity) }), cast: { player: 'smiley', guest: p.setup.guests ? 'bear' : null }, state: { profile: { age } }, day: '2027-01-01', random });
     run = afterVisit(model, run, p, r.state, 2);
     assert.ok(plans.length < 200, 'the run ends');
   }
