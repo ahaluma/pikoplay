@@ -44,5 +44,6 @@ export default [
     start: [[0, 3], [5, 5]],
     top: [[0, 5], [5, 10]],
     up: [{ activity: 'dive-ducks', age: 5, after: 5 }],
+    played: true,
   },
 ];

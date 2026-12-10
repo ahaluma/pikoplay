@@ -6,7 +6,7 @@
 import { model } from '../content/model/index.js';
 import stateModels from '../content/model/states/index.js';
 import { situation, successors } from '../src/core/state-tree.js';
-import { plan, chooseQuestion, recordAnswer, rememberVisit, status, known, anchorState } from '../src/core/controller.js';
+import { plan, chooseQuestion, recordAnswer, recordTaskVisit, rememberVisit, status, known, anchorState } from '../src/core/controller.js';
 import { done } from '../src/core/anchor-probe.js';
 
 const sm = Object.fromEntries(stateModels.map((s) => [s.activity, s]));
@@ -25,6 +25,20 @@ export function visit(state, memory, { day, now, answer, random, stations = null
   const model_ = sm[p.activity];
   let s = model_.start(p.setup);
   const asked = [];
+  // A ladder (content/model/main-tasks.js): from the start level down while the answer does not fit; the lowest
+  // level always ends solved.
+  if (p.task && model.mainTask[p.activity]?.played) {
+    let solvedAt = p.task.levels.at(-1).level;
+    for (const lv of p.task.levels) {
+      if (!lv.question) { solvedAt = lv.level; break; }
+      asked.push(lv.question);
+      const ok = answer(lv.question);
+      state = recordAnswer(model, state, { question: lv.question, correct: ok, day, level: lv.level });
+      if (ok) { solvedAt = lv.level; break; }
+    }
+    state = recordTaskVisit(state, p.task, solvedAt);
+    return { state, memory: rememberVisit(model, memory, p, now), plan: p, asked };
+  }
   while (s.part !== 'end') {
     const q = chooseQuestion(p, situation(model, model_, s), { asked });
     if (q) { asked.push(q); state = recordAnswer(model, state, { question: q, correct: answer(q), day }); }
@@ -34,7 +48,7 @@ export function visit(state, memory, { day, now, answer, random, stations = null
   return { state, memory: rememberVisit(model, memory, p, now), plan: p, asked };
 }
 
-const childFrom = (state) => ({ age: state.profile.age, anchors: state.anchors ?? {}, knowledge: state.knowledge ?? {} });
+const childFrom = (state) => ({ age: state.profile.age, anchors: state.anchors ?? {}, knowledge: state.knowledge ?? {}, tasks: state.tasks ?? {} });
 
 // Plays `days` days with `visits` visits each. skill: how likely the child answers correctly (0 to 1).
 export function simulate({ age, skill = 0.9, days = 20, visits = 2, seed = 1, stations = null }) {

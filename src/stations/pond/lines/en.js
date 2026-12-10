@@ -62,12 +62,20 @@ export default {
   putOutN: (n) => `I'll put out ${en(n, 'piece', 'pieces')}.`,
   // What the guest claims, said in its own words before it asks the child for help (docs/concept.md, "The story
   // comes first"). A claim may be wrong; nobody says so, the scene shows it.
-  claimPieces: (n) => `That makes ${en(n, 'piece', 'pieces')}, one for each duck.`,
   claimEnough: { little: ["That's enough.", "I think that's enough."], middle: ["I think that's enough.", 'That should be enough for all of them.'], big: ["I think that's enough. But I'm not quite sure.", 'That should be enough for all of them.'] },
   right: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
   breadAndDucks: (b, n) => `${En(b, 'piece', 'pieces')}, and ${en(n, 'duck', 'ducks')}.`,
   feedNow: "Look, they're coming over to us. Now we can feed them.",
   keepIt: "We'll keep it for later.",
+  // ---------- The ladder (plans/hauptaufgabe-stufen-konzept.md): what the guest says out of its own need when the
+  // visit goes down, and what Piko suggests then. Never "you did …": the guest speaks of itself.
+  hintHowMany: ["I'd need to know how many ducks there are first.", 'How many ducks are there, anyway?'],
+  hintCount: ["Now I don't know how many there are.", "Now I'm all mixed up. How many are there?"],
+  hintEach: ["Who has something already, and who hasn't?", 'Which duck has got something already?'],
+  eachTogether: ["Come on, let's take each duck its piece. One for this one, one for that one.", "Let's give each duck its piece. One for this one, one for that one."],
+  needN: (n) => (n === 1 ? 'One duck, so we need one piece.' : `${W(n)} ducks, so we need ${word(n, 'en')} pieces.`),
+  addN: (k) => (k === 1 ? "Then I'll put one more out." : `Then I'll put ${word(k, 'en')} more out.`),
+  takeN: (k) => (k === 1 ? "Then I'll take one away." : `Then I'll take ${word(k, 'en')} away.`),
   fetchMore: 'Can you get more bread from the bag?',
   getMore: (k) => `I'll get ${word(k, 'en')} more from the bag.`,
   // ---------- The frame of a short visit (the flow of 10 December 2026): one line on arrival, one to close.

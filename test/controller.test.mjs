@@ -93,10 +93,12 @@ test('learning knobs take values of the target range', () => {
 });
 
 test('the controller sets up the pond so that the goals can be asked', () => {
-  const p = plan(m, { age: 4 }, { random: fixed(0.5) });
+  // Feeding the ducks is a ladder (content/model/main-tasks.js): at 4 it starts on saying the number, up to 3.
+  const p = plan(m, { age: 4 }, { stations: ['pond'], random: fixed(0.5) });
   assert.equal(p.activity, 'feed-ducks');
-  assert.equal(p.range, 5);
-  assert.ok(p.setup.ducks >= 4 && p.setup.ducks <= 5, JSON.stringify(p.setup));
+  assert.equal(p.range, 3);
+  assert.equal(p.task.start, 1);
+  assert.ok(p.setup.ducks >= 2 && p.setup.ducks <= 3, JSON.stringify(p.setup));
   assert.ok(p.anchorQuestions.length + p.questions.length > 0);
   assert.equal(p.group, 'middle');
 });
@@ -106,7 +108,7 @@ test('the memory keeps knobs believable for a week', () => {
   const g = goals(m, { age: 4 });
   const memory = { knobs: { 'pond.guests': { value: 1, time: 0 } } };
   assert.equal(chooseSetup(m, a, g, { memory, now: 1000, random: fixed(0) }).values.guests, 1);
-  const p = plan(m, { age: 4 }, { random: fixed(0.5) });
+  const p = plan(m, { age: 4 }, { stations: ['pond'], random: fixed(0.5) });
   const after = rememberVisit(m, {}, p, 5);
   assert.deepEqual(after.today, ['pond']);
   assert.equal(after.last.pond, 'feed-ducks');

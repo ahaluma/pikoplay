@@ -8,7 +8,11 @@ test('simulated children of every age get questions and secure skills at the pon
     // The pond is kept simple: a three-year-old has done most of it within the first week or two.
     assert.ok(r.questions > 10, `age ${age}: ${r.questions} questions`);
     assert.ok(r.secure.length >= 1, `age ${age}: nothing secure`);
-    assert.ok(r.anchorsDone.includes('count'), `age ${age}: counting border not found`);
+    // Feeding the ducks is a ladder (content/model/main-tasks.js): every age reaches the main task within the weeks,
+    // and the range grows once it is secure. Whoever solves the main task needs no placement for counting.
+    const ducks = r.state.tasks?.['one-each'];
+    assert.equal(ducks?.last, 0, `age ${age}: the main task was never reached`);
+    assert.ok(ducks.range >= 5, `age ${age}: the range never grew (${ducks.range})`);
   }
 });
 
