@@ -98,7 +98,7 @@ export default [
   },
   {
     // The playground (Eulentour S1 to S4, docs/station-plans.md): reached by the playground sign, over the
-    // bridge. The slide first; the ice-cream van, the frog pond, the seesaw and the sandpit follow.
+    // bridge. The slide first; the ice-cream van, the little train, the frog pond, the seesaw and the sandpit follow.
     id: 'playground', name: 'Playground', kind: 'place',
     wish: ['I want to go to the playground.', 'Let us go and slide.'],
     setup: {
@@ -112,7 +112,7 @@ export default [
         // How many children of the playground queue in front of us at the ice-cream van: one, then up to three.
         { id: 'ahead', what: 'children in front of us at the ice-cream van', from: 1, to: 3, learning: true },
       ],
-      activities: ['slide-turn', 'slide-mats', 'ice-cream-van', 'frog-pond', 'seesaw', 'sandpit'],
+      activities: ['slide-turn', 'slide-mats', 'ice-cream-van', 'little-train', 'frog-pond', 'seesaw', 'sandpit'],
     },
   },
   {

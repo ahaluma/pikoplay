@@ -567,6 +567,24 @@ Object.assign(PICTURE, {
   },
   berries: () => '<ellipse cx="0" cy="9" rx="15" ry="3.5" fill="#0002"/><g fill="#3f4f9e" stroke="#2c3874" stroke-width="1.8"><circle cx="-8" cy="2" r="6.5"/><circle cx="8" cy="2" r="6.5"/><circle cx="0" cy="-5" r="6.5"/></g><g fill="#fff" opacity=".35"><circle cx="-10" cy="0" r="1.8"/><circle cx="6" cy="0" r="1.8"/><circle cx="-2" cy="-7" r="1.8"/></g>',
 });
+// The little train on the playground: the locomotive faces right, with an open seat for the driver at its back; a car is a tub on two wheels, open above, with a coupling to the right. i: the colour.
+const CAR_COLOURS = [['#f25f5c', '#c23b38'], ['#5aa3e8', '#2f7fd0'], ['#ffd23f', '#d1a516'], ['#6dbb55', '#4f8f3a'], ['#b48cff', '#8a62d6']];
+Object.assign(PICTURE, {
+  locomotive: () => {
+    const wheel = (x) => `<circle cx="${x}" cy="33" r="12" fill="#3b3b3b"/><circle cx="${x}" cy="33" r="4.5" fill="#bbb"/>`;
+    return `<rect x="-62" y="-6" width="56" height="34" rx="5" fill="#f25f5c" stroke="#c23b38" stroke-width="3"/>
+  <rect x="-10" y="-4" width="66" height="32" rx="14" fill="#2f7fd0" stroke="#1f5f9f" stroke-width="3"/>
+  <rect x="36" y="-30" width="12" height="28" rx="3" fill="#3b3b3b"/><rect x="32" y="-34" width="20" height="7" rx="3" fill="#3b3b3b"/>
+  <circle cx="58" cy="12" r="6" fill="#ffd23f" stroke="#d1a516" stroke-width="2"/>${wheel(-36)}${wheel(4)}${wheel(38)}`;
+  },
+  'train-car': (i = 0) => {
+    const [fill, line] = CAR_COLOURS[i % CAR_COLOURS.length];
+    const wheel = (x) => `<circle cx="${x}" cy="27" r="9" fill="#3b3b3b"/><circle cx="${x}" cy="27" r="3.5" fill="#bbb"/>`;
+    return `<path d="M40 12 H54" stroke="#4c5a66" stroke-width="5" stroke-linecap="round"/>
+  <rect x="-42" y="-20" width="84" height="40" rx="9" fill="${fill}" stroke="${line}" stroke-width="3"/>
+  <rect x="-42" y="-22" width="84" height="8" rx="4" fill="#fff8" stroke="${line}" stroke-width="2"/>${wheel(-24)}${wheel(24)}`;
+  },
+});
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying', 'duck-under']);
 
@@ -589,7 +607,7 @@ export const THING_SIZE = {
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
-  'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18], hand: [30, 44],
+  'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18], hand: [30, 44], locomotive: [62, 46], 'train-car': [44, 30],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
   plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'sun-hat': [24, 14], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],

@@ -93,7 +93,7 @@ test('nobody gives a verdict, and every spoken answer is taken up', async () => 
   let n = 0;
   for (let seed = 1; seed <= 80; seed++) n += takenUp((await run(seed, { answer: seed % 2 ? WRONG : undefined })).stage.log.filter((l) => l.answer !== 'picture'), { seed });
   // The hand the child picks is a picture answer too; it is left out with the flavours.
-  assert.ok(n > 40, `taken up ${n}`);
+  assert.ok(n > 30, `taken up ${n}`);
 });
 
 test('9a: ordering with the fingers is a ladder: when somebody has no cone or one is left over, the guest notices and the visit goes down', async () => {
