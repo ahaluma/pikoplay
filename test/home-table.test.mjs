@@ -1,6 +1,5 @@
 // Eating at home played through the visit runner with a fake stage: every event is staged, visits end with
-// everybody at a laid table (a plate, a chair, a napkin and the spoon on the right for each) and the cake shared
-// fairly, every answer plays out, the player's character only asks, and the German is German.
+// everybody at the table with a plate and a chair (and the spoon on the right), every answer plays out, the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -78,7 +77,7 @@ test('the dining room has five places with plate, napkin, spoon and chair, spare
   assert.ok(thingPicture('dish', 1) !== thingPicture('dish', 0));
 });
 
-test('300 visits end with everybody at a laid table, the cake shared fairly and the visitors gone home', async () => {
+test('300 visits end with a plate and a chair for everybody, the spoons on the right and the visitors gone home', async () => {
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 300; seed++) {
     const r = await run(seed, { answer: seed % 3 === 0 ? WRONG : undefined });
@@ -87,32 +86,27 @@ test('300 visits end with everybody at a laid table, the cake shared fairly and 
     for (const e of r.events) events.add(e);
     const v = r.after;
     assert.equal(v.plates, v.total, `seed ${seed}: ${v.plates} plates for ${v.total}`);
+    assert.deepEqual(v.ready, [], `seed ${seed}: plates left on the dresser`);
     const seats = [2, 1, 3, 0, 4].slice(0, v.total);
     for (const s of seats) {
       assert.ok(v.chair.has(s), `seed ${seed}: no chair at ${s}`);
-      assert.ok(v.napkin[s], `seed ${seed}: no napkin at ${s}`);
-      assert.equal(v.spoon[s]?.side, 'r', `seed ${seed}: spoon at ${s}`);
-      assert.equal(v.cake.on[s]?.length, v.cake.each, `seed ${seed}: cake at ${s}`);
+      if (r.events.includes('lay-table.spoons')) assert.equal(v.spoon[s]?.side, 'r', `seed ${seed}: spoon at ${s}`);
     }
-    assert.deepEqual(v.cake.pieces, [], `seed ${seed}: pieces left on the cake`);
     assert.ok(v.ate, `seed ${seed}: nobody ate`);
-    assert.ok(v.visitors.length >= 1 && v.roles.every((r) => !r.startsWith('visitor')), `seed ${seed}: visitors`);
-    assert.ok(r.events.includes('lay-table.plates') && r.events.includes('lay-table.doorbell'), `seed ${seed}: ${r.events}`);
+    assert.ok(v.visitors.length >= 1 && v.roles.every((x) => !x.startsWith('visitor')), `seed ${seed}: visitors`);
+    assert.equal(r.events[0], 'lay-table.plates', `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['N12:apply', 'N12:do', 'N15:apply', 'N16:apply', 'N19:apply', 'N5:do', 'N6:predict', 'N8-same:recognize', 'N9-more:apply', 'S3:check', 'S3:do', 'S4:recognize']);
+  assert.deepEqual([...asked].sort(), ['N19:apply', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check', 'S3:check', 'S3:do']);
 });
 
-test('the plates the child brings stay on the table until somebody counts them', async () => {
-  let back = 0;
+test('the plates end with everybody holding one, and one result said by Piko', async () => {
   for (let seed = 1; seed <= 60; seed++) {
-    // The fake child puts out three plates; two are needed.
-    const { stage, asked } = await run(seed, { first: 'N5-3:do', guests: 0, table: 3 });
-    if (!asked.includes('N5-3:do')) continue;
-    assert.ok(said(stage).includes('One plate is left over. It goes back.'), `seed ${seed}`);
-    back += 1;
+    const { stage } = await run(seed, { first: 'N8-same-5:apply', answer: seed % 2 ? WRONG : undefined });
+    const results = stage.log.filter((l) => /^We are \w+, \w+ plates?\. Everybody has one\.$/.test(l.text ?? ''));
+    assert.equal(results.length, 1, `seed ${seed}`);
+    assert.equal(results[0].character, 'piko', `seed ${seed}`);
   }
-  assert.ok(back > 0);
 });
 
 test('a spoon laid on the left stays there until somebody goes round the table', async () => {
@@ -136,15 +130,16 @@ test('a spoon laid on the left stays there until somebody goes round the table',
   assert.ok(moved > 0);
 });
 
-test('a wrong number of plates at the door plays out: somebody counts them and fetches or takes back', async () => {
-  let counted = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    const { stage, asked } = await run(seed, { first: 'N9-more-5:apply', answer: WRONG, age: 5, table: 4 });
-    if (!asked.includes('N9-more-5:apply')) continue;
-    const text = said(stage);
-    if (text.some((t) => /plates? (is|are) left over|still missing/.test(t))) counted += 1;
+test('too few plates play out: somebody is left without one, and the guest notices', async () => {
+  let noticed = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // The fake child puts out one plate only.
+    const few = (spec, first) => (spec.kind === 'putOut' ? (async () => { await spec.onPut(); return true; })() : WRONG(spec, first));
+    const { stage, asked } = await run(seed, { first: 'N8-same-5:apply', answer: few });
+    if (!asked.includes('N8-same-5:apply')) continue;
+    if (said(stage).some((t) => /haven't got a plate|hasn't got a plate/.test(t))) noticed += 1;
   }
-  assert.ok(counted > 0, 'nobody counted the plates');
+  assert.ok(noticed > 0, 'nobody noticed');
 });
 
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {

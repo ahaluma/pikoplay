@@ -124,4 +124,22 @@ export default [
     up: [{ activity: 'ice-cream-scoops', age: 6, after: 3 }],
     played: true,
   },
+  {
+    // Eating at home (13a): a plate for each of us, the visitors included, four or five. Above it, from 6: how many
+    // chairs are missing (the later event of the visit).
+    activity: 'lay-table',
+    type: 'one-each',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'How many plates do I have to get?' },
+      { question: 'N4:do', hint: 'Now I do not know how many we are.' },
+      { question: null, hint: 'Who has a plate already, and who not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [5],
+    start: [[0, 5]],
+    top: [[0, 5]],
+    up: [{ event: 'lay-table.chairs', age: 6, after: 5 }],
+    played: true,
+  },
 ];

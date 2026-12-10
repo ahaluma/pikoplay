@@ -20,7 +20,7 @@ import { seeded } from '../tools/simulate.mjs';
 const SCRIPTS = { 'feed-ducks': pond, 'who-comes-along': whoComesAlong, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond };
 const ONE = /^N9-(more|fewer)-/, MORE = /^N1[67]-/;
 // The events where something comes or goes.
-const EVENTS = ['who-comes-along.arrives', 'who-comes-along.leaves', 'bake-cake.new-carton', 'bake-cake.crack', 'lay-table.doorbell', 'frog-pond.forward', 'frog-pond.back'];
+const EVENTS = ['who-comes-along.arrives', 'who-comes-along.leaves', 'bake-cake.new-carton', 'bake-cake.crack', 'frog-pond.forward', 'frog-pond.back'];
 // Pip's hops name the pad he sits on, which may be the 1: only the questions about one hop are checked there.
 const PADS = ['frog-pond.forward', 'frog-pond.back'];
 
@@ -54,8 +54,8 @@ test('one more and one fewer say one; adding and taking away bring more than one
 
 test('the plan decides: the question about one comes first when the plan wants it first', () => {
   const ctx = (questions, asked = []) => ({ model, plan: { questions }, asked });
-  assert.equal(wantsOne(ctx(['N9-more-5:apply', 'N16-5:apply']), 'lay-table.doorbell', ['N9-more', 'N9-fewer'], ['N16', 'N17']), true);
-  assert.equal(wantsOne(ctx(['N16-5:apply', 'N9-more-5:apply']), 'lay-table.doorbell', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
-  assert.equal(wantsOne(ctx(['N9-more-5:apply', 'N16-5:apply'], ['N9-more-5:apply']), 'lay-table.doorbell', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
-  assert.equal(wantsOne(ctx(['N6-3:recognize']), 'lay-table.doorbell', ['N9-more', 'N9-fewer'], ['N16', 'N17']), null);
+  assert.equal(wantsOne(ctx(['N9-more-5:recognize', 'N16-5:apply']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), true);
+  assert.equal(wantsOne(ctx(['N16-5:apply', 'N9-more-5:recognize']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
+  assert.equal(wantsOne(ctx(['N9-more-5:recognize', 'N16-5:apply'], ['N9-more-5:recognize']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
+  assert.equal(wantsOne(ctx(['N6-3:recognize']), 'bake-cake.new-carton', ['N9-more', 'N9-fewer'], ['N16', 'N17']), null);
 });

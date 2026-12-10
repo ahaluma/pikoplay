@@ -656,42 +656,35 @@ export default [
     ],
   },
   {
+    // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js):
+    // the visitors ring first and stand in the room, then everybody should sit at the table with a plate. The child
+    // puts plates out on the dresser, one for each of us. When it does not fit: say how many we are, count us
+    // together, bring each a plate. Above it, from 6: chairs are short, how many are missing? The spoons stay here
+    // until they get their own station (13b). We are three and the visitors one or two: four or five at the table.
     id: 'lay-table',
     name: 'Eating at home',
     station: 'home',
     setting: 'lay-table',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5],
-    occasions: ['There is soup for dinner, and visitors are coming.', 'We are hungry. The table must be laid before the visitors come.'],
+    ranges: [5],
+    occasions: ['There is soup for dinner, and visitors are coming.', 'The doorbell rings: our visitors. Everybody needs a plate.'],
     orders: [
-      // Plates for everybody, enough chairs, the napkins, the doorbell, who is still coming to the table, the cake.
-      ['lay-table.plates', 'lay-table.chairs', 'lay-table.napkins', 'lay-table.doorbell', 'lay-table.sitting', 'lay-table.cake'],
-      // Plates, the spoons on the right, the doorbell, who is still coming, the cake.
-      ['lay-table.plates', 'lay-table.spoons', 'lay-table.doorbell', 'lay-table.sitting', 'lay-table.cake'],
+      ['lay-table.plates', 'lay-table.chairs', 'lay-table.spoons'],
     ],
     parents: {
-      why: 'Laying the table is matching: one plate for each person, one chair for each plate. When somebody else comes, one more is needed.',
-      tip: 'Let your child lay the table and ask: Are there enough chairs for everybody?',
+      why: 'Laying the table is matching: one plate for each person. Your child finds out how many we are and puts out just as many plates.',
+      tip: 'Let your child lay the table: one plate for everybody who eats. How many do we need?',
     },
     open: [{ id: 'lay-table.next-to', what: 'Who sits next to whom?' }],
     end: 'everybody has eaten, and the visitors go home',
     events: [
-      { id: 'lay-table.plates', what: 'The plates are in the cupboard. How many do we need? Get a plate for everybody.',
-        questions: [...ranged('N5:do', [3, 5]), ...ranged('N6:predict', [3, 5])], layout: 'row', required: true },
-      { id: 'lay-table.chairs', what: 'Are there enough chairs for everybody? How many are missing?',
-        questions: [...ranged('N8-same:recognize', [3, 5]), ...ranged('N19:apply', [3, 5])], layout: 'row' },
+      { id: 'lay-table.plates', what: 'The visitors are here. Everybody should sit at the table with a plate. The child puts plates out on the dresser (or the guest does and asks if it is enough), then everybody takes one to their place. If one has none or a plate is left: how many are we; if that does not fit either, we count us together; at last each gets a plate one by one.',
+        questions: [...ranged('N8-same:apply', [5]), ...ranged('N8-same:check', [5]), ...ranged('N6:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
+      { id: 'lay-table.chairs', what: 'From 6: some places have no chair. How many chairs are missing? That many are fetched from the wall.',
+        questions: ranged('N19:apply', [5]), layout: 'row' },
       { id: 'lay-table.spoons', what: 'The spoon goes to the right of the plate. Put the spoons down; are all of them on the right?',
         questions: ['S3:do', 'S3:check'], layout: 'row' },
-      { id: 'lay-table.napkins', what: 'The napkins are square. What on the table is round, square, or has three corners?',
-        questions: ['S4:recognize'], layout: 'row' },
-      { id: 'lay-table.doorbell', what: 'The doorbell rings: the visitors, and somebody else came along. How many plates do we need now?',
-        // Three of us live here or came along, so the table has at least four places: nothing up to 3.
-        questions: [...ranged('N9-more:apply', [5]), ...ranged('N16:apply', [5])], layout: 'row', required: true, arriving: true },
-      { id: 'lay-table.sitting', what: 'Some are sitting already. How many are still coming to the table?',
-        questions: ranged('N15:apply', [5]), layout: 'row' },
-      { id: 'lay-table.cake', what: 'After the soup there is cake. Share it fairly: how many pieces does each get?',
-        questions: ['N12:do', 'N12:apply'], layout: 'side-by-side' },
     ],
   },
   {

@@ -1,26 +1,28 @@
-// Eating at home (content/model/activities.js): home, from Eulentour H1 (docs/station-plans.md, home). There is
-// soup for dinner, and visitors are coming. The table is laid in the dining room: plates from the dresser, a
-// chair for every plate, the spoons on the right, the napkins. The doorbell rings: the visitors, and somebody
-// else came along. Everybody sits down and eats, and after the soup the cake is shared fairly. In the end the
-// visitors go home.
+// Eating at home (station 13a of the flow of 10 December 2026, plans/hauptaufgabe-stufen-konzept.md): there is
+// soup for dinner, and visitors come. The doorbell rings first, and the visitors stand in the room; then we get the
+// plates: everybody should sit at the table with a plate, the ladder of "one for each" (src/stations/one-each.js).
+// The main task: the child puts plates from the dresser on its top, one for each of us, and then everybody takes
+// one to their place (or the guest gets them first and asks whether it is enough). When it does not fit: how many
+// are we, then counting us together, then each a plate, one by one. Above it, from 6 once that is secure: chairs
+// are short, how many are missing (N19)? The spoons on the right stay here until they get a station of their own
+// (13b). Then everybody sits down, eats the soup, and the visitors go home.
 //
-// Nobody judges an answer. Every answer plays out: as many plates as the child brings or says stand on the table
-// until somebody goes round the table and fetches the missing ones or takes some back; as many chairs as the child
-// says are fetched from the wall; a spoon laid on the left stays there until somebody checks place by place; the
-// pieces of cake lie where the child put them until somebody evens them out (docs/concept.md, "Every answer
-// counts").
+// Nobody judges an answer. Every answer plays out in the room: as many plates as the child puts out lie on the
+// dresser until everybody takes one; as many chairs as the child says are fetched from the wall; a spoon laid on
+// the left stays there until somebody checks place by place (docs/concept.md, "Every answer counts").
 //
 // Right and left are the child's: the table is drawn as the child sees it (Eulentour: "Die Szene ist aus Sicht des
 // Kindes gezeichnet").
-import { table } from '../../../content/lang/index.js';
 import { PICKABLE } from '../../../content/characters.js';
 import { pickSpeaker } from '../../core/cast.js';
+import { plannedTask } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { oneEachScene } from '../one-each.js';
 import { goOut } from './go-out.js';
 import { LINES } from './table-lines.js';
 import PHRASINGS from './table-phrasings.js';
 import {
-  OFF, ORDER, PLACES, SEAT, DISH, NAPKIN, SPOON, CHAIR, SPARE, WAIT, DRESSER, SANDWICHES, TABLE, DOOR, BY_DRESSER, BY_WALL,
+  OFF, ORDER, PLACES, SEAT, DISH, SPOON, CHAIR, SPARE, WAIT, DRESSER, TABLE, DOOR, BY_DRESSER, BY_WALL,
   TABLE_PICTURES as P, TABLE_SIZE as SIZE,
 } from './scene.js';
 
@@ -34,21 +36,10 @@ const tell = (ctx, key, who = null, vars = {}) => {
   const t = storyText(ctx, LINES, key, vars);
   return who ? ctx.say(who, t) : ctx.anyone(t, hosts(ctx));
 };
-// A line made by a function of the lines (numbers in words): said by `who`, or by a host.
-const sayLine = (ctx, line, who = null) => (who ? ctx.say(who, line) : ctx.anyone(line, hosts(ctx)));
 const talk = (ctx, key, a = hostFriend(ctx), vars = {}) => storyTalk(ctx, LINES, key, { a, vars, except: ctx.roles.filter((r) => r.startsWith('visitor')) });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
-// Whoever shows how it is at the table is one of the hosts where possible: it is their house.
-// If the only host invited to look together, the visitor checks after all.
-const hostShower = (ctx, except) => {
-  const who = ctx.shower(except);
-  if (!who.startsWith('visitor')) return who;
-  const host = hostFriend(ctx, ctx.checkSaidBy);
-  return host === ctx.checkSaidBy ? who : host;
-};
-
-// Where somebody stands now: at their place at the table once they sit, otherwise by the door.
-const spotOf = (ctx, role) => (ctx.v.seatOf[role] !== undefined && ctx.v.seated.has(role) ? SEAT[ctx.v.seatOf[role]] : WAIT[role] ?? SEAT[ctx.v.seatOf[role] ?? 0]);
+// Where somebody stands now: at their place at the table once they sit or took their plate, otherwise by the door.
+const spotOf = (ctx, role) => (ctx.v.seatOf[role] !== undefined && (ctx.v.seated.has(role) || ctx.v.plateOf[role]) ? SEAT[ctx.v.seatOf[role]] : WAIT[role] ?? SEAT[ctx.v.seatOf[role] ?? 0]);
 
 // Whoever's turn it is fetches (it rotates, the player's character too: then it asks, and a friend answers).
 // Visitors are guests: a host fetches instead.
@@ -62,50 +53,13 @@ async function whoFetches(ctx, item, key) {
 const walkTo = (ctx, who, at, ms = 900) => ctx.stage.walk(ctx.character(who), at, ms);
 const walkBack = (ctx, who, ms = 900) => walkTo(ctx, who, spotOf(ctx, who), ms);
 
-// ---------- Plates, chairs, napkins and spoons
+// ---------- Plates, chairs and spoons
 
 // The places in use, in the order they are laid: the middle first.
 const placeAt = (j) => ORDER[j];
 const dishId = (seat) => `dish-${seat}`;
 const chairId = (seat) => `chair-${seat}`;
-const napkinId = (seat) => `napkin-${seat}`;
 const laidSeats = (ctx) => ORDER.slice(0, ctx.v.plates);
-
-// One more plate from the dresser onto the next place.
-async function addPlate(ctx, ms = 450) {
-  const v = ctx.v;
-  if (v.plates >= PLACES || v.stack <= 0) return false;
-  const seat = placeAt(v.plates);
-  v.stack -= 1;
-  ctx.stage.change('dishes', P.dishes(v.stack));
-  await ctx.stage.add(dishId(seat), P.dish(), DRESSER.dishes, { size: SIZE.dish, layer: 'front' });
-  v.plates += 1;
-  await ctx.stage.move(dishId(seat), DISH[seat], ms);
-  return true;
-}
-// The last plate goes back onto the dresser, with its napkin and spoon.
-async function takePlate(ctx) {
-  const v = ctx.v;
-  if (!v.plates) return;
-  const seat = placeAt(v.plates - 1);
-  v.plates -= 1;
-  if (v.napkin[seat]) { ctx.stage.remove(napkinId(seat)); delete v.napkin[seat]; }
-  if (v.spoon[seat]) { ctx.stage.remove(v.spoon[seat].id); delete v.spoon[seat]; v.box += 1; ctx.stage.change('spoons', P.spoons(v.box)); }
-  await ctx.stage.move(dishId(seat), DRESSER.dishes, 450);
-  ctx.stage.remove(dishId(seat));
-  v.stack += 1;
-  ctx.stage.change('dishes', P.dishes(v.stack));
-}
-// Plates until there are n on the table, fetched by `who`.
-async function platesTo(ctx, n, who = null) {
-  const v = ctx.v;
-  n = Math.max(0, Math.min(PLACES, n));
-  if (v.plates === n) return;
-  if (who) await walkTo(ctx, who, BY_DRESSER);
-  while (v.plates < n) await addPlate(ctx);
-  while (v.plates > n) await takePlate(ctx);
-  if (who) await walkBack(ctx, who);
-}
 
 // The places at the table that have a plate and no chair.
 const withoutChair = (ctx) => laidSeats(ctx).filter((s) => !ctx.v.chair.has(s));
@@ -134,17 +88,6 @@ async function fetchChairs(ctx, k, who) {
   }
   await walkBack(ctx, who);
   return left;
-}
-
-// The napkins: one left of each plate.
-async function layNapkins(ctx) {
-  const v = ctx.v;
-  for (const seat of laidSeats(ctx)) {
-    if (v.napkin[seat]) continue;
-    await ctx.stage.add(napkinId(seat), P.napkin(), DRESSER.spoons, { size: SIZE.napkin, layer: 'front', scale: 0.6 });
-    v.napkin[seat] = true;
-    await ctx.stage.move(napkinId(seat), NAPKIN[seat], 350);
-  }
 }
 
 // The spoons: taken out of the box they lie in a heap at the front of the table, then one beside each plate.
@@ -194,38 +137,18 @@ async function spoonsRight(ctx, who) {
   await ctx.say(who, wrong.length ? L().nowRight : L().allRight);
 }
 
-// Before the visitors come, the table is laid for everybody expected: quietly, with one line if anything was missing.
-async function ensureLaid(ctx) {
-  const v = ctx.v;
-  if (v.arrived) return;
-  let did = false;
-  if (v.plates !== v.n) { did = true; await platesTo(ctx, v.n, hostFriend(ctx)); }
-  if (withoutChair(ctx).length) { did = true; await fetchChairs(ctx, withoutChair(ctx).length, hostFriend(ctx)); }
-  if (laidSeats(ctx).some((s) => !v.napkin[s])) { did = true; await layNapkins(ctx); }
-  if (spoonless(ctx).length || leftSpoons(ctx).length) {
-    did = true;
-    const need = spoonless(ctx);
-    await spoonsOut(ctx, need.length);
-    for (const seat of need) await laySpoon(ctx, v.heap[0], seat, 'r');
-    for (const seat of leftSpoons(ctx)) await laySpoon(ctx, v.spoon[seat].id, seat, 'r');
-  }
-  if (did && !v.saidLaid) { v.saidLaid = true; await tell(ctx, 'laidQuietly'); }
-}
 
 // ---------- The visitors
 
-// The visitors expected and the one who came along ring at the door: a host opens, they come in and sit down.
+// The doorbell rings first: a host opens, and the visitors come in and wait in the room.
 async function letIn(ctx) {
   const v = ctx.v;
-  if (v.arrived) return;
-  v.arrived = true;
   const opener = hostFriend(ctx);
   await tell(ctx, 'ring', opener);
   await walkTo(ctx, opener, DOOR.by);
   const taken = ctx.roles.map((r) => ctx.character(r));
   const free = PICKABLE.filter((c) => !taken.includes(c));
-  const come = v.total - v.people;
-  for (let i = 0; i < come; i++) {
+  for (let i = 0; i < v.total - v.people; i++) {
     const c = free.splice(Math.floor(ctx.random() * free.length), 1)[0];
     const role = `visitor${i}`;
     await ctx.stage.addCharacter(c, OFF.left, role, { standing: true });
@@ -235,203 +158,163 @@ async function letIn(ctx) {
     await ctx.stage.walk(c, { x: DOOR.by.x + 40 + i * 50, y: DOOR.by.y }, 900);
   }
   await walkBack(ctx, opener);
-  const [first] = v.visitors;
-  if (v.expected === 0) {
-    // Nobody was expected: somebody just came by.
-    await tell(ctx, 'surprise', first);
-    await tell(ctx, 'ofCourse', opener);
-  } else {
-    await tell(ctx, 'hello', first);
-    await tell(ctx, v.visitors.length > 1 ? 'welcomeAll' : 'welcome', opener);
-    await tell(ctx, 'cameAlong', first);
-  }
+  await tell(ctx, 'hello', v.visitors[0]);
+  await tell(ctx, v.visitors.length > 1 ? 'welcomeAll' : 'welcome', opener);
 }
-// The visitors sit down at their places.
-async function visitorsSit(ctx) {
-  const v = ctx.v;
-  for (const role of v.visitors) {
-    if (v.seated.has(role)) continue;
-    v.seated.add(role);
-    await walkTo(ctx, role, SEAT[v.seatOf[role]], 1100);
-  }
-}
-// Everybody sits down.
+// Everybody sits down at their place.
 async function allSit(ctx) {
   const v = ctx.v;
-  await visitorsSit(ctx);
-  const standing = hosts(ctx).filter((r) => !v.seated.has(r));
+  const standing = ctx.roles.filter((r) => !v.seated.has(r));
   for (const r of standing) v.seated.add(r);
   await Promise.all(standing.map((r, i) => walkTo(ctx, r, SEAT[v.seatOf[r]], 1100 + i * 200)));
 }
-// Everybody at the table has a plate, a chair, a napkin and a spoon (the one who came along too).
+// Everybody at the table has a plate, a chair and a spoon, quietly.
 async function readyForAll(ctx) {
   const v = ctx.v;
-  if (v.plates !== v.total) await platesTo(ctx, v.total, hostFriend(ctx));
+  for (const r of withoutPlate(ctx)) { if (!v.ready.length) await readyPlates(ctx, 1); await takePlateFor(ctx, r); }
+  await readyPlates(ctx, 0);
   if (withoutChair(ctx).length) {
     const who = hostFriend(ctx);
     await tell(ctx, 'anotherChair', who);
     await fetchChairs(ctx, withoutChair(ctx).length, who);
   }
-  await layNapkins(ctx);
   const need = spoonless(ctx);
   await spoonsOut(ctx, need.length);
   for (const seat of need) await laySpoon(ctx, v.heap[0], seat, 'r');
 }
-
-// ---------- The meal
-
 async function eatSoup(ctx) {
-  const v = ctx.v;
-  if (v.ate) return;
-  v.ate = true;
   await readyForAll(ctx);
   await allSit(ctx);
   for (const seat of laidSeats(ctx)) ctx.stage.change(dishId(seat), P.dish(true));
   await tell(ctx, 'appetite');
   await tell(ctx, 'warm');
-  await tell(ctx, 'tastes', v.visitors[0] ?? null);
+  await tell(ctx, 'tastes', ctx.v.visitors[0] ?? null);
   for (const seat of laidSeats(ctx)) ctx.stage.change(dishId(seat), P.dish(false));
+  ctx.v.ate = true;
 }
 
-// The cake comes from the dresser, cut in pieces: the pieces lie on its plate until they are given out.
-let pieceCount = 0;
-const diners = (ctx) => laidSeats(ctx);
-const onCake = (ctx) => ctx.v.cake.pieces;
-const PIECE_AT = (k, all) => {
-  const a = (k / all) * 2 * Math.PI;
-  return { x: DRESSER.cake.x + Math.cos(a) * 16, y: DRESSER.cake.y - 6 + Math.sin(a) * 6 };
+// ---------- A plate for everybody (the ladder)
+
+// Plates put ready lie on top of the dresser, beside the stack, apart from the table.
+//   ctx.v.ready   the plates lying ready; ctx.v.plateOf: who has taken a plate to their place
+const READY_AT = (k) => ({ x: DRESSER.dishes.x - 52 - (k % 3) * 30, y: DRESSER.dishes.y + 6 - Math.floor(k / 3) * 5 });
+const withoutPlate = (ctx) => {
+  // The visitors first, then us, the guest last.
+  const order = [...ctx.v.visitors, ...hosts(ctx).filter((r) => r !== 'guest'), ...hosts(ctx).filter((r) => r === 'guest')];
+  return order.filter((r) => !ctx.v.plateOf[r]);
 };
-const ON_DISH = (seat, j) => ({ x: DISH[seat].x - 9 + (j % 3) * 9, y: DISH[seat].y - 3 - Math.floor(j / 3) * 5 });
-async function cutCake(ctx) {
+let readyCount = 0;
+async function readyPlates(ctx, k) {
   const v = ctx.v;
-  if (v.cake.all) return;
-  const d = diners(ctx).length;
-  v.cake.each = d <= 3 ? 2 : 1 + (ctx.random() < 0.5 ? 1 : 0);
-  v.cake.all = d * v.cake.each;
-  ctx.stage.change('cake', P.cake(v.cake.all, 0));
-  for (let k = 0; k < v.cake.all; k++) {
-    const id = `piece-${(pieceCount += 1)}`;
-    await ctx.stage.add(id, P.piece(), PIECE_AT(k, v.cake.all), { size: SIZE.piece, layer: 'front', scale: 0.8 });
-    v.cake.pieces.push(id);
+  while (v.ready.length > k) {
+    const id = v.ready.pop();
+    await ctx.stage.move(id, DRESSER.dishes, 350);
+    ctx.stage.remove(id);
+    v.stack += 1;
+    ctx.stage.change('dishes', P.dishes(v.stack));
+  }
+  while (v.ready.length < k && v.stack > 0) {
+    const id = `ready-${(readyCount += 1)}`;
+    v.stack -= 1;
+    ctx.stage.change('dishes', P.dishes(v.stack));
+    await ctx.stage.add(id, P.dish(), DRESSER.dishes, { size: SIZE.dish, layer: 'front' });
+    await ctx.stage.move(id, READY_AT(v.ready.length), 350);
+    v.ready.push(id);
   }
 }
-async function givePiece(ctx, id, seat, ms = 350) {
+// Somebody takes a plate from the dresser (the given one, else the last) to their place, and stands there.
+async function takePlateFor(ctx, role, id = null) {
   const v = ctx.v;
-  v.cake.pieces = v.cake.pieces.filter((x) => x !== id);
-  for (const s of Object.keys(v.cake.on)) v.cake.on[s] = v.cake.on[s].filter((x) => x !== id);
-  const on = (v.cake.on[seat] ??= []);
-  on.push(id);
-  await ctx.stage.move(id, ON_DISH(seat, on.length - 1), ms);
+  if (!role || v.plateOf[role] || !v.ready.length) return false;
+  const take = v.ready.includes(id) ? id : v.ready.at(-1);
+  v.ready.splice(v.ready.indexOf(take), 1);
+  const seat = v.seatOf[role];
+  ctx.stage.remove(take);
+  await ctx.stage.add(dishId(seat), P.dish(), READY_AT(0), { size: SIZE.dish, layer: 'front' });
+  v.plateOf[role] = dishId(seat);
+  v.plates += 1;
+  await Promise.all([ctx.stage.move(dishId(seat), DISH[seat], 450), walkTo(ctx, role, SEAT[seat], 900)]);
+  return true;
 }
-const piecesOn = (ctx, seat) => ctx.v.cake.on[seat]?.length ?? 0;
-const fair = (ctx) => !onCake(ctx).length && diners(ctx).every((s) => piecesOn(ctx, s) === ctx.v.cake.each);
-// Somebody evens the pieces out: one from a plate with too many to a plate with too few, then the rest round.
-async function evenOut(ctx, who) {
-  const v = ctx.v, each = v.cake.each;
-  let said = false;
-  for (;;) {
-    const less = diners(ctx).find((s) => piecesOn(ctx, s) < each);
-    const more = diners(ctx).find((s) => piecesOn(ctx, s) > each);
-    if (less === undefined && more === undefined && !onCake(ctx).length) break;
-    if (less !== undefined) {
-      const from = more !== undefined ? v.cake.on[more].at(-1) : onCake(ctx).at(-1);
-      if (from === undefined) break;
-      if (!said) { said = true; await ctx.say(who, L().oneForYou); }
-      await givePiece(ctx, from, less);
-    } else if (more !== undefined) {
-      // Too many on a plate and nobody short: the piece goes back onto the cake plate.
-      const id = v.cake.on[more].pop();
-      v.cake.pieces.push(id);
-      await ctx.stage.move(id, PIECE_AT(v.cake.pieces.length - 1, v.cake.all), 350);
-    } else break;
-  }
-}
-// Deals k pieces to each plate in turn while there are pieces.
-async function dealEach(ctx, k) {
-  for (const seat of diners(ctx)) {
-    for (let i = 0; i < k && onCake(ctx).length; i++) await givePiece(ctx, onCake(ctx).at(-1), seat, 250);
-  }
-}
+const roleOf = (ctx, c) => ctx.roles.find((r) => ctx.character(r) === c) ?? null;
+const callGuest = (ctx) => { const n = ctx.name('guest'); return n.name ?? String(n).replace(/^the /, '').replace(/^./, (x) => x.toUpperCase()); };
+const guestRole = (ctx) => (ctx.roles.includes('guest') ? 'guest' : hostFriend(ctx));
+const pikoRole = (ctx) => (ctx.roles.includes('piko') ? 'piko' : hostFriend(ctx));
 
-// ---------- The events
+// The lines of the ladder, by the names src/stations/one-each.js uses.
+function platesLine(ctx, key, ...args) {
+  if (key === 'noticeWaiting') {
+    const w = withoutPlate(ctx);
+    return w.length > 1 ? L().platesLadder.noticeSeveral(w.length) : w[0] === 'guest' ? L().platesLadder.noticeMine : L().platesLadder.noticeOther(ctx.name(w[0]));
+  }
+  const v = L().platesLadder[key];
+  return typeof v === 'function' ? v(...args) : v;
+}
 
 const events = {};
 
-// The plates are in the dresser. A plate for everybody: get them (N5 do), or say how many first (N6 predict).
-// (Eulentour t.schrank, t.holstTeller, t.wieVieleTeller, t.brauchenTeller, t.platzLeer, t.zuViel, t.jederTeller)
-events['lay-table.plates'] = {
-  async show(ctx) {
+events['lay-table.plates'] = oneEachScene({
+  async setUp(ctx) {
     ctx.stage.point?.('dishes');
-    await tell(ctx, 'cupboard');
-    return { shift: Math.floor(ctx.random() * 3), vars: { n: ctx.v.n, things: L().things.plates } };
+    if (!ctx.stage.where?.('dresser-top')) await ctx.stage.add('dresser-top', '', READY_AT(1), { size: [70, 30], layer: 'front' });
+    return ctx.v.total;
   },
-  questions: {
-    'N5:do': (ctx) => ({
-      answer: { kind: 'putOut', from: 'dishes', to: 'table', picture: P.dish(), max: PLACES, onPut: async () => { await addPlate(ctx); } },
-      check: (n) => n === ctx.v.n,
-    }),
-    'N6:predict': (ctx) => ({
-      answer: { kind: 'number', options: numberCards(ctx.v.n, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
-      correct: ctx.v.n, say: (n) => L().needPlates(n), pointAt: () => 'dishes',
-    }),
+  ready: (ctx) => ctx.v.ready.length,
+  received: (ctx) => ctx.v.plates,
+  waiting: (ctx) => withoutPlate(ctx).map((r) => ctx.character(r)),
+  recipients: (ctx) => ctx.roles.map((r) => ctx.character(r)),
+  setReady: readyPlates,
+  // A plate from the stack onto the top of the dresser, one per tap (or drag).
+  putOut: (ctx) => ({ kind: 'putOut', from: 'dishes', to: 'dresser-top', picture: P.dish(), max: PLACES + 1, onPut: () => readyPlates(ctx, ctx.v.ready.length + 1) }),
+  // Everybody who has none takes one to their place: the visitors first, the guest last.
+  async handOut(ctx) {
+    for (const r of withoutPlate(ctx)) if (!(await takePlateFor(ctx, r))) break;
   },
-  async reveal(ctx, result) {
+  // Each who has none gets a plate, one by one; the child hands them out, and the friends help.
+  async oneEach(ctx, count) {
     const v = ctx.v;
-    const byHand = result?.mine && result.type === 'N5:do' && !result.none;
-    if (!byHand) {
-      const n = result?.mine && typeof result.value === 'number' ? result.value : v.n;
-      const who = await whoFetches(ctx, 'plates', 'getPlates');
-      await platesTo(ctx, n, who);
-    }
-    if (v.plates === v.n) {
-      if (byHand || !ctx.agreed) await tell(ctx, 'everyPlace');
-      return;
-    }
-    if (byHand) await ctx.lookTogether();
-    const who = ctx.shower();
-    await ctx.say(who, L().needBecause(v.people, v.expected, v.n));
-    await ctx.count(who, laidSeats(ctx).map(dishId));
-    if (v.plates < v.n) await ctx.say(who, L().missingPlates(v.n - v.plates));
-    else await ctx.say(who, L().tooManyPlates(v.plates - v.n));
-    await platesTo(ctx, v.n, who);
-    await ctx.say(who, L().everyPlace[0]);
+    await readyPlates(ctx, withoutPlate(ctx).length);
+    await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...v.ready], targets: () => withoutPlate(ctx).map((r) => ctx.character(r)), onFeed: async (id, c) => { if (await takePlateFor(ctx, roleOf(ctx, c), id)) await count(); }, until: () => !v.ready.length || !withoutPlate(ctx).length });
+    for (const r of withoutPlate(ctx)) { if (!v.ready.length) await readyPlates(ctx, 1); if (await takePlateFor(ctx, r)) await count(); }
   },
-};
+  piko: pikoRole,
+  guest: guestRole,
+  say: (ctx, who, v) => ctx.say(who, Array.isArray(v) ? ctx.pick(v) : v, { keep: true }),
+  line: platesLine,
+  callGuest,
+  numberSay: (n) => L().platesLadder.total(n),
+  cards: (ctx, f) => numberCards(f.n, f.shift, { min: 1, max: PLACES }),
+  vars: () => ({ things: L().things.plates }),
+});
 
-// Are there enough chairs for everybody (N8 recognize)? How many are missing (N19 apply)? (Eulentour t.fehltWas,
-// t.stuehle, t.ohneStuhl, t.stuehleJa, t.wieVieleStuehle, t.fehlenStuehle, t.fehltStuhl, t.holeStuehle)
+// Chairs are short (from 6, a level up of the plates): how many are missing (N19 apply)? As many as the child says
+// are fetched from the wall; one still without a chair, or one carried back, shows how it fits. (Eulentour
+// t.fehltWas, t.stuehle, t.ohneStuhl, t.wieVieleStuehle, t.fehlenStuehle, t.fehltStuhl, t.holeStuehle)
 events['lay-table.chairs'] = {
   async show(ctx) {
-    await ensureLaidPlates(ctx);
     await tell(ctx, 'lookChairs');
     const n = ctx.v.plates, m = n - withoutChair(ctx).length;
     return { missing: n - m, shift: Math.floor(ctx.random() * 3), vars: { n, m, things: L().things.chairs } };
   },
   questions: {
-    'N8-same:recognize': (ctx) => ({ answer: { kind: 'yesno' }, correct: ctx.facts.missing === 0, say: (yes) => L().enoughSay(yes) }),
     'N19:apply': (ctx) => (ctx.facts.missing > 0 ? {
       answer: { kind: 'number', options: numberCards(ctx.facts.missing, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
       correct: ctx.facts.missing, say: (n) => L().chairsMissingSay(n),
     } : null),
   },
   async reveal(ctx, result) {
-    const v = ctx.v;
-    // How many the child said are fetched; otherwise as many as are missing.
-    const said = result?.mine && result.type === 'N19:apply' && typeof result.value === 'number' ? result.value : null;
-    if (!(result && ctx.agreed)) {
-      const who = ctx.shower();
-      for (const seat of withoutChair(ctx)) { ctx.stage.point?.(dishId(seat)); await ctx.say(who, L().noChair); }
-      if (said !== null) await ctx.say(who, L().chairsMissingSay(ctx.facts.missing));
-    }
+    // As many as the child said are fetched; otherwise as many as are missing.
+    const said = typeof result?.value === 'number' ? result.value : null;
     const who = await whoFetches(ctx, 'chairs', 'getChairs');
     const extra = await fetchChairs(ctx, said ?? withoutChair(ctx).length, who);
     if (extra > 0) await tell(ctx, 'chairLeft');
     if (withoutChair(ctx).length) {
-      // Still a plate without a chair: one more from the wall.
-      await tell(ctx, 'stillNoChair');
+      // Still a plate without a chair: the guest notices, we count the chairs that were missing, and one more comes.
+      for (const seat of withoutChair(ctx)) ctx.stage.point?.(dishId(seat));
+      await tell(ctx, 'stillNoChair', guestRole(ctx));
       await fetchChairs(ctx, withoutChair(ctx).length, who);
     }
-    await tell(ctx, 'everyChair');
+    await ctx.say(pikoRole(ctx), L().chairsResult(ctx.v.plates, ctx.v.plates - ctx.facts.missing, ctx.facts.missing));
   },
 };
 
@@ -451,11 +334,13 @@ events['lay-table.spoons'] = {
   async prepare(ctx, type) {
     const v = ctx.v;
     if (type === 'S3:check' || !type) {
-      // A friend lays the spoons; maybe one ends up on the left.
-      ctx.facts.layer = hostFriend(ctx);
+      // The guest lays the spoons, and maybe one ends up on the left; without a guest a friend lays them right
+      // (only the guest makes mistakes).
+      const guest = ctx.roles.includes('guest');
+      ctx.facts.layer = guest ? 'guest' : hostFriend(ctx);
       await tell(ctx, 'getSpoons', ctx.facts.layer);
       const seats = laidSeats(ctx);
-      const wrong = ctx.random() < 0.5 ? seats[Math.floor(ctx.random() * seats.length)] : null;
+      const wrong = guest && ctx.random() < 0.5 ? seats[Math.floor(ctx.random() * seats.length)] : null;
       await spoonsOut(ctx, seats.length);
       for (const seat of seats) await laySpoon(ctx, v.heap[0], seat, seat === wrong ? 'l' : 'r');
       ctx.facts.wrong = wrong;
@@ -481,7 +366,7 @@ events['lay-table.spoons'] = {
       },
       check: () => !leftSpoons(ctx).length && !spoonless(ctx).length,
     }),
-    'S3:check': (ctx) => (friends(ctx).length ? {
+    'S3:check': (ctx) => (ctx.roles.includes('guest') ? {
       who: ctx.facts.layer, claim: L().allRightClaim, answer: { kind: 'yesno' }, correct: ctx.facts.wrong === null, say: (yes) => L().rightSay(yes),
     } : null),
   },
@@ -499,229 +384,56 @@ events['lay-table.spoons'] = {
 };
 // The spoons need plates to lie beside: those are there before.
 async function ensureLaidPlates(ctx) {
-  const v = ctx.v;
-  if (v.plates !== v.n) await platesTo(ctx, v.n, hostFriend(ctx));
+  for (const r of withoutPlate(ctx)) { if (!ctx.v.ready.length) await readyPlates(ctx, 1); await takePlateFor(ctx, r); }
+  await readyPlates(ctx, 0);
 }
 
-// The napkins are square. What on the table is round, or has three corners (S4 recognize)? (Eulentour t.eckig,
-// t.wasRund, t.tellerRund)
-const SHAPE_OF = { dish: 'round', napkin: 'square', sandwiches: 'three' };
-const kindOf = (id) => (id === 'sandwiches' ? 'sandwiches' : id.split('-')[0]);
-events['lay-table.napkins'] = {
-  async show(ctx) {
-    const v = ctx.v;
-    await ensureLaidPlates(ctx);
-    const who = await whoFetches(ctx, 'napkins', 'getNapkins');
-    await walkTo(ctx, who, BY_DRESSER);
-    await layNapkins(ctx);
-    await walkBack(ctx, who);
-    await tell(ctx, 'napkinsSquare');
-    const seat = laidSeats(ctx)[0];
-    const shape = ctx.random() < 0.5 ? 'round' : 'three';
-    return { shape, ids: [dishId(seat), napkinId(seat), 'sandwiches'], vars: { place: L().shapes[shape], things: L().things.shapes } };
-  },
-  questions: {
-    'S4:recognize': (ctx) => ({
-      answer: { kind: 'pick', ids: ctx.facts.ids },
-      correct: ctx.facts.ids.find((id) => SHAPE_OF[kindOf(id)] === ctx.facts.shape),
-      say: (id) => L().thingSay[kindOf(id)], pointAt: (id) => id,
-    }),
-  },
-  async reveal(ctx, result) {
-    if (!result || ctx.agreed) return;
-    const who = ctx.shower();
-    const picked = result.value && kindOf(result.value);
-    if (picked) { ctx.stage.point?.(result.value); await ctx.say(who, L().shapeIs[picked]); }
-    const right = ctx.facts.ids.find((id) => SHAPE_OF[kindOf(id)] === ctx.facts.shape);
-    ctx.stage.point?.(right);
-    await ctx.say(who, L().shapeIs[kindOf(right)]);
-  },
-};
 
-// The doorbell: the visitors, and somebody else came along. How many plates now: one more (N9 apply), or the ones
-// at home and the ones who came in (N16 apply)? (Eulentour t.klingelt, t.komm, t.kommt, t.nochJemand,
-// t.tellerJetzt, t.jetztTeller, t.setzt)
-events['lay-table.doorbell'] = {
-  async show(ctx) {
-    const v = ctx.v;
-    await ensureLaid(ctx);
-    await letIn(ctx);
-    const k = v.total - v.people;
-    return { k, shift: Math.floor(ctx.random() * 3), vars: { n: v.plates, m: v.people, k, things: L().things.plates } };
-  },
-  questions: {
-    // One came along: one more; two or more: adding (decided 9 December 2026, first one, later more).
-    'N9-more:apply': (ctx) => (ctx.facts.k === 1 ? {
-      answer: { kind: 'number', options: numberCards(ctx.v.total, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
-      correct: ctx.v.total, say: (n) => L().needPlatesNow(n),
-    } : null),
-    'N16:apply': (ctx) => (ctx.facts.k >= 2 ? {
-      answer: { kind: 'number', options: numberCards(ctx.v.total, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
-      correct: ctx.v.total, say: (n) => L().needPlatesNow(n),
-    } : null),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v;
-    // As many plates as the child said are put out; otherwise one more.
-    const n = result?.mine && typeof result.value === 'number' ? result.value : v.total;
-    // Somebody fetches plates only when more are needed; with fewer, plates go back; with as many, nothing.
-    if (n > v.plates) await platesTo(ctx, n, await whoFetches(ctx, 'plates', 'getPlates'));
-    else if (n < v.plates) {
-      const back = hostFriend(ctx);
-      await ctx.say(back, L().platesBack(v.plates - n));
-      await platesTo(ctx, n, back);
-    }
-    await tell(ctx, 'sitDown', hostFriend(ctx));
-    await visitorsSit(ctx);
-    if (v.plates !== v.total) {
-      const shower = hostShower(ctx);
-      await ctx.say(shower, L().cameIn(v.people, v.total - v.people, v.total));
-      await ctx.count(shower, laidSeats(ctx).map(dishId));
-      if (v.plates < v.total) await ctx.say(shower, L().missingPlates(v.total - v.plates));
-      else await ctx.say(shower, L().tooManyPlates(v.plates - v.total));
-      await platesTo(ctx, v.total, shower.startsWith('visitor') ? hostFriend(ctx) : shower);
-    }
-    await readyForAll(ctx);
-  },
-};
-
-// Some are sitting already: how many are still coming to the table (N15 apply)? (Eulentour t.sitzen,
-// t.kommenNoch, t.kommenNochSind, t.kommtNoch1, t.setzt)
-events['lay-table.sitting'] = {
-  async show(ctx) {
-    const v = ctx.v;
-    await readyForAll(ctx);
-    await visitorsSit(ctx);
-    const sitting = v.seated.size, coming = v.total - sitting;
-    await sayLine(ctx, L().sittingAlready(sitting), v.visitors[0]);
-    return { coming, shift: Math.floor(ctx.random() * 3), vars: { n: v.total, m: sitting, things: L().things.places } };
-  },
-  questions: {
-    'N15:apply': (ctx) => (ctx.facts.coming > 0 ? {
-      answer: { kind: 'number', options: numberCards(ctx.facts.coming, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
-      correct: ctx.facts.coming, say: (n) => L().comingSay(n),
-    } : null),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v;
-    if (result && !ctx.agreed) {
-      const who = hostShower(ctx);
-      const empty = laidSeats(ctx).filter((s) => ![...v.seated].some((r) => v.seatOf[r] === s));
-      await ctx.say(who, L().emptyChairs);
-      await ctx.count(who, empty.map((s) => v.chair.get(s)));
-      await ctx.say(who, L().comingSay(ctx.facts.coming));
-    }
-    await tell(ctx, 'comeSit', v.visitors[0]);
-    await allSit(ctx);
-  },
-};
-
-// After the soup there is cake: give everybody the same number of pieces (N12 do), or how many does each get (N12
-// apply)? (Eulentour t.geschnitten, t.gleich, t.fuerDich, t.jederHat, t.jederEins, t.fuer, t.wieVieleJeder,
-// t.kuchenGut)
-events['lay-table.cake'] = {
-  async show(ctx) {
-    const v = ctx.v;
-    await eatSoup(ctx);
-    await tell(ctx, 'cakeToo');
-    await cutCake(ctx);
-    const who = hostFriend(ctx);
-    ctx.stage.point?.('cake');
-    await sayLine(ctx, L().cut(v.cake.all), who);
-    return { cutter: who, shift: Math.floor(ctx.random() * 3), vars: { n: v.cake.all, m: diners(ctx).length, things: L().things.pieces } };
-  },
-  questions: {
-    'N12:do': (ctx) => ({
-      answer: {
-        kind: 'feed', things: () => [...onCake(ctx)], targets: () => diners(ctx).map(dishId),
-        until: () => !onCake(ctx).length,
-        onFeed: async (id, target) => { await givePiece(ctx, id, Number(target.split('-')[1]), 250); },
-      },
-      check: () => fair(ctx),
-    }),
-    'N12:apply': (ctx) => ({
-      answer: { kind: 'number', options: numberCards(ctx.v.cake.each, ctx.facts.shift ?? 1, { min: 1, max: 5 }) },
-      correct: ctx.v.cake.each, say: (k) => L().eachGetsSay(k),
-    }),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v;
-    const byHand = result?.mine && result.type === 'N12:do';
-    if (!byHand) {
-      // The cutter deals as many as were said to each, as far as the pieces go.
-      const k = result?.mine && typeof result.value === 'number' ? result.value : v.cake.each;
-      await dealEach(ctx, k);
-    }
-    if (fair(ctx)) {
-      await sayLine(ctx, L().eachHasSay(v.cake.each));
-      if (byHand) ctx.v.cake.fairByChild = true;
-    } else {
-      if (byHand) await ctx.lookTogether();
-      const who = hostShower(ctx, ctx.facts.cutter);
-      await ctx.say(who, onCake(ctx).length && diners(ctx).every((s) => piecesOn(ctx, s) <= v.cake.each) ? L().stillOnCake : L().notSame);
-      await evenOut(ctx, who);
-      await ctx.say(who, L().eachHasSay(v.cake.each));
-    }
-    await tell(ctx, 'cakeGood', v.visitors[0] ?? null);
-  },
-};
-
-// ---------- Arriving and going home
+// The levels up of the plates (content/model/main-tasks.js, up by event): chairs short only from 6, once a plate
+// for everybody is secure. A plan made by hand (tests, a thorough run) gets them whenever it asks.
+const chairsNow = (ctx) => { const t = plannedTask(ctx.plan, 'lay-table'); return !t || (t.up ?? []).includes('lay-table.chairs'); };
 
 export default {
   activity: 'lay-table',
   words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
   phrasings: PHRASINGS,
   unstaged: {},
+  leaveOut: (ctx, event) => event === 'lay-table.chairs' && !chairsNow(ctx),
   async begin(ctx) {
     const { stage } = ctx;
     const w = ctx.world;
-    const people = ctx.roles.length;
-    const total = w.total, n = total - 1;
-    // A chair or two short (never more than the wall has spare for everybody).
-    const missing = n >= 4 && ctx.random() < 0.5 ? 2 : 1;
+    const people = ctx.roles.length, total = w.total;
+    // Chairs for everybody, unless the chairs may be a question: then one or two short.
+    const missing = !chairsNow(ctx) ? 0 : total >= 4 && ctx.random() < 0.5 ? 2 : 1;
     ctx.v = {
-      people, total, n, expected: total - people - 1, plates: 0, stack: 8, box: 7, heap: [], spots: [],
-      chair: new Map(), spare: [0, 1, 2], napkin: {}, spoon: {}, visitors: [], seated: new Set(), arrived: false,
-      seatOf: Object.fromEntries(ctx.roles.map((r, i) => [r, placeAt(i)])), ate: false, saidLaid: false,
-      cake: { all: 0, each: 0, pieces: [], on: {}, fairByChild: false },
+      people, total, n: total, plates: 0, stack: 8, box: 7, heap: [], spots: [], ready: [], plateOf: {},
+      chair: new Map(), spare: [0, 1, 2], spoon: {}, visitors: [], seated: new Set(),
+      seatOf: Object.fromEntries(ctx.roles.map((r, i) => [r, placeAt(i)])),
     };
     stage.backdrop();
     await stage.add('dishes', P.dishes(8), DRESSER.dishes, { size: SIZE.dishes, layer: 'front' });
     await stage.add('spoons', P.spoons(7), DRESSER.spoons, { size: SIZE.spoons, layer: 'front' });
-    await stage.add('cake', P.cake(), DRESSER.cake, { size: SIZE.cake, layer: 'front' });
-    await stage.add('sandwiches', P.sandwiches(), SANDWICHES, { size: SIZE.sandwiches, layer: 'front' });
     await stage.add('table', '', TABLE, { size: SIZE.table, layer: 'front' });
-    for (const seat of ORDER.slice(0, n - missing)) {
+    for (const seat of ORDER.slice(0, total - missing)) {
       await stage.add(chairId(seat), P.chair(), CHAIR[seat], { size: SIZE.chair, layer: 'back' });
       ctx.v.chair.set(seat, chairId(seat));
     }
     for (const [k, at] of SPARE.entries()) await stage.add(`spare-${k}`, P.chair(), at, { size: SIZE.chair, layer: 'back' });
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), WAIT[r], 1400 + i * 250)));
-    // Home, in the dining room: dinner, and visitors are coming (Eulentour t.an.*, t.wirSind*, z.haende).
-    await talk(ctx, ctx.v.expected ? 'arrive' : 'arriveAlone');
+    // Home, in the dining room: dinner, and the visitors ring first (Eulentour t.an.*, z.haende).
+    await talk(ctx, 'arrive');
     await tell(ctx, 'hands');
-    await sayLine(ctx, L().weAre(people, ctx.v.expected));
+    await letIn(ctx);
   },
   async end(ctx) {
     const { stage, v } = ctx;
-    await ensureLaid(ctx);
-    await letIn(ctx);
     await eatSoup(ctx);
-    if (!v.cake.all) {
-      // The cake quietly: a piece for everyone (Eulentour t.ohneKuchen).
-      await cutCake(ctx);
-      await dealEach(ctx, v.cake.each);
-      if (v.cake.each === 1) await tell(ctx, 'cakeQuiet');
-      else await sayLine(ctx, L().eachHasSay(v.cake.each));
-    }
     // The visitors thank us and go home (Eulentour t.ab.*, z.bisMorgenGast).
     await tell(ctx, 'thanks', v.visitors[0]);
     await tell(ctx, 'goodbye');
     for (const [i, role] of [...v.visitors].entries()) {
       const c = ctx.character(role);
-      // Each visitor says goodbye in their own words.
       await ctx.say(role, '{bye}');
       ctx.leave(role);
       v.seated.delete(role);
