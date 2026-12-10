@@ -5,7 +5,6 @@
 const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
-const side = { front: 'in front of you', back: 'behind you' };
 
 export default {
   // The words the shared questions fill in (src/play/visit.js, fill).
@@ -41,7 +40,6 @@ export default {
 
   // ---------- Waiting (Eulentour r.werVor, r.stehtVor, r.ichVor)
   waiting: ['Waiting is hard.', 'It will be our turn soon.'],
-  relPlace: (dir) => side[dir],
 
   // ---------- Moving up (Eulentour r.wievielte, r.duJetzt)
   movesUp: ['{Look|Look}, the line is moving.', 'Now it goes faster.'],
@@ -74,14 +72,10 @@ export default {
   nowInPlace: (i) => `Now you're standing in the ${ORDINAL[i]} place.`,
   nowInFront: (n) => `Now you're standing in front of ${n}.`,
   nowBetween: (a, b) => `Now you're standing between ${a} and ${b}.`,
-  myHat: ['My hat!', "That's my hat!"],
-  hatBlew: (dir) => `{Look|Look}, the wind blew off a hat. It belongs to whoever is standing ${side[dir]}.`,
-  hatClaim: (n, dir) => `That's ${n}'s hat. ${cap(n)} is standing ${side[dir]}.`,
-  thenLook: ["Then let's look.", "Then let's look who it is."],
-  guestHands: ["I'll give it to them.", "Here, I'll hand it over."],
-  mixedUp: ['Oh, I mixed them up.', 'Oops, I mixed them up.'],
-  hatIs: (n) => `Oh, it's ${n}'s hat.`,
-  hatResult: (n, dir) => `${cap(n)} is standing ${side[dir]}. It's ${n}'s hat.`,
+  // The help when somebody else holds the red mat: who is right at the front, then the child counts on from there.
+  whoFront: ['Who is right at the front?', 'Who is standing right at the top?'],
+  hereFirst: (n) => `${cap(n)} is right at the front. We count on from there.`,
+  youAre: (i) => `You are in the ${ORDINAL[i]} place.`,
   slideAs: (i) => ORDINAL[i],
   redMat: (i) => `I have the red mat. It's for whoever slides ${ORDINAL[i]}.`,
   claimSlide: (i) => `I'm in the ${ORDINAL[i]} place. So I'll slide ${ORDINAL[i]}.`,

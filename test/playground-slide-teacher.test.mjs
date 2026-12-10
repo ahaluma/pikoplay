@@ -15,13 +15,13 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { takenUp } from './helpers/reaction.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SLIDES = ['slide-turn', 'queue-slide', 'slide-mats'];
+const SLIDES = ['slide-turn', 'slide-mats'];
 const EN = LINES.en;
 const GUEST = 'bear';
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 
 // first: an event whose questions come first in the plan. wrong: the child answers with the last option.
-async function visit(seed, { event = null, id = event ? event.split('.')[0] : SLIDES[seed % 3], wrong = seed % 2 === 0, lang = 'en', range = [3, 5, 10][seed % 3] } = {}) {
+async function visit(seed, { event = null, id = event ? event.split('.')[0] : SLIDES[seed % 2], wrong = seed % 2 === 0, lang = 'en', range = [3, 5, 10][seed % 3] } = {}) {
   setLanguage(lang);
   const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = SLIDE_SCRIPTS[id];
   try {
@@ -122,7 +122,7 @@ test('the guest brings the child\'s number of mats; a child without one or a mat
 });
 
 test('in German the slide is German, with no placeholder left', async () => {
-  for (const event of [...Object.keys(RESULT), 'queue-slide.join', 'queue-slide.neighbours', 'slide-turn.move-up']) {
+  for (const event of [...Object.keys(RESULT), 'slide-turn.join', 'slide-turn.move-up']) {
     for (let seed = 1; seed <= 20; seed++) {
       const { stage } = await visit(seed, { event, lang: 'de' });
       for (const l of stage.log.filter((x) => x.text)) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|mats?|step|block|tower|slid|self|you)\b/, `${event} seed ${seed}: "${l.text}"`);
@@ -130,15 +130,14 @@ test('in German the slide is German, with no placeholder left', async () => {
   }
 });
 
-// ---------- The second part (A7 to A10): joining, the hats, sliding in order
+// ---------- The second part (A7, A10): joining (the level up), sliding in order
 
 const RESULT2 = {
-  'queue-slide.join': (t) => /^Now you're standing (in the \w+ place|in front of [\w ]+|between [\w ]+ and [\w ]+)\.$/.test(t),
-  'queue-slide.neighbours': (t) => /^[\w ]+ is standing (in front of|behind) you\. It's [\w ]+'s hat\.$/.test(t),
+  'slide-turn.join': (t) => /^Now you're standing (in the \w+ place|in front of [\w ]+|between [\w ]+ and [\w ]+)\.$/.test(t),
   'slide-turn.move-up': (t) => /^([\w ]+ slid \w+|You slid \w+|[\w ]+ was in the \w+ place and slid \w+)\.$/.test(t),
 };
 
-test('joining, the hats and sliding in order end with their result, said by Piko, whatever was answered', async () => {
+test('joining and sliding in order end with their result, said by Piko, whatever was answered', async () => {
   for (const [event, isResult] of Object.entries(RESULT2)) {
     let seen = 0;
     for (let seed = 1; seed <= 80; seed++) {
@@ -154,10 +153,10 @@ test('joining, the hats and sliding in order end with their result, said by Piko
   }
 });
 
-test('every station plays the scene it must: sliding in order last at 8a, joining at 8b, counting the line at 8c', async () => {
-  const MUST = { 'slide-turn': 'slide-turn.move-up', 'queue-slide': 'queue-slide.join', 'slide-mats': 'slide-mats.mats' };
+test('every station plays the scene it must: sliding in order last at 8, counting the line at 8c', async () => {
+  const MUST = { 'slide-turn': 'slide-turn.move-up', 'slide-mats': 'slide-mats.mats' };
   for (let seed = 1; seed <= 100; seed++) {
-    const id = SLIDES[seed % 3];
+    const id = SLIDES[seed % 2];
     const { events } = await visit(seed, { id });
     assert.ok(events.includes(MUST[id]), `seed ${seed}: ${events.join(', ')}`);
     if (id === 'slide-turn') assert.equal(events.at(-1), 'slide-turn.move-up', `seed ${seed}: ${events.join(', ')}`);
@@ -165,10 +164,10 @@ test('every station plays the scene it must: sliding in order last at 8a, joinin
 });
 
 test('only the guest claims, right about half the time, and a wrong place claim is found out by sliding', async () => {
-  const right = { 'S2:check': [0, 0], 'N11:check': [0, 0] };
+  const right = { 'N11:check': [0, 0] };
   let foundOut = 0;
   for (let seed = 1; seed <= 400; seed++) {
-    const { said, answers } = await visit(seed, { event: seed % 2 ? 'slide-turn.move-up' : 'queue-slide.neighbours', wrong: false });
+    const { said, answers } = await visit(seed, { event: 'slide-turn.move-up', wrong: false });
     for (const a of answers) {
       const type = model.question[a.question].type;
       if (!(type in right)) continue;
@@ -187,4 +186,24 @@ test('only the guest claims, right about half the time, and a wrong place claim 
     assert.ok(share > 0.3 && share < 0.7, `${type}: right ${yes} of ${yes + no}`);
   }
   assert.ok(foundOut > 5, `found out ${foundOut}`);
+});
+
+test('who slides second: after a tap that does not fit, the guest asks who is at the front, then Piko points at the first and the child counts on', async () => {
+  let first = 0, second = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const { said, answers } = await visit(seed, { event: 'slide-turn.move-up', wrong: true });
+    const a = answers.find((x) => x.event === 'slide-turn.move-up' && model.question[x.question].type === 'N11:recognize');
+    if (!a || a.correct || a.none) continue;
+    const text = said.map((l) => l.text);
+    const ask = text.findIndex((t) => EN.whoFront.includes(t));
+    assert.ok(ask > 0, `seed ${seed}: ${text.filter(Boolean).join(' | ')}`);
+    assert.equal(said[ask].character, GUEST);
+    first += 1;
+    const here = text.findIndex((t, i) => i > ask && /is right at the front\. We count on from there\.$/.test(t ?? ''));
+    if (here < 0) continue;
+    assert.equal(said[here].character, 'piko');
+    assert.ok(said.slice(here).some((l) => l.answer === 'countAlong'), `seed ${seed}`);
+    second += 1;
+  }
+  assert.ok(first > 5 && second > 0, `first ${first}, second ${second}`);
 });

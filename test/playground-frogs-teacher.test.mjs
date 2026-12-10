@@ -78,7 +78,7 @@ test('nobody gives a verdict, and every spoken answer is taken up', async () => 
 test('every question ends with its result, said by Piko, whatever was answered', async () => {
   for (const [type, re] of Object.entries(RESULT)) {
     let seen = 0;
-    for (let seed = 1; seed <= 60; seed++) {
+    for (let seed = 1; seed <= 90; seed++) {
       const { said, answers } = await visit(seed, { first: type, age: OLDER.includes(type) ? 6 : 3 + (seed % 4), frog: type === 'P3:check' ? GUESS : null });
       const asked = answers.filter((a) => typeOf(a) === type).length;
       if (!asked) continue;

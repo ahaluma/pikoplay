@@ -374,8 +374,10 @@ export default [
     ],
   },
   {
-    // When is it my turn (station 8a of the flow of 10 December 2026)? The friends wait at the back of the line at
-    // the slide. Who slides first? Who slides second, or which place is the guest in (so when does it slide)?
+    // When is it my turn (station 8 of the flow of 10 December 2026, 8a and 8b merged)? Who slides first? Up: somebody
+    // makes room, stand in the third place or between two. Then who slides second, or which place is the
+    // guest in (so when does it slide)? After a tap that does not fit: who is right at the front, then Piko points
+    // at the first and the child counts on.
     // Everybody slides in order: "First the rabbit, then the mouse, then you."
     id: 'slide-turn',
     name: 'When is it my turn?',
@@ -385,6 +387,7 @@ export default [
     guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['Everybody wants to slide. When is it our turn?', 'Some are waiting at the slide already. We wait for our turn.'],
+    orders: [['slide-turn.front', 'slide-turn.join', 'slide-turn.move-up']],
     parents: {
       why: 'A line has a front: first, second, third. Whoever knows the places knows when it is their turn.',
       tip: 'When you queue at the bakery or the slide, ask: Which place are we in? Who goes before us?',
@@ -394,33 +397,10 @@ export default [
     events: [
       { id: 'slide-turn.front', what: 'Children of the playground wait on the steps. Who is first, at the top? The guest calls them.',
         questions: ['N11:recognize'], layout: 'row' },
+      { id: 'slide-turn.join', what: 'Up: we join the line. Somebody makes room (the third place, between two), and we go into the room.',
+        questions: ['N11:do', 'S2:do'], layout: 'row' },
       { id: 'slide-turn.move-up', what: 'Everybody slides in order from the top. Who slides second (the red mat is for them)? Or the guest says its place, and so when it slides.',
         questions: ['N11:recognize', 'N11:check'], layout: 'row', required: true },
-    ],
-  },
-  {
-    // Joining our friends in the line (station 8b): we want to stand next to them. Somebody makes room: stand in
-    // the third place, or between the fox and the hedgehog. Who stands in front of you? "Fox, you, hedgehog."
-    id: 'queue-slide',
-    name: 'Joining the line',
-    station: 'playground',
-    setting: 'queue-slide',
-    twins: [],
-    guests: [1, 1],
-    ranges: [3, 5, 10],
-    occasions: ['Everybody wants to slide. We join the line.', 'Our friends wait at the slide. We want to stand with them.'],
-    orders: [['queue-slide.join', 'queue-slide.neighbours']],
-    parents: {
-      why: 'In front of, behind, between: who stands where in a line is the same line seen from you.',
-      tip: 'When you queue, ask: Who is in front of us? Who is behind us? Can you stand between me and Dad?',
-    },
-    open: [{ id: 'queue-slide.slide', what: 'Everybody slides down, the player\'s character too.' }],
-    end: 'everybody slid',
-    events: [
-      { id: 'queue-slide.join', what: 'We join the line: somebody makes room (the third place, between two), and we go into the room.',
-        questions: ['N11:do', 'S2:do'], layout: 'row', required: true },
-      { id: 'queue-slide.neighbours', what: 'Waiting in the line, the wind blows off the hat of whoever stands in front of you (or behind you). Who do you give it to? Or the guest says whose it is.',
-        questions: ['S2:recognize', 'S2:check'], layout: 'row' },
     ],
   },
   {

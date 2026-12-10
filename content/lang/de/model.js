@@ -125,14 +125,9 @@ export const activities = {
     tip: 'Messen Sie den Tisch mit Löffeln oder ein Zimmer mit Schritten: Wie viele passen? Erst schätzen, dann probieren.',
   },
   'slide-turn': {
-    name: 'Wer ist dran?',
-    why: 'Eine Reihe hat ein Vorne: Der Erste ist dran, dann rückt jeder eins vor. Wer weiß, wo vorne ist, weiß auch, wann er selbst dran ist.',
-    tip: 'Fragen Sie in einer Schlange: Wer ist als Nächstes dran? Und wer danach?',
-  },
-  'queue-slide': {
     name: 'Anstellen an der Rutsche',
-    why: 'Eine Reihe hat ein Vorne: Erster, Zweiter, Dritter. Wer vor dir und wer hinter dir steht, ist dieselbe Reihe, von dir aus gesehen.',
-    tip: 'Fragen Sie in der Schlange beim Bäcker oder an der Rutsche: An welcher Stelle stehen wir? Wer steht vor uns?',
+    why: 'Eine Reihe hat ein Vorne: Der Erste ist dran, dann rückt jeder eins vor. Wer weiß, wo vorne ist, weiß auch, wann er selbst dran ist.',
+    tip: 'Fragen Sie in der Schlange beim Bäcker oder an der Rutsche: An welcher Stelle stehen wir? Wer ist vor uns dran?',
   },
   'slide-mats': {
     name: 'Matten für die Rutsche',
