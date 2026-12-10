@@ -100,9 +100,9 @@ export default {
     blackbirds: ['Ein paar schlagen schon mit den Flügeln.', 'Ein paar wollen gleich los.'],
   },
   bye: {
-    sheep: ['Tschüss, Schafe!', 'Ab in den Stall.'],
-    cows: ['Tschüss, Kühe!', 'Ab in den Stall.'],
-    blackbirds: ['Tschüss, Amseln!', 'Und weg sind sie.'],
+    sheep: ['Ab in den Stall.', 'Rein mit euch, ihr Schafe.'],
+    cows: ['Ab in den Stall.', 'Rein mit euch, ihr Kühe.'],
+    blackbirds: ['Und weg sind sie.', 'Fliegt schön!'],
   },
   someHide: {
     sheep: ['Ein paar gehen um den Stall herum.', '{Schau|Schaut}, ein paar laufen um den Stall herum.'],

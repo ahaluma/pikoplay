@@ -100,10 +100,11 @@ export default {
     cows: ['Some are going to the shed.', 'A few want to go back in.'],
     blackbirds: ['Some are flapping their wings.', 'A few want to fly off.'],
   },
+  // To the ones going into the shed or flying off, in the middle of the visit: not a goodbye to all of them.
   bye: {
-    sheep: ['Bye, sheep!', 'Off you go into the shed.'],
-    cows: ['Bye, cows!', 'Off you go into the shed.'],
-    blackbirds: ['Bye, blackbirds!', 'Up and away.'],
+    sheep: ['Off you go into the shed.', 'In you go, sheep.'],
+    cows: ['Off you go into the shed.', 'In you go, cows.'],
+    blackbirds: ['Up and away.', 'Off you fly.'],
   },
   // Some hide.
   someHide: {
