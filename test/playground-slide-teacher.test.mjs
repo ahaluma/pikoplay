@@ -46,8 +46,7 @@ async function visit(seed, { event = null, id = event ? event.split('.')[0] : SL
 
 const RESULT = {
   'slide-turn.front': (t) => /^[\w ]+ was right at the top\. [\w ]+ was first\.$/.test(t),
-  'slide-mats.mats': (t) => /^(One child, one mat|\w+ children, \w+ mats)\.$/.test(t),
-  'slide-mats.come': (t) => /^(One child, one mat|\w+ children, \w+ mats)\.$/.test(t),
+  'slide-mats.come': (t) => /^\w+, and one more comes\. \w+ children, \w+ mats\.$/.test(t),
   'slide-mats.go': (t) => /^(One child, one mat|\w+ children, \w+ mats)\.$/.test(t),
 };
 
@@ -65,10 +64,9 @@ test('every question of the first part ends with its result, said by Piko, whate
       const asked = answers.filter((a) => a.event === event).length;
       if (!asked) continue;
       seen += 1;
-      // The mats share their result sentence: at 8c, each of its questions is followed by one; the ladder of the
-      // first mats (src/stations/one-each.js) ends with one, however many levels it went down.
+      // One more child (8c) is a ladder: it ends with one result, however many levels it went down.
       const results = said.filter((l) => l.text && isResult(l.text));
-      if (event === 'slide-mats.mats') assert.ok(results.length >= 1, `${event} seed ${seed}`);
+      if (event === 'slide-mats.come') assert.equal(results.length, 1, `${event} seed ${seed}`);
       else if (event.startsWith('slide-mats.')) assert.ok(results.length >= asked, `${event} seed ${seed}`);
       else assert.equal(results.length, asked, `${event} seed ${seed}`);
       for (const r of results) assert.equal(r.character, 'piko', `${event} seed ${seed}`);
@@ -101,7 +99,7 @@ test('the guest calls whoever the child taps first; if it is not the one at the 
 
 test('the guest brings the child\'s number of mats; a child without one or a mat left over is noticed and the children counted', async () => {
   let noticed = 0;
-  for (const event of ['slide-mats.mats', 'slide-mats.come', 'slide-mats.go']) {
+  for (const event of ['slide-mats.come', 'slide-mats.go']) {
     for (let seed = 1; seed <= 80; seed++) {
       const { said, answers } = await visit(seed, { event });
       const a = answers.find((x) => x.event === event);
@@ -109,12 +107,12 @@ test('the guest brings the child\'s number of mats; a child without one or a mat
       const part = windowOf(said, a, RESULT[event]);
       const off = part.findIndex((l) => /(has|have) no mat yet\.$|left over\.$|lying there\.$/.test(l.text ?? ''));
       if (a.correct) { assert.equal(off, -1, `${event} seed ${seed}`); continue; }
+      // A right claim of the guest doubted: the children are counted at once, nothing to notice.
+      if (a.value === false) continue;
       assert.ok(off > 0, `${event} seed ${seed}`);
       assert.equal(part[off].character, GUEST);
-      // The first mats are a ladder (src/stations/one-each.js): after the notice the visit goes one level down,
-      // to the number or to counting; one goes or comes: the children are counted.
-      const down = event === 'slide-mats.mats' ? ['number', 'countAlong'] : ['countAlong'];
-      assert.ok(part.slice(off).some((l) => down.includes(l.answer)), `${event} seed ${seed}`);
+      // After the notice the children are counted.
+      assert.ok(part.slice(off).some((l) => l.answer === 'countAlong'), `${event} seed ${seed}`);
       noticed += 1;
     }
   }
@@ -122,7 +120,7 @@ test('the guest brings the child\'s number of mats; a child without one or a mat
 });
 
 test('in German the slide is German, with no placeholder left', async () => {
-  for (const event of [...Object.keys(RESULT), 'slide-turn.join', 'slide-turn.move-up']) {
+  for (const event of [...Object.keys(RESULT), 'slide-turn.move-up']) {
     for (let seed = 1; seed <= 20; seed++) {
       const { stage } = await visit(seed, { event, lang: 'de' });
       for (const l of stage.log.filter((x) => x.text)) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|mats?|step|block|tower|slid|self|you)\b/, `${event} seed ${seed}: "${l.text}"`);
@@ -130,14 +128,13 @@ test('in German the slide is German, with no placeholder left', async () => {
   }
 });
 
-// ---------- The second part (A7, A10): joining (the level up), sliding in order
+// ---------- The second part (A10): sliding in order (we always join at the back, without a question)
 
 const RESULT2 = {
-  'slide-turn.join': (t) => /^Now you're standing (in the \w+ place|in front of [\w ]+|between [\w ]+ and [\w ]+)\.$/.test(t),
   'slide-turn.move-up': (t) => /^([\w ]+ slid \w+|You slid \w+|[\w ]+ was in the \w+ place and slid \w+)\.$/.test(t),
 };
 
-test('joining and sliding in order end with their result, said by Piko, whatever was answered', async () => {
+test('sliding in order ends with their result, said by Piko, whatever was answered', async () => {
   for (const [event, isResult] of Object.entries(RESULT2)) {
     let seen = 0;
     for (let seed = 1; seed <= 80; seed++) {
@@ -153,8 +150,8 @@ test('joining and sliding in order end with their result, said by Piko, whatever
   }
 });
 
-test('every station plays the scene it must: sliding in order last at 8, counting the line at 8c', async () => {
-  const MUST = { 'slide-turn': 'slide-turn.move-up', 'slide-mats': 'slide-mats.mats' };
+test('every station plays the scene it must: sliding in order last at 8, one more child at 8c', async () => {
+  const MUST = { 'slide-turn': 'slide-turn.move-up', 'slide-mats': 'slide-mats.come' };
   for (let seed = 1; seed <= 100; seed++) {
     const id = SLIDES[seed % 2];
     const { events } = await visit(seed, { id });

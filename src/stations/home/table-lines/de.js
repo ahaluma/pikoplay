@@ -15,6 +15,11 @@ export default {
     [['a', 'Ich habe Hunger.'], ['p', 'Was gibt es heute?'], ['a', 'Suppe. Und es kommt noch Besuch.'], ['b?', 'Dann decken wir den Tisch.']],
     [['a', 'Hier riecht es aber gut.'], ['p', 'Was gibt es heute?'], ['a', 'Suppe. Gleich kommt noch Besuch.'], ['b?', 'Wir decken den Tisch.']],
   ],
+  // Nur wir drei (bis 3): es klingelt keiner.
+  arriveAlone: [
+    [['a', 'Ich habe Hunger.'], ['p', 'Was gibt es heute?'], ['a', 'Suppe. Heute sind wir nur zu dritt.'], ['b?', 'Dann decken wir den Tisch.']],
+    [['a', 'Hier riecht es aber gut.'], ['p', 'Was gibt es heute?'], ['a', 'Suppe. Heute essen nur wir drei.'], ['b?', 'Wir decken den Tisch.']],
+  ],
   hands: ['Die Hände sind gewaschen. Es kann losgehen.', 'Die Hände sind sauber. Dann los.'],
   // ---------- Reichen die Stühle? (die Leiter): Die Teller kommen vorher ohne Frage an die Plätze.
   getPlates: ['Ich hole die Teller.', 'Ich hole die Teller aus dem Schrank.'],

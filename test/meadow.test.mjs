@@ -82,18 +82,18 @@ test('the own wording follows the rules, and every line is there in every langua
 
 test('the meadow has the path, the fence, the shed and the tree, with room for every animal', () => {
   const b = meadowBackdrop();
-  for (const p of ['stand:piko', 'stand:player', 'stand:guest', 'stand:visitor', 'spot:0', 'spot:8', 'rail:0', 'branch:5', 'door', 'behind:shed', 'behind:tree', 'tree', 'meadow', 'sky:left', 'sky:right', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
-  for (const p of ['spot:9', 'spot:01', 'behind:bench', 'spot:1:2']) assert.equal(b.place(p, b.layout), null, p);
+  for (const p of ['stand:piko', 'stand:player', 'stand:guest', 'stand:visitor', 'spot:0', 'spot:9', 'rail:0', 'branch:5', 'door', 'behind:shed', 'behind:tree', 'tree', 'meadow', 'sky:left', 'sky:right', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['spot:10', 'spot:01', 'behind:bench', 'spot:1:2']) assert.equal(b.place(p, b.layout), null, p);
   // The friends stand on the path at the back and face the meadow in front of them: every spot, the fence and
   // the meadow lie below them; at the signpost they stand on the path too.
   for (const r of ['piko', 'player', 'guest']) {
     const stand = b.place(`stand:${r}`, b.layout), post = b.place(`post:${r}`, b.layout);
-    for (let i = 0; i < 9; i++) assert.ok(b.place(`spot:${i}`, b.layout).y > stand.y + 60, `spot:${i} below ${r}`);
+    for (let i = 0; i < 10; i++) assert.ok(b.place(`spot:${i}`, b.layout).y > stand.y + 60, `spot:${i} below ${r}`);
     assert.ok(b.place('rail:0', b.layout).y > stand.y && b.place('meadow', b.layout).y > stand.y);
     assert.ok(post.x < stand.x && Math.abs(post.y - stand.y) < 30, r);
   }
   assert.ok(b.paint(b.layout).world.length > 2000);
-  for (const k of KINDS) assert.ok(9 >= MOST_ANIMALS[k], k);
+  for (const k of KINDS) assert.ok(10 >= MOST_ANIMALS[k], k);
   assert.notEqual(animalPicture('sheep'), animalPicture('cows'));
   assert.notEqual(animalPicture('blackbirds'), animalPicture('blackbirds', { flying: true }));
   assert.match(animalPicture('cows', { right: true }), /scale\(-1 1\)/);

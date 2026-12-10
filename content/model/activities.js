@@ -128,7 +128,7 @@ export default [
     setting: 'meadow',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5],
+    ranges: [3, 5, 10],
     occasions: ['Tonight the farmer takes the animals back in, and he lets some more out first.', 'The farmer needs to know how many animals are out.'],
     orders: [
       // The farmer lets more out first. Then, as a level up, some go back in.
@@ -142,9 +142,9 @@ export default [
     end: 'the farmer knows how many are out, and the friends go on',
     events: [
       { id: 'meadow.let-out', what: 'Tonight the farmer takes them all back into the shed and must know how many are out. Some graze, more wait in the door (or fly over, for the bird count): how many will there be then (or the guest says how many and asks)? The farmer puts the number as chalk lines on the shed wall, then they come out. Lines and animals do not match: the guest notices, the farmer wipes the lines off. Levels down: they come out and the child says how many there are now; they are counted together; Piko counts.',
-        questions: [...ranged('N16:predict', [3, 5]), ...ranged('N16:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'spread', required: true },
+        questions: [...ranged('N16:predict', [3, 5, 10]), ...ranged('N16:check', [3, 5, 10]), ...ranged('N6:recognize', [3, 5, 10]), ...ranged('N4:do', [3, 5, 10])], layout: 'spread', required: true },
       { id: 'meadow.several-go', what: 'From 5: some go back into the shed or fly away. How many are left out? The farmer changes his lines; when they do not match, the animals are counted together.',
-        questions: [...ranged('N17:apply', [3, 5]), ...ranged('N17:predict', [3, 5]), ...ranged('N17:check', [3, 5])], layout: 'spread', arriving: true },
+        questions: [...ranged('N17:apply', [3, 5, 10]), ...ranged('N17:predict', [3, 5, 10]), ...ranged('N17:check', [3, 5, 10])], layout: 'spread', arriving: true },
     ],
   },
   {
@@ -319,9 +319,9 @@ export default [
     ],
   },
   {
-    // When is it my turn (station 8 of the flow of 10 December 2026, 8a and 8b merged)? Who slides first? Up: somebody
-    // makes room, stand in the third place or between two. Then who slides second, or which place is the
-    // guest in (so when does it slide)? After a tap that does not fit: who is right at the front, then Piko points
+    // When is it my turn (station 8 of the flow of 10 December 2026, 8a and 8b merged)? We queue up at the back
+    // first (you always join at the back; decided 10 December 2026, so making room and "stand between" are struck),
+    // then the places: who slides first? Who slides second, or which place is the guest in (so when does it slide)? After a tap that does not fit: who is right at the front, then Piko points
     // at the first and the child counts on.
     // Everybody slides in order: "First the rabbit, then the mouse, then you."
     id: 'slide-turn',
@@ -332,7 +332,7 @@ export default [
     guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['Everybody wants to slide. When is it our turn?', 'Some are waiting at the slide already. We wait for our turn.'],
-    orders: [['slide-turn.front', 'slide-turn.join', 'slide-turn.move-up']],
+    orders: [['slide-turn.front', 'slide-turn.move-up']],
     parents: {
       why: 'A line has a front: first, second, third. Whoever knows the places knows when it is their turn.',
       tip: 'When you queue at the bakery or the slide, ask: Which place are we in? Who goes before us?',
@@ -340,11 +340,9 @@ export default [
     open: [{ id: 'slide-turn.slide', what: 'Everybody slides down in order, the player\'s character too.' }],
     end: 'everybody slid',
     events: [
-      { id: 'slide-turn.front', what: 'Children of the playground wait on the steps. Who is first, at the top? The guest calls them.',
+      { id: 'slide-turn.front', what: 'Children of the playground wait on the steps, and we queue up behind them. Who is first, at the top? The guest calls them.',
         questions: ['N11:recognize'], layout: 'row' },
-      { id: 'slide-turn.join', what: 'Up: we join the line. Somebody makes room (the third place, between two), and we go into the room.',
-        questions: ['N11:do', 'S2:do'], layout: 'row' },
-      { id: 'slide-turn.move-up', what: 'Everybody slides in order from the top. Who slides second (the red mat is for them)? Or the guest says its place, and so when it slides.',
+      { id: 'slide-turn.move-up', what: 'Everybody slides in order from the top. Who slides second (they can get ready)? Or the guest says its place, and so when it slides.',
         questions: ['N11:recognize', 'N11:check'], layout: 'row', required: true },
     ],
   },
@@ -376,35 +374,29 @@ export default [
     ],
   },
   {
-    // A mat for everybody in the line (station 8c; the ladder of plans/hauptaufgabe-stufen-konzept.md,
-    // content/model/main-tasks.js): the child puts the mats out by the box, one for each child in the line. When it
-    // does not fit: say how many children, count them together, bring each a mat. Above it, once the main task is
-    // secure: one goes home, one comes (N9).
+    // One more for the slide (station 8c, one more since 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md):
+    // the children in the line have their mats, and one more is coming. How many mats will we need then? Above it,
+    // from 5: one goes home (N9 fewer).
     id: 'slide-mats',
-    name: 'A mat for everybody',
+    name: 'One more for the slide',
     station: 'playground',
     setting: 'slide-mats',
     twins: [],
     guests: [1, 1],
     ranges: [3, 5],
-    occasions: ['Everybody slides on a mat today. How many do we need?', 'Some are waiting at the slide already. Each needs a mat.'],
-    orders: [
-      ['slide-mats.mats', 'slide-mats.go', 'slide-mats.come'],
-      ['slide-mats.mats', 'slide-mats.come', 'slide-mats.go'],
-    ],
+    occasions: ['Everybody slides on a mat today. Then somebody calls: I am coming too!', 'Some are waiting at the slide with their mats. And one more is coming.'],
+    orders: [['slide-mats.come', 'slide-mats.go']],
     parents: {
-      why: 'One mat for each child: your child finds out how many are waiting and gets just as many mats ready. Later, one more and one fewer: whoever knows how many there are can say how many there will be when one comes or goes.',
-      tip: 'Let your child get things ready for everybody, one each. And when somebody joins you at the table, ask: How many are we now?',
+      why: 'Three children are waiting, and one more is coming: your child works out how many there will be before the child arrives. One more is the next number.',
+      tip: 'When somebody is about to join you, ask: How many will we be then? And how many plates do we need?',
     },
     open: [{ id: 'slide-mats.slide', what: 'Everybody slides down on a mat, the player\'s character too.' }],
     end: 'everybody slid',
     events: [
-      { id: 'slide-mats.mats', what: 'Every child in the line needs a mat. The child puts mats out by the box (or the guest does and asks if it is enough), then each child takes one. If one has none or a mat is left: how many children are there; if that does not fit either, they are counted together; at last each gets a mat one by one.',
-        questions: [...ranged('N8-same:apply', [3, 5]), ...ranged('N8-same:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
-      { id: 'slide-mats.go', what: 'One child goes home. How many are still waiting? The mats show it.',
+      { id: 'slide-mats.come', what: 'The children in the line each took a mat. A child calls from the climbing frame: I am coming too! How many mats will we need then (or the guest says how many and asks)? The guest makes the mats match, the child arrives and takes one: somebody without a mat or a mat left over, and the guest notices. Levels down: the child is there, how many are waiting now; counting them together; at last Piko counts.',
+        questions: [...ranged('N9-more:predict', [3, 5]), ...ranged('N9-more:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
+      { id: 'slide-mats.go', what: 'Up, from 5: one child goes home. How many are still waiting? The mats show it.',
         questions: ranged('N9-fewer:recognize', [3, 5]), layout: 'row', arriving: true },
-      { id: 'slide-mats.come', what: 'One more child comes and joins the line. How many are waiting now? One mat for each.',
-        questions: ranged('N9-more:recognize', [3, 5]), layout: 'row', arriving: true },
     ],
   },
   {
@@ -438,8 +430,9 @@ export default [
     occasions: ['Somebody is croaking at the pond. A little frog cannot find home.', 'A very small frog sits on a lily pad and looks sad.'],
     orders: [
       // Pip hops along the lily pads, a number track, from 0 to his home: one pad further each time, the numbers
-      // (up, from 5), and the main task last: how many hops are still missing to get home?
-      ['frog-pond.further', 'frog-pond.find', 'frog-pond.tired'],
+      // (up, from 5), his flower one pad back or one further (up, from 5, on the pads to 10), and the main task
+      // last: how many hops are still missing to get home?
+      ['frog-pond.further', 'frog-pond.find', 'frog-pond.flower', 'frog-pond.tired'],
     ],
     parents: {
       why: 'Lily pads with numbers are a number track: each number has its place, and the next one is one further. How many hops are still missing is counting on to a goal.',
@@ -452,6 +445,8 @@ export default [
         questions: ['N10:predict'], layout: 'row' },
       { id: 'frog-pond.find', what: 'Up, from 5: Pip does not know where to go. Where is the lily pad with the four?',
         questions: ['N20:do'], layout: 'row' },
+      { id: 'frog-pond.flower', what: 'Up, from 5, on the pads to 10: Pip has lost his little flower; it lies on the pad behind him, or floats onto the pad in front of him. He sits on the seven and hops one back (or one further): where does he land? Pip hops onto the pad the child taps; when the flower is not there, the guest notices, we read the numbers together, and Pip hops on to it.',
+        questions: [...ranged('N9-fewer:predict', [10]), ...ranged('N9-more:predict', [10])], layout: 'row' },
       { id: 'frog-pond.tired', what: 'Pip is tired. How many hops are still missing to get home? He hops that many; then how far is it still, then pad by pad.',
         questions: ranged('N15:apply', [5, 10]), layout: 'row', required: true },
     ],
@@ -571,7 +566,7 @@ export default [
     setting: 'lay-table',
     twins: [],
     guests: [1, 1],
-    ranges: [5],
+    ranges: [3, 5],
     occasions: ['There is soup for dinner, and visitors are coming.', 'The doorbell rings: our visitors. Everybody needs a plate.'],
     orders: [
       ['lay-table.chairs'],
@@ -584,7 +579,7 @@ export default [
     end: 'everybody has eaten, and the visitors go home',
     events: [
       { id: 'lay-table.chairs', what: 'The visitors are here and everybody has a plate at their place, but some places have no chair. How many chairs are missing (or the guest says how many and asks)? That many are fetched from the wall. When it does not fit: look at the places without a chair; count them together; at last one chair after the other.',
-        questions: [...ranged('N19:apply', [5]), ...ranged('N19:check', [5]), ...ranged('N15:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
+        questions: [...ranged('N19:apply', [3, 5]), ...ranged('N19:check', [3, 5]), ...ranged('N15:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
     ],
   },
   {
@@ -802,7 +797,7 @@ export default [
     end: 'a game was played, the game is back in its box on the shelf, and the player has climbed down',
     events: [
       { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory for three (the child, the guest and Piko; a pair found gives another go): afterwards the pairs of the child and the guest lie in two rows, one wide apart, and the guest says it has more; who has more pairs? Every pick is played out: Piko lays the pairs one to one; after a pick that does not fit we look together first and the child picks again; Piko says the result and the guest names its mistake. Hiding beads: Piko hid some under a cloth; how many did she hide? The dice game (17d; the child, the guest and Piko, whoever reaches the goal first chooses the game next time): at a roll of the child, how many dots does the die show? The piece moves as many fields as the child says; when that is not the dots, the guest wonders, we count the dots together, then the piece goes back and moves field by field, counted.',
-        questions: ['N2:recognize', ...ranged('N15:apply', [5, 10]), ...ranged('N8-more:recognize', [5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
+        questions: ['N2:recognize', ...ranged('N15:apply', [3, 5, 10]), ...ranged('N8-more:recognize', [3, 5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
       { id: 'play-treehouse.on', what: 'The dice game, from about 5 and a half: your piece is on the four and you rolled two; where do you land? The child taps a field and the piece goes there; when it is not the field, the guest wonders, the piece goes back and we count on from the four, field by field.',
         questions: ['N18:apply'], layout: 'track' },
       { id: 'play-treehouse.back', what: 'After the ball machine: the balls go back into the ball track. Put this many in.',

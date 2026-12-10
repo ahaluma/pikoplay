@@ -79,9 +79,10 @@ export default [
       { question: null, hint: 'Piko counts them.', always: true },
     ],
     entry: [[0, 2], [4, 1], [4.5, 0]],
-    ranges: [3, 5],
+    // Up to 10 from 6 (sheep only: six graze, four come).
+    ranges: [3, 5, 10],
     start: [[0, 3], [5, 5]],
-    top: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5], [6, 10]],
     up: [
       { event: 'meadow.several-go', age: 5, after: 3 },
       { activity: 'all-there', age: 5.5, after: 5 },
@@ -153,23 +154,24 @@ export default [
     played: true,
   },
   {
-    // A mat for everybody in the line (8c): up to five children wait. Above it: one goes home, one comes (the later
-    // events of the visit).
+    // One more child comes (8c, one more since 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md): every
+    // child waiting has a mat, and another one calls that it is coming too. How many mats will we need then (N9)?
+    // Below it: the child is there, how many are waiting now (N6); counting them together (N4); at last Piko counts.
+    // Above it, from 5: one goes home (the later event of the visit).
     activity: 'slide-mats',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'one-more',
+    main: { apply: 'N9-more:predict', check: 'N9-more:check' },
     down: [
-      { question: 'N6:recognize', hint: 'I would need to know how many children there are first.' },
+      { question: 'N6:recognize', hint: 'How many are waiting now, anyway?' },
       { question: 'N4:do', hint: 'Now I do not know how many there are.' },
-      { question: null, hint: 'Who has a mat already, and who not?', always: true },
+      { question: null, hint: 'Piko counts them.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
+    entry: [[0, 2], [4, 1], [5, 0]],
     ranges: [3, 5],
     start: [[0, 3], [5, 5]],
-    top: [[0, 5]],
+    top: [[0, 3], [5, 5]],
     up: [
-      { event: 'slide-mats.go', age: 4, after: 3 },
-      { event: 'slide-mats.come', age: 4, after: 3 },
+      { event: 'slide-mats.go', age: 5, after: 3 },
     ],
     played: true,
   },
@@ -206,9 +208,11 @@ export default [
       { question: null, hint: 'Which place still has no chair?', always: true },
     ],
     entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [5],
-    start: [[0, 5]],
-    top: [[0, 5]],
+    // Up to 3 just the three of us sit at the table (from 6, before that the levels down); up to 5 the visitors
+    // come too.
+    ranges: [3, 5],
+    start: [[0, 3], [6.5, 5]],
+    top: [[0, 3], [5, 5]],
     up: [],
     played: true,
   },

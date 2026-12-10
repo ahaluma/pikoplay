@@ -1,7 +1,7 @@
-// At the slide nobody stands on the steps without a mat (the person's note of 10 December 2026: "why do those
-// already up there have no mat?"). At the mats the children wait at the foot of the steps and climb up once
-// they hold one; at the other slide station they already stand on the steps, each with their mat. Every mat on
-// the stage is held by somebody, lies ready by the box, or is the red one.
+// At the mats nobody stands on the steps without a mat (the person's note of 10 December 2026: "why do those
+// already up there have no mat?"): the children wait at the foot of the steps and climb up once they hold one.
+// Every mat on the stage is held by somebody or lies ready by the box. When is it my turn has no mats at all,
+// and we queue up at the back before the places are talked about (10 December 2026).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -38,7 +38,7 @@ function nobodyUpWithoutMat(ctx, stage) {
     const at = stage.things.get(`fig:${c}`)?.at;
     if (steps.some((s) => same(s, at))) assert.ok(q.mats.has(c), `${c} stands on a step without a mat`);
   }
-  const owned = new Set([...q.mats.values(), ...q.pile, q.red].filter(Boolean));
+  const owned = new Set([...q.mats.values(), ...q.pile]);
   for (const [k] of stage.things) if (/^mat-\d+$/.test(k)) assert.ok(owned.has(k), `${k} lies about on its own`);
 }
 
@@ -56,15 +56,17 @@ test('at the mats the children wait at the foot of the steps and climb up with a
   }
 });
 
-test('when it is somebody\'s turn, the children on the steps already hold their mats', async () => {
+test('when it is somebody\'s turn there are no mats at all, and we queue up at the back first', async () => {
   for (let seed = 1; seed <= 40; seed++) {
     let first = true;
     await visit('slide-turn', seed, (ctx, stage) => {
       if (first) {
         first = false;
-        for (const c of ctx.q.kids) assert.ok(ctx.q.mats.has(c), `${c} has no mat`);
+        const ours = ctx.roles.map((r) => ctx.character(r));
+        assert.deepEqual(ctx.q.line.slice(-ours.length).sort(), [...ours].sort(), 'we stand at the back of the line');
       }
-      nobodyUpWithoutMat(ctx, stage);
+      assert.equal(ctx.q.mats.size, 0);
+      for (const [k] of stage.things) assert.doesNotMatch(k, /^mat-\d+$/);
     });
   }
 });

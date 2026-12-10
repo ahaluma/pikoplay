@@ -395,3 +395,20 @@ test('the guest plays at the ball machine, at the beads and when the balls go ba
   assert.ok(seen.put > 3, `the guest puts balls back ${seen.put}`);
   assert.ok(seen.noStar > 0, `the guest won sometimes ${seen.noStar}`);
 });
+
+test('the smallest game, for the youngest: who has more pairs up to 3, and three balls leave a place empty', async () => {
+  let asked = 0;
+  for (let seed = 1; seed <= 30; seed++) {
+    const r = await run(seed, { age: 4, game: 'cards', first: 'N8-more-3:recognize', target: 3 });
+    if (r.asked.includes('N8-more-3:recognize')) asked += 1;
+    for (const q of r.asked) assert.doesNotMatch(q, /-(5|10):/, `seed ${seed}: ${r.asked}`);
+    const lines = said(r.stage).map((l) => l.text);
+    assert.ok(!lines.some((t) => /^Oh, (I have fewer|I looked wrong)\.$/.test(t)) || !lines.some((t) => /You both have the same/.test(t)), `seed ${seed}: the guest has fewer after the same`);
+  }
+  assert.ok(asked > 10, `asked who has more up to 3: ${asked}`);
+  for (let seed = 1; seed <= 30; seed++) {
+    const r = await run(seed, { age: 4, game: 'balls', first: 'N15-3:apply', target: 3 });
+    assert.ok(r.after.game.track.length < 3, `seed ${seed}: the track is full`);
+    for (const t of said(r.stage).map((l) => l.text)) assert.doesNotMatch(t, /^spaces? (is|are) still empty/, `seed ${seed}`);
+  }
+});

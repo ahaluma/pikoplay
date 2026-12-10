@@ -129,6 +129,8 @@ const spoonless = (ctx) => laidSeats(ctx).filter((s) => !ctx.v.spoon[s]);
 // The doorbell rings first: a host opens, and the visitors come in and wait in the room.
 async function letIn(ctx) {
   const v = ctx.v;
+  // Just the three of us (up to 3): nobody rings.
+  if (v.total <= v.people) return;
   const opener = hostFriend(ctx);
   await tell(ctx, 'ring', opener);
   await walkTo(ctx, opener, DOOR.by);
@@ -351,7 +353,7 @@ export default {
     const { stage } = ctx;
     const w = ctx.world;
     const people = ctx.roles.length, total = w.total;
-    // Some places have no chair: one or two, at a table for five up to three (never more than the chairs by the wall).
+    // Some places have no chair: one or two (at a table for three, just us, one or two), at a table for five up to three (never more than the chairs by the wall).
     const missing = 1 + Math.floor(ctx.random() * (total >= 5 ? 3 : 2));
     ctx.v = {
       people, total, n: total, plates: 0, stack: 8, box: 7, heap: [], spots: [], ready: [], plateOf: {},
@@ -370,7 +372,7 @@ export default {
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), WAIT[r], 1400 + i * 250)));
     // Home, in the dining room: dinner, and the visitors ring first (Eulentour t.an.*, z.haende).
-    await talk(ctx, 'arrive');
+    await talk(ctx, total > people ? 'arrive' : 'arriveAlone');
     await tell(ctx, 'hands');
     await letIn(ctx);
   },
@@ -378,8 +380,10 @@ export default {
     const { stage, v } = ctx;
     await eatSoup(ctx);
     // The visitors thank us and go home (Eulentour t.ab.*, z.bisMorgenGast).
-    await tell(ctx, 'thanks', v.visitors[0]);
-    await tell(ctx, 'goodbye');
+    if (v.visitors.length) {
+      await tell(ctx, 'thanks', v.visitors[0]);
+      await tell(ctx, 'goodbye');
+    }
     for (const [i, role] of [...v.visitors].entries()) {
       const c = ctx.character(role);
       await ctx.say(role, '{bye}');

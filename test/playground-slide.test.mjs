@@ -99,13 +99,12 @@ test('200 visits end, ask every question somewhere, and everybody slides in the 
   assert.deepEqual([...asked].sort(), [...types].sort());
 });
 
-test('the steps: as many as the range, and step i has i blocks', async () => {
+test('the big slide always has ten steps, and step i has i blocks (10 December 2026)', async () => {
   for (let seed = 1; seed <= 80; seed++) {
     const range = [3, 5, 10][seed % 3];
-    // The child puts the fallen block on the first step, mostly the wrong one.
     const r = await run(seed, { range, waiting: range === 10 ? 4 : 2 + (seed % 3) });
-    assert.equal(r.after.n, range);
-    assert.deepEqual(r.after.stacks.slice(1), Array.from({ length: range }, (_, i) => i + 1), `seed ${seed}`);
+    assert.equal(r.after.n, 10);
+    assert.deepEqual(r.after.stacks.slice(1), Array.from({ length: 10 }, (_, i) => i + 1), `seed ${seed}`);
   }
 });
 
@@ -126,21 +125,6 @@ test('the numbers stay small: at most five wait, and the places asked are up to 
       if (typeof a.expected === 'number') assert.ok(a.expected <= 5, `seed ${seed}: ${a.question} ${a.expected}`);
     }
   }
-});
-
-test('the child\'s character goes to the place the child taps; then somebody counts from the top', async () => {
-  let counted = 0, asked = 0;
-  for (let seed = 1; seed <= 60; seed++) {
-    // The child taps the place at the front, which is taken.
-    const answer = (spec, first) => (spec.kind === 'pick' && spec.ids[0]?.startsWith('place:') ? spec.ids[0] : first(spec));
-    const { stage, asked: q } = await run(seed, { id: 'slide-turn', answer, first: 'N11:do', age: 6 });
-    if (!q.includes('N11:do')) continue;
-    asked += 1;
-    const text = said(stage);
-    if (text.some(startsCheck) && text.includes('First.') && text.some((t) => /^Here's the (second|third|fourth|fifth) place\.$/.test(t))) counted += 1;
-  }
-  assert.ok(asked > 0, 'N11:do never asked');
-  assert.ok(counted > 0, 'nobody counted from the top');
 });
 
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
