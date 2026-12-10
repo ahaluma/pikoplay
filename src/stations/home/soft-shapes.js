@@ -3,7 +3,7 @@
 // block the child picks is tried at the bottom, and a block put on a round or pointed one tumbles down (a sphere
 // rolls away); Piko says what the bottom needs, then puts the cube there. The tower grows, and at the end everybody
 // knocks it over onto the mat. Above it, from 6: does this block roll down the soft slope? Sorting into baskets is
-// tidying up (14a), and jumping on the mat ends the snakes of soft blocks (soft-patterns.js), whose jump is here.
+// tidying up (14a), and jumping on the mat ends it.
 //
 // Nobody judges an answer. Every answer plays out: the block the child picks stands at the bottom until the next
 // one tumbles off it; the block on the slope is let go and rolls or stays (docs/concept.md, "Every answer counts").
@@ -229,8 +229,7 @@ async function tryBottom(ctx, kind, { quiet = false } = {}) {
 }
 
 // Everything is tidy: everybody onto the mat. Jump three times (N5 do)! Every tap makes the player's character
-// jump once, and a friend counts along. Then everybody jumps wildly. The snakes of soft blocks end the same way
-// (soft-patterns.js). ctx.v needs jumps, onMat and jumped.
+// jump once, and a friend counts along. Then everybody jumps wildly. ctx.v needs jumps, onMat and jumped.
 async function jumpOnce(ctx, role) {
   ctx.stage.gesture?.(ctx.character(role), 'hop');
 }

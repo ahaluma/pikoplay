@@ -1,5 +1,5 @@
-// The crossroads played through the visit runner with a fake stage: the three morning stations (1a pretzels, 1b
-// someone walks along, 1c the way to the mill). Every event is staged, visits end, the talk is shared, the player's
+// The crossroads played through the visit runner with a fake stage: the two morning stations (1a pretzels, 1c the
+// way to the mill; 1b was struck on 10 December 2026). Every event is staged, visits end, the talk is shared, the player's
 // character only asks, the German is German, and the day begins here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,11 +18,11 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import { takenUp } from './helpers/reaction.mjs';
 
-const MORNING = ['pretzels', 'who-comes-along', 'way-to-mill'];
+const MORNING = ['pretzels', 'way-to-mill'];
 
 // A guest is always there at the crossroads (guests(1, 1)); it claims, so the visits play with one. One of the
 // three morning stations by the seed (the meadow: test/meadow.test.mjs).
-async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : 'bear', answer, lang = 'en', id = MORNING[seed % 3] } = {}) {
+async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : 'bear', answer, lang = 'en', id = MORNING[seed % 2] } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
@@ -54,7 +54,7 @@ test('every crossroads line is there in every language', () => {
   for (const [code, lines] of Object.entries(LINES)) assert.deepEqual(Object.keys(lines).sort(), keys, code);
 });
 
-test('200 visits end, stay within the limit, record every answer, and the visitor is gone at the end', async () => {
+test('200 visits end, stay within the limit, and record every answer', async () => {
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 200; seed++) {
     const r = await run(seed);
@@ -63,10 +63,7 @@ test('200 visits end, stay within the limit, record every answer, and the visito
     assert.equal(recorded, r.asked.length, `seed ${seed}: answers not recorded`);
     for (const q of r.asked) asked.add(model.question[q].type);
     for (const e of r.events) events.add(e);
-    if (r.plan.activity === 'who-comes-along') assert.ok(r.events.includes('who-comes-along.arrives') && r.events.includes('who-comes-along.leaves'), `seed ${seed}: ${r.events}`);
-    else assert.equal(r.events.length, 1, `seed ${seed}: ${r.events}`);
-    // Whoever passed by has gone on at the end.
-    assert.ok(!r.stage.log.some((l) => l.text && l.character !== 'piko' && l.character !== 'fox' && !['penguin', 'bear'].includes(l.character)) || r.events.length, `seed ${seed}`);
+    assert.equal(r.events.length, 1, `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, MORNING.flatMap((id) => model.activity[id].events).length, `events played: ${[...events].join(', ')}`);
   assert.ok(asked.size >= 3, `only ${[...asked].join(', ')} were asked`);
@@ -168,7 +165,7 @@ test('after the child\'s answer, the child counts us along: every tap is the nex
   assert.ok(along > 0 && piko > along / 2, `${piko} of ${along}`);
 });
 
-test('the guest and the one passing by greet in their own words, and no greeting placeholder is left', async () => {
+test('the guest greets in its own words, and no greeting placeholder is left', async () => {
   let penguin = 0;
   for (let seed = 1; seed <= 40; seed++) {
     const r = await run(seed, { guest: 'penguin', lang: seed % 2 ? 'de' : 'en' });

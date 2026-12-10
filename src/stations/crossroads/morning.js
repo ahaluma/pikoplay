@@ -33,9 +33,6 @@ export const names = (ctx) => ({ guest: callName(ctx, 'guest'), visitor: callNam
 export const row = (ctx) => ROW.filter((r) => ctx.roles.includes(r)).map((r) => ctx.character(r));
 export const rowRoles = (ctx) => ROW.filter((r) => ctx.roles.includes(r));
 
-// Somebody counts us aloud. forgets: they leave themselves out.
-export const countUs = (ctx, who, forgets = false) => ctx.count(who, row(ctx).filter((c) => !(forgets && c === ctx.character(who))));
-
 export const weAre = (n) => L().weAre(n);
 // Number cards around n, never more than there are pretzels (so every answer can be handed out).
 export const cards = (ctx, n) => numberCards(n, ctx.facts.shift ?? 1, { min: 1, max: Math.min(6, pretzelsInAll(ctx)) });
@@ -53,91 +50,17 @@ export const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true
 // What was answered: the child's answer, or the friend's in a group question; null when nothing was asked.
 export const said = (result) => (result && !result.none ? result.value : null);
 
-// The child counts us, Piko counts along (every tap anywhere is the next one), and Piko says the total next.
-export async function countTogether(ctx) {
-  ctx.byHand = true;
-  if (!ctx.checker || !ctx.roles.includes(ctx.checker)) ctx.checker = piko(ctx);
-  await countUs(ctx, piko(ctx));
-  await pikoSays(ctx, weAre(ctx.roles.length));
-}
-
 // ---------- Pretzels: one for each of us
 //
 // ctx.cross.has: { role: id } of whoever holds one; ctx.cross.spare: ids left over in the guest's hand;
 // ctx.cross.bag: how many are still in the bag. The guest gives to everybody else first and to itself last, so
 // whoever goes without is the guest, or the one who just joined us.
 
-export const newId = (ctx) => `pretzel-${(ctx.cross.made += 1)}`;
 export const handOf = (ctx, role) => HAND(STAND[role], ctx.character(role));
 export const order = (ctx) => [...rowRoles(ctx).filter((r) => r !== PARTNER && r !== 'visitor'), ...rowRoles(ctx).filter((r) => r === 'visitor'), ...rowRoles(ctx).filter((r) => r === PARTNER)];
 export const without = (ctx) => order(ctx).filter((r) => !ctx.cross.has[r]);
 export const handed = (ctx) => Object.keys(ctx.cross.has).filter((r) => ctx.roles.includes(r)).length;
 export const pretzelsInAll = (ctx) => (ctx.cross ? handed(ctx) + ctx.cross.spare.length + ctx.cross.bag : 6);
-
-// Takes one pretzel out of the bag.
-async function takeOne(ctx) {
-  const id = newId(ctx), from = ctx.stage.where?.('pretzel-bag') ?? handOf(ctx, guest(ctx));
-  ctx.cross.bag -= 1;
-  await ctx.stage.add(id, MORNING.pretzel, from, { size: MORNING_SIZE.pretzel, layer: 'front' });
-  return id;
-}
-
-// The guest gives out more until n are handed out (those not handed out stay in the guest's hand, as spares).
-// Nothing is taken back from anybody, and nobody takes more than is in the bag.
-export async function giveOut(ctx, n) {
-  const x = ctx.cross;
-  let k = Math.min(x.bag, Math.max(0, n - handed(ctx) - x.spare.length));
-  for (const role of without(ctx)) {
-    if (!k && !x.spare.length) break;
-    let id = x.spare.shift();
-    if (!id) { id = await takeOne(ctx); k -= 1; }
-    await ctx.stage.move(id, handOf(ctx, role), 380);
-    x.has[role] = id;
-  }
-  while (k > 0) {
-    const id = await takeOne(ctx);
-    await ctx.stage.move(id, HAND(STAND.guest, ctx.character(guest(ctx)), x.spare.length + 1), 380);
-    x.spare.push(id);
-    k -= 1;
-  }
-}
-
-// The ending of every pretzel question: the world shows how it fits. Somebody has none: the guest notices, the
-// child counts us with Piko, and the guest gets the rest. One is left over in the guest's hand: the guest
-// notices, we are counted, and it goes back into the bag. Then Piko says the result and how many stay in the
-// bag, the same sentence whatever was answered. mistake: the guest's own claim did not fit, and the guest says
-// so after the count.
-export async function ending(ctx, { mistake = null } = {}) {
-  const x = ctx.cross, n = ctx.roles.length;
-  let counted = false;
-  const lacking = without(ctx);
-  if (lacking.length) {
-    for (const r of lacking) ctx.stage.point?.(ctx.character(r));
-    const v = lacking.length > 1 ? L().noticeSeveral(lacking.length)
-      : lacking[0] === PARTNER ? L().noticeMine : L().noticeOther(callName(ctx, lacking[0]) || ctx.name(lacking[0]));
-    await guestSays(ctx, v);
-    await ctx.lookTogether();
-    await countTogether(ctx);
-    counted = true;
-    if (mistake) await guestSays(ctx, L()[mistake]);
-    await guestSays(ctx, L().oneMore(lacking.length));
-    await giveOut(ctx, n);
-  }
-  if (x.spare.length) {
-    const k = x.spare.length;
-    for (const id of x.spare) ctx.stage.point?.(id);
-    await guestSays(ctx, L().noticeLeft(k));
-    if (!counted) {
-      await ctx.lookTogether();
-      await countTogether(ctx);
-    }
-    await guestSays(ctx, L().putBack(k));
-    const to = ctx.stage.where?.('pretzel-bag') ?? STAND.guest;
-    for (const id of x.spare.splice(0)) { await ctx.stage.move(id, to, 300); ctx.stage.remove(id); x.bag += 1; }
-  }
-  ctx.stage.point?.('pretzel-bag');
-  await pikoSays(ctx, L().result(n, x.bag));
-}
 
 // The bag of pretzels: whoever brings it today shows it (bringing rotates, the player's character too), says
 // what it is for, and the guest takes it to hand them out. The bag holds one or two more than we are.
@@ -172,8 +95,8 @@ export async function walkWith(ctx, role, at) {
 
 // ---------- The one passing by
 
-// Somebody comes along the path from the right and stops with us. Counted like everybody (who-comes-along), but
-// they never claim, count or answer (exactly one guest).
+// Somebody comes along the path from the right and stops with us. They never claim, count or
+// answer (exactly one guest): the hiker of the way to the mill.
 export async function comesAlong(ctx, dest) {
   const x = ctx.cross;
   const taken = ctx.roles.map((r) => ctx.character(r));

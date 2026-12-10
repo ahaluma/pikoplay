@@ -10,18 +10,18 @@ import { playVisit } from '../src/play/visit.js';
 import { newRun, thoroughPlan, afterVisit } from '../src/core/thorough.js';
 import { wantsOne } from '../src/stations/story.js';
 import pond from '../src/stations/pond/feed-ducks.js';
-import whoComesAlong from '../src/stations/crossroads/who-comes-along.js';
 import bakeCake from '../src/stations/home/bake-cake.js';
 import layTable from '../src/stations/home/lay-table.js';
 import frogPond from '../src/stations/playground/frog-pond.js';
 import meadow from '../src/stations/pasture/meadow.js';
+import { SLIDE_SCRIPTS } from '../src/stations/playground/queue-slide.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS = { 'feed-ducks': pond, 'who-comes-along': whoComesAlong, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond, meadow };
+const SCRIPTS = { 'feed-ducks': pond, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond, meadow, 'slide-mats': SLIDE_SCRIPTS['slide-mats'] };
 const ONE = /^N9-(more|fewer)-/, MORE = /^N1[67]-/;
 // The events where something comes or goes.
-const EVENTS = ['who-comes-along.arrives', 'who-comes-along.leaves', 'meadow.several-come', 'meadow.several-go'];
+const EVENTS = ['slide-mats.come', 'slide-mats.go', 'meadow.several-come', 'meadow.several-go'];
 
 async function answersOf(age, seed) {
   const random = seeded(seed);

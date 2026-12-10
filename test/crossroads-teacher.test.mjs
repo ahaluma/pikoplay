@@ -1,7 +1,7 @@
 // The morning at the signpost with Piko as teacher (plans/crossroads-teacher-report.md, A; the small stations
-// 1a to 1c of plans/grober-verlauf-stationen.md): every question is tried out in the world (pretzels, the dewy
-// bench, the way to the mill) and ends with the result said aloud; only the guest claims, right about half the
-// time; the one passing by never claims, counts or answers.
+// 1a and 1c of plans/grober-verlauf-stationen.md; 1b was struck on 10 December 2026): every question is tried out
+// in the world (pretzels, the way to the mill) and ends with the result said aloud; only the guest claims, right
+// about half the time.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -13,11 +13,11 @@ import { SCRIPTS } from '../src/stations/crossroads/index.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const MORNING = ['pretzels', 'who-comes-along', 'way-to-mill'];
+const MORNING = ['pretzels', 'way-to-mill'];
 
 // A child for whom every question is open, in an order of its own; answers by chance. One of the three morning
 // stations by the seed, or the one asked for.
-async function visit(seed, { claims = [], lang = 'en', answer = null, id = MORNING[seed % 3] } = {}) {
+async function visit(seed, { claims = [], lang = 'en', answer = null, id = MORNING[seed % 2] } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed), r0 = seeded(seed * 13 + 1);
@@ -58,7 +58,7 @@ test('the guest\'s count of us is right about half the time over the visits, nev
   for (let i = 2; i < heard.length; i++) assert.ok(!(heard[i] === heard[i - 1] && heard[i] === heard[i - 2]), `three alike at ${i}`);
 });
 
-test('only the guest claims, and asks the child for help; Piko and the one passing by never claim', async () => {
+test('only the guest claims, and asks the child for help; Piko never claims', async () => {
   let n = 0;
   for (let seed = 1; seed <= 150; seed++) {
     const { said } = await visit(seed, { id: 'pretzels' });
@@ -72,22 +72,11 @@ test('only the guest claims, and asks the child for help; Piko and the one passi
   assert.ok(n > 10, `claims ${n}`);
 });
 
-test('the one passing by never counts, claims or says how many we are', async () => {
-  for (let seed = 1; seed <= 150; seed++) {
-    const { stage, events } = await visit(seed, { lang: seed % 2 ? 'en' : 'de' });
-    const visitors = new Set(stage.log.filter((l) => l.text && !['fox', 'bear', 'piko'].includes(l.character)).map((l) => l.character));
-    for (const l of stage.log.filter((x) => x.text && visitors.has(x.character))) {
-      assert.doesNotMatch(l.text, /^(One|Two|Three|Four|Five|Six|Eins|Zwei|Drei|Vier|Fünf|Sechs)\.$|of us|sind wir|\b(left|right|links|rechts)\b/, `seed ${seed}: ${l.character} said "${l.text}"`);
-    }
-    if (seed % 3 === 1) assert.ok(events.includes('who-comes-along.arrives'));
-  }
-});
-
 test('every answer plays out and ends with the result, the same sentence whatever was answered', async () => {
   const RESULT = /^(There (are|is) \w+ of us, \w+ (pretzels\. .*|places\.)|The way .* goes (left|right)\.)$/;
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
-    const id = MORNING[seed % 3];
+    const id = MORNING[seed % 2];
     const { said } = await visit(seed, { id });
     // Pretzels are a ladder: the result comes once, at the end (test/crossroads-ladder in the next test).
     if (id === 'pretzels') {

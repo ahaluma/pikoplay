@@ -65,6 +65,4 @@ export default {
   fewThere: (h) => `Over there are only ${NUMBER[h]}.`,
   crossThere: ["Then let's walk over there.", 'Come on, that way.'],
   fewerResult: ['There are fewer flowers here. We can walk between them.', 'Fewer flowers here. We step carefully between them.'],
-  // ---------- The board (cross-ditch.js): Piko brings it together.
-  reachResult: ['The long board lies here and there. It holds.', 'The long board lies on both sides. It holds.'],
 };

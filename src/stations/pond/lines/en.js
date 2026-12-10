@@ -87,20 +87,4 @@ export default {
   waitForAll: { little: ['We throw the bread when they are all up.', 'First they all come up. Then the bread.'], middle: ["We'll throw the bread when they're all back up.", "Let's wait until they're all on top. Then we throw the bread."], big: ["We'll throw the bread when they're all back up. Otherwise {@under}the ones down there miss out.", "Let's wait until they're all on top. Then every duck gets a piece."] },
   // The guest's claim: the ones on top only, or all of them.
   claimAll: (n) => `There are ${en(n, 'duck', 'ducks')}. I'll put out ${en(n, 'piece', 'pieces')}.`,
-  // ---------- Two ducks share (share-crumbs.js).
-  crumbWords: { things: 'crumbs', singular: { crumbs: '1 crumb' }, figure: 'the ducks' },
-  crumbsLeft: ['There are still some crumbs in the bag.', 'Look, a few crumbs are left.'],
-  guestShares: ["I'll share them out. {@a}One for you, {@b}one for you.", "I'll share them. {@a}One for this one, {@b}one for that one."],
-  claimShared: ['Now both have the same.', 'There. Both got the same.'],
-  noticeMore: ["Oh, {@more}that one's got more!", '{@fewer}That one keeps looking over at the other heap.'],
-  shareAgain: ["Let's share them out again.", "Come on, let's start again from the beginning."],
-  takeTurns: ['Taking turns: {@a}one for this one, {@b}one for that one.', '{@a}One for you, {@b}one for you, taking turns.'],
-  firstRound: ["I'll start: {@a}one for this one, {@b}one for that one. Will you go on?", "I'll give the first round. Then it's you."],
-  makeFair: ['Can you make it fair?', 'Can you make it the same for both?'],
-  showGive: (k) => `{@from}This one gives one to {@to}that one. Now both have ${word(k, 'en')}.`,
-  showBag: (k) => `{@it}This one goes back into the bag. Now both have ${word(k, 'en')}.`,
-  sameTime: ['They both finished at the same time.', 'Both done at once!'],
-  noCrumbs: ['{@it}That one has none.', '{@it}This one has nothing yet.'],
-  crumbsN: (n) => `${En(n, 'crumb', 'crumbs')}.`,
-  shareResult: (k, left) => `Two ducks, ${en(k, 'crumb', 'crumbs')} each.${left ? ` ${W(left)} ${left === 1 ? 'is' : 'are'} left over.` : ''}`,
 };

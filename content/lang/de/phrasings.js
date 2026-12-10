@@ -305,7 +305,7 @@ export default {
     big: ['{who} hat nur einen Moment hingeschaut und sagt: {n}. Stimmt das?', '{who} ist sicher, es waren {n}. Stimmt das?'],
     school: ['{who} hat sie nur kurz gesehen und sagt: {n}. Stimmt das?', '{who} behauptet, es waren genau {n}. Stimmt das?'],
   },
-  // Zuerst an der Kreuzung gefragt (who-comes-along). Eulentour inhalt/modell/formulierungen: Z4·Pr,
+  // Zuerst an der Kreuzung gefragt (1b, gestrichen am 10. Dezember 2026). Eulentour inhalt/modell/formulierungen: Z4·Pr,
   // Z9-mehr·Er, Z9-weniger·Er, Z17·Vo, R3·An; die Kreuzung hat ihre eigene Fassung.
   'N4:check': {
     little: ['{who} zählt. Zählt {who} jedes einmal?', '{who} hat gezählt. Hat {who} jedes nur einmal gezählt?'],

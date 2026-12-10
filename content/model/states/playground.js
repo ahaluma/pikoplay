@@ -32,16 +32,15 @@ export default [
       'slide-turn.move-up': () => null,
     },
   })),
-  // At the ice-cream van (9a, 9b). World: how many of us want an ice cream (the player's character, Piko and the
-  // guest) and how many children of the playground are served before us. 9b compares at most three scoops.
-  ...['ice-cream-van', 'ice-cream-scoops'].map((activity) => sequence({
+  // At the ice-cream van (9a). World: how many of us want an ice cream (the player's character, Piko and the
+  // guest) and how many children of the playground are served before us.
+  ...['ice-cream-van'].map((activity) => sequence({
     activity,
     start: ({ guests, ahead }) => ({ people: 2 + guests, ahead }),
     samples: [{ guests: 1, ahead: 1 }, { guests: 1, ahead: 2 }, { guests: 1, ahead: 3 }],
     numberOf: (w) => w.people,
     number: {
       'ice-cream-van.cones': (w) => w.people,
-      'ice-cream-scoops.more': () => 3,
     },
   })),
   // At the frog pond. World: Pip's home, the lily pad with the highest number (5 for the youngest, else 10). Where

@@ -1,13 +1,11 @@
-// The ice-cream van on the playground (stations 9a and 9b of the flow of 10 December 2026,
+// The ice-cream van on the playground (station 9a of the flow of 10 December 2026,
 // plans/grober-verlauf-stationen.md in the project files). It is hot, the van is there, and the children in front
 // of us get their ice cream first.
 //   9a "At the ice-cream van" (ice-cream-van): everybody gets a cone with ice cream, the ladder of "one for each":
 //      the child gets a cone into the holder for each of us (or the guest orders and asks whether it is enough),
 //      everybody takes one, and somebody without a cone or a cone left over shows how it fits; then the levels
 //      below. "Three of us, three cones." Piko pays.
-//   9b "More scoops" (ice-cream-scoops, from 6): the guest got more scoops than the child, and everybody should
-//      have the same. How many more has the guest? The seller puts the child's number onto the child's cone; if
-//      the cones still differ, the guest notices and the scoops are counted together.
+// 9b "More scoops" was struck on 10 December 2026 (each main question comes once; the difference is the table's).
 // The chain of rings, who is last, how many are in front of us and sharing the scoops are struck.
 //
 // Nobody judges an answer. Every answer is tried out in the world; Piko says the result after every answer
@@ -259,63 +257,6 @@ events['ice-cream-van.cones'] = oneEachScene({
   },
 });
 
-// 9b, from 6: the guest got more scoops than the child, and everybody should have the same. How many more has the
-// guest? The seller puts the child's number onto the child's cone; if the cones still differ, the guest notices,
-// both are counted together, and the seller puts it right. "The bear has three, you had two. One more."
-events['ice-cream-scoops.more'] = {
-  async show(ctx) {
-    await ourTurn(ctx);
-    await order_(ctx);
-    await conesForAll(ctx, 1);
-    const g = guest(ctx), mine = coneOf(ctx, 'player'), theirs = coneOf(ctx, g);
-    const b = 2 + Math.floor(ctx.random() * 2), d = 1 + Math.floor(ctx.random() * Math.min(2, b - 1)), a = b - d;
-    for (const cone of ctx.v.cones) await setCone(ctx, cone, cone === mine ? a : b);
-    await guestSays(ctx, L().iHaveMore);
-    await pikoSays(ctx, L().allSame);
-    return { friend: g, a, b, d, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.scoops } };
-  },
-  questions: {
-    'N19:recognize': (ctx) => ({
-      childOnly: true, who: ctx.facts.friend,
-      answer: { kind: 'number', options: numberCards(ctx.facts.d, ctx.facts.shift, { min: 0, max: 4 }) },
-      correct: ctx.facts.d, say: (v) => L().numberSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const { friend, a, b, d } = ctx.facts;
-    const mine = coneOf(ctx, 'player'), theirs = coneOf(ctx, friend);
-    const n = typeof result?.value === 'number' ? result.value : d;
-    if (n > 0) { await sell(ctx, L().moreScoops(n)); await setCone(ctx, mine, Math.min(5, a + n)); }
-    if (mine.n !== theirs.n) {
-      await guestSays(ctx, mine.n > theirs.n ? L().nowYouMore : L().stillLess);
-      await pikoSays(ctx, L().countScoops);
-      // The guest's scoops, one by one beside its cone, then the child's as they were.
-      const lay = async (cone, k) => {
-        const at = ctx.stage.where?.(cone.id) ?? TREAT[0], ids = [];
-        for (let i = 0; i < k; i++) {
-          const id = `scoop-${(ctx.v.next += 1)}`;
-          await ctx.stage.add(id, P.scoop(cone.flavour), { x: at.x + 30, y: at.y - 14 - i * 22 }, { size: SIZE.scoop, layer: 'front' });
-          ids.push(id);
-        }
-        return ids;
-      };
-      const t = await lay(theirs, b);
-      await countTogether(ctx, t);
-      await pikoSays(ctx, L().hasScoops(nameOf(ctx.character(friend)), b));
-      for (const id of t) ctx.stage.remove(id);
-      ctx.countAlongSaid = true;
-      ctx.invited = true;
-      const m = await lay(mine, a);
-      await countTogether(ctx, m);
-      await pikoSays(ctx, L().hadScoops(a));
-      for (const id of m) ctx.stage.remove(id);
-      await sell(ctx, mine.n > theirs.n ? L().takeScoop : L().addScoop);
-      await setCone(ctx, mine, theirs.n);
-    }
-    await pikoSays(ctx, L().moreResult(nameOf(ctx.character(friend)), b, a, d));
-  },
-};
-
 // ---------- Arriving and going on
 
 // The seller: the polar bear, who is never a guest (src/frame/day.js, mayBeGuest); if the child plays the polar
@@ -366,5 +307,5 @@ function vanScript(activity) {
   };
 }
 
-export const VAN_SCRIPTS = { 'ice-cream-van': vanScript('ice-cream-van'), 'ice-cream-scoops': vanScript('ice-cream-scoops') };
+export const VAN_SCRIPTS = { 'ice-cream-van': vanScript('ice-cream-van') };
 export default VAN_SCRIPTS['ice-cream-van'];

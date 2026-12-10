@@ -42,17 +42,4 @@ export default {
     big: ['Gleich tauchen sie wieder auf, und dann gibt es Brot. Wie viele Enten sind es dann?', 'Denk auch an die Enten unter Wasser. Wie viele Enten wollen Brot?'],
     school: ['Ein paar sind unter Wasser. Wenn alle wieder oben sind, gibt es Brot. Wie viele Enten sind es dann?', 'Zähl die Enten unter Wasser mit. Wie viele Enten wollen insgesamt Brot?'],
   },
-  // Zwei Enten teilen die Krümel. Eulentour buchten.gerecht: „Gibst du jeder Bucht gleich viele?“
-  'N12:do': {
-    little: ['Verteil die Krümel so, dass beide Enten gleich viele haben.', 'Gib beiden Enten gleich viele Krümel.'],
-    middle: ['Verteilst du die Krümel? Beide Enten sollen gleich viele bekommen.', 'Teil die Krümel aus, beide Enten bekommen gleich viele.'],
-    big: ['Teil die Krümel so aus, dass beide Enten gleich viele haben.', 'Verteilst du die Krümel? Die zwei Enten sollen gleich viele bekommen.'],
-    school: ['Verteil die Krümel gerecht, sodass beide Enten gleich viele bekommen.', 'Teilst du die Krümel so auf, dass die zwei Enten gleich viele haben?'],
-  },
-  'N12:check': {
-    little: ['{who} sagt: Beide Enten haben gleich viele. Stimmt das?', '{who} meint, beide Häufchen sind gleich viele. Stimmt das?'],
-    middle: ['{who} sagt: Beide Enten haben gleich viele gekriegt. Stimmt das?', '{who} meint, auf beiden Häufchen sind gleich viele. Stimmt das?'],
-    big: ['{who} schaut die Häufchen an und sagt: Beide haben gleich viele. Stimmt das?', '{who} ist sicher, beide Enten haben gleich viele. Stimmt das?'],
-    school: ['{who} behauptet, auf beiden Häufchen liegen gleich viele Krümel. Stimmt das?', '{who} sagt, beide Enten haben gleich viele Krümel bekommen. Stimmt das?'],
-  },
 };

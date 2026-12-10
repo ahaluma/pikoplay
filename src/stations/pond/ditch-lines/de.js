@@ -64,6 +64,4 @@ export default {
   fewThere: (h) => `Dort sind nur ${ZAHL[h]}.`,
   crossThere: ['Dann gehen wir dort lang.', '{Komm|Kommt}, wir gehen da lang.'],
   fewerResult: ['Hier sind weniger Blumen. Wir gehen vorsichtig dazwischen durch.', 'Hier sind weniger Blumen. Da passen wir gut dazwischen durch.'],
-  // ---------- Das Brett (cross-ditch.js): Piko führt alles zusammen.
-  reachResult: ['Das lange Brett liegt hier auf und da auf. Es hält.', 'Das lange Brett liegt auf beiden Seiten. Es hält.'],
 };
