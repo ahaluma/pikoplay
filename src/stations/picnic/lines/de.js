@@ -23,7 +23,7 @@ const of = (n, kind) => (n === 1 ? `${ONE[SNACK[kind][2]]} ${SNACK[kind][0]}` : 
 
 export default {
   words: {
-    things: 'Stücke', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'auf dem Tablett', onTray: 'auf dem Tablett', onYourPlate: 'auf deinem Teller',
+    things: 'Stücke', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'auf dem Tablett', onTray: 'auf dem Tablett',
     singular: { Stücke: 'ein Stück', ...Object.fromEntries(Object.values(SNACK).map(([one, many, g]) => [many, `${ONE[g]} ${one}`])) },
   },
   snack: Object.fromEntries(Object.entries(SNACK).map(([k, [one, plural]]) => [k, { one, plural }])),
@@ -91,7 +91,6 @@ export default {
   // Eulentour dank.*
   thanks: ['Danke.', 'Das nehme ich gern.', 'Das sieht lecker aus.'],
   // Eulentour P2a.duMehr, 6c.erMehr
-  youHaveMore: 'Du hast mehr als ich.',
   hasMore: (name) => `${cap(name.nom ?? name)} hat mehr.`,
   canIHaveOne: ['Bekomme ich {einen}?', 'Gibst du mir {einen} ab?'],
   forYou: 'Hier, {der} ist für dich.',
@@ -115,23 +114,46 @@ export default {
 
   // ---------- Noch einer, vergleichen, auseinanderlegen
   // Eulentour 6d.wenn, 6d.dannHabe
-  oneLeft: 'Auf dem Tablett liegt noch {einer}. {Den} kannst du haben.',
-  someLeft: 'Auf dem Tablett liegen noch welche. Du kannst noch {einen} haben.',
-  moreInBox: 'In der Dose sind noch welche. Du bekommst noch {einen}.',
   thenIHave: (n) => `Dann habe ich ${word(n, 'de')}.`,
   youHave: (n) => `Du hast ${word(n, 'de')}.`,
   iHave: (n) => `Ich habe ${word(n, 'de')}.`,
   iHaveMore: 'Ich habe mehr.',
   me: 'ich',
   bothHave: (mine, name, theirs) => `Du hast ${word(mine, 'de')}, ${name.nom ?? name} hat ${word(theirs, 'de')}.`,
-  lookPlates: ['Schauen wir mal auf unsere Teller.', 'Mal sehen, wie viele jeder hat.'],
-  // Eulentour 6c.C1
-  claimSame: ['Ich glaube, wir haben alle gleich viele.', 'Wir haben alle gleich viele, glaube ich.'],
-  meToo: 'Dann nehmen wir uns auch noch {einen} aus der Dose. Jetzt ist es wieder gerecht.',
-  // Eulentour 6e.B1, 6e.C1, 6e.immer
+  // Eulentour 6e.B1, 6e.immer
   spreadMine: 'Ich lege meine weit auseinander.',
-  claimSpread: (n) => `Ich habe meine anders hingelegt. Jetzt habe ich ${n === 1 ? '{einen}' : word(n, 'de')}.`,
   stillN: (n) => `Immer noch ${word(n, 'de')}. Sie liegen nur weiter auseinander.`,
+
+  // ---------- Noch einer (A3): der Gast will genauso viele, wie das Kind dann hat
+  oneMoreAll: ['In der Dose sind noch welche! Du bekommst noch {einen}. Ich nehme mir zuerst. Ich will genauso viele wie du.', 'Schau, in der Dose sind noch welche. Noch {einer} für dich! Aber ich nehme mir zuerst. Ich will so viele wie du.'],
+  fillTo: (k, name) => `Dann haben ${name.nom ?? name} und ich auch ${word(k, 'de')}.`,
+  fewerThanUs: 'Du hast ja weniger als wir!',
+  iHaveFewer: 'Ich habe ja weniger als du!',
+  weTakeBack: (k, name) => `${cap(name.nom ?? name)} und ich legen ${k === 1 ? '{einen}' : word(k, 'de')} zurück.`,
+  weTakeMore: (k, name) => `${cap(name.nom ?? name)} und ich nehmen noch ${k === 1 ? '{einen}' : word(k, 'de')}.`,
+  oneMoreResult: (n, total) => `${W(n)} und {einer} dazu. Jeder hat ${word(total, 'de')}.`,
+  // ---------- Wer hat mehr (A4): der Gast hat schon einen gegessen, und ein Spatz kommt
+  ateOne: ['Mmh, {einen} habe ich schon gegessen.', 'Ich konnte nicht warten. {Einen} habe ich schon gegessen.'],
+  sparrowCame: ['Schau mal, ein Spatz!', 'Oh, ein kleiner Spatz!'],
+  sparrowRule: ['Es soll gerecht bleiben. Wer mehr hat, gibt dem Spatz ein Stück ab.', 'Es bleibt gerecht: Wer mehr hat, gibt dem Spatz eins ab.'],
+  hereSparrow: ['Hier, kleiner Spatz.', 'Das ist für dich, Spatz.'],
+  evenFewer: (self) => (self ? 'Jetzt habe ich ja noch weniger!' : 'Jetzt hast du ja noch weniger!'),
+  pikoToo: 'Ich gebe dem Spatz auch ein Stück. Dann haben wir alle gleich viele.',
+  sameBoth: (n) => `${W(n)} und ${word(n, 'de')}. Gleich viele.`,
+  // ---------- Haben wir alle gleich viele? (A4): der Gast teilt noch einen aus und vergisst vielleicht Piko
+  oneMoreEach: ['In der Dose sind noch ein paar. Noch {einer} für jeden!', 'Da sind noch welche in der Dose. Jeder bekommt noch {einen}!'],
+  // Eulentour 6c.C1 als Behauptung, einigen.A2
+  claimSameEat: ['Jetzt haben wir alle gleich viele. Dann essen wir!', 'Jetzt hat jeder gleich viele. Dann wird gegessen!'],
+  noneLeftFirst: (name) => `${cap(name.nom ?? name)} hat schon keine mehr, und wir haben noch welche!`,
+  forgot: (name) => `Ach, ${name.acc ?? name} habe ich vergessen.`,
+  allGone: ['Alle gleichzeitig leer!', 'Wir sind alle zusammen fertig!'],
+  hadEach: (k) => `Jeder hatte ${word(k, 'de')}.`,
+  // ---------- Auseinanderlegen (A5): die Behauptung des Gasts, ungefähr zur Hälfte richtig (Eulentour 6e)
+  claimSpreadWrong: (n) => `Schau! Jetzt habe ich ${word(n, 'de')}, mehr als du. Dann gebe ich dir {einen}.`,
+  claimSpreadRight: (n) => `Schau! Immer noch ${word(n, 'de')}, so viele wie du.`,
+  looksEmpty: 'Hm, jetzt sieht mein Teller so leer aus.',
+  miscounted: 'Ach, da habe ich mich verzählt.',
+  giveBack: 'Bekomme ich {den} zurück?',
 
   // ---------- Essen und aufräumen (Eulentour einigen.D*, appetit.*, satt.*, tuecher.*, aufraeumen.*, weiter.*)
   takeRest: ['Den Rest nehmen wir mit.', 'Den Rest essen wir später.'],
@@ -152,6 +174,5 @@ export default {
     [['a', 'Das war ein schönes Picknick.'], ['p', 'Gehen wir weiter?'], ['a', 'Ja, komm.']],
   ],
 
-  letUsCount: 'Wir zählen nach.',
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 };

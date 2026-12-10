@@ -142,10 +142,18 @@ const casePack = (n = 5) => {
   for (let k = 0; k < n; k++) dots += `<circle cx="${-22 + (k % 5) * 11}" cy="${-h / 2 + 12 + Math.floor(k / 5) * 11}" r="4.4" fill="${CASE_COLOURS[k % 4]}" stroke="#0003" stroke-width=".8"/>`;
   return `<rect x="-34" y="${-h / 2 - 4}" width="68" height="${h + 8}" rx="6" fill="#e9dcc4" stroke="#b9a684" stroke-width="2.4"/><rect x="-28" y="${-h / 2 + 4}" width="56" height="${h - 6}" rx="3" fill="#fffdf8"/>${dots}`;
 };
+// A sparrow that hops onto the blanket at the picnic (plans/picnic-teacher-report.md, A4), from the side, beak
+// to the left; i = 1 with its wings up, flying. It has no lines.
+const sparrow = (flying = false) => `<ellipse cx="0" cy="16" rx="14" ry="3" fill="#0002"/>
+<path d="M14 0 L28 -6 L26 4Z" fill="#6b4a2e"/>
+<ellipse cx="2" cy="0" rx="15" ry="11" fill="#a9784a"/><ellipse cx="0" cy="4" rx="10" ry="6" fill="#eadbc4"/>
+<circle cx="-11" cy="-8" r="8" fill="#8a5a34"/><circle cx="-13" cy="-9" r="1.8" fill="#222"/><path d="M-18 -8 L-24 -6 L-18 -5Z" fill="#e8a33a"/>
+${flying ? '<path d="M0 -6 Q8 -30 22 -24 Q12 -14 6 -4Z" fill="#7a5130"/>' : '<path d="M-2 -4 Q10 -6 16 2 Q6 6 -2 4Z" fill="#7a5130"/><path d="M-3 10 V16 M3 10 V16" stroke="#6b4a2e" stroke-width="2"/>'}`;
 // A snack in its paper case.
 export const casedSnack = (kind, i = 0) => big(`${paperCase(i)}<g transform="scale(.82)">${SNACK[kind]}</g>`);
 Object.assign(PICTURE, Object.fromEntries(SNACKS.map((k) => [k, () => big(SNACK[k])])), {
   'paper-case': (i) => big(paperCase(i)),
+  sparrow: (i) => big(sparrow(i === 1)),
   'case-stack': () => caseStack(),
   'case-pack': (n) => casePack([5, 10, 20].includes(n) ? n : 5),
   plate: () => field(5, 2, SNACK_PLACE, PLATE),
@@ -526,7 +534,7 @@ Object.assign(PICTURE, {
   berries: () => '<ellipse cx="0" cy="9" rx="15" ry="3.5" fill="#0002"/><g fill="#3f4f9e" stroke="#2c3874" stroke-width="1.8"><circle cx="-8" cy="2" r="6.5"/><circle cx="8" cy="2" r="6.5"/><circle cx="0" cy="-5" r="6.5"/></g><g fill="#fff" opacity=".35"><circle cx="-10" cy="0" r="1.8"/><circle cx="6" cy="0" r="1.8"/><circle cx="-2" cy="-7" r="1.8"/></g>',
 });
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
-export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying', 'duck-under']);
+export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying', 'duck-under', 'sparrow']);
 
 // A thing, origin in its middle (the bag: at the bottom). i chooses a variant where a thing has some.
 export function thingPicture(kind, i = 0) {
@@ -541,7 +549,7 @@ export const THING_SIZE = {
   bread: [30, 30], 'bread-bag': [46, 64], 'bread-board': [2.5 * PLACE, PLACE], bag: [22, 28], 'bag-empty': [22, 12],
   ...Object.fromEntries(SNACKS.map((k) => [k, [24, 24]])),
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
-  napkin: [30, 30], crumpled: [26, 26], 'paper-case': [26, 26], 'case-stack': [30, 26], 'case-pack': [36, 30], bin: [34, 40], blanket: [740, 140],
+  napkin: [30, 30], crumpled: [26, 26], 'paper-case': [26, 26], 'case-stack': [30, 26], 'case-pack': [36, 30], sparrow: [36, 30], bin: [34, 40], blanket: [740, 140],
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
   slat: [26, 50], 'slat-small': [22, 28], 'board-new': [54, 56], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],

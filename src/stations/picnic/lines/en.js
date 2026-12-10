@@ -17,7 +17,7 @@ export default {
   // The words the shared questions fill in (src/play/visit.js, fill). The snack changes every visit, so each
   // question brings its own {things}.
   words: {
-    things: 'pieces', figure: 'us', place: 'on the tray', onTray: 'on the tray', onYourPlate: 'on your plate',
+    things: 'pieces', figure: 'us', place: 'on the tray', onTray: 'on the tray',
     singular: { pieces: '1 piece', ...Object.fromEntries(Object.values(SNACK).map(([one, many]) => [many, `1 ${one}`])) },
   },
   snack: Object.fromEntries(Object.entries(SNACK).map(([k, [one, plural]]) => [k, { one, plural }])),
@@ -80,7 +80,6 @@ export default {
   iHelp: ["I'll help you.", "I'll share out the rest."],
   eachHas: ['Everybody has {k}.', 'Now everybody has {k}.'],
   thanks: ['Thank you.', 'That looks delicious.', "I'm happy with that."],
-  youHaveMore: 'You have more than me.',
   hasMore: (name) => `${cap(name)} has more.`,
   canIHaveOne: ['Can I have one?', 'May I have one of yours?'],
   forYou: 'Here, this one is for you.',
@@ -102,21 +101,44 @@ export default {
   leftOver: (n) => (n === 0 ? 'None are left over.' : `${W(n)} ${n === 1 ? 'is' : 'are'} left over.`),
 
   // ---------- One more, comparing, spreading out
-  oneLeft: "There's one left on the tray. You can have it.",
-  someLeft: 'There are some left on the tray. You can have one more.',
-  moreInBox: 'There are more in the box. You get one more.',
   thenIHave: (n) => `Then I'll have ${word(n, 'en')}.`,
   youHave: (n) => `You have ${word(n, 'en')}.`,
   iHave: (n) => `I have ${word(n, 'en')}.`,
   iHaveMore: 'I have more.',
   me: 'me',
   bothHave: (mine, name, theirs) => `You have ${word(mine, 'en')}, ${name} has ${word(theirs, 'en')}.`,
-  lookPlates: ["Let's look at our plates.", "Let's see how many everybody has."],
-  claimSame: ['I think we all have the same number.', 'We all have the same number, I think.'],
-  meToo: "Then we'll each take one more from the box too. Now it's fair again.",
   spreadMine: "I'll spread mine out.",
-  claimSpread: (n) => `Now I have ${word(n, 'en')}.`,
   stillN: (n) => `Still ${word(n, 'en')}. They're just spread out more.`,
+
+  // ---------- One more (A3): the guest wants just as many as the child will have
+  oneMoreAll: ["There are more in the box! You get one more. I'll take mine first. I want just as many as you.", "Look, there are more in the box. One more for you! But I'll take mine first. I want as many as you."],
+  fillTo: (k, name) => `Then ${name} and I will have ${word(k, 'en')} too.`,
+  fewerThanUs: "You've got fewer than us!",
+  iHaveFewer: "I've got fewer than you!",
+  weTakeBack: (k, name) => `${cap(name)} and I put ${k === 1 ? 'one' : word(k, 'en')} back.`,
+  weTakeMore: (k, name) => `${cap(name)} and I take ${k === 1 ? 'one' : word(k, 'en')} more.`,
+  oneMoreResult: (n, total) => `${W(n)} and one more. ${W(total)} each.`,
+  // ---------- Who has more (A4): the guest ate one already, and a sparrow comes
+  ateOne: ["Mmm, I've eaten one already.", "I couldn't wait. I've eaten one already."],
+  sparrowCame: ['Look, a sparrow!', 'Oh, a little sparrow!'],
+  sparrowRule: ['It should stay fair. Whoever has more gives the sparrow a piece.', "Let's keep it fair. Whoever has more gives the sparrow one."],
+  hereSparrow: ['Here you are, sparrow.', 'This one is for you, little sparrow.'],
+  evenFewer: (self) => (self ? "Now I've got even fewer!" : "Now you've got even fewer!"),
+  pikoToo: 'I give the sparrow a piece too. Then we all have the same.',
+  sameBoth: (n) => `${W(n)} and ${word(n, 'en')}. The same.`,
+  // ---------- Do we all have the same? (A4): the guest hands out one more each and may forget Piko
+  oneMoreEach: ['There are a few more in the box. One more for everybody!', "There are some left in the box. I'll give everybody one more!"],
+  claimSameEat: ['Now we all have the same. Then we can eat!', 'Now everybody has the same. Time to eat!'],
+  noneLeftFirst: (name) => `${cap(name)} has none left, and we still have some!`,
+  forgot: (name) => `Oh, I forgot ${name}.`,
+  allGone: ['All gone at the same time!', 'We all finished together!'],
+  hadEach: (k) => `Everybody had ${word(k, 'en')}.`,
+  // ---------- Spreading out (A5): the guest's claim, right about half the time
+  claimSpreadWrong: (n) => `Look! Now I've got ${word(n, 'en')}, more than you. I'll give you one.`,
+  claimSpreadRight: (n) => `Look! Still ${word(n, 'en')}. As many as you.`,
+  looksEmpty: 'Hm, now mine looks so empty.',
+  miscounted: 'Oh, I miscounted.',
+  giveBack: 'Can I have it back?',
 
   // ---------- Eating and tidying up (Eulentour appetit.*, satt.*, tuecher.*, aufraeumen.*, weiter.*)
   takeRest: ["Let's take the rest with us.", "We'll eat the rest later."],
@@ -137,6 +159,5 @@ export default {
     [['a', 'That was a lovely picnic.'], ['p', 'Shall we go on?'], ['a', 'Yes, come on.']],
   ],
 
-  letUsCount: "Let's count.",
   right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 };
