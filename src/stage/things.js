@@ -513,6 +513,24 @@ function slideBlock(i) {
 }
 Object.assign(PICTURE, { 'slide-block': (i = 50) => slideBlock(i) });
 
+// The slide's mats and the lost shoe (plans/playground-teacher-report.md, A2 and A5): a mat to slide on, a soft
+// blue one (i 0 to 3, a few blues and greens; the red one for whoever slides second is i 9), rolled flat and held
+// in front; the box at the foot of the ladder that holds the mats and the spare blocks; a small sneaker. Origin in
+// the middle.
+const MAT_COLOURS = [['#5aa3e8', '#2f7fd0'], ['#6cc08b', '#3f9260'], ['#7fb6ef', '#3c84cc'], ['#8fd0a5', '#4c9e6a']];
+const slideMat = (i) => {
+  const [fill, edge] = i === 9 ? ['#ef5b5b', '#b83232'] : MAT_COLOURS[i % MAT_COLOURS.length];
+  return `<rect x="-22" y="-14" width="44" height="28" rx="8" fill="${fill}" stroke="${edge}" stroke-width="3"/><path d="M-14 -6 H14 M-14 2 H14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>`;
+};
+Object.assign(PICTURE, {
+  'slide-mat': (i = 0) => slideMat(i),
+  'mat-box': () => '<ellipse cx="0" cy="22" rx="40" ry="6" fill="#0002"/><rect x="-36" y="-14" width="72" height="36" rx="6" fill="#c98b4f" stroke="#8e5a2c" stroke-width="3"/>'
+    + '<rect x="-30" y="-24" width="26" height="14" rx="4" fill="#5aa3e8" stroke="#2f7fd0" stroke-width="2.5"/><rect x="2" y="-22" width="26" height="12" rx="4" fill="#6cc08b" stroke="#3f9260" stroke-width="2.5"/>'
+    + '<path d="M-36 -2 H36" stroke="#8e5a2c" stroke-width="2.5" opacity=".6"/>',
+  shoe: () => '<ellipse cx="0" cy="9" rx="18" ry="3.5" fill="#0002"/><path d="M-16 6 Q-17 -4 -10 -6 L-2 -10 Q4 -12 6 -6 Q8 0 16 1 Q19 3 17 7 Z" fill="#f2a33a" stroke="#b86e12" stroke-width="2.5" stroke-linejoin="round"/>'
+    + '<path d="M-17 6 H17" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-5 -8 L1 -3 M-1 -10 L4 -5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+});
+
 // ---------- The pond: over the ditch (Eulentour T2)
 
 // A board, lying flat, seen a little from above. i: its length in tenths of a field (Q / 10 = 6 units each).
@@ -563,7 +581,7 @@ export const THING_SIZE = {
   'whole-apple': [16, 18], berries: [18, 14],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
-  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
+  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below

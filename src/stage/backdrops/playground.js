@@ -82,8 +82,11 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'step:5:2'  standing on top of step 2 of 5           'block:5:2:0'  the bottom block of step 2 of 5
 //   'tower:5:2' the middle of the whole step 2 of 5       'below:5:1'  the second place on the path below the steps
 //   'fallen:5'  where a block that fell off lies, in front of the steps
+//   'pile:5:0'  the bottom block of the guest's own tower of spare blocks, left of the line, as big as a block of
+//               the 5 steps; 'onpile:5:3' standing on top of that tower when it has 3 blocks
+//   'box'       the box at the foot of the ladder with the mats and the spare blocks
 //   'left', 'right'   outside the picture
-export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
+export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
 export const RINGS = 7;
 const RIDE_Y = { level: 0, down: 1, up: -1 };
 function ride(parts) {
@@ -92,7 +95,10 @@ function ride(parts) {
   const dir = side === '0' ? -1 : 1, f = inner ? 0.5 : 0.88;
   return field(SEESAW.x + dir * SEESAW.arm * f, SEESAW.y - 0.12 + RIDE_Y[how] * SEESAW.tilt * f, 0.5, 0.3);
 }
-// The steps: 'step:n:i', 'tower:n:i', 'block:n:i:j', 'below:n:k', 'fallen:n'.
+// The guest's own tower of spare blocks (plans/playground-teacher-report.md, A3): on the path left of the line,
+// on the same ground as the steps, so that whoever stands on it is as high as on a step with as many blocks.
+const PILE_X = 5.4;
+// The steps: 'step:n:i', 'tower:n:i', 'block:n:i:j', 'below:n:k', 'fallen:n', 'pile:n:j', 'onpile:n:k'.
 function steps(parts) {
   const [a, ...rest] = parts, nums = rest.map(Number), n = nums[0];
   if (!STEP_COUNTS.includes(n) || !nums.every(Number.isInteger)) return null;
@@ -103,12 +109,14 @@ function steps(parts) {
   if (a === 'block' && rest.length === 3 && isStep && nums[2] >= 0 && nums[2] <= n) return field(stepX(n, i), GROUND - (nums[2] + 0.5) * h, w / 2, h / 2);
   if (a === 'below' && rest.length === 2 && i >= 0 && i < LINE.places) return field(belowX(n, i), GROUND, 0.6, 0.4);
   if (a === 'fallen' && rest.length === 1) return field(stepX(n, 1) + 0.2, GROUND + 0.75, w / 2, h / 2);
+  if (a === 'pile' && rest.length === 2 && i >= 0 && i < 10) return field(PILE_X, GROUND - (i + 0.5) * h, w / 2, h / 2);
+  if (a === 'onpile' && rest.length === 2 && i >= 0 && i <= 10) return field(PILE_X, GROUND - i * h, w / 2, 0.3);
   return null;
 }
 export function place(name, L) {
   const parts = String(name).split(':');
   if (parts[0] === 'ride') return ride(parts);
-  if (['step', 'tower', 'block', 'below', 'fallen'].includes(parts[0])) return steps(parts);
+  if (['step', 'tower', 'block', 'below', 'fallen', 'pile', 'onpile'].includes(parts[0])) return steps(parts);
   if (parts[0] === 'share' && parts.length === 3) {
     const r = Number(parts[1]), j = Number(parts[2]);
     if (![0, 1, 2].includes(r) || !Number.isInteger(j) || j < 0 || j > 3) return null;
@@ -123,6 +131,7 @@ export function place(name, L) {
   if (a === 'ladder' && b === undefined) return field(SLIDE.ladder, GROUND, 0.5, 0.3);
   if (a === 'top' && b === undefined) return field(SLIDE.platform, SLIDE.top, 0.5, 0.3);
   if (a === 'bottom' && b === undefined) return field(SLIDE.end, GROUND + 0.2, 0.5, 0.3);
+  if (a === 'box' && b === undefined) return field(SLIDE.ladder + 1.1, GROUND + 0.55, 0.6, 0.4);
   if (a === 'away' && b === undefined) return field(SLIDE.end + 2, GROUND + 1.6, 0.5, 0.3);
   if (a === 'queue' && one(QUEUE.places)) return field(QUEUE.front - i * QUEUE.step, GROUND, 0.6, 0.4);
   if (a === 'holder' && one(4)) return field(VAN.window[0] + 0.45 + i * 0.75, VAN.window[3] - 0.25, 0.3, 0.55);
