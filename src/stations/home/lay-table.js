@@ -15,6 +15,7 @@ import { pickSpeaker } from '../../core/cast.js';
 import { Word } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { goOut } from './go-out.js';
+import { arriveHome } from './rooms.js';
 import { LINES } from './table-lines.js';
 import PHRASINGS from './table-phrasings.js';
 import {
@@ -360,6 +361,7 @@ export default {
       chair: new Map(), spare: [0, 1, 2], spoon: {}, visitors: [], seated: new Set(),
       seatOf: Object.fromEntries(ctx.roles.map((r, i) => [r, placeAt(i)])),
     };
+    await arriveHome(ctx);
     stage.backdrop();
     await stage.add('dishes', P.dishes(8), DRESSER.dishes, { size: SIZE.dishes, layer: 'front' });
     await stage.add('spoons', P.spoons(7), DRESSER.spoons, { size: SIZE.spoons, layer: 'front' });

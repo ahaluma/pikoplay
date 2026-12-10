@@ -608,6 +608,15 @@ player's character still only asks ("Will you help me tidy up?", "Can I stir?");
 is said by a friend ("Oh, you've started the cake already."). When the doorbell rings, the player's character
 goes to open the door without a word, and a friend says "Somebody is ringing."
 
+**The way through the house (the user's rule, 10 December 2026).** Every visit at home starts in the kids' room,
+and every visit plays in at least two rooms (`src/stations/home/rooms.js`). An activity in another room (the
+kitchen, the dining room, the jumping room) arrives in the kids' room first: everybody comes in, a friend enjoys
+the room ("Schön ist es bei dir."), the player's character asks "Gehen wir in die Küche?", a friend says yes, and
+everybody goes through the door to the activity's room. An activity in the kids' room (tidying up, hide and seek,
+the shape box) starts there as before and goes on to the kitchen at the end ("Jetzt habe ich Hunger.", Eulentour
+a.ab.A2): whoever's turn it is gets juice from the fridge, and Piko asks there whether we go out again. No maths on
+the way: it is story talk only.
+
 Every question has at least two wordings per age group (three where Eulentour has them), so visits sound
 different. Each activity has two orders of scenes, a long one and a shorter one, because a visit plays at most
 five scenes.

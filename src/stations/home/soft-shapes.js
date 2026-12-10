@@ -11,6 +11,7 @@ import { takeUp } from '../../play/visit.js';
 import { SOLIDS } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut, asks } from './go-out.js';
+import { arriveHome } from './rooms.js';
 import { LINES } from './shapes-lines.js';
 import PHRASINGS from './shapes-phrasings.js';
 import { OFF, PLAY_STAND, ON_MAT, BASKET, SOLID_AT, ROW, SLOPE, SOFT_PICTURES as P, SOFT_SIZE as SIZE } from './scene.js';
@@ -308,6 +309,7 @@ export default {
     const order = choices.map((k) => [ctx.random(), k]).sort((a, b) => a[0] - b[0]).map(([, k]) => k);
     const up = [CUBE, shapes >= 4 ? CUBOID : CUBE, ...(shapes >= 3 ? [CYLINDER] : [])];
     ctx.v = { kinds: [], colour, order, tower: [], towerIds: [], floor: [], pile: {}, gone: new Set(), out: new Map(), built: false, knocked: false, onMat: false };
+    await arriveHome(ctx);
     stage.backdrop();
     await stage.add('slope', P.slope(), SLOPE.base, { size: SIZE.slope, layer: 'things' });
     await stage.add('tower-spot', '', TOWER, { size: [24, 12], layer: 'things' });

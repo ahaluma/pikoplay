@@ -16,6 +16,7 @@ import { oneEachScene } from '../one-each.js';
 import { plannedTask, takeUp } from '../../play/visit.js';
 import { cartonPlace } from '../../stage/things.js';
 import { goOut } from './go-out.js';
+import { arriveHome } from './rooms.js';
 import { LINES } from './bake-lines.js';
 import PHRASINGS from './bake-phrasings.js';
 import { STAND, OFF, RECIPE, CARTON, BOWL, TIN, OVEN, IN_OVEN, FRIDGE, BY, EGG, PICTURES as P, SIZE, TABLE_PICTURES, TABLE_SIZE } from './scene.js';
@@ -332,6 +333,7 @@ export default {
       cartons: [{ cap: 6, n: 6, open: false }, null], baking: false, cleared: false,
     };
     ctx.v.ticked = Array(ctx.v.eggs).fill(false);
+    await arriveHome(ctx);
     stage.backdrop();
     await stage.add('recipe', P.recipe(ctx.v.eggs, false), RECIPE, { size: SIZE.recipe, layer: 'front' });
     await stage.add(cartonId(0), P.carton(6, 99), CARTON[0], { size: SIZE.carton, layer: 'front' });

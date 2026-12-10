@@ -11,6 +11,7 @@
 import { takeUp } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { goOut, asks } from './go-out.js';
+import { arriveHome } from './rooms.js';
 import { LINES } from './stairs-lines.js';
 import PHRASINGS from './stairs-phrasings.js';
 import { OFF, PLAY_STAND as ROOM_STAND, ON_MAT, LIE, SIT, UNDER_PLATFORM, BY_PLATFORM, stairsFor, STAIR_PICTURES as P, STAIR_SIZE as SIZE } from './scene.js';
@@ -367,6 +368,7 @@ export default {
       n, g, row: Array(n).fill(null), loose: 0, up: false, jumped: false,
       steps: Array.from({ length: n }, (_, j) => ({ k: j + 1, has: j + 1, colour: colours[j], slot: null, lie: lie[j] })),
     };
+    await arriveHome(ctx);
     stage.backdrop();
     for (let i = 0; i < n; i++) await stage.add(slotId(i), '', g.slot(i), { size: g.slotSize, layer: 'things' });
     for (const t of ctx.v.steps) await stage.add(stepId(t.k), P.stair(t.colour, t.k, true), LIE[t.lie], { size: SIZE.stair(t.k, true), layer: 'things', scale: g.s });
