@@ -14,10 +14,10 @@ export default {
     school: ['Look at the shape of the block. Will it roll down the slope?', 'Will this block roll down the slope or stay put?'],
   },
   'G8:recognize': {
-    little: ['Which block can hold another block?', 'Which block can we put another block on top of?'],
-    middle: ['Which block can we put another block on?', 'On which block will a block stay on top?'],
-    big: ['Look at the shapes. Which block can we put another block on?', 'On which block will another block stay on top?'],
-    school: ['Look at the shapes closely. Which block can we put another block on?', 'On which of these blocks will another block stay on top?'],
+    little: ['Which block goes at the bottom?', 'Which block shall we put at the bottom?'],
+    middle: ['Which block goes right at the bottom, so we can build on it?', 'Which block can we build the tower on?'],
+    big: ['Look at the shapes. Which block goes at the bottom so the tower holds?', 'Which block can we stand the others on?'],
+    school: ['Look at the shapes closely. Which block carries the tower at the bottom?', 'On which of these blocks will the tower stay standing?'],
   },
   'G8:check': {
     little: ['{who} says a block stays on top there. Is that right?', '{who} thinks a block stays on top. Is that right?'],

@@ -221,9 +221,9 @@ export const activities = {
     tip: 'Bauen Sie mit Ihrem Kind Türme und fragen Sie: Welcher ist höher? Welcher kommt als nächster?',
   },
   'soft-shapes': {
-    name: 'Formen im Hüpfzimmer',
-    why: 'Kugeln rollen, Würfel bleiben stehen: Kinder lernen Körper kennen, indem sie sie anfassen, sortieren und ausprobieren.',
-    tip: 'Legen Sie einen Ball, eine Schachtel und eine Dose hin und fragen Sie: Was rollt? Worauf kann man etwas stellen?',
+    name: 'Ein hoher Turm',
+    why: 'Kugeln rollen, Würfel bleiben stehen: Beim Turmbauen merkt Ihr Kind, welche Formen andere tragen können.',
+    tip: 'Bauen Sie zusammen einen Turm und fragen Sie: Welcher Klotz kommt nach unten? Warum geht der Ball nicht?',
   },
   'soft-patterns': {
     name: 'Schlangen im Hüpfzimmer',

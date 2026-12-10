@@ -1,6 +1,7 @@
-// Shapes in the jumping room played through the visit runner with a fake stage: every event is staged, visits end
-// with every soft block in the basket of its shape and everybody jumping on the mat; every answer plays out, the
-// player's character only asks, and the German is German.
+// A tall tower in the jumping room (16) played through the visit runner with a fake stage: every event is staged,
+// visits end with the tower built on a block that is flat on top and knocked over onto the mat; a block that cannot
+// carry is tried at the bottom, then Piko says the bottom needs a flat top, then puts the cube there; the roll down
+// the slope comes from 6; every answer plays out, the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -23,14 +24,14 @@ const activity = model.activity['soft-shapes'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, player = PLAYERS[seed % 4], shapes = 2 + (seed % 3), jumps = seed % 2 ? 5 : 3 } = {}) {
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, player = PLAYERS[seed % 4], shapes = 2 + (seed % 3) } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['home'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     Object.assign(p, {
-      activity: 'soft-shapes', group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests, shapes, range: jumps },
+      activity: 'soft-shapes', group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests, shapes },
       questions: first ? [first, ...all.filter((q) => q !== first)] : all,
     });
     const stage = fakeStage({ answer });
@@ -69,7 +70,7 @@ test('the own wording follows the rules, and every line is there in every langua
   for (const [code, lines] of Object.entries(LINES)) assert.deepEqual(Object.keys(lines).sort(), keys, code);
 });
 
-test('300 visits end with every block in the basket of its shape and everybody jumping on the mat', async () => {
+test('300 visits end with the tower built on a flat block and knocked over onto the mat', async () => {
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 300; seed++) {
     const r = await run(seed, { answer: seed % 3 === 0 ? WRONG : undefined });
@@ -77,52 +78,48 @@ test('300 visits end with every block in the basket of its shape and everybody j
     for (const q of r.asked) asked.add(model.question[q].type);
     for (const e of r.events) events.add(e);
     const v = r.after;
-    assert.equal(v.blocks.length, 2 * v.kinds.length, `seed ${seed}: blocks`);
-    for (const b of v.blocks) assert.equal(v.kinds[b.basket], b.kind, `seed ${seed}: a ${SOLIDS[b.kind]} in the wrong basket`);
+    assert.ok(v.built && v.knocked, `seed ${seed}: no tower`);
+    assert.ok(STACKS(v.tower[0]), `seed ${seed}: a ${SOLIDS[v.tower[0]]} at the bottom`);
+    assert.ok(v.tower.slice(0, -1).every(STACKS), `seed ${seed}: the tower`);
     assert.equal(v.out.size, 0, `seed ${seed}: a block is still out`);
-    assert.ok(v.jumped, `seed ${seed}: nobody jumped`);
-    assert.ok(v.jumps === 0 || v.jumps >= r.after.world.jumps, `seed ${seed}: ${v.jumps} jumps`);
-    assert.equal(r.events[0], 'soft-shapes.sort');
-    assert.equal(r.events.at(-1), 'soft-shapes.jump');
+    assert.equal(r.events[0], 'soft-shapes.tower');
+    if (r.plan.group !== 'school') assert.ok(!r.events.includes('soft-shapes.roll'), `seed ${seed}: roll before 6`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['G8:check', 'G8:predict', 'G8:recognize', 'N5:do', 'P1:do', 'P1:recognize', 'S4:check', 'S4:recognize']);
+  assert.deepEqual([...asked].sort(), ['G8:check', 'G8:predict', 'G8:recognize']);
 });
 
-test('a block in the wrong basket stays there until somebody looks into the baskets', async () => {
-  let moved = 0;
-  for (let seed = 1; seed <= 40; seed++) {
-    // The fake child puts every block into the first basket.
-    const { stage, asked } = await run(seed, { first: 'P1:do' });
-    if (!asked.includes('P1:do')) continue;
-    const text = said(stage);
-    const i = text.findIndex((t) => / goes with the /.test(t));
-    assert.ok(i > 0 && text.slice(0, i).some(startsCheck), `seed ${seed}`);
-    moved += 1;
-  }
-  assert.ok(moved > 0);
-});
-
-test('the block on the slope is let go, the little cube is tried on top, and too few jumps go on', async () => {
-  let rolled = 0, fell = 0, wentOn = 0;
+test('a block that cannot carry is tried at the bottom, then Piko says the bottom needs a flat top, then puts the cube', async () => {
+  let fell = 0, hinted = 0, cube = 0;
   for (let seed = 1; seed <= 120; seed++) {
-    const { stage, asked } = await run(seed, { age: 6, answer: WRONG, jumps: 5 });
+    // The fake child picks a sphere or a cone whenever there is one.
+    const round = (spec, first) => (spec.kind === 'pick' ? spec.ids.find((id) => ['stand-0', 'stand-4'].includes(id)) ?? spec.ids[0] : first(spec));
+    const { stage, asked, after } = await run(seed, { first: 'G8:recognize', guests: 1, shapes: 3, answer: round });
+    if (!asked.includes('G8:recognize')) continue;
+    const lines = stage.log.filter((l) => l.text), text = lines.map((l) => l.text);
+    const falls = text.findIndex((t) => /It falls off/.test(t));
+    assert.ok(falls > 0, `seed ${seed}: nothing fell`);
+    fell += 1;
+    const hint = text.findIndex((t) => /we need a block (that is flat on top|with a flat side on top)/.test(t));
+    assert.ok(hint > falls && lines[hint].character === 'piko', `seed ${seed}: the hint`);
+    hinted += 1;
+    if (text.some((t) => /I'll take the cube|Look, the cube/.test(t))) cube += 1;
+    assert.ok(STACKS(after.tower[0]), `seed ${seed}`);
+  }
+  assert.ok(fell > 20 && hinted > 20 && cube > 0, `${fell} fell, ${hinted} hinted, ${cube} cubes by Piko`);
+});
+
+test('from 6 the block on the slope is let go and rolls or stays', async () => {
+  let rolled = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const { stage, asked } = await run(seed, { age: 6, answer: WRONG });
     const text = said(stage);
     if (asked.includes('G8:predict')) {
       assert.ok(text.some((t) => /rolls down|stays put|round bottom/.test(t)), `seed ${seed}: nothing happened on the slope`);
       if (text.some((t) => /rolls down/.test(t))) rolled += 1;
     }
-    if (text.some((t) => /It falls off/.test(t))) {
-      fell += 1;
-      assert.ok(text.some((t) => /It stays on top/.test(t)), `seed ${seed}: no tower after the fall`);
-    }
-    // The fake child jumps three times of five: a friend says so, and the player's character jumps on to five.
-    if (asked.some((q) => q.startsWith('N5-'))) {
-      assert.ok(text.includes('That was three jumps.') && text.includes('Two more to go. Keep jumping!') && text.includes('Five!'), `seed ${seed}`);
-      wentOn += 1;
-    }
   }
-  assert.ok(rolled > 0 && fell > 0 && wentOn > 0, `${rolled} rolled, ${fell} fell, ${wentOn} jumped on`);
+  assert.ok(rolled > 0, `${rolled} rolled`);
 });
 
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {

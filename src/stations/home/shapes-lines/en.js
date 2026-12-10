@@ -59,6 +59,20 @@ export default {
   nowRolls: 'Now it rolls!',
 
   // ---------- Can we put one on top?
+  // ---------- A tall tower (16)
+  arriveTower: [
+    [['a', 'Hooray, the jumping room!'], ['a', 'Look, the soft blocks.'], ['p', 'What shall we build?'], ['b?', 'A really tall tower!']],
+    [['a', 'Here are the soft blocks.'], ['p', 'Shall we build a tower?'], ['a', 'Oh yes. As tall as we can!']],
+  ],
+  towerHigh: ["We're building a tall tower. It goes here.", "We'll build the tower here, as tall as it gets."],
+  bottomSay: (k) => `The ${NAME[k]}.`,
+  bottomClaim: (k) => `The ${NAME[k]} goes at the bottom. We can build on it.`,
+  flatBottom: ['At the bottom we need a block that is flat on top.', 'For the bottom we need a block with a flat side on top.'],
+  pikoCube: ["I'll take the cube. It's flat on top.", "Look, the cube. It's flat on top."],
+  rollsOff: ['And the sphere rolls away.', 'The sphere just rolls away.'],
+  stackMistake: ['Oh. Nothing stays on that.', 'Oh I see, nothing stays on top of that.'],
+  higher: ['And now higher and higher.', 'Now the other blocks go on top.'],
+  knockDown: ['What a tall tower! And now: knock it down!', 'The tower is done. One, two, three: knock it down!'],
   tower: ["We're building a little tower.", 'I want to build a little tower.'],
   holdUp: ['I still have a little cube. Where shall it go?', 'Where shall I put this cube?'],
   onThis: 'On this one.',
