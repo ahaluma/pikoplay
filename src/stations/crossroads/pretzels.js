@@ -2,7 +2,7 @@
 // plans/hauptaufgabe-stufen-konzept.md): the morning at the signpost, and everybody should get one pretzel. The main
 // task: the child puts pretzels on the bench, one for each of us, and then everybody takes one (or the guest puts
 // some out first and asks whether it is enough). When it does not fit: how many are we, then counting us together,
-// then each of us gets theirs. We are always three; somebody walking along (who-comes-along.js) comes above it.
+// then each of us gets theirs. We are always three.
 import { PARTNER } from '../../core/cast.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';

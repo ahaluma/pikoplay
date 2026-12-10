@@ -181,8 +181,6 @@ export default {
   howMany: ['How many beads did I hide?', 'How many went into my bag?'],
   hiddenSay: (n) => (n === 1 ? 'One bead.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} beads.`),
   wereIn: (n) => (n === 1 ? 'One bead was in the bag.' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} beads were in the bag.`),
-  starForYou: ['The star is for you.'],
-  starForMe: ['The star is for me.'],
   turnAround: {
     little: ["Now I'll turn around."],
     middle: ["Now I'll turn around and not look."],
@@ -195,12 +193,8 @@ export default {
   no: 'No.',
   allThere: ['All the beads are still here.', "You didn't hide any. They are all still here."],
   itWas: (n) => (n === 1 ? 'It was one bead.' : `It was ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n} beads.`),
-  beadScore: (me, piko) => `You have ${stars(me)}. I have ${stars(piko)}.`,
-  beadsWon: {
-    me: { little: ['You have more stars.'], middle: ['You collected more stars.', 'You looked more closely.'], big: ['You collected more stars. You looked closely.', 'You looked more closely than me.'], school: ['You collected more stars. You looked closely and thought about it.', 'You looked more closely than me.'] },
-    piko: { little: ['I have more stars.'], middle: ['This time I was lucky.', 'This time I collected more.'], big: ['This time I was lucky with my guesses.', 'This time I collected more. That can change quickly.'], school: ['This time I was lucky with my guesses.', 'This time I collected more. Next time it may be different.'] },
-    both: ['We have the same number of stars.'],
-  },
+  beadsEnd: ['Two rounds. That was the bead game.', 'There, both rounds are played.'],
+
   // ---------- Guess the colour (new, the user's idea of 9 December 2026; not from Eulentour)
   raceOrColours: ['Shall we play the race or guess colours?', 'There are two games in the box. Shall we play the race or guess colours?'],
   takeMachine: { balls: 'I want to play the race.', colours: 'I want to guess colours.', cards: 'I want to play memory.', dice: 'I want to play the dice game.' },
@@ -245,7 +239,6 @@ export default {
 };
 
 const pairs = (n) => (n === 0 ? 'no pair yet' : n === 1 ? 'one pair' : `${['', '', 'two', 'three', 'four', 'five', 'six'][n] ?? n} pairs`);
-const stars = (n) => (n === 0 ? 'no star yet' : n === 1 ? 'one star' : `${['', '', 'two'][n] ?? n} stars`);
 const balls = (n) => (n === 0 ? 'no balls' : n === 1 ? 'one ball' : `${['', '', 'two', 'three', 'four', 'five', 'six', 'seven'][n] ?? n} balls`);
 const pairsN = (n) => (n === 0 ? 'no pairs' : n === 1 ? 'one pair' : `${['', '', 'two', 'three', 'four', 'five', 'six'][n] ?? n} pairs`);
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);

@@ -1,4 +1,4 @@
-// The ice-cream van at the playground (stations 9a and 9b of the flow of 10 December 2026) played through the
+// The ice-cream van at the playground (station 9a of the flow of 10 December 2026; 9b was struck the same day) played through the
 // visit runner with a fake stage: every event is staged, visits end with a cone for each of us on the bench, the
 // guest asks or claims and the world shows how it fits, we count only when it does not fit, the seller says no
 // maths, the player's character only asks, and the German is German.
@@ -19,12 +19,12 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { takenUp } from './helpers/reaction.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const VANS = ['ice-cream-van', 'ice-cream-scoops'];
+const VANS = ['ice-cream-van'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
 const GUEST = 'bear';
 
-async function run(seed, { id = VANS[seed % 2], age = id === 'ice-cream-scoops' ? 6 : 3 + (seed % 4), answer, lang = 'en', guests = 1, ahead = 1 + (seed % 3) } = {}) {
+async function run(seed, { id = VANS[0], age = 3 + (seed % 4), answer, lang = 'en', guests = 1, ahead = 1 + (seed % 3) } = {}) {
   setLanguage(lang);
   const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = VAN_SCRIPTS[id];
   try {
@@ -85,7 +85,7 @@ test('200 visits end with a cone for each of us, the same scoops for all, on the
     assert.ok(r.after.seller && !r.after.ours.includes(r.after.seller), `seed ${seed}: the seller is one of us`);
     assert.ok(r.after.kids <= KIDS, `seed ${seed}`);
   }
-  assert.deepEqual([...asked].sort(), ['N19:recognize', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check']);
+  assert.deepEqual([...asked].sort(), ['N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check']);
 });
 
 // Choosing a flavour is no maths: the seller answers it, not Piko.
@@ -115,22 +115,6 @@ test('9a: the cones are a ladder: when somebody has no cone or one is left over,
     down += 1;
   }
   assert.ok(down > 10 && fits > 10, `went down ${down}, fitted ${fits}`);
-});
-
-test('9b: the seller puts the child\'s number on; if it still differs the guest notices and the scoops are counted', async () => {
-  let noticed = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    const { said, answers } = await run(seed, { id: 'ice-cream-scoops', answer: seed % 2 ? WRONG : undefined });
-    const a = answers.find((x) => x.event === 'ice-cream-scoops.more');
-    if (!a) continue;
-    const text = said.map((l) => l.text ?? '');
-    const off = text.findIndex((t) => /^(Now you have more than me|You still have fewer than me)\.$/.test(t));
-    if (a.correct) { assert.equal(off, -1, `seed ${seed}`); continue; }
-    assert.ok(off > 0 && said.slice(off).some((l) => l.answer === 'countAlong'), `seed ${seed}`);
-    assert.ok(said.some((l) => l.character === 'piko' && /more\. Now you have the same\.$/.test(l.text ?? '')), `seed ${seed}`);
-    noticed += 1;
-  }
-  assert.ok(noticed > 5, `noticed ${noticed}`);
 });
 
 test('the seller says no maths: no numbers beyond repeating an order', async () => {

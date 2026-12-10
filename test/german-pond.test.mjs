@@ -69,9 +69,6 @@ test('German lines say one duck and count in German', () => {
   assert.equal(de.ducks(3), 'Drei Enten.');
   assert.equal(de.pieces(1), 'Ein Brotstück.');
   assert.equal(de.putOutN(3), 'Ich lege drei Brotstücke hin.');
-  assert.equal(de.crumbsN(1), 'Ein Krümel.');
-  assert.equal(de.shareResult(2, 1), 'Zwei Enten, jede hat zwei Krümel. Einer ist übrig.');
-  assert.equal(de.shareResult(1, 0), 'Zwei Enten, jede hat einen Krümel.');
   assert.equal(de.topUnderAll(1, 2, 3), 'Eine oben, zwei unter Wasser. Drei Enten.');
   assert.equal(de.result(1, 'pieces'), 'Eine Ente, ein Stück. Für jede eins.');
   assert.equal(de.result(4, 'crumbs'), 'Vier Enten, vier Krümel. Für jede eins.');

@@ -139,11 +139,6 @@ export const activities = {
     why: 'Für jeden eine Waffel: Ihr Kind ordnet eins zu eins zu und findet heraus, wie viele man braucht.',
     tip: 'Fragen Sie beim Einkaufen für die Familie zuerst: Wie viele brauchen wir, damit jeder eins bekommt?',
   },
-  'ice-cream-scoops': {
-    name: 'Mehr Kugeln',
-    why: 'Zwei Mengen nebeneinander: Wie viele hat einer mehr? Ihr Kind sieht den Unterschied und macht beide gleich.',
-    tip: 'Legen Sie zwei Reihen Knöpfe nebeneinander und fragen Sie: Wie viele sind hier mehr? Was fehlt, damit beide gleich viele haben?',
-  },
   'frog-pond': {
     name: 'Dem kleinen Frosch nach Hause helfen',
     why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, und die nächste liegt eins weiter. Wie viele Sprünge noch fehlen, heißt: bis zum Ziel weiterzählen.',
@@ -164,11 +159,6 @@ export const activities = {
     why: 'Für jeden eine Brezel: Ihr Kind zählt, wer da ist, und merkt, dass die Zahl sagt, wie viele man braucht.',
     tip: 'Fragen Sie beim Austeilen zuerst: „Wie viele sind wir?“ Und dann nehmen Sie so viele heraus.',
   },
-  'who-comes-along': {
-    name: 'Einer geht mit',
-    why: 'Beim Treffen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',
-    tip: 'Fragen Sie beim Losgehen: „Wie viele sind wir heute?“ Und wenn jemand dazukommt: „Wie viele sind wir jetzt?“',
-  },
   'way-to-mill': {
     name: 'Der Weg zur Mühle',
     why: 'Links und rechts hängen davon ab, wohin man schaut. Wenn alle in dieselbe Richtung schauen, findet Ihr Kind die genannte Seite.',
@@ -188,11 +178,6 @@ export const activities = {
     name: 'Alle sollen sitzen',
     why: 'Für jeden einen Teller ist Zuordnen eins zu eins. Wenn Stühle fehlen, fragt Ihr Kind: Wie viele fehlen?',
     tip: 'Lassen Sie Ihr Kind für alle Teller hinstellen und fragen Sie: Hat jeder einen?',
-  },
-  'lay-spoons': {
-    name: 'Der Löffel liegt rechts',
-    why: 'Rechts und links sind für kleine Kinder schwere Wörter. Wer den Löffel rechts neben jeden Teller legt, übt sie bei einer echten Aufgabe.',
-    tip: 'Sagen Sie beim Tischdecken, wo etwas hinkommt: der Löffel rechts neben den Teller.',
   },
   'tidy-room': {
     name: 'Boden frei zum Spielen',
@@ -219,11 +204,6 @@ export const activities = {
     why: 'Kugeln rollen, Würfel bleiben stehen: Beim Turmbauen merkt Ihr Kind, welche Formen andere tragen können.',
     tip: 'Bauen Sie zusammen einen Turm und fragen Sie: Welcher Klotz kommt nach unten? Warum geht der Ball nicht?',
   },
-  'soft-patterns': {
-    name: 'Schlangen im Hüpfzimmer',
-    why: 'Ein Muster wiederholt sich: Wer sieht, wie es weitergeht, kann sagen, was als Nächstes kommt. So beginnen Regeln und das Zählen in Schritten.',
-    tip: 'Legen Sie Löffel und Gabeln abwechselnd in eine Reihe und fragen Sie: Was kommt als Nächstes?',
-  },
   meadow: {
     name: 'Kommen und gehen',
     why: 'Wenn mehrere Tiere kommen oder gehen, sieht Ihr Kind, wie sich die Zahl ändert, und rechnet dazu und weg, noch ganz ohne Plus und Minus.',
@@ -233,11 +213,6 @@ export const activities = {
     name: 'Sind alle da?',
     why: 'Ihr Kind kennt das Ganze und sieht einen Teil, und findet heraus, wie viele versteckt sind: der erste Schritt zum Zerlegen von Zahlen.',
     tip: 'Legen Sie fünf Löffel hin und verstecken Sie einige unter einem Tuch: Fünf Löffel, drei siehst du. Wie viele sind unter dem Tuch?',
-  },
-  'cross-ditch': {
-    name: 'Über den Graben',
-    why: 'Länger, kürzer: Messen beginnt mit Nebeneinanderlegen.',
-    tip: 'Sammeln Sie Stöcke und fragen Sie: Welcher ist länger? Legen Sie sie nebeneinander, dann sieht man es.',
   },
   'tidy-treehouse': {
     name: 'Baumhaus: das Spiel vollständig wegräumen',
@@ -263,11 +238,6 @@ export const activities = {
     name: 'Blumen am Weg',
     why: 'Wo sind mehr? Zwei Mengen auf einen Blick vergleichen kommt vor dem Zählen.',
     tip: 'Fragen Sie beim Spaziergang: Wo sind mehr Blumen, hier oder dort? Dann pflücken Sie dort, wo viele sind.',
-  },
-  'share-crumbs': {
-    name: 'Zwei Enten teilen',
-    why: 'Gerecht an zwei verteilen ist der erste Schritt zum Halbieren: einer für dich, einer für dich, und manchmal bleibt einer übrig.',
-    tip: 'Lassen Sie Ihr Kind Trauben oder Kekse auf zwei Teller verteilen: einer für dich, einer für mich.',
   },
 };
 

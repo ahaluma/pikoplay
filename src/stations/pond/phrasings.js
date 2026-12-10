@@ -9,7 +9,7 @@
 //
 // The values each question gets come from feed-ducks.js (vars): N8-same:apply {n} ducks; N8-same:check {who};
 // N6:recognize {place}; N4:do {things};
-// N7:check {who}, {n} the claim (dive-ducks.js); N12:check {who} (share-crumbs.js).
+// N7:check {who}, {n} the claim (dive-ducks.js);
 //
 // One file per language in phrasings/, one line here.
 import en from './phrasings/en.js';

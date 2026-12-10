@@ -9,14 +9,13 @@ import { playVisit, fill } from '../src/play/visit.js';
 import { STAGE_API } from '../src/stage/script-stage.js';
 import script from '../src/stations/pond/feed-ducks.js';
 import diveDucks from '../src/stations/pond/dive-ducks.js';
-import shareCrumbs from '../src/stations/pond/share-crumbs.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import TALK_EN from '../content/lang/en/talk.js';
 import TALK_DE from '../content/lang/de/talk.js';
 import { takenUp, isTakeUp, VERDICT } from './helpers/reaction.mjs';
 
-const SCRIPTS = { 'feed-ducks': script, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs };
+const SCRIPTS = { 'feed-ducks': script, 'dive-ducks': diveDucks };
 const IDS = Object.keys(SCRIPTS);
 const questionsOf = (id) => model.activity[id].events.flatMap((e) => e.questions);
 const ALL = IDS.flatMap(questionsOf);
@@ -25,7 +24,7 @@ const ALL = IDS.flatMap(questionsOf);
 const shuffled = (seed, id) => { const r = seeded(seed * 31 + 7); return [...questionsOf(id)].map((q) => [r(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q); };
 
 // One visit to one of the pond's small stations; they take turns by seed unless one is named.
-async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, brought = [], questions = null, open = false, activity = IDS[seed % 3] } = {}) {
+async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, brought = [], questions = null, open = false, activity = IDS[seed % 2] } = {}) {
   const random = seeded(seed);
   const state = { profile: { age } };
   const sm = stateModels.find((s) => s.activity === activity), script = SCRIPTS[activity];
@@ -183,7 +182,6 @@ test('the player\'s character never answers a group question in the child\'s pla
 
 test('fill puts in the values and speaks of one duck, not one ducks', () => {
   assert.equal(fill('{n} {things} on the pond.', { n: 1, things: 'ducks' }, script.words.en.singular), '1 duck on the pond.');
-  assert.equal(fill('{n} {things}.', { n: 1, things: 'crumbs' }, shareCrumbs.words.en.singular), '1 crumb.');
   assert.equal(fill('{who} says: {k} are hidden.', { who: 'Piko', k: 1 }), 'Piko says: 1 is hidden.');
   assert.throws(() => fill('{n} and {m}', { n: 1 }), /Missing placeholder/);
 });

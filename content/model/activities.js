@@ -76,28 +76,6 @@ export default [
     ],
   },
   {
-    // Two ducks share (station 2c, plans/pond-share-two-report.md): the crumbs left in the bag go fairly to the
-    // two ducks at the bank. The child shares by hand, or says whether the guest shared fairly.
-    id: 'share-crumbs',
-    name: 'Two ducks share',
-    station: 'pond',
-    setting: 'share-crumbs',
-    twins: [],
-    guests: [1, 1],
-    ranges: [],
-    occasions: ['Two ducks are waiting, and a few crumbs are left in the bag.', 'Both ducks should get the same.'],
-    parents: {
-      why: 'Sharing fairly between two is the first step towards halving: one for you, one for you, and sometimes one is left over.',
-      tip: 'Let your child share grapes or crackers between two plates: one for you, one for me.',
-    },
-    open: [{ id: 'share-crumbs.watch', what: 'The two ducks eat their crumbs side by side.' }],
-    end: 'both ducks have eaten',
-    events: [
-      { id: 'share-crumbs.share', what: 'The crumbs lie on the board. Share them so both ducks get the same, or is the guest\'s sharing fair? The child\'s heaps differ: the guest notices and the child shares again, then taking turns, then Piko gives the first round. Heaps that still differ are counted and made fair; one left over goes back into the bag. An odd number only from about 5½.',
-        questions: ['N12:do', 'N12:check'], layout: 'side-by-side', required: true },
-    ],
-  },
-  {
     // Pretzels for the way (station 1a, plans/grober-verlauf-stationen.md): whoever brings the bag wants everybody
     // to get one. How many are we? Or did the guest count each of us once? The guest takes that many out and
     // hands them out. Everybody present is counted: the player's character, Piko and the guest.
@@ -118,32 +96,6 @@ export default [
     events: [
       { id: 'pretzels.share', what: 'Everybody should get a pretzel. The child puts pretzels on the bench for each of us (or the guest does and asks if it is enough), then everybody takes one. If somebody has none or one is left: how many are we; then we count us together; at last each of us gets theirs one by one.',
         questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3]), ...ranged('N6:recognize', [3]), ...ranged('N4:do', [3])], layout: 'row', required: true },
-    ],
-  },
-  {
-    // Someone walks along (station 1b): everybody already has a pretzel when somebody passing by walks with us for a
-    // bit. Is there still one for them? How many are we now? Before we set off they go on: how many are we then?
-    id: 'who-comes-along',
-    name: 'Someone walks along',
-    station: 'crossroads',
-    setting: 'who-comes-along',
-    twins: [],
-    guests: [1, 1],
-    ranges: [3, 5],
-    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody is coming along the path.'],
-    orders: [['who-comes-along.arrives', 'who-comes-along.leaves']],
-    parents: {
-      why: 'When friends meet, your child counts who is there, and sees that one more or one fewer changes the number.',
-      tip: 'When you set off together, ask: How many are we today? And how many when somebody joins us?',
-    },
-    open: [{ id: 'who-comes-along.wave', what: 'The friends greet whoever comes by and wave goodbye.' }],
-    end: 'setting off',
-    events: [
-      { id: 'who-comes-along.arrives', what: 'Somebody passing by joins us and should get a pretzel too. How many are we now? The guest hands out that many in all.',
-        // With a guest always there we are three before somebody joins, so one more up to 3 cannot come up here.
-        questions: ranged('N9-more:recognize', [5]), layout: 'row', required: true, arriving: true },
-      { id: 'who-comes-along.leaves', what: 'Before we set off we sit on the bench, wet with dew, and the one passing by goes on. How many will we be then, and how many are we now? The guest wipes that many places dry.',
-        questions: [...ranged('N9-fewer:predict', [3]), ...ranged('N9-fewer:recognize', [3])], layout: 'row', required: true, arriving: true },
     ],
   },
   {
@@ -454,28 +406,6 @@ export default [
     ],
   },
   {
-    // More scoops (station 9b, from 6): the guest got more scoops than the child, and everybody should have the
-    // same. How many more has the guest? The seller puts the child's number onto the child's cone.
-    id: 'ice-cream-scoops',
-    name: 'More scoops',
-    station: 'playground',
-    setting: 'ice-cream-van',
-    twins: [],
-    guests: [1, 1],
-    ranges: [3],
-    occasions: ['It is hot, and the ice-cream van is here.', 'The ice-cream van has come again.'],
-    parents: {
-      why: 'Two amounts side by side: how many more has one? Your child sees the difference and makes them the same.',
-      tip: 'Lay two rows of buttons side by side and ask: How many more are in this row? What do we need so both have the same?',
-    },
-    open: [{ id: 'ice-cream-scoops.eat', what: 'Everybody eats on the bench.' }],
-    end: 'everybody ate their ice cream',
-    events: [
-      { id: 'ice-cream-scoops.more', what: 'The guest has more scoops than the child. How many more? The seller puts the child\'s number onto the child\'s cone; if they still differ, the scoops are counted together and put right.',
-        questions: ranged('N19:recognize', [3]), layout: 'side-by-side', required: true },
-    ],
-  },
-  {
     id: 'frog-pond',
     name: 'Helping the little frog home',
     station: 'playground',
@@ -611,8 +541,7 @@ export default [
     // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js):
     // the visitors ring first and stand in the room, then everybody should sit at the table with a plate. The child
     // puts plates out on the dresser, one for each of us. When it does not fit: say how many we are, count us
-    // together, bring each a plate. Above it, from 6: chairs are short, how many are missing? The spoons are their
-    // own station (lay-spoons, 13b). We are three and the visitors one or two: four or five at the table.
+    // together, bring each a plate. Above it, from 6: chairs are short, how many are missing? We are three and the visitors one or two: four or five at the table.
     id: 'lay-table',
     name: 'Eating at home',
     station: 'home',
@@ -635,32 +564,6 @@ export default [
         questions: [...ranged('N8-same:apply', [5]), ...ranged('N8-same:check', [5]), ...ranged('N6:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
       { id: 'lay-table.chairs', what: 'From 6: some places have no chair. How many chairs are missing? That many are fetched from the wall.',
         questions: ranged('N19:apply', [5]), layout: 'row' },
-    ],
-  },
-  {
-    // The spoon on the right (13b): its own station in the dining room. The plates are on the table; the spoon goes
-    // to the right of each plate. Levels down within the visit: the guest asks where the spoon goes, then Piko moves
-    // one first and the child the next.
-    id: 'lay-spoons',
-    name: 'The spoon on the right',
-    station: 'home',
-    setting: 'lay-table',
-    twins: [],
-    guests: [1, 1],
-    ranges: [],
-    occasions: ['There is soup for dinner, and visitors are coming. The plates are on the table already.', 'The plates are on the table. Now the spoons.'],
-    orders: [
-      ['lay-spoons.right'],
-    ],
-    parents: {
-      why: 'Right and left are hard words for young children. Laying the spoon on the right of every plate practises them in a real job.',
-      tip: 'When you lay the table, say where things go: the spoon to the right of the plate.',
-    },
-    open: [],
-    end: 'every spoon lies on the right, everybody has eaten, and the visitors go home',
-    events: [
-      { id: 'lay-spoons.right', what: 'The spoon goes to the right of the plate. The child lays the spoons, or the guest does and says all are on the right. A spoon on the left: the guest asks where it goes, Piko shows the right side; then Piko moves one first.',
-        questions: ['S3:do', 'S3:check'], layout: 'row', required: true },
     ],
   },
   {
@@ -799,39 +702,6 @@ export default [
     ],
   },
   {
-    id: 'soft-patterns',
-    name: 'Snakes in the jumping room',
-    station: 'home',
-    setting: 'soft-patterns',
-    twins: [],
-    guests: [1, 1],
-    ranges: [3, 5],
-    occasions: ['We lay the soft blocks in a long snake: sphere, cube, sphere, cube.', 'Before we jump, we build a snake of soft blocks.'],
-    orders: [
-      // How the snake goes on, the wrong block or the gap, a trickier snake, build the same again, then jumping.
-      ['soft-patterns.snake', 'soft-patterns.wrong', 'soft-patterns.longer', 'soft-patterns.copy', 'soft-patterns.jump'],
-      ['soft-patterns.snake', 'soft-patterns.copy', 'soft-patterns.wrong', 'soft-patterns.longer', 'soft-patterns.jump'],
-    ],
-    parents: {
-      why: 'A pattern repeats: whoever sees how it goes on can say what comes next. That is the start of rules and of counting in steps.',
-      tip: 'Lay a row of spoons and forks, spoon, fork, spoon, and ask: What comes next?',
-    },
-    open: [],
-    end: 'the snakes of soft blocks are laid, and everybody jumps wildly on the mat',
-    events: [
-      { id: 'soft-patterns.snake', what: 'Sphere, cube, sphere, cube: how does the snake go on? Somebody says: next comes a sphere. Is that right?',
-        questions: ['P3:do', 'P3:recognize', 'P3:predict', 'P3:check'], layout: 'row', required: true },
-      { id: 'soft-patterns.wrong', what: 'One block in the snake is wrong. Which one? Or one is missing: which block goes in the gap?',
-        questions: ['P4:recognize', 'P4:do'], layout: 'row' },
-      { id: 'soft-patterns.longer', what: 'A trickier snake: cube, cube, sphere, cube, cube, sphere. How does it go on?',
-        questions: ['P5:do', 'P5:predict'], layout: 'row' },
-      { id: 'soft-patterns.copy', what: 'A friend lays a short snake. Build the same snake below it.',
-        questions: ['P2:do'], layout: 'row' },
-      { id: 'soft-patterns.jump', what: 'The snakes are cleared away. Now everybody jumps wildly on the mat. Jump three times!',
-        questions: ranged('N5:do', [3, 5]), layout: 'row', required: true },
-    ],
-  },
-  {
     // Flowers by the path (station 3a of the flow of 10 December 2026): we want a big bunch, and flowers bloom on
     // two meadows by the path, both on our side. Where are more?
     id: 'pick-flowers',
@@ -857,31 +727,6 @@ export default [
         questions: ['N1-more:recognize', 'N1-more:check'], layout: 'side-by-side', required: true },
       { id: 'pick-flowers.cross', what: 'From about 5½ (3c): further on, the path crosses two other meadows, and we want to squash as few flowers as we can. Where are fewer? Or the guest points: fewer here. We step onto the meadow that was said; flowers trodden flat show it, they stand up again, and we cross the other meadow.',
         questions: ['N1-fewer:recognize', 'N1-fewer:check'], layout: 'side-by-side' },
-    ],
-  },
-  {
-    // The board over the ditch (station 3b): we want to get across dry, and the board must lie on both banks.
-    // Two boards side by side: which one is longer?
-    id: 'cross-ditch',
-    name: 'Over the ditch',
-    station: 'pond',
-    setting: 'cross-ditch',
-    twins: [],
-    guests: [1, 1],
-    ranges: [],
-    occasions: ['The path ends at a ditch, too wide to jump. We lay a board across.', 'Two boards lie by the ditch. Which one reaches?'],
-    orders: [['cross-ditch.compare', 'cross-ditch.across']],
-    parents: {
-      why: 'Longer, shorter: measuring begins with laying things side by side at one end.',
-      tip: 'Collect sticks with your child and ask: Which one is longer? Lay them side by side to see.',
-    },
-    open: [],
-    end: 'the board lies across the ditch, and everybody is over there',
-    events: [
-      { id: 'cross-ditch.compare', what: 'Two boards lie askew. Push them to the stick, or say which one is longer; that one is tried first.',
-        questions: ['M1:do', 'M1:recognize'], layout: 'side-by-side', required: true },
-      { id: 'cross-ditch.across', what: 'The board the child picked, or the guest\'s, is tried; a short one slips into the water and the long one holds. After the child\'s short board: the guest says a board must lie on both sides and the child picks again; then both go to the stick; then the long one is tried. For the oldest the boards are nearly the same length.',
-        questions: ['M1:check'], layout: 'side-by-side', required: true },
     ],
   },
   {

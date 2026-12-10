@@ -14,18 +14,16 @@ import { chooseGuest } from '../pond/index.js';
 import { PLACE_IDS } from '../index.js';
 import { toStage, SCALE } from './scene.js';
 import pretzels from './pretzels.js';
-import whoComesAlong from './who-comes-along.js';
 import wayToMill from './way-to-mill.js';
 import { atSignpost, tiredAtSignpost } from './signpost.js';
 import { signOf } from '../../frame/day.js';
 
-export const SCRIPTS = { pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill };
+export const SCRIPTS = { pretzels, 'way-to-mill': wayToMill };
 // Every activity plays at the signpost (the meadow is the pasture now, a place of its own: src/stations/pasture).
 // The signs of places that cannot be played yet are grey.
 const atTheSignpost = { backdrop: () => crossroadsBackdrop(signsOf(PLACE_IDS)), toStage, scale: SCALE };
 const SCENES = {
   pretzels: atTheSignpost,
-  'who-comes-along': atTheSignpost,
   'way-to-mill': atTheSignpost,
 };
 

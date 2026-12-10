@@ -40,17 +40,6 @@ export default [
       'lay-table.chairs': (w) => w.total,
     },
   }),
-  // The spoon on the right (13b). World: as eating at home, four or five at the table; the spoons have no number.
-  sequence({
-    activity: 'lay-spoons',
-    start: ({ guests = 1, table = 4 }) => {
-      const people = 2 + guests, total = Math.min(5, Math.max(table, people + 1));
-      return { people, total, visitors: total - people };
-    },
-    samples: [{ guests: 1, table: 4 }, { guests: 1, table: 5 }],
-    numberOf: () => null,
-    number: { 'lay-spoons.right': () => null },
-  }),
   // The floor free to play (14a): the toys; how many toys and kinds there are is the script's business (by
   // age group), and nothing in it is about a number range.
   sequence({
@@ -89,20 +78,6 @@ export default [
     number: {
       'soft-shapes.tower': () => null,
       'soft-shapes.roll': () => null,
-    },
-  }),
-  // Snakes in the jumping room: how often we jump at the end (three, then five). Which snakes are laid is the
-  // script's business.
-  sequence({
-    activity: 'soft-patterns',
-    start: ({ range = 3 }) => ({ jumps: range >= 5 ? 5 : 3 }),
-    samples: [{ guests: 1, range: 3 }, { guests: 1, range: 5 }],
-    numberOf: (w) => w.jumps,
-    number: {
-      'soft-patterns.snake': () => null,
-      'soft-patterns.wrong': () => null,
-      'soft-patterns.longer': () => null,
-      'soft-patterns.copy': () => null,
     },
   }),
 ];
