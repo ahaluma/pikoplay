@@ -30,8 +30,15 @@ export default {
   // ---------- Sorting (Eulentour sort.*)
   muddled: ["The slats are all mixed up. We'll never find the right ones like this.", "What a mess. We can't find anything like this."],
   iSort: ["I'll put the same colours together.", "I'll sort them."],
-  sorted: (c) => `Now the ${COLOUR[c]} ones are together.`,
-  claimSorted: 'They are all sorted now.',
+  ownCloth: ['Every colour goes on its own cloth.', 'Each colour has its own cloth.'],
+  // The result after sorting: every colour with its own.
+  sorted: (cs) => `Now ${list(cs.map((c) => `${COLOUR[c]} is with ${COLOUR[c]}`))}.`,
+  claimSorted: ["I think they're all sorted now.", "I think they're all on the right cloths now."],
+  sortedSay: (yes) => (yes ? "Yes, they're sorted." : "I don't think they're sorted."),
+  iSortRest: "I'll put the rest on their cloths.",
+  takeCloths: ["I'll take the cloths to the railing.", "I'll carry the cloths over to the railing."],
+  noticeCloth: (c, m) => [`There's a ${COLOUR[c]} one with the ${COLOUR[m]} ones!`, `Oh, a ${COLOUR[c]} one is lying with the ${COLOUR[m]} ones!`],
+  lookCloths: ["Let's look at the cloths together.", 'Shall we look at the cloths together?'],
   toItsOwn: (c) => `The ${COLOUR[c]} one goes to the ${COLOUR[c]} ones.`,
 
   // ---------- The railing (Eulentour gel.*)
@@ -59,6 +66,25 @@ export default {
   likePlan: 'Now it looks like the plan.',
   whole: 'The railing is whole again.',
   iPutIn: "I'll put them in.",
+
+  // ---------- Piko as teacher: trying out and saying the colours together (plans/brook-teacher-report.md)
+  fetchNext: ["I'll get the next slat.", "I'll fetch the next slat."],
+  endFirst: ['We put the last slat in first. It holds the railing at the post.', 'The last slat goes in first. It holds the railing at the post.'],
+  iSwap: ["I'll swap it.", "I'll swap that one."],
+  noticePlan: ["Here it's different from the plan.", "Oh, here it's not like the plan."],
+  noticeRow: ["Something's not right here.", "Hm, something's not right here."],
+  noticeTwo: ["Now there are two that don't fit!", "Oh, now two don't fit!"],
+  sayTogether: ["Shall we say the colours together, from the left? You tap, and I'll say them with you.", "Let's say the colours together, from the left. You tap, and I'll say them with you."],
+  outThis: 'This one comes out.',
+  outThese: 'These come out.',
+  fillAgain: ['Can you put slats into the gaps?', 'Will you fill the gaps?'],
+  iHelp: ["I'll help.", "I'll help you."],
+  mistakeMixed: ['Oh, I mixed them up.', 'Oops, I mixed them up.'],
+  // The results, said after every answer.
+  rowThen: (cs, c) => `${cap(cs.map((x) => COLOUR[x]).join(', '))}. Then comes ${COLOUR[c]}.`,
+  atEnd: (cs, c) => `${cap(cs.map((x) => COLOUR[x]).join(', '))}. At the end comes ${COLOUR[c]}.`,
+  rowFits: (cs) => `${cap(cs.map((x) => COLOUR[x]).join(', '))}. Now it fits.`,
+  transferDone: (old, c) => `${cap(COLOUR[c])} goes everywhere ${COLOUR[old]} was. The same pattern.`,
 
   // ---------- Again and again (Eulentour gel.kern*)
   coreSay: (cs) => `${cap(list(cs.map((c) => COLOUR[c])))}.`,
