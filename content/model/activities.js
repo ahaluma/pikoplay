@@ -942,7 +942,7 @@ export default [
       { id: 'play-treehouse.on', what: 'The dice game, from about 5 and a half: your piece is on the four and you rolled two; where do you land? The child taps a field and the piece goes there; when it is not the field, the guest wonders, the piece goes back and we count on from the four, field by field.',
         questions: ['N18:apply'], layout: 'track' },
       { id: 'play-treehouse.back', what: 'After the ball machine: the balls go back into the ball track. Put this many in.',
-        questions: ranged('N5:do', [3, 5]), layout: 'track' },
+        questions: [...ranged('N5:do', [3, 5]), ...ranged('N5:check', [3, 5])], layout: 'track' },
       { id: 'play-treehouse.left', what: 'Only after the balls went back: Piko adds hers, and places stay empty. How many balls are still missing?',
         questions: ranged('N15:apply', [5, 10]), layout: 'track' },
       { id: 'play-treehouse.colour', what: 'Guessing the colour, from about 6 and a half (17c): balls are drawn from a bag, and before a guess the balls can be seen going in. Which colour will come out; can balls of this colour come out at all? After an answer that does not fit, the guest wonders what is inside, the bag is emptied, the balls of that colour are counted together, and Piko says what can come out.',

@@ -28,6 +28,8 @@ const READY = { x: 6.6, y: 6.85, gap: 0.45 };
 // Piko's (red) on the right. While the machine is out, the track lies higher up, where the machine stood.
 export const MACHINE = { x: 6.6, y: 5.0, out: { x: 7.45, y: 5.75 } };
 export const TRAY = { me: { x: 3.9, y: 6.7 }, piko: { x: 9.3, y: 6.7 } };
+// With the guest at the ball machine, three trays lie in a row: the child's, the guest's (yellow) and Piko's.
+export const TRAY3 = { me: { x: 3.1, y: 6.7 }, guest: { x: 6.6, y: 6.7 }, piko: { x: 10.1, y: 6.7 } };
 const TRACK_HIGH = 5.3;
 // Memory for three: the cards lie in two rows on the rug; a pair found goes onto its finder's pile (the child's and
 // Piko's where the trays lie, the guest's at the right edge of the rug). Afterwards the pairs lie in two rows, the
@@ -198,7 +200,7 @@ function machinePicture(turn = 0, inside = null) {
 }
 // A tray of the ball machine with n hollows (5 in a row, or two rows of 5); side: 'me' blue, 'piko' red.
 function trayPicture(n = 5, side = 'me') {
-  const rows = n > 5 ? 2 : 1, w = 5 * TRACK.gap * Q + 24, h = rows * 30 + 14, colour = side === 'me' ? BALL_COLOURS[0] : BALL_COLOURS[1];
+  const rows = n > 5 ? 2 : 1, w = 5 * TRACK.gap * Q + 24, h = rows * 30 + 14, colour = BALL_COLOURS[side === 'me' ? 0 : side === 'guest' ? 2 : 1];
   let cups = '';
   for (let j = 0; j < n; j++) { const p = trayCup(j, n); cups += `<circle cx="${p.x}" cy="${p.y}" r="12" fill="#8a5a3c"/>`; }
   return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="14" fill="#c9955c" stroke="${colour}" stroke-width="6"/>${cups}`;
@@ -290,7 +292,9 @@ export const pieceAt = (side, i, n) => { const f = fieldAt(i, n), [dx, dy] = PIE
 export const readyAt = (k) => ({ x: (READY.x + (k - 3.5) * READY.gap) * Q, y: READY.y * Q });
 export const hollowAt = (j, n, high = false) => ({ x: TRACK.x * Q - ((n - 1) * TRACK.gap * Q) / 2 + j * TRACK.gap * Q, y: (high ? TRACK_HIGH : TRACK.y) * Q });
 // Where hollow j of the tray of side ('me', 'piko') with n hollows lies.
-export const trayAt = (side, j, n) => { const c = trayCup(j, n); return { x: TRAY[side].x * Q + c.x, y: TRAY[side].y * Q + c.y }; };
+export const trayAt = (side, j, n, three = false) => { const T = (three ? TRAY3 : TRAY)[side], c = trayCup(j, n); return { x: T.x * Q + c.x, y: T.y * Q + c.y }; };
+// The middle of a side's tray (three: the guest plays at the machine too).
+export const trayMiddle = (side, three = false) => { const T = (three ? TRAY3 : TRAY)[side]; return { x: T.x * Q, y: T.y * Q }; };
 // Where card i of n lies at memory (two rows), and where pair j of a side lies in its row afterwards.
 export const cardAt = (i, n) => {
   const cols = n / 2, c = i % cols, r = Math.floor(i / cols);

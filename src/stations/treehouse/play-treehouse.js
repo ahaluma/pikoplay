@@ -17,7 +17,7 @@ import { takeUp, HAND_WAIT_MS } from '../../play/visit.js';
 import { LINES as HOUSE } from './tidy-lines.js';
 import { LINES } from './game-lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './play-phrasings.js';
-import { L, piko, addBoards, chooseGame } from './games.js';
+import { L, piko, guest, hasGuest, claimed, addBoards, chooseGame } from './games.js';
 import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
@@ -37,6 +37,7 @@ async function playBalls(ctx, target) {
   await balls.setUp(ctx, target);
   ctx.stage.point?.('machine');
   await piko(ctx, L().rules);
+  if (hasGuest(ctx)) await guest(ctx, L().rulesGuest);
   await piko(ctx, L().first, { n: target });
   // Stop when the child has a few balls (two of five, three or four of ten) and still needs some.
   const at = target === 10 ? 3 + Math.floor(ctx.random() * 2) : 2;
@@ -243,6 +244,12 @@ async function backToTray(ctx) {
   await ctx.stage.move(id, IN_TRAY('me', g.me.length, g.target), 250);
   g.me.push(id);
 }
+// The guest puts some of the child's balls into the track for N5:check: as many as asked, or one more or fewer.
+async function guestPuts(ctx) {
+  const g = ctx.v.game;
+  await guest(ctx, L().guestPuts);
+  while (g.track.length < ctx.facts.put && g.me.length) await intoTrack(ctx, g.me.pop());
+}
 events['play-treehouse.back'] = {
   async show(ctx) {
     const g = ctx.v.game;
@@ -256,7 +263,9 @@ events['play-treehouse.back'] = {
     g.track = [];
     // Two or three of the child's balls, or four on the way to ten; never more than the child has.
     const n = Math.min(g.target === 10 ? 4 : 2 + Math.floor(ctx.random() * 2), g.me.length);
-    return { n, vars: { n, things: L().things.balls } };
+    // What the guest puts in, if it helps (N5:check): right about half the time.
+    const put = n >= 1 ? claimed(ctx, n, Math.min(g.me.length, g.target - 1)) : 0;
+    return { n, put, vars: { n, things: L().things.balls } };
   },
   questions: {
     'N5:do': (ctx) => (ctx.facts.n >= 1 ? {
@@ -267,11 +276,25 @@ events['play-treehouse.back'] = {
       },
       check: (v) => v === ctx.facts.n,
     } : null),
+    // The guest helps and puts some of the child's balls in: "That's exactly three." Right about half the time
+    // (one too many or too few otherwise); the child says whether it fits.
+    'N5:check': (ctx) => (ctx.facts.n >= 1 && hasGuest(ctx) ? {
+      claim: L().guestPutClaim(ctx.facts.n), claimAt: 'track',
+      answer: { kind: 'yesno' }, correct: ctx.facts.put === ctx.facts.n, say: (v) => (v ? L().yes : L().no),
+      before: () => guestPuts(ctx),
+    } : null),
   },
   async reveal(ctx, result) {
     const g = ctx.v.game, { n } = ctx.facts;
     const c = g.track.length;
-    if (result?.mine && !result.none) {
+    if (result?.type === 'N5:check') {
+      // The balls in the track are counted when the claim does not fit or the child doubts it; otherwise Piko
+      // points and says how many lie there. Then the track is evened out, and the guest names its mistake.
+      ctx.stage.point?.('track');
+      if (c !== n || result.value === false) await ctx.count('piko', [...g.track]);
+      else await ctx.say('piko', L().lie(c));
+      if (c !== n) await guest(ctx, L().guestOops);
+    } else if (result?.mine && !result.none) {
       if (c !== n) await ctx.lookTogether();
       ctx.stage.point?.('track');
       await ctx.say('piko', L().lie(c));

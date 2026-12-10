@@ -136,7 +136,8 @@ async function visit(id, stations = null, { secret = false } = {}) {
   // The guest of the day comes along to every place, or nobody does.
   const memory = { ...base, knobs: guestKnobs(model, base.knobs, base.outing.guest, now) };
   const p = plan(model, childOf(child.state), { stations: stations ?? stationsNow(memory), memory, now });
-  if (p) p.guest = secret ? null : memory.outing.guest;
+  // The treehouse after the day too: the guest of the day comes up with us (exactly one guest, the treehouse included).
+  if (p) p.guest = memory.outing.guest;
   // The friends call the child by name when they ask it something, unless the parents switched that off.
   if (p) p.callName = child.state?.profile?.sayName === false ? null : child.name;
   const root = gameScreen();

@@ -87,7 +87,7 @@ const GAME = (seed) => [null, 'balls', 'cards', 'beads', 'colours', 'dice'][Math
 for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
   test(`200 visits answered ${name}: the game is played to the end, a star is drawn, and all is put away`, async () => {
     const asked = new Set();
-    let mine = 0, machine = 0;
+    let mine = 0, machine = 0, others = { piko: 0, guest: 0 };
     for (let seed = 1; seed <= 200; seed++) {
       const r = await run(seed, { answer, lang: seed % 5 === 0 ? 'de' : 'en', game: GAME(seed) });
       for (const a of r.answers) asked.add(a.question);
@@ -95,7 +95,7 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       assert.ok(['balls', 'cards', 'beads', 'colours', 'dice'].includes(choice), `seed ${seed}: a game was chosen`);
       // At memory the guest can find the most pairs: then no star goes on the board of the child and Piko. The
       // dice game has no board: whoever reaches the goal first chooses the next game.
-      assert.ok(['me', 'piko', 'both', ...(['cards', 'dice'].includes(choice) ? ['guest'] : [])].includes(game.winner), `seed ${seed}: the game ended`);
+      assert.ok(['me', 'piko', 'both', ...(['cards', 'dice', 'balls'].includes(choice) ? ['guest'] : [])].includes(game.winner), `seed ${seed}: the game ended`);
       if (choice === 'dice') {
         assert.equal(r.plan.chooser, game.winner, `seed ${seed}: the winner chooses next time`);
         assert.equal(game.at[game.winner], game.fields, `seed ${seed}: the winner is at the goal`);
@@ -103,7 +103,7 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       const stars = r.plan.boards[choice] ?? { piko: 0, me: 0 };
       assert.equal(stars.piko + stars.me, choice === 'dice' ? 0 : game.winner === 'both' ? 2 : game.winner === 'guest' ? 0 : 1, `seed ${seed}: the star`);
       if (choice !== 'dice' && !['both', 'guest'].includes(game.winner)) assert.equal(stars[game.winner], 1);
-      if (choice === 'balls') { machine += 1; if (game.winner === 'me') mine += 1; }
+      if (choice === 'balls') { machine += 1; if (game.winner === 'me') mine += 1; if (game.winner in others) others[game.winner] += 1; }
       assert.equal(r.plan.played, choice);
       assert.equal(game.out, false, `seed ${seed}: the game is put away`);
       for (const id of ['machine', 'tray-me', 'tray-piko', 'track', 'row-me', 'row-piko', 'row-guest', 'string', 'bag-me', 'bag-piko', 'cloth', 'guess-blue', 'guess-red', 'guess-yellow', 'colour-bag', 'choice-balls', 'choice-colours', 'choice-cards', 'choice-dice', 'die', 'dice-board', 'piece-me']) assert.ok(!r.stage.things.has(id), `seed ${seed}: ${id} is away`);
@@ -115,8 +115,8 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       }
       for (const l of said(r.stage)) assert.doesNotMatch(l.text, /\{|\}|undefined|NaN/, `seed ${seed}: "${l.text}"`);
     }
-    // More blue than red in the machine: the child wins a little more often.
-    assert.ok(mine > machine / 2, `the child won ${mine} of ${machine} at the machine`);
+    // More blue than red or yellow in the machine: the child wins a little more often than Piko or the guest.
+    assert.ok(mine > others.piko && mine > others.guest, `the child won ${mine} of ${machine} at the machine (${JSON.stringify(others)})`);
     for (const q of ['N15-5:apply', 'N15-10:apply', 'N5-3:do', 'N8-more-5:recognize', 'N8-more-10:recognize', 'N19-5:recognize', 'N15-5:recognize', 'N15-10:recognize', 'N2:recognize', 'N18:apply']) assert.ok(asked.has(q), `${q} was asked`);
   });
 }
@@ -266,7 +266,8 @@ test('hiding beads: a short string, Piko hides a few and guesses right about eve
     if (lines.some((t) => t === 'The star is for you.')) stars += 1;
   }
   assert.ok(checked > 5, `checked ${checked}`);
-  assert.ok(stars > 20, `the child got a star at ${stars} of 60 visits`);
+  // With the guest the child answers about Piko's beads in the first round only; the guest guesses in the second.
+  assert.ok(stars > 12, `the child got a star at ${stars} of 60 visits`);
 });
 
 test('guess the colour: a bag, seven rounds, a new mix each time, Piko guesses the most, and who starts changes', async () => {
@@ -359,4 +360,36 @@ test('the stars stay over the days, and tidying ends with the game of the day', 
     assert.ok(![...t.stage.things.keys()].some((k) => /^(mball|cball|card|bead|bstar|guess|piece|dfield)-/.test(k) || ['string', 'bag-me', 'bag-piko', 'die', 'dice-board'].includes(k)));
   }
   assert.deepEqual(GAMES, ['balls', 'cards', 'beads', 'colours']);
+});
+
+// The guest plays along (exactly one guest, the treehouse included): yellow is its colour at the ball machine, it
+// says once how many it still needs and asks the child; at the beads it guesses first in the second round; and it
+// puts balls back for the child and says how many. Its claims are right about half the time, and after a wrong
+// one the world shows how it is and the guest names its mistake.
+test('the guest plays at the ball machine, at the beads and when the balls go back, right about half the time', async () => {
+  const seen = { yellow: 0, needs: 0, needsOops: 0, guess: 0, guessOops: 0, put: 0, noStar: 0 };
+  for (let seed = 1; seed <= 80; seed++) {
+    const game = seed % 2 ? 'balls' : 'beads';
+    const r = await run(seed, { game, target: 5, age: 4 + (seed % 3), answer: seed % 3 ? undefined : WRONG });
+    const guest = r.player === 'bear' ? 'hedgehog' : 'bear';
+    const mine = said(r.stage).filter((l) => l.character === guest).map((l) => l.text);
+    const all = said(r.stage).map((l) => l.text);
+    if (game === 'balls') {
+      if (mine.some((t) => /^(Yellow!|A yellow one)/.test(t))) seen.yellow += 1;
+      if (mine.some((t) => /still need|only need one/.test(t))) seen.needs += 1;
+      if (mine.some((t) => /counted wrong|miscounted/.test(t))) seen.needsOops += 1;
+      if (r.after.game.winner === 'guest') { seen.noStar += 1; assert.equal(r.plan.boards.balls.me + r.plan.boards.balls.piko, 0, `seed ${seed}: no star for the guest`); }
+      if (mine.some((t) => /That's exactly/.test(t))) seen.put += 1;
+    } else {
+      if (mine.some((t) => /Piko hid/.test(t))) seen.guess += 1;
+      if (mine.some((t) => /guessed wrong|wrong guess/i.test(t))) seen.guessOops += 1;
+    }
+    for (const t of all) assert.doesNotMatch(t, /That's right|Let's check|I think so too/, `seed ${seed}: "${t}"`);
+  }
+  assert.ok(seen.yellow > 20, `yellow ${seen.yellow}`);
+  assert.ok(seen.needs > 5, `the guest says what it needs ${seen.needs}`);
+  assert.ok(seen.guess > 20, `the guest guesses at the beads ${seen.guess}`);
+  assert.ok(seen.guessOops > 3 && seen.guessOops < seen.guess, `the guest guesses wrong sometimes ${seen.guessOops} of ${seen.guess}`);
+  assert.ok(seen.put > 3, `the guest puts balls back ${seen.put}`);
+  assert.ok(seen.noStar > 0, `the guest won sometimes ${seen.noStar}`);
 });
