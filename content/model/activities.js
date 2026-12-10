@@ -731,21 +731,21 @@ export default [
     twins: [],
     guests: [1, 1],
     ranges: [3, 5],
-    occasions: ['The ball game from yesterday still lies on the rug. We put it away, and complete.', 'The balls of the game are still in the basket, not in the game.'],
+    occasions: ['The ball game from yesterday still lies on the rug. We put it away, and complete.', 'Oops, the balls of the game rolled all over the rug.'],
     orders: [
-      // The main task (17a): a ball in every hollow of the game. Above it, from about 5 and a half: the tray of the
-      // game has too few balls in the basket; how many are missing?
+      // The main task (17a): are they still all the balls, after they rolled far apart? Above it, from about 5 and a
+      // half: the tray of the game has too few balls in the basket; how many are missing?
       ['tidy-treehouse.balls', 'tidy-treehouse.missing'],
     ],
     parents: {
-      why: 'A ball for every hollow is matching one to one: as many balls as hollows. How many are missing is the step to taking away.',
-      tip: 'When you put a game away, ask: Is everything there? How many are missing?',
+      why: 'Five balls lie far apart and look like more. Are there still five? Your child learns that a number stays the same however things lie. How many are missing is the step to taking away.',
+      tip: 'Lay a few spoons close together, then far apart, and ask: Are there more now, or still the same?',
     },
     open: [],
-    end: 'every hollow of the game has its ball, the game is on the shelf, and a game was played',
+    end: 'all the balls are back in the game, the game is on the shelf, and a game was played',
     events: [
-      { id: 'tidy-treehouse.balls', what: 'In every hollow of the game goes one ball: the child takes as many balls from the basket as there are hollows, and the guest puts them in.',
-        questions: [...ranged('N8-same:apply', [3, 5]), ...ranged('N8-same:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'track', required: true },
+      { id: 'tidy-treehouse.balls', what: 'The balls lie in the board; the guest bumps it and they roll far apart over the rug. Back in the board, how many will there be (or the guest says there are more now, some are not ours)? The guest puts that many back: balls left on the rug, or hollows left empty after the strange ones went into the basket. Levels down: how many balls are on the rug; count them together; Piko counts and puts them back.',
+        questions: [...ranged('N7:predict', [3, 5]), ...ranged('N7:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'track', required: true },
       { id: 'tidy-treehouse.missing', what: 'The tray of the game has five hollows, but only three balls are left in the basket. How many are missing? The missing ones lie under the nest.',
         questions: ranged('N15:apply', [5]), layout: 'track' },
     ],

@@ -89,17 +89,19 @@ export default [
     played: true,
   },
   {
-    // The ball game put away complete (17a): a ball in every hollow. Above it, from about 5 and a half: the tray has
-    // too few balls in the basket, how many are missing (the later event of the visit).
+    // Are they still all the balls (17a, the amount stays the same since 10 December 2026,
+    // plans/hauptaufgaben-vielfalt-bericht.md)? The balls rolled far apart over the rug: back in the board, how many
+    // will there be (N7)? Above it, from about 5 and a half: the tray has too few balls in the basket, how many are
+    // missing (the later event of the visit).
     activity: 'tidy-treehouse',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'same-amount',
+    main: { apply: 'N7:predict', check: 'N7:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many hollows are there?' },
-      { question: 'N4:do', hint: 'Now I do not know how many hollows there are.' },
-      { question: null, hint: 'Which hollow has a ball already, and which not?', always: true },
+      { question: 'N6:recognize', hint: 'How many are lying there, anyway?' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Piko counts them and puts them back.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
+    entry: [[0, 2], [4, 1], [4.5, 0]],
     ranges: [3, 5],
     start: [[0, 3], [5, 5]],
     top: [[0, 5]],

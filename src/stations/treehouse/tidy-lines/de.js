@@ -7,7 +7,7 @@ const gross = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const kugeln = (n) => (n === 1 ? 'eine Kugel' : `${ZAHL[n]} Kugeln`);
 
 export default {
-  words: { things: 'Mulden', place: 'im Spiel', singular: { Mulden: '1 Mulde', Kugeln: '1 Kugel' } },
+  words: { things: 'Kugeln', place: 'im Spiel', singular: { Mulden: '1 Mulde', Kugeln: '1 Kugel' } },
   things: { hollows: 'Mulden', balls: 'Kugeln' },
 
   // ---------- Hinaufklettern (Eulentour an.*)
@@ -16,39 +16,31 @@ export default {
     [['p', 'Ist das dein Baumhaus?'], ['a', 'Ja. Hier bin ich am liebsten.'], ['a', 'Hier oben sieht uns keiner.']],
   ],
 
-  // ---------- Das Spiel vollständig wegräumen (17a), als Leiter (src/stations/one-each.js)
+  // ---------- Sind es noch alle Kugeln? (17a, die Menge bleibt gleich, seit 10. Dezember 2026, N7)
   gameOut: {
     little: ['Hier liegt noch das Kugelspiel von gestern.'],
-    middle: ['Das Kugelspiel von gestern liegt noch auf dem Teppich. Die Kugeln sind im Korb.'],
-    big: ['Das Kugelspiel von gestern liegt noch auf dem Teppich, und die Kugeln sind alle im Korb.'],
-    school: ['Das Kugelspiel von gestern liegt noch auf dem Teppich. Die Kugeln haben wir einfach in den Korb geworfen.'],
+    middle: ['Das Kugelspiel von gestern liegt noch auf dem Teppich. Die Kugeln sind im Brett.'],
+    big: ['Das Kugelspiel von gestern liegt noch auf dem Teppich, alle Kugeln im Brett.'],
+    school: ['Das Kugelspiel von gestern liegt noch auf dem Teppich. Jede Kugel liegt noch in ihrer Mulde.'],
   },
-  ballsLadder: {
-    problem: ['In jede Mulde gehört eine Kugel. Dann ist das Spiel vollständig.', 'Das Spiel ist erst vollständig, wenn in jeder Mulde eine Kugel liegt.'],
-    askGuest: (g) => [`${g}, legst du die Kugeln ins Spiel?`, `${g}, holst du die Kugeln aus dem Korb?`],
-    guestUnsure: ['Wie viele Kugeln denn? Dafür muss ich wissen, wie viele Mulden es sind.', 'Hm, wie viele Mulden hat das Spiel? Sonst weiß ich nicht, wie viele Kugeln.'],
-    tryFirst: ['Ich nehme mal Kugeln aus dem Korb.', 'Ich hole ein paar Kugeln.'],
-    claimEnough: ['Das reicht für alle Mulden.', 'Ich glaube, das reicht.'],
-    right: (ja) => (ja ? 'Ja, die reichen.' : 'Nein, die reichen nicht.'),
-    noticeWaiting: (k) => (k === 1 ? 'Da ist eine Mulde leer.' : 'Da sind Mulden leer.'),
-    noticeLeft: (k) => (k === 1 ? 'Da liegt ja noch eine Kugel.' : `Da liegen ja noch ${ZAHL[k]} Kugeln.`),
-    fits: ['Jetzt liegt in jeder Mulde eine Kugel.', 'Keine Mulde ist mehr leer.'],
-    mistake: { guessed: ['Oh, ich habe nur geraten.', 'Ach, die Mulden habe ich gar nicht gezählt.'], miscounted: ['Ach, da habe ich mich verzählt.', 'Oh, falsch gezählt.'] },
-    hintHowMany: ['Ich müsste erst wissen, wie viele Mulden es sind.', 'Wie viele Mulden hat das Spiel eigentlich?'],
-    hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele Mulden es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele Mulden sind es denn?'],
-    hintEach: ['Wo liegt schon eine Kugel, und wo nicht?', 'Welche Mulde hat schon eine?'],
-    eachTogether: ['Komm, wir legen in jede Mulde eine Kugel. {@a}Eine hier, {@b}eine hier.', 'Wir legen die Kugeln einzeln hinein, in jede Mulde eine.'],
-    total: (n) => `${gross(ZAHL[n])} Mulden.`,
-    needN: (n) => `${gross(ZAHL[n])} Mulden, dann brauchen wir ${kugeln(n)}.`,
-    addN: (k) => (k === 1 ? 'Dann hole ich noch eine.' : `Dann hole ich noch ${ZAHL[k]}.`),
-    takeN: (k) => (k === 1 ? 'Dann lege ich eine zurück.' : `Dann lege ich ${ZAHL[k]} zurück.`),
-    putOutN: (n) => `Dann hole ich ${kugeln(n)}.`,
-    putBack: (k) => (k === 1 ? 'Eine ist zu viel. Die kommt zurück in den Korb.' : `${gross(ZAHL[k])} sind zu viel. Die kommen zurück in den Korb.`),
-    fetchMore: 'Holst du noch Kugeln aus dem Korb?',
-    getMore: (k) => (k === 1 ? 'Ich hole noch eine.' : `Ich hole noch ${ZAHL[k]}.`),
-    keepIt: 'Was übrig ist, kommt zurück in den Korb.',
-    result: (n) => `${gross(ZAHL[n])} Mulden, ${kugeln(n)}. Das Spiel ist vollständig.`,
-  },
+  inBoard: (n) => `${gross(kugeln(n))} im Brett.`,
+  bump: ['Hoppla! Ich bin ans Brett gestoßen.', 'Oje, ich hab das Brett angestoßen!'],
+  rolledAll: ['Jetzt liegen sie überall auf dem Teppich.', 'Die sind ja überallhin gerollt.'],
+  backIn: ['Die kommen zurück ins Brett. Dann ist das Spiel vollständig.', 'Wir legen sie zurück, und das Spiel kommt in die Schachtel.'],
+  claimBalls: (c, n) => (c > n ? `Jetzt sind es aber viel mehr! ${gross(ZAHL[c])}. Da sind fremde dabei.` : c < n ? `Jetzt sind es nur noch ${ZAHL[c]}.` : `Ich glaube, es sind immer noch ${ZAHL[c]}.`),
+  thenN: (n) => (n === 1 ? 'Dann ist es eine.' : `Dann sind es ${ZAHL[n]}.`),
+  onRugN: (n) => (n === 1 ? 'Da liegt eine Kugel.' : `Da liegen ${kugeln(n)}.`),
+  rightSay: (ja) => (ja ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
+  putBack: ['Ich lege sie zurück.', 'Ich lege sie wieder ins Brett.'],
+  notOurs: (k) => (k === 1 ? 'Dann gehört eine nicht zu uns. Die kommt in den Korb.' : `Dann gehören ${ZAHL[k]} nicht zu uns. Die kommen in den Korb.`),
+  stillOnRug: (k) => (k === 1 ? 'Da liegt ja noch eine auf dem Teppich!' : 'Da liegen ja noch welche auf dem Teppich!'),
+  hollowEmpty: (k) => (k === 1 ? 'Oh, eine Mulde ist leer. Die gehört ja doch dazu.' : 'Oh, da sind Mulden leer. Die gehören ja doch dazu.'),
+  outOfBasket: (k) => (k === 1 ? ['Ich hole sie wieder aus dem Korb.', 'Die hole ich wieder aus dem Korb.'] : ['Ich hole sie wieder aus dem Korb.', 'Die hole ich wieder aus dem Korb.']),
+  mistake: ['Ach, da habe ich mich verzählt.', 'Oh, die sahen nur nach mehr aus.'],
+  hintHowMany: ['Wie viele liegen denn da?', 'Wie viele Kugeln liegen auf dem Teppich?'],
+  hintCount: ['Jetzt weiß ich nicht mehr, wie viele.', 'Jetzt bin ich ganz durcheinander. Wie viele sind es denn?'],
+  ballsN: (n) => `${gross(kugeln(n))}.`,
+  stillN: (n) => `Immer noch ${kugeln(n)}. Sie lagen nur weiter auseinander.`,
   toShelf: ['Dann kommt das Spiel ins Regal.', 'Ich stelle das Spiel ins Regal.'],
 
   // ---------- Zu wenig Kugeln im Korb (ab 5½; Eulentour k.*)
