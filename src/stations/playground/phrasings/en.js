@@ -33,14 +33,6 @@ export const MOVE_UP = {
 
 
 // One more child comes, or one goes home: first one, later more (N16:apply, N17:apply above).
-export const COME_ONE = {
-  'N9-more:recognize': {
-    little: ['{m} {things} are waiting. One more comes. How many are there now?', '{m} {things} are in line. One more comes. How many are there now?'],
-    middle: ['{m} {things} are waiting, and one more comes. How many are waiting now?', '{m} {things} are in the line. One more comes. How many are there now?'],
-    big: ['{m} {things} are waiting, then one more comes along. How many are waiting now?', 'There were {m} {things} in the line, and one more comes. How many are there now?'],
-    school: ['{m} {things} are waiting at the slide. Then one more comes. How many are waiting now?', 'There are {m} {things} in the line, and one more comes. How many are waiting now?'],
-  },
-};
 export const GO_ONE = {
   'N9-fewer:recognize': {
     little: ['{n} {things} were waiting. One goes home. How many are still waiting?', 'One child goes home. How many are still waiting?'],
@@ -60,20 +52,20 @@ export const COUNT = {
   },
 };
 
-// Mats for the line as a ladder (8c): the child puts the mats by the box; the guest asks if it is enough; the
-// children are counted together when it did not fit.
-export const MATS = {
-  'N8-same:apply': {
-    little: ['Every child in the line needs a mat. Put one out for each.', 'One mat for every child. Put the mats by the box.'],
-    middle: ['Every child in the line needs a mat. Put one out for each.', 'Everybody slides on a mat, one each. Will you put the mats by the box?'],
-    big: ['Put enough mats by the box for every child in the line to get one.', 'Every child in the line gets exactly one mat. Will you put the mats by the box?'],
-    school: ['Put just enough mats by the box for every child in the line to get exactly one.', 'Every child should get exactly one mat, or they start squabbling. Will you put the mats by the box?'],
+// One more child is coming (8c, the main task since 10 December 2026): how many mats will we need then? Or the
+// guest says how many. Below it: how many are waiting now (COUNT), and counting the children together.
+export const ONE_MORE = {
+  'N9-more:predict': {
+    little: ['{n} children are waiting. One more is coming. How many mats will we need then?', 'One more child is coming. How many mats will we need then?'],
+    middle: ['{n} children have a mat. One more is coming. How many mats will we need then?', '{n} children are waiting, and one more is coming. How many mats will we need?'],
+    big: ['{n} children are waiting with their mats, and one more is coming. How many mats will we need then?', 'One more is coming to the {n} children. How many mats will we need then?'],
+    school: ['{n} children are waiting at the slide, and one more is on the way. How many mats will we need altogether?', 'Think ahead: {n} children and one more. How many mats will that be?'],
   },
-  'N8-same:check': {
-    little: ['{who} says: that is enough. Is that right?', '{who} thinks the mats are enough. Is that right?'],
-    middle: ['{who} says the mats are enough for the whole line. Is that right?', '{who} thinks that is enough for all. Is that right?'],
-    big: ['{who} looks at the mats and says: that is enough. Is that right?', '{who} is sure the mats are enough for all the children. Is that right?'],
-    school: ['{who} claims the mats by the box are enough for the whole line. Is that right?', '{who} says there are enough mats for all the children. Is that right?'],
+  'N9-more:check': {
+    little: ['{n} are waiting, and one more is coming. {who} says we need {m} mats. Is that right?', 'One more is coming. {who} says {m} mats. Is that right?'],
+    middle: ['{n} are waiting, and one more is coming. {who} says we need {m} mats. Is that right?', 'One more is coming to the {n}. {who} says {m} mats. Is that right?'],
+    big: ['{n} children are waiting, and one more is coming. {who} says we need {m} mats. Is that right?', '{who} works it out: {n} children and one more need {m} mats. Is that right?'],
+    school: ['One more is coming to the {n} children. {who} says we need {m} mats. Is that right?', '{who} claims that {n} children and one more need {m} mats. Is that right?'],
   },
   'N4:do': {
     little: ["Shall we count the children together, each one once? I'll count along.", "Count the children, each one only once. I'll count along."],

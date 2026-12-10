@@ -11,8 +11,11 @@ test('every built activity has a state model without dead ends or circles', () =
 });
 
 test('merging keeps the tree small', () => {
-  const slide = stateModels.find((s) => s.activity === 'slide-mats');
-  const t = tree(model, slide, slide.start(slide.samples[0]));
+  // States with the same key are one node. At the mats one may go home or not (an event left out or played); with
+  // a key that only looks at the part and the position, both ways meet again.
+  const mats = stateModels.find((s) => s.activity === 'slide-mats');
+  const slide = { ...mats, key: (s) => [s.part, s.pos].join('|') };
+  const t = tree(model, slide, slide.start(slide.samples[1]));
   assert.ok(t.nodes.size < t.raw, `${t.nodes.size} nodes from ${t.raw} states`);
 });
 

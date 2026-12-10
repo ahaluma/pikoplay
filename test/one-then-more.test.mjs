@@ -19,6 +19,7 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
 const SCRIPTS = { 'feed-ducks': pond, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond, meadow, 'slide-mats': SLIDE_SCRIPTS['slide-mats'] };
+const HELP = ['Is that right?', 'What do you think?', 'Am I right?', 'Stimmt das?', 'Was meinst du?', 'Hab ich recht?'];
 const ONE = /^N9-(more|fewer)-/, MORE = /^N1[67]-/;
 // The events where something comes or goes.
 const EVENTS = ['slide-mats.come', 'slide-mats.go', 'meadow.several-come', 'meadow.several-go'];
@@ -44,6 +45,8 @@ test('one more and one fewer say one; adding and taking away bring more than one
   for (const age of [4, 5, 6]) {
     for (const a of await answersOf(age, age * 7)) {
       if (!EVENTS.includes(a.event)) continue;
+      // The guest's own claim is said before, and the child is asked only for help ("Is that right?").
+      if (HELP.includes(a.text)) continue;
       if (ONE.test(a.question)) { seen.one += 1; assert.match(a.text, /\b(one|One|eins|Eins|eine|Eine|einer|ein Ei|ein Blatt)\b/, `${a.question}: ${a.text}`); }
       // At the meadow the animals there before may be one ("There was 1 cow, and 3 more came."): there only "1 more"
       // must not be said.
