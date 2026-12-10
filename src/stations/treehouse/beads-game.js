@@ -1,17 +1,17 @@
 // Hiding beads in Piko's treehouse (Eulentour js/stationen/baumhaus/spiele.js, perlen; rules in js/baumhaus.js):
 // a string with beads, and two rounds. Each round Piko covers the string with a cloth and hides one or two beads
 // in her bag (one to four of ten): how many did she hide? Then she turns round, and the child hides beads in its
-// own bag; Piko guesses, right about every second time. A right answer gets a star, the child's or Piko's; who has
-// more stars gets a star on the chalkboard, and with as many, both do.
+// own bag; Piko guesses, right about every second time. Nobody collects stars here (the user's decision of
+// 10 December 2026: PikoPlay uses no points or stars); the game ends after two rounds.
 //
 // Every answer plays out: whatever the child says, Piko puts the beads back onto the string, one after the other,
 // and they are counted. After every answer Piko takes it up without a verdict, and the
 // child counts along by hand.
 //
-// ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
+// ctx.v.game holds the game. What the games share (boxes, lines) is in games.js.
 import { numberCards } from '../story.js';
 import { takeUp } from '../../play/visit.js';
-import { L, piko, guest, hasGuest, claimed, childSays, TURN_MS, fetchBox, putBack, star } from './games.js';
+import { L, piko, guest, hasGuest, claimed, childSays, TURN_MS, fetchBox, putBack } from './games.js';
 import { BOX, STRING, BEAD, BAG, STAR, PICTURES as P, SIZE } from './scene.js';
 
 const beadId = (j) => `bead-${j}`;
@@ -38,8 +38,8 @@ export async function setUp(ctx, target) {
     await stage.add(beadId(j), P.bead(j), BOX[2], { size: SIZE.bead, layer: 'front' });
     await stage.move(beadId(j), BEAD(j, n), 120);
   }
-  // on: the beads on the string, in order; bag: the beads in each bag; stars: the stars of this game.
-  ctx.v.game = { name: 'beads', n, on: Array.from({ length: n }, (_, j) => beadId(j)), bag: { me: [], piko: [] }, stars: { me: [], piko: [] }, round: 0, step: 'piko', hidden: 0, winner: null, out: true };
+  // on: the beads on the string, in order; bag: the beads in each bag.
+  ctx.v.game = { name: 'beads', n, on: Array.from({ length: n }, (_, j) => beadId(j)), bag: { me: [], piko: [] }, round: 0, step: 'piko', hidden: 0, winner: null, out: true };
   stage.point?.('string');
   await piko(ctx, L().beadsOn(n));
 }
@@ -93,15 +93,6 @@ export async function askHidden(ctx) {
   return v;
 }
 
-// A star beside the bag of whoever was right.
-async function starFor(ctx, side) {
-  const g = ctx.v.game, k = g.stars[side].length, id = `bstar-${side}-${k}`;
-  await ctx.stage.add(id, P.star(), BAG[side], { size: SIZE.star, layer: 'front' });
-  await ctx.stage.move(id, STAR(side, k), 300);
-  g.stars[side].push(id);
-  await piko(ctx, side === 'me' ? L().starForYou : L().starForMe);
-}
-
 // The beads come out of a bag back onto the string, and they are counted: by hand when the answer did not fit.
 async function backOut(ctx, side, { byHand = false } = {}) {
   const g = ctx.v.game, back = [...g.bag[side]];
@@ -118,21 +109,19 @@ async function backOut(ctx, side, { byHand = false } = {}) {
   return back.length;
 }
 
-// After Piko hid some: the child said value (or nothing, null). Piko puts them back and counts; a right answer gets
-// the child a star. byHand: the answer did not fit, and the child counts along.
+// After Piko hid some: the child said value (or nothing, null). Piko puts them back and counts. byHand: the answer
+// did not fit, and the child counts along.
 export async function pikoShows(ctx, value) {
   const g = ctx.v.game;
   const n = await backOut(ctx, 'piko', { byHand: value != null && value !== g.hidden });
   await piko(ctx, L().wereIn(n));
-  if (value === g.hidden) await starFor(ctx, 'me');
   g.step = 'child';
 }
 
 // The second round with the guest (exactly one guest, the treehouse included): the guest guesses first how many
 // Piko hid, right about half the time, and asks the child. Piko puts the beads back and they are counted, by hand
 // when the guess or the doubt says so; Piko says how many were in the bag, and the guest names its mistake. A guess
-// of the guest gets no star, and what the child says about it gets none either: no outcome comes only after a
-// right answer.
+// of the guest plays out like any other.
 export async function guestGuesses(ctx) {
   const g = ctx.v.game, guess = claimed(ctx, g.hidden, g.n - 1);
   ctx.stage.point?.('bag-piko');
@@ -171,7 +160,6 @@ export async function childHides(ctx) {
     stage.point?.('bag-me');
     await backOut(ctx, 'me');
     await piko(ctx, L().itWas(m));
-    if (guess === m) await starFor(ctx, 'piko');
   }
   g.round += 1;
   g.step = 'piko';
@@ -188,16 +176,12 @@ export async function play(ctx) {
     }
     if (g.step === 'child') await childHides(ctx);
   }
-  const me = g.stars.me.length, pk = g.stars.piko.length;
-  g.winner = me > pk ? 'me' : me < pk ? 'piko' : 'both';
+  g.done = true;
 }
 
-// Piko says how many stars each has and who collected more, and a star goes on the chalkboard.
+// The end of the game: no stars and no winner, Piko only says that both rounds are played.
 export async function finish(ctx) {
-  const g = ctx.v.game;
-  await ctx.say('piko', L().beadScore(g.stars.me.length, g.stars.piko.length));
-  await piko(ctx, L().beadsWon[g.winner]);
-  await star(ctx, 'beads', g.winner);
+  await piko(ctx, L().beadsEnd);
 }
 
 export async function putAway(ctx, { say = true } = {}) {
@@ -206,7 +190,7 @@ export async function putAway(ctx, { say = true } = {}) {
   ctx.stage.remove('cloth');
   const beads = [...g.on, ...g.bag.me, ...g.bag.piko];
   for (const id of beads) ctx.stage.show(id, true);
-  await putBack(ctx, 'beads', [...beads, ...g.stars.me, ...g.stars.piko, 'string', 'bag-me', 'bag-piko'], { say });
-  Object.assign(g, { on: [], bag: { me: [], piko: [] }, stars: { me: [], piko: [] }, out: false });
+  await putBack(ctx, 'beads', [...beads, 'string', 'bag-me', 'bag-piko'], { say });
+  Object.assign(g, { on: [], bag: { me: [], piko: [] }, out: false });
 }
 
