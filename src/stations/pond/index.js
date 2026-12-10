@@ -20,12 +20,16 @@ import { ditchBackdrop } from '../../stage/backdrops/ditch.js';
 import { toStage, SCALE } from './scene.js';
 import * as ditch from './ditch-scene.js';
 import feedDucks from './feed-ducks.js';
+import diveDucks from './dive-ducks.js';
+import shareCrumbs from './share-crumbs.js';
 import crossDitch from './cross-ditch.js';
 
-export const SCRIPTS = { 'feed-ducks': feedDucks, 'cross-ditch': crossDitch };
+export const SCRIPTS = { 'feed-ducks': feedDucks, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'cross-ditch': crossDitch };
 // Where each activity plays: the pond itself, or the ditch past it (each with its own script units).
 const SCENES = {
   'feed-ducks': { backdrop: pondBackdrop, toStage, scale: SCALE },
+  'dive-ducks': { backdrop: pondBackdrop, toStage, scale: SCALE },
+  'share-crumbs': { backdrop: pondBackdrop, toStage, scale: SCALE },
   'cross-ditch': { backdrop: ditchBackdrop, toStage: ditch.toStage, scale: ditch.SCALE },
 };
 

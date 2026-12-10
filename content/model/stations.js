@@ -46,7 +46,7 @@ export default [
         // Over the ditch: how many steps the first one needs over the board (three, then four or five).
         { id: 'width', what: 'steps over the board across the ditch', from: 3, to: 5, learning: true },
       ],
-      activities: ['feed-ducks', 'cross-ditch'],
+      activities: ['feed-ducks', 'dive-ducks', 'share-crumbs', 'cross-ditch'],
     },
   },
   {

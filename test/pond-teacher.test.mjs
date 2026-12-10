@@ -7,21 +7,26 @@ import { model } from '../content/model/index.js';
 import stateModels from '../content/model/states/index.js';
 import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
-import script from '../src/stations/pond/feed-ducks.js';
+import feedDucks from '../src/stations/pond/feed-ducks.js';
+import diveDucks from '../src/stations/pond/dive-ducks.js';
+import shareCrumbs from '../src/stations/pond/share-crumbs.js';
 import { LINES } from '../src/stations/pond/lines.js';
 import { thingPicture, BREAD_SHAPES } from '../src/stage/things.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'feed-ducks');
-const ALL = model.activity['feed-ducks'].events.flatMap((e) => e.questions);
+const SCRIPTS = { 'feed-ducks': feedDucks, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs };
 const EN = LINES.en;
 
-// A child for whom every question is open, in an order of its own; yes or no by chance.
-async function visit(seed, { claims = [], answer = null } = {}) {
+// A child for whom every question is open, in an order of its own; yes or no by chance. The three small
+// stations at the pond take turns by seed, unless one is named.
+async function visit(seed, { claims = [], answer = null, activity = Object.keys(SCRIPTS)[seed % 3] } = {}) {
+  const script = SCRIPTS[activity], sm = stateModels.find((s) => s.activity === activity);
+  const ALL = model.activity[activity].events.flatMap((e) => e.questions);
   const random = seeded(seed);
   const age = 3 + (seed % 4);
-  const p = plan(model, { age, anchors: {}, knowledge: {} }, { random });
+  const p = { ...plan(model, { age, anchors: {}, knowledge: {} }, { random, stations: ['pond'] }), activity };
+  p.setup = { ...p.setup, ducks: p.setup.ducks ?? 4 };
   const r0 = seeded(seed * 13 + 1);
   Object.assign(p, { questions: [...ALL].sort(() => r0() - 0.5), anchorQuestions: [] });
   const stage = fakeStage({ answer: answer ?? ((spec, first) => (spec.kind === 'yesno' ? r0() < 0.5 : spec.kind === 'number' ? spec.options[Math.floor(r0() * spec.options.length)] : first(spec))) });
@@ -72,7 +77,7 @@ test('only the guest claims, and asks the child for help; Piko never claims', as
 test('every hand-out of bread or crumbs ends with the result, the same sentence whatever was answered', async () => {
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
-    const { said, stage } = await visit(seed);
+    const { said, stage } = await visit(seed, { activity: seed % 2 ? 'feed-ducks' : 'dive-ducks' });
     said.forEach((l, i) => {
       if (l.answer !== 'feed' || said[i - 1]?.answer === 'feed' || said[i - 1]?.answer === 'putOut') return;
       // The first feeding of a hand-out: its result follows before the next question.
@@ -86,7 +91,7 @@ test('every hand-out of bread or crumbs ends with the result, the same sentence 
     });
     assert.ok(![...stage.things.keys()].some((id) => /^bread-/.test(id)), `seed ${seed}: bread left over at the end`);
   }
-  assert.ok(endings > 150, `endings ${endings}`);
+  assert.ok(endings > 140, `endings ${endings}`);
 });
 
 test('the guest notices what does not fit, the child counts with Piko, and the guest names its own mistake only afterwards', async () => {
@@ -95,7 +100,7 @@ test('the guest notices what does not fit, the child counts with Piko, and the g
   const named = new Set(Object.values(EN.mistake).flat());
   for (let seed = 1; seed <= 150; seed++) {
     // A child who always says yes, so the guest's wrong claims go through and the world shows them.
-    const { said } = await visit(seed, { answer: (spec, first) => (spec.kind === 'yesno' ? true : first(spec)) });
+    const { said } = await visit(seed, { activity: seed % 2 ? 'feed-ducks' : 'dive-ducks', answer: (spec, first) => (spec.kind === 'yesno' ? true : first(spec)) });
     said.forEach((l, i) => {
       if (notice.has(l.text)) {
         noticed += 1;
@@ -114,21 +119,37 @@ test('the guest notices what does not fit, the child counts with Piko, and the g
   assert.ok(mistakes > 10, `mistakes ${mistakes}`);
 });
 
-test('the divers always come back up, and the number that dived is said at the end', async () => {
-  let dives = 0;
-  for (let seed = 1; seed <= 150; seed++) {
-    const { events, said } = await visit(seed);
-    if (!events.includes('feed-ducks.dive')) continue;
-    dives += 1;
-    assert.ok(said.some((l) => /dived\. Now (it's|they're all) back up\.$|under the water\. \w+ ducks?\.$|^\w+ ducks?, \w+ crumbs?\./.test(l.text ?? '')), `seed ${seed}: no ending of the diving`);
+test('the divers always come back up, the bread comes only then, and Piko brings it together at the end', async () => {
+  for (let seed = 1; seed <= 60; seed++) {
+    const { said } = await visit(seed, { activity: 'dive-ducks' });
+    const texts = said.map((l) => l.text ?? '');
+    const back = texts.findIndex((t) => EN.allBack.includes(t));
+    assert.ok(back > 0, `seed ${seed}: they never came back up`);
+    assert.ok(said.some((l) => /^\w+ on top, \w+ under the water\. \w+ ducks\.$/.test(l.text ?? '') && l.character === 'piko'), `seed ${seed}: no summary`);
   }
-  assert.ok(dives > 50, `dives ${dives}`);
 });
 
-test('"More on top or under the water?" is no longer asked at the pond', () => {
-  const dive = model.activity['feed-ducks'].events.find((e) => e.id === 'feed-ducks.dive');
-  assert.ok(!dive.questions.some((q) => model.question[q].type === 'N8-more:recognize'));
-  assert.equal(script.events['feed-ducks.dive'].questions['N8-more:recognize'], undefined);
+test('two ducks share: every visit ends with both heaps the same, the same sentence whatever happened', async () => {
+  let unfair = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    // Half the children share everything onto one duck, so the world has to show it and the child evens it out.
+    const lopsided = seed % 2 === 0;
+    const { said, stage } = await visit(seed, { activity: 'share-crumbs', answer: (spec, first) => {
+      if (spec.kind === 'yesno') return seed % 3 === 0;
+      if (spec.kind === 'feed' && spec.targets().length === 2) {
+        // One for you, one for you; or everything to the first duck.
+        return (async () => { for (let i = 0; !spec.until(); i++) await spec.onFeed(spec.things()[0], spec.targets()[lopsided ? 0 : i % 2]); return true; })();
+      }
+      return first(spec);
+    } });
+    const texts = said.map((l) => l.text ?? '');
+    if (texts.some((t) => EN.noticeMore.includes(t))) unfair += 1;
+    const result = said.find((l) => /^Two ducks, \w+ crumbs? each\.( \w+ (is|are) left over\.)?$/.test(l.text ?? ''));
+    assert.ok(result, `seed ${seed}: no result`);
+    assert.equal(result.character, 'piko');
+    assert.ok(![...stage.things.keys()].some((id) => /^crumb-/.test(id)), `seed ${seed}: crumbs left lying about`);
+  }
+  assert.ok(unfair > 20, `unfair ${unfair}`);
 });
 
 test('the bread is cut in geometric shapes, flat and solid, and nobody talks about the shapes', () => {

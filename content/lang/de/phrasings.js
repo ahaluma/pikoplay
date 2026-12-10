@@ -121,6 +121,12 @@ export default {
     big: ['Verteilst du die {things}? Wir sollen alle gleich viele bekommen.', 'Teil die {things} so aus, dass alle gleich viele haben.'],
     school: ['Verteil die {things} gerecht, sodass alle gleich viele bekommen.', 'Teilst du die {things} so aus, dass wir alle gleich viele haben?'],
   },
+  'N12:check': {
+    little: ['{who} sagt: Jetzt haben alle gleich viele. Stimmt das?', '{who} meint, alle haben gleich viele. Stimmt das?'],
+    middle: ['{who} hat verteilt und sagt: Alle haben gleich viele. Stimmt das?', '{who} sagt, alle haben gleich viele bekommen. Stimmt das?'],
+    big: ['{who} schaut die Häufchen an und sagt: Alle haben gleich viele. Stimmt das?', '{who} ist sicher, alle haben gleich viele {things}. Stimmt das?'],
+    school: ['{who} behauptet, die {things} sind so verteilt, dass alle gleich viele haben. Stimmt das?', '{who} sagt, auf allen Häufchen liegen gleich viele {things}. Stimmt das?'],
+  },
   'N12:apply': {
     little: ['Zwei Freunde wollen gerecht teilen. Welcher Haufen geht?', 'Welchen Haufen können zwei gerecht teilen?'],
     middle: ['Zwei Freunde wollen gerecht teilen. Welchen Haufen können sie teilen?', 'Welchen Haufen können zwei Freunde gerecht teilen?'],

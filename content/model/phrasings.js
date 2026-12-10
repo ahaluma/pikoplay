@@ -121,6 +121,12 @@ export default {
     big: ['Share out the {things} so we all get the same number.', 'Can you share them out? Everybody should get the same number.'],
     school: ['Share out the {things} fairly, so that everybody gets the same number.', 'Can you share the {things} out so we all get the same number?'],
   },
+  'N12:check': {
+    little: ['{who} says they all have the same number now. Is that right?', '{who} thinks they all got the same number. Is that right?'],
+    middle: ['{who} shared them out and says: all the same number. Is that right?', '{who} says they all got the same number. Is that right?'],
+    big: ['{who} looks at the heaps and says: they all have the same number. Is that right?', '{who} is sure they all got the same number of {things}. Is that right?'],
+    school: ['{who} claims the {things} are shared so that all have the same number. Is that right?', '{who} says all the heaps have the same number of {things}. Is that right?'],
+  },
   'N12:apply': {
     little: ['Two friends want to share fairly. Which heap works?', 'Which heap can two share fairly?'],
     middle: ['Two friends want to share fairly. Which heap can they share?', 'Which heap can two friends share fairly?'],

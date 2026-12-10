@@ -1,4 +1,4 @@
-// The pond played through the visit runner with a fake stage: every event is staged, visits end, no question
+// The pond's three small stations (feeding, diving, two ducks sharing) played through the visit runner with a fake stage: every event is staged, visits end, no question
 // comes twice, answers are recorded, and every answer is taken up without a verdict.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,32 +8,39 @@ import { plan } from '../src/core/controller.js';
 import { playVisit, fill } from '../src/play/visit.js';
 import { STAGE_API } from '../src/stage/script-stage.js';
 import script from '../src/stations/pond/feed-ducks.js';
+import diveDucks from '../src/stations/pond/dive-ducks.js';
+import shareCrumbs from '../src/stations/pond/share-crumbs.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import TALK_EN from '../content/lang/en/talk.js';
 import TALK_DE from '../content/lang/de/talk.js';
 import { takenUp, isTakeUp, VERDICT } from './helpers/reaction.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'feed-ducks');
-const activity = model.activity['feed-ducks'];
+const SCRIPTS = { 'feed-ducks': script, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs };
+const IDS = Object.keys(SCRIPTS);
+const questionsOf = (id) => model.activity[id].events.flatMap((e) => e.questions);
+const ALL = IDS.flatMap(questionsOf);
 
 // Every question of the activity, in an order of its own for each seed: a child for whom all of them are open.
-const ALL = activity.events.flatMap((e) => e.questions);
-const shuffled = (seed) => { const r = seeded(seed * 31 + 7); return [...ALL].map((q) => [r(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q); };
+const shuffled = (seed, id) => { const r = seeded(seed * 31 + 7); return [...questionsOf(id)].map((q) => [r(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q); };
 
-async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, brought = [], questions = null, open = false } = {}) {
+// One visit to one of the pond's small stations; they take turns by seed unless one is named.
+async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : null, answer, brought = [], questions = null, open = false, activity = IDS[seed % 3] } = {}) {
   const random = seeded(seed);
   const state = { profile: { age } };
-  const p = plan(model, { age, anchors: {}, knowledge: {} }, { random });
-  if (open) questions = shuffled(seed);
+  const sm = stateModels.find((s) => s.activity === activity), script = SCRIPTS[activity];
+  const p = { ...plan(model, { age, anchors: {}, knowledge: {} }, { random, stations: ['pond'] }), activity };
+  p.setup = { ...p.setup, ducks: p.setup.ducks ?? 4 };
+  if (open) questions = shuffled(seed, activity);
   if (questions) Object.assign(p, { questions, anchorQuestions: [] });
   const stage = fakeStage({ answer });
   const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest }, state, day: '2027-01-01', random, brought });
   return { ...r, plan: p, stage };
 }
 
-test('every event of feeding the ducks has a scene, and every question type is staged or explained', () => {
-  for (const e of activity.events) {
+test('every event at the pond has a scene, and every question type is staged or explained', () => {
+  for (const id of IDS) for (const e of model.activity[id].events) {
+    const script = SCRIPTS[id];
     const scene = script.events[e.id];
     assert.ok(scene, `no scene for ${e.id}`);
     for (const q of e.questions) {
@@ -56,16 +63,13 @@ test('200 visits end, ask no question twice and record every answer', async () =
     const recorded = Object.values(r.state.knowledge ?? {}).reduce((n, list) => n + list.length, 0);
     assert.equal(recorded, r.asked.length, `seed ${seed}: answers not recorded`);
     // At the end the board is empty and only ducks are left on the water.
-    assert.ok(![...r.stage.things.keys()].some((id) => /^bread-/.test(id)), `seed ${seed}: things left over`);
+    assert.ok(![...r.stage.things.keys()].some((id) => /^(bread|crumb)-/.test(id)), `seed ${seed}: things left over`);
     // Children for whom every question is open, in their own order: the questions of the pond all come up.
     const o = await run(seed, { open: true, guest: 'penguin' });
     assert.equal(new Set(o.asked).size, o.asked.length, `seed ${seed}: a question twice`);
     for (const q of o.asked) asked.add(model.question[q].type);
   }
-  // One more duck, one fewer and how many pieces after one landed need a small pond and one duck landing; they
-  // are played in their own tests (one-then-more.test.mjs and the landing test below).
-  const rare = ['N9-more:recognize', 'N9-fewer:recognize', 'N9-more:apply'];
-  const types = new Set(ALL.map((q) => model.question[q].type).filter((t) => !rare.includes(t)));
+  const types = new Set(ALL.map((q) => model.question[q].type));
   for (const t of types) assert.ok(asked.has(t), `${t} was never asked`);
 });
 
@@ -84,28 +88,17 @@ test('the player\'s character only asks or says the child\'s answer, never "Let\
   assert.ok(asked > 0 && answered > 0, `asked ${asked}, answered ${answered}`);
 });
 
-test('a duck lands before the feeding: how many pieces now? The child\'s number is put out, and it is not asked again', async () => {
-  let asked = 0;
-  for (let seed = 1; seed <= 200; seed++) {
-    const random = seeded(seed);
-    const p = plan(model, { age: 6, anchors: {}, knowledge: {} }, { random, stations: ['pond'] });
-    if (p.activity !== 'feed-ducks') continue;
-    // Two ducks, and the child practises one more up to 3 by using it; the other bread questions are open too.
-    Object.assign(p, { anchorQuestions: [], questions: ['N9-more-3:apply', 'N8-same-3:apply', 'N5-3:apply'], setup: { ...p.setup, ducks: 2, bread: 2, range: 3 } });
-    // The "child" says the highest card: one piece too many.
-    const stage = fakeStage({ answer: (spec, first) => (spec.kind === 'number' ? spec.options.at(-1) : first(spec)) });
-    const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest: 'penguin' }, state: { profile: { age: 6 } }, day: '2027-01-01', random });
-    const at = r.asked.indexOf('N9-more-3:apply');
-    if (at < 0) continue;
-    asked += 1;
-    assert.ok(r.events.indexOf('feed-ducks.land') < r.events.indexOf('feed-ducks.bread'), `seed ${seed}: asked after the feeding`);
-    // How many pieces we need is not asked a second time in the bread scene.
-    assert.ok(!r.asked.slice(at + 1).some((q) => /^(N8-same|N5)-\d+:apply$/.test(q)), `seed ${seed}: ${r.asked}`);
-    // Four pieces for three ducks: one is left over, the guest notices, and Piko says the result.
-    assert.ok(stage.log.some((l) => /^Oh, there's a piece left over\.|^Look, one is still lying there\./.test(l.text ?? '')), `seed ${seed}: the child's number was not put out`);
-    assert.ok(stage.log.some((l) => l.text === 'Three ducks, three pieces. One is left over.'), `seed ${seed}: no result`);
+test('feeding the ducks asks one of its two sub-tasks per visit: how many ducks, or how many pieces', async () => {
+  const DUCKS = /^(N6-\d+:(recognize|apply)|N4-\d+:do)$/, BREAD = /^(N8-same|N5)-\d+:(apply|check)$/;
+  let both = 0, one = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const r = await run(seed, { activity: 'feed-ducks', open: true, guest: 'penguin' });
+    const ducks = r.asked.some((q) => DUCKS.test(q)), bread = r.asked.some((q) => BREAD.test(q));
+    if (ducks && bread) both += 1;
+    if (ducks !== bread) one += 1;
   }
-  assert.ok(asked > 5, `asked ${asked} times`);
+  assert.equal(both, 0);
+  assert.ok(one > 100, `one ${one}`);
 });
 
 test('no fixed number of questions to the child, and never one question straight after another', async () => {
@@ -124,10 +117,10 @@ test('no fixed number of questions to the child, and never one question straight
       assert.ok(changed, `seed ${seed}: one question straight after another`);
     }
   }
-  // The plan sets no number; a visit to the pond has three or four scenes, and each asks one question at most.
-  // "How many ducks?" and "How many pieces?" are one problem: a visit asks one of them (feed-ducks.js, breadWanted).
+  // The plan sets no number. Since the flow of 10 December 2026 a visit is one small station with one problem,
+  // so the child's sub-task is usually a single question.
   assert.equal(plan(model, { age: 4, anchors: {}, knowledge: {} }, { random: seeded(1) }).most, Infinity);
-  assert.ok(most >= 3, `at most ${most} questions in a visit`);
+  assert.ok(most >= 1, `at most ${most} questions in a visit`);
 });
 
 test('after the child\'s answer Piko takes it up the same way, right or wrong: nobody agrees, nobody says "Let\'s check."', async () => {
@@ -184,6 +177,7 @@ test('the player\'s character never answers a group question in the child\'s pla
 
 test('fill puts in the values and speaks of one duck, not one ducks', () => {
   assert.equal(fill('{n} {things} on the pond.', { n: 1, things: 'ducks' }, script.words.en.singular), '1 duck on the pond.');
+  assert.equal(fill('{n} {things}.', { n: 1, things: 'crumbs' }, shareCrumbs.words.en.singular), '1 crumb.');
   assert.equal(fill('{who} says: {k} are hidden.', { who: 'Piko', k: 1 }), 'Piko says: 1 is hidden.');
   assert.throws(() => fill('{n} and {m}', { n: 1 }), /Missing placeholder/);
 });
@@ -218,16 +212,10 @@ test('bringing the bread rotates through everybody, the player\'s character too,
   assert.ok(brought.length <= 6, 'the memory keeps the last six');
 });
 
-test('under five there is no landing scene, and only the easy diving question (docs/concept.md)', async () => {
-  for (let seed = 1; seed <= 120; seed++) {
-    const age = 3 + (seed % 4);
-    const r = await run(seed, { age });
-    const types = r.asked.map((q) => model.question[q].type);
-    if (age < 5) {
-      assert.ok(!r.events.includes('feed-ducks.land'), `seed ${seed}, age ${age}: ducks landed`);
-      assert.ok(!types.some((t) => /^N(15|7|8-more|16|17):/.test(t)), `seed ${seed}, age ${age}: ${types.join(', ')}`);
-      assert.ok(!r.stage.log.some((l) => /in all|How many (ducks )?are left|more (just )?landed|flew/.test(l.text ?? '')), `seed ${seed}, age ${age}`);
-    }
+test('no duck lands or flies away at the pond any more (one more and one fewer are at the slide)', async () => {
+  for (let seed = 1; seed <= 90; seed++) {
+    const r = await run(seed);
+    assert.ok(!r.stage.log.some((l) => /more (just )?landed|flew|fly away|getting a visitor/i.test(l.text ?? '')), `seed ${seed}`);
   }
 });
 
@@ -256,22 +244,10 @@ test('only the guest claims, says it before anybody asks about it, asks the chil
 });
 
 test('every check question of the pond comes with the claim somebody says first', () => {
-  for (const [id, scene] of Object.entries(script.events)) {
+  for (const script of Object.values(SCRIPTS)) for (const [id, scene] of Object.entries(script.events)) {
     for (const type of Object.keys(scene.questions ?? {})) {
       if (!type.endsWith(':check')) continue;
       assert.match(scene.questions[type].toString(), /claim:/, `${id} ${type}: no claim`);
     }
-  }
-});
-
-test('the order follows the story: crumbs to dive for only after the feeding, and no duck flies away hungry', async () => {
-  for (let seed = 1; seed <= 200; seed++) {
-    const { events, stage } = await run(seed, { age: 5 + (seed % 2) });
-    const at = (id) => events.indexOf(`feed-ducks.${id}`);
-    if (at('dive') >= 0) assert.ok(at('bread') >= 0 && at('bread') < at('dive'), `seed ${seed}: ${events.join(' ')}`);
-    const texts = stage.log.map((l) => l.text ?? (l.answer === 'feed' ? '<feeding>' : ''));
-    const fed = texts.indexOf('<feeding>');
-    texts.forEach((t, i) => { if (/fl(ew|y|ies|ying) (away|off)|look full|had enough/.test(t)) assert.ok(fed >= 0 && i > fed, `seed ${seed}: "${t}" before the feeding`); });
-    texts.forEach((t, i) => { if (/enough bread\.$|want bread too/.test(t)) assert.ok(fed < 0 || i < texts.indexOf('<feeding>'), `seed ${seed}: "${t}" after the feeding`); });
   }
 });

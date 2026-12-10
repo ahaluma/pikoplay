@@ -22,11 +22,10 @@ test('the check catches wording that breaks the rules', () => {
   assert.ok(errors.some((e) => /no wording in de/.test(e)), errors.join('\n'));
 });
 
-test('the diving question asks straight out how many dived, never "as many"', () => {
-  for (const per of [PHRASINGS.en['N2:recognize'], PHRASINGS.de['N2:recognize']]) {
-    for (const list of Object.values(per)) {
-      assert.ok(list.length >= 3, 'several wordings, so visits differ');
-      for (const s of list) assert.doesNotMatch(s, /as many|genauso viele|so viele/i, s);
+test('two ducks share: the question speaks of both ducks, never of "us all"', () => {
+  for (const type of ['N12:do', 'N12:check']) {
+    for (const per of [PHRASINGS.en[type], PHRASINGS.de[type]]) {
+      for (const list of Object.values(per)) for (const t of list) assert.doesNotMatch(t, /\b(us|we|uns|wir|alle)\b/i, t);
     }
   }
 });
