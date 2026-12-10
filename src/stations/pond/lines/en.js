@@ -36,16 +36,11 @@ export default {
   ducks: (n) => `${En(n, 'duck', 'ducks')}.`,
   // ---------- Piko as teacher (decided 9 December 2026): the guest fetches, puts out and claims; it notices
   // what does not fit and names its own mistake afterwards; Piko says the result after every answer.
-  // The guest is about to fetch bread: one piece for each duck, so we need to know how many ducks there are.
-  getBreadEach: ["I'll get the bread out. One piece for each duck.", "I'll get the bread. Every duck gets one piece."],
-  // Piko brought three small bags of bread (which bag has one piece for each duck?).
-  bagsBrought: ['I brought three little bags of bread.', 'Look, I have three little bags of bread.'],
-  thisBag: 'This bag.',
-  emptyBag: ["I'll tip it out onto the board.", "I'll empty it onto the board."],
-  // After the child counted the ducks.
-  putOutThen: (n) => `Then I'll put out ${en(n, 'piece', 'pieces')}.`,
+  // Piko says the problem and asks the guest to put the bread out. The guest does not know how many pieces.
+  askGuest: (g) => [`${g}, can you put the bread on the board?`, `${g}, would you put the bread out on the board?`],
+  guestUnsure: ['How many pieces, though? I need to know how many ducks there are.', "Hmm, how many ducks are there? Otherwise I don't know how much bread."],
   // The guest tries first: puts some bread out before anybody counted.
-  tryFirst: ["I'll put some bread out already.", "I'll just put some bread out."],
+  tryFirst: ["I'll put some bread out.", "I'll just put some bread out."],
   // The guest notices what does not fit (an observation, never a verdict).
   noticeWaiting: (k) => (k === 1 ? ["That one hasn't got anything yet!", 'Oh, that duck got nothing!'] : ["Those ones haven't got anything yet!", 'Oh, some ducks got nothing!']),
   noticeLeft: (k) => (k === 1 ? ["Oh, there's a piece left over.", 'Look, one is still lying there.'] : [`Oh, there are ${word(k, 'en')} left over.`, `Look, ${word(k, 'en')} are still lying there.`]),

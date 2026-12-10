@@ -49,8 +49,8 @@ export default [
     open: [{ id: 'feed-ducks.feed', what: 'The child feeds the ducks and fetches more bread from the bag.' }],
     end: 'the ducks are fed',
     events: [
-      { id: 'feed-ducks.how-many', what: 'How many ducks are there? The guest fetches one piece of bread for each: the number that is said (or the bag, or the count) goes on the board.',
-        questions: [...ranged('N6:recognize'), ...ranged('N6:apply'), ...ranged('N4:do')], layout: 'spread', required: true },
+      { id: 'feed-ducks.how-many', what: 'Piko asks the guest to put out one piece of bread for each duck. The guest needs to know how many ducks there are and asks: the number that is said goes on the board. The ducks are counted only when the feeding shows it does not fit.',
+        questions: [...ranged('N6:recognize')], layout: 'spread', required: true },
       { id: 'feed-ducks.bread', what: 'Each duck gets one piece of bread. How many pieces do we need? Is it enough? The child puts the bread out, feeds the ducks and fetches more if some are still waiting.',
         questions: [...ranged('N8-same:apply'), ...ranged('N5:apply'), ...ranged('N5:check'), ...ranged('N8-same:check')], layout: 'spread', required: true },
     ],

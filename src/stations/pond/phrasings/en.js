@@ -1,19 +1,5 @@
 // The pond's own wording of its questions, in English (see ../phrasings.js for the rules).
 export default {
-  // Counting and the number card: the shared wording says "each one" and "these"; the pond names the ducks.
-  'N4:do': {
-    little: ['Count each duck once.', 'Count every duck once.'],
-    middle: ["Count each of the ducks once. I'll count with you.", 'Count all the ducks with me, each one once.'],
-    big: ["Count the ducks, each one just once. I'll count with you.", "You count the ducks, each one only once. I'll count along with you."],
-    school: ["Count each of the ducks exactly once, none twice. I'll count with you.", "Count the ducks one after another, each exactly once. I'll count along with you."],
-  },
-  // Which of Piko's three little bags of bread fits the ducks (one piece for each, said in the lead-in)?
-  'N6:apply': {
-    little: ['Which bag fits the ducks?', 'Look at the ducks. Which bag fits?'],
-    middle: ['Which bag of bread fits the ducks?', 'Look at the ducks. Which bag is just right?'],
-    big: ['Look at the ducks and the bags. Which bag fits them?', 'Which bag has just enough bread for the ducks?'],
-    school: ['Which bag holds just the right amount for these ducks?', 'Look at the ducks. Which bag of bread matches them exactly?'],
-  },
   // How many ducks: the guest is about to fetch the bread, one piece for each duck (said in the lead-in).
   'N6:recognize': {
     little: ['How many ducks are on the pond?', 'How many ducks want bread?'],

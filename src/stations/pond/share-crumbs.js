@@ -7,7 +7,7 @@
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { PICTURES, SIZE, BAG, AT_BANK, atBank } from './scene.js';
-import { L, text, newId, guestSays, pikoSays, countTogether, swimTo, said, arrive, leave } from './ducks.js';
+import { L, text, newId, guestSays, pikoSays, countTogether, swimTo, arrive, leave } from './ducks.js';
 
 const IDLE = 15000;
 
@@ -105,28 +105,27 @@ events['share-crumbs.share'] = {
     'N12:check': (ctx) => ({ claim: text(ctx, 'claimShared'), answer: { kind: 'yesno' }, correct: ctx.facts.right, say: (v) => L().right(v), before: () => guestShares(ctx, ctx.facts.right) }),
   },
   async reveal(ctx, result) {
-    const p = ctx.pond, f = ctx.facts, type = result?.type, v = said(result);
+    const p = ctx.pond, f = ctx.facts, type = result?.type;
     // Nothing shared yet (no question here, or the child did nothing): the guest shares out fairly.
     if (p.ducks.every((d) => !heaps(ctx)[d].length)) await guestShares(ctx, true);
     // The child stopped with crumbs left for another round: the guest goes on, one for you, one for you.
     if (p.board.length >= 2) await guestShares(ctx, true);
-    if (!fair(ctx) || (type === 'N12:check' && v === false)) {
+    // A doubted claim is tried out like a believed one: the heaps are counted only when the ducks show they are
+    // not the same (the user's feedback of 10 December 2026: count only when it is needed).
+    if (type === 'N12:check') ctx.invited = false;
+    if (!fair(ctx)) {
       // The ducks look at their heaps; the one with fewer paddles over to the other heap.
-      if (!fair(ctx)) {
-        ctx.stage.nod?.(smaller(ctx));
-        await guestSays(ctx, L().noticeMore);
-      }
+      ctx.stage.nod?.(smaller(ctx));
+      await guestSays(ctx, L().noticeMore);
       // Both heaps are counted together, the child counts by hand and Piko counts along.
       for (const d of p.ducks) {
         if (!heaps(ctx)[d].length) { ctx.stage.point?.(d); await pikoSays(ctx, L().noCrumbs); continue; }
         await countTogether(ctx, [...heaps(ctx)[d]]);
         await pikoSays(ctx, L().crumbsN(heaps(ctx)[d].length));
       }
-      if (!fair(ctx)) {
-        if (type === 'N12:check' && !f.right) await guestSays(ctx, L().mistake.shared);
-        await pikoSays(ctx, L().makeFair);
-        await evenOut(ctx);
-      }
+      if (type === 'N12:check' && !f.right) await guestSays(ctx, L().mistake.shared);
+      await pikoSays(ctx, L().makeFair);
+      await evenOut(ctx);
     }
     // Both eat at the same time, peck by peck, and finish together.
     const each = heaps(ctx)[p.ducks[0]].length;
