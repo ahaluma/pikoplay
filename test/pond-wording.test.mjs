@@ -22,14 +22,6 @@ test('the check catches wording that breaks the rules', () => {
   assert.ok(errors.some((e) => /no wording in de/.test(e)), errors.join('\n'));
 });
 
-test('two ducks share: the question speaks of both ducks, never of "us all"', () => {
-  for (const type of ['N12:do', 'N12:check']) {
-    for (const per of [PHRASINGS.en[type], PHRASINGS.de[type]]) {
-      for (const list of Object.values(per)) for (const t of list) assert.doesNotMatch(t, /\b(us|we|uns|wir|alle)\b/i, t);
-    }
-  }
-});
-
 test('the station wording replaces the shared one; the shared one stays for everything else', () => {
   const q = Object.values(model.question).find((x) => x.type === 'N8-same:apply');
   assert.deepEqual(phrasingsFor(q, 'little', 'en', PHRASINGS.en['N8-same:apply']), PHRASINGS.en['N8-same:apply'].little);

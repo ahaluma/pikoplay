@@ -81,20 +81,4 @@ export default {
   waitForAll: { little: ['Das Brot gibt es, wenn alle oben sind.', 'Erst kommen alle hoch. Dann gibt es Brot.'], middle: ['Wir werfen das Brot erst, wenn alle wieder oben sind.', 'Wir warten, bis alle oben sind. Dann gibt es Brot.'], big: ['Wir werfen das Brot erst, wenn alle wieder oben sind. Sonst gehen {@under}die da unten leer aus.', 'Wir warten, bis alle oben sind. Dann kriegt jede Ente ein Stück.'] },
   // Eulentour tauchen.sind: „Jetzt sind es nur noch drei Enten.“
   claimAll: (n) => `Es sind ${de(n, 'eine Ente', 'Enten')}. Ich lege ${de(n, 'ein Stück', 'Stücke')} hin.`,
-  // ---------- Zwei Enten teilen (share-crumbs.js). Eulentour buchten.noch, verteilen.*, einigen.*.
-  crumbWords: { things: 'Krümel', singular: { Krümel: 'einen Krümel' }, figure: { nom: 'die Enten', acc: 'die Enten', dat: 'den Enten' } },
-  crumbsLeft: ['Ich habe noch ein paar Krümel.', 'In der Tüte sind noch Krümel.'],
-  guestShares: ['Ich verteile sie. {@a}Einer für dich, {@b}einer für dich.', 'Ich teile sie aus. {@a}Einer für die hier, {@b}einer für die da.'],
-  claimShared: ['Jetzt haben beide gleich viel.', 'So. Beide haben gleich viel.'],
-  noticeMore: ['Oh, {@more}die da hat mehr!', '{@fewer}Die guckt immer zum anderen Häufchen.'],
-  shareAgain: ['Wir teilen sie noch einmal neu.', 'Komm, wir fangen noch einmal von vorn an.'],
-  takeTurns: ['Immer abwechselnd: {@a}einer für die hier, {@b}einer für die da.', 'Abwechselnd: {@a}einer für dich, {@b}einer für dich.'],
-  firstRound: ['Ich fange an: {@a}einer für die hier, {@b}einer für die da. Machst du weiter?', 'Die erste Runde gebe ich. Und dann du.'],
-  makeFair: ['Machst du es gerecht?', 'Kriegst du das gerecht hin?'],
-  showGive: (k) => `{@from}Die hier gibt {@to}der da einen ab. Jetzt haben beide ${word(k, 'de')}.`,
-  showBag: (k) => `{@it}Der kommt zurück in die Tüte. Jetzt haben beide ${word(k, 'de')}.`,
-  sameTime: ['Die sind gleichzeitig fertig.', 'Beide gleichzeitig fertig!'],
-  noCrumbs: ['{@it}Die da hat keinen.', '{@it}Die hier hat noch gar nichts.'],
-  crumbsN: (n) => (n === 1 ? 'Ein Krümel.' : `${W(n)} Krümel.`),
-  shareResult: (k, left) => `Zwei Enten, jede hat ${de(k, 'einen Krümel', 'Krümel')}.${left ? ` ${left === 1 ? 'Einer ist' : `${W(left)} sind`} übrig.` : ''}`,
 };

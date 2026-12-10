@@ -16,15 +16,7 @@ export default [
     samples: [{ ducks: 3 }, { ducks: 5 }, { ducks: 8 }],
     numberOf: (w) => w.ducks,
   }),
-  // Two ducks share: always two ducks; how many crumbs comes from the age group (the script).
-  sequence({
-    activity: 'share-crumbs',
-    start: () => ({ ducks: 2 }),
-    samples: [{}],
-  }),
   // Flowers by the path, with across the meadow as its level up: no number range, how many flowers comes from
   // chance (the script).
   sequence({ activity: 'pick-flowers', start: () => ({}), samples: [{}] }),
-  // Over the ditch: two boards, no number range.
-  sequence({ activity: 'cross-ditch', start: () => ({ across: false }), samples: [{}] }),
 ];

@@ -4,8 +4,8 @@
 // The main task: the child puts plates from the dresser on its top, one for each of us, and then everybody takes
 // one to their place (or the guest gets them first and asks whether it is enough). When it does not fit: how many
 // are we, then counting us together, then each a plate, one by one. Above it, from 6 once that is secure: chairs
-// are short, how many are missing (N19)? The spoons on the right are a station of their own (13b,
-// src/stations/home/lay-spoons.js) in the same room. Then everybody sits down, eats the soup, and the visitors go home.
+// are short, how many are missing (N19)? The spoon on the right (13b) was struck on 10 December 2026; its
+// scene below is no longer played and goes with the rebuild of this station. Then everybody sits down, eats the soup, and the visitors go home.
 //
 // Nobody judges an answer. Every answer plays out in the room: as many plates as the child puts out lie on the
 // dresser until everybody takes one; as many chairs as the child says are fetched from the wall; a spoon laid on
@@ -318,7 +318,7 @@ events['lay-table.chairs'] = {
   },
 };
 
-// The spoon goes to the right of the plate (13b, its own station: src/stations/home/lay-spoons.js): put them down
+// The spoon goes to the right of the plate (13b, struck on 10 December 2026, no longer played): put them down
 // (S3 do, the main task), or the guest lays them and says all are on the right (S3 check). When a spoon lies on the
 // left, the levels down are help within the visit: first the guest asks where the spoon goes and Piko shows which
 // side is right, and the child moves its spoons once more; if one is still on the left, Piko moves one as an example

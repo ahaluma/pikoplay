@@ -41,17 +41,4 @@ export default {
     big: ['In a moment they come up again, and then they get bread. How many ducks will there be?', 'Think of the ones under the water too. How many ducks want bread in all?'],
     school: ['Some are under the water. When all are back up, they get bread. How many ducks will there be?', 'Count the ones under the water too. How many ducks want bread in all?'],
   },
-  // Two ducks share the crumbs (share-crumbs.js): both, not "us all".
-  'N12:do': {
-    little: ['Share the crumbs, so both ducks get the same number.', 'Give both ducks the same number of crumbs.'],
-    middle: ['Share out the crumbs, the same number for both ducks.', 'Can you share out the crumbs? Both ducks should get the same number.'],
-    big: ['Share out the crumbs so both ducks get the same number.', 'Can you share them out? Both ducks should get the same number.'],
-    school: ['Share out the crumbs fairly, so both ducks get the same number.', 'Can you share the crumbs so the two ducks get the same number?'],
-  },
-  'N12:check': {
-    little: ['{who} says both ducks have the same number now. Is that right?', '{who} thinks both heaps have the same number. Is that right?'],
-    middle: ['{who} says both ducks got the same number. Is that right?', '{who} thinks both heaps have the same number now. Is that right?'],
-    big: ['{who} looks at the heaps and says: both have the same number. Is that right?', '{who} is sure both ducks got the same number. Is that right?'],
-    school: ['{who} claims the two heaps have the same number of crumbs. Is that right?', '{who} says both ducks got the same number of crumbs. Is that right?'],
-  },
 };

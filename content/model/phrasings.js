@@ -304,7 +304,7 @@ export default {
     big: ['{who} only looked for a moment and says: {n}. Is that right?', '{who} is sure there were {n}. Is that right?'],
     school: ['{who} saw them only for a moment and says: {n}. Is that right?', '{who} claims there were exactly {n}. Is that right?'],
   },
-  // Asked first at the crossroads (who-comes-along). Generic wording; the crossroads has its own.
+  // Generic wording (first asked at the crossroads, where 1b was struck on 10 December 2026).
   // N4 one-to-one counting: somebody counts, and may skip one
   'N4:check': {
     little: ['{who} counts. Did {who} count each one once?', '{who} is done counting. Was each one counted once?'],

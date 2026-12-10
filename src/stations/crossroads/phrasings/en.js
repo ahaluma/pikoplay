@@ -25,28 +25,10 @@ export default {
     big: ["Shall we count us together, each one once? You count, I'll count along.", "Count us along the row, each one only once. I'll count along."],
     school: ["Count along our row, each one exactly once. I'll count along.", "Shall we count us together? Each exactly once, I'll count along."],
   },
-  'N9-more:recognize': {
-    little: ['One more came. How many of us are there now?', 'One more is here. How many of us are there now?'],
-    middle: ['There were {n} of us. One more came. How many of us are there now?', 'One more is with us now. How many of us are there?'],
-    big: ['There were {n} of us, and now one more is here. How many of us are there now?', 'One more joined our group of {n}. How many of us are there now?'],
-    school: ['There were {n} of us. Then one more came along. How many of us are there now?', 'One more joined the {n} of us. How many of us are there now?'],
-  },
   'S3:apply': {
     little: ['Which way is {place}?', 'Where is {place}?'],
     middle: ['The path goes to both sides here. Which way is {place}?', 'Look along the path. Where is {place}?'],
     big: ['Here the path goes two ways. Which way is {place}?', 'We have turned around and are looking the same way as you. Where is {place}?'],
     school: ['The path goes to both sides here. The way we are looking now, which way is {place}?', 'We are looking the same way as you now. Which way along the path is {place}?'],
-  },
-  'N9-fewer:predict': {
-    little: ['One will go soon. How many of us will there be then?', 'There are {n} of us. One will go. How many will there be then?'],
-    middle: ['There are {n} of us. Soon one will go on. How many of us will there be then?', '{n} of us are here, and one will go soon. How many will there be then?'],
-    big: ['There are {n} of us now, and soon one will go on. How many of us will there be then?', 'Before anybody goes: there are {n} of us, and one will leave. How many will there be then?'],
-    school: ['There are {n} of us now. In a moment one will go on alone. How many of us will there be then?', 'Think ahead: there are {n} of us, and one will leave soon. How many will there be then?'],
-  },
-  'N9-fewer:recognize': {
-    little: ['One went on. How many of us are there now?', 'One is gone. How many of us are here now?'],
-    middle: ['There were {n} of us. One went on. How many of us are there now?', 'One of us went on. How many of us are there now?'],
-    big: ['There were {n} of us, and one of us went on. How many of us are there now?', 'One went away from our group of {n}. How many of us are there now?'],
-    school: ['There were {n} of us. Then one went on alone. How many of us are there now?', 'One of the {n} of us went on. How many of us are there now?'],
   },
 };

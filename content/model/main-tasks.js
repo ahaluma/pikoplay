@@ -61,7 +61,7 @@ export default [
     ranges: [3],
     start: [[0, 3]],
     top: [[0, 3]],
-    up: [{ activity: 'who-comes-along', age: 4, after: 3 }],
+    up: [],
     played: true,
   },
   {
@@ -163,7 +163,7 @@ export default [
     ranges: [3],
     start: [[0, 3]],
     top: [[0, 3]],
-    up: [{ activity: 'ice-cream-scoops', age: 6, after: 3 }],
+    up: [],
     played: true,
   },
   {
