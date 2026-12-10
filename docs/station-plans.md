@@ -1199,7 +1199,7 @@ Piko checks, by counting or showing.
 
 - The owl flying up: Piko climbs the ladder too, because nobody has a special role and this is just her house.
 - First-grade variants and Nepali.
-- The impatient guest: there is no guest in the treehouse.
+- The impatient guest: not in the treehouse. The guest of the day comes up and plays along (agreed 10 December 2026): yellow at the ball machine, the guess first in the second round of the beads, and putting balls back for the child (N5 check).
 
 #### New compared with Eulentour
 

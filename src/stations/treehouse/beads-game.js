@@ -11,7 +11,7 @@
 // ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
 import { numberCards } from '../story.js';
 import { takeUp } from '../../play/visit.js';
-import { L, piko, TURN_MS, fetchBox, putBack, star } from './games.js';
+import { L, piko, guest, hasGuest, claimed, childSays, TURN_MS, fetchBox, putBack, star } from './games.js';
 import { BOX, STRING, BEAD, BAG, STAR, PICTURES as P, SIZE } from './scene.js';
 
 const beadId = (j) => `bead-${j}`;
@@ -128,6 +128,24 @@ export async function pikoShows(ctx, value) {
   g.step = 'child';
 }
 
+// The second round with the guest (exactly one guest, the treehouse included): the guest guesses first how many
+// Piko hid, right about half the time, and asks the child. Piko puts the beads back and they are counted, by hand
+// when the guess or the doubt says so; Piko says how many were in the bag, and the guest names its mistake. A guess
+// of the guest gets no star; the child gets one when what it said fits.
+export async function guestGuesses(ctx) {
+  const g = ctx.v.game, guess = claimed(ctx, g.hidden, g.n - 1);
+  ctx.stage.point?.('bag-piko');
+  await guest(ctx, L().guestGuess(guess));
+  await guest(ctx, L().guestAsks);
+  const yes = await childSays(ctx, TURN_MS);
+  const n = await backOut(ctx, 'piko', { byHand: guess !== g.hidden || yes === false });
+  await piko(ctx, L().wereIn(n));
+  if (guess !== g.hidden) await guest(ctx, L().guessOops);
+  // The child said whether the guess fits, and the beads showed it: then the star is the child's.
+  if (yes === (guess === g.hidden)) await starFor(ctx, 'me');
+  g.step = 'child';
+}
+
 // Piko turns round, and the child hides beads in its bag: by dragging them, or by tapping the string. Then she
 // turns back and guesses; the child says yes or no, and the bag is opened.
 export async function childHides(ctx) {
@@ -165,7 +183,10 @@ export async function play(ctx) {
   const g = ctx.v.game;
   for (let k = 0; k < 8 && g.round < 2; k++) {
     if (g.step === 'piko') await pikoHides(ctx);
-    if (g.step === 'ask') await pikoShows(ctx, await askHidden(ctx));
+    if (g.step === 'ask') {
+      if (g.round >= 1 && hasGuest(ctx)) await guestGuesses(ctx);
+      else await pikoShows(ctx, await askHidden(ctx));
+    }
     if (g.step === 'child') await childHides(ctx);
   }
   const me = g.stars.me.length, pk = g.stars.piko.length;

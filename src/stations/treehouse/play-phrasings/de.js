@@ -48,6 +48,12 @@ export default {
     big: ['Legst du genau {n} Kugeln in die Bahn?', 'Nimm deine Kugeln. Legst du {n} hinein?'],
     school: ['Legst du genau {n} von deinen Kugeln in die Bahn?', 'Nimm deine Kugeln. Legst du genau {n} hinein?'],
   },
+  'N5:check': {
+    little: ['{who} hat Kugeln reingelegt. Sind das {n}?', '{who} sagt, jetzt liegen {n} Kugeln drin. Stimmt das?'],
+    middle: ['{who} sagt, das sind {n} Kugeln. Stimmt das?', 'Hat {who} {n} Kugeln in die Bahn gelegt?'],
+    big: ['{who} sagt, das sind genau {n} Kugeln. Stimmt das?', 'Hat {who} genau {n} Kugeln hineingelegt?'],
+    school: ['{who} meint, jetzt liegen genau {n} von deinen Kugeln in der Bahn. Stimmt das?', 'Hat {who} genau {n} hineingelegt?'],
+  },
 };
 // Rate die Farbe: vor dem Raten (colour) und danach in den Reihen (kept).
 // Rate die Farbe (ab etwa 6½): vor dem Raten sind die Kugeln in den Beutel gekommen.

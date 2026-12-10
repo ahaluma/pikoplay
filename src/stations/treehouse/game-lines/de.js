@@ -1,8 +1,10 @@
 // Was Piko bei den Spielen im Baumhaus sagt, auf Deutsch (docs/languages.md). Aus Eulentours Baumhaus
 // (js/stationen/baumhaus/saetze.js und saetze-alter.js: heute.*, ku.*, ta.*, d.*, me.*, w.*, pe.*); die Eule heißt hier Piko.
-// Dieselben Schlüssel wie game-lines/en.js. Im Baumhaus sind nur Piko und die Figur des Spielers; die Figur des
-// Spielers sagt nur, was das Kind antwortet.
+// Dieselben Schlüssel wie game-lines/en.js. Im Baumhaus sind Piko, der Gast des Tages und die Figur des Spielers; die
+// Figur des Spielers sagt nur, was das Kind antwortet.
 import { word, Word } from '../../../play/visit.js';
+// Ein Name am Satzanfang ("der Fuchs" wird "Der Fuchs").
+const up = (s) => { const t = String(s ?? ''); return t.charAt(0).toUpperCase() + t.slice(1); };
 export default {
   words: { things: 'Kugeln', singular: { Kugeln: 'Kugel', Perlen: 'Perle' } },
   things: { balls: 'Kugeln', pairs: 'Paare', beads: 'Perlen' },
@@ -55,6 +57,21 @@ export default {
     school: ['Das war knapp. Mit einer Kugel mehr wäre es andersherum ausgegangen.'],
   },
   // ---------- Der Stern an der Tafel (Eulentour ta.*)
+  // Der Gast am Kugelautomaten: Die gelben Kugeln gehören ihm (neu, 10. Dezember 2026). Auf Deutsch geschrieben.
+  rulesGuest: ['Und Gelb ist für mich!', 'Dann ist Gelb meins!'],
+  colourMine: ['Gelb! Die ist meine.', 'Eine gelbe. Die gehört mir.'],
+  guestNeeds: (n) => (n === 1 ? 'Mir fehlt nur noch eine!' : `Mir fehlen noch ${word(n, 'de')}.`),
+  guestAsks: ['Stimmt das?', 'Hab ich recht?'],
+  guestEmpty: (n, who) => `${n === 1 ? 'Ein Platz ist' : `${Word(n, 'de')} Plätze sind`} noch leer. ${up(who)} braucht noch ${n === 1 ? 'eine' : word(n, 'de')}.`,
+  guestOops: ['Oh, ich hab mich verzählt.', 'Hoppla, verzählt.'],
+  wonGuest: ['Meine Dose ist zuerst voll!', 'Meine Dose ist voll! Glück gehabt.'],
+  noStar: (who) => `${up(who)} war heute am schnellsten. Diesmal gibt es keinen Stern für uns zwei.`,
+  // Kugeln zurück: Der Gast legt zuerst ein paar hinein.
+  guestPuts: ['Ich helfe. Ich lege ein paar von deinen Kugeln rein.', 'Warte, ich helfe dir. Ein paar von deinen kommen rein.'],
+  guestPutClaim: (k) => `So. Das sind genau ${word(k, 'de')}.`,
+  // Perlen verstecken, zweite Runde: Der Gast rät zuerst.
+  guestGuess: (n) => (n === 1 ? 'Ich glaube, Piko hat eine Perle versteckt.' : `Ich glaube, Piko hat ${word(n, 'de')} Perlen versteckt.`),
+  guessOops: ['Oh, falsch geraten.', 'Hoppla, da hab ich falsch geraten.'],
   starYou: ['Dein Stern kommt an die Tafel.', 'Ich male dir einen Stern an die Tafel.'],
   starMe: ['Mein Stern kommt an die Tafel.', 'Ich male mir einen Stern an die Tafel.'],
   // ---------- Danach (Eulentour d.*)

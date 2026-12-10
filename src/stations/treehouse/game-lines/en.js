@@ -1,8 +1,10 @@
 // What Piko says at the treehouse games, in English (docs/languages.md). Taken from the English of Eulentour's
 // treehouse (js/stationen/baumhaus/saetze.en.js: heute.*, ku.*, ta.*, d.*, me.*, w.*, pe.*) where there is a line; the owl is
-// Piko here. The same keys as game-lines/de.js. Only Piko and the player's character are in the treehouse; the
-// player's character only says what the child answers.
+// Piko here. The same keys as game-lines/de.js. Piko, the guest of the day and the player's character are in the
+// treehouse; the player's character only says what the child answers.
 import { word, Word } from '../../../play/visit.js';
+// A name at the start of a sentence ("the mouse" becomes "The mouse").
+const up = (s) => { const t = String(s ?? ''); return t.charAt(0).toUpperCase() + t.slice(1); };
 export default {
   words: { things: 'balls', singular: { balls: 'ball', beads: 'bead' } },
   things: { balls: 'balls', pairs: 'pairs', beads: 'beads' },
@@ -53,6 +55,21 @@ export default {
     big: ['That was close. It nearly went the other way.'],
     school: ['That was close. One more ball and it would have gone the other way.'],
   },
+  // ---------- The guest at the ball machine: the yellow balls are its own (new, 10 December 2026)
+  rulesGuest: ['And yellow is mine!', 'Then yellow is for me!'],
+  colourMine: ['Yellow! That one is mine.', 'A yellow one. That one is for me.'],
+  guestNeeds: (n) => (n === 1 ? 'I only need one more!' : `I still need ${word(n, 'en')}.`),
+  guestAsks: ['Am I right?', 'Is that right?'],
+  guestEmpty: (n, who) => `${n === 1 ? 'One place is' : `${Word(n, 'en')} places are`} still empty. ${up(who)} needs ${word(n, 'en')} more.`,
+  guestOops: ['Oh, I counted wrong.', 'Oops, I miscounted.'],
+  wonGuest: ['My tray is full first!', 'My tray is full! That was lucky.'],
+  noStar: (who) => `${up(who)} was quickest today. No star for the two of us this time.`,
+  // Putting the balls back: the guest puts some in first.
+  guestPuts: ["I'll help. I'll put some of your balls in.", "Let me help. Some of your balls go in."],
+  guestPutClaim: (k) => `There. That's exactly ${word(k, 'en')}.`,
+  // Hiding beads, the second round: the guest guesses first.
+  guestGuess: (n) => (n === 1 ? 'I think Piko hid one bead.' : `I think Piko hid ${word(n, 'en')} beads.`),
+  guessOops: ['Oh, I guessed wrong.', 'Oops, that was a wrong guess.'],
   // ---------- The star on the chalkboard (Eulentour ta.*)
   starYou: ['Your star goes on the board.', "I'll draw a star on the board for you."],
   starMe: ['My star goes on the board.', "I'll draw a star on the board for me."],

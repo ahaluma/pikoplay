@@ -1,6 +1,6 @@
 // The treehouse as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/treehouse.js).
-import { layout, place, readyAt, hollowAt, trayAt, cardAt, pairAt, beadAt, starAt, fieldAt, pieceAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
+import { layout, place, readyAt, hollowAt, trayAt, trayMiddle, cardAt, pairAt, beadAt, starAt, fieldAt, pieceAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -33,7 +33,9 @@ export const BOARD = [0, 1, 2, 3].map((j) => at(`board:${j}`));
 export const MACHINE = at('machine');
 export const MACHINE_OUT = at('machine:out');
 export const TRAY = { me: at('tray:me'), piko: at('tray:piko') };
-export const IN_TRAY = (side, j, n) => trayAt(side, j, n);
+export const IN_TRAY = (side, j, n, three = false) => trayAt(side, j, n, three);
+// Where a side's tray lies; three: with the guest's tray between the child's and Piko's.
+export const TRAY_AT = (side, three = false) => trayMiddle(side, three);
 // Memory: card i of n on the rug, the piles of pairs found, pair j of a side in its row afterwards (gap: how far
 // apart, the usual gap when they lie one to one), and the rows.
 export const CARD = (i, n) => cardAt(i, n);

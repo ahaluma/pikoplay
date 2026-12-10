@@ -48,6 +48,12 @@ export default {
     big: ['Can you put exactly {n} balls in the track?', 'Take your balls. Can you put {n} in?'],
     school: ['Can you put exactly {n} of your balls in the track?', 'Take your balls. Can you put exactly {n} in?'],
   },
+  'N5:check': {
+    little: ['{who} put balls in. Are those {n}?', '{who} says there are {n} balls in now. Is that right?'],
+    middle: ['{who} says those are {n} balls. Is that right?', 'Did {who} put {n} balls in the track?'],
+    big: ['{who} says those are exactly {n} balls. Is that right?', 'Did {who} put exactly {n} balls in?'],
+    school: ['{who} says exactly {n} of your balls are in the track now. Is that right?', 'Did {who} put exactly {n} in?'],
+  },
 };
 // Guess the colour: before a guess (colour) and afterwards in the rows (kept).
 // Guess the colour (from about 6 and a half): before a guess, the balls went into the bag.

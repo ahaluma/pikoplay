@@ -6,6 +6,7 @@
 // ctx.plan.boards: the stars on the three chalkboards ({ balls: { piko, me }, ... }), kept over the days;
 // ctx.plan.lastGame: the game played last time; ctx.plan.played: the game played now (both for the rotation).
 import { linesFor, fillLine } from '../story.js';
+import { takeUp as takeUpLine } from '../../play/visit.js';
 import { LINES } from './game-lines.js';
 import { STAND, BOX, SLOT, BOARD, CHOICE, PICTURES as P, SIZE } from './scene.js';
 
@@ -34,6 +35,23 @@ export function line(ctx, v, vars = {}) {
 }
 // at: what Piko points at (src/play/visit.js, ctx.say).
 export const piko = (ctx, v, vars, at = null) => ctx.say('piko', line(ctx, v, vars), { at });
+// The guest speaks of itself (its balls, its guess): the sentence stays with the guest.
+export const guest = (ctx, v, vars) => ctx.say('guest', line(ctx, v, vars), { keep: true });
+export const hasGuest = (ctx) => ctx.roles.includes('guest');
+// The guest's claim fits about half the time (ctx.guestRight in src/play/visit.js); otherwise one off, never below 1.
+export function claimed(ctx, n, max = Infinity) {
+  if (ctx.guestRight?.() ?? ctx.random() < 0.5) return n;
+  const off = [n - 1, n + 1].filter((x) => x >= 1 && x <= max);
+  return off.length ? off[Math.floor(ctx.random() * off.length)] : n;
+}
+// The child answers the guest yes or no; the player's character says it, and Piko takes it up without a verdict.
+export async function childSays(ctx, wait) {
+  const yes = await ctx.stage.answer({ kind: 'yesno', wait });
+  if (typeof yes !== 'boolean') return null;
+  await ctx.say('player', yes ? L().yes : L().no);
+  await ctx.say('piko', takeUpLine(ctx, yes, { doubt: !yes }));
+  return yes;
+}
 
 // ---------- The stars on the chalkboards
 

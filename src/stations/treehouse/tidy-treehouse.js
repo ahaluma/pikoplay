@@ -17,7 +17,7 @@ import { oneEachScene } from '../one-each.js';
 import { plannedTask } from '../../play/visit.js';
 import { LINES } from './tidy-lines.js';
 import PHRASINGS from './tidy-phrasings.js';
-import { L as GAME, piko, addBoards, nextGame } from './games.js';
+import { L as GAME, piko, guest, hasGuest, addBoards, nextGame } from './games.js';
 import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
@@ -289,6 +289,7 @@ export default {
     } else {
       await balls.setUp(ctx, size);
       await piko(ctx, GAME().rules);
+      if (hasGuest(ctx)) await guest(ctx, GAME().rulesGuest);
       await piko(ctx, GAME().first, { n: size });
       await balls.play(ctx);
       await balls.finish(ctx);
