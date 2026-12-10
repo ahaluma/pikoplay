@@ -94,7 +94,8 @@ test('the guest counts the pads and claims the name; right about half the time, 
   for (const [type, frog, slip] of [['N3:check', null, /^Oh, I skipped one\.$/], ['P3:check', GUESS, /^He doesn't hear me\. I mixed the names up\.$/]]) {
     let right = 0, wrong = 0;
     for (let seed = 1; seed <= 80; seed++) {
-      const { said, answers } = await visit(seed, { first: type, age: 6, frog, wrong: false });
+      // Seeds far apart: neighbouring seeds of the simple generator draw alike at the same step.
+      const { said, answers } = await visit(seed * 7919, { first: type, age: 6, frog, wrong: false });
       const a = answers.find((x) => typeOf(x) === type);
       if (!a) continue;
       // The claim is the guest's; the child said yes.

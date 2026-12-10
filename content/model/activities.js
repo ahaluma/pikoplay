@@ -393,58 +393,84 @@ export default [
     ],
   },
   {
-    // The playground (Eulentour S1 to S4, docs/station-plans.md): one activity per visit. The slide: children
-    // of the playground wait in line; the friends join it, and in the end everybody slides.
+    // When is it my turn (station 8a of the flow of 10 December 2026)? The friends wait at the back of the line at
+    // the slide. Who slides first? Who slides second, or which place is the guest in (so when does it slide)?
+    // Everybody slides in order: "First the rabbit, then the mouse, then you."
+    id: 'slide-turn',
+    name: 'When is it my turn?',
+    station: 'playground',
+    setting: 'slide-turn',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5, 10],
+    occasions: ['Everybody wants to slide. When is it our turn?', 'Some are waiting at the slide already. We wait for our turn.'],
+    parents: {
+      why: 'A line has a front: first, second, third. Whoever knows the places knows when it is their turn.',
+      tip: 'When you queue at the bakery or the slide, ask: Which place are we in? Who goes before us?',
+    },
+    open: [{ id: 'slide-turn.slide', what: 'Everybody slides down in order, the player\'s character too.' }],
+    end: 'everybody slid',
+    events: [
+      { id: 'slide-turn.front', what: 'Children of the playground wait on the steps. Who is first, at the top? The guest calls them.',
+        questions: ['N11:recognize'], layout: 'row' },
+      { id: 'slide-turn.move-up', what: 'Everybody slides in order from the top. Who slides second (the red mat is for them)? Or the guest says its place, and so when it slides.',
+        questions: ['N11:recognize', 'N11:check'], layout: 'row', required: true },
+    ],
+  },
+  {
+    // Joining our friends in the line (station 8b): we want to stand next to them. Somebody makes room: stand in
+    // the third place, or between the fox and the hedgehog. Who stands in front of you? "Fox, you, hedgehog."
     id: 'queue-slide',
-    name: 'Queueing at the slide',
+    name: 'Joining the line',
     station: 'playground',
     setting: 'queue-slide',
     twins: [],
     guests: [1, 1],
     ranges: [3, 5, 10],
-    occasions: ['Everybody wants to slide. We join the line.', 'Some are waiting at the slide already. We wait for our turn.'],
-    orders: [
-      // Before we join, we watch the line on the steps of blocks: who is first, which step, how many blocks, the
-      // next step, some come, some go, a block falls off. Then we join, wait, compare two on the steps, and the
-      // line moves up.
-      // Three ways, so that a visit of five events still reaches the end of the line. Some come or some go, not
-      // both: the guest hands out the mats once (plans/playground-teacher-report.md, A5).
-      ['queue-slide.front', 'queue-slide.which-step', 'queue-slide.blocks', 'queue-slide.come', 'queue-slide.join', 'queue-slide.neighbours', 'queue-slide.move-up'],
-      ['queue-slide.blocks', 'queue-slide.next-step', 'queue-slide.go', 'queue-slide.fallen', 'queue-slide.join', 'queue-slide.higher', 'queue-slide.move-up'],
-      ['queue-slide.front', 'queue-slide.come', 'queue-slide.fallen', 'queue-slide.join', 'queue-slide.neighbours', 'queue-slide.higher', 'queue-slide.move-up'],
-    ],
+    occasions: ['Everybody wants to slide. We join the line.', 'Our friends wait at the slide. We want to stand with them.'],
+    orders: [['queue-slide.join', 'queue-slide.neighbours']],
     parents: {
-      why: 'A line has a front: first, second, third. Who stands in front of you and who behind you is the same line seen from you. On steps of blocks, the step\'s number is its blocks, and each step has one more.',
-      tip: 'When you queue at the bakery or the slide, ask: Which place are we in? Who is in front of us?',
+      why: 'In front of, behind, between: who stands where in a line is the same line seen from you.',
+      tip: 'When you queue, ask: Who is in front of us? Who is behind us? Can you stand between me and Dad?',
     },
     open: [{ id: 'queue-slide.slide', what: 'Everybody slides down, the player\'s character too.' }],
     end: 'everybody slid',
     events: [
-      { id: 'queue-slide.front', what: 'Children of the playground wait on the steps of blocks. Who is first, at the top?',
-        questions: ['N11:recognize'], layout: 'row' },
-      { id: 'queue-slide.which-step', what: 'Which step is the rabbit standing on, counted from the bottom?',
-        questions: ['N11:recognize'], layout: 'row' },
-      { id: 'queue-slide.blocks', what: 'How many blocks does the step under the rabbit have?',
-        questions: ranged('N6:recognize'), layout: 'row' },
-      { id: 'queue-slide.next-step', what: 'The next step has one block more. How many blocks does it have?',
-        questions: ranged('N9-more:predict'), layout: 'row' },
-      // Somebody comes or goes: first one (one more, one fewer), later more than one (decided 9 December 2026).
-      { id: 'queue-slide.come', what: 'More children come and join the line. How many are waiting now?',
-        questions: [...ranged('N9-more:recognize', [3, 5]), ...ranged('N16:apply', [3, 5])], layout: 'row', arriving: true },
-      { id: 'queue-slide.go', what: 'Some children go home. How many are still waiting?',
-        questions: [...ranged('N9-fewer:recognize', [3, 5]), ...ranged('N17:apply', [3, 5])], layout: 'row', arriving: true },
-      { id: 'queue-slide.fallen', what: 'A block falls off a step. Which step is missing it? The child puts it back.',
-        questions: ['P4:recognize'], layout: 'row' },
       { id: 'queue-slide.join', what: 'We join the line: somebody makes room (the third place, between two), and we go into the room.',
         questions: ['N11:do', 'S2:do'], layout: 'row', required: true },
       { id: 'queue-slide.neighbours', what: 'Waiting in the line, the wind blows off the hat of whoever stands in front of you (or behind you). Who do you give it to? Or the guest says whose it is.',
         questions: ['S2:recognize', 'S2:check'], layout: 'row' },
-      { id: 'queue-slide.higher', what: 'The fox\'s hat fell down to the mouse, who passes it up step by step. How many steps higher is the fox than the mouse?',
-        questions: ranged('N19:recognize', [5, 10]), layout: 'row' },
-      // The last scene (plans/playground-teacher-report.md, A10, decided 10 December 2026): everybody slides in order,
-      // so the guest's place claim moved here from the joining and is tried out by sliding.
-      { id: 'queue-slide.move-up', what: 'Everybody slides in order from the top. Who slides second (the red mat is for them)? Or the guest says its place, and so when it slides.',
-        questions: ['N11:recognize', 'N11:check'], layout: 'row', required: true },
+    ],
+  },
+  {
+    // A mat for everybody in the line (station 8c): how many mats must be ready? How many are in the line; one
+    // slides, how many now; one comes, how many now? "Five in the line, five mats. One slides, four. One comes,
+    // five again."
+    id: 'slide-mats',
+    name: 'A mat for everybody',
+    station: 'playground',
+    setting: 'slide-mats',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5],
+    occasions: ['Everybody slides on a mat today. How many do we need?', 'Some are waiting at the slide already. Each needs a mat.'],
+    orders: [
+      ['slide-mats.count', 'slide-mats.go', 'slide-mats.come'],
+      ['slide-mats.count', 'slide-mats.come', 'slide-mats.go'],
+    ],
+    parents: {
+      why: 'One more and one fewer: whoever knows how many there are can say how many there will be when one comes or goes.',
+      tip: 'When somebody joins you at the table, ask: How many are we now? And when somebody leaves?',
+    },
+    open: [{ id: 'slide-mats.slide', what: 'Everybody slides down on a mat, the player\'s character too.' }],
+    end: 'everybody slid',
+    events: [
+      { id: 'slide-mats.count', what: 'Everybody in the line needs a mat. How many are in the line? The guest brings that many.',
+        questions: ranged('N6:recognize', [3, 5]), layout: 'row', required: true },
+      { id: 'slide-mats.go', what: 'One child goes home. How many are still waiting? The mats show it.',
+        questions: ranged('N9-fewer:recognize', [3, 5]), layout: 'row', arriving: true },
+      { id: 'slide-mats.come', what: 'One more child comes and joins the line. How many are waiting now? One mat for each.',
+        questions: ranged('N9-more:recognize', [3, 5]), layout: 'row', arriving: true },
     ],
   },
   {

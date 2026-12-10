@@ -1,13 +1,13 @@
-// Queueing at the slide (content/model/activities.js): the slide on the playground from Eulentour S1, kept
-// small, with Piko as teacher (plans/playground-teacher-report.md, section A, agreed 10 December 2026). The steps
-// up to the slide are made of soft blocks: step 1 has one block, step 2 two, up to 3, 5 or 10 steps by the range.
-// Some children of the playground already wait on the steps, the first one at the top, and today everybody slides
-// on a mat from the box at the foot of the ladder. Who is first (the guest calls them)? Who is on the third step
-// (a shoe fell from there)? How many blocks does a step have, and the next one (the guest builds a tower to stand
-// as high)? Some come or some go: how many wait now (the guest brings a mat for each)? A block falls off: which
-// step is missing it? Then we join the line where somebody makes room. The wind blows off a hat: who stands in
-// front of you, and how many steps higher is its owner? At the end everybody slides in order: who slides second
-// (the red mat), or the guest says its place and so when it slides.
+// The slide on the playground (stations 8a to 8c of the flow of 10 December 2026, plans/grober-verlauf-stationen.md
+// in the project files): three small visits around one line of children waiting on the steps. Everybody slides on
+// a mat from the box at the foot of the ladder, and at the end everybody slides, one after the other.
+//   8a "Whose turn?" (slide-turn): who is first (the guest calls them), and the guest's place in the line once we
+//      queued at the back: everybody slides in order and the child taps along.
+//   8b "Joining the line" (queue-slide): somebody makes room; stand in the third place or between two children.
+//      The wind blows off a hat: who is in front of you or behind you?
+//   8c "Mats for the line" (slide-mats): how many children wait (the guest gets a mat for each); then one more
+//      comes or one goes home, and the mats are made to match the child's number.
+// The shoe, the block tower, the fallen block, the hat higher up and several coming at once are struck.
 //
 // Nobody judges an answer. Every answer is tried out in the world: the guest calls, carries, builds and brings
 // what the child says, the child's character goes where the child taps. If it does not fit, the guest notices,
@@ -17,12 +17,12 @@ import { PICKABLE } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { characterName, HAND_WAIT_MS, byHandVoice } from '../../play/visit.js';
-import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards, oneOrMore } from '../story.js';
+import { linesFor, fillLine, text as storyText, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './phrasings.js';
 import {
-  STAND, OFF, TOP, BOTTOM, AWAY, KIDS, MARK_SIZE, stepsFor, lineSpots, stepOfPlace, besideSpot, markOver, BLOCK_AT, TOWER_AT, FALLEN_AT,
-  STEP_PICTURES, STEP_SIZE, PILE_AT, ONPILE_AT, BOX, HELD, HAT_AT, WIND_FROM,
+  STAND, OFF, TOP, BOTTOM, AWAY, KIDS, MARK_SIZE, stepsFor, lineSpots, stepOfPlace, besideSpot, markOver, BLOCK_AT, TOWER_AT,
+  STEP_PICTURES, STEP_SIZE, BOX, HELD, HAT_AT, WIND_FROM,
 } from './scene.js';
 
 const L = () => linesFor(LINES);
@@ -32,7 +32,6 @@ const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 const MOST_PLACE = 4;
 
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
-const talk = (ctx, key, a = ctx.friend()) => storyTalk(ctx, LINES, key, { a });
 const shuffle = (ctx, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // Piko asks, counts along and says the result; the guest fetches, tries first and notices (docs/concept.md, Piko
 // as teacher). Without a guest Piko does both.
@@ -60,7 +59,6 @@ const kidsWaiting = (ctx) => ctx.q.line.filter((c) => isKid(ctx, c));
 // Children of the playground on the steps; those on a step from 2 up with a step above them (the next step
 // has one block more: from two blocks on, so that it never says "1 blocks").
 const kidsOnSteps = (ctx) => kidsWaiting(ctx).filter((c) => stepOf(ctx, c) !== null);
-const nextStepCandidates = (ctx) => onSteps(ctx).filter((c) => { const k = stepOf(ctx, c); return k >= 2 && k < ctx.q.n; });
 
 // A child of the playground comes along: a drawing nobody of us has, on a seat of its own.
 async function newKid(ctx, at) {
@@ -203,7 +201,7 @@ const events = {};
 // Who is first in the line? The first one may slide now, and the guest calls them (plans/playground-teacher-
 // report.md, A1). The guest calls whoever the child tapped; somebody further down only points up to the top.
 // Then the one at the top is found from the top, and slides.
-events['queue-slide.front'] = {
+events['slide-turn.front'] = {
   async show(ctx) {
     await tell(ctx, 'lineThere');
     await guestSays(ctx, L().callFirst);
@@ -232,166 +230,42 @@ events['queue-slide.front'] = {
   },
 };
 
-// A shoe fell from the third step, counted from the bottom; the guest takes it up to whoever stands there
-// (plans/playground-teacher-report.md, A2). The guest holds it up to the one the child tapped; if it is not
-// theirs, the steps are counted together from the bottom and the guest takes it to the right one.
-events['queue-slide.which-step'] = {
+// Everybody in the line needs a mat to slide on (station 8c): how many are in the line, all together? The guest
+// brings the child's number of mats from the box; a child without one, or one left over, shows how it fits.
+events['slide-mats.count'] = {
   async show(ctx) {
-    const who = ctx.pick(kidsOnSteps(ctx)), k = stepOf(ctx, who);
-    const at = FALLEN_AT(ctx.q.n);
-    await ctx.stage.add('shoe', STEP_PICTURES.shoe(), { x: at.x + 70, y: at.y + 10 }, { size: STEP_SIZE.shoe, layer: 'front' });
-    await pikoSays(ctx, L().shoeFell(k));
-    await guestSays(ctx, L().takeItUp);
-    return { who, k, vars: { place: L().stepWord(k) } };
-  },
-  questions: {
-    'N11:recognize': (ctx) => ({
-      answer: { kind: 'pick', ids: onSteps(ctx) },
-      correct: ctx.facts.who, say: (v) => sayWho(ctx, v), pointAt: (v) => v,
-    }),
-  },
-  async reveal(ctx, result) {
-    const { who, k } = ctx.facts;
-    const tapped = result?.value && ctx.q.line.includes(result.value) ? result.value : who;
-    await holdShoeTo(ctx, tapped);
-    if (tapped !== who) {
-      if (isKid(ctx, tapped)) await ctx.stage.say(tapped, ctx.pick(L().notMyShoe));
-      else if (tapped !== me(ctx)) await ctx.say(roleOf(ctx, tapped), ctx.pick(L().notMyShoe));
-      await guestSays(ctx, L().notTheirs(nameOf(tapped)));
-      await countSteps(ctx, piko(ctx), k);
-      await holdShoeTo(ctx, who);
-    }
-    if (isKid(ctx, who)) await ctx.stage.say(who, ctx.pick(L().thanks));
-    ctx.stage.remove('shoe');
-    await pikoSays(ctx, L().shoeResult(nameOf(who), k));
-    await ctx.stage.walk(ctx.character(guest(ctx)), STAND[guest(ctx)] ?? STAND.guest, 900);
-  },
-};
-
-// The guest takes the shoe to somebody in the line and holds it up to them.
-async function holdShoeTo(ctx, c) {
-  const spot = ctx.q.spot[ctx.q.line.indexOf(c)], g = ctx.character(guest(ctx));
-  const by = besideSpot(spot);
-  await Promise.all([ctx.stage.walk(g, by, 900), ctx.stage.move('shoe', { x: by.x + 10, y: by.y - 50 }, 900)]);
-  ctx.stage.point?.(c);
-  await ctx.stage.move('shoe', { x: spot.x, y: spot.y - 40 }, 400);
-}
-
-// The guest wants to stand as high as a child of the playground on the steps: it builds a tower of spare blocks
-// left of the line, as many as that child's step has (plans/playground-teacher-report.md, A3). How many blocks
-// does that step have? The guest builds the child's number, climbs on and sees whether it is as high.
-events['queue-slide.blocks'] = {
-  async show(ctx) {
-    const who = ctx.pick(kidsOnSteps(ctx));
-    await guestSays(ctx, L().towerIntro(nameOf(who)));
-    return { who, k: stepOf(ctx, who), shift: Math.floor(ctx.random() * 3) };
+    const n = kidsWaiting(ctx).length;
+    // The guest is to get the mats and needs to know how many: it asks (spec.who: not Piko). The child says a
+    // number as it sees the line; the children are counted only when the mats show it does not fit.
+    await guestSays(ctx, L().getMats);
+    return { n, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
     'N6:recognize': (ctx) => ({
-      vars: { place: nameOf(ctx.facts.who) },
-      answer: { kind: 'number', options: numberCards(ctx.facts.k, ctx.facts.shift, { min: 1, max: 10 }) },
-      correct: ctx.facts.k, say: (v) => L().blocksSay(v), pointAt: () => ctx.facts.who,
+      who: piko(ctx),
+      answer: { kind: 'number', options: numberCards(ctx.facts.n, ctx.facts.shift, { min: 1, max: 9 }) },
+      correct: ctx.facts.n, say: (v) => L().numberSay(v),
     }),
   },
   async reveal(ctx, result) {
-    const { who, k } = ctx.facts;
-    const said = typeof result?.value === 'number' ? result.value : k;
-    await guestSays(ctx, L().buildN(said));
-    await buildTower(ctx, said);
-    await climbTower(ctx);
-    if (said !== k) {
-      await guestSays(ctx, said < k ? L().iAmLower(nameOf(who)) : L().iAmHigher(nameOf(who)));
-      await countTogether(ctx, ctx.q.stacks[k]);
-      await pikoSays(ctx, L().stepHas(k));
-      await guestSays(ctx, said < k ? L().putOn(k - said) : L().takeOff(said - k));
-      await buildTower(ctx, k);
-      await climbTower(ctx);
-    }
-    await guestSays(ctx, L().iAmLevel(nameOf(who)));
-    await pikoSays(ctx, L().towerResult(nameOf(who), k));
-    ctx.q.towerFor = who;
-    await stepOffTower(ctx);
+    await matsFor(ctx, result, ctx.facts.n, () => countTogether(ctx, kidsWaiting(ctx)));
   },
 };
-
-// The rabbit will soon climb one step up: when the first one slides, everybody climbs a step. The guest wants to
-// be as high again. The next step has one block more: how many? (plans/playground-teacher-report.md, A4)
-events['queue-slide.next-step'] = {
-  async show(ctx) {
-    const q = ctx.q, may = nextStepCandidates(ctx);
-    const who = may.includes(q.towerFor) ? q.towerFor : ctx.pick(may), k = stepOf(ctx, who);
-    // The guest's tower is as high as the rabbit's step: built and counted now if it is not yet.
-    if (q.pile.length !== k) {
-      await guestSays(ctx, L().likeStep(nameOf(who)));
-      await buildTower(ctx, k);
-      await ctx.count(guest(ctx), [...q.pile]);
-    }
-    await guestSays(ctx, L().climbIntro(nameOf(who)));
-    q.towerFor = who;
-    return { who, k, shift: Math.floor(ctx.random() * 3) };
-  },
-  questions: {
-    'N9-more:predict': (ctx) => ({
-      vars: { place: nameOf(ctx.facts.who), n: ctx.facts.k },
-      answer: { kind: 'number', options: numberCards(ctx.facts.k + 1, ctx.facts.shift, { min: 1, max: 10 }) },
-      correct: ctx.facts.k + 1, say: (v) => L().blocksSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const { who, k } = ctx.facts, q = ctx.q;
-    const said = typeof result?.value === 'number' ? result.value : k + 1;
-    await guestSays(ctx, L().towerTo(said));
-    await buildTower(ctx, said);
-    // The first one slides, and everybody climbs one step up.
-    await tell(ctx, 'climbUp');
-    await slideDown(ctx, q.line[0], { again: true });
-    await lineUp(ctx);
-    await climbTower(ctx);
-    if (said !== k + 1) {
-      await guestSays(ctx, said < k + 1 ? L().iAmLower(nameOf(who)) : L().iAmHigher(nameOf(who)));
-      await countTogether(ctx, q.stacks[k + 1]);
-      await pikoSays(ctx, L().nextHas(k + 1));
-      await guestSays(ctx, said < k + 1 ? L().putOn(k + 1 - said) : L().takeOff(said - k - 1));
-      await buildTower(ctx, k + 1);
-      await climbTower(ctx);
-    }
-    await guestSays(ctx, L().iAmLevel(nameOf(who)));
-    await pikoSays(ctx, L().nextResult(k));
-    await stepOffTower(ctx);
-  },
-};
-
-// The guest's tower of spare blocks: as many blocks as k, taken from the box or put back into it.
-async function buildTower(ctx, k) {
-  const q = ctx.q, n = q.n;
-  while (q.pile.length > k) {
-    const id = q.pile.pop();
-    await ctx.stage.move(id, BOX, 300);
-    ctx.stage.remove(id);
-  }
-  while (q.pile.length < k) {
-    const j = q.pile.length, id = `pile-${(q.next += 1)}`;
-    await ctx.stage.add(id, STEP_PICTURES.block(n, j % 5), BOX, { size: STEP_SIZE.block(n), layer: 'things' });
-    await ctx.stage.move(id, PILE_AT(n, j), 350);
-    q.pile.push(id);
-  }
-}
-const climbTower = (ctx) => ctx.stage.walk(ctx.character(guest(ctx)), ONPILE_AT(ctx.q.n, ctx.q.pile.length), 700);
-const stepOffTower = (ctx) => { const p = ONPILE_AT(ctx.q.n, 0); return ctx.stage.walk(ctx.character(guest(ctx)), { x: p.x + 60, y: p.y }, 700); };
 
 // Some children come and join the line, or some go home. How many are waiting now? Everybody waiting needs a mat,
 // and the guest brings the child's number (plans/playground-teacher-report.md, A5). (Eulentour r.kommen*,
 // r.gehen*, r.wieJetzt, r.wieNoch)
-events['queue-slide.come'] = {
+events['slide-mats.come'] = {
   async show(ctx) {
-    const m = kidsWaiting(ctx).length, k = oneOrMore(ctx, 'queue-slide.come', ['N9-more'], ['N16'], 2, Math.min(2, 5 - m));
+    // One comes (several at once is struck, the flow of 10 December 2026).
+    const m = kidsWaiting(ctx).length, k = 1;
     await tell(ctx, k === 1 ? 'moreComeOne' : 'moreCome');
     for (let i = 0; i < k; i++) {
       const c = await newKid(ctx, OFF.left);
       ctx.q.line.push(c);
       await ctx.stage.walk(c, ctx.q.spot[ctx.q.line.length - 1], 1300);
     }
-    await guestSays(ctx, L().getMats);
+    await guestSays(ctx, L().needsMatToo);
     return { m, k, n: m + k, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -400,11 +274,6 @@ events['queue-slide.come'] = {
       answer: { kind: 'number', options: numberCards(ctx.facts.n, ctx.facts.shift, { min: 1, max: 9 }) },
       correct: ctx.facts.n, say: (v) => L().numberSay(v),
     } : null),
-    'N16:apply': (ctx) => (ctx.facts.k < 2 ? null : {
-      vars: { m: ctx.facts.m, k: ctx.facts.k },
-      answer: { kind: 'number', options: numberCards(ctx.facts.n, ctx.facts.shift, { min: 1, max: 9 }) },
-      correct: ctx.facts.n, say: (v) => L().numberSay(v),
-    }),
   },
   async reveal(ctx, result) {
     await matsFor(ctx, result, ctx.facts.n, async () => {
@@ -418,10 +287,10 @@ events['queue-slide.come'] = {
   },
 };
 
-events['queue-slide.go'] = {
+events['slide-mats.go'] = {
   async show(ctx) {
     const kids = kidsWaiting(ctx), n = kids.length;
-    const k = oneOrMore(ctx, 'queue-slide.go', ['N9-fewer'], ['N17'], 2, Math.min(2, n - 1));
+    const k = 1;
     // Those at the back go: the front ones are nearly there.
     const going = kids.slice(-k);
     await tell(ctx, k === 1 ? 'calledHomeOne' : 'calledHome');
@@ -430,7 +299,6 @@ events['queue-slide.go'] = {
     await Promise.all(going.map((c, i) => walkWith(ctx, c, { x: OFF.left.x - i * 90, y: OFF.left.y }, 1500)));
     for (const c of going) dropMat(ctx, c);
     await lineUp(ctx);
-    await guestSays(ctx, L().getMats);
     return { n, k, left: n - k, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -439,31 +307,35 @@ events['queue-slide.go'] = {
       answer: { kind: 'number', options: numberCards(ctx.facts.left, ctx.facts.shift, { min: 0, max: 9 }) },
       correct: ctx.facts.left, say: (v) => L().numberSay(v),
     } : null),
-    'N17:apply': (ctx) => (ctx.facts.k < 2 ? null : {
-      vars: { n: ctx.facts.n, k: ctx.facts.k },
-      answer: { kind: 'number', options: numberCards(ctx.facts.left, ctx.facts.shift, { min: 0, max: 9 }) },
-      correct: ctx.facts.left, say: (v) => L().numberSay(v),
-    }),
   },
   async reveal(ctx, result) {
     await matsFor(ctx, result, ctx.facts.left, () => countTogether(ctx, kidsWaiting(ctx)));
   },
 };
 
-// The guest brings the child's number of mats from the box and hands them along the line, one to each child of the
-// playground who has none yet. A child without a mat or a mat left over shows how it fits; then the children are
-// counted together (count()), and the guest fetches what is missing or puts back what is left over.
+// The mats in the line are made to match the child's number: the first time the guest gets that many from the
+// box and hands them along the line, from the front; later (one came, one went home) the guest brings more or
+// takes some back until the line holds the child's number of mats. A child without a mat or a mat left over
+// shows how it fits; only then are the children counted together (count()), and the guest fetches what is
+// missing or puts back what is left over.
 async function matsFor(ctx, result, n, count) {
   const q = ctx.q;
   const said = typeof result?.value === 'number' ? result.value : n;
-  await guestSays(ctx, L().matsN(said));
-  const need = kidsWaiting(ctx).filter((c) => !q.mats.has(c));
+  const kids = kidsWaiting(ctx), have = kids.filter((c) => q.mats.has(c)).length;
+  await guestSays(ctx, have ? L().matsAll(said) : L().matsN(said));
   const extra = [];
-  for (let i = 0; i < said; i++) {
-    if (i < need.length) await giveMat(ctx, need[i]);
-    else extra.push(await newMat(ctx, { x: BOX.x - 40 - (i - need.length) * 30, y: BOX.y - 30 }));
+  if (said > have) {
+    const need = kids.filter((c) => !q.mats.has(c));
+    for (let i = 0; i < said - have; i++) {
+      if (i < need.length) await giveMat(ctx, need[i]);
+      else extra.push(await newMat(ctx, { x: BOX.x - 40 - extra.length * 30, y: BOX.y - 30 }));
+    }
+  } else if (said < have) {
+    // Too few for everybody: the guest takes the mats back from the back of the line.
+    await guestSays(ctx, L().takeBack(have - said));
+    for (const c of kids.filter((x) => q.mats.has(x)).slice(said)) { const id = q.mats.get(c); await ctx.stage.move(id, BOX, 300); dropMat(ctx, c); }
   }
-  const without = need.slice(said);
+  const without = kids.filter((c) => !q.mats.has(c));
   if (without.length || extra.length) {
     if (without.length) { ctx.stage.point?.(without[0]); await guestSays(ctx, L().noMat(nameOf(without[0]))); } else await guestSays(ctx, L().matsLeft(extra.length));
     await count();
@@ -478,78 +350,6 @@ async function matsFor(ctx, result, n, count) {
   }
   await pikoSays(ctx, L().matsResult(n));
 }
-
-// A block falls off a step nobody stands on. Which step is missing it? The child puts the block onto a step, by
-// tap or by drag; it stays where the child put it (plans/playground-teacher-report.md, A6). On another step the
-// guest notices one too many there, the blocks of that step are counted together, and the child moves the block;
-// the guest helps after a pause.
-events['queue-slide.fallen'] = {
-  async show(ctx) {
-    const q = ctx.q, free = freeSteps(ctx);
-    const big = free.filter((i) => i >= 2);
-    const m = ctx.pick(big.length ? big : free);
-    const id = q.stacks[m].at(-1);
-    q.stacks[m].pop();
-    q.fallen = id;
-    q.putOn = null;
-    await tell(ctx, 'blockFell');
-    await ctx.stage.move(id, FALLEN_AT(q.n), 700);
-    await addStepMarks(ctx);
-    await tell(ctx, 'everyStep', piko(ctx));
-    return { m, id };
-  },
-  questions: {
-    'P4:recognize': (ctx) => ({
-      childOnly: true,
-      answer: fallenSpec(ctx),
-      check: () => ctx.q.putOn === ctx.facts.m,
-    }),
-  },
-  async reveal(ctx) {
-    const q = ctx.q, { m, id } = ctx.facts;
-    if (q.fallen) {
-      // Nobody put it back: the guest puts it where it is missing.
-      await guestSays(ctx, L().guestPuts);
-      q.fallen = null;
-      await putBlock(ctx, id, m);
-      q.putOn = m;
-    } else if (q.putOn !== m) {
-      // On the wrong step: one too many there. Its blocks are counted together, then the child moves the block.
-      const k = q.putOn;
-      ctx.stage.point?.(stepMark(k));
-      await guestSays(ctx, L().oneTooManyHere);
-      await ctx.lookTogether();
-      await countTogether(ctx, [...q.stacks[k]]);
-      await pikoSays(ctx, L().tooMany(k));
-      ctx.stage.point?.(stepMark(m));
-      await pikoSays(ctx, L().oneMissing(m));
-      await pikoSays(ctx, L().moveIt);
-      q.fallen = id;
-      await ctx.stage.answer({ ...fallenSpec(ctx), wait: HAND_WAIT_MS });
-      if (q.fallen || q.putOn !== m) {
-        await guestSays(ctx, L().guestPuts);
-        q.fallen = null;
-        await putBlock(ctx, id, m);
-        q.putOn = m;
-      }
-    }
-    await pikoSays(ctx, L().fallenResult(m));
-  },
-};
-// The child puts the fallen block onto a step.
-const fallenSpec = (ctx) => ({
-  kind: 'feed', things: () => (ctx.q.fallen ? [ctx.q.fallen] : []), targets: () => Array.from({ length: ctx.q.n }, (_, i) => stepMark(i + 1)),
-  until: () => !ctx.q.fallen,
-  onFeed: async (thing, target) => {
-    const i = Number(String(target).split(':')[1]);
-    ctx.q.fallen = null;
-    ctx.q.putOn = i;
-    await putBlock(ctx, thing, i, 400);
-  },
-});
-
-// The steps nobody stands on: those below the last in the line.
-const freeSteps = (ctx) => Array.from({ length: Math.max(0, ctx.q.n - ctx.q.line.length) }, (_, i) => i + 1);
 
 // The friends join the line. Somebody makes room in it: can you stand in the third place, or between the fox and
 // the hedgehog? (plans/playground-teacher-report.md, A7; Eulentour r.komm, r.stell, r.zwischen, r.vor) The child's
@@ -725,51 +525,11 @@ events['queue-slide.neighbours'] = {
   },
 };
 
-// Two children of the playground wait on the steps. The higher one's hat fell down to the lower one, who passes it
-// up, one step at a time: how many steps higher does the one stand than the other? The hat goes up the child's
-// number of steps, hand to hand; short of the owner or past them, the steps are counted together from the lower
-// one up, and the hat goes to its owner.
-events['queue-slide.higher'] = {
-  async show(ctx) {
-    const up = kidsOnSteps(ctx);
-    const d = 1 + Math.floor(ctx.random() * Math.min(3, up.length - 1));
-    const p = Math.floor(ctx.random() * (up.length - d));
-    const hi = up[p], lo = up[p + d];
-    await tell(ctx, 'waitingHigh');
-    await hatBlows(ctx, HAT_AT(ctx.q.spot[ctx.q.line.indexOf(hi)]));
-    await ctx.stage.move('hat', HAT_AT(ctx.q.spot[ctx.q.line.indexOf(lo)]), 700);
-    await pikoSays(ctx, L().hatFell(nameOf(hi), nameOf(lo)));
-    return { hi, lo, d, from: stepOf(ctx, lo), shift: Math.floor(ctx.random() * 3) };
-  },
-  questions: {
-    'N19:recognize': (ctx) => ({
-      vars: { place: L().higherThan(nameOf(ctx.facts.hi), nameOf(ctx.facts.lo)) },
-      answer: { kind: 'number', options: numberCards(ctx.facts.d, ctx.facts.shift, { min: 1, max: 9 }) },
-      correct: ctx.facts.d, say: (v) => L().stepsSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const { hi, lo, d, from } = ctx.facts, q = ctx.q;
-    const said = typeof result?.value === 'number' ? result.value : d;
-    // Up the steps, hand to hand, as many steps as the child said (no higher than the top).
-    const to = Math.min(q.n, from + said);
-    for (let j = from + 1; j <= to; j++) await ctx.stage.move('hat', HAT_AT(q.spot[q.n - j]), 300);
-    if (said !== d) {
-      await guestSays(ctx, said < d ? L().hatNotYet(nameOf(hi)) : L().hatTooFar);
-      await addStepMarks(ctx);
-      await countTogether(ctx, Array.from({ length: d }, (_, i) => stepMark(from + 1 + i)));
-      await hatTo(ctx, hi, 500);
-    }
-    hatOn(ctx);
-    await pikoSays(ctx, L().higherBy(nameOf(hi), nameOf(lo), d));
-  },
-};
-
 // The last scene: everybody slides, one after the other from the top. Whoever slides second gets the red mat:
 // who will slide second? Or the guest says which place it is in, and so when it slides (plans/playground-teacher-
 // report.md, A10, decided 10 December 2026; Eulentour r.wievielte, r.ichStelle). Then everybody slides in order
 // and Piko says the places as they go, the child tapping along.
-events['queue-slide.move-up'] = {
+events['slide-turn.move-up'] = {
   async show(ctx) {
     const { q } = ctx;
     await tell(ctx, 'movesUp');
@@ -883,76 +643,97 @@ for (const [id, scene] of Object.entries(events)) {
   scene.show = async (ctx) => { ctx.q.played.push(id); return show(ctx); };
 }
 
-export default {
-  activity: 'queue-slide',
-  words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
-  phrasings: PHRASINGS,
-  eventPhrasings: EVENT_PHRASINGS,
-  unstaged: {},
-  // The line only moves up to the child's character when somebody stands in front of it.
-  // Which step, how many blocks: a child of the playground on the steps. The next step: somebody on step 2 or
-  // higher with a step above. A block falls off a step nobody stands on. How many steps higher: two on the steps.
-  // Once everybody slid (the last scene), nothing more is played. Before it, the visit keeps room for joining the
-  // line and the last scene: other scenes are left out when only those places are left.
-  leaveOut: (ctx, event) => {
-    const q = ctx.q;
-    if (!(event in events)) return false;
-    if (q.allSlid) return true;
-    const must = ['queue-slide.join', 'queue-slide.move-up'].filter((e) => !q.played.includes(e));
-    if (!must.includes(event) && q.played.length >= (ctx.plan.most ?? 5) - must.length) return true;
-    return ({
-      'queue-slide.move-up': () => !q.line.includes(me(ctx)) || q.line.length < 2,
-      'queue-slide.neighbours': () => { const i = q.line.indexOf(me(ctx)); return i < 0 || !(isKid(ctx, q.line[i - 1]) || isKid(ctx, q.line[i + 1])); },
-      'queue-slide.which-step': () => !kidsOnSteps(ctx).length,
-      'queue-slide.blocks': () => !kidsOnSteps(ctx).length,
-      'queue-slide.next-step': () => !nextStepCandidates(ctx).length || !isKid(ctx, q.line[0]),
-      'queue-slide.front': () => !isKid(ctx, q.line[0]),
-      'queue-slide.fallen': () => !freeSteps(ctx).length,
-      'queue-slide.higher': () => kidsOnSteps(ctx).length < 2,
-    }[event]?.() ?? false);
-  },
-  async begin(ctx) {
-    const { stage } = ctx, w = ctx.world;
-    const ours = ctx.roles.map((r) => ctx.character(r));
-    const n = stepsFor(w.steps ?? ctx.plan.setup?.range ?? 3);
-    ctx.q = {
-      n, spot: lineSpots(n), line: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c))), marks: 0, down: [],
-      gapOpen: false, joinType: null, stacks: [], stepMarks: false, fallen: null, putOn: null,
-      mats: new Map(), pile: [], next: 0, towerFor: null, hat: false, red: null, allSlid: false, played: [],
-    };
-    stage.backdrop();
-    await buildSteps(ctx);
-    // The box at the foot of the ladder, with the mats and the spare blocks.
-    await stage.add('mat-box', STEP_PICTURES.box(), BOX, { size: STEP_SIZE.box, layer: 'things' });
-    // The children of the playground already wait on the steps, the first at the top.
-    for (let i = 0; i < w.waiting; i++) ctx.q.line.push(await newKid(ctx, ctx.q.spot[i]));
-    for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-    // Everybody wants to slide (Eulentour r.ankommen.*).
-    await talk(ctx, 'arrive');
-    // Everybody slides on a mat today.
-    ctx.stage.point?.('mat-box');
-    // One of the two lines by the number of steps, not by chance: the visit's chances stay as they were.
-    await pikoSays(ctx, L().matsWhy[ctx.q.n % L().matsWhy.length]);
-  },
-  async end(ctx) {
-    const { stage, q } = ctx;
-    // Whoever has not joined yet joins at the back; then everybody slides, one after the other.
-    for (const r of ['guest', 'player', 'piko']) {
-      const c = ctx.character(r);
-      if (ctx.roles.includes(r) && !q.line.includes(c) && !q.down.includes(c)) { q.line.push(c); await stage.walk(c, q.spot[q.line.length - 1], 1200); }
-    }
-    // Whoever has no mat yet takes one from the box.
-    for (const c of q.line) if (!q.mats.has(c)) await giveMat(ctx, c);
-    while (q.line.length) {
-      const c = q.line[0];
-      if (c === me(ctx)) await ctx.anyone(L().yourTurn);
-      else if (!isKid(ctx, c)) await ctx.say(roleOf(ctx, c), L().myTurn);
-      await slideDown(ctx, c);
-      await lineUp(ctx, 500);
-    }
-    await talk(ctx, 'moveOn');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
-  },
-  events,
+// The three slide stations of the flow of 10 December 2026 share the slide, the line and the frame; each plays its
+// own scenes. must: the scenes the visit keeps room for. joined: the friends are in the line from the start (at the
+// back, without a question). why: Piko says that everybody slides on a mat (the problem of station 8c).
+const STATIONS = {
+  // 8a: when is it my turn? Who slides first, and the guest's place in the line.
+  'slide-turn': { scenes: ['slide-turn.front', 'slide-turn.move-up'], must: ['slide-turn.move-up'], joined: true },
+  // 8b: we want to stand next to our friends in the line. Stand between the fox and the hedgehog; who is in front
+  // of you?
+  'queue-slide': { scenes: ['queue-slide.join', 'queue-slide.neighbours'], must: ['queue-slide.join'], joined: false },
+  // 8c: a mat for everybody in the line. How many are in it; one slides, one comes.
+  'slide-mats': { scenes: ['slide-mats.count', 'slide-mats.go', 'slide-mats.come'], must: ['slide-mats.count'], joined: false, why: true },
 };
+
+function slideScript(activity) {
+  const st = STATIONS[activity];
+  const own = Object.fromEntries(st.scenes.map((id) => [id, events[id]]));
+  return {
+    activity,
+    words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
+    phrasings: PHRASINGS,
+    eventPhrasings: EVENT_PHRASINGS,
+    unstaged: {},
+    // Once everybody slid, nothing more is played. Before it, the visit keeps room for the scenes it must play.
+    leaveOut: (ctx, event) => {
+      const q = ctx.q;
+      if (!(event in own)) return false;
+      if (q.allSlid) return true;
+      const must = st.must.filter((e) => !q.played.includes(e));
+      if (!must.includes(event) && q.played.length >= (ctx.plan.most ?? 5) - must.length) return true;
+      return ({
+        'slide-turn.move-up': () => !q.line.includes(me(ctx)) || q.line.length < 2,
+        'queue-slide.neighbours': () => { const i = q.line.indexOf(me(ctx)); return i < 0 || !(isKid(ctx, q.line[i - 1]) || isKid(ctx, q.line[i + 1])); },
+        'slide-turn.front': () => !isKid(ctx, q.line[0]),
+        'slide-mats.go': () => kidsWaiting(ctx).length < 2,
+        'slide-mats.come': () => kidsWaiting(ctx).length > 5,
+      }[event]?.() ?? false);
+    },
+    async begin(ctx) {
+      const { stage } = ctx, w = ctx.world;
+      const ours = ctx.roles.map((r) => ctx.character(r));
+      const n = stepsFor(w.steps ?? ctx.plan.setup?.range ?? 3);
+      ctx.q = {
+        n, spot: lineSpots(n), line: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c))), marks: 0, down: [],
+        gapOpen: false, joinType: null, stacks: [], stepMarks: false,
+        mats: new Map(), next: 0, hat: false, red: null, allSlid: false, played: [],
+      };
+      stage.backdrop();
+      await buildSteps(ctx);
+      // The box at the foot of the ladder, with the mats.
+      await stage.add('mat-box', STEP_PICTURES.box(), BOX, { size: STEP_SIZE.box, layer: 'things' });
+      // The children of the playground already wait on the steps, the first at the top.
+      for (let i = 0; i < w.waiting; i++) ctx.q.line.push(await newKid(ctx, ctx.q.spot[i]));
+      for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
+      await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
+      // The short frame: one line, and the line at the ladder is just there.
+      await tell(ctx, 'arriveSlide', ctx.friend());
+      if (st.why) {
+        // Everybody slides on a mat today. One of the two lines by the number of steps, not by chance.
+        ctx.stage.point?.('mat-box');
+        await pikoSays(ctx, L().matsWhy[ctx.q.n % L().matsWhy.length]);
+      }
+      if (st.joined) {
+        if (ctx.roles.includes('guest')) {
+          ctx.q.line.push(ctx.character('guest'));
+          await walkWith(ctx, ctx.character('guest'), ctx.q.spot[ctx.q.line.length - 1], 1400);
+        }
+        await joinBack(ctx);
+      }
+    },
+    async end(ctx) {
+      const { stage, q } = ctx;
+      // Whoever has not joined yet joins at the back; then everybody slides, one after the other.
+      for (const r of ['guest', 'player', 'piko']) {
+        const c = ctx.character(r);
+        if (ctx.roles.includes(r) && !q.line.includes(c) && !q.down.includes(c)) { q.line.push(c); await stage.walk(c, q.spot[q.line.length - 1], 1200); }
+      }
+      // Whoever has no mat yet takes one from the box.
+      for (const c of q.line) if (!q.mats.has(c)) await giveMat(ctx, c);
+      while (q.line.length) {
+        const c = q.line[0];
+        if (c === me(ctx)) await ctx.anyone(L().yourTurn);
+        else if (!isKid(ctx, c)) await ctx.say(roleOf(ctx, c), L().myTurn);
+        await slideDown(ctx, c);
+        await lineUp(ctx, 500);
+      }
+      await tell(ctx, 'goOn', ctx.friend());
+      await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
+    },
+    events: own,
+  };
+}
+
+export const SLIDE_SCRIPTS = Object.fromEntries(Object.keys(STATIONS).map((a) => [a, slideScript(a)]));
+export default SLIDE_SCRIPTS['queue-slide'];
