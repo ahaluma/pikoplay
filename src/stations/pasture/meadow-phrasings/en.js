@@ -6,12 +6,6 @@ export default {
     big: ['The {things} are out on the meadow. How many are there?', 'Look across the meadow. How many {things} are there?'],
     school: ['Look across the whole meadow. How many {things} are there?', 'Some are near, some far away. How many {things} are on the meadow?'],
   },
-  'N4:do': {
-    little: ['Count the {things}, each one once.', 'Count each one once.'],
-    middle: ["Count the {things}, each only once. I'll count with you.", 'Count all the {things} with me, each one once.'],
-    big: ['Count the {things} on the meadow, each one only once.', 'Let us count the {things}. Each one only once.'],
-    school: ['Count all the {things} on the meadow, each one exactly once.', 'Count the {things} one by one, each exactly once.'],
-  },
   'N6:check': {
     little: ['{who} counted {n} {things}. Is that right?', '{who} says {n} {things}. Is that right?'],
     middle: ['{who} counted {n} {things}. Is that right?', '{who} says: those are {n} {things}. Is that right?'],
