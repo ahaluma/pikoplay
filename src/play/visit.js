@@ -43,6 +43,8 @@
 //   pointAt  (value) => id: what the one who says the answer points at (what the child chose; for a group
 //            question, a duck in the bay with more), so that "this one", "here" and "there" are clear
 //   claimAt  id: what the claimant points at while making the claim ("This one is wrong.")
+//   askAt    id: what the one who asks points at while asking ("This one has 3. The next one has one more.");
+//            never an option of the answer, so the pointer gives nothing away
 //   before   () => promise: what happens between the question and the answer (ducks dive, fly away)
 //   childOnly  only the child is asked, never the group: "you" in the question is the child (the picnic's
 //            "How many are on your plate?")
@@ -352,12 +354,12 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
       // else is asked about by another friend, in the question's own words.
       await spec.before?.();
       ctx.claimant = who;
-      await ctx.say(who, spec.claim);
+      await ctx.say(who, spec.claim, { at: spec.claimAt ?? null });
       heard(ctx, spec, who, spec.correct);
       if (who === p.asks) text = ctx.pick(talkNow().askHelp);
-      await ctx.say(p.asks, named(text));
+      await ctx.say(p.asks, named(text), { at: spec.askAt ?? null });
     } else {
-      await ctx.say(p.asks, named(text));
+      await ctx.say(p.asks, named(text), { at: spec.askAt ?? null });
       await spec.before?.();
     }
     const answer = { ...spec.answer };
@@ -407,12 +409,12 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
     // The claimant points at what the claim is about (claimAt), as anybody does with "this one".
     await ctx.say(claimant, spec.claim, { at: spec.claimAt ?? null });
     heard(ctx, spec, claimant, spec.correct);
-    await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular));
+    await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular), { at: spec.askAt ?? null });
   } else {
     ({ asks, answers } = groupQuestion(ctx.mathsRoles(), random));
     // Nobody names themselves: the one the question is about answers instead of asking.
     if (spec.who && asks === spec.who && answers !== 'player') [asks, answers] = [answers, asks];
-    await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(spec.who ?? ctx.friend(asks)) }, w.singular));
+    await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(spec.who ?? ctx.friend(asks)) }, w.singular), { at: spec.askAt ?? null });
     await spec.before?.();
   }
   // Whoever shows afterwards how it is: a friend other than the one who answered and the one who claimed, if
