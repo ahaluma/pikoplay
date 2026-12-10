@@ -107,7 +107,7 @@ export default {
     hintHowMany: ["I'd need to know how many children there are first.", 'How many children are there, anyway?'],
     hintCount: ["Now I don't know how many there are.", "Now I'm all mixed up. How many are there?"],
     hintEach: ["Who has a mat already, and who hasn't?", 'Which child has got one already?'],
-    eachTogether: ["Come on, let's take each child a mat. One for this one, one for that one.", "Let's give each child a mat. One for this one, one for that one."],
+    eachTogether: ["Come on, let's take each child a mat. {@a}One for this one, {@b}one for that one.", "Let's give each child a mat. {@a}One for this one, {@b}one for that one."],
     total: (n) => (n === 1 ? 'One child.' : `${cap(NUMBER[n])} children.`),
     needN: (n) => (n === 1 ? 'One child, so we need one mat.' : `${cap(NUMBER[n])} children, so we need ${NUMBER[n]} mats.`),
     addN: (k) => (k === 1 ? "Then I'll put one more out." : `Then I'll put ${NUMBER[k]} more out.`),

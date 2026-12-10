@@ -87,7 +87,7 @@ export default {
     hintHowMany: ["I'd need to know how many of us there are first.", 'How many are we, anyway, with our visitors?'],
     hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
     hintEach: ["Who has a plate already, and who hasn't?", 'Who has got one already?'],
-    eachTogether: ["Come on, let's give everybody their plate. One for you, one for you.", "Let's bring each of us a plate. One for this one, one for that one."],
+    eachTogether: ["Come on, let's give everybody their plate. {@a}One for you, {@b}one for you.", "Let's bring each of us a plate. {@a}One for this one, {@b}one for that one."],
     total: (n) => `We are ${NUMBER[n]}.`,
     needN: (n) => `We are ${NUMBER[n]}, so we need ${plates(n)}.`,
     addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),

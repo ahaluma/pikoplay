@@ -37,7 +37,7 @@ export default {
     hintHowMany: ["I'd need to know how many hollows there are first.", 'How many hollows does the game have, anyway?'],
     hintCount: ["Now I don't know how many hollows there are.", "Now I'm all mixed up. How many hollows are there?"],
     hintEach: ['Where is there a ball already, and where not?', 'Which hollow has one already?'],
-    eachTogether: ["Come on, let's put a ball in each hollow. One here, one here.", "Let's put the balls in one at a time, one in each hollow."],
+    eachTogether: ["Come on, let's put a ball in each hollow. {@a}One here, {@b}one here.", "Let's put the balls in one at a time, one in each hollow."],
     total: (n) => `${cap(NUMBER[n])} hollows.`,
     needN: (n) => `${cap(NUMBER[n])} hollows, so we need ${balls(n)}.`,
     addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),

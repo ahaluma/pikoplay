@@ -199,9 +199,9 @@ export default {
     blackbirds: ["Who has a berry already, and who hasn't?", 'Which blackbird has got one already?'],
   },
   eachTogether: {
-    sheep: ["Come on, let's take each sheep its piece. One for this one, one for that one.", "Let's give each sheep its piece. One for this one, one for that one."],
-    cows: ["Come on, let's take each cow its piece. One for this one, one for that one.", "Let's give each cow its piece. One for this one, one for that one."],
-    blackbirds: ["Come on, let's take each blackbird its berry. One for this one, one for that one.", "Let's give each blackbird its berry. One for this one, one for that one."],
+    sheep: ["Come on, let's take each sheep its piece. {@a}One for this one, {@b}one for that one.", "Let's give each sheep its piece. {@a}One for this one, {@b}one for that one."],
+    cows: ["Come on, let's take each cow its piece. {@a}One for this one, {@b}one for that one.", "Let's give each cow its piece. {@a}One for this one, {@b}one for that one."],
+    blackbirds: ["Come on, let's take each blackbird its berry. {@a}One for this one, {@b}one for that one.", "Let's give each blackbird its berry. {@a}One for this one, {@b}one for that one."],
   },
   needN: (n, kind) => `${W(n)} ${n === 1 ? ONE[kind] : MANY[kind]}, so we need ${food(n, kind)}.`,
   addN: (k, kind) => `Then I'll put ${food(k, kind).replace(/^one/, 'one more').replace(/^(\w+) (pieces|berries)$/, '$1 more $2')} out.`,

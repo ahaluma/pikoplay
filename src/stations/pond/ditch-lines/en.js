@@ -20,24 +20,24 @@ export default {
   sticksOut: "This end sticks out. Like this, we can't tell which one is longer.",
   nowSee: ['Now you can see it well.', 'Now we can see which one is longer.'],
   boardSay: ['The top one.', 'The bottom one.'],
-  thisLonger: 'This one is longer.',
-  tryFirst: ["Let's try this one first.", "Let's try this one."],
+  thisLonger: '{@it}This one is longer.',
+  tryFirst: ["Let's try {@it}this one first.", "Let's try {@it}this one."],
 
 
   // ---------- Across the ditch (Eulentour brett.*)
-  claimShort: ['This one will reach for sure.', "This one will reach, I'm sure."],
-  claimLong: ['This long one will reach across.', "This one will reach, I'm sure."],
+  claimShort: ['{@it}This one will reach for sure.', "{@it}This one will reach, I'm sure."],
+  claimLong: ['{@it}This long one will reach across.', "{@it}This one will reach, I'm sure."],
   reachSay: (yes) => (yes ? 'Yes, it reaches.' : "I don't think it reaches."),
   letsTry: ["Let's try it.", "Let's see."],
   splash: 'Splash!',
-  thatBoard: ['That one.', 'This one.'],
+  thatBoard: ['{@it}That one.', '{@it}This one.'],
   bothSides: ['The board has to lie on both sides.', 'Hmm. It has to lie here and over there.'],
   toStick: ["Let's push both boards to the stick.", "Come on, we'll lay both at the stick."],
   tooShort: ["It's too short.", "It doesn't reach."],
   fishOut: ["I'll fish it out.", "Quick, I'll get it out of the water."],
   longest: ["Let's take the long one.", 'The long one, then.'],
   liesOn: ['It reaches both sides.', 'It lies on both sides of the ditch.'],
-  thoughtReach: ['Oh, I thought that one would reach.', 'Oh, I thought it was long enough.'],
+  thoughtReach: ['Oh, I thought {@it}that one would reach.', 'Oh, I thought {@it}it was long enough.'],
 
 
   // ---------- The frame of the two short visits (the flow of 10 December 2026)
@@ -47,7 +47,7 @@ export default {
   arrive: ['The path goes on over there. The ditch is too wide to jump.', "The ditch is too wide to jump. Let's put a board across."],
   closing: ["We're all across. Let's go on.", 'Everybody is over. Come on.'],
   // ---------- The flowers by the path (pick-flowers.js)
-  sideSay: { left: 'This one.', right: 'That one.' },
+  sideSay: { left: '{@it}This one.', right: '{@it}That one.' },
   claimMore: ["There are more flowers here. Let's pick here.", "More here. I'll pick here."],
   thoughtMore: ['Oh, I thought there were more here.', 'Oops, I only had a quick look.'],
   fewHere: (h) => `There are only ${NUMBER[h]} here.`,

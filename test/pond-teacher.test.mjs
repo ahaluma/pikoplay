@@ -12,11 +12,12 @@ import diveDucks from '../src/stations/pond/dive-ducks.js';
 import shareCrumbs from '../src/stations/pond/share-crumbs.js';
 import { LINES } from '../src/stations/pond/lines.js';
 import { thingPicture, BREAD_SHAPES } from '../src/stage/things.js';
+import { heard } from './helpers/heard.mjs';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
 const SCRIPTS = { 'feed-ducks': feedDucks, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs };
-const EN = LINES.en;
+const EN = heard(LINES.en);
 
 // A child for whom every question is open, in an order of its own; yes or no by chance. The three small
 // stations at the pond take turns by seed, unless one is named.

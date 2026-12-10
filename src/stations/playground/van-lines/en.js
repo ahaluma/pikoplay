@@ -72,7 +72,7 @@ export default {
     hintHowMany: ["I'd need to know how many of us there are first.", 'How many of us are there, anyway?'],
     hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
     hintEach: ["Who has a cone already, and who hasn't?", 'Who has got one already?'],
-    eachTogether: ["Come on, let's give everybody their cone. One for you, one for you.", "Let's give each of us a cone. One for this one, one for that one."],
+    eachTogether: ["Come on, let's give everybody their cone. {@a}One for you, {@b}one for you.", "Let's give each of us a cone. {@a}One for this one, {@b}one for that one."],
     needN: (n) => (n === 1 ? 'One of us, so we need one cone.' : `${cap(NUMBER[n])} of us, so we need ${NUMBER[n]} cones.`),
     addN: (k) => (k === 1 ? 'One more, please.' : `${cap(NUMBER[k])} more, please.`),
     takeN: (k) => (k === 1 ? 'One fewer, please.' : `${cap(NUMBER[k])} fewer, please.`),

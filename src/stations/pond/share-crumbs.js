@@ -63,7 +63,7 @@ const boardPlace = (i) => ({ x: 720 - 96 + (i % 5) * 48, y: 360 - 24 + Math.floo
 // too (a typical child's mistake: one more than the other).
 async function guestShares(ctx, fairly) {
   const p = ctx.pond;
-  await guestSays(ctx, L().guestShares);
+  await guestSays(ctx, L().guestShares, { a: p.ducks[0], b: p.ducks[1] });
   // Fairly: round by round, a crumb for each, as long as a whole round is left (the second of a round always comes).
   for (let i = 0; fairly ? (i % 2 ? p.board.length > 0 : p.board.length >= 2) : p.board.length > 0; i++) await toHeap(ctx, p.board[0], p.ducks[i % 2]);
   // Wrong with an even number: it came out the same, so one went across after all.
@@ -88,7 +88,7 @@ async function evenOut(ctx) {
       onFeed: (id) => (target === 'bag' ? toBag(ctx, id) : toHeap(ctx, id, to)), until: () => fair(ctx) || heaps(ctx)[bigger(ctx)].length - heaps(ctx)[smaller(ctx)].length !== gap });
     if (got === null) {
       const id = heaps(ctx)[from].at(-1);
-      if (target === 'bag') { await toBag(ctx, id); await pikoSays(ctx, L().showBag(heaps(ctx)[to].length)); } else { await toHeap(ctx, id, to); if (fair(ctx)) await pikoSays(ctx, L().showGive(heaps(ctx)[to].length)); }
+      if (target === 'bag') { await toBag(ctx, id); await pikoSays(ctx, L().showBag(heaps(ctx)[to].length), 'bag'); } else { await toHeap(ctx, id, to); if (fair(ctx)) await pikoSays(ctx, L().showGive(heaps(ctx)[to].length), { from, to }); }
     }
   }
 }
@@ -132,20 +132,20 @@ events['share-crumbs.share'] = {
       // The levels down, help within the visit. Level 1: the ducks show it, the guest notices, and the crumbs
       // come back onto the board: the child shares once more (not scored).
       ctx.stage.nod?.(smaller(ctx));
-      await guestSays(ctx, L().noticeMore);
+      await guestSays(ctx, L().noticeMore, { more: bigger(ctx), fewer: smaller(ctx) });
       await backToBoard(ctx);
       await pikoSays(ctx, L().shareAgain);
       await ctx.stage.answer(shareSpec(ctx));
       if (!fair(ctx)) {
         // Level 2: one for you, one for you, taking turns.
         await backToBoard(ctx);
-        await pikoSays(ctx, L().takeTurns);
+        await pikoSays(ctx, L().takeTurns, { a: p.ducks[0], b: p.ducks[1] });
         await ctx.stage.answer(shareSpec(ctx));
       }
       if (!fair(ctx)) {
         // Level 3: Piko gives the first round, and the child goes on.
         await backToBoard(ctx);
-        await pikoSays(ctx, L().firstRound);
+        await pikoSays(ctx, L().firstRound, { a: p.ducks[0], b: p.ducks[1] });
         for (const d of p.ducks) if (p.board.length) await toHeap(ctx, p.board[0], d);
         await ctx.stage.answer(shareSpec(ctx));
       }
@@ -154,14 +154,14 @@ events['share-crumbs.share'] = {
     if (!fair(ctx)) {
       // The ducks look at their heaps; the one with fewer paddles over to the other heap.
       ctx.stage.nod?.(smaller(ctx));
-      await guestSays(ctx, L().noticeMore);
+      await guestSays(ctx, L().noticeMore, { more: bigger(ctx), fewer: smaller(ctx) });
       // Both heaps are counted together, the child counts by hand and Piko counts along.
       for (const d of p.ducks) {
-        if (!heaps(ctx)[d].length) { ctx.stage.point?.(d); await pikoSays(ctx, L().noCrumbs); continue; }
+        if (!heaps(ctx)[d].length) { await pikoSays(ctx, L().noCrumbs, d); continue; }
         await countTogether(ctx, [...heaps(ctx)[d]]);
         await pikoSays(ctx, L().crumbsN(heaps(ctx)[d].length));
       }
-      if (type === 'N12:check' && !f.right) await guestSays(ctx, L().mistake.shared);
+      if (type === 'N12:check' && !f.right) await guestSays(ctx, L().mistake.shared, { it: bigger(ctx) });
       await pikoSays(ctx, L().makeFair);
       await evenOut(ctx);
     }

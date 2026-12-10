@@ -23,17 +23,18 @@ import { OFF, HERE, THERE, EDGE, JUMBLE, STICK, ACROSS, WATER, FLOWERS, rowAt, G
 
 const L = () => linesFor(LINES);
 
-const tell = (ctx, key, who = null, vars = {}) => {
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const tell = (ctx, key, who = null, vars = {}, at = null) => {
   const t = storyText(ctx, LINES, key, vars);
-  return who ? ctx.say(who, t) : ctx.anyone(t);
+  return who ? ctx.say(who, t, { at }) : ctx.anyone(t, undefined, { at });
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
 const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
 // One of several wordings (a list is picked); a sentence the speaker says of themselves stays with them.
 const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
-const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
-const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+const guestSays = (ctx, v, at = null) => ctx.say(guest(ctx), one(ctx, v), { keep: true, at });
+const pikoSays = (ctx, v, at = null) => ctx.say(piko(ctx), one(ctx, v), { keep: true, at });
 const walk = (ctx, who, at, ms = 800) => ctx.stage.walk(ctx.character(who), at, ms);
 
 // ---------- The boards
@@ -109,8 +110,7 @@ events['cross-ditch.compare'] = {
   async show(ctx) {
     const [a, b] = [0, longest(ctx)];
     const [top, bottom] = ctx.random() < 0.5 ? [a, b] : [b, a];
-    await tell(ctx, 'stickHere');
-    ctx.stage.point?.('stick');
+    await tell(ctx, 'stickHere', null, {}, 'stick');
     await toRow(ctx, top, 0, 54, 500);
     await toRow(ctx, bottom, 1, 18, 500);
     return { top, bottom, vars: { things: L().things.boards } };
@@ -144,8 +144,7 @@ events['cross-ditch.compare'] = {
       // The board the child picked is the one we take: it is tried first at the ditch, where the result is said.
       v.first = jOf(result.value);
       v.firstMine = !!result.mine;
-      ctx.stage.point?.(boardId(v.first));
-      await tell(ctx, 'tryFirst');
+      await tell(ctx, 'tryFirst', null, {}, { it: boardId(v.first) });
       return;
     }
     if (!(flush(ctx, top) && flush(ctx, bottom))) {
@@ -155,8 +154,7 @@ events['cross-ditch.compare'] = {
       await Promise.all([toRow(ctx, top, 0), toRow(ctx, bottom, 1)]);
     }
     await tell(ctx, 'nowSee');
-    ctx.stage.point?.(boardId(long));
-    await pikoSays(ctx, L().thisLonger);
+    await pikoSays(ctx, L().thisLonger, boardId(long));
   },
 };
 
@@ -177,7 +175,7 @@ events['cross-ditch.across'] = {
       const claimed = (ctx.facts.claimed ??= ctx.guestRight() ? longest(ctx) : 0);
       return {
         who: guest(ctx), claim: ctx.pick(claimed === longest(ctx) ? L().claimLong : L().claimShort),
-        before: async () => { ctx.stage.point?.(boardId(claimed)); },
+        claimAt: boardId(claimed),
         answer: { kind: 'yesno' }, correct: reaches(ctx, claimed), say: (yes) => L().reachSay(yes),
       };
     },
@@ -196,15 +194,14 @@ events['cross-ditch.across'] = {
       await guestSays(ctx, L().bothSides);
       const ids = v.boards.map((_, k) => boardId(k));
       const again = await ctx.stage.answer({ kind: 'pick', ids, wait: 15000 });
-      if (again) { await ctx.say('player', one(ctx, L().thatBoard)); await pikoSays(ctx, takeUp(ctx, again)); }
+      if (again) { await ctx.say('player', one(ctx, L().thatBoard), { at: again }); await pikoSays(ctx, takeUp(ctx, again)); }
       let k = again ? jOf(again) : longest(ctx);
       if (k !== longest(ctx)) {
         // Level 2: both boards to the stick, side by side; the longer one sticks out.
         await ctx.lookTogether();
         await pikoSays(ctx, L().toStick);
         await Promise.all([toRow(ctx, 0, 0), toRow(ctx, longest(ctx), 1)]);
-        ctx.stage.point?.(boardId(longest(ctx)));
-        await pikoSays(ctx, L().thisLonger);
+        await pikoSays(ctx, L().thisLonger, boardId(longest(ctx)));
         k = longest(ctx);
       }
       // Level 3: it is tried.
@@ -213,7 +210,7 @@ events['cross-ditch.across'] = {
       return;
     }
     await tryBoard(ctx, j);
-    if (claimed !== undefined && !reaches(ctx, claimed)) await guestSays(ctx, L().thoughtReach);
+    if (claimed !== undefined && !reaches(ctx, claimed)) await guestSays(ctx, L().thoughtReach, { it: boardId(claimed) });
     await pikoSays(ctx, L().reachResult);
   },
 };

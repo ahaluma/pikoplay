@@ -70,7 +70,7 @@ export default {
   hintHowMany: ['How many do I have to put out?', 'How many of us are there, anyway?'],
   hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
   hintEach: ["Who has one already, and who hasn't?", 'Who has got a pretzel already?'],
-  eachTogether: ["Come on, let's give everybody their pretzel. One for this one, one for that one.", 'Everybody gets their pretzel. One after the other.'],
+  eachTogether: ["Come on, let's give everybody their pretzel. {@a}One for this one, {@b}one for that one.", 'Everybody gets their pretzel. One after the other.'],
   needN: (n) => `There are ${word(n, 'en')} of us, so we need ${word(n, 'en')} pretzels.`,
   addN: (k) => (k === 1 ? "Then I'll put one more out." : `Then I'll put ${word(k, 'en')} more out.`),
   takeN: (k) => (k === 1 ? "Then I'll put one back in the bag." : `Then I'll put ${word(k, 'en')} back in the bag.`),

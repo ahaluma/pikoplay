@@ -19,24 +19,24 @@ export default {
   sticksOut: 'Das Ende steht vor. So sieht man nicht, welches länger ist.',
   nowSee: ['Jetzt sieht man es gut.', 'Jetzt sieht man, welches länger ist.'],
   boardSay: ['Das obere.', 'Das untere.'],
-  thisLonger: 'Das hier ist länger.',
-  tryFirst: ['Das probieren wir zuerst aus.', 'Das probieren wir aus.'],
+  thisLonger: '{@it}Das hier ist länger.',
+  tryFirst: ['{@it}Das probieren wir zuerst aus.', '{@it}Das probieren wir aus.'],
 
 
   // ---------- Über den Graben (Eulentour brett.*)
-  claimShort: ['Das reicht bestimmt.', 'Das hier reicht bestimmt.'],
-  claimLong: ['Das lange hier reicht hinüber.', 'Das hier reicht bestimmt.'],
+  claimShort: ['{@it}Das reicht bestimmt.', '{@it}Das hier reicht bestimmt.'],
+  claimLong: ['{@it}Das lange hier reicht hinüber.', '{@it}Das hier reicht bestimmt.'],
   reachSay: (yes) => (yes ? 'Ja, das reicht.' : 'Ich glaube, das reicht nicht.'),
   letsTry: ['Das probieren wir aus.', 'Wir probieren es.'],
   splash: 'Platsch!',
-  thatBoard: ['Das da.', 'Das hier.'],
+  thatBoard: ['{@it}Das da.', '{@it}Das hier.'],
   bothSides: ['Das Brett muss auf beiden Seiten aufliegen.', 'Hm. Das muss hier und da drüben liegen.'],
   toStick: ['Wir schieben beide Bretter an den Stock.', 'Komm, wir legen beide an den Stock.'],
   tooShort: ['Es ist zu kurz.', 'Es reicht nicht.'],
   fishOut: ['Ich fische es raus.', 'Schnell, ich hole es aus dem Wasser.'],
   longest: ['Wir nehmen das lange.', 'Dann das lange.'],
   liesOn: ['Es liegt auf beiden Seiten.', 'Es liegt auf beiden Ufern.'],
-  thoughtReach: ['Ach, ich dachte, das reicht.', 'Hoppla, ich dachte, das ist lang genug.'],
+  thoughtReach: ['Ach, ich dachte, {@it}das reicht.', 'Hoppla, ich dachte, {@it}das ist lang genug.'],
 
 
   // ---------- Der Rahmen der zwei kurzen Besuche (Ablauf vom 10. Dezember 2026)
@@ -46,7 +46,7 @@ export default {
   arrive: ['Drüben geht der Weg weiter. Der Graben ist zu breit zum Springen.', 'Der Graben ist zu breit zum Springen. Wir legen ein Brett hinüber.'],
   closing: ['Alle sind drüben. Wir gehen weiter.', 'Geschafft. {Komm|Kommt}.'],
   // ---------- Die Blumen am Weg (pick-flowers.js)
-  sideSay: { left: 'Die hier.', right: 'Die da.' },
+  sideSay: { left: '{@it}Die hier.', right: '{@it}Die da.' },
   claimMore: ['Hier sind mehr Blumen. Hier pflücken wir.', 'Hier sind mehr. Ich pflücke hier.'],
   thoughtMore: ['Ach, ich dachte, hier sind mehr.', 'Hoppla, da habe ich nur kurz geguckt.'],
   fewHere: (h) => `Hier sind nur ${ZAHL[h]}.`,

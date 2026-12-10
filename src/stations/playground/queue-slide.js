@@ -306,7 +306,7 @@ events['slide-mats.mats'] = oneEachScene({
   },
   piko,
   guest,
-  say: (ctx, who, v) => ctx.say(who, fillLine(ctx, one(ctx, v)), { keep: true }),
+  say: (ctx, who, v, o = {}) => ctx.say(who, fillLine(ctx, one(ctx, v)), { keep: true, ...o }),
   line: matsLine,
   callGuest,
   numberSay: (n) => L().matsLadder.total(n),

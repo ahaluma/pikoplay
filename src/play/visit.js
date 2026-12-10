@@ -157,10 +157,10 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     // Somebody says a sentence. role: 'player' | 'piko' | 'guest'.
     // keep: the sentence stays with this speaker whatever was said before (a script pins what only they can say).
     // at: what the line's pointing marks mean ({@name}, src/stage/pointer.js): { name: thing id }. Or one thing
-    // id (a character, a place): the speaker points at it for the whole line, from its mark {@it} or else from
-    // the first word.
+    // id (a character, a place), or a list of them (one ring around all): the speaker points at it for the whole
+    // line, from its mark {@it} or else from the first word.
     async say(role, text, { keep = false, at = null } = {}) {
-      if (at != null && (typeof at !== 'object' || 'x' in at)) {
+      if (at != null && (typeof at !== 'object' || Array.isArray(at) || 'x' in at)) {
         at = { it: at };
         if (!marks(text).length) text = `{@it}${text}`;
       }

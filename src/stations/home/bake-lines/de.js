@@ -50,7 +50,7 @@ export default {
     hintHowMany: ['Ich müsste erst wissen, wie viele Punkte im Rezept sind.', 'Wie viele Punkte sind das eigentlich?'],
     hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele Punkte es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele Punkte sind es denn?'],
     hintEach: ['Welcher Punkt hat schon ein Ei, und welcher nicht?', 'Wo fehlt noch ein Ei?'],
-    eachTogether: ['Komm, wir nehmen für jeden Punkt ein Ei. Eins für den, eins für den.', 'Wir machen es einzeln: für jeden Punkt ein Ei.'],
+    eachTogether: ['Komm, wir nehmen für jeden Punkt ein Ei. {@a}Eins für den, {@b}eins für den.', 'Wir machen es einzeln: für jeden Punkt ein Ei.'],
     total: (n) => `${cap(ZAHL[n])} Punkte.`,
     needN: (n) => `${cap(ZAHL[n])} Punkte, dann brauchen wir ${eier(n)}.`,
     addN: (k) => (k === 1 ? 'Dann hole ich noch eins.' : `Dann hole ich noch ${ZAHL[k]}.`),
