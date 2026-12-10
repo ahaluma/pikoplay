@@ -1,10 +1,10 @@
 // What the friends say in every station (the keys are explained in ../en/talk.js). Taken from Eulentour where it
-// has the words ("Wir zählen gemeinsam.", "Zähl du, ich zähle mit.", "Stimmt das?", "Mal sehen"); the rest is
+// has the words ("Wir zählen gemeinsam.", "Zähl du, ich zähle mit.", "Stimmt das?"); the rest is
 // written in German.
 export default {
   takeUp: {
     number: ['Gut, dann {n}.', 'Okay, {n}.', 'Also {n}.'],
-    other: ['Gut, mal sehen.', 'Okay, mal sehen.', 'Mal sehen.'],
+    other: ['Gut, dann probieren wir es aus.', 'Okay, wir probieren es aus.', 'Dann probieren wir es aus.'],
     doubt: ['Dann schauen wir zusammen nach.', 'Dann sehen wir mal zusammen nach.'],
   },
   lookTogether: ['Wir schauen zusammen nach.', 'Schauen wir mal zusammen?'],

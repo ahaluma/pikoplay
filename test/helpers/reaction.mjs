@@ -6,7 +6,7 @@ import DE from '../../content/lang/de/talk.js';
 const pattern = (line) => new RegExp(`^${line.replace(/[.?*+()[\]\\]/g, '\\$&').replace('{n}', '[\\p{L}-]+')}$`, 'u');
 const TAKE_UP = [EN, DE].flatMap((t) => [...t.takeUp.number, ...t.takeUp.other, ...t.takeUp.doubt]).map(pattern);
 
-// Piko takes up an answer ("Good, then four.", "Okay, let's see.").
+// Piko takes up an answer ("Good, then four.", "Okay, let's try it.").
 export const isTakeUp = (text) => TAKE_UP.some((r) => r.test(text ?? ''));
 // Piko invites the child to look again together, after the world showed that something does not fit.
 export const isLookTogether = (text) => [...EN.lookTogether, ...DE.lookTogether].includes(text);
