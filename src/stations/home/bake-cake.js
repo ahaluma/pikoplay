@@ -152,38 +152,54 @@ async function bake(ctx) {
 // ---------- The events
 
 const events = {};
+// What comes first (12a, its own station, src/stations/home/bake-order.js): egg carton, bowl and oven. (Eulentour
+// vs.zuerst, vs.naechstes, vs.h3.*) Below it, when the order does not fit: the world tries it, and the guest says
+// what it sees („Kann das schon in den Ofen?“); then Piko does the first step and the child says the next one.
 const STEP_OF = { carton: 0, bowl: 1, 'oven-spot': 2 };
 const IDS = ['carton-0', 'bowl', 'oven-spot'];
 const step = (id) => STEP_OF[id === 'carton-0' ? 'carton' : id];
-
-// Egg carton, bowl and oven: what do we do first, what comes next? (Eulentour vs.zuerst, vs.naechstes,
-// vs.h3.*). Somebody may say an order, right or swapped.
-events['bake-cake.order'] = {
+export const orderScene = {
   async show(ctx) {
     await tell(ctx, 'stepByStep');
     for (const id of IDS) { ctx.stage.point?.(id); await ctx.stage.wait(300); }
-    return { swapped: ctx.random() < 0.5, vars: { things: L().things.steps } };
+    return { swapped: !ctx.guestRight(), vars: { things: L().things.steps } };
   },
   questions: {
     'M6:recognize': () => ({ answer: { kind: 'pick', ids: IDS }, correct: 'carton-0', say: (id) => L().firstSay[step(id)], pointAt: (id) => id }),
     'M6:predict': () => ({ answer: { kind: 'pick', ids: IDS }, correct: 'bowl', say: (id) => L().nextSay[step(id)], pointAt: (id) => id }),
-    'M6:check': (ctx) => (friends(ctx).length ? {
-      claim: ctx.facts.swapped ? L().swappedOrder : L().rightOrder,
+    'M6:check': (ctx) => (ctx.roles.includes('guest') ? {
+      who: 'guest', claim: ctx.facts.swapped ? L().swappedOrder : L().rightOrder,
       answer: { kind: 'yesno' }, correct: !ctx.facts.swapped, say: (v) => L().right(v),
     } : null),
   },
   async reveal(ctx, result) {
-    if (result && ctx.agreed) return;
-    const who = ctx.shower();
-    // The order the child picked is tried first: baking first finds the tin empty.
-    if (result?.mine && ctx.checking && (result.value === 'oven-spot' || (result.type === 'M6:check' && ctx.facts.swapped && result.value))) {
-      ctx.stage.point?.('tin');
-      await ctx.say(who, L().tinEmpty);
+    const g = ctx.roles.includes('guest') ? 'guest' : ctx.friend(), piko = ctx.roles.includes('piko') ? 'piko' : ctx.friend();
+    const say = (who, t) => ctx.say(who, Array.isArray(t) ? ctx.pick(t) : t, { keep: true });
+    const v = result && !result.none ? result.value : null;
+    // What the order the child chose does in the kitchen: baking first finds the tin empty, stirring first finds
+    // no eggs in the bowl.
+    let tried = null;
+    if (result?.type === 'M6:recognize' && v && v !== 'carton-0') tried = v;
+    if (result?.type === 'M6:predict' && v === 'oven-spot') tried = 'oven-spot';
+    // Agreeing with a swapped order, or doubting the right one, means baking first.
+    if (result?.type === 'M6:check' && ((v === true && ctx.facts.swapped) || (v === false && !ctx.facts.swapped))) tried = 'oven-spot';
+    if (tried) {
+      ctx.stage.point?.(tried === 'oven-spot' ? 'tin' : 'bowl');
+      await say(g, tried === 'oven-spot' ? L().ovenHint : L().eggsHint);
+      // Piko does the first step, and the child says the next one (not scored).
+      ctx.stage.point?.('carton-0');
+      await say(piko, L().order[0]);
+      await say(piko, L().whatNext);
+      const next = await ctx.stage.answer({ kind: 'pick', ids: ['bowl', 'oven-spot'], wait: 15000 });
+      if (next) await ctx.say('player', L().nextSay[step(next)]);
+      if (next === 'oven-spot') { ctx.stage.point?.('tin'); await say(g, L().ovenHint); }
     }
+    // The order, said by Piko. A swapped claim of the guest: once it is seen, the guest names its mistake.
     for (const [i, id] of IDS.entries()) {
       ctx.stage.point?.(id);
-      await ctx.say(who, L().order[i]);
+      await say(piko, L().order[i]);
     }
+    if (result?.type === 'M6:check' && ctx.facts.swapped) await say(g, L().orderMistake);
   },
 };
 

@@ -5,6 +5,14 @@ import { sequence, withChange } from './sequence.js';
 export const CARTON = (eggs) => (eggs <= 5 ? 6 : 10);
 
 export default [
+  // What comes first when baking (12a). World: the kitchen with a recipe of three eggs; the order has no number.
+  sequence({
+    activity: 'bake-order',
+    start: ({ guests = 1 }) => ({ people: 2 + guests, eggs: 3, cap: 6 }),
+    samples: [{ guests: 1 }],
+    numberOf: () => null,
+    number: { 'bake-order.steps': () => null },
+  }),
   // Eggs for the cake (12b). World: how many eggs the recipe needs (as many as the number range: 3 or 5) and how
   // many places the carton has (always six). The muffins for tomorrow need more than are left in the carton.
   sequence({
@@ -13,7 +21,6 @@ export default [
     samples: [{ range: 3, guests: 1 }, { range: 5, guests: 1 }],
     numberOf: (w) => w.eggs,
     number: {
-      'bake-cake.order': () => null,
       'bake-cake.eggs': (w) => w.eggs,
       'bake-cake.muffins': () => 5,
     },

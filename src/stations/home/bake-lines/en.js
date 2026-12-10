@@ -28,7 +28,10 @@ export default {
   nextSay: ['Next the eggs.', 'Next we stir.', 'Next we bake.'],
   rightOrder: 'First we stir the dough, then we bake the cake.',
   swappedOrder: 'First we bake the cake, then we stir the dough.',
-  tinEmpty: 'The tin is still empty. The dough is in the bowl, and the eggs are in the carton.',
+  ovenHint: ['Can it go in the oven yet? The tin is still empty.', "Hmm, there's nothing in the tin yet. Can it go in the oven already?"],
+  eggsHint: ['The eggs are still missing from the bowl.', "Stir? There aren't any eggs in it yet."],
+  whatNext: ['And what comes next?', 'What do we do after that?'],
+  orderMistake: ['Oh, I thought it was the other way round.', 'Oops, I mixed them up.'],
   order: ['First we get the eggs.', 'Then we stir the dough in the bowl.', 'At the end the cake bakes in the oven.'],
 
   // ---------- The recipe (Eulentour b.rezept, b.brauchen, b.ichHole, b.zuWenig, b.zuViel)
