@@ -1,16 +1,30 @@
 // The meadow's own wording of its questions, in English (see meadow-phrasings.js).
 export default {
+  // One piece for each animal (the main task of the pasture): the child puts the pieces on the fence.
+  'N8-same:apply': {
+    little: ['Every animal should get {food}. Put one out for each.', 'One for every animal. Put the {foods} on the fence.'],
+    middle: ['Every animal should get {food}. Put one out for each.', "We're feeding the {things}, one each. Will you put the {foods} on the fence?"],
+    big: ['Put enough {foods} on the fence for every animal to get one.', "We're feeding the {things}, exactly one each. Will you put the {foods} on the fence?"],
+    school: ['Put just enough {foods} on the fence for every animal to get exactly one.', 'Every animal should get exactly one, or they start pushing. Will you put the {foods} on the fence?'],
+  },
+  'N8-same:check': {
+    little: ['{who} says: that is enough. Is that right?', '{who} thinks that is enough for the {things}. Is that right?'],
+    middle: ['{who} says there is enough on the fence for the {things}. Is that right?', '{who} thinks that is enough for all of them. Is that right?'],
+    big: ['{who} looks at the fence and says: that is enough. Is that right?', '{who} is sure that is enough for all the {things}. Is that right?'],
+    school: ['{who} claims what is on the fence is enough for all the {things}. Is that right?', '{who} says there is enough on the fence for all the {things}. Is that right?'],
+  },
+  // Counting the animals together, when the pieces did not fit (level 2).
+  'N4:do': {
+    little: ["Shall we count the {things} together, each one once? I'll count along.", "Count the {things}, each one only once. I'll count along."],
+    middle: ["Shall we count the {things} together, each one once? I'll count along.", "Count the {things}, each one only once. I'll count along."],
+    big: ["Shall we count the {things} together, each one once? I'll count along.", "Count the {things}, each one only once, and I'll count along."],
+    school: ["Count the {things} one after the other, each exactly once. I'll count along.", "Shall we count the {things} together? Each exactly once, I'll count along."],
+  },
   'N6:recognize': {
     little: ['How many {things} are there?', 'How many {things} do you see?'],
     middle: ['How many {things} are on the meadow?', 'Look closely. How many {things} are there?'],
     big: ['The {things} are out on the meadow. How many are there?', 'Look across the meadow. How many {things} are there?'],
     school: ['Look across the whole meadow. How many {things} are there?', 'Some are near, some far away. How many {things} are on the meadow?'],
-  },
-  'N6:check': {
-    little: ['{who} counted {n} {things}. Is that right?', '{who} says {n} {things}. Is that right?'],
-    middle: ['{who} counted {n} {things}. Is that right?', '{who} says: those are {n} {things}. Is that right?'],
-    big: ['{who} counted the {things} and says {n}. Is that right?', '{who} has finished counting: {n} {things}. Is that right?'],
-    school: ['{who} counted the {things} on the meadow and got {n}. Is that right?', '{who} pointed at the {things} while counting and says {n}. Is that right?'],
   },
   'N16:apply': {
     little: ['There were {m} {things}. {k} more came. How many are there now?', '{k} more {things} came! How many are there now?'],

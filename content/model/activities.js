@@ -169,13 +169,13 @@ export default [
     ],
   },
   {
-    // Coming and going (station 5a of the flow of 10 December 2026, at the pasture): sheep, cows or blackbirds,
-    // one kind per visit, and every animal on the meadow gets a piece of the apple (berries for blackbirds). How
-    // many are there? Then several come out of the shed or go in (N16 add to, N17 take away): how many are on the
-    // meadow now? The child's number is how many pieces the guest lays on the fence. One more and one fewer,
-    // blackbirds flying past and "what changed" are gone from here.
+    // Feeding at the pasture (station 5a of the flow of 10 December 2026; the ladder of
+    // plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js): sheep, cows or blackbirds, one kind per
+    // visit, and every animal gets a piece of the apple (a berry for blackbirds). The main task: the child puts the
+    // pieces on the fence. When it does not fit: say how many animals, count them together, bring each its piece.
+    // Above it, once the main task is secure: several come out of the shed or go in (N16 add to, N17 take away).
     id: 'meadow',
-    name: 'Coming and going',
+    name: 'Feeding at the pasture',
     station: 'pasture',
     setting: 'meadow',
     twins: [],
@@ -183,19 +183,19 @@ export default [
     ranges: [3, 5, 10],
     occasions: ['Sheep, cows or blackbirds are on the pasture today.', 'Somebody brought an apple for the animals: one piece for each.'],
     orders: [
-      // We count the animals first. Then several come and several go, in either order.
-      ['meadow.how-many', 'meadow.several-come', 'meadow.several-go'],
-      ['meadow.how-many', 'meadow.several-go', 'meadow.several-come'],
+      // Feeding first. Then, as levels up, several come and several go, in either order.
+      ['meadow.feed', 'meadow.several-come', 'meadow.several-go'],
+      ['meadow.feed', 'meadow.several-go', 'meadow.several-come'],
     ],
     parents: {
-      why: 'When several animals come or go, your child sees how the number changes, and adds or takes away without writing a sum.',
-      tip: 'When you see birds or animals outside, ask: How many are there? And when two more come, how many are there now?',
+      why: 'One piece of apple for each animal: your child finds out how many animals there are and puts out just as many pieces. Later, when several come or go, your child sees how the number changes, and adds or takes away without writing a sum.',
+      tip: 'When you feed animals or hand things out, let your child get them ready first: one for each. And when two more come, how many do we need now?',
     },
     open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the blackbirds hop about.' }],
     end: 'the animals graze on, and the friends go on',
     events: [
-      { id: 'meadow.how-many', what: 'Sheep, cows or blackbirds are on the meadow, and each gets a piece. How many are there? Said as seen; counted only when the feeding shows it does not fit.',
-        questions: [...ranged('N6:recognize'), ...ranged('N6:check')], layout: 'spread', required: true },
+      { id: 'meadow.feed', what: 'Every animal on the meadow should get one piece of apple (one berry). The child puts the pieces on the fence (or the guest does and asks if it is enough), then the animals come and eat. If one waits or a piece is left: how many animals are there; if that does not fit either, they are counted together; at last each gets its piece one by one.',
+        questions: [...ranged('N8-same:apply'), ...ranged('N8-same:check'), ...ranged('N6:recognize'), ...ranged('N4:do')], layout: 'spread', required: true },
       { id: 'meadow.several-come', what: 'Several animals come out of the shed. How many are on the meadow now, or will there be? One piece for each.',
         questions: [...ranged('N16:apply'), ...ranged('N16:predict'), ...ranged('N16:check'), ...ranged('N16:do', [3, 5])], layout: 'spread', arriving: true },
       { id: 'meadow.several-go', what: 'Several animals go into the shed or fly away. How many are left on the meadow, or will be? One piece for each.',

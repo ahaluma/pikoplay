@@ -27,9 +27,10 @@
 //   piko(ctx), guest(ctx), say(ctx, who, v)   who speaks, and a line said by them (a list is picked)
 //   callGuest(ctx)      the guest's name as Piko calls it
 //   line(ctx, key, ...args)                   the station's line (a function is called with args; age tables picked)
-//   numberSay(n)        how a friend says the number ("Four ducks.", "Three of us.")
+//   numberSay(n, ctx)   how a friend says the number ("Four ducks.", "Three of us.")
 //   opening(ctx)        optional: before the child gets things ready (the bag is opened)
 //   vars(ctx)           optional: values for the phrasings
+//   done(ctx)           optional: after the result (the animals go back onto the meadow)
 // The lines: problem, askGuest(name), guestUnsure, tryFirst, claimEnough, right(yes), noticeWaiting(k),
 // noticeLeft(k), fits, mistake.{guessed,miscounted}, hintHowMany, hintCount, hintEach, eachTogether, total(n),
 // needN(n), addN(k), takeN(k), putOutN(n), putBack(k), fetchMore, getMore(k), keepIt, result(n).
@@ -103,7 +104,7 @@ export function oneEachScene(A) {
       // The guest claims and asks the child for help (src/play/visit.js).
       'N8-same:check': (ctx, f = ctx.facts) => ({ vars: A.vars?.(ctx), claim: pickOne(ctx, A.line(ctx, 'claimEnough')), answer: { kind: 'yesno' }, correct: f.ready === f.n, say: (v) => A.line(ctx, 'right', v) }),
       // The guest needs the number; it asks (spec.who: not Piko).
-      'N6:recognize': (ctx, f = ctx.facts) => ({ who: A.piko(ctx), vars: A.vars?.(ctx), answer: { kind: 'number', options: A.cards?.(ctx, f) ?? numberCards(f.n, f.shift, { min: 1 }) }, correct: f.n, say: A.numberSay }),
+      'N6:recognize': (ctx, f = ctx.facts) => ({ who: A.piko(ctx), vars: A.vars?.(ctx), answer: { kind: 'number', options: A.cards?.(ctx, f) ?? numberCards(f.n, f.shift, { min: 1 }) }, correct: f.n, say: (n) => A.numberSay(n, ctx) }),
       // Counting together: every tap anywhere is the next one, Piko counts along, the count ends with the total.
       'N4:do': (ctx) => ({ vars: A.vars?.(ctx), answer: { kind: 'countAlong', ids: [...A.recipients(ctx)], countAloud: true }, check: (v) => v?.counted === ctx.facts.n }),
     },
@@ -187,6 +188,7 @@ export function oneEachScene(A) {
         await A.setReady(ctx, 0);
       }
       await piko(ctx, 'result', ctx.facts.n);
+      await A.done?.(ctx);
     },
   };
 }

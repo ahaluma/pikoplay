@@ -74,7 +74,7 @@ export const always = (task, level) => level > 0 && Boolean(task.down[level - 1]
 
 // The variants above the main task this child may get now: old enough, and the main task secure up to `after`.
 export function upOf(m, task, { age = null, knowledge = {} } = {}) {
-  return (task.up ?? []).filter((u) => typeof age === 'number' && age >= u.age && secureIn(m, task, knowledge, u.after)).map((u) => u.activity);
+  return (task.up ?? []).filter((u) => typeof age === 'number' && age >= u.age && secureIn(m, task, knowledge, u.after)).map((u) => u.activity ?? u.event);
 }
 
 // The plan of a visit on this ladder: range, start level, view, and the question of every level from the start down.

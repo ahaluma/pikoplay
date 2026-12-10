@@ -35,7 +35,6 @@ export default {
   claimNow: (n) => (n === 1 ? "I think there's only one now." : `I think there are ${w(n)} now.`),
   claimLeft: (n) => (n === 1 ? 'I think one is left.' : `I think ${w(n)} are left.`),
   rightSay: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
-  skipped: ['I skipped one.', 'I missed one out.'],
   // After the child brought animals onto the meadow.
   tooMany: (k, kind) => (kind === 'blackbirds'
     ? (k === 1 ? 'One flies off again.' : `${W(k)} fly off again.`)
@@ -134,12 +133,14 @@ export default {
     blackbirds: [[['a', 'Bye, blackbirds!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, blackbirds!']]],
   },
   // ---------- Feeding at the fence (plans/crossroads-teacher-report.md, B): one piece (one berry) for each.
-  cutRule: {
-    sheep: ["I'll break the apple into pieces. One for each sheep.", 'Every sheep gets a piece of apple.'],
-    cows: ["I'll break the apple into pieces. One for each cow.", 'Every cow gets a piece of apple.'],
-    blackbirds: ["I'll put the berries out. One for each blackbird.", 'Every blackbird gets a berry.'],
+  // Getting the apple ready before the child puts the pieces on the fence (the question itself says what for).
+  cutUp: {
+    sheep: ["I'll break the apple into pieces.", 'There, the apple is in pieces.'],
+    cows: ["I'll break the apple into pieces.", 'There, the apple is in pieces.'],
+    blackbirds: ["I'll open the box of berries.", 'There, the berries are out.'],
   },
-  howManyPieces: { sheep: ['But how many pieces do I need?', 'Hmm, how many pieces is that?'], cows: ['But how many pieces do I need?', 'Hmm, how many pieces is that?'], blackbirds: ['But how many berries do I need?', 'Hmm, how many berries is that?'] },
+  // For the questions: a piece of apple, pieces of apple; berries for blackbirds.
+  foodWords: { sheep: { one: 'a piece of apple', many: 'pieces of apple' }, cows: { one: 'a piece of apple', many: 'pieces of apple' }, blackbirds: { one: 'a berry', many: 'berries' } },
   newOnesToo: { sheep: 'The new ones want a piece too.', cows: 'The new ones want a piece too.', blackbirds: 'The new ones want a berry too.' },
   stayersGet: { sheep: 'The ones that stay get a piece.', cows: 'The ones that stay get a piece.', blackbirds: 'The ones that stay get a berry.' },
   putOut: (n, kind) => `Then I'll put out ${food(n, kind)}.`,
@@ -153,7 +154,7 @@ export default {
   noticeLeft: (k, kind, at = 'fence') => (k === 1 ? `There's still ${food(1, kind).replace(/^one/, 'a')} ${LYING[at]}.` : `There are still ${food(k, kind)} ${LYING[at]}.`),
   keepIt: (k) => (k === 1 ? "I'll keep it for later." : "I'll keep them for later."),
   more: (k, kind) => `I'll put out ${food(k, kind).replace(/^one/, 'one more').replace(/^(\w+) (pieces|berries)$/, '$1 more $2')}.`,
-  mistake: { miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'], skipped: ['Oh, I left one out.', 'Oh, I skipped one.'], twice: ['Oh, I counted one twice.', 'Oops, I counted one two times.'] },
+  mistake: { miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'], guessed: ["Oh, that wasn't enough after all.", 'Oops, I only guessed.'] },
   result: (n, kind) => (n === 1 ? `One ${ONE[kind]}, ${food(1, kind)}.` : `${W(n)} ${MANY[kind]}, ${food(n, kind)}. One for each.`),
   // Bringing animals out (B3): the guest put out a piece too many, or a few.
   tooMuchFood: (k, m, kind) => `Oops, I put out ${food(k, kind)}. But there ${m === 1 ? `is only one ${ONE[kind]}` : `are only ${w(m)} ${MANY[kind]}`}.`,
@@ -171,4 +172,40 @@ export default {
   notAllInSight: ["I can't see them all.", 'Some must be behind the shed.'],
   allHere: ['They are all here.', 'Everyone is here.'],
   farmerGlad: ['All here. Thank you!', 'Wonderful, they are all here.'],
+  // ---------- The ladder (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js): what the guest says out
+  // of its own need when the visit goes down, and what Piko suggests then. Never "you did …": the guest speaks of
+  // itself.
+  problem: {
+    sheep: ['Each sheep should get one piece of apple.', "One piece for every sheep, then nobody squabbles."],
+    cows: ['Each cow should get one piece of apple.', "One piece for every cow, then nobody squabbles."],
+    blackbirds: ['Each blackbird should get one berry.', "One berry for every blackbird, then nobody squabbles."],
+  },
+  askGuest: (g, kind) => (kind === 'blackbirds'
+    ? [`${g}, can you put the berries on the fence?`, `${g}, would you put the berries out on the fence?`]
+    : [`${g}, can you put the pieces on the fence?`, `${g}, would you put the apple pieces out on the fence?`]),
+  guestUnsure: (kind) => [`How many, though? I need to know how many ${MANY[kind]} there are.`, `Hmm, how many ${MANY[kind]} are there? Otherwise I don't know how many ${kind === 'blackbirds' ? 'berries' : 'pieces'}.`],
+  tryFirst: (kind) => (kind === 'blackbirds' ? ["I'll put some berries out.", "I'll just put some berries on the fence."] : ["I'll put some pieces out.", "I'll just put some apple on the fence."]),
+  claimEnough: ["I think that's enough.", 'That should be enough for all of them.'],
+  fits: {
+    sheep: ['Listen to them munching.', 'They like it.'],
+    cows: ['Listen to them munching.', 'They like it.'],
+    blackbirds: ["They're pecking so fast!", 'They like it.'],
+  },
+  hintHowMany: (kind) => [`I'd need to know how many ${MANY[kind]} there are first.`, `How many ${MANY[kind]} are there, anyway?`],
+  hintCount: ["Now I don't know how many there are.", "Now I'm all mixed up. How many are there?"],
+  hintEach: {
+    sheep: ["Who has something already, and who hasn't?", 'Which sheep has got something already?'],
+    cows: ["Who has something already, and who hasn't?", 'Which cow has got something already?'],
+    blackbirds: ["Who has a berry already, and who hasn't?", 'Which blackbird has got one already?'],
+  },
+  eachTogether: {
+    sheep: ["Come on, let's take each sheep its piece. One for this one, one for that one.", "Let's give each sheep its piece. One for this one, one for that one."],
+    cows: ["Come on, let's take each cow its piece. One for this one, one for that one.", "Let's give each cow its piece. One for this one, one for that one."],
+    blackbirds: ["Come on, let's take each blackbird its berry. One for this one, one for that one.", "Let's give each blackbird its berry. One for this one, one for that one."],
+  },
+  needN: (n, kind) => `${W(n)} ${n === 1 ? ONE[kind] : MANY[kind]}, so we need ${food(n, kind)}.`,
+  addN: (k, kind) => `Then I'll put ${food(k, kind).replace(/^one/, 'one more').replace(/^(\w+) (pieces|berries)$/, '$1 more $2')} out.`,
+  takeN: (k, kind) => `Then I'll take ${food(k, kind)} away.`,
+  putBack: (k, kind) => `${k === 1 ? 'One is' : `${W(k)} are`} too many. I'll take ${k === 1 ? 'it' : 'them'} back.`,
+  fetchMore: (kind) => (kind === 'blackbirds' ? 'Can you put more berries out?' : 'Can you put more pieces out?'),
 };
