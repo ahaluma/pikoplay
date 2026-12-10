@@ -54,8 +54,9 @@ export function place(name, L) {
 // Nothing at the crossroads swims; things lie in front by default.
 export const LAYER = {};
 
-// The little pictures on the signs, around the origin, about 100 wide and 60 high. No words.
-const PICTURE = {
+// The little pictures on the signs, around the origin, about 100 wide and 60 high. No words. The landing page
+// shows them too (src/frame/scene.js).
+export const PICTURE = {
   home: '<path d="M-40 2 L0 -30 L40 2Z" fill="#e0524a"/><rect x="-30" y="0" width="60" height="32" fill="#f6e3c1"/><rect x="-8" y="10" width="16" height="22" rx="3" fill="#8a6248"/><rect x="-25" y="7" width="12" height="11" fill="#9fd3ea"/><rect x="13" y="7" width="12" height="11" fill="#9fd3ea"/>',
   pond: '<ellipse cy="8" rx="46" ry="22" fill="#9fd3ea" stroke="#e8d5b5" stroke-width="5"/><path d="M-12 6 q8 -10 18 0 q-8 8 -18 0z" fill="#fff"/><circle cx="8" cy="-2" r="6" fill="#fff"/><path d="M13 -2 l8 2 -8 3z" fill="#f2a23a"/>',
   // The meadow: green grass with a sheep on it and a small picnic blanket in front, for both places behind the sign.

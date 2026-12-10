@@ -179,3 +179,14 @@ test('the website pages ask for any orientation, and unlock where the lock is re
   assert.deepEqual(calls, ['unlock']);
   await followDevice(undefined);
 });
+
+test('the landing page draws the crossroads with the friends, and a sign alone, without the DOM', async () => {
+  const { crossroadsPicture, signPicture } = await import('../src/frame/scene.js');
+  const pic = crossroadsPicture({ built: ['pond'] });
+  assert.match(pic, /^<svg class="scene"/);
+  assert.match(pic, /aria-hidden="true"/);
+  assert.equal((pic.match(/class="way-sign grey"/g) ?? []).length, 3);
+  assert.match(crossroadsPicture({ label: 'Piko' }), /role="img" aria-label="Piko"/);
+  assert.match(signPicture('pond'), /#9fd3ea/);
+  assert.match(signPicture('home', { grey: true }), /opacity=".35"/);
+});

@@ -8,7 +8,7 @@ The concept puts the frame at step 4, after the pond. It was pulled forward on r
 
 | Page | What it is | Script |
 | --- | --- | --- |
-| `index.html` | landing page for parents: what PikoPlay is, the characters, the places (ready and coming), links to play, install and the parents' area | `src/frame/landing.js` |
+| `index.html` | landing page for parents: the crossroads with the friends and a board over it (as Eulentour's start board) with play, parents and install; a day with Piko in four steps; what makes PikoPlay different; the places as signpost boards (ready, by invitation, coming); the characters; the parents' area in short | `src/frame/landing.js`, `src/frame/scene.js` |
 | `play.html` | the game: one card per child, then the stations, full screen and in landscape. Start address of the installed app | `src/frame/game.js` |
 | `parents.html` | the parents' area, behind the gate | `src/frame/parents.js` |
 | `install.html` | installing on the home screen, with steps per platform | `src/frame/install.js` |
@@ -82,11 +82,17 @@ Changing the age keeps what the child has shown. New characters (kangaroo, pengu
 
 `parents.html`. Behind the **parents' gate**: a written multiplication of two numbers from 3 to 9 ("What is 7 times 6?"), which small children neither read nor solve. A wrong answer brings a new task. Once solved, the area stays open for five minutes in this browser session (`src/frame/gate.js`).
 
-- **Your children:** a card per child with age, a line about what it practises, and today's play time. Add a child.
-- **A child:** an idea for everyday life (the `parents.tip` of the activity that practises what comes now), what the child is practising, what comes next (up to three skills), and what it has shown securely, all from the controller (`src/frame/report.js`), as skill names, never as scores. Edit, play again today, start learning from scratch, remove.
-- **Data on this device:** whether the browser keeps the data permanently (and a button to ask for it), download a backup file, load a backup (replaces everything, after asking), delete everything. Every deletion asks once, in place.
-- **This device:** speech, a voice per language, offline ([what a device needs](#what-a-device-needs)).
-- **Help:** how it works, why nobody says "wrong" (every answer is played out in the world and the solution comes at the end), how the game finds the right step (the ladder of a main task: entry by age, help steps below, one step up after a visit solved without help, larger numbers once the main task is secure), good to know, what a device needs, privacy, install and offline.
+The area is ordered in three levels, as Eulentour's parents' view (`js/quer/elternblick.js`): on opening, parents see only their children; everything else is one tap deeper.
+
+- **Your children:** a card per child with the face, name and age, a line about what it practises, today's play time and an idea for everyday life (the `parents.tip` of the activity that practises what comes now). A tap opens the child. Add a child (up to six).
+- **Play it yourself:** "The best way to get to know PikoPlay: play a round yourself, then take the ideas into everyday life." The age and places are folded under "Choose an age and places"; the runs played so far are listed with their reports ([below](#playing-it-yourself)).
+- **Help & info:** a quiet list of parts, all closed at first: how PikoPlay works, why nobody says "wrong" (every answer is played out in the world and the solution comes at the end), how the game finds the right step (the ladder of a main task: entry by age, help steps below, one step up after a visit solved without help, larger numbers once the main task is secure), good to know while playing, **this device** (speech, a voice per language, offline; [what a device needs](#what-a-device-needs)), what a device needs, the language of the website (only with more than one), **data on this device** (whether the browser keeps the data permanently and a button to ask for it, download a backup, load a backup, delete everything), privacy, install and offline. "Data on this device" is open while there is no child, because loading a backup is then the one thing to do. "This device" opens by itself when something keeps the game silent (an app's built-in browser, no speech, no voice for a child's language).
+
+**A child** (`#child/<id>`): the face, name, the line from the card (age, character, minutes a day) and what it practises, then three tabs. The tab is in the address (`#child/<id>/profile`), so Cancel and Save in the form come back to it.
+
+- **Learning:** the idea for everyday life, what the child is practising, what comes next (up to three skills) and what it has shown securely, all from the controller (`src/frame/report.js`), as skill names, never as scores.
+- **Profile:** name, whether the name is said aloud, age, sex, character, play time, counts safely up to, language of the game (only with more than one), today's play time. Edit, and "Play again today" when the time is used up.
+- **Data:** download a backup (it holds all children of the device), start learning from scratch, remove the child. Every deletion asks once, in place.
 
 ## Playing it yourself
 
