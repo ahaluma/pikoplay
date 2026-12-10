@@ -6,7 +6,7 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export default {
   words: { things: 'toys', figure: 'Piko', place: 'under the bed', singular: {} },
-  things: { toys: 'toys', blocks: 'blocks', ball: 'ball', teddy: 'teddy' },
+  things: { toys: 'toys', blocks: 'blocks', ball: 'ball', teddy: 'teddy', halves: 'triangles' },
 
   // ---------- Arriving (Eulentour a.an.*)
   arrive: [
@@ -48,6 +48,15 @@ export default {
   nowFits: ['If we turn it, it fits.', 'Now it fits. We only had to turn it.'],
   otherShape: "Even if we turn it, it doesn't fit. It's a different shape.",
   notHere: "It doesn't fit in here.",
+  guestNoFit: ["That doesn't fit.", "Hmm, that doesn't fit."],
+  iTurn: ["I'll turn it once.", "Look, I'll turn it round once."],
+  squareLost: ['The block with four corners is gone.', 'Where is the square block?'],
+  twoHalves: ['There are two triangles under the bed.', 'Look, here are two triangles.'],
+  halvesFitClaim: 'The two triangles fit together into the hole with four corners.',
+  halvesNeverClaim: 'Triangles never fit into the hole with four corners.',
+  tryHalves: ["Let's try it.", "We'll put them in."],
+  halvesResult: ['Two triangles together make a square.', 'The two triangles together fill the hole with four corners.'],
+  halvesMistake: ['Oh, they do fit together.', 'Oh I see. Together they fit.'],
   holeIs: { round: 'The hole is round. The round block fits.', three: 'The hole has three corners. The triangle fits.', four: 'The hole has four corners. The square fits.' },
   restBlocks: ['The other blocks go in too.', 'In go the other blocks.'],
 

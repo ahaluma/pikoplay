@@ -692,6 +692,18 @@ export default {
     big: ['{who} is sure about the shape. Is that right?', 'Look at the shape. Is {who} right?'],
     school: ['{who} is sure what shape this is. Is that right?', 'Look at the shape closely. Is {who} right?'],
   },
+  'S5:do': {
+    little: ['Put the pieces in the shape.', 'Will you put the pieces in?'],
+    middle: ['Will you put the pieces in so the shape is full?', 'Put the pieces in the shape.'],
+    big: ['Will you fit the pieces together so the shape is full?', 'Put the pieces in so there is no gap.'],
+    school: ['Will you fit the pieces together so the shape is filled up?', 'Can you fill the shape with these pieces?'],
+  },
+  'S5:check': {
+    little: ['{who} says so. Is that right?', 'Is {who} right?'],
+    middle: ['{who} says the pieces fit together. Is that right?', 'Is {who} right about the pieces?'],
+    big: ['{who} is sure about the pieces. Is that right?', 'Look at the shape. Is {who} right?'],
+    school: ['{who} is sure about how the pieces fit. Is that right?', 'Look at the shape closely. Is {who} right?'],
+  },
   'G8:predict': {
     little: ['Will it roll down?', 'Does it roll?'],
     middle: ['Will this block roll down the slope?', 'Look at the block. Will it roll?'],

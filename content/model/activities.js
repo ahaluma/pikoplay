@@ -772,7 +772,9 @@ export default [
     ],
   },
   {
-    // The shape box (14c): the blocks go into the shape box. Its levels and the level up come with its rebuild.
+    // The shape box (14c): every block into its hole. Levels down within the visit: a block that does not fit
+    // stays on top and the guest says so, the child tries another; then Piko says what the hole looks like and turns
+    // a turned block once. Above it, from 5: the block with four corners is lost; do two triangles fill its hole?
     id: 'shape-box',
     name: 'The shape box',
     station: 'home',
@@ -781,17 +783,20 @@ export default [
     guests: [1, 1],
     occasions: ['The blocks fell out of the shape box.', 'The shape box is empty, and the blocks lie on the floor.'],
     orders: [
-      ['shape-box.shapes'],
+      // The blocks into the shape box, then from 5 the lost block's hole filled with two halves (S5).
+      ['shape-box.shapes', 'shape-box.square'],
     ],
     parents: {
       why: 'Fitting a block into its hole means looking at shapes, and sometimes turning a block in your head first.',
       tip: 'Play with a shape box together and ask: Which one fits here? Does it fit if we turn it?',
     },
     open: [],
-    end: 'every block is in the shape box',
+    end: 'every hole of the shape box is filled',
     events: [
       { id: 'shape-box.shapes', what: 'The blocks go into the shape box. Which block fits this hole? Will it fit if we turn it?',
         questions: ['S4:recognize', 'S6:predict'], layout: 'row', required: true },
+      { id: 'shape-box.square', what: 'From 5: the block with four corners is lost, but two triangles lie under the bed. Do they fit together into its hole? Put them in.',
+        questions: ['S5:do', 'S5:check'], layout: 'row' },
     ],
   },
   {
