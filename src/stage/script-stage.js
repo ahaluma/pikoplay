@@ -220,8 +220,11 @@ export class ScriptStage {
     return this.stage.look(this.key(c), goal);
   }
 
-  say(c, text) {
-    return this.stage.say(this.key(c), text);
+  // at: { name: thing id, character or place } for the pointing marks of the line ({@name},
+  // src/stage/pointer.js): the character points at each while it speaks of it.
+  say(c, text, { at = null } = {}) {
+    const point = at && ((name) => (at[name] == null ? this.stage.unpoint(this.key(c)) : this.pointWith(c, at[name])));
+    return this.stage.say(this.key(c), text, { point });
   }
 
   wait(ms) {

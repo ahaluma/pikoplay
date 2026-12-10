@@ -10,6 +10,8 @@
 const SINGULAR = { landen: 'landet', kommen: 'kommt', kamen: 'kam', fliegen: 'fliegt', gehen: 'geht', sitzen: 'sitzt' };
 
 export default {
+  // Words that point at a thing: a line with one of them needs a pointing mark ({@name}, src/stage/pointer.js).
+  pointing: /\b(das hier|der hier|die hier|den hier|dieses hier|dieser hier|die da|der da|das da)\b/i,
   one: [
     [/(?<![\p{L}\d])1 sind\b/gu, '1 ist'], [/\bsind 1 (?!\p{L}+e?n\b)/gu, 'ist 1 '], [/(?<![\p{L}\d])1 waren\b/gu, '1 war'],
     [/(?<![\p{L}\d])1 kommen\b/gu, '1 kommt'], [/(?<![\p{L}\d])1 fliegen\b/gu, '1 fliegt'], [/(?<![\p{L}\d])1 gehen\b/gu, '1 geht'],

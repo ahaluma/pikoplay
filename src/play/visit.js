@@ -54,6 +54,7 @@ import { CHARACTERS } from '../../content/characters.js';
 import { PACKS, table } from '../../content/lang/index.js';
 import { language, SOURCE } from '../core/languages.js';
 import { greetingsNow, speak } from '../core/greeting-pattern.js';
+import { plain } from '../stage/pointer.js';
 
 // Without an answer for this long the scene goes on, and nothing is recorded.
 export const WAIT_MS = 30000;
@@ -154,24 +155,26 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     pick: (list) => list[Math.floor(random() * list.length)],
     // Somebody says a sentence. role: 'player' | 'piko' | 'guest'.
     // keep: the sentence stays with this speaker whatever was said before (a script pins what only they can say).
-    async say(role, text, { keep = false } = {}) {
+    // at: what the line's pointing marks mean ({@name}, src/stage/pointer.js): { name: thing id }.
+    async say(role, text, { keep = false, at = null } = {}) {
       // Piko may talk as much as the child needs, a monologue included (decided 9 December 2026). The guest does
       // not lecture: a third sentence in a row goes to Piko, unless it speaks of the guest themselves ("I will
       // get the spoons."), belongs to what they are doing (counting) or is part of a question.
-      const counting = /^[\p{L}-]+[.!]$/u.test(text);
-      if (role === PARTNER && ctx.turn?.who === role && ctx.turn.n >= 2 && roles.includes(TEACHER) && !keep && !counting && !ctx.keepSpeaker && !OWN.test(text)) role = TEACHER;
+      const counting = /^[\p{L}-]+[.!]$/u.test(plain(text));
+      if (role === PARTNER && ctx.turn?.who === role && ctx.turn.n >= 2 && roles.includes(TEACHER) && !keep && !counting && !ctx.keepSpeaker && !OWN.test(plain(text))) role = TEACHER;
       if (!counting) ctx.turn = ctx.turn?.who === role ? { who: role, n: ctx.turn.n + 1 } : { who: role, n: 1 };
       ctx.talk = said(ctx.talk, role);
-      await stage.say(character[role], withGreeting(text, character[role]));
+      await stage.say(character[role], withGreeting(text, character[role]), at ? { at } : undefined);
     },
     // Story talk anybody may say (arriving, noticing, enjoying): of the given roles (default all present),
     // somebody other than the one who spoke last, by chance, so that it sounds like friends on an outing. Never
     // the player's character: it only asks, or says the child's answer (docs/concept.md).
-    async anyone(text, among = roles) {
+    // at: what the line's pointing marks mean, as for say.
+    async anyone(text, among = roles, { at = null } = {}) {
       const may = among.filter((r) => roles.includes(r) && r !== 'player');
       const others = may.filter((r) => r !== ctx.turn?.who);
       const who = ctx.pick(others.length ? others : may.length ? may : [TEACHER]);
-      await ctx.say(who, text);
+      await ctx.say(who, text, { at });
       return who;
     },
     // Who brings an item today. Bringing rotates through everybody present, the player's character too

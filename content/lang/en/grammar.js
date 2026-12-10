@@ -7,6 +7,8 @@
 //   sentence  what a question phrasing must not do (content/model/index.js, checkSentence): a question tag
 //             at the end, a negative question, an interjection or verdict, words on how to operate the game
 export default {
+  // Words that point at a thing: a line with one of them needs a pointing mark ({@name}, src/stage/pointer.js).
+  pointing: /\b(this one|that one|these ones|those ones)\b/i,
   one: [[/\b1 (more )?are\b/g, '1 $1is'], [/\b1 (more )?come\b/g, '1 $1comes'], [/\b1 fly\b/g, '1 flies'], [/\b1 go\b/g, '1 goes'], [/\b1 sit\b/g, '1 sits'], [/\b([Tt])here are 1(?!\d)/g, '$1here is 1'], [/\b([Tt])here were 1(?!\d)/g, '$1here was 1']],
   // A question to the child begins with the child's name: "Mia, how many ducks are there?" The sentence goes on
   // in lower case after the name, unless it begins with a name or "I".

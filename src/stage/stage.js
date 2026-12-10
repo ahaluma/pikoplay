@@ -12,7 +12,7 @@ import { Speaker } from './speech.js';
 import { language, SOURCE } from '../core/languages.js';
 import { PACKS } from '../../content/lang/index.js';
 import { packFront, packBack, opening, hasPouch } from './packs.js';
-import { POINTER_COLOUR, pointerShape } from './pointer.js';
+import { POINTER_COLOUR, pointerShape, plain, pieces } from './pointer.js';
 
 // From back to front.
 export const LAYERS = ['world', 'ground', 'water', 'figures', 'front', 'things', 'bubbles', 'hints', 'rings'];
@@ -435,12 +435,27 @@ export class Stage {
   // same way: nobody leads. answer: the sentence answers a maths question; then a bubble next to the head shows
   // the answer as a picture (a number, a thumb) and stays until somebody else speaks or hush() is called.
   // Without answer there is no bubble.
-  async say(key, text, { answer = '' } = {}) {
+  //
+  // A line with pointing marks ({@name}, src/stage/pointer.js) is spoken piece by piece: before each piece the
+  // character points with point(name) at what the piece means; afterwards its pointer goes. Without point the
+  // marks are only left out.
+  async say(key, text, { answer = '', point = null } = {}) {
     this.answerBubble?.remove();
     this.answerBubble = answer ? this.bubble(key, answer, false) : null;
-    if (this.speaker.captions) this.showCaption(key, text);
+    if (this.speaker.captions) this.showCaption(key, plain(text));
     else this.caption.classList.remove('on');
-    await this.speaks(key, text);
+    const parts = point ? pieces(text) : [];
+    if (parts.some((p) => p.at)) {
+      try {
+        for (const p of parts) {
+          if (p.at) await point(p.at);
+          else this.unpoint(key);
+          await this.speaks(key, p.text);
+        }
+      } finally {
+        this.unpoint(key);
+      }
+    } else await this.speaks(key, plain(text));
     if (answer) await wait(500);
   }
 
