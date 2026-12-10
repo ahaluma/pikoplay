@@ -32,10 +32,6 @@ export default {
   snap: ['Snap! {baby} caught the fly.', 'Snap! {baby} likes the fly.'],
 
   // ---------- A friend counts along (Eulentour f.ichZaehle, f.nochmalZaehlen)
-  iCount: "I'll count along while {baby} hops.",
-  landedOn: (n) => `Now he is on ${the(n)}.`,
-  countAgain: "I'll count again.",
-  sitsOn: (n) => `He is sitting on ${the(n)} now.`,
 
   // ---------- One pad further (Eulentour f.zaehlenMit, f.dann)
   weCountAlong: ['{baby} always hops one pad further. We count along.', "{baby} hops one pad at a time. Let's count along."],
@@ -45,8 +41,6 @@ export default {
   // ---------- Where is the four (Eulentour f.wohin, f.hier, f.ichDa)
   whereTo: ["{baby} doesn't know where to go.", '{baby} looks around. Where should he go?'],
   thereIs: (n) => `There is ${the(n)}.`,
-  thisIs: (n) => `This is ${the(n)}.`,
-  hereIs: (n) => `Here is ${the(n)}.`,
 
   // ---------- The leaf (Eulentour f.wind, f.laub, f.unterIst)
   wind: ['The wind blows a leaf onto the pond.', 'Whoosh! A leaf blows onto the pond.'],
@@ -57,7 +51,6 @@ export default {
   fliesAhead: ['A fly is buzzing up ahead. {baby} wants to go forward.', "There's a fly further along. {baby} wants to go there."],
   noFlyHere: ["There's no fly here.", "There's no fly back here."],
   isBigger: (a, b) => `${cap(the(a))} is bigger than ${the(b)}.`,
-  isSmaller: (a, b) => `${cap(the(a))} is smaller than ${the(b)}.`,
 
   // ---------- Forward and back (Eulentour f.blaetterVor, f.blaetterZurueck, f.hintenFliege, f.ichLandet)
   padsForward: (n) => `{baby}, hop ${pads(n)} forward!`,
@@ -68,9 +61,6 @@ export default {
   // ---------- The fly (Eulentour f.fliegeSitzt, f.ichBrauche, f.waren)
   flySits: (n) => `The fly is sitting on ${the(n)}.`,
   needsHops: (n) => `He needs ${hops(n)}.`,
-  notThereYet: "He isn't there yet. He hops on.",
-  tooFar: 'Oops, that was too far. He hops back.',
-  thatWere: (n) => (n === 1 ? 'That was one hop.' : `That was ${hops(n)}.`),
 
   // ---------- Tired (Eulentour f.muede, f.fehlt)
   tired: ['{baby} is getting a little tired.', '{baby} is tired from all that hopping.'],
@@ -87,6 +77,45 @@ export default {
     [['a', 'Bye, little frog.'], ['p', 'Shall we go back?'], ['a', "Yes. {Come|Come} on, let's go back to the bridge."]],
     [['a', 'Now he is with his mum again.'], ['b?', 'Bye, {baby}!'], ['p', 'Where are we going now?'], ['a', 'Back over the bridge.']],
   ],
+
+  // ---------- Piko as teacher (plans/playground-teacher-report.md, section C)
+  readTogether: ["Shall we read the numbers together? You tap, and I'll read them.", "Let's read the numbers together. You tap, and I'll read them."],
+  thenTogether: "You tap, and I'll say the numbers with you.",
+  countHopsTogether: "Shall we count the hops together? You tap, and I'll count.",
+  mumCalls: ['His mum calls: Where are you, {baby}?', 'His mum is calling for {baby}. She wants to know where he is.'],
+  iCount: "I'll count along while {baby} hops, and call it to his mum.",
+  landedOn: (n) => `Mum, he's on ${the(n)}!`,
+  mumLooks: (n) => `His mum looks over to ${the(n)}.`,
+  croakHere: 'Croak! {baby} croaks from his pad, and his mum turns to him.',
+  iSkipped: 'Oh, I skipped one.',
+  pipOn: (n) => `{baby} sits on ${the(n)}.`,
+  notNext: "That wasn't the next pad.",
+  isThis: (n) => `Is this ${the(n)}?`,
+  foundResult: (n) => `Here is ${the(n)}. {baby} sits on ${the(n)}.`,
+  mumCantSee: "His mum can't see him. We'll call it to her.",
+  onThe: (n) => `On ${the(n)}!`,
+  wrongPad: "She's looking at the wrong pad.",
+  onlyIfCalled: '{baby} wants to hop onto the leaf. But he only hops if we call the number.',
+  notOnLeaf: "He isn't on the leaf.",
+  underWas: (n) => `Under the leaf was ${the(n)}.`,
+  flyWillSit: ['The fly will sit where you say.', 'Wherever you say, the fly will sit there.'],
+  flyOverThere: 'The fly is over there!',
+  flyComes: 'The fly buzzes over to {baby}.',
+  forwardResult: (p, k, q) => `${cap(NUMBER[p])} and ${NUMBER[k]} more. {baby} sits on ${the(q)}.`,
+  backResult: (p, k, q) => `${cap(NUMBER[p])} and ${NUMBER[k]} back. {baby} sits on ${the(q)}.`,
+  notThereYet: "He's not there yet.",
+  tooFar: 'Oops, too far.',
+  toFly: (k) => `${cap(hops(k))} to the fly.`,
+  notHomeYet: "He's not home yet.",
+  intoWater: 'Splash! {baby} hopped into the water. He climbs back onto his pad.',
+  hoppedPast: 'Oops, he hopped right past.',
+  homeResult: (k) => (k === 1 ? 'One more hop. {baby} is home.' : `${cap(NUMBER[k])} more hops. {baby} is home.`),
+  nameClaim: (name) => `Today he is ${name}, I'm sure. I'll call him.`,
+  callName: (name) => `${name}!`,
+  noTurn: "He doesn't turn round.",
+  mixedUp: "He doesn't hear me. I mixed the names up.",
+  callToday: '{baby}!',
+  turns: 'He turns round. Croak!',
 
   // ---------- What is he called today? (Eulentour f.name.*; src/core/frog-name.js) What the guest says, the
   // player's character says without a guest, but only as a question (player*).
@@ -119,7 +148,6 @@ export default {
   playerSuspect: ['Do the names come in a pattern?', 'Is there a pattern in it?'],
   nameWatch: { little: ["We'll listen well."], middle: ["Next time we'll listen really well.", "Let's see what his name is next time."] },
   nameSeeIf: { little: ["We'll listen well."], middle: ["Let's see if the names follow the pattern again.", "Let's see what Piko calls him today."] },
-  nameClaim: (name) => `Today he is ${name}, I'm sure.`,
   nameToday: ['Today his name is {baby}.'],
   namePattern: {
     AB: { little: ['One time {a}. Next time {b}.'], middle: ["One time {a}, the next time {b}. That's what I call him."] },
