@@ -23,10 +23,9 @@ import hideSeek from './hide-seek.js';
 import shapeBox from './shape-box.js';
 import buildStairs from './build-stairs.js';
 import softShapes from './soft-shapes.js';
+import { ROOM } from './rooms.js';
 
 export const SCRIPTS = { 'bake-order': bakeOrder, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'hide-seek': hideSeek, 'shape-box': shapeBox, 'build-stairs': buildStairs, 'soft-shapes': softShapes };
-// Which room each activity plays in (src/stage/backdrops/home.js).
-const ROOM = { 'bake-order': 'kitchen', 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom', 'hide-seek': 'bedroom', 'shape-box': 'bedroom', 'build-stairs': 'jumping', 'soft-shapes': 'jumping' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -41,8 +40,9 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const stage = new Stage(root, { speaker });
   speaker.wake();
   // The kids' room is the boy's or the girl's room, as in Eulentour (the girl's when the parents gave no sex).
-  const backdrop = homeBackdrop(ROOM[plan.activity], { boy: profile.sex === 'boy' });
-  const scripted = new ScriptStage(stage, { backdrop, toStage, scale: SCALE });
+  // Every visit starts in the kids' room and goes through at least two rooms (src/stations/home/rooms.js).
+  const room = (part) => homeBackdrop(part, { boy: profile.sex === 'boy' });
+  const scripted = new ScriptStage(stage, { backdrop: room(ROOM[plan.activity]), rooms: room, toStage, scale: SCALE });
   const out = { ask: askOut ?? (() => false), invite, stay: false, treehouse: false };
   const result = await playVisit({
     model, sm, plan: { ...plan, out }, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },

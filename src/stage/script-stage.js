@@ -22,15 +22,17 @@ export const isAnswer = (v) => v === null || typeof v !== 'object' || v.next || 
 
 export class ScriptStage {
   // stage: a Stage. backdrop: what stage.showStation() shows. toStage: script units to stage units, with one
-  // uniform scale (pictures are scaled the same, so places on them fit).
-  constructor(stage, { backdrop, toStage, scale = 1 }) {
-    Object.assign(this, { stage, scenery: backdrop, toStage, unit: scale, things: new Map(), role: {} });
+  // uniform scale (pictures are scaled the same, so places on them fit). rooms: (name) => another backdrop of the
+  // same place, for a station that goes from room to room (home: src/stations/home/rooms.js).
+  constructor(stage, { backdrop, toStage, scale = 1, rooms = null }) {
+    Object.assign(this, { stage, scenery: backdrop, rooms, toStage, unit: scale, things: new Map(), role: {} });
   }
 
   // ---------- Things
 
-  backdrop() {
-    this.stage.showStation(this.scenery);
+  // Shows the station's backdrop, or another room of it (room: a name rooms() knows), and empties the scene.
+  backdrop(room = null) {
+    this.stage.showStation(room && this.rooms ? this.rooms(room) : this.scenery);
     this.things.clear();
     this.role = {};
   }

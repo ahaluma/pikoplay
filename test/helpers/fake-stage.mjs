@@ -41,7 +41,8 @@ export function fakeStage({ answer = null, seats = null } = {}) {
   };
   return {
     log, things,
-    backdrop() {},
+    // A room change (src/stations/home/rooms.js) is logged; the station's own backdrop is not.
+    backdrop(room = null) { if (room) log.push({ room }); },
     async add(id, svg, at) { if (things.has(id)) throw new Error(`Thing ${id} exists`); things.set(id, { at, visible: true }); },
     async move(id, at) { const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); t.at = at; },
     change(id) { if (!things.has(id)) throw new Error(`No thing ${id}`); },

@@ -12,6 +12,7 @@ import { takeUp } from '../../play/visit.js';
 import { TOY_KINDS, BLOCK_SHAPES } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut } from './go-out.js';
+import { kitchenAfter, moveOn } from './rooms.js';
 import { LINES } from './tidy-lines.js';
 import PHRASINGS from './tidy-phrasings.js';
 import {
@@ -564,8 +565,10 @@ export default {
       ctx.stage.put(ctx.character(v.hider), HIDE[v.hidden]);
       await ctx.stage.walk(ctx.character(v.hider), ROOM_STAND[v.hider], 700);
     }
-    // Going on (Eulentour a.ab.*, z.raus, z.rausJa).
-    await goOut(ctx, () => talk(ctx, 'moveOn'));
+    // Every visit plays in two rooms at least (src/stations/home/rooms.js): on to the kitchen for a drink, and
+    // going on from there (Eulentour a.ab.*, z.raus, z.rausJa).
+    await kitchenAfter(ctx);
+    await goOut(ctx, () => moveOn(ctx));
   },
   events: { 'tidy-room.toys': events['tidy-room.toys'] },
 };
