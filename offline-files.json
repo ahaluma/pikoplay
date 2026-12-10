@@ -244,6 +244,7 @@
  "src/stations/pond/phrasings.js",
  "src/stations/pond/phrasings/de.js",
  "src/stations/pond/phrasings/en.js",
+ "src/stations/pond/pick-flowers.js",
  "src/stations/pond/scene.js",
  "src/stations/pond/share-crumbs.js",
  "src/stations/story.js",

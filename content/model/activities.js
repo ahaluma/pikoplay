@@ -723,37 +723,50 @@ export default [
     ],
   },
   {
+    // Flowers by the path (station 3a of the flow of 10 December 2026): we want a big bunch, and flowers bloom on
+    // two meadows by the path, both on our side. Where are more?
+    id: 'pick-flowers',
+    name: 'Flowers by the path',
+    station: 'pond',
+    setting: 'pick-flowers',
+    twins: [],
+    guests: [1, 1],
+    ranges: [],
+    occasions: ['Flowers bloom on both sides of the path. We want a big bunch.', 'A big bunch of flowers for the nest.'],
+    parents: {
+      why: 'Where are more? Comparing two amounts at a glance comes before counting them.',
+      tip: 'On a walk, ask: Where are more flowers, here or there? Then pick where there are many.',
+    },
+    open: [{ id: 'pick-flowers.smell', what: 'The friends smell the flowers.' }],
+    end: 'everybody has flowers, and the bunch is big',
+    events: [
+      { id: 'pick-flowers.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are more? Or the guest points: more here. We pick where it was said; a tiny bunch shows it, and we go over to the other meadow.',
+        questions: ['N1-more:recognize', 'N1-more:check'], layout: 'side-by-side', required: true },
+    ],
+  },
+  {
+    // The board over the ditch (station 3b): we want to get across dry, and the board must lie on both banks.
+    // Two boards side by side: which one is longer?
     id: 'cross-ditch',
     name: 'Over the ditch',
     station: 'pond',
     setting: 'cross-ditch',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5],
-    occasions: ['The path ends at a ditch. Over there, flowers are blooming.', 'The ditch is too wide to jump. We lay a board across.'],
-    orders: [
-      // The flowers over there, two boards compared, which board reaches across, the footprints.
-      ['cross-ditch.flowers', 'cross-ditch.compare', 'cross-ditch.across', 'cross-ditch.cross'],
-      // Two boards compared, the boards in a row, which board reaches across, the footprints.
-      ['cross-ditch.compare', 'cross-ditch.row', 'cross-ditch.across', 'cross-ditch.cross'],
-    ],
+    ranges: [],
+    occasions: ['The path ends at a ditch, too wide to jump. We lay a board across.', 'Two boards lie by the ditch. Which one reaches?'],
+    orders: [['cross-ditch.compare', 'cross-ditch.across']],
     parents: {
-      why: 'Longer, shorter, the same: measuring begins with laying things side by side at one end.',
-      tip: 'Collect sticks with your child and ask: Which one is longer? How many steps long is the path?',
+      why: 'Longer, shorter: measuring begins with laying things side by side at one end.',
+      tip: 'Collect sticks with your child and ask: Which one is longer? Lay them side by side to see.',
     },
     open: [],
-    end: 'the board lies across the ditch, and everybody is over there with the flowers',
+    end: 'the board lies across the ditch, and everybody is over there',
     events: [
-      { id: 'cross-ditch.flowers', what: 'We want a big bunch of flowers: over there are many, here only a few. Where are more? Where are fewer, to leave them alone?',
-        questions: ['N1-more:recognize', 'N1-fewer:recognize', 'N1-more:check'], layout: 'side-by-side' },
-      { id: 'cross-ditch.compare', what: 'Two boards lie askew. Push them to the stick: we need the longer one, which one shall we take?',
-        questions: ['M1:do', 'M1:recognize'], layout: 'side-by-side' },
-      { id: 'cross-ditch.row', what: 'The guest lays the boards in a row from short to long, sometimes with two swapped. Is the last one the longest?',
-        questions: ['M2:check'], layout: 'row' },
-      { id: 'cross-ditch.across', what: 'The guest says: this board reaches across. It is tried; a short one slips into the water.',
+      { id: 'cross-ditch.compare', what: 'Two boards lie askew. Push them to the stick, or say which one is longer; that one is tried first.',
+        questions: ['M1:do', 'M1:recognize'], layout: 'side-by-side', required: true },
+      { id: 'cross-ditch.across', what: 'The guest says: this board reaches across. It is tried; a short one slips into the water and the long one holds.',
         questions: ['M1:check'], layout: 'side-by-side', required: true },
-      { id: 'cross-ditch.cross', what: 'Piko walks over the board and leaves wet footprints; the guest steps exactly in them. How many steps does the guest need?',
-        questions: ['M5:apply', ...ranged('N6:check', [3, 5])], layout: 'row', required: true },
     ],
   },
   {
