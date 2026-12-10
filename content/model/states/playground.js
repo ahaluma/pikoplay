@@ -57,13 +57,12 @@ export default [
       'frog-pond.find': () => null,
     },
   }),
-  // At the seesaw and the sandpit. Comparing weight and length and measuring with buckets have no number range,
-  // nor has sharing the sand cakes (two for each of us). Who sits where, the buckets and the cakes are the
-  // script's business.
-  sequence({
-    activity: 'seesaw-sandpit',
+  // At the seesaw and in the sandpit. Comparing weight and measuring with buckets have no number range. Who sits
+  // where and the buckets are the script's business.
+  ...['seesaw', 'sandpit'].map((activity) => sequence({
+    activity,
     start: ({ guests }) => ({ people: 2 + guests }),
     samples: [{ guests: 1 }, { guests: 1 }],
     numberOf: () => null,
-  }),
+  })),
 ];

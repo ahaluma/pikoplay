@@ -1,24 +1,27 @@
-// The seesaw and the sandpit (content/model/activities.js): the last part of the playground from Eulentour S4,
-// kept small (docs/station-plans.md, the playground). "The seesaw is free." The guest and the player's character
-// sit on it (a child of the playground joins when there is no guest). One side goes down, and it does not go up
-// and down; Piko sits on the light side, and now it seesaws. At the measuring stick by the big slide: "Am I big
-// enough for the big slide?" In the sandpit, whoever's turn it is fetches the buckets and the mould. Buckets and
-// mould are see-through: the mould has a line for each part, the small bucket fills one part, the big one more.
-// The full mould makes sand cakes, which are shared.
+// The seesaw and the sandpit (content/model/activities.js; station 11 of the flow of 10 December 2026, split into
+// two activities): the last part of the playground from Eulentour S4, kept small.
+//   11a "The seesaw" (seesaw): "The seesaw is free." The guest and the player's character sit on it (a child of
+//       the playground joins when there is no guest). One side goes down, and it does not go up and down. The main
+//       task: the seesaw should go up and down, who sits where? Piko sits on the side the child says is lighter.
+//       Levels down (plans/hauptaufgabe-stufen-konzept.md): 1. the guest says its side always stays down (or the
+//       child's), and the child says again; 2. Piko sits down on the other side too, and it shows.
+//   11b "The bucket" (sandpit): whoever's turn it is fetches the buckets and the mould. Buckets and mould are
+//       see-through: the mould has a line for each part, the small bucket fills one part, the big one more. The
+//       main task: how often must the small one still pour until the mould is full? Levels down: 1. the guest asks
+//       whether it is full yet, and the child says again; 2. we pour on together, pour by pour.
+// The measuring stick by the big slide and the sand cakes are struck (approved 10 December 2026).
 //
-// Piko is the teacher (plans/playground-teacher-report.md, section D, agreed 10 December 2026). Nobody judges an
-// answer; every answer is tried out. The old tyre goes under the side the child says will go down; Piko sits on the
-// other side from the one the child or the guest names heavier; Piko's wing on the head shows whether it reaches
-// the line; the guest fills the mould with the bucket the child picks and Piko a second one with the other; the
-// small bucket pours as often as the child says; the cakes stay where the child puts them. If it does not fit, the
-// guest notices, we look or count together, the child moves a cake where it can, and Piko says the result after
-// every answer.
+// Piko is the teacher. Nobody judges an answer; every answer is tried out. The old tyre goes under the side the
+// child says will go down; Piko sits on the other side from the one the child or the guest names heavier; the
+// guest fills the mould with the bucket the child picks and Piko a second one with the other; the small bucket
+// pours as often as the child says. If it does not fit, the guest notices, we look or count together, and Piko
+// says the result after every answer.
 import { CHARACTERS, PICKABLE } from '../../../content/characters.js';
-import { characterName, HAND_WAIT_MS } from '../../play/visit.js';
+import { characterName, HAND_WAIT_MS, takeUp } from '../../play/visit.js';
 import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './seesaw-lines.js';
 import PHRASINGS from './seesaw-phrasings.js';
-import { STAND, OFF, RIDE, SEESAW_AT, BY, STICK_AT, STICK_FOOT, SAND, HEAP, MOULD, MOULD2, TYRE, BUCKET, OVER, CAKE, SHARE, SEESAW_PICTURES as P, SEESAW_SIZE as SIZE } from './scene.js';
+import { STAND, OFF, RIDE, SEESAW_AT, BY, SAND, HEAP, MOULD, MOULD2, TYRE, BUCKET, OVER, SEESAW_PICTURES as P, SEESAW_SIZE as SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
 const MOVE = 450;
@@ -151,12 +154,12 @@ async function toSandpit(ctx) {
   if (v.inSand) return;
   await rideTogether(ctx);
   v.inSand = true;
-  if (!partner(ctx).role) {
+  if (!partner(ctx).role && partner(ctx).c) {
     await ctx.stage.say(partner(ctx).c, L().byeKid);
     await ctx.stage.walk(partner(ctx).c, OFF.right, 1500);
   }
   await Promise.all(ctx.roles.map((r, j) => ctx.stage.walk(ctx.character(r), SAND[j], 1500 + j * 200)));
-  // The camera comes close to the sandpit, so buckets, mould and cakes are big enough to move with a finger.
+  // The camera comes close to the sandpit, so buckets and mould are big enough to move with a finger.
   await ctx.stage.view('sandpit');
   await tell(ctx, 'bake');
   const getter = ctx.brings('buckets');
@@ -224,70 +227,13 @@ async function fillWith(ctx, e, who = null, mould = 'mould') {
   return n;
 }
 
-// Whatever happened before, the mould is full before the cakes: quietly, with the big bucket.
-async function ensureFull(ctx) {
-  await toSandpit(ctx);
-  await setUpSand(ctx, 'which');
-  const s = ctx.v.sand;
-  if (s.inBig) { ctx.stage.change(bucketId(1), P.bucket(s.cap[1], s.inBig)); await pour(ctx, 1); await putBack(ctx, 1); }
-  if (s.full < s.parts) await fillWith(ctx, 1);
-}
-
-// The full mould makes the sand cakes: two for each of us. A second full mould is turned out first.
-async function makeCakes(ctx) {
-  const v = ctx.v;
-  if (v.cakes) return;
-  await ensureFull(ctx);
-  await tell(ctx, 'turnOut');
-  v.cakes = [];
-  v.pile = Object.fromEntries(ctx.roles.map((r) => [r, []]));
-  const n = 2 * ctx.roles.length;
-  for (let i = 0; i < n; i++) {
-    const from = v.sand.second !== null && i === 0 ? 'mould-2' : 'mould';
-    await ctx.stage.move(from, CAKE[i], 300);
-    const id = `cake-${i}`;
-    await ctx.stage.add(id, P.cake(), CAKE[i], { size: SIZE.cake, layer: 'front' });
-    v.cakes.push(id);
-    if (from === 'mould-2') { ctx.stage.remove('mould-2'); v.sand.second = null; } else ctx.stage.change('mould', P.mould(v.sand.parts, i < n - 1 ? v.sand.parts : 0));
-  }
-  v.sand.full = 0;
-  await ctx.stage.move('mould', MOULD, 400);
-  v.loose = [...v.cakes];
-}
-const spotId = (r) => `spot-${r}`;
-async function giveCake(ctx, id, role) {
-  const v = ctx.v;
-  v.loose = v.loose.filter((x) => x !== id);
-  for (const pile of Object.values(v.pile)) { const k = pile.indexOf(id); if (k >= 0) pile.splice(k, 1); }
-  v.pile[role].push(id);
-  await ctx.stage.move(id, SHARE(ctx.roles.indexOf(role), v.pile[role].length - 1), 300);
-}
-const even = (ctx) => { const sizes = Object.values(ctx.v.pile).map((p) => p.length); return !ctx.v.loose.length && sizes.every((n) => n === sizes[0]); };
-const fewest = (ctx) => ctx.roles.reduce((a, b) => (ctx.v.pile[b].length < ctx.v.pile[a].length ? b : a));
-const most = (ctx) => ctx.roles.reduce((a, b) => (ctx.v.pile[b].length > ctx.v.pile[a].length ? b : a));
-const roleOfSpot = (ctx, target) => ctx.roles.find((r) => spotId(r) === target);
-// The child shares by hand: drags a cake onto a place, or taps a cake and then a place. Again: only the cakes of
-// the piles with more than the smallest move.
-// A cake moved again goes onto a smaller pile; after as many moves as there are cakes the guest helps.
-const shareSpec = (ctx, { wait, again = false } = {}) => {
-  let moves = 0;
-  const top = () => ctx.v.pile[most(ctx)].length;
-  return {
-    kind: 'feed', wait,
-    things: () => (again ? ctx.roles.filter((r) => ctx.v.pile[r].length > ctx.v.pile[fewest(ctx)].length).flatMap((r) => ctx.v.pile[r]) : [...ctx.v.loose]),
-    targets: () => ctx.roles.filter((r) => ctx.v.pile[r].length < (again ? top() : 4)).map(spotId),
-    onFeed: async (id, target) => { moves += 1; const r = roleOfSpot(ctx, target); if (!ctx.v.pile[r].includes(id)) await giveCake(ctx, id, r); },
-    until: () => (again ? even(ctx) || moves >= ctx.v.cakes.length : !ctx.v.loose.length),
-  };
-};
-
 // ---------- The events
 
 const events = {};
 
 // Before sitting down: which side will go down? The guest puts the old tyre under that side, so that nobody bumps.
 // (Eulentour w.welche, w.unten, w.istSchwerer)
-events['seesaw-sandpit.guess'] = {
+events['seesaw.guess'] = {
   async show(ctx) {
     await Promise.all([ctx.stage.walk(partner(ctx).c, BY[0], 900), ctx.stage.walk(me(ctx), BY[1], 900)]);
     await partnerNotices(ctx, L().hardGround);
@@ -320,7 +266,7 @@ events['seesaw-sandpit.guess'] = {
 // On the seesaw it does not go up and down. Piko sits with the lighter one: who is heavier? Or the guest says who
 // is heavier, right about half the time. Piko sits on the other side. (Eulentour w.wer, w.ichSchwerer, w.soNicht,
 // w.dazu, w.jetzt)
-events['seesaw-sandpit.ride'] = {
+events['seesaw.ride'] = {
   async show(ctx) {
     await sitDown(ctx);
     await stuckSaid(ctx);
@@ -353,9 +299,27 @@ events['seesaw-sandpit.ride'] = {
       await pikoSits(ctx, side);
       if (side !== light) {
         await partnerNotices(ctx, result.type === 'M3:check' ? (ctx.facts.claimsHeavy ? L().thoughtIWas : L().thoughtYouWere) : L().stuckMore);
-        await pikoSays(ctx, L().lookWhoDown);
-        ctx.stage.point?.(riderOn(ctx, v.heavy));
-        await pikoSits(ctx, light);
+        // 1. The partner says whose side always stays down, Piko gets off, and the child says again who is heavier.
+        await partnerNotices(ctx, L().alwaysDown(v.heavy === 0));
+        await ctx.stage.walk('piko', BY[1], 700);
+        v.riders = v.riders.filter(([c]) => c !== 'piko');
+        v.pikoOn = null;
+        await tip(ctx, v.heavy);
+        const ids = [partner(ctx).c, me(ctx)];
+        const again = await ctx.stage.answer({ kind: 'pick', ids, wait: HAND_WAIT_MS });
+        if (again && ids.includes(again)) {
+          await ctx.say('player', again === me(ctx) ? L().meHeavier : L().isHeavier(nameOf(again)));
+          await pikoSays(ctx, takeUp(ctx, again));
+          side = 1 - sideOfC(ctx, again);
+          await pikoSits(ctx, side);
+        }
+        if (side !== light) {
+          // 2. We look together: Piko sits down on the other side too, and it shows.
+          await ctx.lookTogether();
+          ctx.stage.point?.(riderOn(ctx, v.heavy));
+          await pikoSays(ctx, L().otherSide);
+          await pikoSits(ctx, light);
+        }
       }
     }
     await rideTogether(ctx);
@@ -363,50 +327,10 @@ events['seesaw-sandpit.ride'] = {
   },
 };
 
-// At the measuring stick by the big slide: whoever reaches the line may go up alone, the others go with Piko. Does
-// the head reach the line? Piko lays her wing flat on the head, across to the stick. (Eulentour w.gross, w.strich,
-// w.reicht, w.reichtNicht)
-events['seesaw-sandpit.measure'] = {
-  async show(ctx) {
-    await rideTogether(ctx);
-    await ctx.stage.walk(partner(ctx).c, STICK_AT, 1200);
-    await pikoSays(ctx, L().slideRule);
-    await partnerSay(ctx, L().bigEnough);
-    ctx.stage.point?.('stick-line');
-    return { reaches: ctx.v.reaches, vars: { things: L().things.sides } };
-  },
-  questions: {
-    'M1:recognize': (ctx) => ({
-      answer: { kind: 'yesno' }, correct: ctx.v.reaches, say: (v) => L().reachSay(v), pointAt: () => 'stick-line',
-    }),
-  },
-  async reveal(ctx, result) {
-    const { reaches } = ctx.facts, c = partner(ctx).c;
-    if (result) {
-      const yes = result.none ? reaches : result.value === true;
-      // The answer first: the partner gets ready to go alone, or Piko comes along.
-      if (yes) await partnerSay(ctx, L().thenAlone);
-      else await pikoSays(ctx, L().thenWithMe);
-      // Piko's wing flat on the head, across to the stick: it touches the line, or there is a gap.
-      await ctx.stage.walk('piko', { x: STICK_AT.x - 50, y: STICK_AT.y }, 900);
-      await ctx.stage.add('wing', P.wing(heightOf(c)), STICK_FOOT, { size: SIZE.wing, layer: 'front' });
-      await pikoSays(ctx, L().wingOn);
-      ctx.stage.point?.('wing');
-      if (yes !== reaches) await partnerSay(ctx, reaches ? L().itDoesReach : L().aGap);
-      await pikoSays(ctx, reaches ? L().reachResult(nameOf(c)) : L().missingResult(nameOf(c)));
-      ctx.stage.remove('wing');
-    }
-    // Everybody may slide: whoever does not reach the line yet slides together with Piko.
-    await partnerSay(ctx, ctx.pick(reaches ? L().hooray : L().together));
-    if (!reaches) await ctx.say('piko', ctx.pick(L().comeTogether));
-    await ctx.stage.walk(partner(ctx).c, BY[0], 1000);
-  },
-};
-
 // In the sandpit: the mould must be full. Which bucket is faster (both are tried)? How many more times must the
 // small one pour? How many times does the small one fit into the big one? (Eulentour w.backen, w.voll, w.eimer,
 // w.mal, w.einTeil, w.wieOft, w.noch, w.einKleiner, w.passt, w.grossVoll, w.formVoll)
-events['seesaw-sandpit.fill'] = {
+events['sandpit.fill'] = {
   async show(ctx) {
     await toSandpit(ctx);
     return { vars: { things: L().things.buckets } };
@@ -461,8 +385,20 @@ events['seesaw-sandpit.fill'] = {
       let n = 0;
       while (n < said && s.full < s.parts) { await pour(ctx, 0); n += 1; await ctx.say(g, L().numberSay(n)); }
       if (s.full < s.parts) {
+        // 1. Not full yet: the guest asks, and the child says again how often; the small one pours that often.
         await guestSays(ctx, L().stillEmpty);
-        const ids = Array.from({ length: left - n }, () => bucketId(0));
+        await guestSays(ctx, L().fullYet);
+        const again = await ctx.stage.answer({ kind: 'number', options: numberCards(s.parts - s.full, Math.floor(ctx.random() * 3), { min: 1, max: 6 }), wait: HAND_WAIT_MS });
+        if (typeof again === 'number') {
+          await ctx.say('player', L().timesMore(again));
+          await pikoSays(ctx, takeUp(ctx, again));
+          for (let k = 0; k < again && s.full < s.parts; k++) { await pour(ctx, 0); n += 1; await ctx.say(g, L().numberSay(n)); }
+        }
+      }
+      if (s.full < s.parts) {
+        // 2. Still not full: we look together and pour on, pour by pour, counting on.
+        await ctx.lookTogether();
+        const ids = Array.from({ length: s.parts - s.full }, () => bucketId(0));
         await sayAlong(ctx, ids, L().pourOnTogether, (id, i) => L().numberSay(n + i + 1), () => pour(ctx, 0));
       } else if (said > left) {
         await guestSays(ctx, L().alreadyFull);
@@ -492,107 +428,73 @@ events['seesaw-sandpit.fill'] = {
   },
 };
 
-// The sand cakes: share them out so that we all get the same number. Every cake stays where the child put it; if
-// the piles differ, they are counted together and the child moves a cake. (Eulentour w.jederGleich, w.schiebe,
-// w.fuerDich)
-events['seesaw-sandpit.cakes'] = {
-  async show(ctx) {
-    await makeCakes(ctx);
-    for (const [j, r] of ctx.roles.entries()) await ctx.stage.add(spotId(r), '', SHARE(j, 1), { size: SIZE.spot, layer: 'front' });
-    return { vars: { things: L().things.cakes } };
-  },
-  questions: {
-    'N12:do': (ctx) => ({ answer: shareSpec(ctx), check: () => even(ctx) }),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v;
-    if (result?.mine) {
-      // What the child left on the rim stays there until the piles are looked at.
-      if (!even(ctx)) {
-        const g = guest(ctx);
-        await guestSays(ctx, v.pile[g] && v.pile[g].length === v.pile[most(ctx)].length && !v.loose.length ? L().gaveMeMore : L().notSame);
-        await sayAlong(ctx, ctx.roles.map(spotId), L().countPiles, (id) => L().numberSay(v.pile[roleOfSpot(ctx, id)].length));
-        if (v.loose.length) {
-          // The cakes left on the rim go to whoever has fewest first.
-          while (v.loose.length) await giveCake(ctx, v.loose[0], fewest(ctx));
-        }
-        if (!even(ctx)) {
-          await pikoSays(ctx, L().moveOne);
-          await ctx.stage.answer(shareSpec(ctx, { wait: HAND_WAIT_MS, again: true }));
-          if (!even(ctx)) {
-            await guestSays(ctx, L().iHelp);
-            while (!even(ctx)) await giveCake(ctx, v.pile[most(ctx)].at(-1), fewest(ctx));
-          }
-        }
-      }
-      await pikoSays(ctx, L().everyHas(v.pile[ctx.roles[0]].length));
-    } else {
-      await dealCakes(ctx);
-    }
-    for (const r of ctx.roles) ctx.stage.remove(spotId(r));
-  },
-};
-
-// The guest hands the cakes out, one for each, round by round.
-async function dealCakes(ctx) {
-  const v = ctx.v;
-  if (!v.loose?.length) return;
-  await ctx.say(guest(ctx), L().oneForYou);
-  let j = 0;
-  while (v.loose.length) { await giveCake(ctx, v.loose[0], ctx.roles[j % ctx.roles.length]); j += 1; }
-}
-
 // ---------- Arriving and going on
 
-export default {
-  activity: 'seesaw-sandpit',
-  words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
-  phrasings: PHRASINGS,
-  unstaged: {},
-  async begin(ctx) {
-    const { stage } = ctx, player = me(ctx);
-    // The partner on the seesaw: the guest, or a child of the playground clearly heavier or lighter than us.
-    let p = ctx.roles.includes('guest') ? { c: ctx.character('guest'), role: 'guest' } : null;
-    if (!p) {
-      const others = PICKABLE.filter((c) => c !== player);
-      const clear = others.filter((c) => Math.abs(heightOf(c) - heightOf(player)) >= 25);
-      p = { c: ctx.pick(clear.length ? clear : others), role: null };
-    }
-    // Heavier is whoever stands taller (content/characters.js, height); never the same.
-    const heavy = heightOf(p.c) > heightOf(player) || (heightOf(p.c) === heightOf(player) && p.c < player) ? 0 : 1;
-    // The line on the measuring stick sits low, so that most heads reach it: clearly below or above the partner's
-    // head for the youngest, nearly later. Whoever does not reach it slides together with Piko.
-    const near = ['big', 'school'].includes(ctx.plan.group), reaches = ctx.random() < 0.7;
-    const line = heightOf(p.c) + (reaches ? -(near ? 18 : 45) : (near ? 12 : 30));
-    ctx.v = { partner: p, heavy, reaches, line, down: null, riders: [], seated: false, rode: false, tyre: false, tyreSide: null, pikoOn: null, stuckSaid: false, inSand: false, sand: null, cakes: null, loose: [], pile: {} };
-    stage.backdrop();
-    await stage.add('seesaw', P.seesaw(null), SEESAW_AT, { size: SIZE.seesaw, layer: 'front' });
-    await stage.add('stick-line', P.line(line), STICK_FOOT, { size: SIZE.line, layer: 'front' });
-    for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-    // The seesaw is free (Eulentour w.ankommen.*).
-    await talk(ctx, 'arrive');
-    if (!p.role) {
-      // A child of the playground wants to seesaw too.
-      await stage.addCharacter(p.c, OFF.right, 'kid0', { standing: true });
-      await stage.walk(p.c, BY[0], 1600);
-      await stage.say(p.c, L().canIJoin);
-      await ctx.say('piko', L().yesJoin);
-    }
-  },
-  async end(ctx) {
-    const { stage, v } = ctx;
-    await rideTogether(ctx);
-    if (v.cakes) await dealCakes(ctx);
-    if (!v.inSand && !partner(ctx).role) {
-      await stage.say(partner(ctx).c, L().byeKid);
-      await stage.walk(partner(ctx).c, OFF.right, 1500);
-    }
-    // Sand in the shoes; the cakes stay (Eulentour w.weiter.*).
-    await talk(ctx, v.cakes ? 'moveOnCakes' : v.inSand ? 'moveOnSand' : 'moveOn');
-    if (v.inSand) await stage.view('wide');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
-  },
-  events,
+// The two activities share the playground corner and the helpers; each plays its own scenes.
+const STATIONS = {
+  seesaw: ['seesaw.guess', 'seesaw.ride'],
+  sandpit: ['sandpit.fill'],
 };
 
+// The partner on the seesaw: the guest, or a child of the playground clearly heavier or lighter than us. Heavier is
+// whoever stands taller (content/characters.js, height); never the same.
+function choosePartner(ctx) {
+  const player = me(ctx);
+  let p = ctx.roles.includes('guest') ? { c: ctx.character('guest'), role: 'guest' } : null;
+  if (!p) {
+    const others = PICKABLE.filter((c) => c !== player);
+    const clear = others.filter((c) => Math.abs(heightOf(c) - heightOf(player)) >= 25);
+    p = { c: ctx.pick(clear.length ? clear : others), role: null };
+  }
+  const heavy = heightOf(p.c) > heightOf(player) || (heightOf(p.c) === heightOf(player) && p.c < player) ? 0 : 1;
+  return { p, heavy };
+}
+
+function seesawScript(activity) {
+  const own = Object.fromEntries(STATIONS[activity].map((id) => [id, events[id]]));
+  const sand = activity === 'sandpit';
+  return {
+    activity,
+    words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
+    phrasings: PHRASINGS,
+    unstaged: {},
+    async begin(ctx) {
+      const { stage } = ctx;
+      const { p, heavy } = sand ? { p: { c: ctx.roles.includes('guest') ? ctx.character('guest') : null, role: ctx.roles.includes('guest') ? 'guest' : null }, heavy: 0 } : choosePartner(ctx);
+      // In the sandpit nobody rides first.
+      ctx.v = { partner: p, heavy, down: null, riders: [], seated: false, rode: sand, tyre: false, tyreSide: null, pikoOn: null, stuckSaid: false, inSand: false, sand: null };
+      stage.backdrop();
+      if (!sand) await stage.add('seesaw', P.seesaw(null), SEESAW_AT, { size: SIZE.seesaw, layer: 'front' });
+      for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
+      await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
+      // The seesaw is free, or the sandpit is (Eulentour w.ankommen.*).
+      await talk(ctx, sand ? 'arriveSand' : 'arrive');
+      if (!sand && !p.role) {
+        // A child of the playground wants to seesaw too.
+        await stage.addCharacter(p.c, OFF.right, 'kid0', { standing: true });
+        await stage.walk(p.c, BY[0], 1600);
+        await stage.say(p.c, L().canIJoin);
+        await ctx.say('piko', L().yesJoin);
+      }
+    },
+    async end(ctx) {
+      const { stage, v } = ctx;
+      if (sand) await toSandpit(ctx);
+      else {
+        await rideTogether(ctx);
+        if (!partner(ctx).role) {
+          await stage.say(partner(ctx).c, L().byeKid);
+          await stage.walk(partner(ctx).c, OFF.right, 1500);
+        }
+      }
+      // Sand in the shoes (Eulentour w.weiter.*).
+      await talk(ctx, v.inSand ? 'moveOnSand' : 'moveOn');
+      if (v.inSand) await stage.view('wide');
+      await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
+    },
+    events: own,
+  };
+}
+
+export const SEESAW_SCRIPTS = Object.fromEntries(Object.keys(STATIONS).map((a) => [a, seesawScript(a)]));
+export default SEESAW_SCRIPTS.seesaw;

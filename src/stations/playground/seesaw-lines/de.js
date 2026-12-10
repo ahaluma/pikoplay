@@ -8,7 +8,7 @@ const mal = (n) => (n === 1 ? 'einmal' : `${ZAHL[n]}mal`);
 
 export default {
   words: { things: 'Sandkuchen', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'im Sandkasten', singular: { Sandkuchen: 'ein Sandkuchen', Eimer: 'ein Eimer' } },
-  things: { sides: 'Seiten', buckets: 'Eimer', cakes: 'Sandkuchen' },
+  things: { sides: 'Seiten', buckets: 'Eimer' },
   numberSay: (n) => `${cap(ZAHL[n])}.`,
   right: (ja) => (ja ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 
@@ -16,6 +16,10 @@ export default {
   arrive: [
     [['a', 'Die Wippe ist frei.'], ['p', 'Wollen wir wippen?'], ['a', 'Ja. Da können zwei drauf.']],
     [['a', '{Schau|Schaut}, eine Wippe.'], ['b?', 'Da sitzt keiner drauf.'], ['p', 'Wollen wir wippen?'], ['a', 'Ja. Auf jede Seite einer.']],
+  ],
+  arriveSand: [
+    [['a', 'Der Sandkasten ist frei.'], ['p', 'Wollen wir im Sand spielen?'], ['a', 'Ja. Komm, wir backen etwas.']],
+    [['a', '{Schau|Schaut}, ein Sandkasten.'], ['b?', 'Da sind Eimer und eine Form.'], ['p', 'Spielen wir im Sand?'], ['a', 'Ja, gern.']],
   ],
   canIJoin: 'Darf ich mitwippen?',
   yesJoin: 'Na klar. Setz dich drauf.',
@@ -31,12 +35,7 @@ export default {
   iJoin: ['Ich setze mich dazu.', 'Wartet, ich helfe mit.'],
   nowItGoes: ['Jetzt wippt es!', 'Rauf und runter, rauf und runter!'],
 
-  // ---------- Die Messlatte (Eulentour w.gross, w.reicht, w.reichtNicht)
-  bigEnough: 'Bin ich groß genug für die große Rutsche?',
-  reachSay: (ja) => (ja ? 'Ja, der reicht.' : 'Nein, noch nicht.'),
-  hooray: ['Juhu! Dann darf ich auf die große Rutsche.', 'Ja! Große Rutsche, ich komme.'],
-  together: ['Dann rutsch ich mit Piko. Zu zweit darf man.', 'Dann rutschen Piko und ich zusammen.'],
-  comeTogether: ['Komm, wir rutschen zusammen.', 'Setz dich vor mich. Und los!'],
+  // Das Kind vom Spielplatz verabschiedet sich.
   byeKid: 'Danke. Tschüss!',
 
   // ---------- Im Sand (Eulentour w.backen, w.voll, w.mal, w.einTeil, w.noch, w.einKleiner, w.grossVoll,
@@ -59,10 +58,6 @@ export default {
   smallInBig: (n) => `${cap(ZAHL[n])} kleine Eimer. Der große ist voll.`,
   oneBigFull: 'Ein großer Eimer. Die Form ist voll.',
 
-  // ---------- Die Sandkuchen (Eulentour w.jederGleich, w.schiebe, w.fuerDich)
-  turnOut: ['Umdrehen, abheben. Ein Sandkuchen nach dem anderen!', 'Form umdrehen und hochheben. Immer wieder.'],
-  oneForYou: 'Einer für dich. Einer für mich.',
-
   // ---------- Piko als Lehrerin (plans/playground-teacher-report.md, Abschnitt D)
   hardGround: 'Der Boden ist hier hart. Ich lege den alten Reifen unter die Seite, die runtergeht. Dann rumpelt es nicht.',
   bump: 'Rums! Hier ist es runtergegangen.',
@@ -72,18 +67,14 @@ export default {
   heavierThanYou: 'Ich bin schwerer als du. Dann setzt sich Piko zu dir.',
   youHeavierThanMe: 'Du bist schwerer als ich. Dann setzt sich Piko zu mir.',
   iSitWith: (n) => (n ? `Ich setze mich zu ${n.dat}.` : 'Ich setze mich zu dir.'),
+  // Die Hilfe, wenn es nicht passt: wessen Seite unten bleibt, Piko setzt sich auf die andere Seite; ist die Form schon voll?
+  alwaysDown: (mine) => (mine ? 'Meine Seite bleibt immer unten.' : 'Deine Seite bleibt immer unten.'),
+  otherSide: ['Ich setze mich mal auf die andere Seite.', 'Ich probiere die andere Seite.'],
+  fullYet: ['Ist sie schon voll?', 'Ist die Form schon voll?'],
   stuckMore: 'Jetzt hängt es ja noch mehr fest.',
   thoughtIWas: 'Oh, ich dachte, ich bin schwerer.',
   thoughtYouWere: 'Oh, ich dachte, du bist schwerer.',
   rideResult: (h, l) => `${h ? `${cap(h.nom)} ist` : 'Du bist'} schwerer. Ich sitze bei ${l ? l.dat : 'dir'}, und jetzt geht es auf und ab.`,
-  slideRule: 'Wer bis an den Strich reicht, darf allein auf die große Rutsche. Die anderen gehen mit mir.',
-  thenAlone: 'Dann gehe ich allein hoch.',
-  thenWithMe: 'Dann komme ich mit dir.',
-  wingOn: 'Ich lege meinen Flügel flach auf deinen Kopf, bis hinüber zum Stab.',
-  itDoesReach: 'Oh, ich reiche ja doch hin!',
-  aGap: 'Oh, bis zum Strich ist noch eine Lücke.',
-  reachResult: (n) => `Der Kopf reicht bis an den Strich. ${cap(n.nom)} darf allein rutschen.`,
-  missingResult: (n) => `Bis zum Strich fehlt noch ein kleines Stück. Ich rutsche mit ${n.dat}.`,
   iTakeBig: 'Ich nehme den großen Eimer.',
   iTakeSmall: 'Ich nehme den kleinen Eimer.',
   secondMould: 'Zwei Kuchen brauchen wir sowieso. Ich fülle eine zweite Form mit dem anderen Eimer.',
@@ -93,12 +84,6 @@ export default {
   alreadyFull: 'Die ist ja schon voll!',
   bigAlreadyFull: 'Der große ist ja schon voll!',
   countPartsTogether: 'Zählen wir die Teile zusammen? Du tippst, und ich zähle mit.',
-  gaveMeMore: 'Du hast mir mehr gegeben.',
-  notSame: 'He, wir haben nicht alle gleich viele.',
-  countPiles: 'Zählen wir jeden Stapel? Du tippst, und ich sage, wie viele es sind.',
-  moveOne: 'Schiebst du einen Kuchen hinüber?',
-  iHelp: ['Ich helfe mit.', 'Ich helfe dir.'],
-  everyHas: (n) => `Jetzt hat jeder ${ZAHL[n]}.`,
 
   // ---------- Weitergehen (Eulentour w.weiter.*)
   moveOn: [
@@ -108,9 +93,5 @@ export default {
   moveOnSand: [
     [['a', 'Ich habe Sand in den Schuhen.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. {Klopf dich|Klopft euch} ab. Dann gehen wir zurück zur Brücke.']],
     [['a', 'Das war lustig.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Zurück zur Brücke.']],
-  ],
-  moveOnCakes: [
-    [['a', 'Die Kuchen bleiben hier stehen.'], ['b?', 'Vielleicht freut sich jemand darüber.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. Zurück zur Brücke.']],
-    [['a', 'Ich habe Sand in den Schuhen.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. {Klopf dich|Klopft euch} ab. Dann gehen wir zurück zur Brücke.']],
   ],
 };

@@ -149,9 +149,14 @@ export const activities = {
     why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, und die nächste liegt eins weiter. Wie viele Sprünge noch fehlen, heißt: bis zum Ziel weiterzählen.',
     tip: 'Hüpfen Sie über Pflastersteine oder Treppenstufen und zählen Sie mit: Wie viele fehlen noch bis oben?',
   },
-  'seesaw-sandpit': {
-    name: 'An der Wippe und im Sandkasten',
-    why: 'Eine Wippe ist eine Waage: Die schwerere Seite geht hinunter. Mit Eimern messen heißt zählen, wie oft eine kleine Einheit hineinpasst; mit einer größeren braucht man weniger.',
+  seesaw: {
+    name: 'Die Wippe',
+    why: 'Eine Wippe ist eine Waage: Die schwerere Seite geht hinunter. Damit sie wippt, braucht die leichtere Seite Hilfe.',
+    tip: 'Fragen Sie auf dem Spielplatz an der Wippe: Welche Seite geht hinunter? Wer muss sich wohin setzen, damit es wippt?',
+  },
+  sandpit: {
+    name: 'Der Eimer im Sandkasten',
+    why: 'Mit Eimern messen heißt zählen, wie oft eine kleine Einheit hineinpasst; mit einer größeren braucht man weniger.',
     tip: 'Füllen Sie gemeinsam einen großen Krug mit einem Becher und zählen Sie mit: Wie viele Becher passen hinein? Und mit einem größeren Becher?',
   },
   pretzels: {

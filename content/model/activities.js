@@ -507,38 +507,57 @@ export default [
     ],
   },
   {
-    id: 'seesaw-sandpit',
-    name: 'At the seesaw and in the sandpit',
+    // The seesaw (station 11a of the flow of 10 December 2026): the guest and the player's character sit on it, one
+    // side goes down, and it does not go up and down. The main task: the seesaw should go up and down, who sits
+    // where? Piko sits on the side named lighter. Levels down: the guest says whose side always stays down; then
+    // Piko sits down on the other side too, and it shows.
+    id: 'seesaw',
+    name: 'The seesaw',
     station: 'playground',
-    setting: 'seesaw-sandpit',
+    setting: 'seesaw',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5, 10],
-    occasions: ['The seesaw is free. We would like to seesaw.', 'Nobody is on the seesaw, and the sandpit is empty too.'],
-    orders: [
-      // On the seesaw first, then the measuring stick by the big slide, then the sandpit: fill the mould, share
-      // the sand cakes.
-      ['seesaw-sandpit.guess', 'seesaw-sandpit.ride', 'seesaw-sandpit.measure', 'seesaw-sandpit.fill', 'seesaw-sandpit.cakes'],
-    ],
+    ranges: [3],
+    occasions: ['The seesaw is free. We would like to seesaw.', 'Nobody is on the seesaw.'],
+    orders: [['seesaw.guess', 'seesaw.ride']],
     parents: {
-      why: 'A seesaw is a pair of scales: the heavier side goes down. Measuring with buckets means counting how often a small unit fits; a bigger unit needs fewer pours.',
-      tip: 'Fill a big jug with a cup and count along: How many cups fit in? And with a bigger cup?',
+      why: 'A seesaw is a pair of scales: the heavier side goes down. To make it go up and down, the lighter one needs help.',
+      tip: 'On a seesaw, ask: Which side will go down? Who has to sit where so that it goes up and down?',
     },
-    open: [{ id: 'seesaw-sandpit.together', what: 'Piko sits on the light side, and the seesaw goes up and down.' }],
-    end: 'everybody seesawed, and the sand cakes are shared',
+    open: [{ id: 'seesaw.together', what: 'Piko sits on the light side, and the seesaw goes up and down.' }],
+    end: 'everybody seesawed',
     events: [
-      { id: 'seesaw-sandpit.guess', what: 'Before sitting down: which side of the seesaw will go down? The guest puts the old tyre under it.',
+      { id: 'seesaw.guess', what: 'Before sitting down: which side of the seesaw will go down? The guest puts the old tyre under it.',
         questions: ['M3:predict'], layout: 'side-by-side' },
-      { id: 'seesaw-sandpit.ride', what: 'On the seesaw, one side is down: who is heavier? Piko sits with the other one. Or the guest says who is heavier.',
-        questions: ['M3:recognize', 'M3:check'], layout: 'side-by-side' },
-      { id: 'seesaw-sandpit.measure', what: 'At the measuring stick by the big slide: does the head reach the line? Piko lays her wing on the head.',
-        questions: ['M1:recognize'], layout: 'side-by-side' },
-      { id: 'seesaw-sandpit.fill', what: 'The mould must be full: which bucket is faster, how often must the small one still pour, how often does it fit into the big one?',
-        questions: ['M5:predict', 'M5:apply', 'M5:recognize'], layout: 'row' },
-      { id: 'seesaw-sandpit.cakes', what: 'The full mould makes sand cakes, two for each of us. Share them out.',
-        questions: ['N12:do'], layout: 'side-by-side' },
+      { id: 'seesaw.ride', what: 'The seesaw should go up and down: who is heavier, so that Piko sits with the other one? Or the guest says who is heavier.',
+        questions: ['M3:recognize', 'M3:check'], layout: 'side-by-side', required: true },
     ],
   },
+  {
+    // The bucket in the sandpit (station 11b of the flow of 10 December 2026): the mould must be full. The main
+    // task: how often must the small bucket still pour until the mould is full? Levels down: the guest asks whether
+    // it is full yet; then we pour on together, pour by pour. Which bucket is faster, and how often does the small
+    // one fit into the big one, are the other ways of asking.
+    id: 'sandpit',
+    name: 'The bucket in the sandpit',
+    station: 'playground',
+    setting: 'sandpit',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3],
+    occasions: ['The sandpit is free. We would like to bake a sand cake.', 'Nobody is in the sandpit.'],
+    parents: {
+      why: 'Measuring with buckets means counting how often a small unit fits; a bigger unit needs fewer pours.',
+      tip: 'Fill a big jug with a cup and count along: How many cups fit in? And with a bigger cup?',
+    },
+    open: [{ id: 'sandpit.bake', what: 'The full mould makes a sand cake.' }],
+    end: 'the mould is full',
+    events: [
+      { id: 'sandpit.fill', what: 'The mould must be full: how often must the small one still pour, which bucket is faster, how often does it fit into the big one?',
+        questions: ['M5:apply', 'M5:predict', 'M5:recognize'], layout: 'row', required: true },
+    ],
+  },
+
   {
     id: 'bake-order',
     name: 'What comes first when baking',

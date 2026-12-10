@@ -112,7 +112,7 @@ export default [
         // How many children of the playground queue in front of us at the ice-cream van: one, then up to three.
         { id: 'ahead', what: 'children in front of us at the ice-cream van', from: 1, to: 3, learning: true },
       ],
-      activities: ['slide-turn', 'slide-mats', 'ice-cream-van', 'ice-cream-scoops', 'frog-pond', 'seesaw-sandpit'],
+      activities: ['slide-turn', 'slide-mats', 'ice-cream-van', 'ice-cream-scoops', 'frog-pond', 'seesaw', 'sandpit'],
     },
   },
   {
