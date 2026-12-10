@@ -33,12 +33,10 @@ export default {
   // ---------- Piko als Lehrerin (entschieden am 9. Dezember 2026): Der Gast holt, legt hin und behauptet; er
   // bemerkt, was nicht passt, und benennt seinen Irrtum erst danach; Piko spricht nach jeder Antwort das
   // Ergebnis aus. Neu auf Deutsch geschrieben, wo Eulentour keinen Satz hat.
-  getBreadEach: ['Ich hole das Brot raus, für jede Ente ein Stück.', 'Ich hole das Brot. Jede Ente kriegt ein Stück.'],
-  bagsBrought: ['Ich habe drei kleine Tüten Brot dabei.', '{Schau|Schaut} mal, drei kleine Tüten mit Brot.'],
-  thisBag: 'Diese Tüte.',
-  emptyBag: ['Ich schütte sie aufs Brett.', 'Ich kippe sie aufs Brett.'],
-  putOutThen: (n) => (n === 1 ? 'Dann lege ich ein Stück hin.' : `Dann lege ich ${word(n, 'de')} Stücke hin.`),
-  tryFirst: ['Ich lege schon mal Brot hin.', 'Ich lege mal ein bisschen Brot hin.'],
+  // Piko sagt das Problem und bittet den Gast, das Brot hinzulegen. Der Gast weiß nicht, wie viele Stücke.
+  askGuest: (g) => [`${g}, legst du das Brot aufs Brett?`, `${g}, magst du das Brot aufs Brett legen?`],
+  guestUnsure: ['Wie viele Stücke denn? Dafür muss ich wissen, wie viele Enten da sind.', 'Hm, wie viele Enten sind das eigentlich? Sonst weiß ich nicht, wie viel Brot.'],
+  tryFirst: ['Ich lege Brot hin.', 'Ich lege mal ein bisschen Brot hin.'],
   // Eulentour fuettern.*: „Die Ente hier hat noch nichts.“, „Ein Brotstück ist noch da.“
   noticeWaiting: (k) => (k === 1 ? ['Die Ente hier hat noch nichts.', 'Oh, die da geht leer aus!'] : ['Die Enten hier haben noch nichts.', 'Oh, die da gehen leer aus!']),
   noticeLeft: (k) => (k === 1 ? ['Ein Brotstück ist noch da.', 'Da liegt ja noch eins.'] : [`${W(k)} Stücke sind noch da.`, `Da liegen ja noch ${word(k, 'de')}.`]),

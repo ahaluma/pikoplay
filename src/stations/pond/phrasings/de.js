@@ -1,20 +1,6 @@
 // The pond's own wording of its questions, in German: written in German, with Eulentour's pond sentences
 // where it has one, not translated from the English (see ../phrasings.js for the rules).
 export default {
-  // Counting and the number card: the shared wording says "them" and "here"; the pond names the ducks.
-  'N4:do': {
-    little: ['Zähl die Enten, jede nur einmal.', 'Zähl alle Enten, jede einmal.'],
-    middle: ['Zähl die Enten, jede nur einmal. Ich zähle mit.', 'Zähl die Enten mit mir, jede einmal.'],
-    big: ['Zähl die Enten, jede nur einmal, und ich zähle mit.', 'Du zählst die Enten, jede nur einmal. Ich zähle dabei mit.'],
-    school: ['Zähl die Enten der Reihe nach, jede genau einmal. Ich zähle mit.', 'Zähl alle Enten, jede genau einmal. Ich zähle dabei mit.'],
-  },
-  // Welche von Pikos drei kleinen Brottüten passt zu den Enten?
-  'N6:apply': {
-    little: ['Welche Tüte passt zu den Enten?', 'Schau die Enten an. Welche Tüte passt?'],
-    middle: ['Welche Brottüte passt zu den Enten?', 'Schau dir die Enten an. Welche Tüte reicht genau?'],
-    big: ['Schau dir die Enten und die Tüten an. Welche Tüte passt?', 'In welcher Tüte ist genau genug Brot für die Enten?'],
-    school: ['Welche Tüte hat genau die richtige Menge Brot für diese Enten?', 'Schau dir die Enten an. Welche Brottüte passt genau zu ihnen?'],
-  },
   // Eulentour erste.C1: „Wie viele Enten sind auf dem Teich?“ Der Gast holt gleich das Brot.
   'N6:recognize': {
     little: ['Wie viele Enten sind auf dem Teich?', 'Wie viele Enten wollen Brot?'],
