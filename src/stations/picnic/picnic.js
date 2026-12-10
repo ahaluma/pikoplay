@@ -185,7 +185,7 @@ export async function sortOut(ctx) {
       // first two passes are talked about; after that it is clear what happens.
       if (guard < 2) {
         if (most === 'player') await ctx.say(least, ctx.pick(T(ctx).canIHaveOne));
-        else await ctx.say(most, least === 'player' ? T(ctx).forYou : T(ctx).forName(ctx.name(least)));
+        else await ctx.say(most, least === 'player' ? T(ctx).forYou : T(ctx).forName(ctx.name(least)), { at: ctx.pic.plates[most].at(-1) });
       }
       await give(ctx, least, { from: most });
       continue;
@@ -196,7 +196,7 @@ export async function sortOut(ctx) {
       for (const r of short) await give(ctx, r);
       continue;
     }
-    await ctx.anyone(text(ctx, extra.length > 1 ? 'putBackMany' : 'putBack', { k: low }));
+    await ctx.anyone(text(ctx, extra.length > 1 ? 'putBackMany' : 'putBack', { k: low }), undefined, { at: { it: extra.map((r) => ctx.pic.plates[r].at(-1)) } });
     for (const r of extra) {
       const id = ctx.pic.plates[r].pop();
       ctx.pic.tray.push(id);

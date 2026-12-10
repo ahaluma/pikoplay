@@ -21,9 +21,10 @@ import { HOLE_AT } from '../../stage/things.js';
 
 const L = () => linesFor(LINES);
 
-const tell = (ctx, key, who = null, vars = {}) => {
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const tell = (ctx, key, who = null, vars = {}, at = null) => {
   const t = storyText(ctx, LINES, key, vars);
-  return who ? ctx.say(who, t) : ctx.anyone(t);
+  return who ? ctx.say(who, t, { at }) : ctx.anyone(t, undefined, { at });
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
@@ -48,8 +49,7 @@ async function checkBoxes(ctx, who) {
   for (const [k, toy] of wrong.entries()) {
     ctx.stage.show(toyId(toy.i), true);
     if (k < 2) {
-      ctx.stage.point?.(toyId(toy.i));
-      await ctx.say(who, ctx.pick(L().belongs[TOY_KINDS[toy.kind]]));
+      await ctx.say(who, ctx.pick(L().belongs[TOY_KINDS[toy.kind]]), { at: toyId(toy.i) });
     }
     await intoBox(ctx, toy, boxOf(ctx, toy), k < 2 ? 350 : 200);
   }
@@ -110,8 +110,7 @@ events['tidy-room.toys'] = {
     if (type !== 'P1:recognize') return;
     const { toy, holder } = ctx.facts;
     await ctx.stage.move(toyId(toy.i), { x: TOY_AT[0].x + 40, y: TOY_AT[0].y - 60 }, 400);
-    ctx.stage.point?.(toyId(toy.i));
-    await tell(ctx, 'whereTo', holder);
+    await tell(ctx, 'whereTo', holder, {}, toyId(toy.i));
   },
   questions: {
     'P1:do': (ctx) => ({
@@ -123,7 +122,7 @@ events['tidy-room.toys'] = {
       check: () => ctx.v.toys.every((t) => t.box === boxOf(ctx, t)),
     }),
     'P1:recognize': (ctx) => ({
-      who: ctx.facts.holder,
+      who: ctx.facts.holder, askAt: toyId(ctx.facts.toy.i),
       answer: { kind: 'pick', ids: ctx.v.kinds.map((_, j) => boxId(j)) },
       correct: boxId(boxOf(ctx, ctx.facts.toy)),
       say: (id) => L().toBox[kindName(ctx, Number(id.split('-')[1]))], pointAt: (id) => id,
@@ -159,8 +158,7 @@ events['tidy-room.toys'] = {
       await ctx.lookTogether();
       const [first, next] = wrongBoxed(ctx);
       ctx.stage.show(toyId(first.i), true);
-      ctx.stage.point?.(toyId(first.i));
-      await ctx.say(piko, ctx.pick(L().belongs[TOY_KINDS[first.kind]]));
+      await ctx.say(piko, ctx.pick(L().belongs[TOY_KINDS[first.kind]]), { at: toyId(first.i) });
       await intoBox(ctx, first, boxOf(ctx, first));
       if (next) await askBox(ctx, next, piko, 'andThis');
     }
@@ -176,8 +174,7 @@ async function askBox(ctx, toy, who, key) {
   ctx.stage.show(toyId(toy.i), true);
   toy.box = null;
   await ctx.stage.move(toyId(toy.i), { x: TOY_AT[0].x + 40, y: TOY_AT[0].y - 60 }, 400);
-  ctx.stage.point?.(toyId(toy.i));
-  await tell(ctx, key, who);
+  await tell(ctx, key, who, {}, toyId(toy.i));
   const picked = await ctx.stage.answer({ kind: 'pick', ids: ctx.v.kinds.map((_, j) => boxId(j)), wait: 15000 });
   const j = picked ? Number(String(picked).split('-')[1]) : boxOf(ctx, toy);
   if (picked) { await ctx.say('player', L().toBox[kindName(ctx, j)]); await ctx.say(pikoRole(ctx), takeUp(ctx, picked)); }
@@ -209,8 +206,7 @@ events['shape-box.shapes'] = {
       await ctx.stage.move(blockId(f.turned), { x: holeAt(f.tryHole).x, y: holeAt(f.tryHole).y - 14 }, 450);
       await tell(ctx, 'notFit', who);
     } else {
-      ctx.stage.point?.(holeId(f.hole));
-      await tell(ctx, 'thisHole');
+      await tell(ctx, 'thisHole', null, {}, holeId(f.hole));
     }
   },
   questions: {
@@ -292,8 +288,7 @@ events['shape-box.square'] = {
   async show(ctx) {
     const v = ctx.v;
     await ctx.stage.view('floor');
-    ctx.stage.point?.(holeId(2));
-    await tell(ctx, 'squareLost', guestRole(ctx));
+    await tell(ctx, 'squareLost', guestRole(ctx), {}, holeId(2));
     for (const k of [0, 1]) if (!v.halvesOut) await ctx.stage.add(halfId(k), P.block(3, false), BLOCK_AT[2 + k], { size: SIZE.block, layer: 'front' });
     v.halvesOut = true;
     await tell(ctx, 'twoHalves', pikoRole(ctx));
@@ -487,8 +482,7 @@ events['hide-seek.hide'] = {
       const other = ctx.pick(Object.keys(SPOT_OF).filter((x) => x !== f.spot && x !== first));
       const two = ctx.random() < 0.5 ? [f.spot, other] : [other, f.spot];
       const asker = ctx.roles.includes('piko') && v.hider !== 'piko' ? 'piko' : seeker;
-      for (const x of two) ctx.stage.point?.(`hide-${x}`);
-      await ctx.say(asker, L().twoPlaces(ctx.name(v.hider), two[0], two[1]));
+      await ctx.say(asker, L().twoPlaces(ctx.name(v.hider), two[0], two[1]), { at: { a: `hide-${two[0]}`, b: `hide-${two[1]}` } });
       const picked = await ctx.stage.answer({ kind: 'pick', ids: two.map((x) => `hide-${x}`), wait: 15000 });
       const second = picked ? String(picked).split('-')[1] : null;
       if (second) { await ctx.say('player', L().hideSay[second]); await ctx.say(asker === 'player' ? ctx.friend() : asker, takeUp(ctx, second)); }

@@ -17,9 +17,10 @@ import { OFF, PLAY_STAND as ROOM_STAND, ON_MAT, LIE, SIT, UNDER_PLATFORM, BY_PLA
 
 const L = () => linesFor(LINES);
 
-const tell = (ctx, key, who = null, vars = {}) => {
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const tell = (ctx, key, who = null, vars = {}, at = null) => {
   const t = storyText(ctx, LINES, key, vars);
-  return who ? ctx.say(who, t) : ctx.anyone(t);
+  return who ? ctx.say(who, t, { at }) : ctx.anyone(t, undefined, { at });
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
@@ -87,10 +88,8 @@ async function climbAndMend(ctx, who) {
     if (v.row[i] !== i + 1) {
       const j = v.row.indexOf(i + 1);
       if (!said) {
-        ctx.stage.point?.(stepId(v.row[i]));
-        await ctx.say(who, L().tooHigh);
-        ctx.stage.point?.(stepId(i + 1));
-        await ctx.say(who, L().smallerForward);
+        await ctx.say(who, L().tooHigh, { at: stepId(v.row[i]) });
+        await ctx.say(who, L().smallerForward, { at: stepId(i + 1) });
       }
       said += 1;
       await forward(ctx, j, i);
@@ -241,11 +240,9 @@ events['build-stairs.order'] = {
       const g = guestRole(ctx), i = firstWrong(ctx);
       await ctx.stage.walk(ctx.character(g), v.g.foot, 600);
       for (let j = 0; j < i; j++) await climbTo(ctx, g, j, 350);
-      ctx.stage.point?.(stepId(v.row[i]));
-      await tell(ctx, 'crooked', g);
+      await tell(ctx, 'crooked', g, {}, stepId(v.row[i]));
       if (i > 0) await climbDown(ctx, g, i - 1); else await ctx.stage.walk(ctx.character(g), ROOM_STAND[g], 600);
-      ctx.stage.point?.(slotId(i));
-      await tell(ctx, 'whichHere', piko);
+      await tell(ctx, 'whichHere', piko, {}, slotId(i));
       const picked = await ctx.stage.answer({ kind: 'pick', ids: v.row.slice(i).map(stepId), wait: 15000 });
       if (picked) {
         await ctx.say('player', L().colourSay[v.steps[kOf(picked) - 1].colour]);
@@ -258,8 +255,7 @@ events['build-stairs.order'] = {
         const w = firstWrong(ctx), j = v.row.indexOf(w + 1);
         await countStep(ctx, piko, w);
         await countStep(ctx, piko, j);
-        ctx.stage.point?.(stepId(w + 1));
-        await ctx.say(piko, L().smallerForward);
+        await ctx.say(piko, L().smallerForward, { at: stepId(w + 1) });
         await forward(ctx, j, w);
       }
     }
@@ -285,18 +281,17 @@ events['build-stairs.short'] = {
     await ctx.anyone(L().rolled(d));
     return { k: t.k, m: t.has, d, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.blocks } };
   },
-  async prepare(ctx, type) {
-    const top = ctx.v.n - 1;
-    ctx.stage.point?.(stepId(ctx.v.row[type === 'N9-more:predict' ? top - 1 : top]));
-  },
   questions: {
     'N9-more:predict': (ctx) => ({
       answer: { kind: 'number', options: numberCards(ctx.facts.k, ctx.facts.shift ?? 1, { min: ctx.facts.m + 1, max: 7 }) },
       correct: ctx.facts.k, say: (x) => L().needSay(x), pointAt: () => stepId(ctx.facts.k), vars: { n: ctx.facts.k - 1 },
+      // "This step has 3 blocks": the one who asks points at the step that is there.
+      askAt: stepId(ctx.v.row[ctx.v.n - 2]),
     }),
     'N15:recognize': (ctx) => ({
       answer: { kind: 'number', options: numberCards(ctx.facts.d, ctx.facts.shift ?? 1, { min: 1, max: 5 }) },
       correct: ctx.facts.d, say: (x) => L().missingSay(x), pointAt: () => stepId(ctx.facts.k), vars: { n: ctx.facts.k, m: ctx.facts.m },
+      askAt: stepId(ctx.v.row[ctx.v.n - 1]),
     }),
   },
   async reveal(ctx, result) {
@@ -315,7 +310,7 @@ events['build-stairs.short'] = {
     const who = ctx.shower();
     await countStep(ctx, who, top - 1);
     await countStep(ctx, who, top);
-    await ctx.say(who, L().oneMore(k));
+    await ctx.say(who, L().oneMore(k), { at: { before: stepId(v.row[top - 1]), it: stepId(v.row[top]) } });
     if (total > k) {
       await ctx.say(who, L().tooManyBlocks(total - k));
       while (stepAt(ctx, top).has > k) await blockOff(ctx);

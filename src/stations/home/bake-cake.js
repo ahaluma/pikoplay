@@ -22,7 +22,8 @@ import { STAND, OFF, RECIPE, CARTON, BOWL, TIN, OVEN, IN_OVEN, FRIDGE, BY, EGG, 
 
 const L = () => linesFor(LINES);
 
-const tell = (ctx, key, who = null, vars = {}) => (who ? ctx.say(who, storyText(ctx, LINES, key, vars)) : ctx.anyone(storyText(ctx, LINES, key, vars)));
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const tell = (ctx, key, who = null, vars = {}, at = null) => (who ? ctx.say(who, storyText(ctx, LINES, key, vars), { at }) : ctx.anyone(storyText(ctx, LINES, key, vars), undefined, { at }));
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
 
@@ -174,7 +175,7 @@ export const orderScene = {
   },
   async reveal(ctx, result) {
     const g = ctx.roles.includes('guest') ? 'guest' : ctx.friend(), piko = ctx.roles.includes('piko') ? 'piko' : ctx.friend();
-    const say = (who, t) => ctx.say(who, Array.isArray(t) ? ctx.pick(t) : t, { keep: true });
+    const say = (who, t, at = null) => ctx.say(who, Array.isArray(t) ? ctx.pick(t) : t, { keep: true, at });
     const v = result && !result.none ? result.value : null;
     // What the order the child chose does in the kitchen: baking first finds the tin empty, stirring first finds
     // no eggs in the bowl.
@@ -184,20 +185,17 @@ export const orderScene = {
     // Agreeing with a swapped order, or doubting the right one, means baking first.
     if (result?.type === 'M6:check' && ((v === true && ctx.facts.swapped) || (v === false && !ctx.facts.swapped))) tried = 'oven-spot';
     if (tried) {
-      ctx.stage.point?.(tried === 'oven-spot' ? 'tin' : 'bowl');
-      await say(g, tried === 'oven-spot' ? L().ovenHint : L().eggsHint);
+      await say(g, tried === 'oven-spot' ? L().ovenHint : L().eggsHint, tried === 'oven-spot' ? 'tin' : 'bowl');
       // Piko does the first step, and the child says the next one (not scored).
-      ctx.stage.point?.('carton-0');
-      await say(piko, L().order[0]);
+      await say(piko, L().order[0], 'carton-0');
       await say(piko, L().whatNext);
       const next = await ctx.stage.answer({ kind: 'pick', ids: ['bowl', 'oven-spot'], wait: 15000 });
       if (next) { await ctx.say('player', L().nextSay[step(next)]); await say(piko, takeUp(ctx, next)); }
-      if (next === 'oven-spot') { ctx.stage.point?.('tin'); await say(g, L().ovenHint); }
+      if (next === 'oven-spot') await say(g, L().ovenHint, 'tin');
     }
     // The order, said by Piko. A swapped claim of the guest: once it is seen, the guest names its mistake.
     for (const [i, id] of IDS.entries()) {
-      ctx.stage.point?.(id);
-      await say(piko, L().order[i]);
+      await say(piko, L().order[i], id);
     }
     if (result?.type === 'M6:check' && ctx.facts.swapped) await say(g, L().orderMistake);
   },
@@ -219,8 +217,7 @@ events['bake-cake.eggs'] = oneEachScene({
   async setUp(ctx) {
     await openCarton(ctx, 0);
     await addDots(ctx);
-    ctx.stage.point?.('recipe');
-    await tell(ctx, 'recipeShows');
+    await tell(ctx, 'recipeShows', null, {}, 'recipe');
     return ctx.v.eggs;
   },
   ready: (ctx) => ctx.v.row.length,
@@ -277,11 +274,10 @@ events['bake-cake.muffins'] = {
   },
   async reveal(ctx, result) {
     const v = ctx.v, { need, left, missing } = ctx.facts, g = guestRole(ctx), piko = pikoRole(ctx);
-    const say = (who, t) => ctx.say(who, Array.isArray(t) ? ctx.pick(t) : t, { keep: true });
+    const say = (who, t, at = null) => ctx.say(who, Array.isArray(t) ? ctx.pick(t) : t, { keep: true, at });
     const said = result && !result.none && typeof result.value === 'number' ? result.value : null;
     // What the numeral says, and the eggs still in the carton, counted.
-    ctx.stage.point?.('recipe');
-    await say(piko, L().numeralSays(need));
+    await say(piko, L().numeralSays(need), 'recipe');
     if (result?.type === 'N20:apply' && said !== null && said !== need) await say(g, L().readWrong(said));
     await say(g, L().lookInCarton);
     await ctx.count(g, await cartonSpots(ctx, 0));
@@ -348,8 +344,7 @@ export default {
     // Home, in the kitchen: the player's character has started the dough (Eulentour b.an.*, b.angefangen,
     // b.nurEier, z.haende).
     await talk(ctx, 'arrive');
-    ctx.stage.point?.('bowl');
-    await tell(ctx, 'started');
+    await tell(ctx, 'started', null, {}, 'bowl');
     await tell(ctx, 'onlyEggs');
     await tell(ctx, 'hands');
   },

@@ -141,11 +141,11 @@ export async function round(ctx, chosen = null) {
   g.balls += 1;
   await stage.add(id, P.ball(COLOURS.indexOf(out)), MACHINE_OUT, { size: SIZE.ball, layer: 'front' });
   if (out === c) {
-    await piko(ctx, who === 'me' ? L().keepYou[out] : L().keepMe[out]);
+    await piko(ctx, who === 'me' ? L().keepYou[out] : L().keepMe[out], undefined, { it: id });
     await stage.move(id, IN_TRAY(who, g[who].length, 5), 400);
     g[who].push(id);
   } else {
-    await piko(ctx, L().nobody[out]);
+    await piko(ctx, L().nobody[out], undefined, { it: id });
     await stage.move(id, BOX[0], 400);
     stage.remove(id);
   }

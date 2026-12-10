@@ -26,7 +26,7 @@ export default {
 
   // ---------- Die Blöcke in ihre Körbe
   eachBasket: ['Jede Form hat ihren Korb.', 'Schau, auf jedem Korb ist eine Form.'],
-  whereTo: ['Und der hier?', 'Wohin kommt dieser Block?'],
+  whereTo: ['{@it}Und der hier?', 'Wohin kommt dieser Block?'],
   toBasket: { sphere: 'Der kommt zu den Kugeln.', cube: 'Der kommt zu den Würfeln.', cylinder: 'Der kommt zu den Zylindern.', cuboid: 'Der kommt zu den Quadern.' },
   belongs: {
     sphere: ['Das ist eine Kugel. Die kommt zu den Kugeln.', 'Die ist ganz rund. Die kommt zu den Kugeln.'],
@@ -41,7 +41,7 @@ export default {
 
   // ---------- Welcher Block ist welcher?
   takeOut: ['Ich nehme aus jedem Korb einen heraus.', 'Schau mal, von jeder Form einer.'],
-  thisOne: 'Der hier.',
+  thisOne: '{@it}Der hier.',
   claim: (k) => `Das ist ${FORM[k].ein}.`,
   rightSay: (yes) => (yes ? 'Ja, ich glaube schon.' : 'Nein, ich glaube, das stimmt nicht.'),
   thatIs: (k) => `Das ist ${FORM[k].ein}.`,
@@ -53,7 +53,7 @@ export default {
   backIn: ['Und jetzt räumen wir sie wieder weg.', 'Die räumen wir wieder weg.'],
 
   // ---------- Rollt er?
-  onSlope: ['Ich lege einen Block oben auf die Schräge.', 'Schau, ich lege den hier oben auf die Schräge.'],
+  onSlope: ['Ich lege einen Block oben auf die Schräge.', 'Schau, ich lege {@it}den hier oben auf die Schräge.'],
   rollSay: (yes) => (yes ? 'Ja, der rollt.' : 'Nein, der bleibt liegen.'),
   letGo: ['Und los!', 'Ich lasse los.'],
   rollsAway: (k) => `${gross(FORM[k].nom)} rollt hinunter und immer weiter!`,
@@ -80,7 +80,7 @@ export default {
   knockDown: ['So ein hoher Turm! Und jetzt: umwerfen!', 'Der Turm ist fertig. Eins, zwei, drei: umwerfen!'],
   tower: ['Wir bauen einen kleinen Turm.', 'Ich möchte einen kleinen Turm bauen.'],
   holdUp: ['Ich habe noch einen kleinen Würfel. Wohin damit?', 'Wo stelle ich diesen Würfel drauf?'],
-  onThis: 'Auf den hier.',
+  onThis: '{@it}Auf den hier.',
   stackClaim: (k) => `Auf ${FORM[k].acc} können wir einen Block stellen.`,
   falls: (k) => `Hoppla! Er fällt herunter. ${FORM[k].nom === 'die Kugel' ? 'Die Kugel ist ganz rund.' : `${gross(FORM[k].nom)} hat oben eine Spitze.`}`,
   holds: (k) => `Er bleibt oben. ${gross(FORM[k].nom)} ist oben flach.`,

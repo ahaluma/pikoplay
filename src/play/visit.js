@@ -44,6 +44,9 @@
 //   pointAt  (value) => id: what the one who says the answer points at (what the child chose; for a group
 //            question, a duck in the bay with more), so that "this one", "here" and "there" are clear
 //   claimAt  id: what the claimant points at while making the claim ("This one is wrong.")
+//   askAt    id: what the one who asks points at while asking ("This one has 3. The next one has one more.");
+//            never an option of the answer, so the pointer gives nothing away. A check question points at
+//            claimAt by itself ("Mia says this one is wrong. Is that right?").
 //   before   () => promise: what happens between the question and the answer (ducks dive, fly away)
 //   childOnly  only the child is asked, never the group: "you" in the question is the child (the picnic's
 //            "How many are on your plate?")
@@ -353,12 +356,12 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
       // else is asked about by another friend, in the question's own words.
       await spec.before?.();
       ctx.claimant = who;
-      await ctx.say(who, spec.claim);
+      await ctx.say(who, spec.claim, { at: spec.claimAt ?? null });
       heard(ctx, spec, who, spec.correct);
       if (who === p.asks) text = ctx.pick(talkNow().askHelp);
-      await ctx.say(p.asks, named(text));
+      await ctx.say(p.asks, named(text), { at: spec.askAt ?? spec.claimAt ?? null });
     } else {
-      await ctx.say(p.asks, named(text));
+      await ctx.say(p.asks, named(text), { at: spec.askAt ?? spec.claimAt ?? null });
       await spec.before?.();
     }
     const answer = { ...spec.answer };
@@ -413,7 +416,7 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
   // Piko thinks aloud: the question in her own words, then the answer. If the question is about something Piko
   // did herself (spec.who), another friend does it, so that nobody names themselves.
   const thinks = spec.who === TEACHER ? friends.find((r) => r !== TEACHER) ?? TEACHER : friends.includes(TEACHER) ? TEACHER : friends[0] ?? ctx.roles[0];
-  await ctx.say(thinks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(spec.who ?? ctx.friend(thinks)) }, w.singular));
+  await ctx.say(thinks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(spec.who ?? ctx.friend(thinks)) }, w.singular), { at: spec.askAt ?? null });
   await spec.before?.();
   const shows = friends.filter((r) => r !== thinks);
   ctx.checker = shows.length ? ctx.pick(shows) : null;
