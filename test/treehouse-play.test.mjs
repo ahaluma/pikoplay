@@ -41,7 +41,7 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', target = s
     const stage = fakeStage({ answer });
     let after = null;
     const watched = { ...which, end: async (ctx) => { await which.end(ctx); after = { game: { ...ctx.v.game }, choice: ctx.v.choice, boxes: ctx.v.boxes.map((b) => ({ ...b })) }; } };
-    const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player, guest: which.activity === 'tidy-treehouse' ? (player === 'bear' ? 'hedgehog' : 'bear') : null }, state: { profile: { age } }, day: '2027-01-01', random });
+    const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player, guest: player === 'bear' ? 'hedgehog' : 'bear' }, state: { profile: { age } }, day: '2027-01-01', random });
     return { ...r, plan: p, stage, after, player };
   } finally {
     setLanguage('en');
@@ -93,19 +93,20 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       for (const a of r.answers) asked.add(a.question);
       const { game, choice } = r.after;
       assert.ok(['balls', 'cards', 'beads', 'colours'].includes(choice), `seed ${seed}: a game was chosen`);
-      assert.ok(['me', 'piko', 'both'].includes(game.winner), `seed ${seed}: the game ended`);
+      // At memory the guest can find the most pairs: then no star goes on the board of the child and Piko.
+      assert.ok(['me', 'piko', 'both', ...(choice === 'cards' ? ['guest'] : [])].includes(game.winner), `seed ${seed}: the game ended`);
       const stars = r.plan.boards[choice];
-      assert.equal(stars.piko + stars.me, game.winner === 'both' ? 2 : 1, `seed ${seed}: the star`);
-      if (game.winner !== 'both') assert.equal(stars[game.winner], 1);
+      assert.equal(stars.piko + stars.me, game.winner === 'both' ? 2 : game.winner === 'guest' ? 0 : 1, `seed ${seed}: the star`);
+      if (!['both', 'guest'].includes(game.winner)) assert.equal(stars[game.winner], 1);
       if (choice === 'balls') { machine += 1; if (game.winner === 'me') mine += 1; }
       assert.equal(r.plan.played, choice);
       assert.equal(game.out, false, `seed ${seed}: the game is put away`);
-      for (const id of ['machine', 'tray-me', 'tray-piko', 'track', 'row-me', 'row-piko', 'string', 'bag-me', 'bag-piko', 'cloth', 'guess-blue', 'guess-red', 'guess-yellow', 'choice-balls', 'choice-colours']) assert.ok(!r.stage.things.has(id), `seed ${seed}: ${id} is away`);
+      for (const id of ['machine', 'tray-me', 'tray-piko', 'track', 'row-me', 'row-piko', 'row-guest', 'string', 'bag-me', 'bag-piko', 'cloth', 'guess-blue', 'guess-red', 'guess-yellow', 'choice-balls', 'choice-colours']) assert.ok(!r.stage.things.has(id), `seed ${seed}: ${id} is away`);
       assert.ok(![...r.stage.things.keys()].some((k) => /^(mball|cball|card|bead|bstar)-/.test(k)), `seed ${seed}: nothing left out`);
       assert.ok(r.after.boxes.every((b, j) => b.where === `slot:${j}`), `seed ${seed}: every box on the shelf`);
       assert.ok(r.stage.things.get(`fig:${r.player}`).at.y > 540, `seed ${seed}: the player climbed down`);
       for (const l of said(r.stage).filter((x) => x.character === r.player)) {
-        assert.match(l.text, /\?$|^(I will take|I'll take|I want to|Ich nehme|Ich möchte|My row|Your row|Meine Reihe|Deine Reihe|Yes|No|Ja|Nein|I guess|Ich rate|Most of them are|Die meisten sind)|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Noch|Ein|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
+        assert.match(l.text, /\?$|^(I will take|I'll take|I want to|Ich nehme|Ich möchte|My row|Your row|Meine Reihe|Deine Reihe|I have more|Ich habe mehr|You have more|Du hast mehr|The \S+ has more|(Der|Die|Das) \S+ hat mehr|Yes|No|Ja|Nein|I guess|Ich rate|Most of them are|Die meisten sind)|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Noch|Ein|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
       }
       for (const l of said(r.stage)) assert.doesNotMatch(l.text, /\{|\}|undefined|NaN/, `seed ${seed}: "${l.text}"`);
     }
@@ -130,21 +131,55 @@ test('without a tap Piko takes the game whose turn it is, never the one played l
   }
 });
 
-test('memory: Piko remembers half as well as she would need to, and the rows show who has more', async () => {
-  const { piksTurn } = await import('../src/stations/treehouse/memory-game.js');
-  // Piko has seen a pair: she takes it only about half the time.
+test('memory for three: the guest remembers worst, a pair gives another go, and the child compares with the guest', async () => {
+  const { piksTurn, MEMORY } = await import('../src/stations/treehouse/memory-game.js');
+  assert.ok(MEMORY.guest < MEMORY.piko, 'the guest has the poor memory');
+  // Somebody who has seen a pair takes it about as often as they remember.
   const cards = [1, 2, 1, 2], seen = new Set([0, 2]);
-  let took = 0;
-  for (let k = 0; k < 400; k++) { const [a, b] = piksTurn(cards, [0, 1, 2, 3], seen, Math.random); if (cards[a] === cards[b] && seen.has(a) && seen.has(b)) took += 1; }
-  assert.ok(took > 120 && took < 320, `took the known pair ${took} of 400`);
-  let rows = 0;
+  const took = {};
+  for (const who of ['guest', 'piko']) {
+    took[who] = 0;
+    for (let k = 0; k < 400; k++) { const [a, b] = piksTurn(cards, [0, 1, 2, 3], seen, Math.random, MEMORY[who]); if (cards[a] === cards[b] && seen.has(a) && seen.has(b)) took[who] += 1; }
+  }
+  assert.ok(took.guest + 40 < took.piko && took.piko < 400, `took the known pair: ${JSON.stringify(took)} of 400`);
+  let again = 0, claims = 0, oops = 0, compared = 0, guestPlayed = 0;
   for (let seed = 1; seed <= 40; seed++) {
     const r = await run(seed, { game: 'cards', first: seed % 2 ? 'N8-more-5:recognize' : 'N19-5:recognize', target: 5 });
-    const lines = said(r.stage).map((l) => l.text);
-    if (lines.some((t) => /My pairs are at the top/.test(t))) rows += 1;
-    assert.ok(lines.some((t) => /^You have (no pair yet|one pair|two pairs|three pairs)\. I have/.test(t)), `seed ${seed}: the score`);
+    const log = said(r.stage), lines = log.map((l) => l.text);
+    // The guest turns cards over too, and whoever finds a pair goes again.
+    if (log.some((l) => l.character !== 'piko' && l.character !== r.player && /^(Now it's my turn\.|I'll turn over two cards\.)$/.test(l.text))) guestPlayed += 1;
+    if (lines.some((t) => /^(You|I) go again\.$|^Another go for (you|me)\.$/.test(t))) again += 1;
+    const claim = lines.findIndex((t) => /^I think I have more( pairs)?\.$/.test(t));
+    if (claim >= 0) claims += 1;
+    // Every visit lays the pairs one to one and says the result of the child and the guest.
+    const one = lines.findIndex((t) => /opposite/.test(t));
+    const res = lines.findIndex((t) => /^You have (no pairs|one pair|\w+ pairs), the \w+ (no pairs|one pair|\w+ pairs)\. (You have more|The \w+ has more|You both have the same)\.$/.test(t));
+    assert.ok(one > 0 && res > one, `seed ${seed}: ${lines.slice(-12).join(' | ')}`);
+    compared += 1;
+    if (lines.some((t) => /^Oh, (I have fewer|I looked wrong)\.$/.test(t))) {
+      oops += 1;
+      assert.match(lines[res], /You have more|the same/, `seed ${seed}: the guest was right`);
+    }
+    assert.ok(lines.some((t) => /^I have (no pairs|one pair|\w+ pairs)\.$/.test(t)), `seed ${seed}: Piko's score`);
   }
-  assert.equal(rows, 40);
+  assert.equal(compared, 40);
+  assert.ok(guestPlayed > 30 && again > 5 && claims > 10 && oops > 0, `guest played ${guestPlayed}, again ${again}, claims ${claims}, oops ${oops}`);
+});
+
+test('memory: after a pick that does not fit, the pairs go one to one and the child picks again', async () => {
+  let looked = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // Always the guest's row first, then the same again.
+    const r = await run(seed, { game: 'cards', first: 'N8-more-5:recognize', target: 5 });
+    const a = r.answers.find((x) => x.question === 'N8-more-5:recognize');
+    if (!a || a.correct) continue;
+    const lines = said(r.stage).map((l) => l.text);
+    const one = lines.findIndex((t) => /opposite/.test(t));
+    const again = lines.findIndex((t) => /^Look (where a pair lies alone|at the pairs opposite each other)\./.test(t));
+    assert.ok(one > 0 && again > one && /has more pairs|have more pairs/.test(lines[again + 1]), `seed ${seed}: ${lines.slice(-14).join(' | ')}`);
+    looked += 1;
+  }
+  assert.ok(looked > 3, `looked together ${looked} times`);
 });
 
 test('hiding beads: a short string, Piko hides a few and guesses right about every second time, and every answer is counted back', async () => {

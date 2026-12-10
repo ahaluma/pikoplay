@@ -113,6 +113,21 @@ export default {
   longerSay: { me: 'Meine Reihe ist länger.', piko: 'Deine Reihe ist länger.' },
   morePairs: (n) => (n === 1 ? 'Ein Paar mehr.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][n] ?? n} Paare mehr.`),
   moreBalls: (n) => (n === 1 ? 'Eine Kugel mehr.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'][n] ?? n} Kugeln mehr.`),
+  // Memory zu dritt (17b): die echten Regeln, und danach, wer mehr Paare hat, das Kind oder der Gast.
+  goAgainRule: ['Wer ein Paar findet, darf gleich noch einmal.', 'Wer ein Paar findet, ist gleich noch mal dran.'],
+  againYou: ['Du darfst noch einmal.', 'Noch mal du.'],
+  againMe: ['Ich darf noch einmal.', 'Noch mal ich.'],
+  allFound: ['Alle Paare sind gefunden.', 'Keine Karte liegt mehr verdeckt da.'],
+  claimMore: ['Ich glaube, ich habe mehr Paare.', 'Ich glaube, ich hab mehr.'],
+  claimOops: ['Oh, ich habe ja weniger.', 'Oh, da hab ich mich verguckt.'],
+  oneToOne: ['Ich lege jedem Paar eins gegenüber.', 'Jetzt lege ich immer eins gegenüber.'],
+  pickAgain: ['Schau, wo ein Paar allein liegt. Wer hat mehr Paare?', 'Schau, was sich gegenüberliegt. Wer hat mehr?'],
+  whoMoreSay: (side, name) => (side === 'me' ? 'Ich habe mehr Paare.' : side === 'piko' ? 'Du hast mehr Paare.' : `${cap(String(name))} hat mehr Paare.`),
+  pairsResult: (me, other, name, kind) => (name
+    ? `Du hast ${pairsN(me)}, ${String(name)} ${pairsN(other)}. ${kind === 'me' ? 'Du hast mehr.' : kind === 'other' ? `${cap(String(name))} hat mehr.` : 'Ihr habt gleich viele.'}`
+    : `Du hast ${pairsN(me)}, ich ${pairsN(other)}. ${kind === 'me' ? 'Du hast mehr.' : kind === 'other' ? 'Ich habe mehr.' : 'Wir haben gleich viele.'}`),
+  myPairs: (n) => `Ich habe ${pairsN(n)}.`,
+  guestMost: ['{who} hat die meisten Paare gefunden.'],
   // ---------- Perlen verstecken (Eulentour pe.*)
   beadsOn: (n) => `An der Kette sind ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n} Perlen.`,
   cover: {
@@ -195,3 +210,5 @@ export default {
 const pairs = (n) => (n === 0 ? 'noch kein Paar' : n === 1 ? 'ein Paar' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] ?? n} Paare`);
 const stars = (n) => (n === 0 ? 'noch keinen Stern' : n === 1 ? 'einen Stern' : `${['', '', 'zwei'][n] ?? n} Sterne`);
 const balls = (n) => (n === 0 ? 'keine Kugel' : n === 1 ? 'eine Kugel' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben'][n] ?? n} Kugeln`);
+const pairsN = (n) => (n === 0 ? 'kein Paar' : n === 1 ? 'ein Paar' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] ?? n} Paare`);
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);

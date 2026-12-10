@@ -919,12 +919,12 @@ export default [
     station: 'treehouse',
     setting: 'play-treehouse',
     twins: [],
-    guests: [0, 0],
+    guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['A game against Piko, and afterwards we put it away together.', 'What shall we play today? Afterwards everything goes back.'],
     orders: [
       // The game; after the ball machine the balls go back into the track (and how many are still missing), after
-      // memory the pairs lie in two rows (who has more, how many more).
+      // memory for three the pairs of the child and the guest lie in two rows (17b: who has more, how many more).
       // Guessing the colour: before a guess (colour), afterwards the balls kept in two rows (kept, more).
       ['play-treehouse.game', 'play-treehouse.colour', 'play-treehouse.kept', 'play-treehouse.back', 'play-treehouse.left', 'play-treehouse.more'],
     ],
@@ -935,7 +935,7 @@ export default [
     open: [],
     end: 'a game was played, the game is back in its box on the shelf, and the player has climbed down',
     events: [
-      { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory: afterwards the pairs lie in two rows; who has more pairs? Hiding beads: Piko hid some under a cloth; how many did she hide?',
+      { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory for three (the child, the guest and Piko; a pair found gives another go): afterwards the pairs of the child and the guest lie in two rows, one wide apart, and the guest says it has more; who has more pairs? Every pick is played out: Piko lays the pairs one to one; after a pick that does not fit we look together first and the child picks again; Piko says the result and the guest names its mistake. Hiding beads: Piko hid some under a cloth; how many did she hide?',
         questions: [...ranged('N15:apply', [5, 10]), ...ranged('N8-more:recognize', [5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
       { id: 'play-treehouse.back', what: 'After the ball machine: the balls go back into the ball track. Put this many in.',
         questions: ranged('N5:do', [3, 5]), layout: 'track' },
@@ -945,7 +945,7 @@ export default [
         questions: [...ranged('N8-more:recognize', [5, 10]), 'G13:predict'], layout: 'track' },
       { id: 'play-treehouse.kept', what: 'After guessing the colour: the balls each kept lie in two rows. Who kept more?',
         questions: ranged('N8-more:recognize', [5]), layout: 'rows' },
-      { id: 'play-treehouse.more', what: 'After memory or guessing the colour, when somebody has more: how many more is that?',
+      { id: 'play-treehouse.more', what: 'After memory (the child and the guest) or guessing the colour (the child and Piko), when one has more: how many more is that?',
         questions: ranged('N19:recognize', [5, 10]), layout: 'rows' },
     ],
   },

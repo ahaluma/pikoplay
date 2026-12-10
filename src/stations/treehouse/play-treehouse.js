@@ -10,9 +10,10 @@
 // Nobody judges an answer. Every answer plays out: the game goes on whatever the child says, and Piko shows the
 // empty places in the tray; the balls the child puts into the track stay there until Piko says how many there are
 // and evens it out; the empty places in the track are shown one by one (docs/concept.md, "Every answer counts").
-// Only Piko and the player's character are in the treehouse, so after an answer that does not fit Piko
-// invites the child to look together and checks with the child.
+// The guest of the day comes up too (exactly one guest). Memory is played by all three; after it the child and the
+// guest compare their pairs, and the guest's claim that it has more is right only when it has.
 import { talk as storyTalk, numberCards } from '../story.js';
+import { takeUp, HAND_WAIT_MS } from '../../play/visit.js';
 import { LINES as HOUSE } from './tidy-lines.js';
 import { LINES } from './game-lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './play-phrasings.js';
@@ -43,14 +44,40 @@ async function playBalls(ctx, target) {
   const need = g.winner ? null : target - g.me.length;
   return { need, vars: { n: target, m: g.me.length, things: L().things.balls } };
 }
+// Memory for three (17b, "Who has won?"): played to the end with the real rules, then the pairs of the child and
+// the guest lie in two rows, not yet one to one, and the guest says it has more (right whenever it has).
 async function playCards(ctx, target) {
   await cards.setUp(ctx, target === 10 ? 6 : 3);
   await cards.play(ctx);
-  await cards.finish(ctx);
-  await cards.rows(ctx);
+  await cards.spread(ctx);
   const g = ctx.v.game;
-  for (const side of ['piko', 'me']) await ctx.stage.add(`row-${side}`, '', ROW[side], { size: [180, 30], layer: 'front' });
-  return { more: g.winner === 'both' ? null : g.winner, vars: { things: L().things.pairs, who: ctx.name('piko') } };
+  for (const side of [g.other, 'me']) await ctx.stage.add(`row-${side}`, '', ROW[side], { size: [180, 30], layer: 'front' });
+  if (g.other === 'guest') {
+    await ctx.say('guest', ctx.pick(L().claimMore));
+    g.claimed = true;
+  }
+  return { more: g.more, vars: { things: L().things.pairs, who: ctx.name(g.other) } };
+}
+// After the child's pick: when it does not fit, we look together. Always: Piko lays the pairs one to one, and when
+// the pick did not fit the child picks again. Then the result, the guest names its mistake if it made one, and the
+// stars.
+async function compareCards(ctx, result) {
+  const g = ctx.v.game, { more } = ctx.facts;
+  const off = result?.mine && !result.none && result.value !== `row-${more}`;
+  if (more && off) await ctx.lookTogether();
+  await cards.sideBySide(ctx);
+  if (more && off) {
+    await piko(ctx, L().pickAgain);
+    const tap = await ctx.stage.answer({ kind: 'pick', ids: [`row-${g.other}`, 'row-me'], wait: HAND_WAIT_MS });
+    if (typeof tap === 'string' && tap.startsWith('row-')) {
+      ctx.stage.point?.(tap);
+      await ctx.say('player', L().whoMoreSay(tap.split('-')[1], ctx.name(g.other)));
+      await ctx.say('piko', takeUp(ctx, tap));
+    }
+  }
+  await cards.result(ctx);
+  if (g.claimed && more !== 'guest') await ctx.say('guest', ctx.pick(L().claimOops));
+  await cards.finish(ctx);
 }
 // Hiding beads: Piko covers the string and hides some in her bag. How many did she hide (N15 recognize)? Afterwards
 // the game goes on to the end of the second round. (Eulentour pe.*)
@@ -83,9 +110,9 @@ events['play-treehouse.game'] = {
       correct: ctx.facts.need, say: (n) => L().needSay(n), pointAt: () => 'tray-me',
     } : null),
     'N8-more:recognize': (ctx) => (ctx.v.choice === 'cards' && ctx.facts.more ? {
-      childOnly: true,
-      answer: { kind: 'pick', ids: ['row-piko', 'row-me'] },
-      correct: `row-${ctx.facts.more}`, say: (id) => L().longerSay[id.split('-')[1]], pointAt: (id) => id,
+      childOnly: true, who: ctx.v.game.other,
+      answer: { kind: 'pick', ids: [`row-${ctx.v.game.other}`, 'row-me'] },
+      correct: `row-${ctx.facts.more}`, say: (id) => L().whoMoreSay(id.split('-')[1], ctx.name(ctx.v.game.other)), pointAt: (id) => id,
     } : null),
     'N15:recognize': (ctx) => (ctx.v.choice === 'beads' && ctx.facts.hidden ? {
       childOnly: true,
@@ -102,13 +129,7 @@ events['play-treehouse.game'] = {
       await beads.finish(ctx);
       return;
     }
-    if (ctx.v.choice === 'cards') {
-      if (ctx.facts.more && !(result && ctx.agreed)) {
-        ctx.stage.point?.(`row-${ctx.facts.more}`);
-        await ctx.say('piko', L().longer[ctx.facts.more]);
-      }
-      return;
-    }
+    if (ctx.v.choice === 'cards') return compareCards(ctx, result);
     const { need } = ctx.facts;
     if (need && !(result && ctx.agreed)) {
       ctx.stage.point?.('tray-me');
@@ -203,14 +224,15 @@ events['play-treehouse.left'] = {
   },
 };
 
-// After memory, when somebody has more: how many more pairs is that (N19 recognize)? Piko shows the pairs past the
-// end of the shorter row. (Eulentour d.wieviele, d.mehr)
-// After the colour game the rows hold balls, not pairs.
+// After memory, when the child or the guest has more: how many more pairs is that (N19 recognize)? Piko shows the
+// pairs past the end of the shorter row. (Eulentour d.wieviele, d.mehr)
+// After the colour game the rows hold balls, not pairs, and the child is compared with Piko.
 const moreSay = (ctx, n) => (ctx.v.choice === 'colours' ? L().moreBalls(n) : L().morePairs(n));
 events['play-treehouse.more'] = {
   async show(ctx) {
-    const g = ctx.v.game, long = g.me.length > g.piko.length ? 'me' : 'piko', short = long === 'me' ? 'piko' : 'me';
-    return { long, diff: g[long].length - g[short].length, extra: g[long].slice(g[short].length), vars: { things: ctx.v.choice === 'colours' ? L().things.balls : L().things.pairs, who: ctx.name('piko') } };
+    const g = ctx.v.game, other = ctx.v.choice === 'cards' ? g.other : 'piko';
+    const long = g.me.length > g[other].length ? 'me' : other, short = long === 'me' ? other : 'me';
+    return { long, diff: g[long].length - g[short].length, extra: g[long].slice(g[short].length), vars: { things: ctx.v.choice === 'colours' ? L().things.balls : L().things.pairs, who: ctx.name(other) } };
   },
   async prepare(ctx) {
     ctx.facts.shift = Math.floor(ctx.random() * 3);
@@ -323,7 +345,7 @@ export default {
     if (event === 'play-treehouse.left') return ctx.v.choice !== 'balls' || !ctx.v.game?.track?.length;
     if (event === 'play-treehouse.colour') return ctx.v.choice !== 'colours' || ctx.v.game?.winner || !ctx.v.game?.mix;
     if (event === 'play-treehouse.kept') return ctx.v.choice !== 'colours';
-    if (event === 'play-treehouse.more') return !(ctx.v.choice === 'cards' || (ctx.v.choice === 'colours' && ctx.v.game?.rows)) || ctx.v.game?.winner === 'both';
+    if (event === 'play-treehouse.more') return ctx.v.choice === 'cards' ? !ctx.v.game?.more : !(ctx.v.choice === 'colours' && ctx.v.game?.rows) || ctx.v.game?.winner === 'both';
     return false;
   },
   async begin(ctx) {
@@ -333,9 +355,9 @@ export default {
     for (const j of [0, 1, 2]) await stage.add(`box-${j}`, P.box(j), SLOT[j], { size: SIZE.box, layer: 'front' });
     await addBoards(ctx);
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), BELOW, r, { standing: true });
-    for (const r of ['piko', 'player']) {
+    for (const r of ctx.roles) {
       await stage.walk(ctx.character(r), HATCH, 700);
-      await stage.walk(ctx.character(r), STAND[r], 700);
+      await stage.walk(ctx.character(r), STAND[r] ?? STAND.player, 700);
     }
     await talk(ctx, 'arrive');
     ctx.v.choice = await chooseGame(ctx);
@@ -344,12 +366,14 @@ export default {
     const { stage } = ctx;
     const game = { cards, beads, colours }[ctx.v.choice] ?? balls;
     if (ctx.v.game && !ctx.v.game.winner) { await game.play(ctx); await game.finish(ctx); }
-    for (const side of ['piko', 'me']) stage.remove(`row-${side}`);
+    for (const side of ['piko', 'me', 'guest']) stage.remove(`row-${side}`);
     await game.putAway(ctx);
     await talk(ctx, 'bye');
     await stage.gesture(ctx.character('player'), 'wave');
-    await stage.walk(ctx.character('player'), HATCH, 700);
-    await stage.walk(ctx.character('player'), BELOW, 700);
+    for (const r of ctx.roles.filter((x) => x !== 'piko')) {
+      await stage.walk(ctx.character(r), HATCH, 700);
+      await stage.walk(ctx.character(r), BELOW, 700);
+    }
     await stage.walk(ctx.character('piko'), NEST.on, 900);
     await stage.gesture(ctx.character('piko'), 'yawn');
   },
