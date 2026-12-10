@@ -40,7 +40,8 @@ export default {
   sameHigh: 'Jetzt stehen beide gleich hoch. Es ist derselbe Saft.',
 
   // ---------- Piko als Lehrerin (plans/picnic-teacher-report.md, B)
-  getCupsFor: ['Ich hole die Becher aus dem Korb.', 'Ich hole die Becher.'],
+  cupEach: ['Jeder kriegt einen Becher Saft.', 'Für jeden von uns einen Becher.'],
+  getCupsFor: ['Ich hole die Becher aus dem Korb. Aber wie viele?', 'Ich hole die Becher. Wie viele brauche ich denn?'],
   cupLeft: (k) => (k === 1 ? 'Da ist ja ein Becher übrig.' : `Da sind ja ${word(k, 'de')} Becher übrig.`),
   cupsBack: (k) => (k === 1 ? 'Der kommt zurück in den Korb.' : 'Die kommen zurück in den Korb.'),
   cupsResult: (n) => `${W(n)} sind wir, ${becher(n)}.`,

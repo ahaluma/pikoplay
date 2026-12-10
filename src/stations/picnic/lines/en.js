@@ -32,7 +32,8 @@ export default {
 
   // ---------- 4a: the plates. The guest takes as many out of the basket as the child says.
   getPlates: (k) => (k === 1 ? "I'll take out one plate." : `I'll take out ${word(k, 'en')} plates.`),
-  getPlatesFor: ["I'll get the plates out of the basket.", "I'll take the plates out."],
+  plateEach: ['Everybody needs a plate.', 'A plate for each of us.'],
+  getPlatesFor: ["I'll get the plates out of the basket. But how many?", "I'll take the plates out. How many do I need?"],
   noPlate: "I haven't got a plate!",
   youNoPlate: "You haven't got a plate!",
   plateLeft: (k) => (k === 1 ? 'One plate is left over.' : `${W(k)} plates are left over.`),

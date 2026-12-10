@@ -25,15 +25,19 @@ events['picnic-plates.plates'] = {
   async show(ctx) {
     return { people: ctx.roles.length, shift: Math.floor(ctx.random() * 2) };
   },
+  // Piko says the problem; the guest fetches them and needs to know how many: it asks the child (the user's duck
+  // example of 10 December 2026).
   async prepare(ctx, type) {
-    if (type) await guestSays(ctx, L().getPlatesFor);
+    if (!type) return;
+    await pikoSays(ctx, L().plateEach);
+    await guestSays(ctx, L().getPlatesFor);
   },
   questions: {
     'N6:recognize': (ctx, f = ctx.facts) => ({
-      answer: { kind: 'number', options: numberCards(f.people, f.shift, { min: 1, max: 10 }) }, correct: f.people, say: (v) => L().weAreSay(v),
+      who: piko(ctx), answer: { kind: 'number', options: numberCards(f.people, f.shift, { min: 1, max: 10 }) }, correct: f.people, say: (v) => L().weAreSay(v),
     }),
     'N8-same:apply': (ctx, f = ctx.facts) => ({
-      answer: { kind: 'number', options: numberCards(f.people, f.shift, { min: 1, max: 10 }) }, correct: f.people, say: (v) => L().platesSay(v),
+      who: piko(ctx), answer: { kind: 'number', options: numberCards(f.people, f.shift, { min: 1, max: 10 }) }, correct: f.people, say: (v) => L().platesSay(v),
     }),
   },
   async reveal(ctx, result) {
