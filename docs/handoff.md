@@ -44,6 +44,9 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   (whoever has more gives it a piece), "we all have the same" (the guest may forget Piko; we eat together one
   bite at a time, so the forgotten plate is empty first) and spreading out, all claims the guest's and right
   about half the time; comparing always comes last, and "How many on your plate?" is gone.
+- **Pouring the juice with Piko as teacher** (step 6, plans/picnic-teacher-report.md, B): as many cups as the
+  child says, pouring from the cup the child picks, a rubber band where the child says the juice will stand, the
+  guest's tall-and-wide claim right about half the time, and the cup for later always tried.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.

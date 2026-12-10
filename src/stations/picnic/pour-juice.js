@@ -4,14 +4,18 @@
 // more. Higher is not always more: in a wide cup the same juice stands lower. Then everybody drinks, and the
 // rest goes along for later in the bottle.
 //
-// Nobody judges an answer. Every answer plays out: as many cups come out as the child says, the cup the child
-// picks is the one we look at, the cup the child chooses for later is the one we pour into. Afterwards somebody
-// shows how it is (docs/concept.md, "Every answer counts"). The friends pour; the child answers and taps a cup.
+// Piko as teacher (decided 9 December 2026, plans/picnic-teacher-report.md, B): every answer is tried out. The
+// guest fetches as many cups as the child says, pours from the cup the child picked, pours into the wide cup
+// past the rubber band Piko put where the child said, and tries the cup for later whatever the child chose. Piko
+// asks, takes up the answer without a verdict, invites the child to count or look together and says the result
+// after every answer ("Three of us, three cups."). The guest makes the one claim (tall and wide), right about
+// half the time, notices what does not fit and names its own mistake.
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { JUICE_LINES as LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { STAND, OFF, BLANKET, CUP, BESIDE, BASKET, BOTTLE, JUICE, PICTURES, SIZE } from './scene.js';
 import { packUp, takeOut, putIn } from './packs.js';
+import { TEACHER, PARTNER } from '../../core/cast.js';
 
 const L = () => linesFor(LINES);
 const MOVE = 420;
@@ -91,15 +95,36 @@ async function pourForAll(ctx, sips = 3) {
 
 const cupOf = (ctx, role) => ctx.juice.mine[role];
 
+// ---------- Who does what (docs/concept.md, "Who says what")
+
+// Piko asks, takes up, invites to count or look, counts along and says the result. The guest fetches, pours
+// first, makes every claim (right about half the time, ctx.guestRight()), notices what does not fit and names
+// its own mistake. Without a guest (never at the picnic), another friend.
+const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
+const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend());
+const guestSays = (ctx, t) => ctx.say(guest(ctx), Array.isArray(t) ? ctx.pick(t) : t, { keep: true });
+const pikoSays = (ctx, t) => ctx.say(piko(ctx), Array.isArray(t) ? ctx.pick(t) : t, { keep: true });
+
+// The child counts, Piko counts along (every tap anywhere is the next one); the script says the total next.
+async function countTogether(ctx, ids) {
+  ctx.byHand = true;
+  if (!ctx.checker || !ctx.roles.includes(ctx.checker)) ctx.checker = piko(ctx);
+  await ctx.count(piko(ctx), ids);
+}
+
 // ---------- The events
 
 const events = {};
 
-// One cup for each of us. How many cups do we need? As many cups come out as the answer says; then somebody
-// sees who has none, or which cups are left over.
+// One cup for each of us (B1). The guest fetches them and needs to know how many: as many cups come out as the
+// child says. Somebody without a cup, or a cup left over, shows it; the guest notices, we count us together, and
+// the guest fetches one more or puts it back. "Three of us, three cups."
 events['pour-juice.cups'] = {
   async show(ctx) {
     return { people: ctx.roles.length, shift: Math.floor(ctx.random() * 2) };
+  },
+  async prepare(ctx, type) {
+    if (type) await guestSays(ctx, L().getCupsFor);
   },
   questions: {
     'N8-same:apply': (ctx) => ({
@@ -109,47 +134,46 @@ events['pour-juice.cups'] = {
   },
   async reveal(ctx, result) {
     const n = ctx.facts.people, j = ctx.juice;
-    const k = result?.value ?? n;
-    // The friends first, the child's cup last: who has none is somebody we can see waiting.
-    const order = [...friends(ctx), 'player'];
-    const fetcher = ctx.checking ? ctx.shower() : j.pourer;
-    await ctx.say(fetcher, L().getCups(k));
+    const k = result?.mine && typeof result.value === 'number' ? result.value : n;
+    // Piko and the child first, the guest's cup last: when one is missing, the guest is the one waiting.
+    const order = [piko(ctx), 'player', ...ctx.roles.filter((r) => r !== 'player' && r !== piko(ctx))];
+    await guestSays(ctx, L().getCups(k));
     const extra = [];
     for (let i = 0; i < k; i++) {
       if (i < n) j.mine[order[i]] = await newCup(ctx, false, CUP[order[i]]);
       else extra.push(await newCup(ctx, false, { x: BASKET.x - 120 - 70 * (i - n), y: BASKET.y + 80 }));
     }
-    if (k === n) {
-      if (!result || ctx.agreed || !result.mine || result.correct) await tell(ctx, 'cupEach');
-      return;
+    if (k !== n) {
+      const without = order.slice(k);
+      if (without.length) {
+        for (const r of without) ctx.stage.point?.(ctx.character(r));
+        await guestSays(ctx, without.includes(guest(ctx)) ? L().noCup : L().youNoCup);
+      } else {
+        for (const id of extra) ctx.stage.point?.(id);
+        await guestSays(ctx, L().cupLeft(extra.length));
+      }
+      await countTogether(ctx, ctx.roles.map((r) => ctx.character(r)));
+      await pikoSays(ctx, L().weAre(n));
+      if (without.length) {
+        await guestSays(ctx, L().oneMore(without.length));
+        for (const r of without) j.mine[r] = await newCup(ctx, false, CUP[r]);
+      } else {
+        await guestSays(ctx, L().cupsBack(extra.length));
+        for (const id of extra) await putAway(ctx, id);
+      }
     }
-    // Too few: somebody has none. Too many: some are left over. Somebody counts us, and it comes right.
-    const without = order.slice(k);
-    if (without.length) {
-      const waiting = without.find((r) => r !== 'player');
-      if (waiting) await ctx.say(waiting, L().noCup);
-      else await ctx.say(ctx.friend(), L().youNoCup);
-    }
-    const who = ctx.shower();
-    await ctx.count(who, ctx.roles.map((r) => ctx.character(r)));
-    await ctx.say(who, L().weAre(n));
-    if (without.length) {
-      await ctx.say(ctx.other(who), L().oneMore(without.length));
-      for (const r of without) j.mine[r] = await newCup(ctx, false, CUP[r]);
-    } else {
-      await ctx.say(who, L().extraCups(extra.length));
-      for (const id of extra) await putAway(ctx, id);
-    }
+    await pikoSays(ctx, L().cupsResult(n));
   },
 };
 
-// A friend pours, and one cup gets more than the other. In which cup is more juice? Same-shaped cups for the
-// younger ones; for the older ones the other cup is wide, and the juice stands as high in both. Afterwards it
-// is poured fair.
+// The guest pours (it wants to try) and pours unevenly (B2). It should be fair: we pour some from the cup with
+// more into the other, and the child says which that is. Same-shaped cups for the younger ones; for the older
+// ones the guest's cup is wide, with the juice as high as in the child's tall cup. From the cup the child picked
+// the guest pours some over; if that was the one with less, the gap grows, the guest notices, and we look
+// together (the wide cup poured into a tall one like the child's) before it is made fair.
 events['pour-juice.which-more'] = {
   async show(ctx) {
-    const j = ctx.juice;
-    const other = ctx.pick(ctx.rested(friends(ctx), 1));
+    const j = ctx.juice, other = guest(ctx);
     const wide = older(ctx);
     if (wide) {
       await ctx.say(other, ctx.pick(L().wideCupMine));
@@ -162,8 +186,9 @@ events['pour-juice.which-more'] = {
     const [less, more] = wide ? [2, 4] : ctx.plan.group === 'little' ? [2, 6] : [2, 4];
     const rich = wide || ctx.random() < 0.5 ? other : 'player';
     const amounts = { player: rich === 'player' ? more : less, [other]: rich === other ? more : less };
-    await tell(ctx, 'iPour', j.pourer);
+    await guestSays(ctx, L().letMePour);
     for (const r of ctx.roles) await pour(ctx, 'bottle', cupOf(ctx, r), amounts[r] ?? (less + more) / 2);
+    await pikoSays(ctx, L().fairRule);
     return { other, wide, rich, poor: rich === 'player' ? other : 'player', give: (more - less) / 2 };
   },
   // With three cups on the blanket, the two the question is about are pointed at.
@@ -184,36 +209,38 @@ events['pour-juice.which-more'] = {
     },
   },
   async reveal(ctx, result) {
-    const f = ctx.facts;
-    if (!ctx.agreed) {
-      // Whoever has more gives some over afterwards, so somebody else shows it if they can.
-      const who = ctx.shower(f.rich === 'player' ? null : f.rich);
-      if (result && !ctx.checking) await ctx.say(who, L().letUsLook);
-      // In cups alike one sees it at once; the wide cup is poured into a tall one like the child's first.
-      if (f.wide) {
-        await ctx.say(who, L().pourIntoSame);
-        await changeCup(ctx, f.other, false);
-      }
-      ctx.stage.point?.(cupOf(ctx, f.rich));
-      await ctx.say(who, f.rich === 'player' ? L().moreInYours : f.rich === who ? L().moreInMine : L().moreIn(ctx.name(f.rich)));
-    } else if (f.wide) {
-      // Everybody agreed: the wide cup still goes into one like the others, so "the same" can be seen in the end.
-      await ctx.say(f.other, L().pourIntoSame);
-      await changeCup(ctx, f.other, false);
+    const f = ctx.facts, g = f.other;
+    const picked = result?.mine && result.value ? (result.value === cupOf(ctx, 'player') ? 'player' : g) : f.rich;
+    const to = picked === 'player' ? g : 'player';
+    await guestSays(ctx, L().pourFrom);
+    await pour(ctx, cupOf(ctx, picked), cupOf(ctx, to), f.give);
+    if (picked !== f.rich) {
+      // The gap grew: the one with less now has even less.
+      ctx.stage.point?.(cupOf(ctx, f.poor));
+      await guestSays(ctx, L().evenEmptier(f.poor === g));
+      await pikoSays(ctx, L().lookCloser);
     }
-    // It is poured fair: the one with more gives some over; the child's juice is poured by a friend.
-    if (f.rich === 'player') await ctx.say(f.other, L().pourFromYours);
-    else await ctx.say(f.rich, L().iGiveYou);
-    await pour(ctx, cupOf(ctx, f.rich), cupOf(ctx, f.poor), f.give);
-    await tell(ctx, 'sameNow');
+    // The wide cup goes into a tall one like the child's, so "the same" can be seen.
+    if (ctx.juice.cups[cupOf(ctx, g)].wide) {
+      await guestSays(ctx, L().pourIntoSame);
+      await changeCup(ctx, g, false);
+    }
+    const a = sipsOf(ctx, cupOf(ctx, 'player')), b = sipsOf(ctx, cupOf(ctx, g));
+    if (a !== b) {
+      await pikoSays(ctx, L().pourEven);
+      const [from, into] = a > b ? ['player', g] : [g, 'player'];
+      await pour(ctx, cupOf(ctx, from), cupOf(ctx, into), Math.abs(a - b) / 2);
+    }
+    await pikoSays(ctx, L().sameNow);
   },
 };
 
-// A friend wants the wide cup and pours their juice over. How high will it be in the wide cup?
+// The guest wants the wide cup (B3). Before it pours, Piko puts a rubber band round the wide cup where the child
+// thinks the juice will stand; then the guest pours, and we see where it really stands.
 events['pour-juice.pour-over'] = {
   async show(ctx) {
     await pourForAll(ctx);
-    const who = friends(ctx).find((r) => !ctx.juice.cups[cupOf(ctx, r)].wide) ?? ctx.friend();
+    const who = guest(ctx);
     const hadWide = ctx.juice.cups[cupOf(ctx, who)].wide;
     if (hadWide) {
       await ctx.say(who, L().pourBack);
@@ -221,13 +248,13 @@ events['pour-juice.pour-over'] = {
     }
     await ctx.say(who, ctx.pick(hadWide ? L().wideAgain : L().wantWide));
     const wide = await newCup(ctx, true, BESIDE[who]);
-    return { who, wide };
+    return { who, wide, s: sipsOf(ctx, cupOf(ctx, who)) };
   },
   questions: {
     // Three picture cards: the wide cup with the juice lower than now, as high, or higher (a dashed line shows
     // how high it stands in the tall cup now). No words on the cards: the children cannot read yet.
     'M4:predict': (ctx) => {
-      const s = sipsOf(ctx, cupOf(ctx, ctx.facts.who));
+      const s = ctx.facts.s;
       const wide = { lower: s, same: 2 * s, higher: 3 * s };
       return {
         who: ctx.facts.who,
@@ -237,70 +264,92 @@ events['pour-juice.pour-over'] = {
     },
   },
   async reveal(ctx, result) {
-    const f = ctx.facts;
+    const f = ctx.facts, j = ctx.juice;
+    const band = { lower: f.s, same: 2 * f.s, higher: 3 * f.s };
+    const v = result?.mine && band[result.value] ? result.value : 'lower';
+    // The band goes where the child said, then the guest pours.
+    await pikoSays(ctx, L().bandThere);
+    j.band = band[v];
+    ctx.stage.change(f.wide, PICTURES.cup(true, 0, j.band));
     const old = cupOf(ctx, f.who);
     await pour(ctx, old, f.wide);
     await putAway(ctx, old);
     await ctx.stage.move(f.wide, CUP[f.who], MOVE);
-    ctx.juice.mine[f.who] = f.wide;
+    j.mine[f.who] = f.wide;
     ctx.stage.point?.(f.wide);
-    await ctx.say(ctx.agreed || !result ? f.who : ctx.shower(f.who), L().lowerSame);
+    if (v !== 'lower') {
+      // The juice does not reach the band: the guest notices, and Piko moves the band down to it.
+      await guestSays(ctx, L().notAtBand);
+      await pikoSays(ctx, L().moveBand);
+      j.band = f.s;
+      ctx.stage.change(f.wide, PICTURES.cup(true, sipsOf(ctx, f.wide), j.band));
+    }
+    await pikoSays(ctx, L().lowerSame);
+    j.band = null;
+    ctx.stage.change(f.wide, PICTURES.cup(true, sipsOf(ctx, f.wide)));
   },
 };
 
-// The same juice in a tall and in a wide cup: the child gets the wide cup, and a friend with a tall cup says
-// "Mine is higher, so I have more." Is that right? Somebody pours it into a wide cup too, and both stand alike.
+// The same juice in a tall and in a wide cup (B4): the child gets the wide cup, the guest has a tall one. The
+// guest's claim is right about half the time: "mine is higher, so I've got more (you get some more from the
+// bottle)", or "mine is higher, but yours is wider, we have the same". Going along with the wrong claim, the
+// child gets more from the bottle; in every case the guest pours its juice into a wide cup like the child's,
+// and both stand side by side.
 events['pour-juice.tall-wide'] = {
   async show(ctx) {
     await pourForAll(ctx);
-    const j = ctx.juice;
-    // Everybody has the same juice (it was poured fair).
-    const claimant = friends(ctx).find((r) => !j.cups[cupOf(ctx, r)].wide) ?? ctx.friend();
+    const j = ctx.juice, claimant = guest(ctx);
     if (j.cups[cupOf(ctx, claimant)].wide) {
       await ctx.say(claimant, L().pourBack);
       await changeCup(ctx, claimant, false);
     }
     if (!j.cups[cupOf(ctx, 'player')].wide) {
-      const giver = friends(ctx).find((r) => r !== claimant) ?? claimant;
-      await ctx.say(giver, L().giveYouWide);
+      await pikoSays(ctx, L().giveYouWide);
       await changeCup(ctx, 'player', true);
     }
-    return { claimant, claim: ctx.pick(L().claimTaller) };
+    const right = ctx.guestRight();
+    return { claimant, right, claim: ctx.pick(right ? L().claimEqual : L().claimMore) };
   },
   questions: {
-    'M4:check': (ctx) => ({
-      who: ctx.facts.claimant, claim: ctx.facts.claim,
-      answer: { kind: 'yesno' }, correct: false, say: (v) => L().right(v),
-    }),
+    // Only the guest claims, and only the child is asked: the guest's claim is about the child's cup.
+    'M4:check': (ctx) => (ctx.roles.includes(PARTNER) ? {
+      childOnly: true, who: ctx.facts.claimant, claim: ctx.facts.claim,
+      answer: { kind: 'yesno' }, correct: ctx.facts.right, say: (v) => L().right(v),
+    } : null),
   },
   async reveal(ctx, result) {
-    const f = ctx.facts;
-    if (!result) {
-      await ctx.say(ctx.friend(), L().whyLower);
-      return;
+    const f = ctx.facts, g = f.claimant;
+    if (!result) return;
+    const yes = result.value !== false;
+    let extra = 0;
+    if (yes && !f.right) {
+      // The child went along: the guest gives the child some more from the bottle.
+      await guestSays(ctx, L().moreForYou);
+      extra = 2;
+      await pour(ctx, 'bottle', cupOf(ctx, 'player'), extra);
     }
-    if (ctx.agreed) {
-      await ctx.say(f.claimant, L().agreeNarrow);
-      return;
-    }
-    // Somebody pours the tall cup into a wide one like the child's: now both stand alike.
-    const who = ctx.shower(f.claimant);
-    if (!ctx.checking) await ctx.say(who, L().letUsLook);
-    await ctx.say(who, L().pourWideToo);
-    await changeCup(ctx, f.claimant, true);
-    await ctx.say(ctx.other(who), L().sameHigh);
+    // The guest pours its juice into a wide cup like the child's: now they stand side by side.
+    await guestSays(ctx, L().pourWideToo);
+    await changeCup(ctx, g, true);
+    if (extra) {
+      ctx.stage.point?.(cupOf(ctx, 'player'));
+      await guestSays(ctx, L().nowYouMore);
+      await guestSays(ctx, L().backInBottle);
+      await pour(ctx, cupOf(ctx, 'player'), 'bottle', extra);
+    } else if (!f.right) await guestSays(ctx, L().onlyThinner);
+    await pikoSays(ctx, L().sameHigh);
   },
 };
 
-// There is juice left. We take it along for later, for all of us: the bottle or a cup? What the child chooses
-// is tried; a cup is full long before the bottle is empty.
+// There is juice left (B5). We take it along for later, for all of us: the bottle or a cup? Whatever the child
+// says, the guest tries the cup: it is full, and there is still juice in the bottle.
 events['pour-juice.bottle'] = {
   async show(ctx) {
     await pourForAll(ctx);
     // Enough left in the bottle that one cup cannot take it.
     if (ctx.juice.bottle <= JUICE.tall) setSips(ctx, 'bottle', JUICE.tall + 4);
     const cup = await newCup(ctx, false, { x: BOTTLE.x + 130, y: BOTTLE.y + 50 });
-    await tell(ctx, 'forLater');
+    await tell(ctx, 'forLater', piko(ctx));
     return { cup };
   },
   questions: {
@@ -311,17 +360,12 @@ events['pour-juice.bottle'] = {
   },
   async reveal(ctx, result) {
     const f = ctx.facts;
-    if (result && !ctx.agreed) {
-      // The cup is tried: it is full, and there is still juice in the bottle. Then it goes back.
-      const who = ctx.shower();
-      if (!ctx.checking) await ctx.say(who, L().letUsLook);
-      await ctx.say(who, L().tryCup);
-      await pour(ctx, 'bottle', f.cup, JUICE.tall);
-      ctx.stage.point?.('bottle');
-      await ctx.say(who, L().cupFull);
-      await pour(ctx, f.cup, 'bottle');
-      await ctx.say(who, L().bottleHolds);
-    } else await tell(ctx, 'bottleAlong');
+    await guestSays(ctx, result?.mine && result.value === f.cup ? L().intoCup : L().tryCupToo);
+    await pour(ctx, 'bottle', f.cup, JUICE.tall);
+    ctx.stage.point?.('bottle');
+    await guestSays(ctx, L().notAll);
+    await pour(ctx, f.cup, 'bottle');
+    await pikoSays(ctx, L().bottleHolds);
     await putAway(ctx, f.cup);
   },
 };

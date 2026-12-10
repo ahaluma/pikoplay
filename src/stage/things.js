@@ -180,12 +180,17 @@ Object.assign(PICTURE, Object.fromEntries(SNACKS.map((k) => [k, () => big(SNACK[
 // Origin in the middle of the cup.
 export const JUICE = { tall: 8, wide: 11, bottle: 24 };
 const JUICE_COLOUR = '#f4a12a';
-function cup(sips, wide) {
+// band: where a rubber band sits round the cup, in sips (the child's prediction when pouring over), or null.
+function cup(sips, wide, band = null) {
   const w = wide ? 88 : 44, h = wide ? 70 : 100, per = wide ? 6 : 12;
   const level = Math.min(h - 4, Math.max(0, sips) * per), b = h / 2;
+  const at = band == null ? null : b - Math.min(h - 4, band * per);
+  const rubber = at == null ? '' : `<path d="M${-w / 2 - 6} ${at} Q0 ${at + 5} ${w / 2 + 6} ${at}" fill="none" stroke="#2a8f4a" stroke-width="5" stroke-linecap="round"/>`;
   const juice = level ? `<rect x="${-w / 2 + 2}" y="${b - level}" width="${w - 4}" height="${level}" fill="${JUICE_COLOUR}"/><ellipse cx="0" cy="${b - level}" rx="${w / 2 - 2}" ry="3" fill="#ffc25a"/>` : '';
-  return `<ellipse cx="0" cy="${b + 4}" rx="${w / 2 + 10}" ry="6" fill="#0002"/><path d="M${-w / 2 - 5} ${-b} L${-w / 2} ${b} H${w / 2} L${w / 2 + 5} ${-b}Z" fill="#eaf7ff" opacity=".45"/>${juice}<path d="M${-w / 2 - 5} ${-b} L${-w / 2} ${b} H${w / 2} L${w / 2 + 5} ${-b}" fill="none" stroke="#7fa9c4" stroke-width="3.5" stroke-linejoin="round"/><path d="M${-w / 2 + 6} ${-b + 10} V${b - 10}" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+  return `<ellipse cx="0" cy="${b + 4}" rx="${w / 2 + 10}" ry="6" fill="#0002"/><path d="M${-w / 2 - 5} ${-b} L${-w / 2} ${b} H${w / 2} L${w / 2 + 5} ${-b}Z" fill="#eaf7ff" opacity=".45"/>${juice}<path d="M${-w / 2 - 5} ${-b} L${-w / 2} ${b} H${w / 2} L${w / 2 + 5} ${-b}" fill="none" stroke="#7fa9c4" stroke-width="3.5" stroke-linejoin="round"/><path d="M${-w / 2 + 6} ${-b + 10} V${b - 10}" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>${rubber}`;
 }
+// A cup with a rubber band round it (at: in sips).
+export const cupWithBand = (sips, wide, at) => cup(sips, wide, at);
 function bottle(sips) {
   const level = Math.min(120, Math.max(0, sips) * 5);
   const juice = level ? `<rect x="-24" y="${70 - level}" width="48" height="${level}" rx="${level > 110 ? 10 : 2}" fill="${JUICE_COLOUR}"/>` : '';

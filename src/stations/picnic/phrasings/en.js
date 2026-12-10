@@ -55,7 +55,7 @@ export default {
   'N8-same:apply': {
     little: ['Each of us gets one cup. How many cups do we need?', 'Each of us gets a cup. How many cups is that?'],
     middle: ['One cup for each of us. How many cups do we need?', 'Each of us gets one cup. How many cups is that?'],
-    big: ['Each of us gets a cup of juice. How many cups do we need?', 'We want one cup for each of us. How many cups shall I get?'],
+    big: ['Each of us gets a cup of juice. How many cups do we need?', 'We want one cup for each of us. How many cups is that?'],
     school: ['Each of us should get exactly one cup. How many cups do we need?', 'Exactly one cup for each of us. How many cups is that?'],
   },
   'M4:recognize': {
