@@ -156,8 +156,8 @@ export const activities = {
   },
   pretzels: {
     name: 'Brezeln für unterwegs',
-    why: 'Für jeden eine Brezel: Ihr Kind zählt, wer da ist, und merkt, dass die Zahl sagt, wie viele man braucht.',
-    tip: 'Fragen Sie beim Austeilen zuerst: „Wie viele sind wir?“ Und dann nehmen Sie so viele heraus.',
+    why: 'Ein paar Brezeln werden gleich gegessen, der Rest kommt in die Tüte: Ihr Kind überlegt, wie viele noch drin sind, ohne hineinzuschauen. Das ist Wegnehmen, der erste Schritt zum Minusrechnen.',
+    tip: 'Wenn aus einer Dose etwas gegessen wurde, fragen Sie, bevor Sie hineinschauen: Wie viele sind jetzt noch drin?',
   },
   'way-to-mill': {
     name: 'Der Weg zur Mühle',

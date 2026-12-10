@@ -48,19 +48,20 @@ export default [
     played: true,
   },
   {
-    // Pretzels for the way (1a): one for each of us, always three. Somebody walking along (1b) comes above it.
+    // Pretzels for the way (1a): how many are left in the bag for the way home? (taking away; agreed 10 December
+    // 2026, each main question comes once). Up to 3: three in the bag, one or two eaten; up to 5: four or five.
     activity: 'pretzels',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'take-away',
+    main: { apply: 'N17:predict', check: 'N17:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many do I have to take out?' },
-      { question: 'N4:do', hint: 'Now I do not know how many we are.' },
-      { question: null, hint: 'Who has one already, and who not?', always: true },
+      { question: 'N6:recognize', hint: 'I cannot see into the bag.' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Piko counts them.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [3],
-    start: [[0, 3]],
-    top: [[0, 3]],
+    entry: [[0, 2], [4, 1], [5, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5]],
     up: [],
     played: true,
   },

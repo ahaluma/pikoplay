@@ -76,26 +76,26 @@ export default [
     ],
   },
   {
-    // Pretzels for the way (station 1a, plans/grober-verlauf-stationen.md): whoever brings the bag wants everybody
-    // to get one. How many are we? Or did the guest count each of us once? The guest takes that many out and
-    // hands them out. Everybody present is counted: the player's character, Piko and the guest.
+    // Pretzels for the way (station 1a): whoever brings the bag lays the pretzels on the bench and Piko counts them;
+    // some of us take one now, and the rest is for the way home. How many are left in the bag (agreed 10 December
+    // 2026: taking away; "one for each" is the pond's)?
     id: 'pretzels',
     name: 'Pretzels for the way',
     station: 'crossroads',
     setting: 'pretzels',
     twins: [],
     guests: [1, 1],
-    ranges: [3],
-    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody brought pretzels for the way, one for each of us.'],
+    ranges: [3, 5],
+    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody brought pretzels for the way, and some are kept for the way home.'],
     parents: {
-      why: 'One pretzel for each of us: your child gets them ready before anybody takes one, so it has to find out how many we are and put out just as many.',
-      tip: 'When you hand out snacks, let your child get them ready first: one for each of us.',
+      why: 'Some pretzels are eaten, the rest goes into the bag: your child works out how many are left without seeing them. That is taking away, the first step to subtraction.',
+      tip: 'When something is eaten from a box, ask before you look: how many are left in there now?',
     },
-    open: [{ id: 'pretzels.eat', what: 'Everybody holds their pretzel for the way.' }],
+    open: [{ id: 'pretzels.eat', what: 'Whoever is hungry eats a pretzel.' }],
     end: 'setting off',
     events: [
-      { id: 'pretzels.share', what: 'Everybody should get a pretzel. The child puts pretzels on the bench for each of us (or the guest does and asks if it is enough), then everybody takes one. If somebody has none or one is left: how many are we; then we count us together; at last each of us gets theirs one by one.',
-        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3]), ...ranged('N6:recognize', [3]), ...ranged('N4:do', [3])], layout: 'row', required: true },
+      { id: 'pretzels.share', what: 'The pretzels lie on the bench and are counted; some of us take one. How many are left in the bag (or is the guest right)? The bag is tipped out. Levels down: they stay on the bench, how many are left there; count them together; Piko counts them.',
+        questions: [...ranged('N17:predict', [3, 5]), ...ranged('N17:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
     ],
   },
   {
