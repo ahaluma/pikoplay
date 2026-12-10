@@ -99,13 +99,12 @@ test('200 visits end, ask every question somewhere, and everybody slides in the 
   assert.deepEqual([...asked].sort(), [...types].sort());
 });
 
-test('the steps: as many as the range, and step i has i blocks', async () => {
+test('the big slide always has ten steps, and step i has i blocks (10 December 2026)', async () => {
   for (let seed = 1; seed <= 80; seed++) {
     const range = [3, 5, 10][seed % 3];
-    // The child puts the fallen block on the first step, mostly the wrong one.
     const r = await run(seed, { range, waiting: range === 10 ? 4 : 2 + (seed % 3) });
-    assert.equal(r.after.n, range);
-    assert.deepEqual(r.after.stacks.slice(1), Array.from({ length: range }, (_, i) => i + 1), `seed ${seed}`);
+    assert.equal(r.after.n, 10);
+    assert.deepEqual(r.after.stacks.slice(1), Array.from({ length: 10 }, (_, i) => i + 1), `seed ${seed}`);
   }
 });
 

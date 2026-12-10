@@ -25,7 +25,7 @@ import { linesFor, fillLine, text as storyText, numberCards } from '../story.js'
 import { LINES } from './lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './phrasings.js';
 import {
-  STAND, OFF, TOP, BOTTOM, AWAY, KIDS, MARK_SIZE, stepsFor, lineSpots, footSpots, stepOfPlace, besideSpot, markOver, BLOCK_AT, TOWER_AT,
+  STAND, OFF, TOP, BOTTOM, AWAY, KIDS, MARK_SIZE, lineSpots, footSpots, stepOfPlace, besideSpot, markOver, BLOCK_AT, TOWER_AT,
   STEP_PICTURES, STEP_SIZE, BOX, HELD,
 } from './scene.js';
 
@@ -637,7 +637,8 @@ function slideScript(activity) {
     async begin(ctx) {
       const { stage } = ctx, w = ctx.world;
       const ours = ctx.roles.map((r) => ctx.character(r));
-      const n = stepsFor(w.steps ?? ctx.plan.setup?.range ?? 3);
+      // The big slide always has ten steps (10 December 2026); the numbers asked stay small all the same.
+      const n = 10;
       ctx.q = {
         n, spot: lineSpots(n), foot: footSpots(n), line: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c))), marks: 0, down: [],
         stacks: [], stepMarks: false,
