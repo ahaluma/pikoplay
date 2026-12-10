@@ -56,12 +56,20 @@ export default {
   putOutN: (n) => (n === 1 ? 'Ich lege ein Brotstück hin.' : `Ich lege ${word(n, 'de')} Brotstücke hin.`),
   // Was der Gast behauptet, mit eigenen Worten gesagt, bevor er das Kind um Hilfe fragt. Eulentour: brot.glaube
   // (mit KLEIN, GROSS und SCHULE), tauchen.sind.
-  claimPieces: (n) => (n === 1 ? 'Das ist ein Brotstück, für jede Ente eins.' : `Das sind ${word(n, 'de')} Brotstücke, für jede Ente eins.`),
   claimEnough: { little: ['Das reicht, glaube ich.', 'Das reicht.'], middle: ['Ich glaube, das reicht.', 'Das reicht bestimmt für alle.'], big: ['Ich glaube, das reicht. Ganz sicher bin ich mir aber nicht.', 'Das reicht bestimmt für alle.'], school: ['Ich glaube, das reicht. Geschätzt ist aber nicht gezählt.', 'Das reicht bestimmt für alle.'] },
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
   breadAndDucks: (b, n) => `${De(b, 'ein Brotstück', 'Brotstücke')} und ${de(n, 'eine Ente', 'Enten')}.`,
   feedNow: '{Schau|Schaut}, sie kommen ans Ufer. Jetzt füttern wir sie.',
   keepIt: 'Das heben wir für später auf.',
+  // ---------- Die Leiter (plans/hauptaufgabe-stufen-konzept.md): was der Gast beim Absteigen aus eigener Not sagt,
+  // und was Piko dann vorschlägt. Nie „du hast …“: Der Gast spricht von sich.
+  hintHowMany: ['Ich müsste erst wissen, wie viele Enten es sind.', 'Wie viele Enten sind das eigentlich?'],
+  hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind es denn?'],
+  hintEach: ['Wer hat denn schon was, und wer nicht?', 'Welche Ente hat schon was?'],
+  eachTogether: ['Komm, wir bringen jeder Ente ihr Stück. Eins für die hier, eins für die da.', 'Wir geben jeder Ente ihr Stück. Eins für die, eins für die.'],
+  needN: (n) => (n === 1 ? 'Eine Ente, dann brauchen wir ein Stück.' : `${W(n)} Enten, dann brauchen wir ${word(n, 'de')} Stücke.`),
+  addN: (k) => (k === 1 ? 'Dann lege ich noch eins dazu.' : `Dann lege ich noch ${word(k, 'de')} dazu.`),
+  takeN: (k) => (k === 1 ? 'Dann nehme ich eins weg.' : `Dann nehme ich ${word(k, 'de')} weg.`),
   fetchMore: 'Holst du noch Brot aus der Tüte?',
   getMore: () => 'Ich hole noch Brot aus der Tüte.',
   // ---------- Der Rahmen eines kurzen Besuchs (Ablauf vom 10. Dezember 2026): ein Satz beim Ankommen, einer zum Schluss.

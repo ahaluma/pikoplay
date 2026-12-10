@@ -21,9 +21,9 @@ async function run(seed, { name = 'Mia', guest = 'penguin', lang = 'en' } = {}) 
   setLanguage(lang);
   try {
     const random = seeded(seed), age = 3 + (seed % 4);
-    const p = { ...plan(model, { age, anchors: {}, knowledge: {} }, { random, stations: ['pond'] }), questions: all, anchorQuestions: [], callName: name };
+    const p = { ...plan(model, { age, anchors: {}, knowledge: {} }, { random, stations: ['pond'] }), activity: 'feed-ducks', questions: all, anchorQuestions: [], callName: name };
     const stage = fakeStage();
-    const r = await playVisit({ model, sm: stateModels.find((s) => s.activity === p.activity) ?? sm, plan: p, script, stage, cast: { player: 'fox', guest }, state: { profile: { age } }, day: '2027-01-01', random });
+    const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest }, state: { profile: { age } }, day: '2027-01-01', random });
     return { ...r, said: stage.log.filter((l) => l.text) };
   } finally {
     setLanguage('en');

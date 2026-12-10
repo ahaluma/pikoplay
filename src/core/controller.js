@@ -19,7 +19,7 @@ import { newProbe, done, middleStep, recordStep } from './anchor-probe.js';
 import { ageGroup } from './age-group.js';
 import { RANGES } from './ranges.js';
 import { whoAsks, whoClaims } from './cast.js';
-import { taskPlan, recordTask } from './main-task.js';
+import { taskPlan, recordTask, upOf } from './main-task.js';
 
 // Core skills this many years below the child's age count as known without asking.
 export const AGE_GAP = 2;
@@ -341,8 +341,12 @@ export function chooseSetup(m, a, g, { memory = {}, now = 0, random = Math.rando
 //   memory  { today, last, visits, knobs }
 export function plan(m, child = {}, { stations = null, memory = {}, now = 0, random = Math.random } = {}) {
   const g = goals(m, child);
+  // Levels up of a main task (the ducks diving) come only from their age and once the main task below is secure.
+  const ups = new Set((m.mainTasks ?? []).flatMap((t) => (t.played ? (t.up ?? []).map((u) => u.activity) : [])));
+  const upNow = new Set((m.mainTasks ?? []).flatMap((t) => upOf(m, t, child)));
   let first = null;
   for (const a of rankActivities(m, g, { stations, memory, random })) {
+    if (ups.has(a.id) && !upNow.has(a.id)) continue;
     // An activity with a main task: its ladder decides the level the visit starts on, and, once its station
     // plays the ladder (mt.played), the range too.
     const mt = m.mainTask?.[a.id];
@@ -357,7 +361,11 @@ export function plan(m, child = {}, { stations = null, memory = {}, now = 0, ran
       most: Infinity,
       group: ageGroup(child.age),
     };
-    if (task) p.task = task;
+    if (task) {
+      // The ladder asks its own questions, from the start level down; the plan lists them first.
+      p.task = task;
+      if (mt.played) p.questions = [...new Set([...task.levels.map((l) => l.question).filter(Boolean), ...p.questions])];
+    }
     first ??= p;
     if (p.anchorQuestions.length || p.questions.length) return p;
   }
