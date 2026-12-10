@@ -232,6 +232,30 @@ export default [
     ],
   },
   {
+    // Nuts for the squirrels (new, plans/fehlende-faehigkeiten-bericht.md, N8 fewer): after the picnic two squirrels
+    // come down from the tree, each lays its nuts down. Fair is: the squirrel with fewer nuts gets the next one from
+    // our bag. One pile lies close together, the other spread wide, so the wide one looks like more.
+    id: 'squirrels',
+    name: 'Nuts for the squirrels',
+    station: 'picnic',
+    setting: 'squirrels',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5, 10],
+    occasions: ['Two squirrels are collecting nuts for the winter.', 'We still have nuts from the picnic, and two squirrels come down from the tree.'],
+    orders: [['squirrels.fewer']],
+    parents: {
+      why: 'A pile spread wide looks like more. Which has fewer? Your child compares two amounts by number, not by how much room they take.',
+      tip: 'Lay five buttons close together and four far apart. Ask: Where are there fewer? Then lay them side by side.',
+    },
+    open: [{ id: 'squirrels.carry', what: 'The squirrels carry their nuts up into the tree.' }],
+    end: 'both squirrels have the same number of nuts and carry them into the tree',
+    events: [
+      { id: 'squirrels.fewer', what: 'Two squirrels lay their nuts down, one pile close together, the other spread wide. Which squirrel has fewer? It gets the next nut (or the guest says which and asks). The squirrel that got it is glad; when it had more, the other one looks at both piles and grumbles. Levels down: how many nuts does the spread squirrel have (Piko says the other); counting the nuts together; Piko lays them side by side. Then the one with fewer gets nuts until both have the same.',
+        questions: [...ranged('N8-fewer:recognize', [3, 5, 10]), ...ranged('N8-fewer:check', [3, 5, 10]), ...ranged('N6:recognize', [3, 5, 10]), ...ranged('N4:do', [3, 5, 10])], layout: 'spread', required: true },
+    ],
+  },
+  {
     // The juice at the picnic (station 4c of the flow of 10 December 2026): everybody should have the same juice.
     // One cup for each of us, then the friends pour, and the see-through cups show who has more. Higher is not
     // always more: a wide cup holds more at the same height. In the end: "Three cups, all the same."

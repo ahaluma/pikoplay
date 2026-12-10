@@ -57,3 +57,22 @@ export const PICTURES = {
 export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])), snack: THING_SIZE.grape,
   mole: THING_SIZE['mole-hill'],
   cup: (wide) => THING_SIZE[wide ? 'cup-wide' : 'cup'], bottle: THING_SIZE.bottle };
+
+// ---------- The squirrels (plans/fehlende-faehigkeiten-bericht.md, N8 fewer)
+//
+// Two squirrels come down from the tree on the left and sit on the grass in front of the blanket, each behind its
+// pile of nuts: one pile close together, the other spread wide. The bag with the nuts from the picnic lies on the
+// blanket. When Piko lays the nuts side by side, each squirrel's nuts go into a row of its own below the piles.
+export const NUTS = {
+  tree: field(1.4, 4.4),
+  squirrel: [{ x: 520, y: 650 }, { x: 1080, y: 650 }],
+  pile: [{ x: 520, y: 745 }, { x: 1080, y: 745 }],
+  bag: { x: 800, y: 470 },
+  // Nut k of a pile: close together (two rows of five, 18 apart) or spread wide (in a loose cloud).
+  tight: (j, k) => ({ x: NUTS.pile[j].x + ((k % 5) - 2) * 18, y: NUTS.pile[j].y - Math.floor(k / 5) * 16 }),
+  wide: (j, k) => ({ x: NUTS.pile[j].x + [-150, 120, -60, 170, 30, -190, 80, -110, 150, -20][k % 10], y: NUTS.pile[j].y + [-10, 22, 34, -26, -40, 28, 52, -38, 40, 18][k % 10] }),
+  // Side by side: squirrel j's row, nut k, one under the other for both rows.
+  row: (j, k) => ({ x: 620 + k * 40, y: 815 + j * 42 }),
+};
+export const NUT_PICTURES = { squirrel: (j, cross = false) => thingPicture('squirrel', j + (cross ? 10 : 0)), nut: () => thingPicture('nut'), bag: () => thingPicture('nut-bag') };
+export const NUT_SIZE = { squirrel: THING_SIZE.squirrel, nut: THING_SIZE.nut, bag: THING_SIZE['nut-bag'] };

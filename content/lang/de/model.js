@@ -219,6 +219,11 @@ export const activities = {
     why: 'Eins, zwei, drei, vier, fünf: Die Zahlen in der richtigen Reihe sagen, ohne eine auszulassen oder doppelt zu sagen, ist die Grundlage für jedes Zählen.',
     tip: 'Zählen Sie vor einem Wettrennen oder beim Versteckspiel gemeinsam. Halten Sie ab und zu an und fragen Sie: Wie geht es weiter?',
   },
+  squirrels: {
+    name: 'Nüsse für die Eichhörnchen',
+    why: 'Ein weit verstreuter Haufen sieht nach mehr aus. Wer hat weniger? Ihr Kind vergleicht zwei Mengen nach der Anzahl, nicht nach dem Platz, den sie brauchen.',
+    tip: 'Legen Sie fünf Knöpfe eng zusammen und vier weit auseinander. Fragen Sie: Wo sind weniger? Dann legen Sie sie nebeneinander.',
+  },
   'all-there': {
     name: 'Sind alle da?',
     why: 'Ihr Kind kennt das Ganze und sieht einen Teil, und findet heraus, wie viele versteckt sind: der erste Schritt zum Zerlegen von Zahlen.',

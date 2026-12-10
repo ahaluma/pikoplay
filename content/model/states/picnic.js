@@ -41,4 +41,12 @@ export default [
     situation: (w) => `${w.people} drink`,
     number: {},
   }),
+  // Nuts for the squirrels. World: how many nuts the squirrel with more has (two or three; four or five; six to
+  // nine); how many fewer the other has is the script's business.
+  sequence({
+    activity: 'squirrels',
+    start: ({ range = 3 }) => ({ most: range >= 10 ? 8 : range >= 5 ? 5 : 3 }),
+    samples: [{ range: 3, guests: 1 }, { range: 5, guests: 1 }, { range: 10, guests: 1 }],
+    numberOf: (w) => w.most,
+  }),
 ];
