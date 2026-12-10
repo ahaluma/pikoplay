@@ -77,16 +77,18 @@ const chance = (random) => (spec, first) => {
 async function playRun(age, seed, stations = STATION_IDS) {
   const random = seeded(seed);
   let run = newRun(model, { age, stations, now: 1 });
-  const plans = [];
+  const plans = [], said = [];
   let p;
   while ((p = thoroughPlan(model, run, { random }))) {
     plans.push(p);
     const sm = stateModels.find((s) => s.activity === p.activity);
-    const r = await playVisit({ model, sm, plan: p, script: SCRIPTS[p.activity], stage: fakeStage({ answer: chance(random), seats: seatsOf(p.activity) }), cast: { player: 'smiley', guest: p.setup.guests ? 'bear' : null }, state: { profile: { age } }, day: '2027-01-01', random });
+    const stage = fakeStage({ answer: chance(random), seats: seatsOf(p.activity) });
+    const r = await playVisit({ model, sm, plan: p, script: SCRIPTS[p.activity], stage, cast: { player: 'smiley', guest: p.setup.guests ? 'bear' : null }, state: { profile: { age } }, day: '2027-01-01', random });
     run = afterVisit(model, run, p, r.state, 2);
+    said.push(...stage.log.filter((l) => l.text).map((l) => ({ ...l, activity: p.activity })));
     assert.ok(plans.length < 200, 'the run ends');
   }
-  return { run, plans };
+  return { run, plans, said };
 }
 
 test('a run wants only questions of its activities, for skills at most a year above the age', () => {
@@ -159,4 +161,17 @@ test('runs are kept apart from the children, at most five, and survive a reload'
   assert.deepEqual(d.children, []);
   assert.deepEqual(cleanData(JSON.parse(JSON.stringify(d))).runs.map((r) => r.id), d.runs.map((r) => r.id));
   assert.deepEqual(cleanData({ version: 1, children: [] }).runs, []);
+});
+
+test('nobody asks the group: the player\'s character asks no maths, and nobody but the player agrees or doubts', async () => {
+  // What does not go to the child, Piko does aloud; a claim of the guest is tried out (decided 10 December 2026).
+  // Before, the player's character asked "The hare says 6 are left. Is that right?" and Piko said "Yes, that's right."
+  for (const age of [3, 6]) {
+    const { said } = await playRun(age, age * 7);
+    for (const l of said) {
+      if (l.character === 'smiley') continue;
+      assert.ok(!/that's right|I think so too|stimmt|finde ich auch/i.test(l.text), `${l.activity}: ${l.character} said "${l.text}"`);
+    }
+    assert.ok(!said.some((l) => l.character === 'smiley' && /says .*\. Is that right\?$/.test(l.text)), 'the player\'s character asked about a claim');
+  }
 });
