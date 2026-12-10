@@ -18,13 +18,13 @@
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { BENCH_PLACES, MORNING, MORNING_SIZE } from './scene.js';
+import { BENCH_PLACES, CLOTH_AT, MORNING, MORNING_SIZE } from './scene.js';
 import { L, piko, guest, one, handOf, pretzelBag, arrive, setOff } from './morning.js';
 import { numberCards } from '../story.js';
 import { Word } from '../../play/visit.js';
 
 const pickOne = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
-// Where the k-th pretzel lies on the bench: four places, a fifth on top of the first.
+// Where the k-th pretzel lies on the cloth on the bench: four places, a fifth on top of the first.
 const onBench = (k) => { const p = BENCH_PLACES[k % BENCH_PLACES.length]; return { x: p.x, y: p.y - 6 - 14 * Math.floor(k / BENCH_PLACES.length) }; };
 const bagSpot = (ctx) => ctx.stage.where?.('pretzel-bag') ?? handOf(ctx, guest(ctx));
 const say = (ctx, who, v, o = {}) => ctx.say(who, one(ctx, pickOne(ctx, v)), { keep: true, ...o });
@@ -47,7 +47,7 @@ async function benchToBag(ctx) {
   x.inBag += 1;
   return true;
 }
-// The bag is tipped out: everything in it comes onto the bench.
+// The bag is tipped out: everything in it comes onto the cloth.
 async function tipOut(ctx) {
   const x = ctx.cross;
   while (x.inBag > 0) {
@@ -87,6 +87,9 @@ async function setUp(ctx) {
   f.k = (range >= 5 ? 2 : 1) + Math.floor(ctx.random() * 2);
   f.left = f.n - f.k;
   await pretzelBag(ctx);
+  // Food never goes on the bare bench: the guest spreads a cloth first, and the pretzels lie on it.
+  await guestSays(ctx, L().cloth);
+  await ctx.stage.add('bench-cloth', MORNING.cloth, CLOTH_AT, { size: MORNING_SIZE.cloth, layer: 'things' });
   for (let i = 0; i < f.n; i++) {
     const id = await newPretzel(ctx, bagSpot(ctx));
     await ctx.stage.move(id, onBench(i), 260);

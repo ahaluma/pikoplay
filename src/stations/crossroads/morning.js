@@ -147,4 +147,5 @@ export async function setOff(ctx) {
   ctx.cross.spare = [];
   ctx.cross.ready = [];
   ctx.stage.remove('pretzel-bag');
+  if (ctx.stage.where?.('bench-cloth')) ctx.stage.remove('bench-cloth');
 }

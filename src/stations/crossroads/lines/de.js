@@ -33,6 +33,8 @@ export default {
     [['p', 'Ich habe Brezeln mitgebracht. Heben wir sie für später auf?'], ['a', 'Ein paar davon. Ein paar können wir gleich essen.']],
   ],
   pretzelsN: (n) => (n === 0 ? 'Keine Brezel.' : n === 1 ? 'Eine Brezel.' : `${W(n)} Brezeln.`),
+  // Essen kommt nie direkt auf die Bank: Erst wird ein Tuch ausgebreitet.
+  cloth: ['Moment, erst kommt ein Tuch drunter. Die Bank ist ja schmutzig.', 'Ich breite schnell ein Tuch aus, dann bleiben die Brezeln sauber.'],
   forHome: ['Ein paar jetzt, und der Rest für den Heimweg.', 'Ein paar heben wir für den Heimweg auf.'],
   intoBag: ['Ab in die Tüte, dann bleiben sie frisch.', 'Die kommen in die Tüte, sonst werden sie hart.'],
   whoHungry: ['Wer will jetzt schon eine?', 'Wer hat schon Hunger?'],
@@ -42,8 +44,8 @@ export default {
   // Die Behauptung des Gastes, nachdem er die Tüte geschüttelt hat.
   shakeBag: ['Ich schüttle mal die Tüte.', 'Ich fühle mal an der Tüte.'],
   claimLeft: (m) => (m === 0 ? 'Die Tüte ist jetzt leer.' : m === 1 ? 'Da ist noch eine drin.' : `Da sind noch ${w(m)} drin.`),
-  // Das Ende: Die Tüte wird auf der Bank ausgeschüttet.
-  tipOut: ['Ich schütte sie auf die Bank.', 'Komm, wir schütten die Tüte aus.'],
+  // Das Ende: Die Tüte wird auf dem Tuch ausgeschüttet.
+  tipOut: ['Ich schütte sie aufs Tuch.', 'Komm, wir schütten die Tüte aus.'],
   soMany: (k) => (k === 1 ? 'Oh, da ist eine!' : `Oh, da sind ja ${w(k)}!`),
   onlyThere: (k) => (k === 0 ? 'Oh, da ist gar keine.' : k === 1 ? 'Oh, da ist nur eine.' : `Oh, da sind nur ${w(k)}.`),
   mistake: ['Oh, ich habe nur geraten.', 'Hoppla, da habe ich mich verfühlt.'],
