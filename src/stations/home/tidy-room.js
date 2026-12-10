@@ -76,7 +76,7 @@ async function dropIn(ctx, s) {
   b.in = true;
 }
 async function blocksIn(ctx) {
-  for (const s of [0, 1, 2]) await dropIn(ctx, s);
+  for (const s of [0, 1, 2]) if (!ctx.v.blocks[s].lost) await dropIn(ctx, s);
 }
 
 // ---------- The ball and the teddy
@@ -183,16 +183,21 @@ async function askBox(ctx, toy, who, key) {
   await intoBox(ctx, toy, j);
 }
 
-// The blocks go into the shape box: which block fits into this hole (S4 recognize)? It does not fit: will it fit
-// if we turn it (S6 predict)? (Eulentour a.box, a.welcherKlotz, a.form.*, a.passtNicht, a.drehen, a.jetztPasst)
+// The blocks go into the shape box (14c): which block fits into this hole (S4 recognize)? It does not fit: will it
+// fit if we turn it (S6 predict)? (Eulentour a.box, a.welcherKlotz, a.form.*, a.passtNicht, a.drehen, a.jetztPasst)
+// The levels down are help within the visit: a block that does not fit stays on top, and the guest says so; the
+// child tries another. Still not: Piko says what the hole looks like and turns the block once, the child puts it in.
+const blocksLeft = (ctx) => [0, 1, 2].filter((s) => !ctx.v.blocks[s].in && !ctx.v.blocks[s].lost);
 events['shape-box.shapes'] = {
   async show(ctx) {
     await ctx.stage.view('floor');
     await tell(ctx, 'blocksBox');
-    const hole = Math.floor(ctx.random() * 3);
+    const free = blocksLeft(ctx);
+    const hole = free[Math.floor(ctx.random() * free.length)];
     // For "will it fit if we turn it": a turned block held to a hole, mostly its own.
-    const turned = ctx.v.blocks.findIndex((b) => b.turned && !b.in);
-    const tryHole = turned >= 0 && ctx.random() < 0.7 ? turned : [0, 1, 2].filter((s) => s !== turned)[Math.floor(ctx.random() * 2)];
+    const turned = ctx.v.blocks.findIndex((b) => b.turned && !b.in && !b.lost);
+    const others = free.filter((x) => x !== turned);
+    const tryHole = turned >= 0 && (ctx.random() < 0.7 || !others.length) ? turned : others[Math.floor(ctx.random() * others.length)];
     return { hole, turned, tryHole, vars: { things: L().things.blocks } };
   },
   async prepare(ctx, type) {
@@ -209,7 +214,7 @@ events['shape-box.shapes'] = {
   },
   questions: {
     'S4:recognize': (ctx) => ({
-      answer: { kind: 'pick', ids: [0, 1, 2].map(blockId) },
+      answer: { kind: 'pick', ids: blocksLeft(ctx).map(blockId) },
       correct: blockId(ctx.facts.hole), say: (id) => L().blockSay[BLOCK_SHAPES[Number(id.split('-')[1])]], pointAt: (id) => id,
     }),
     'S6:predict': (ctx) => (ctx.facts.turned >= 0 ? {
@@ -218,6 +223,7 @@ events['shape-box.shapes'] = {
   },
   async reveal(ctx, result) {
     const v = ctx.v, f = ctx.facts;
+    const piko = pikoRole(ctx), g = guestRole(ctx);
     if (result?.type === 'S6:predict') {
       // We turn it and try: it fits, or it is another shape and goes to its own hole.
       const b = v.blocks[f.turned];
@@ -232,20 +238,99 @@ events['shape-box.shapes'] = {
       }
     } else {
       // The block the child picked is tried at the hole: it drops in, or it stays on top.
-      const tried = result?.mine && result.value ? Number(result.value.split('-')[1]) : f.hole;
+      let tried = result?.mine && result.value ? Number(result.value.split('-')[1]) : f.hole;
       if (tried !== f.hole) {
-        await ctx.stage.move(blockId(tried), { x: holeAt(f.hole).x, y: holeAt(f.hole).y - 14 }, 450);
-        const who = ctx.shower();
-        await ctx.say(who, L().notHere);
+        // Level 1: it stays on top, the guest says it does not fit, and the child picks another (not scored).
+        await tryAt(ctx, tried, f.hole);
+        await tell(ctx, 'guestNoFit', g);
         await ctx.stage.move(blockId(tried), BLOCK_AT[tried], 400);
-        await ctx.say(who, L().holeIs[BLOCK_SHAPES[f.hole]]);
+        const again = await ctx.stage.answer({ kind: 'pick', ids: blocksLeft(ctx).filter((x) => x !== tried).map(blockId), wait: 15000 });
+        tried = again ? Number(String(again).split('-')[1]) : f.hole;
+        if (again) await ctx.say('player', L().blockSay[BLOCK_SHAPES[tried]]);
+        if (tried !== f.hole) {
+          // Level 2: Piko says what the hole looks like, and the right block goes in.
+          await tryAt(ctx, tried, f.hole);
+          await ctx.lookTogether();
+          await ctx.stage.move(blockId(tried), BLOCK_AT[tried], 400);
+          await ctx.say(piko, L().holeIs[BLOCK_SHAPES[f.hole]]);
+        }
       } else if (!(result && ctx.agreed)) {
         await ctx.say(ctx.shower(), L().holeIs[BLOCK_SHAPES[f.hole]]);
+      }
+      // A turned block does not drop in at once: Piko turns it once, and the child puts it in.
+      if (v.blocks[f.hole].turned) {
+        await tryAt(ctx, f.hole, f.hole);
+        await tell(ctx, 'guestNoFit', g);
+        await tell(ctx, 'iTurn', piko);
+        v.blocks[f.hole].turned = false;
+        ctx.stage.change(blockId(f.hole), P.block(f.hole, false));
+        await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => (v.blocks[f.hole].in ? [] : [blockId(f.hole)]), targets: () => [holeId(f.hole)], until: () => v.blocks[f.hole].in, onFeed: async () => { await dropIn(ctx, f.hole); } });
       }
       await dropIn(ctx, f.hole);
     }
     await tell(ctx, 'restBlocks');
     await blocksIn(ctx);
+  },
+};
+async function tryAt(ctx, s, hole) {
+  await ctx.stage.move(blockId(s), { x: holeAt(hole).x, y: holeAt(hole).y - 14 }, 450);
+}
+
+// The level up (14c, from 5): the block with four corners is lost, but two halves lie under the bed. Do two
+// triangles fit together into the hole with four corners (S5 check, the guest claims)? Put them in (S5 do).
+const halfId = (k) => `half-${k}`;
+const halfSpot = (k) => `halfspot-${k}`;
+async function halfIn(ctx, k, ms = 350) {
+  const v = ctx.v;
+  if (v.halves[k]) return;
+  v.halves[k] = true;
+  ctx.stage.change(halfId(k), P.block(3, k === 1));
+  await ctx.stage.move(halfId(k), holeAt(2), ms);
+}
+events['shape-box.square'] = {
+  async show(ctx) {
+    const v = ctx.v;
+    await ctx.stage.view('floor');
+    ctx.stage.point?.(holeId(2));
+    await tell(ctx, 'squareLost', guestRole(ctx));
+    for (const k of [0, 1]) if (!v.halvesOut) await ctx.stage.add(halfId(k), P.block(3, false), BLOCK_AT[2 + k], { size: SIZE.block, layer: 'front' });
+    v.halvesOut = true;
+    await tell(ctx, 'twoHalves', pikoRole(ctx));
+    // The guest claims they fit, or that they never do; right about half the time.
+    const fits = ctx.guestRight();
+    return { fits, vars: { things: L().things.halves } };
+  },
+  async prepare(ctx, type) {
+    if (type !== 'S5:do') return;
+    for (const k of [0, 1]) if (!ctx.v.spots.includes(halfSpot(k))) { await ctx.stage.add(halfSpot(k), '', holeAt(2), { size: [14, 14], layer: 'front' }); ctx.v.spots.push(halfSpot(k)); }
+  },
+  questions: {
+    'S5:do': (ctx) => ({
+      answer: {
+        kind: 'feed', things: () => [0, 1].filter((k) => !ctx.v.halves[k]).map(halfId), targets: () => [0, 1].filter((k) => !ctx.v.halves[k]).map(halfSpot),
+        until: () => ctx.v.halves.every(Boolean),
+        onFeed: async (id) => { await halfIn(ctx, Number(id.split('-')[1]), 250); },
+      },
+      check: () => ctx.v.halves.every(Boolean),
+    }),
+    'S5:check': (ctx) => (ctx.roles.includes('guest') ? {
+      // "They fit together" is right; "they never fit" is the guest's mistake.
+      who: 'guest', claim: ctx.facts.fits ? L().halvesFitClaim : L().halvesNeverClaim, answer: { kind: 'yesno' }, correct: ctx.facts.fits, say: (yes) => L().rightSay(yes),
+    } : null),
+  },
+  async reveal(ctx, result) {
+    const v = ctx.v;
+    for (const id of v.spots.filter((x) => x.startsWith('halfspot-'))) ctx.stage.remove(id);
+    v.spots = v.spots.filter((x) => !x.startsWith('halfspot-'));
+    const byHand = result?.mine && result.type === 'S5:do' && v.halves.every(Boolean);
+    if (!byHand) {
+      // We try it: one half, then the other.
+      await tell(ctx, 'tryHalves', pikoRole(ctx));
+      for (const k of [0, 1]) await halfIn(ctx, k);
+    }
+    await ctx.say(pikoRole(ctx), ctx.pick(L().halvesResult));
+    if (result?.type === 'S5:check' && !ctx.facts.fits) await tell(ctx, 'halvesMistake', 'guest');
+    v.squareDone = true;
   },
 };
 
@@ -326,7 +411,7 @@ async function tidyAll(ctx) {
   const v = ctx.v;
   let did = false;
   if (onFloor(ctx).length) { did = true; await putAway(ctx); }
-  if (v.blocks.some((b) => !b.in)) { did = true; await blocksIn(ctx); }
+  if (v.blocks.some((b) => !b.in && !b.lost)) { did = true; await blocksIn(ctx); }
   if (v.ball === 'floor') { did = true; await ballTo(ctx, 'under'); }
   if (v.teddy === 'floor') { did = true; await teddyTo(ctx, 'between'); }
   if (did && !v.tidied) await tell(ctx, 'restTogether');
@@ -443,8 +528,11 @@ export default {
     const own = ctx.plan?.activity ?? 'tidy-room';
     if (own !== 'tidy-room') for (const t of toys) t.box = kinds.indexOf(t.kind);
     const hide = own === 'hide-seek';
+    // The level up of the shape box (from 5): the block with four corners is lost, and two halves fill its hole.
+    const lost = own === 'shape-box' && !['little', 'middle'].includes(ctx.plan?.group);
     ctx.v = {
-      kinds, toys, blocks: [0, 1, 2].map((s) => ({ in: own !== 'shape-box', turned: s === turned })),
+      kinds, toys, blocks: [0, 1, 2].map((s) => ({ in: own !== 'shape-box', turned: s === (lost ? 1 : turned), lost: lost && s === 2 })),
+      halves: [false, false], halvesOut: false, squareDone: false,
       ball: hide ? 'floor' : 'under', teddy: hide ? 'floor' : 'between',
       spots: [], hider: null, hidden: null, found: false, tidied: false,
     };
@@ -452,7 +540,7 @@ export default {
     for (const [j, kind] of kinds.entries()) await stage.add(boxId(j), P.toybox(kind), BOX[j], { size: SIZE.toybox, layer: 'front' });
     await stage.add('shapes', P.shapebox(), SHAPES, { size: SIZE.shapebox, layer: 'front' });
     for (const s of [0, 1, 2]) await stage.add(holeId(s), '', holeAt(s), { size: [16, 14], layer: 'front' });
-    for (const s of [0, 1, 2]) if (!ctx.v.blocks[s].in) await stage.add(blockId(s), P.block(s, ctx.v.blocks[s].turned), BLOCK_AT[s], { size: SIZE.block, layer: 'front' });
+    for (const s of [0, 1, 2]) if (!ctx.v.blocks[s].in && !ctx.v.blocks[s].lost) await stage.add(blockId(s), P.block(s, ctx.v.blocks[s].turned), BLOCK_AT[s], { size: SIZE.block, layer: 'front' });
     for (const t of toys) {
       await stage.add(toyId(t.i), P.toy(t.kind, t.colour), t.box === null ? TOY_AT[t.i] : BOX[t.box], { size: SIZE.toy, layer: 'front' });
       if (t.box !== null) stage.show(toyId(t.i), false);
@@ -470,6 +558,12 @@ export default {
     const { stage, v } = ctx;
     await stage.view('wide');
     await tidyAll(ctx);
+    // The lost block's hole: the two halves go in quietly, if that was not played.
+    if (v.blocks[2].lost && !v.squareDone) {
+      if (!v.halvesOut) for (const k of [0, 1]) await stage.add(halfId(k), P.block(3, false), BLOCK_AT[2 + k], { size: SIZE.block, layer: 'front' });
+      v.halvesOut = true;
+      for (const k of [0, 1]) await halfIn(ctx, k, 200);
+    }
     if (v.hider && !v.found) {
       if (v.left) ctx.join(v.hider, ctx.character(v.hider));
       ctx.stage.put(ctx.character(v.hider), HIDE[v.hidden]);

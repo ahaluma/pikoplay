@@ -411,10 +411,11 @@ const toy = (i) => TOY[TOY_KINDS[Math.floor(i / 10) % TOY_KINDS.length]](TOY_COL
 // A toy box with the picture of its kind on the front. i: the kind.
 const toybox = (i) => `<ellipse cx="0" cy="30" rx="46" ry="7" fill="#0002"/><path d="M-44 -18 H44 L40 28 H-40Z" fill="#f4d9a8" stroke="#a8742a" stroke-width="4" stroke-linejoin="round"/><path d="M-44 -18 L-36 -28 H36 L44 -18" fill="#e9c58f" stroke="#a8742a" stroke-width="4" stroke-linejoin="round"/><rect x="-20" y="-10" width="40" height="30" rx="6" fill="#fffdf8" stroke="#a8742a" stroke-width="2"/><g transform="translate(0 5) scale(.8)">${TOY[TOY_KINDS[i % TOY_KINDS.length]](TOY_COLOURS[(i + 1) % TOY_COLOURS.length])}</g>`;
 // The blocks: 0 round, 1 three corners, 2 four corners; plus 10 when it lies turned.
+// 3 is half a square, cut along its diagonal (two of them make the four corners, 14c); turned, it is the other half.
 export const BLOCK_SHAPES = ['round', 'three', 'four'];
-const BLOCK = ['<circle r="13" fill="#e0524a" stroke="#a8322b" stroke-width="2.5"/>', '<path d="M0 -14 L14 11 H-14Z" fill="#3d8bd3" stroke="#2b6aa6" stroke-width="2.5" stroke-linejoin="round"/>', '<rect x="-12" y="-12" width="24" height="24" rx="2" fill="#4caf50" stroke="#2f7f3a" stroke-width="2.5"/>'];
+const BLOCK = ['<circle r="13" fill="#e0524a" stroke="#a8322b" stroke-width="2.5"/>', '<path d="M0 -14 L14 11 H-14Z" fill="#3d8bd3" stroke="#2b6aa6" stroke-width="2.5" stroke-linejoin="round"/>', '<rect x="-12" y="-12" width="24" height="24" rx="2" fill="#4caf50" stroke="#2f7f3a" stroke-width="2.5"/>', '<path d="M-12 -12 L12 12 H-12Z" fill="#f2a33a" stroke="#b8741f" stroke-width="2.5" stroke-linejoin="round"/>'];
 const HOLE = ['<circle r="15" fill="#5a3a22"/>', '<path d="M0 -16 L16 12 H-16Z" fill="#5a3a22"/>', '<rect x="-14" y="-14" width="28" height="28" fill="#5a3a22"/>'];
-const block = (i) => `<g transform="rotate(${i >= 10 ? [0, 180, 45][i % 10] : 0})">${BLOCK[i % 10]}</g>`;
+const block = (i) => `<g transform="rotate(${i >= 10 ? [0, 180, 45, 180][i % 10] : 0})">${BLOCK[i % 10]}</g>`;
 // The shape box with three holes, seen from above a little: round, three corners, four corners.
 export const HOLE_AT = [-34, 0, 34];
 const shapebox = () => `<ellipse cx="0" cy="36" rx="58" ry="8" fill="#0002"/><rect x="-54" y="-24" width="108" height="58" rx="8" fill="#f2c230" stroke="#a8742a" stroke-width="4"/><rect x="-54" y="-24" width="108" height="20" rx="6" fill="#f7d65e" stroke="#a8742a" stroke-width="3"/>${HOLE.map((h, k) => `<g transform="translate(${HOLE_AT[k]} 10) scale(.8)">${h}</g>`).join('')}`;

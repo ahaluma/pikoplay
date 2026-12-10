@@ -100,7 +100,10 @@ test('300 visits end with everything in its place and the one who hid found agai
     const v = r.after;
     assert.equal(v.toys.length, ['little', 'middle'].includes(r.plan.group) ? 6 : 9, `seed ${seed}: toys`);
     for (const t of v.toys) assert.equal(v.kinds[t.box], t.kind, `seed ${seed}: a ${TOY_KINDS[t.kind]} in the wrong box`);
-    assert.ok(v.blocks.every((b) => b.in), `seed ${seed}: blocks`);
+    assert.ok(v.blocks.every((b) => b.in || b.lost), `seed ${seed}: blocks`);
+    // From 5 the block with four corners is lost in the shape box, and the two halves fill its hole.
+    assert.equal(v.blocks[2].lost, r.plan.activity === 'shape-box' && !['little', 'middle'].includes(r.plan.group), `seed ${seed}: lost`);
+    if (v.blocks[2].lost) assert.ok(v.halves.every(Boolean), `seed ${seed}: halves`);
     assert.notEqual(v.ball, 'floor', `seed ${seed}: ball`);
     assert.notEqual(v.teddy, 'floor', `seed ${seed}: teddy`);
     if (v.hider) { hid += 1; assert.ok(v.found && v.roles.includes(v.hider), `seed ${seed}: ${v.hider} still hidden`); }
@@ -109,7 +112,7 @@ test('300 visits end with everything in its place and the one who hid found agai
   }
   assert.ok(hid > 30, `${hid} games of hide and seek`);
   assert.equal(events.size, ROOM.reduce((n, a) => n + model.activity[a].events.length, 0), [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['P1:do', 'P1:recognize', 'S1:do', 'S1:recognize', 'S2:check', 'S2:do', 'S2:recognize', 'S4:recognize', 'S6:predict']);
+  assert.deepEqual([...asked].sort(), ['P1:do', 'P1:recognize', 'S1:do', 'S1:recognize', 'S2:check', 'S2:do', 'S2:recognize', 'S4:recognize', 'S5:check', 'S5:do', 'S6:predict']);
 });
 
 test('toys in a wrong box: the guest asks where it goes, then Piko puts one in and the child shows the next', async () => {
@@ -129,6 +132,37 @@ test('toys in a wrong box: the guest asks where it goes, then Piko puts one in a
     moved += 1;
   }
   assert.ok(moved > 0);
+});
+
+test('the shape box: a block that does not fit stays on top, the guest says so, the child tries another, then Piko says the hole', async () => {
+  let tried = 0, turned = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    // The fake child always picks the first block: often one that does not fit.
+    const off = (spec, first) => (spec.kind === 'pick' ? spec.ids[0] : first(spec));
+    const { stage, asked } = await run(seed, { act: 'shape-box', guests: 1, first: 'S4:recognize', answer: off });
+    if (!asked.includes('S4:recognize')) continue;
+    const lines = stage.log.filter((l) => l.text), text = lines.map((l) => l.text);
+    const no = lines.findIndex((l) => /^(That doesn't fit\.|Hmm, that doesn't fit\.)$/.test(l.text));
+    if (no < 0) continue;
+    assert.ok(!['piko', PLAYERS[seed % 4]].includes(lines[no].character), `seed ${seed}: the guest says it`);
+    if (text.some((t) => /^(I'll turn it once\.|Look, I'll turn it round once\.)$/.test(t))) turned += 1;
+    tried += 1;
+  }
+  assert.ok(tried > 10 && turned > 0, `tried ${tried}, turned ${turned}`);
+});
+
+test('from 5 two triangles fill the hole of the lost block, and a wrong claim of the guest is named once it is seen', async () => {
+  let played = 0, named = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const { stage, asked, after } = await run(seed, { act: 'shape-box', age: 5 + (seed % 2), guests: 1, first: seed % 2 ? 'S5:do' : 'S5:check', answer: seed % 3 ? undefined : WRONG });
+    assert.ok(after.blocks[2].lost && after.halves.every(Boolean), `seed ${seed}`);
+    if (!asked.some((q) => q.startsWith('S5'))) continue;
+    const text = said(stage);
+    assert.ok(text.some((t) => /^(Two triangles together make a square\.|The two triangles together fill the hole with four corners\.)$/.test(t)), `seed ${seed}`);
+    if (text.includes('Triangles never fit into the hole with four corners.')) { assert.ok(text.some((t) => /they do fit together|Together they fit/.test(t)), `seed ${seed}`); named += 1; }
+    played += 1;
+  }
+  assert.ok(played > 20 && named > 0, `played ${played}, named ${named}`);
 });
 
 test('in hide and seek we count to ten together, look where the child points first, then offer two places', async () => {

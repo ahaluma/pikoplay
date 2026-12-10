@@ -50,4 +50,16 @@ export default {
     big: ['{who} is sure where {figure} is hiding. Is that right?', 'Is {who} right about the hiding place?'],
     school: ['{who} is sure about the hiding place. Is that right?', 'Is {who} right about where {figure} is hiding?'],
   },
+  'S5:do': {
+    little: ['Will you put the two triangles in the hole?', 'Put the two triangles in the hole.'],
+    middle: ['Will you put the two triangles in the hole together?', 'Do the two triangles fit in the hole? Put them in.'],
+    big: ['Will you put the two triangles in so the hole is full?', 'Put the two triangles together into the hole with four corners.'],
+    school: ['Will you put the two triangles in so the hole is filled up?', 'Can you fill the hole with four corners with the two triangles?'],
+  },
+  'S5:check': {
+    little: ['{who} says so about the triangles. Is that right?', 'Is {who} right?'],
+    middle: ['{who} says how the triangles fit. Is that right?', 'Is {who} right about the triangles?'],
+    big: ['{who} is sure about the triangles. Is that right?', 'Look at the hole. Is {who} right?'],
+    school: ['{who} is sure how the triangles fit. Is that right?', 'Look at the hole closely. Is {who} right?'],
+  },
 };

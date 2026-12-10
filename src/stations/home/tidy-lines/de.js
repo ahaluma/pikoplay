@@ -5,7 +5,7 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export default {
   words: { things: 'Spielsachen', figure: 'Piko', place: 'unter das Bett', singular: {} },
-  things: { toys: 'Spielsachen', blocks: 'Klötze', ball: 'Ball', teddy: 'Teddy' },
+  things: { toys: 'Spielsachen', blocks: 'Klötze', ball: 'Ball', teddy: 'Teddy', halves: 'Dreiecke' },
 
   // ---------- Ankommen (Eulentour a.an.*)
   arrive: [
@@ -47,6 +47,15 @@ export default {
   nowFits: ['Wenn wir ihn drehen, passt er.', 'Jetzt passt er. Wir mussten ihn nur drehen.'],
   otherShape: 'Auch gedreht passt er nicht. Er hat eine andere Form.',
   notHere: 'Hier passt er nicht hinein.',
+  guestNoFit: ['Das passt nicht.', 'Hm, das passt nicht.'],
+  iTurn: ['Ich drehe ihn einmal.', 'Schau, ich drehe ihn einmal um.'],
+  squareLost: ['Der Klotz mit vier Ecken ist weg.', 'Wo ist denn der viereckige Klotz?'],
+  twoHalves: ['Unter dem Bett liegen zwei Dreiecke.', 'Schau, hier liegen zwei Dreiecke.'],
+  halvesFitClaim: 'Die zwei Dreiecke passen zusammen in das Loch mit vier Ecken.',
+  halvesNeverClaim: 'Dreiecke passen nie in das Loch mit vier Ecken.',
+  tryHalves: ['Wir probieren es aus.', 'Wir legen sie mal hinein.'],
+  halvesResult: ['Zwei Dreiecke zusammen sind ein Viereck.', 'Die zwei Dreiecke zusammen füllen das Loch mit vier Ecken.'],
+  halvesMistake: ['Oh, sie passen ja doch zusammen.', 'Ach so. Zusammen passen sie.'],
   holeIs: { round: 'Das Loch ist rund. Der runde Klotz passt.', three: 'Das Loch hat drei Ecken. Das Dreieck passt.', four: 'Das Loch hat vier Ecken. Das Viereck passt.' },
   restBlocks: ['Die anderen Klötze kommen auch hinein.', 'Rein mit den anderen Klötzen.'],
 

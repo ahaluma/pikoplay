@@ -50,4 +50,16 @@ export default {
     big: ['{who} ist sicher, wo sich {figure} versteckt. Stimmt das?', 'Hat {who} mit dem Versteck recht?'],
     school: ['{who} ist sich beim Versteck sicher. Stimmt das?', 'Hat {who} recht, wo sich {figure} versteckt hat?'],
   },
+  'S5:do': {
+    little: ['Legst du die zwei Dreiecke in das Loch?', 'Steck die zwei Dreiecke in das Loch.'],
+    middle: ['Legst du die zwei Dreiecke zusammen in das Loch?', 'Passen die zwei Dreiecke ins Loch? Leg sie hinein.'],
+    big: ['Legst du die zwei Dreiecke so ins Loch, dass es ganz voll ist?', 'Steck die zwei Dreiecke zusammen in das Loch mit vier Ecken.'],
+    school: ['Legst du die zwei Dreiecke so hinein, dass das Loch ganz gefüllt ist?', 'Füllst du das Loch mit vier Ecken mit den zwei Dreiecken?'],
+  },
+  'S5:check': {
+    little: ['{who} sagt das über die Dreiecke. Stimmt das?', 'Hat {who} recht?'],
+    middle: ['{who} sagt, wie die Dreiecke passen. Stimmt das?', 'Hat {who} mit den Dreiecken recht?'],
+    big: ['{who} ist sich bei den Dreiecken sicher. Stimmt das?', 'Schau dir das Loch an. Hat {who} recht?'],
+    school: ['{who} ist sich sicher, wie die Dreiecke passen. Stimmt das?', 'Schau dir das Loch genau an. Hat {who} recht?'],
+  },
 };

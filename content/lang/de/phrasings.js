@@ -692,6 +692,18 @@ export default {
     big: ['{who} ist sich bei der Form sicher. Stimmt das?', 'Schau dir die Form an. Hat {who} recht?'],
     school: ['{who} ist sich sicher, welche Form das ist. Stimmt das?', 'Schau dir die Form genau an. Hat {who} recht?'],
   },
+  'S5:do': {
+    little: ['Leg die Teile in die Form.', 'Legst du die Teile hinein?'],
+    middle: ['Legst du die Teile so hinein, dass die Form voll ist?', 'Leg die Teile in die Form.'],
+    big: ['Legst du die Teile so zusammen, dass die Form ganz voll ist?', 'Leg die Teile so hinein, dass nichts frei bleibt.'],
+    school: ['Legst du die Teile so zusammen, dass die Form ganz gefüllt ist?', 'Kannst du die Form mit diesen Teilen füllen?'],
+  },
+  'S5:check': {
+    little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
+    middle: ['{who} sagt, wie die Teile passen. Stimmt das?', 'Hat {who} mit den Teilen recht?'],
+    big: ['{who} ist sich bei den Teilen sicher. Stimmt das?', 'Schau dir die Form an. Hat {who} recht?'],
+    school: ['{who} ist sich sicher, wie die Teile passen. Stimmt das?', 'Schau dir die Form genau an. Hat {who} recht?'],
+  },
   'G8:predict': {
     little: ['Rollt er hinunter?', 'Rollt der Block?'],
     middle: ['Rollt dieser Block die Schräge hinunter?', 'Schau dir den Block an. Rollt er?'],
