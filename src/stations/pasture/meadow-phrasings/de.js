@@ -10,12 +10,6 @@ export default {
     big: ['Die {things} sind draußen auf der Wiese. Wie viele sind es?', 'Schau über die Wiese. Wie viele {things} sind da?'],
     school: ['Schau über die ganze Wiese. Wie viele {things} sind da?', 'Manche sind nah, manche weit weg. Wie viele {things} sind auf der Wiese?'],
   },
-  'N4:do': {
-    little: ['Zähl die {things}, jedes einmal.', 'Zähl jedes Tier einmal.'],
-    middle: ['Zähl die {things}, jedes Tier nur einmal. Ich zähle mit.', 'Zähl die {things} mit mir, jedes Tier einmal.'],
-    big: ['Zähl die {things} auf der Wiese, jedes Tier nur einmal.', 'Wir zählen die {things}. Jedes Tier nur einmal.'],
-    school: ['Zähl alle {things} auf der Wiese, jedes Tier genau einmal.', 'Zähl die {things} der Reihe nach, jedes Tier genau einmal.'],
-  },
   'N6:check': {
     little: ['{who} hat {n} {things} gezählt. Stimmt das?', '{who} sagt: {n} {things}. Stimmt das?'],
     middle: ['{who} hat {n} {things} gezählt. Stimmt das?', '{who} sagt: Das sind {n} {things}. Stimmt das?'],

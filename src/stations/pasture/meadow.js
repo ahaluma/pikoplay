@@ -273,32 +273,22 @@ async function feed(ctx, k, {
   if (back) await Promise.all(eaters.map((id) => ctx.stage.move(id, SPOTS[ctx.v.spot[id]], 800)));
 }
 
-// After a check question: "yes", and what the guest said is laid out; "no", and the child counts the animals
-// with Piko first, the guest names its mistake, and the right number is laid out.
+// After a check question: believed or doubted, what the guest said is laid out and the animals come to eat, so
+// the world shows whether it fits. Only then, if one waits or a piece is left, are the animals counted together
+// and the guest names its mistake (feed). Nobody counts before trying (the user's feedback of 10 December 2026).
 async function afterClaim(ctx, v, { claim, n, mistake, eaters = row(ctx), countOn = null }) {
-  const wrong = claim !== n;
-  if (v === true) {
-    await guestSays(ctx, L().putOut(claim, ctx.v.kind));
-    await feed(ctx, claim, { eaters, mistake: wrong ? mistake : null, countOn });
-    return;
-  }
-  if (v === false) {
-    if (countOn) {
-      await pikoSays(ctx, L().before(countOn.m, ctx.v.kind));
-      await countTogether(ctx, countOn.ids, countOn.m + 1);
-    } else await countTogether(ctx, eaters);
-    await pikoSays(ctx, L().are(n, ctx.v.kind));
-    if (wrong) await guestSays(ctx, L().mistake[mistake]);
-  }
-  await guestSays(ctx, L().putOut(n, ctx.v.kind));
-  await feed(ctx, n, { eaters, countOn });
+  // "Then let's look together" was the feeding, not a count: a count after it is invited afresh.
+  ctx.invited = false;
+  await guestSays(ctx, L().putOut(claim, ctx.v.kind));
+  await feed(ctx, claim, { eaters, mistake: claim !== n ? mistake : null, countOn });
 }
 
 // ---------- The events
 
 const events = {};
 
-// How many are there (N6 recognize)? Count each once (N4 do). The guest counts and may skip one or count one
+// How many are there (N6 recognize)? Said straight away, as seen; counted only when the feeding shows it does
+// not fit (counting along up front is struck, 10 December 2026). The guest counts and may skip one or count one
 // twice (N6 check). Every animal gets a piece: the number is how many pieces go on the fence (B1).
 events['meadow.how-many'] = {
   async show(ctx) {
@@ -312,8 +302,6 @@ events['meadow.how-many'] = {
   },
   questions: {
     'N6:recognize': (ctx) => ({ answer: { kind: 'number', options: cards(ctx, ctx.facts.n) }, correct: ctx.facts.n, say: say.are(ctx) }),
-    // Counting along (docs/concept.md, "Counting by hand"): every tap anywhere is the next animal.
-    'N4:do': (ctx) => ({ answer: { kind: 'countAlong', ids: row(ctx), countAloud: true }, check: (v) => v.counted === ctx.facts.n }),
     'N6:check': (ctx) => {
       const { claim, slip, at } = ctx.facts;
       const spec = checkSpec(ctx, { n: claim }, `${L().are(claim, ctx.v.kind)} ${L().soFood(claim, ctx.v.kind)}`, !slip);
@@ -335,15 +323,6 @@ events['meadow.how-many'] = {
   },
   async reveal(ctx, result) {
     const { n, slip, claim } = ctx.facts, v = answered(result);
-    if (result?.type === 'N4:do') {
-      // The count ends with the total; if the child stopped before the last one, Piko counts on to the end.
-      const counted = Math.min(v?.counted ?? 0, n);
-      if (counted < n) await ctx.count(piko(ctx), row(ctx).slice(counted), { from: counted + 1 });
-      await pikoSays(ctx, L().are(n, ctx.v.kind));
-      await guestSays(ctx, L().putOut(n, ctx.v.kind));
-      await feed(ctx, n);
-      return;
-    }
     if (result?.type === 'N6:check') {
       await afterClaim(ctx, v, { claim, n, mistake: slip ?? 'miscounted' });
       return;

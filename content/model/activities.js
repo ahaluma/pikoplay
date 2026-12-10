@@ -196,8 +196,8 @@ export default [
     open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the blackbirds hop about.' }],
     end: 'the animals graze on, and the friends go on',
     events: [
-      { id: 'meadow.how-many', what: 'Sheep, cows or blackbirds are on the meadow, and each gets a piece. How many are there? Count each once.',
-        questions: [...ranged('N6:recognize'), ...ranged('N4:do'), ...ranged('N6:check')], layout: 'spread', required: true },
+      { id: 'meadow.how-many', what: 'Sheep, cows or blackbirds are on the meadow, and each gets a piece. How many are there? Said as seen; counted only when the feeding shows it does not fit.',
+        questions: [...ranged('N6:recognize'), ...ranged('N6:check')], layout: 'spread', required: true },
       { id: 'meadow.several-come', what: 'Several animals come out of the shed. How many are on the meadow now, or will there be? One piece for each.',
         questions: [...ranged('N16:apply'), ...ranged('N16:predict'), ...ranged('N16:check'), ...ranged('N16:do', [3, 5])], layout: 'spread', arriving: true },
       { id: 'meadow.several-go', what: 'Several animals go into the shed or fly away. How many are left on the meadow, or will be? One piece for each.',
