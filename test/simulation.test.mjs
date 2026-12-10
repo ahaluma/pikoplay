@@ -12,9 +12,11 @@ test('simulated children of every age get questions and secure skills at the pon
   }
 });
 
-test('simulated children from four get questions at the picnic', () => {
+// The picnic no longer trains counting on its own (the flow of 10 December 2026: the plates are always three,
+// and the tray is counted only from six), so it is played together with the pond, as on a real day.
+test('simulated children from four get questions when the picnic is one of their places', () => {
   for (const age of [4, 5, 6]) {
-    const r = simulate({ age, days: 20, stations: ['picnic'] });
+    const r = simulate({ age, days: 20, stations: ['pond', 'picnic'] });
     assert.ok(r.questions > 10, `age ${age}: ${r.questions} questions`);
   }
 });

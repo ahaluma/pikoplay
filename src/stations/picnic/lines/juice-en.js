@@ -11,31 +11,6 @@ export default {
   // The words the shared questions fill in (src/play/visit.js, fill).
   words: { things: 'cups', figure: 'us', place: 'on the blanket', singular: { cups: '1 cup' } },
 
-  // ---------- Arriving (Eulentour ankommen.*, decke.*, saft.*)
-  arrive: [
-    [['a', 'This is a nice spot.'], ['b?', 'And the grass is so soft.'], ['p', 'Shall we stay here?'], ['a', "Yes, let's stay here."]],
-    [['a', 'It is lovely here.'], ['p', 'Is there room for all of us?'], ['a', 'Yes, plenty of room.']],
-    [['a', 'The sun is warm today.'], ['p', 'Can I stand next to you?'], ['a', 'Of course.']],
-  ],
-  blanket: [
-    [['a', 'I will spread out the blanket.'], ['b?', 'I will hold the corner.']],
-    [['p', 'Shall I help with the blanket?'], ['a', 'Thank you. Now it lies flat.']],
-  ],
-  thirsty: [
-    [['a', 'Who is thirsty?'], ['b?', 'I am.'], ['p', 'Can I have something to drink too?'], ['a', 'Of course.']],
-    [['a', 'It is so warm. I am thirsty.'], ['b?', 'Me too, please.']],
-    [['p', 'Is there anything to drink?'], ['a', 'Yes, I am thirsty too.']],
-  ],
-  // Who brought the juice: it rotates. broughtJuiceMine: the player's character brought it, and only asks.
-  broughtJuice: [
-    [['a', 'I brought apple juice.'], ['b?', 'I like that a lot.'], ['p', 'Is the juice for all of us?'], ['a', 'Yes, everybody gets a cup.']],
-    [['a', 'I have a big bottle of juice.'], ['p', 'Is that apple juice?'], ['a', 'Yes, apple juice.']],
-  ],
-  broughtJuiceMine: [
-    [['a', 'You brought the bottle today.'], ['p', 'Shall we drink the juice now?'], ['a', 'Oh yes, I am thirsty.']],
-    [['a', 'What is in your bottle?'], ['p', 'Who would like apple juice?'], ['a', 'Me, please.']],
-  ],
-
   // ---------- The cups (Eulentour P1.becher.*)
   getCups: (k) => `I will take ${cups(k)} out of the basket.`,
   cupsSay: (k) => `${cap(cups(k))}.`,
@@ -64,12 +39,6 @@ export default {
   pourWideToo: 'I will pour it into a wide cup too.',
   sameHigh: "Now both are just as high. It's the same juice.",
 
-  // ---------- The bottle for later
-  forLater: ["There's some juice left. Let's take it with us for later, for all of us.", 'The rest is for later, when we are thirsty again.'],
-  theBottle: 'The bottle.',
-  theCup: 'The cup.',
-  bottleHolds: "The bottle holds more. Let's take the bottle.",
-
   // ---------- Piko as teacher (plans/picnic-teacher-report.md, B)
   getCupsFor: ["I'll get the cups from the basket.", "I'll fetch the cups."],
   cupLeft: (k) => (k === 1 ? "There's a cup left over." : `There are ${word(k, 'en')} cups left over.`),
@@ -90,21 +59,16 @@ export default {
   nowYouMore: 'Oh, now you have more. My cup was only thinner.',
   onlyThinner: 'Oh, my cup was only thinner.',
   backInBottle: "I'll pour the extra back into the bottle.",
-  tryCupToo: "Would it all fit in the cup? I'll try.",
-  intoCup: "Then I'll pour it into the cup.",
-  notAll: "It doesn't all fit!",
 
   // ---------- Drinking and tidying up (Eulentour aufraeumen.*, weiter.*)
+  // The short frame
+  arrive: ["This spot is perfect. I'm thirsty.", "It's lovely here. Time for some juice.", "Let's rest here. Who's thirsty?"],
+  unpack: ["Let's unpack.", 'Time to unpack.'],
+  packUp: ["Let's pack up.", 'Time to pack up.'],
+  goOn: ["Let's go.", "Come on, let's go."],
+  // Piko at the end: "Three cups, all the same."
+  allSame: (n) => `${W(n)} cups, all the same.`,
   cheers: ['Cheers!', 'Enjoy your juice!'],
-  yummy: ['That was good.', 'I am not thirsty any more.', 'Lovely apple juice.'],
-  tidy: [
-    [['a', "Now let's tidy up."], ['b?', 'The cups go back into the basket.']],
-    [['a', 'I will roll up the blanket.'], ['p', 'Where do the cups go?'], ['a', 'Into the basket.']],
-  ],
-  moveOn: [
-    [['a', "Let's keep going."], ['p', 'Where are we going now?'], ['a', 'Let us look at the signpost.']],
-    [['a', 'That was a lovely picnic.'], ['p', 'Shall we go on?'], ['a', 'Yes, come on.']],
-  ],
 
   right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 };

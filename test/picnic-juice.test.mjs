@@ -1,6 +1,5 @@
 // The juice at the picnic played through the visit runner with a fake stage: every event is staged, visits
-// end, every answer plays out (as many cups come out as the child says, the cup chosen for later is tried),
-// in the end everybody has the same juice, the player's character only asks, and the German is German.
+// end, every answer plays out (as many cups come out as the child says), in the end everybody has the same juice, the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -57,7 +56,7 @@ test('every juice line is there in every language', () => {
   for (const [code, lines] of Object.entries(JUICE_LINES)) assert.deepEqual(Object.keys(lines).sort(), keys, code);
 });
 
-test('200 visits end, ask every question somewhere, and leave everybody with the same juice and no cup behind', async () => {
+test('200 visits end, ask every question somewhere, and leave everybody with the same juice, said aloud, and no cup behind', async () => {
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 200; seed++) {
     const r = await run(seed);
@@ -70,10 +69,12 @@ test('200 visits end, ask every question somewhere, and leave everybody with the
     const sips = new Set(Object.values(r.juice.mine).map((id) => r.juice.cups[id].sips));
     assert.equal(sips.size, 1, `seed ${seed}: ${JSON.stringify(r.juice.cups)}`);
     assert.deepEqual([...r.stage.things.keys()].filter((id) => id.startsWith('cup-')), [], `seed ${seed}: cups left`);
+    // Piko brings it together: "Three cups, all the same."
+    assert.ok(said(r.stage).some((t) => /^(Two|Three) cups, all the same\.$/.test(t)), `seed ${seed}: no result`);
     if (r.plan.group === 'little') assert.ok(!r.events.some((e) => /pour-over|tall-wide/.test(e)), `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, activity.events.length, `events played: ${[...events].join(', ')}`);
-  assert.deepEqual([...asked].sort(), ['M4:apply', 'M4:check', 'M4:predict', 'M4:recognize', 'N8-same:apply']);
+  assert.deepEqual([...asked].sort(), ['M4:check', 'M4:predict', 'M4:recognize', 'N8-same:apply']);
 });
 
 test('as many cups come out as the child says; the guest notices, we count us, and the result comes after every answer', async () => {
@@ -101,14 +102,14 @@ test('as many cups come out as the child says; the guest notices, we count us, a
   assert.ok(fewer > 0 && more > 0 && fits > 0, `fewer ${fewer}, more ${more}, fits ${fits}`);
 });
 
-test('every answer plays out: the cup picked is poured from, the band goes where the child said, the cup for later is always tried', async () => {
-  let grew = 0, band = 0, tried = 0, checks = 0;
+test('every answer plays out: the cup picked is poured from, and the band goes where the child said', async () => {
+  let grew = 0, band = 0, checks = 0;
   for (let seed = 1; seed <= 80; seed++) {
-    // Always the wrong one: "as high" when pouring over, the cup for later, the cup with less.
+    // Always the wrong one: "as high" when pouring over, the cup with less.
     const answer = (spec, first) => {
       if (spec.kind === 'yesno') return seed % 2 === 0;
       if (spec.kind === 'picture') return 'same';
-      if (spec.kind === 'pick') return spec.ids.at(-1) === 'bottle' ? spec.ids[0] : spec.ids[seed % 2];
+      if (spec.kind === 'pick') return spec.ids[seed % 2];
       return first(spec);
     };
     const { stage } = await run(seed, { answer, age: 5 + (seed % 2), guests: 1 });
@@ -124,13 +125,9 @@ test('every answer plays out: the cup picked is poured from, the band goes where
       assert.ok(text.includes("The juice doesn't reach the band!"), `seed ${seed}`);
       assert.ok(text.includes("It's lower now. But it's still the same juice."), `seed ${seed}`);
     }
-    if (text.includes('The cup.') || text.includes('The bottle.')) {
-      tried += 1;
-      assert.ok(text.includes("It doesn't all fit!") && text.includes("The bottle holds more. Let's take the bottle."), `seed ${seed}`);
-    }
     assert.ok(!text.some((t) => /Let us look closely|Let's check/.test(t)), `seed ${seed}`);
   }
-  assert.ok(checks > 0 && grew > 0 && band > 0 && tried > 0, `checks ${checks}, grew ${grew}, band ${band}, tried ${tried}`);
+  assert.ok(checks > 0 && grew > 0 && band > 0, `checks ${checks}, grew ${grew}, band ${band}`);
 });
 
 test('tall and wide: the guest\'s claim is right about half the time, and the cups always end side by side', async () => {
@@ -171,7 +168,8 @@ test('the player\'s character only asks, or says the child\'s answer, never "Let
       });
     }
   }
-  assert.ok(asked > 0 && answered > 0, `asked ${asked}, answered ${answered}`);
+  // The short frame has no small talk, so the player's character mostly says the child's answers.
+  assert.ok(answered > 0, `asked ${asked}, answered ${answered}`);
 });
 
 test('the juice is brought in turn, the player\'s character too', async () => {

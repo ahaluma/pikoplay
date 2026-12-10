@@ -228,11 +228,38 @@ export default [
     ],
   },
   {
-    // The picnic (Eulentour PK "Picknick", docs/station-plans.md): the snack goes on the tray, the child shares
-    // it out onto the plates, and the friends talk about who has how many. Sharing stays small (up to three
-    // each); only counting to twenty and estimating get a full tray.
+    // Plates for everybody (station 4a of the flow of 10 December 2026). We unpack, and everybody needs a plate:
+    // how many of us are there, or how many plates do we take out of the basket? The guest takes out as many as
+    // the child says. Then the picnic runs on: the guest shares out the snack, the rest goes to the mole, we eat.
+    id: 'picnic-plates',
+    name: 'Plates for everybody',
+    station: 'picnic',
+    setting: 'picnic-plates',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3],
+    occasions: ['I am hungry. Let us have a picnic.', 'I brought a snack for all of us.'],
+    parents: {
+      why: 'One plate for each of us: your child matches two amounts one to one, people and plates.',
+      tip: 'Let your child lay the table: one plate for everybody who eats. How many plates do we need?',
+    },
+    open: [
+      { id: 'picnic-plates.eat', what: 'The guest shares out the snack, what is left goes to the mole, and everybody eats.' },
+      { id: 'picnic-plates.tidy', what: 'The child puts the napkin into the bin.' },
+    ],
+    end: 'eaten, the mole has its piece, and tidied up',
+    events: [
+      { id: 'picnic-plates.plates', what: 'Everybody needs a plate. How many of us are there, or how many plates do we take out? That many come out of the basket.',
+        questions: [...ranged('N6:recognize', [3]), ...ranged('N8-same:apply', [3])], layout: 'side-by-side', required: true },
+    ],
+  },
+  {
+    // Sharing fairly (station 4b of the flow of 10 December 2026): everybody should get the same number, and one
+    // piece is always left for the mole that lives by the blanket. The tray never shares out exactly (4, 5, 7 or
+    // 8). The child shares out onto the three plates; from 5, how many are left for the mole; from 6, the full
+    // bowl is counted or estimated first.
     id: 'share-snack',
-    name: 'Sharing the snack',
+    name: 'Sharing fairly',
     station: 'picnic',
     setting: 'share-snack',
     twins: [],
@@ -240,38 +267,28 @@ export default [
     ranges: [3, 5, 10, 20],
     occasions: ['I am hungry. Let us have a picnic.', 'I brought a snack for all of us.'],
     orders: [
-      // The snack is on the tray before anybody shares it; somebody gets one more after the sharing. Comparing
-      // comes last, because we eat right after it (plans/picnic-teacher-report.md, A4). Spreading out one's own
-      // pieces comes before or after one more.
-      ['share-snack.tray', 'share-snack.share', 'share-snack.one-more', 'share-snack.spread', 'share-snack.compare'],
-      ['share-snack.tray', 'share-snack.share', 'share-snack.spread', 'share-snack.one-more', 'share-snack.compare'],
+      ['share-snack.bowl', 'share-snack.share'],
     ],
     parents: {
       why: 'Sharing fairly means giving everybody the same number, and seeing what is left over.',
-      tip: 'When you share a snack, let your child hand it out: one for you, one for me. Who has more?',
+      tip: 'When you share a snack, let your child hand it out: one for you, one for me. What is left over?',
     },
     open: [
       { id: 'share-snack.share-out', what: 'The child shares the snack out onto the plates.' },
       { id: 'share-snack.tidy', what: 'The child puts the napkin into the bin.' },
     ],
-    end: 'eaten and tidied up',
+    end: 'eaten, the mole has its piece, and tidied up',
     events: [
-      { id: 'share-snack.tray', what: 'The snack goes on the tray. How many are there? About how many? Count them all.',
-        questions: [...ranged('N6:recognize', [3, 5, 10]), 'N21:do', 'N22:recognize'], layout: 'spread', required: true },
-      { id: 'share-snack.share', what: 'Everybody should get the same number. The child shares them out; or the friends share them out and some are left over.',
-        questions: ['N12:do', 'N12:apply'], layout: 'side-by-side', required: true },
-      { id: 'share-snack.one-more', what: 'Somebody gives the child one more. How many will you have then?',
-        questions: ranged('N9-more:predict', [3, 5]), layout: 'side-by-side' },
-      { id: 'share-snack.compare', what: 'Who has more, you or the guest (whoever has more gives the sparrow a piece)? Do we all have the same number (then we eat)?',
-        questions: [...ranged('N8-more:recognize', [3, 5]), ...ranged('N8-same:check', [3, 5])], layout: 'side-by-side' },
-      { id: 'share-snack.spread', what: 'The guest spreads out its pieces and may think it has more now.',
-        questions: ranged('N7:check', [3]), layout: 'side-by-side' },
+      { id: 'share-snack.bowl', what: 'A full bowl: before we share, how many have we got? Count them all, or about how many?',
+        questions: ['N21:do', 'N22:recognize'], layout: 'spread' },
+      { id: 'share-snack.share', what: 'Everybody should get the same, and the rest is for the mole. The child shares them out; or says how many will be left for the mole.',
+        questions: ['N12:do', ...ranged('N17:predict', [5, 10])], layout: 'side-by-side', required: true },
     ],
   },
   {
-    // The juice at the picnic (docs/station-plans.md, "Picnic: juice in see-through cups"): one cup for each of
-    // us, then the friends pour, and the see-through cups show who has more. Higher is not always more: a wide
-    // cup holds more at the same height. Numbers stay small; the child answers and taps a cup, the friends pour.
+    // The juice at the picnic (station 4c of the flow of 10 December 2026): everybody should have the same juice.
+    // One cup for each of us, then the friends pour, and the see-through cups show who has more. Higher is not
+    // always more: a wide cup holds more at the same height. In the end: "Three cups, all the same."
     id: 'pour-juice',
     name: 'Pouring the juice',
     station: 'picnic',
@@ -281,9 +298,9 @@ export default [
     ranges: [3],
     occasions: ['I am thirsty. Let us have a picnic.', 'I brought juice for all of us.'],
     orders: [
-      // The cups come out before anybody pours; the bottle with the rest comes last.
-      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.pour-over', 'pour-juice.tall-wide', 'pour-juice.bottle'],
-      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.tall-wide', 'pour-juice.pour-over', 'pour-juice.bottle'],
+      // The cups come out before anybody pours.
+      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.pour-over', 'pour-juice.tall-wide'],
+      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.tall-wide', 'pour-juice.pour-over'],
     ],
     parents: {
       why: 'Which cup holds more is not only how high the juice stands: in a wide cup the same juice stands lower.',
@@ -302,8 +319,6 @@ export default [
         questions: ['M4:predict'], layout: 'side-by-side' },
       { id: 'pour-juice.tall-wide', what: 'The same juice in a tall and a wide cup. A friend says: higher is more. Is that right?',
         questions: ['M4:check'], layout: 'side-by-side' },
-      { id: 'pour-juice.bottle', what: 'We take the rest along for later, for all of us. The bottle or a cup?',
-        questions: ['M4:apply'], layout: 'side-by-side' },
     ],
   },
   {

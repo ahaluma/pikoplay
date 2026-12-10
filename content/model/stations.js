@@ -62,9 +62,8 @@ export default [
     },
   },
   {
-    // The picnic (Eulentour PK, docs/station-plans.md): the friends spread the blanket, the snack goes on the
-    // tray, the child shares it out onto the plates, and the friends talk about who has how many. Or the juice
-    // is poured into see-through cups, and the friends talk about who has more.
+    // The picnic (stations 4a to 4c of the flow of 10 December 2026): plates for everybody, sharing fairly with a
+    // piece left for the mole, or the juice in see-through cups until all are the same.
     id: 'picnic', name: 'Picnic', kind: 'place',
     wish: ['I am hungry. Let us have a picnic.', 'I would like a picnic on the meadow. I brought a snack.'],
     setup: {
@@ -72,12 +71,12 @@ export default [
       knobs: [
         range([3, 5, 10, 20]),
         guests(1, 1),
-        // How many pieces are on the tray at first. Everybody gets at most three when sharing; what is more
-        // goes back into the box (the state model). So a full tray (10 to 20) only comes for counting to
-        // twenty and estimating.
+        // How many pieces are on the tray at first. Never a number that shares out exactly, and at most eight are
+        // shared now; what is more goes back into the box (the state model). So a full tray (10 to 20) only comes
+        // for counting to twenty and estimating.
         { id: 'snacks', what: 'pieces on the tray at first', from: 3, to: 20, learning: true },
       ],
-      activities: ['share-snack', 'pour-juice'],
+      activities: ['picnic-plates', 'share-snack', 'pour-juice'],
     },
   },
   {
