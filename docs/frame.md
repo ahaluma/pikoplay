@@ -67,7 +67,7 @@ Up to six children per device (`MAX_CHILDREN`, `src/frame/children.js`). Each ha
 
 | Field | Values | Effect |
 | --- | --- | --- |
-| Name | required, at most 20 characters, letters, hyphen, space | the friends call the child by it |
+| Name | required, at most 20 characters, letters, hyphen, space; once per device (case does not count) | the friends call the child by it; the form says so when another child has the name. The form is sent only once, so a double tap on "Add" adds one child. Children stored twice under one name lose the twins that never played when the data is loaded (`withoutTwins`) |
 | Say the name | on, off (on by default) | when Piko or the guest asks the child something, the question begins with the name ("Mia, how many ducks are there?"). "Hear the name" says it with a friend's voice in the child's language; if the device says it wrongly, the parents switch it off and the friends say "you" |
 | Sex | girl, boy, not given | the voice of the player's character ([stage](stage.md#speech)); guests sound different from it |
 | Age | 3, 4, 5, 6 | starting point for the controller, the entry level of every main task (3: counting, 4 and 5: say how many, 6: the main task; `entry` in `content/model/main-tasks.js`), speech pace |

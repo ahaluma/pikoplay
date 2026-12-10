@@ -4,7 +4,7 @@
 import { model } from '../../content/model/index.js';
 import { load, update, save, clearAll, backupText, backupName, readBackup, emptyData, keepRun, removeRun, runById } from './storage.js';
 import { SEXES, AGES, MINUTES, COUNTS_TO, NAME_LENGTH, MAX_CHILDREN, cleanName, newChild, addChild, editChild, removeChild,
-  resetLearning, restartToday, childById, canAdd, timeLeft, playedToday, mayPlayAgain } from './children.js';
+  resetLearning, restartToday, childById, canAdd, nameTaken, timeLeft, playedToday, mayPlayAgain } from './children.js';
 import { report, summaryLine } from './report.js';
 import { gateTask, solves, isOpen, open } from './gate.js';
 import { face, nameOf, PICKABLE } from './faces.js';
@@ -165,6 +165,7 @@ function form(child = null) {
     <form class="child-form" autocomplete="off">
       <label for="name">${t('form.name')}</label><input id="name" name="name" maxlength="${NAME_LENGTH}" autocapitalize="words" spellcheck="false" value="${esc(child?.name ?? '')}" required>
       <p class="note">${t('form.nameNote')}</p>
+      <p class="note" role="alert" data-name-taken hidden>${t('form.nameTaken')}</p>
       <div class="say-name"><label><input type="checkbox" name="sayName"${p.sayName === false ? '' : ' checked'}> <span>${t('form.sayName')}</span></label>
         <button type="button" class="secondary" data-hear-name>${t('form.hearName')}</button></div>
       <p class="note">${t('form.sayNameNote')}</p>
@@ -188,11 +189,20 @@ function form(child = null) {
     const name = cleanName(f.name.value);
     if (name) new Speaker({ language: new FormData(f).get('language') }).speak('piko', `${name}.`);
   });
+  const taken = f.querySelector('[data-name-taken]');
+  f.name.addEventListener('input', () => { taken.hidden = true; });
+  // The form is sent once: a double tap on "Add" would otherwise add the child twice (the page changes only
+  // after the address does).
+  let sent = false;
   f.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (sent) return;
     const v = Object.fromEntries(new FormData(f));
     const fields = { name: v.name, age: Number(v.age), minutes: Number(v.minutes), countsTo: Number(v.countsTo), character: v.character, sex: v.sex === 'none' ? null : v.sex, language: v.language, sayName: v.sayName === 'on' };
     if (!cleanName(fields.name)) { f.name.focus(); return; }
+    if (nameTaken(load(), fields.name, child?.id)) { taken.hidden = false; f.name.focus(); return; }
+    sent = true;
+    f.querySelector('button.primary').disabled = true;
     if (child) {
       update((d) => editChild(d, child.id, fields));
       location.hash = `#child/${child.id}`;

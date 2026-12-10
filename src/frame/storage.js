@@ -2,7 +2,7 @@
 // KEY: { version, children, settings, runs }. Nothing is imported from Eulentour: every child starts fresh.
 //
 // Pure apart from the store, which comes in as an argument (localStorage in the browser, a fake in tests).
-import { cleanChild, MAX_CHILDREN } from './children.js';
+import { cleanChild, withoutTwins, MAX_CHILDREN } from './children.js';
 
 export const KEY = 'pikoplay';
 export const VERSION = 1;
@@ -42,7 +42,7 @@ export function cleanData(data) {
   if (!data || typeof data !== 'object' || data.version !== VERSION || !Array.isArray(data.children)) return null;
   return {
     ...emptyData(),
-    children: data.children.map(cleanChild).filter(Boolean).slice(0, MAX_CHILDREN),
+    children: withoutTwins(data.children.map(cleanChild).filter(Boolean)).slice(0, MAX_CHILDREN),
     settings: { ...DEFAULT_SETTINGS, ...(data.settings ?? {}) },
     runs: (Array.isArray(data.runs) ? data.runs : []).map(cleanRun).filter(Boolean).slice(-MAX_RUNS),
   };
