@@ -94,7 +94,7 @@ test('300 visits end with the cake baked, an egg in it for every dot on the reci
     assert.ok(r.events.includes('bake-cake.eggs'), `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['M6:check', 'M6:predict', 'M6:recognize', 'N15:apply', 'N20:apply', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check', 'N8-same:recognize']);
+  assert.deepEqual([...asked].sort(), ['N15:apply', 'N20:apply', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check', 'N8-same:recognize']);
 });
 
 test('the eggs end with every dot ticked and one result said by Piko', async () => {

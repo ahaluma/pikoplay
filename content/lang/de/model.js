@@ -180,15 +180,20 @@ export const activities = {
     why: 'Links und rechts hängen davon ab, wohin man schaut. Wenn alle in dieselbe Richtung schauen, findet Ihr Kind die genannte Seite.',
     tip: 'Bleiben Sie beim Spazierengehen an einer Abzweigung stehen und fragen Sie: „Wo geht es nach links?“ Dann gehen Sie gemeinsam dorthin.',
   },
+  'bake-order': {
+    name: 'Was zuerst beim Backen?',
+    why: 'Zuerst, dann, zum Schluss: Schritte ordnen ist der Anfang davon, in Abfolgen zu denken und eine Geschichte zu erzählen.',
+    tip: 'Fragen Sie beim Kochen oder Backen: Was machen wir zuerst? Und dann?',
+  },
   'bake-cake': {
     name: 'Eier für den Kuchen',
-    why: 'Der Eierkarton zeigt Mengen in Reihen, so sieht Ihr Kind sie auf einen Blick. Eier nach dem Rezept holen heißt eine Anzahl abzählen; „Reichen die Eier?“ heißt vergleichen.',
-    tip: 'Lassen Sie Ihr Kind beim Backen die Eier abzählen und fragen Sie, wie viele im Karton bleiben.',
+    why: 'Eier nach dem Rezept holen heißt eine Anzahl abzählen: so viele Eier, wie Punkte gemalt sind. Eine Ziffer statt Punkten und „Reicht der Karton?“ kommen später dazu.',
+    tip: 'Lassen Sie Ihr Kind beim Backen die Eier nach dem Rezept abzählen, für jedes aufgemalte Ei eins.',
   },
   'lay-table': {
-    name: 'Essen zu Hause',
-    why: 'Tischdecken ist Zuordnen: zu jedem Teller ein Stuhl. Wenn noch jemand kommt, braucht es einen mehr.',
-    tip: 'Lassen Sie Ihr Kind den Tisch decken und fragen Sie: Reichen die Stühle für alle?',
+    name: 'Alle sollen sitzen',
+    why: 'Für jeden einen Teller ist Zuordnen eins zu eins. Wenn Stühle fehlen, fragt Ihr Kind: Wie viele fehlen?',
+    tip: 'Lassen Sie Ihr Kind für alle Teller hinstellen und fragen Sie: Hat jeder einen?',
   },
   'tidy-room': {
     name: 'Kinderzimmer aufräumen',
@@ -226,9 +231,9 @@ export const activities = {
     tip: 'Sammeln Sie Stöcke und fragen Sie: Welcher ist länger? Legen Sie sie nebeneinander, dann sieht man es.',
   },
   'tidy-treehouse': {
-    name: 'Baumhaus: erst aufräumen',
-    why: 'Nach Sorten einräumen ist der erste Schritt zu Mustern. Wörter wie unter, auf und zwischen sagen, wo etwas ist.',
-    tip: 'Räumen Sie gemeinsam auf: die Autos in eine Kiste, die Klötze in eine andere. Fragen Sie: Wohin gehört das?',
+    name: 'Baumhaus: das Spiel vollständig wegräumen',
+    why: 'Eine Kugel für jede Mulde ist Zuordnen eins zu eins: so viele Kugeln wie Mulden. Wie viele fehlen, ist der Schritt zum Abziehen.',
+    tip: 'Fragen Sie beim Wegräumen eines Spiels: Ist alles da? Wie viele fehlen?',
   },
   'play-treehouse': {
     name: 'Baumhaus: spielen und danach',

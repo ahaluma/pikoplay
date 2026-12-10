@@ -612,6 +612,30 @@ export default [
     ],
   },
   {
+    id: 'bake-order',
+    name: 'What comes first when baking',
+    station: 'home',
+    setting: 'bake-cake',
+    twins: [],
+    guests: [1, 1],
+    ranges: [],
+    occasions: ['We are baking a cake. What do we do first?', 'Baking goes step by step: eggs, stirring, the oven.'],
+    orders: [
+      // What comes first (12a): the egg carton, the bowl and the oven; then the cake is baked in that order.
+      ['bake-order.steps'],
+    ],
+    parents: {
+      why: 'First, then, at the end: putting steps in order is the start of thinking in sequences and of telling a story.',
+      tip: 'When you cook or bake together, ask: What do we do first? And then?',
+    },
+    open: [],
+    end: 'the steps were done in order, the cake is baked and everybody gets a piece',
+    events: [
+      { id: 'bake-order.steps', what: 'Egg carton, bowl and oven: what do we do first, what comes next? An order that does not fit is tried: the tin is still empty. Then Piko does the first step, and the child says the next.',
+        questions: ['M6:recognize', 'M6:predict', 'M6:check'], layout: 'row', required: true },
+    ],
+  },
+  {
     id: 'bake-cake',
     name: 'Eggs for the cake',
     station: 'home',
@@ -621,10 +645,9 @@ export default [
     ranges: [3, 5],
     occasions: ['We are baking a cake. The recipe shows how many eggs it needs.', 'The dough is started already; only the eggs are missing.'],
     orders: [
-      // What comes first (until 12a is a station of its own), then the main task (12b): as many eggs as the recipe
-      // shows. Above it, from about 5 and a half: the muffins on the back of the recipe show a numeral, and the
-      // carton may not be enough (12c).
-      ['bake-cake.order', 'bake-cake.eggs', 'bake-cake.muffins'],
+      // The main task (12b): as many eggs as the recipe shows. Above it, from about 5 and a half: the muffins on
+      // the back of the recipe show a numeral, and the carton may not be enough (12c).
+      ['bake-cake.eggs', 'bake-cake.muffins'],
     ],
     parents: {
       why: 'Fetching eggs by the recipe is counting out an amount: as many eggs as dots. A numeral instead of dots, and "is the carton enough?", come later.',
@@ -633,8 +656,6 @@ export default [
     open: [{ id: 'bake-cake.stir', what: 'Who stirs? The dough is stirred until it is smooth.' }],
     end: 'the cake is baked and everybody gets a piece',
     events: [
-      { id: 'bake-cake.order', what: 'Egg carton, bowl and oven: what do we do first, what comes next?',
-        questions: ['M6:recognize', 'M6:predict', 'M6:check'], layout: 'row' },
       { id: 'bake-cake.eggs', what: 'The recipe shows the eggs as dots. Get as many eggs out of the carton as the recipe shows; then they are cracked into the bowl, one for each dot.',
         questions: [...ranged('N8-same:apply', [3, 5]), ...ranged('N8-same:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
       { id: 'bake-cake.muffins', what: 'On the back of the recipe: muffins for tomorrow, with a numeral. How many eggs is that? Are the eggs left in the carton enough? How many are missing? They go on the shopping list.',

@@ -26,23 +26,11 @@ export default {
     big: ['Schau dir das Rezept genau an. Wie viele Punkte sind da?', 'Wie viele Punkte hat das Rezept?'],
     school: ['Schau dir das Rezept genau an. Wie viele Punkte sind aufgemalt?', 'Im Rezept sind die Eier als Punkte gemalt. Wie viele Punkte sind es?'],
   },
-  'M6:check': {
-    little: ['{who} sagt die Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge von {who}?'],
-    middle: ['{who} sagt diese Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge, die {who} sagt?'],
-    big: ['{who} ist sich bei der Reihenfolge sicher. Stimmt das?', '{who} erklärt die Reihenfolge so. Stimmt das?'],
-    school: ['{who} erklärt die Reihenfolge genau so. Stimmt das?', 'Stimmt die Reihenfolge so, wie {who} sie sagt?'],
-  },
   'N20:apply': {
     little: ['Schau auf die Zahl. Wie viele {things} sind das?', 'Wie viele {things} brauchen wir?'],
     middle: ['Schau auf die Zahl. Wie viele {things} sind das?', 'Da steht eine Zahl. Wie viele {things} brauchen wir?'],
     big: ['Schau dir die Zahl genau an. Wie viele {things} brauchen wir?', 'Da steht eine Zahl drauf. Wie viele {things} sind das?'],
     school: ['Schau dir die Zahl darauf genau an. Wie viele {things} brauchen wir?', 'Die Zahl sagt uns etwas. Wie viele {things} brauchen wir?'],
-  },
-  'M6:predict': {
-    little: ['Die Eier kommen zuerst. Was kommt dann?', 'Zuerst holen wir die Eier. Und was dann?'],
-    middle: ['Die Eier holen wir zuerst. Was kommt als Nächstes?', 'Zuerst die Eier. Was machen wir als Nächstes?'],
-    big: ['Die Eier holen wir zuerst. Was machen wir als Nächstes?', 'Zuerst kommen die Eier. Welcher Schritt kommt dann?'],
-    school: ['Zuerst holen wir die Eier. Welcher Schritt kommt danach?', 'Die Eier holen wir zuerst. Was machen wir als Nächstes?'],
   },
   'N8-same:recognize': {
     little: ['Wir brauchen {n} {things}. Reichen die, die wir haben?', 'Reichen die {things}?'],

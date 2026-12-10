@@ -26,7 +26,10 @@ export default {
   nextSay: ['Dann die Eier.', 'Dann rühren wir.', 'Dann backen wir.'],
   rightOrder: 'Zuerst rühren wir den Teig, dann backen wir den Kuchen.',
   swappedOrder: 'Zuerst backen wir den Kuchen, dann rühren wir den Teig.',
-  tinEmpty: 'Die Form ist ja noch leer. Der Teig ist in der Schüssel, und die Eier sind im Karton.',
+  ovenHint: ['Kann das schon in den Ofen? Die Form ist ja noch leer.', 'Hm, in der Form ist ja noch gar nichts. Kann das schon in den Ofen?'],
+  eggsHint: ['In der Schüssel fehlen doch noch die Eier.', 'Rühren? Da sind ja noch gar keine Eier drin.'],
+  whatNext: ['Und was kommt dann?', 'Was machen wir danach?'],
+  orderMistake: ['Ach, ich hatte es andersherum gedacht.', 'Oh, das habe ich vertauscht.'],
   order: ['Zuerst holen wir die Eier.', 'Dann rühren wir den Teig in der Schüssel.', 'Zum Schluss backt der Kuchen im Ofen.'],
 
   // ---------- Das Rezept (Eulentour b.rezept, b.brauchen, b.ichHole, b.zuWenig, b.zuViel)

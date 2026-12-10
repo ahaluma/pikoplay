@@ -26,23 +26,11 @@ export default {
     big: ['Look at the recipe carefully. How many dots are there?', 'How many dots does the recipe have?'],
     school: ['Look at the recipe carefully. How many dots are drawn on it?', 'The eggs are drawn as dots on the recipe. How many dots are there?'],
   },
-  'M6:check': {
-    little: ['{who} tells us the order. Is that right?', 'Is the order {who} says right?'],
-    middle: ['{who} says that order. Is that right?', 'Is the order right that {who} says?'],
-    big: ['{who} is sure about the order. Is that right?', 'Listen to the order {who} says. Is that right?'],
-    school: ['{who} explains the order like that. Is that right?', 'Is the order right, the way {who} says it?'],
-  },
   'N20:apply': {
     little: ['Look at the number. How many {things} is that?', 'How many {things} do we need?'],
     middle: ['Look at the number. How many {things} is that?', 'There is a number. How many {things} do we need?'],
     big: ['Look at the number closely. How many {things} do we need?', 'There is a number on it. How many {things} does it say?'],
     school: ['Look closely at the number on it. How many {things} do we need?', 'The number tells us something. How many {things} do we need?'],
-  },
-  'M6:predict': {
-    little: ['The eggs come first. What comes next?', 'First the eggs. And then what?'],
-    middle: ['We get the eggs first. What comes next?', 'First the eggs. What do we do next?'],
-    big: ['We get the eggs first. What do we do next?', 'The eggs come first. Which step comes next?'],
-    school: ['We get the eggs first. Which step comes after that?', 'First we get the eggs. What do we do next?'],
   },
   'N8-same:recognize': {
     little: ['We need {n} {things}. Are there enough here?', 'Are the {things} enough?'],
