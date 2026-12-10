@@ -76,7 +76,7 @@ test('the home sign: the player\'s character invites, and Piko answers', async (
 test('the player\'s character only ever says the child\'s choice', async () => {
   for (let seed = 1; seed <= 40; seed++) {
     for (const turn of ['child', 'friend']) {
-      const r = await run({ seed, turn, wish: seed % 3 ? ['picnic'] : ['picnic', 'pond'], from: seed % 2 ? 'left' : null });
+      const r = await run({ seed, turn, wish: seed % 3 ? ['meadow'] : ['meadow', 'pond'], from: seed % 2 ? 'left' : null });
       const mine = r.said.filter((e) => e.character === 'fox').map((e) => e.text);
       assert.ok(mine.length <= 1, `seed ${seed}`);
       const allowed = Object.values(LINES.en.go).flatMap((g) => [g.replace('{Come|Come on}', 'Come'), g.replace('{Come|Come on}', 'Come on')]);
@@ -86,7 +86,7 @@ test('the player\'s character only ever says the child\'s choice', async () => {
 });
 
 test('coming back: everybody walks in from that side, and the first time somebody says so', async () => {
-  const r = await run({ from: 'right', back: false, answer: (spec) => (spec.kind === 'pick' ? 'sign:picnic' : true) });
+  const r = await run({ from: 'right', back: false, answer: (spec) => (spec.kind === 'pick' ? 'sign:meadow' : true) });
   assert.ok(LINES.en.thereAgain.middle.includes(r.said[0].text));
   const later = await run({ from: 'right', back: true });
   assert.ok(!Object.values(LINES.en.thereAgain).flat().includes(later.said[0].text));
@@ -109,11 +109,11 @@ test('a friend chooses: they say their wish and that next time it is the child\'
 
 test('two equally good places: the friend lets the child decide, and it stays the friend\'s turn', async () => {
   setLanguage('de');
-  const r = await run({ lang: 'de', seed: 3, turn: 'friend', wish: ['pond', 'picnic'], answer: (spec) => (spec.kind === 'pick' ? spec.ids[1] : true) });
-  assert.deepEqual([r.sign, r.who], ['picnic', 'friend']);
+  const r = await run({ lang: 'de', seed: 3, turn: 'friend', wish: ['pond', 'meadow'], answer: (spec) => (spec.kind === 'pick' ? spec.ids[1] : true) });
+  assert.deepEqual([r.sign, r.who], ['meadow', 'friend']);
   const ask = r.said[0].text;
   assert.ok(ask === 'Was möchtest du lieber?' || ask === 'Zum Teich oder zum Picknick? Was magst du lieber?', ask);
-  assert.equal(r.said.find((e) => e.character === 'fox').text, 'Wir machen ein Picknick.');
+  assert.equal(r.said.find((e) => e.character === 'fox').text, 'Wir gehen auf die Wiese.');
 });
 
 test('no tap: the ask comes again, then Piko rests until a tap wakes her', async () => {
@@ -262,4 +262,16 @@ test('Piko invites to the treehouse the first time the child ends a day, later i
   assert.equal(invites({ endings: 0 }, () => 0.99), true);
   assert.equal(invites({ endings: 1 }, () => 0.99), false);
   assert.equal(invites({ endings: 2 }, () => INVITE_AGAIN - 0.01), true);
+});
+
+test('the signpost shows the places of the day: pond, meadow, playground and home, and every place has a sign', () => {
+  assert.deepEqual(Object.keys(SIGNS).sort(), ['home', 'meadow', 'playground', 'pond']);
+  for (const id of PLACE_IDS.filter((s) => s !== DAY_START)) assert.ok(SIGNS[signOf(id)], id);
+  assert.deepEqual(placesOf('meadow', PLACE_IDS).sort(), ['pasture', 'picnic']);
+  assert.deepEqual(placesOf('playground', PLACE_IDS).sort(), ['brook', 'playground']);
+  for (const lang of ['en', 'de']) {
+    setLanguage(lang);
+    for (const s of Object.keys(SIGNS)) for (const key of ['go', 'wish', 'to']) assert.ok(LINES[lang][key][s], `${lang} ${key}.${s}`);
+  }
+  setLanguage('en');
 });

@@ -30,7 +30,7 @@ export default [
     },
   },
   {
-    // The pasture (the flow of 10 December 2026): a place of its own, reached by the sign to the picnic meadow.
+    // The pasture (the flow of 10 December 2026): a place of its own, reached by the meadow sign, like the picnic.
     // Sheep, cows or blackbirds at the fence; some come and go, and the farmer asks whether all are there.
     id: 'pasture', name: 'Pasture', kind: 'place',
     wish: ['Let us go and see the sheep on the pasture.', 'I would like to visit the animals on the pasture. I brought an apple.'],

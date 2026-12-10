@@ -14,7 +14,7 @@ export default {
   tapSign: ['Wohin möchtest du gehen?', 'Welches Schild magst du?'],
   // Die Spielerfigur sagt, was das Kind gewählt hat (los.*, los.beiMir, los.beiMirAlle).
   go: {
-    pond: 'Wir gehen zum Teich.', picnic: 'Wir machen ein Picknick.', playground: 'Wir gehen zum Spielplatz.',
+    pond: 'Wir gehen zum Teich.', meadow: 'Wir gehen auf die Wiese.', playground: 'Wir gehen zum Spielplatz.',
     home: { little: '{Komm|Kommt}, wir spielen bei mir.', middle: '{Komm|Kommt}, wir spielen bei mir zu Hause.' },
   },
   // Ein Freund stimmt zu; zum Zuhause antwortet er so (los.beiDir).
@@ -24,17 +24,18 @@ export default {
   wish: {
     pond: {
       little: ['Ich möchte zum Teich.', 'Ich möchte zu den Enten.'],
-      middle: ['Ich möchte zum Teich. Die Enten warten bestimmt.', 'Ich möchte zum Teich, die Enten füttern.'],
-      big: ['Ich möchte zum Teich. Die Enten warten bestimmt schon auf Brot.', 'Ich möchte zum Teich. Ich schaue den Enten so gern beim Schwimmen zu.'],
+      middle: ['Ich möchte zum Teich. Die Enten warten bestimmt.', 'Ich möchte zum Teich. Am Wasser ist immer was los.'],
+      big: ['Ich möchte zum Teich. Am Wasser bin ich am liebsten.', 'Ich möchte zum Teich. Ich schaue den Enten so gern beim Schwimmen zu.'],
     },
-    picnic: {
-      little: ['Ich möchte ein Picknick.', 'Ich habe Hunger. Machen wir Picknick?'],
-      middle: ['Ich möchte ein Picknick. Im Gras ist viel Platz.', 'Ich habe Hunger. Ich möchte ein Picknick.'],
-      big: ['Ich möchte ein Picknick. Im Gras ist viel Platz für eine Decke.', 'Mein Bauch knurrt schon. Machen wir ein Picknick?'],
+    // Das Schild zur Wiese führt zum Picknick oder zur Weide; der Grund passt zu beidem.
+    meadow: {
+      little: ['Ich möchte auf die Wiese.', 'Ich möchte ins Gras.'],
+      middle: ['Ich möchte auf die Wiese. Dort wohnen die Schafe.', 'Ich möchte auf die Wiese. Da ist so viel Platz.'],
+      big: ['Ich möchte auf die Wiese. Dort ist das Gras so schön weich.', 'Ich möchte auf die Wiese. Gleich dahinter wohnen die Schafe.'],
     },
     playground: {
-      little: ['Ich möchte zum Spielplatz.', 'Ich möchte rutschen.'],
-      middle: ['Ich möchte zum Spielplatz. Ich möchte rutschen.', 'Ich möchte zum Spielplatz. Dort ist die Wippe.'],
+      little: ['Ich möchte zum Spielplatz.', 'Ich möchte spielen.'],
+      middle: ['Ich möchte zum Spielplatz. Dort gibt es so viel zum Spielen.', 'Ich möchte zum Spielplatz. Dort ist die Wippe.'],
       big: ['Ich möchte zum Spielplatz. Auf der Rutsche bin ich am schnellsten.', 'Ich möchte zum Spielplatz, über die Brücke am Bach.'],
     },
     home: {
@@ -50,7 +51,7 @@ export default {
   },
   // Zwei Orte passen gleich gut (wunsch.zwei); {a} und {b} aus `to`.
   whichRather: ['Was möchtest du lieber?', '{a} oder {b}? Was magst du lieber?'],
-  to: { pond: 'Zum Teich', picnic: 'Zum Picknick', playground: 'Zum Spielplatz', home: 'Zu dir nach Hause' },
+  to: { pond: 'Zum Teich', meadow: 'Auf die Wiese', playground: 'Zum Spielplatz', home: 'Zu dir nach Hause' },
   // Lange tippt keiner (pause.1). Ein Tipp weckt sie.
   rest: {
     little: ['Ich ruhe mich kurz aus.', 'Ich mache kurz die Augen zu.'],

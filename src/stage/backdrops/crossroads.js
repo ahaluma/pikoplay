@@ -2,14 +2,15 @@
 // here. This file does not touch the DOM.
 //
 // The path runs across the picture; the friends stand on it in a row, left of the signpost. Behind them is the
-// bench where the guest waits. Four signs show the places: home and the pond to the left, the picnic meadow and
-// the playground to the right. A place that is not built yet has a grey sign.
+// bench where the guest waits. Four signs show the places (plans/grober-verlauf-stationen.md): home and the pond
+// to the left, the meadow (the picnic and the pasture) and the playground to the right. A place that is not built
+// yet has a grey sign.
 import { Q, WIDTH, views, sky } from './grid.js';
 
 // The four signs: where they hang (in fields) and which way they point.
 export const SIGNS = {
   home: { x: 14.05, y: 1.55, points: 'left' }, pond: { x: 14.05, y: 3.25, points: 'left' },
-  picnic: { x: 17.15, y: 1.55, points: 'right' }, playground: { x: 17.15, y: 3.25, points: 'right' },
+  meadow: { x: 17.15, y: 1.55, points: 'right' }, playground: { x: 17.15, y: 3.25, points: 'right' },
 };
 export const SIGN = { w: 2.7, h: 1.6 };
 const POST = 15.6, PATH = 6.6, HORIZON = 2.1;
@@ -57,7 +58,8 @@ export const LAYER = {};
 const PICTURE = {
   home: '<path d="M-40 2 L0 -30 L40 2Z" fill="#e0524a"/><rect x="-30" y="0" width="60" height="32" fill="#f6e3c1"/><rect x="-8" y="10" width="16" height="22" rx="3" fill="#8a6248"/><rect x="-25" y="7" width="12" height="11" fill="#9fd3ea"/><rect x="13" y="7" width="12" height="11" fill="#9fd3ea"/>',
   pond: '<ellipse cy="8" rx="46" ry="22" fill="#9fd3ea" stroke="#e8d5b5" stroke-width="5"/><path d="M-12 6 q8 -10 18 0 q-8 8 -18 0z" fill="#fff"/><circle cx="8" cy="-2" r="6" fill="#fff"/><path d="M13 -2 l8 2 -8 3z" fill="#f2a23a"/>',
-  picnic: '<path d="M-44 -8 H44 L54 30 H-54Z" fill="#e0524a"/><path d="M-22 -8 L-27 30 M0 -8 V30 M22 -8 L27 30 M-49 11 H49" stroke="#fff" stroke-width="5" opacity=".7"/><circle cx="-14" cy="-16" r="10" fill="#d89a4a" stroke="#b97a32" stroke-width="3"/><circle cx="14" cy="-14" r="10" fill="#d89a4a" stroke="#b97a32" stroke-width="3"/>',
+  // The meadow: green grass with a sheep on it and a small picnic blanket in front, for both places behind the sign.
+  meadow: '<path d="M-52 30 Q-30 -6 0 -2 Q30 -6 52 30Z" fill="#8fd16a"/><path d="M-50 30 L-38 12 H-6 L-2 30Z" fill="#e0524a"/><path d="M-32 12 L-34 30 M-20 12 V30 M-44 21 H-4" stroke="#fff" stroke-width="3" opacity=".7"/><g transform="translate(20 0)"><path d="M-12 8 V20 M-4 9 V20 M6 9 V20 M13 8 V20" stroke="#4a3b33" stroke-width="3.5" stroke-linecap="round"/><g fill="#fffdf8" stroke="#cfc6b8" stroke-width="2"><circle cx="-10" cy="0" r="9"/><circle cx="0" cy="-5" r="10"/><circle cx="10" cy="0" r="9"/><circle cx="0" cy="6" r="9"/><circle cx="-6" cy="5" r="8"/><circle cx="7" cy="5" r="8"/></g><ellipse cx="22" cy="-4" rx="7" ry="9" fill="#4a3b33"/><circle cx="24" cy="-6" r="1.6" fill="#fff"/></g>',
   playground: '<path d="M-40 30 V-26 M-22 30 V-26 M-40 -8 H-22 M-40 10 H-22" stroke="#8e9ba8" stroke-width="5" stroke-linecap="round"/><path d="M-22 -22 Q8 -16 18 12 Q24 28 44 30" fill="none" stroke="#f25f5c" stroke-width="10" stroke-linecap="round"/>',
 };
 

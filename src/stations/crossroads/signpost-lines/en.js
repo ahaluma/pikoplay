@@ -12,7 +12,7 @@ export default {
   tapSign: ['Which way would you like to go?', 'Which sign do you want?'],
   // The player's character says what the child chose (los.*).
   go: {
-    pond: "We're going to the pond.", picnic: "We're going on a picnic.", playground: "We're going to the playground.",
+    pond: "We're going to the pond.", meadow: "We're going to the meadow.", playground: "We're going to the playground.",
     home: "{Come|Come on}, let's play at my place.",
   },
   agree: ['Oh yes.', "Yes, let's.", 'Good idea.'],
@@ -21,17 +21,18 @@ export default {
   wish: {
     pond: {
       little: ['I want to go to the pond.', 'I want to see the ducks.'],
-      middle: ['I would like to go to the pond. The ducks are waiting.', "Let's go to the pond and feed the ducks."],
-      big: ['I would like to go to the pond. The ducks must be waiting for bread.', "Let's go to the pond. I like to watch the ducks swim."],
+      middle: ['I would like to go to the pond. The ducks are waiting.', "Let's go to the pond. There's always something going on by the water."],
+      big: ['I would like to go to the pond. I love being by the water.', "Let's go to the pond. I like to watch the ducks swim."],
     },
-    picnic: {
-      little: ['I want a picnic.', "I'm hungry. Shall we have a picnic?"],
-      middle: ["I'm hungry. Let's have a picnic.", "I would like a picnic. There's lots of room on the grass."],
-      big: ["I would like a picnic. On the grass there's room for a big blanket.", 'My tummy is rumbling. Shall we have a picnic?'],
+    // The meadow sign leads to the picnic or the pasture, so the reason fits both.
+    meadow: {
+      little: ['I want to go to the meadow.', 'I want to go out on the grass.'],
+      middle: ['I would like to go to the meadow. The sheep live there.', "Let's go to the meadow. There's lots of room on the grass."],
+      big: ['I would like to go to the meadow. The grass is so soft there.', "Let's go to the meadow. The sheep live just over there."],
     },
     playground: {
-      little: ['I want to go to the playground.', 'I want to slide.'],
-      middle: ['I want to go to the playground.', "Let's go and slide."],
+      little: ['I want to go to the playground.', 'I want to play at the playground.'],
+      middle: ['I want to go to the playground.', "Let's go to the playground. There's so much to play there."],
       big: ["I want to go to the playground. I'm the fastest on the slide.", "Let's go over the bridge to the playground."],
     },
     home: {
@@ -46,7 +47,7 @@ export default {
     big: ["Next time it's your turn to choose. I promise.", 'Next time you get to choose.'],
   },
   whichRather: ['Which one would you like better?', '{a} or {b}? Which would you like?'],
-  to: { pond: 'To the pond', picnic: 'To the picnic', playground: 'To the playground', home: 'To your place' },
+  to: { pond: 'To the pond', meadow: 'To the meadow', playground: 'To the playground', home: 'To your place' },
   rest: {
     little: ["I'll rest for a moment.", "I'll close my eyes for a moment."],
     middle: ["I'll rest for a moment.", "I'll close my eyes for a moment."],

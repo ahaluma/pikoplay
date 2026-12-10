@@ -61,7 +61,7 @@ export default {
   // Eulentour weg.ichLinks, weg.ichRechts
   toSide: (side) => `Nach ${side}.`,
   goThatWay: ['Dann gehe ich mal da lang.', 'Hier lang?'],
-  signTo: { home: 'nach Hause', pond: 'zum Teich', picnic: 'zur Picknickwiese', playground: 'zum Spielplatz' },
+  signTo: { home: 'nach Hause', pond: 'zum Teich', meadow: 'zur Wiese', playground: 'zum Spielplatz' },
   otherWay: (to) => `Da geht es ja ${to}!`,
   signPoints: ['Das Schild zeigt doch irgendwohin.', 'Schau mal, das Schild zeigt in eine Richtung.'],
   sameWay: ['Schau auf den Pfeil. Welcher Weg geht in dieselbe Richtung?', 'Der Pfeil zeigt in eine Richtung. Welcher Weg geht genauso?'],
