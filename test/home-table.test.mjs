@@ -1,5 +1,5 @@
 // Eating at home played through the visit runner with a fake stage: every event is staged, visits end with
-// everybody at the table with a plate and a chair, every answer plays out, the player's character only asks, and the German is German.
+// everybody at the table with a plate and a chair (how many chairs are missing), every answer plays out, the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -21,7 +21,7 @@ const activity = model.activity['lay-table'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, player = PLAYERS[seed % 4], table = 3 + (seed % 3) } = {}) {
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, only = null, player = PLAYERS[seed % 4], table = 3 + (seed % 3) } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
@@ -30,7 +30,7 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
     Object.assign(p, {
       activity: 'lay-table', group: GROUP(age), most: 5, anchorQuestions: [],
       setup: { ...p.setup, guests, range: table <= 3 ? 3 : 5, table },
-      questions: first ? [first, ...all.filter((q) => q !== first)] : all,
+      questions: only ?? (first ? [first, ...all.filter((q) => q !== first)] : all),
     });
     const stage = fakeStage({ answer });
     let after = null;
@@ -90,31 +90,42 @@ test('300 visits end with a plate and a chair for everybody, and the visitors go
     for (const s of seats) assert.ok(v.chair.has(s), `seed ${seed}: no chair at ${s}`);
     assert.ok(v.ate, `seed ${seed}: nobody ate`);
     assert.ok(v.visitors.length >= 1 && v.roles.every((x) => !x.startsWith('visitor')), `seed ${seed}: visitors`);
-    assert.equal(r.events[0], 'lay-table.plates', `seed ${seed}: ${r.events}`);
+    assert.equal(r.events[0], 'lay-table.chairs', `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['N19:apply', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check']);
+  assert.deepEqual([...asked].sort(), ['N19:apply', 'N19:check', 'N4:do']);
 });
 
-test('the plates end with everybody holding one, and one result said by Piko', async () => {
+test('starting a level down, the places without a chair are seen: how many chairs are missing', async () => {
+  let asked = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const r = await run(seed, { only: ['N15-5:recognize', 'N4-5:do'], answer: seed % 2 ? WRONG : undefined });
+    if (r.asked[0] === 'N15-5:recognize') asked += 1;
+    for (const s of [2, 1, 3, 0, 4].slice(0, r.after.total)) assert.ok(r.after.chair.has(s), `seed ${seed}: no chair at ${s}`);
+  }
+  assert.equal(asked, 40);
+});
+
+test('the chairs end with everybody sitting, and one result said by Piko', async () => {
   for (let seed = 1; seed <= 60; seed++) {
-    const { stage } = await run(seed, { first: 'N8-same-5:apply', answer: seed % 2 ? WRONG : undefined });
-    const results = stage.log.filter((l) => /^We are \w+, \w+ plates?\. Everybody has one\.$/.test(l.text ?? ''));
-    assert.equal(results.length, 1, `seed ${seed}`);
+    const { stage } = await run(seed, { first: 'N19-5:apply', answer: seed % 2 ? WRONG : undefined });
+    const results = stage.log.filter((l) => /^\w+ plates, \w+ chairs? (was|were) there\. (One was|\w+ were) missing\. Now everybody sits\.$/.test(l.text ?? ''));
+    assert.equal(results.length, 1, `seed ${seed}: ${said(stage).join(' / ')}`);
     assert.equal(results[0].character, 'piko', `seed ${seed}`);
   }
 });
 
-test('too few plates play out: somebody is left without one, and the guest notices', async () => {
-  let noticed = 0;
+test('a wrong number of chairs plays out: too few leave a plate without one, too many go back, and the guest notices', async () => {
+  let few = 0, many = 0;
   for (let seed = 1; seed <= 60; seed++) {
-    // The fake child puts out one plate only.
-    const few = (spec, first) => (spec.kind === 'putOut' ? (async () => { await spec.onPut(); return true; })() : WRONG(spec, first));
-    const { stage, asked } = await run(seed, { first: 'N8-same-5:apply', answer: few });
-    if (!asked.includes('N8-same-5:apply')) continue;
-    if (said(stage).some((t) => /haven't got a plate|hasn't got a plate/.test(t))) noticed += 1;
+    const small = (spec, first) => (spec.kind === 'number' ? spec.options[0] : WRONG(spec, first));
+    const a = await run(seed, { first: 'N19-5:apply', answer: small });
+    if (said(a.stage).some((t) => /still (has|have) no chair/.test(t))) few += 1;
+    const b = await run(seed, { first: 'N19-5:apply', answer: WRONG });
+    if (said(b.stage).some((t) => /too many|left over/.test(t))) many += 1;
   }
-  assert.ok(noticed > 0, 'nobody noticed');
+  assert.ok(few > 0, 'nobody noticed too few chairs');
+  assert.ok(many > 0, 'nobody noticed too many chairs');
 });
 
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {

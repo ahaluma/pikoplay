@@ -71,14 +71,6 @@ export default {
     cows: [[['p', 'Shall I give them my apple?'], ['a', 'Yes, put it on the fence.']], [['p', 'Do cows like apples?'], ['a', 'Very much. Good thing you brought one.']]],
     blackbirds: [[['p', 'Do blackbirds like my blueberries?'], ['a', 'They love berries.']], [['p', 'Will the blackbirds come for my blueberries?'], ['a', 'I bet they will. Blackbirds love berries.']]],
   },
-  // Why we count.
-  // A few blackbirds fly past.
-  // One or several come.
-  oneComing: {
-    sheep: ['{Look|Look}, another sheep is in the doorway.', 'One more is coming out of the shed.'],
-    cows: ['{Look|Look}, another cow is in the doorway.', 'One more is coming out of the shed.'],
-    blackbirds: ['Listen, another blackbird is coming.', 'One more is flying over.'],
-  },
   severalComing: {
     sheep: ['{Look|Look}, more sheep at the door!', 'Some more want to come out.'],
     cows: ['{Look|Look}, more cows at the door!', 'Some more want to come out.'],
@@ -133,19 +125,35 @@ export default {
     cows: [[['a', 'Bye, cows!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, cows!']]],
     blackbirds: [[['a', 'Bye, blackbirds!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, blackbirds!']]],
   },
-  // ---------- Feeding at the fence (plans/crossroads-teacher-report.md, B): one piece (one berry) for each.
-  // Getting the apple ready before the child puts the pieces on the fence (the question itself says what for).
-  cutUp: {
-    sheep: ["I'll break the apple into pieces.", 'There, the apple is in pieces.'],
-    cows: ["I'll break the apple into pieces.", 'There, the apple is in pieces.'],
-    blackbirds: ["I'll open the box of berries.", 'There, the berries are out.'],
+  // ---------- The farmer lets more out (the main task since 10 December 2026, N16): tonight the farmer takes
+  // them all back in and must know how many are out. Chalk lines on the shed wall, one for each animal.
+  farmerEvening: {
+    sheep: ['{hello} Tonight I take all my sheep back into the shed. I have to know how many are out.', '{hello} This evening they all go back into the shed. So I need to know how many are outside.'],
+    cows: ['{hello} Tonight I take all my cows back into the shed. I have to know how many are out.', '{hello} This evening they all go back into the shed. So I need to know how many are outside.'],
+    blackbirds: ['{hello} Today is the bird count. I write down how many blackbirds are on my meadow.', '{hello} I am counting the birds today, for the bird count.'],
   },
-  // For the questions: a piece of apple, pieces of apple; berries for blackbirds.
-  foodWords: { sheep: { one: 'a piece of apple', many: 'pieces of apple' }, cows: { one: 'a piece of apple', many: 'pieces of apple' }, blackbirds: { one: 'a berry', many: 'berries' } },
-  newOnesToo: { sheep: 'The new ones want a piece too.', cows: 'The new ones want a piece too.', blackbirds: 'The new ones want a berry too.' },
-  stayersGet: { sheep: 'The ones that stay get a piece.', cows: 'The ones that stay get a piece.', blackbirds: 'The ones that stay get a berry.' },
+  letsOut: (k, kind) => (kind === 'blackbirds'
+    ? (k === 1 ? 'One more blackbird is flying over.' : `${W(k)} more blackbirds are flying over.`)
+    : (k === 1 ? `The farmer is letting one more ${ONE[kind]} out.` : `The farmer is letting ${w(k)} more ${MANY[kind]} out.`)),
+  chalkIt: ["I'll put a chalk line on the shed for each one.", "I'll write it on the shed wall with chalk."],
+  chalked: ['There.', 'Done.'],
+  claimThen: (n) => (n === 1 ? "Then there'll be one." : `Then there'll be ${w(n)}.`),
+  noticeMore: (kind) => [`There are more ${MANY[kind]} than lines!`, `The lines aren't enough for all the ${MANY[kind]}.`],
+  noticeFewer: (kind) => [`There are more lines than ${MANY[kind]}!`, `There are too many lines for the ${MANY[kind]}.`],
+  wipe: ["I'll wipe it off and write it again.", 'Off it comes. I write it again.'],
+  hintPicture: ["I can't picture that.", "I can't work that out in my head."],
+  letOutResult: (m, k, kind) => `${m === 1 ? 'One was' : `${W(m)} were`} out, ${k === 1 ? 'one' : w(k)} ${kind === 'blackbirds' ? 'flew over' : 'came out'}. ${W(m + k)} ${m + k === 1 ? ONE[kind] : MANY[kind]}.`,
+  leftResult: (n, k, kind) => `${n === 1 ? 'One was' : `${W(n)} were`} there, ${k === 1 ? 'one' : w(k)} ${kind === 'blackbirds' ? 'flew away' : 'went in'}. ${n - k === 1 ? 'One is' : `${W(n - k)} are`} left.`,
+  appleFor: {
+    sheep: ['And the apple is for the sheep.', 'The sheep may have our apple.'],
+    cows: ['And the apple is for the cows.', 'The cows may have our apple.'],
+    blackbirds: ['And the berries are for the blackbirds.', 'The blackbirds may have our berries.'],
+  },
+  changeLines: ['Then I have to change my lines.', 'My chalk lines must change now.'],
+  farmerThanks: ['Thank you! Now I know.', 'Thank you, that helps me a lot.'],
+
+  // ---------- Feeding the hidden ones (are all there, 5b): one piece (one berry) for each.
   putOut: (n, kind) => `Then I'll put out ${food(n, kind)}.`,
-  soFood: (n, kind) => `So ${food(n, kind)}.`,
   comeEat: {
     sheep: ['Come on, sheep! Apple!', 'Here you are, sheep!'],
     cows: ['Come on, cows! Apple!', 'Here you are, cows!'],
@@ -157,8 +165,6 @@ export default {
   more: (k, kind) => `I'll put out ${food(k, kind).replace(/^one/, 'one more').replace(/^(\w+) (pieces|berries)$/, '$1 more $2')}.`,
   mistake: { miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'], guessed: ["Oh, that wasn't enough after all.", 'Oops, I only guessed.'] },
   result: (n, kind) => (n === 1 ? `One ${ONE[kind]}, ${food(1, kind)}.` : `${W(n)} ${MANY[kind]}, ${food(n, kind)}. One for each.`),
-  // Bringing animals out (B3): the guest put out a piece too many, or a few.
-  tooMuchFood: (k, m, kind) => `Oops, I put out ${food(k, kind)}. But there ${m === 1 ? `is only one ${ONE[kind]}` : `are only ${w(m)} ${MANY[kind]}`}.`,
   // The hidden ones get theirs by the shed or under the tree (B5).
   hiddenGet: {
     sheep: ['The ones behind the shed get a piece too.', "The ones behind the shed mustn't miss out."],
@@ -167,46 +173,10 @@ export default {
   },
   putThere: (n, kind) => `Then I'll put ${food(n, kind)} ${kind === 'blackbirds' ? 'under the tree' : 'by the shed'}.`,
   hideResult: (m, h, kind) => `${W(m)} here, ${w(h)} ${PLACE[kind]}. ${W(m + h)} ${m + h === 1 ? ONE[kind] : MANY[kind]}.`,
-  // The ones that came while we looked away (B6): straw on their backs, a leaf for a blackbird.
   // ---------- Are all there (5b): the farmer comes by.
   farmerAsks: (n, kind) => `{hello} I have ${word(n, 'en')} ${MANY[kind]}. Are they all here?`,
   notAllInSight: ["I can't see them all.", 'Some must be behind the shed.'],
   allHere: ['They are all here.', 'Everyone is here.'],
   farmerGlad: ['All here. Thank you!', 'Wonderful, they are all here.'],
-  // ---------- The ladder (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js): what the guest says out
-  // of its own need when the visit goes down, and what Piko suggests then. Never "you did …": the guest speaks of
-  // itself.
-  problem: {
-    sheep: ['Each sheep should get one piece of apple.', "One piece for every sheep, then nobody squabbles."],
-    cows: ['Each cow should get one piece of apple.', "One piece for every cow, then nobody squabbles."],
-    blackbirds: ['Each blackbird should get one berry.', "One berry for every blackbird, then nobody squabbles."],
-  },
-  askGuest: (g, kind) => (kind === 'blackbirds'
-    ? [`${g}, can you put the berries on the fence?`, `${g}, would you put the berries out on the fence?`]
-    : [`${g}, can you put the pieces on the fence?`, `${g}, would you put the apple pieces out on the fence?`]),
-  guestUnsure: (kind) => [`How many, though? I need to know how many ${MANY[kind]} there are.`, `Hmm, how many ${MANY[kind]} are there? Otherwise I don't know how many ${kind === 'blackbirds' ? 'berries' : 'pieces'}.`],
-  tryFirst: (kind) => (kind === 'blackbirds' ? ["I'll put some berries out.", "I'll just put some berries on the fence."] : ["I'll put some pieces out.", "I'll just put some apple on the fence."]),
-  claimEnough: ["I think that's enough.", 'That should be enough for all of them.'],
-  fits: {
-    sheep: ['Listen to them munching.', 'They like it.'],
-    cows: ['Listen to them munching.', 'They like it.'],
-    blackbirds: ["They're pecking so fast!", 'They like it.'],
-  },
-  hintHowMany: (kind) => [`I'd need to know how many ${MANY[kind]} there are first.`, `How many ${MANY[kind]} are there, anyway?`],
   hintCount: ["Now I don't know how many there are.", "Now I'm all mixed up. How many are there?"],
-  hintEach: {
-    sheep: ["Who has something already, and who hasn't?", 'Which sheep has got something already?'],
-    cows: ["Who has something already, and who hasn't?", 'Which cow has got something already?'],
-    blackbirds: ["Who has a berry already, and who hasn't?", 'Which blackbird has got one already?'],
-  },
-  eachTogether: {
-    sheep: ["Come on, let's take each sheep its piece. {@a}One for this one, {@b}one for that one.", "Let's give each sheep its piece. {@a}One for this one, {@b}one for that one."],
-    cows: ["Come on, let's take each cow its piece. {@a}One for this one, {@b}one for that one.", "Let's give each cow its piece. {@a}One for this one, {@b}one for that one."],
-    blackbirds: ["Come on, let's take each blackbird its berry. {@a}One for this one, {@b}one for that one.", "Let's give each blackbird its berry. {@a}One for this one, {@b}one for that one."],
-  },
-  needN: (n, kind) => `${W(n)} ${n === 1 ? ONE[kind] : MANY[kind]}, so we need ${food(n, kind)}.`,
-  addN: (k, kind) => `Then I'll put ${food(k, kind).replace(/^one/, 'one more').replace(/^(\w+) (pieces|berries)$/, '$1 more $2')} out.`,
-  takeN: (k, kind) => `Then I'll take ${food(k, kind)} away.`,
-  putBack: (k, kind) => `${k === 1 ? 'One is' : `${W(k)} are`} too many. I'll take ${k === 1 ? 'it' : 'them'} back.`,
-  fetchMore: (kind) => (kind === 'blackbirds' ? 'Can you put more berries out?' : 'Can you put more pieces out?'),
 };

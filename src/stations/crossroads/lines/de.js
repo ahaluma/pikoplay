@@ -20,62 +20,40 @@ export default {
 
   // ---------- Jemand kommt vorbei (Eulentour kommt.*, geht.*)
   someoneComing: { little: ['{Schau|Schaut}, da kommt jemand!', 'Wer ist das?'], middle: ['{Schau|Schaut}, da kommt jemand.', 'Da kommt jemand den Weg entlang.'], big: ['{Schau|Schaut}, da kommt jemand den Weg entlang.', 'Ich sehe jemanden den Weg herunterkommen.'] },
-  joins: [
-    [['visitor', '{hello}'], ['a', '{hello} Schön, dich zu sehen, {visitor}.'], ['visitor', 'Darf ich ein Stück mit euch gehen?'], ['b?', 'Ja, gern!']],
-    [['visitor', '{hello} Schön, euch zu sehen.'], ['p', 'Kommst du mit uns?'], ['visitor', 'Nur ein kleines Stück.']],
-    [['a', '{hello} Da ist ja {visitor}.'], ['visitor', '{hello} Darf ich ein Stück mitkommen?'], ['b?', 'Ja, komm mit.']],
-  ],
-  visitorToo: ['{visitor} möchte auch eine Brezel.', '{visitor} soll auch eine Brezel kriegen.'],
-  // Die Figur des Spielers fragt (eine Frage aus der Geschichte).
-  enoughStill: ['Reichen die Brezeln noch?', 'Haben wir noch genug Brezeln?'],
-  mustGo: (to) => `Ich muss jetzt weiter ${to}.`,
   bye: ['{bye}'],
   byeVisitor: (name) => `{bye} Bis bald, ${name}.`,
-  asBefore: (n) => `Einer ist gekommen, und einer ist gegangen. Jetzt sind wir wieder ${w(n)}, so viele wie vorher.`,
-
-  // Eulentour zaehlen.sind: „{Z} sind wir.“
   weAre: (n) => (n === 1 ? 'Einer ist da.' : `${W(n)} sind wir.`),
-  areLeft: (n) => (n === 1 ? 'Einer ist noch da.' : `${W(n)} sind noch da.`),
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 
-  // ---------- Brezeln für unterwegs (1a, 1b): für jeden eine.
-  pretzels: ['Ich habe Brezeln für unterwegs dabei. Für jeden eine.', 'Hier, Brezeln für unterwegs! Für jeden von uns eine.'],
-  // Die Figur des Spielers hat sie dabei: Sie fragt, ein Freund antwortet.
+  // ---------- Brezeln für unterwegs (1a): Wie viele sind noch in der Tüte für den Heimweg?
+  pretzels: ['Ich habe Brezeln für unterwegs dabei.', 'Schaut mal, ich habe Brezeln für unterwegs mitgebracht!'],
+  // Die Figur des Spielers hat sie mitgebracht: Sie fragt, ein Freund antwortet.
   pretzelsMine: [
-    [['p', 'Ich habe Brezeln für unterwegs dabei. Reichen die für jeden?'], ['a', 'Für jeden eine, das wollen wir.']],
-    [['p', 'Ich habe Brezeln mitgebracht. Wer will eine?'], ['a', 'Oh ja, jeder von uns kriegt eine.']],
+    [['p', 'Ich habe Brezeln für unterwegs dabei. Sind die für jetzt oder für später?'], ['a', 'Für beides! Ein paar jetzt und ein paar für den Heimweg.']],
+    [['p', 'Ich habe Brezeln mitgebracht. Heben wir sie für später auf?'], ['a', 'Ein paar davon. Ein paar können wir gleich essen.']],
   ],
-  // Piko gibt dem Gast die Aufgabe; der Gast weiß nicht, wie viele er rausholen soll, und fragt das Kind.
-  howManyOut: ['Gern. Aber wie viele muss ich rausholen?', 'Mach ich. Aber wie viele hole ich raus?'],
-  takeOut: (n) => (n === 1 ? 'Dann hole ich eine raus.' : `Dann hole ich ${w(n)} raus.`),
-  // Der Gast zählt uns erst und vergisst sich manchmal selbst (Eulentour zaehlen.ich, verzaehlt.mich).
-
-  // ---------- Was der Gast bemerkt, und das Ergebnis (derselbe Satz nach jeder Antwort)
-  noticeMine: ['Oh, ich habe ja keine Brezel!', 'Oh, für mich ist keine mehr da!'],
-  noticeOther: (name) => `Oh, ${name} hat ja keine Brezel!`,
-  noticeSeveral: (k) => `Oh, ${w(k)} von uns haben keine Brezel!`,
-  noticeLeft: (k) => (k === 1 ? 'Oh, eine ist übrig.' : `Oh, ${w(k)} sind übrig.`),
-  putBack: (k) => (k === 1 ? 'Die kommt wieder in die Tüte.' : 'Die kommen wieder in die Tüte.'),
-  oneMore: (k) => (k === 1 ? 'Ich hole noch eine.' : `Ich hole noch ${w(k)}.`),
-  result: (n, left) => `${W(n)} sind wir, ${w(n)} Brezeln. ${left === 0 ? 'Jetzt ist die Tüte leer.' : left === 1 ? 'Eine bleibt in der Tüte.' : `${W(left)} bleiben in der Tüte.`}`,
-  // ---------- Die Leiter (plans/hauptaufgabe-stufen-konzept.md): Brezeln auf die Bank legen, dann nimmt sich jeder
-  // eine. Beim Absteigen sagt der Gast aus eigener Not, was ihm fehlt.
-  problem: ['Jeder soll eine Brezel kriegen.', 'Für jeden von uns eine Brezel.'],
-  askGuest: (g) => [`${g}, legst du die Brezeln auf die Bank?`, `${g}, magst du die Brezeln auf die Bank legen?`],
-  tryFirst: ['Ich lege schon mal Brezeln auf die Bank.', 'Ich lege mal ein paar Brezeln hin.'],
-  claimEnough: ['Das reicht für alle.', 'Ich glaube, das reicht für uns.'],
-  fits: ['Jetzt hat jeder eine.', 'Lecker, für jeden eine.'],
-  mistake: { guessed: ['Oh, das waren doch zu wenig.', 'Ach, ich habe nur geraten.'], miscounted: ['Oh, ich habe mich verzählt.', 'Ups, da habe ich falsch gezählt.'] },
-  hintHowMany: ['Wie viele muss ich denn hinlegen?', 'Wie viele sind wir eigentlich?'],
-  hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele wir sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind wir denn?'],
-  hintEach: ['Wer hat denn schon eine, und wer nicht?', 'Wer hat schon eine Brezel?'],
-  eachTogether: ['Komm, wir geben jedem seine Brezel. {@a}Eine für den, {@b}eine für den.', 'Jeder bekommt seine Brezel. Eine nach der anderen.'],
-  needN: (n) => `${W(n)} sind wir, dann brauchen wir ${w(n)} Brezeln.`,
-  addN: (k) => (k === 1 ? 'Dann lege ich noch eine dazu.' : `Dann lege ich noch ${w(k)} dazu.`),
-  takeN: (k) => (k === 1 ? 'Dann tue ich eine zurück in die Tüte.' : `Dann tue ich ${w(k)} zurück in die Tüte.`),
-  putOutN: (n) => (n === 1 ? 'Dann lege ich eine hin.' : `Dann lege ich ${w(n)} hin.`),
-  fetchMore: ['Holst du noch Brezeln aus der Tüte?', 'Legst du noch Brezeln dazu?'],
-  keepIt: ['Die heben wir für später auf.', 'Die kommt für später in die Tüte.'],
+  pretzelsN: (n) => (n === 0 ? 'Keine Brezel.' : n === 1 ? 'Eine Brezel.' : `${W(n)} Brezeln.`),
+  forHome: ['Ein paar jetzt, und der Rest für den Heimweg.', 'Ein paar heben wir für den Heimweg auf.'],
+  intoBag: ['Ab in die Tüte, dann bleiben sie frisch.', 'Die kommen in die Tüte, sonst werden sie hart.'],
+  whoHungry: ['Wer will jetzt schon eine?', 'Wer hat schon Hunger?'],
+  takeOne: ['Ich nehme eine.', 'Eine für mich, bitte.', 'Mmh, ich nehme mir eine.'],
+  // Die Figur des Spielers fragt (eine Frage aus der Geschichte).
+  enoughHome: ['Bleibt für den Heimweg noch was übrig?', 'Haben wir für später noch Brezeln?'],
+  // Die Behauptung des Gastes, nachdem er die Tüte geschüttelt hat.
+  shakeBag: ['Ich schüttle mal die Tüte.', 'Ich fühle mal an der Tüte.'],
+  claimLeft: (m) => (m === 0 ? 'Die Tüte ist jetzt leer.' : m === 1 ? 'Da ist noch eine drin.' : `Da sind noch ${w(m)} drin.`),
+  // Das Ende: Die Tüte wird auf der Bank ausgeschüttet.
+  tipOut: ['Ich schütte sie auf die Bank.', 'Komm, wir schütten die Tüte aus.'],
+  soMany: (k) => (k === 1 ? 'Oh, da ist eine!' : `Oh, da sind ja ${w(k)}!`),
+  onlyThere: (k) => (k === 0 ? 'Oh, da ist gar keine.' : k === 1 ? 'Oh, da ist nur eine.' : `Oh, da sind nur ${w(k)}.`),
+  mistake: ['Oh, ich habe nur geraten.', 'Hoppla, da habe ich mich verfühlt.'],
+  // Die Stufe darunter: Der Gast legt die Zahl des Kindes in die Tüte.
+  putIn: (k) => (k === 1 ? 'Dann lege ich eine in die Tüte.' : `Dann lege ich ${w(k)} in die Tüte.`),
+  stillHere: (k) => (k === 1 ? 'Oh, da liegt noch eine.' : `Oh, da liegen noch ${w(k)}.`),
+  hintCount: ['Jetzt weiß ich nicht mehr, wie viele es sind.', 'Jetzt bin ich ganz durcheinander.'],
+  // Piko führt alles zusammen, derselbe Satz, was auch passiert ist.
+  result: (n, k, left) => `${W(n)} Brezeln, ${k === 1 ? 'eine' : w(k)} gegessen, ${left === 1 ? 'eine ist' : `${w(left)} sind`} noch in der Tüte.`,
+  wayHome: (left, us) => (left >= us ? 'Für den Heimweg reicht es für jeden.' : left === 0 ? 'Bei der Mühle kaufen wir noch welche.' : 'Auf dem Heimweg teilen wir sie.'),
 
   // ---------- Der Weg zur Mühle (1c): Der Wanderer probiert den Weg, den das Kind gezeigt hat (Eulentour weg.*).
   lookingFor: (to) => `{hello} Ich suche den Weg ${to}.`,
@@ -91,14 +69,4 @@ export default {
   lookAtSign: ['Schauen wir zusammen auf den Wegweiser.', 'Komm, wir schauen zusammen auf den Wegweiser.'],
   seeMill: ['Da hinten sieht man schon die Mühle.', 'Ganz klein da hinten steht die Mühle.'],
   thanks: ['Danke. Jetzt weiß ich es.', 'Danke! Jetzt verlaufe ich mich nicht.'],
-
-  // ---------- Die Bank (1b): noch nass vom Tau (Eulentour morgen.B1); der Gast wischt für jeden einen Platz trocken.
-  wetBench: ['Die Bank ist noch nass vom Tau. Ich wische für jeden einen Platz trocken.', 'Oh, die Bank ist ganz nass. Ich mache für jeden einen Platz trocken.'],
-  wipe: (n) => (n === 1 ? 'Dann wische ich einen Platz trocken.' : `Dann wische ich ${w(n)} Plätze trocken.`),
-  sitDown: ['Setzen wir uns kurz, bevor wir losgehen.', 'Kurz hinsetzen, dann geht es los.'],
-  noticeWetMine: ['Oh, mein Platz ist ja noch nass!', 'Huch, ich sitze im Nassen!'],
-  noticeWet: (k) => (k === 1 ? 'Oh, einer von uns sitzt im Nassen!' : `Oh, ${w(k)} von uns sitzen im Nassen!`),
-  noticeDryLeft: (k) => (k === 1 ? 'Da ist ja noch ein trockener Platz frei.' : `Da sind ja noch ${w(k)} trockene Plätze frei.`),
-  wipeMore: (k) => (k === 1 ? 'Ich wische noch einen trocken.' : `Ich wische noch ${w(k)} trocken.`),
-  resultPlace: (n) => `${W(n)} sind wir, ${w(n)} Plätze.`,
 };

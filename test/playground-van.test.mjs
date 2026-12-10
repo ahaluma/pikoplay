@@ -24,14 +24,14 @@ const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big
 const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
 const GUEST = 'bear';
 
-async function run(seed, { id = VANS[0], age = 3 + (seed % 4), answer, lang = 'en', guests = 1, ahead = 1 + (seed % 3) } = {}) {
+async function run(seed, { id = VANS[0], age = 3 + (seed % 4), answer, lang = 'en', guests = 1, ahead = 1 + (seed % 3), range = 3 } = {}) {
   setLanguage(lang);
   const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = VAN_SCRIPTS[id];
   try {
     const random = seeded(seed * 7919);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['playground'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
-    Object.assign(p, { activity: id, group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests, range: 3, ahead }, questions: all });
+    Object.assign(p, { activity: id, group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests, range, ahead }, range, questions: all });
     const stage = fakeStage({ answer });
     let after = null;
     const watched = {
@@ -85,17 +85,18 @@ test('200 visits end with a cone for each of us, the same scoops for all, on the
     assert.ok(r.after.seller && !r.after.ours.includes(r.after.seller), `seed ${seed}: the seller is one of us`);
     assert.ok(r.after.kids <= KIDS, `seed ${seed}`);
   }
-  assert.deepEqual([...asked].sort(), ['N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check']);
+  assert.deepEqual([...asked].sort(), ['N13:check', 'N13:recognize', 'N4:do', 'N6:recognize']);
 });
 
 // Choosing a flavour is no maths: the seller answers it, not Piko.
 test('nobody gives a verdict, and every spoken answer is taken up', async () => {
   let n = 0;
   for (let seed = 1; seed <= 80; seed++) n += takenUp((await run(seed, { answer: seed % 2 ? WRONG : undefined })).stage.log.filter((l) => l.answer !== 'picture'), { seed });
-  assert.ok(n > 60, `taken up ${n}`);
+  // The hand the child picks is a picture answer too; it is left out with the flavours.
+  assert.ok(n > 40, `taken up ${n}`);
 });
 
-test('9a: the cones are a ladder: when somebody has no cone or one is left over, the guest notices and the visit goes down', async () => {
+test('9a: ordering with the fingers is a ladder: when somebody has no cone or one is left over, the guest notices and the visit goes down', async () => {
   let down = 0, fits = 0;
   for (let seed = 1; seed <= 120; seed++) {
     const { said, answers } = await run(seed, { id: 'ice-cream-van', answer: seed % 2 ? WRONG : undefined });
@@ -103,18 +104,33 @@ test('9a: the cones are a ladder: when somebody has no cone or one is left over,
     if (!mine.length) continue;
     const text = said.map((l) => l.text ?? '');
     const off = text.findIndex((t) => /got a cone!|left over/.test(t));
-    // One result for the cones, by Piko, whatever happened (src/stations/one-each.js).
-    const results = said.filter((l) => /^(One cone for one\.|\w+ of us, \w+ cones\.)$/.test(l.text ?? ''));
+    // One result for the cones, by Piko, whatever happened.
+    const results = said.filter((l) => /^\w+ fingers, \w+ cones\.$/.test(l.text ?? ''));
     assert.equal(results.length, 1, `seed ${seed}: ${text.join(' | ')}`);
     assert.equal(results[0].character, 'piko');
     // No notice: it fitted, or the child doubted the guest's order and we counted straight away.
     if (off < 0) { assert.ok(mine.length === 1 || mine[0].value === false, `seed ${seed}: went down although it fitted`); fits += 1; continue; }
     assert.equal(said[off].character, GUEST);
-    // After the notice comes the next level down: the number, counting us, or each a cone.
-    assert.ok(mine.length > 1 || text.slice(off).some((t) => /Who has|let's give/.test(t)), `seed ${seed}: ${text.join(' | ')}`);
+    // After the notice comes the next level down: counting us, or Piko counting us.
+    assert.ok(mine.length > 1 || text.slice(off).some((t) => /^One\.$/.test(t)), `seed ${seed}: ${text.join(' | ')}`);
     down += 1;
   }
   assert.ok(down > 10 && fits > 10, `went down ${down}, fitted ${fits}`);
+});
+
+test('from 5 the children behind us ask us to order for them too: four or five cones, and they go off with theirs', async () => {
+  let seen = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const r = await run(seed, { age: 5 + (seed % 2), range: 5, ahead: 1, answer: seed % 2 ? WRONG : undefined });
+    const text = r.said.map((l) => l.text ?? '');
+    assert.ok(text.some((t) => /^Can you order for (me|us) too\?$/.test(t)), `seed ${seed}: ${text.join(' | ')}`);
+    const result = text.find((t) => /^\w+ fingers, \w+ cones\.$/.test(t));
+    assert.match(result ?? '', /^(Four|Five) fingers, (four|five) cones\.$/, `seed ${seed}`);
+    // We keep ours; the children behind us went off with theirs.
+    assert.equal(r.after.end.length, r.after.people, `seed ${seed}`);
+    seen += 1;
+  }
+  assert.equal(seen, 40);
 });
 
 test('the seller says no maths: no numbers beyond repeating an order', async () => {

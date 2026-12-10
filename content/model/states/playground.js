@@ -32,12 +32,13 @@ export default [
       'slide-turn.move-up': () => null,
     },
   })),
-  // At the ice-cream van (9a). World: how many of us want an ice cream (the player's character, Piko and the
-  // guest) and how many children of the playground are served before us.
+  // At the ice-cream van (9a). World: how many cones we order (the player's character, Piko and the guest; from 5
+  // the children behind us too, the script picks four or five) and how many children of the playground are served
+  // before us.
   ...['ice-cream-van'].map((activity) => sequence({
     activity,
-    start: ({ guests, ahead }) => ({ people: 2 + guests, ahead }),
-    samples: [{ guests: 1, ahead: 1 }, { guests: 1, ahead: 2 }, { guests: 1, ahead: 3 }],
+    start: ({ guests, ahead, range = 3 }) => ({ people: range >= 5 ? 5 : 2 + guests, ahead: range >= 5 ? Math.min(ahead ?? 1, 2) : ahead }),
+    samples: [{ guests: 1, ahead: 1 }, { guests: 1, ahead: 2 }, { guests: 1, ahead: 3 }, { guests: 1, ahead: 1, range: 5 }],
     numberOf: (w) => w.people,
     number: {
       'ice-cream-van.cones': (w) => w.people,
