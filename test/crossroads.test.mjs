@@ -179,3 +179,23 @@ test('the guest and the one passing by greet in their own words, and no greeting
   }
   assert.ok(penguin > 10, `the penguin greeted in its own words ${penguin} times`);
 });
+
+test('the hiker sent the wrong way comes back: the guest looks at the sign, Piko shows the arrow, then the mill comes into sight', async () => {
+  let levels = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // The fake child always shows the right-hand way; the mill is to the left.
+    const right = (spec, first) => (spec.kind === 'side' ? 'right' : first(spec));
+    const { stage, asked } = await run(seed, { id: 'way-to-mill', answer: right });
+    if (!asked.length) continue;
+    const lines = stage.log.filter((l) => l.text), text = lines.map((l) => l.text);
+    const sign = text.findIndex((t) => /^(The sign is pointing somewhere, though\.|Look, the sign points one way\.)$/.test(t));
+    assert.ok(sign > 0 && lines[sign].character !== 'piko', `seed ${seed}: the guest looks at the sign`);
+    const arrow = text.findIndex((t) => /^(Look at the arrow\.|The arrow points one way\.)/.test(t));
+    assert.ok(arrow > sign && lines[arrow].character === 'piko', `seed ${seed}: Piko shows the arrow`);
+    const mill = text.findIndex((t) => /^(Oh, there is the mill back there!|Now I can see the mill!)$/.test(t));
+    assert.ok(mill > arrow, `seed ${seed}: the mill comes into sight`);
+    assert.ok(text.slice(mill).some((t) => /^To the mill it goes left\.|mill.*left/i.test(t)), `seed ${seed}: the result`);
+    levels += 1;
+  }
+  assert.ok(levels > 10, `${levels}`);
+});

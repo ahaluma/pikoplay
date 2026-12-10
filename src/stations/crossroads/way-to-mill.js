@@ -3,7 +3,10 @@
 // child's part, S3)? Everybody turns round and looks the way the child looks, so left is the same for all. The
 // hiker walks the way the child showed; on the other way the signs show other places, and the hiker comes back.
 // Piko brings it together: "The way to the mill goes left. You can see the mill back there." The mill stands
-// small on the horizon, far to the left.
+// small on the horizon, far to the left. When the hiker came back, the levels down help within the visit: the
+// guest looks at the sign ("Das Schild zeigt doch irgendwohin."), then Piko shows the arrow (which way goes the
+// same way?), then the hiker walks a little the way of the sign and sees the mill.
+import { takeUp } from '../../play/visit.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { STAND, MARKS, WAYS, MILL, MILL_AT, MILL_SIZE } from './scene.js';
@@ -38,18 +41,30 @@ events['way-to-mill.way'] = {
   async reveal(ctx, result) {
     const f = ctx.facts, to = L().to.mill;
     const went = ['left', 'right'].includes(said(result)) ? said(result) : f.side;
-    // A few steps the way that was shown.
-    const end = MARKS[`way:${went}`].at, there = { x: (STAND.visitor.x + end.x) / 2, y: STAND.visitor.y };
     await ctx.say('visitor', ctx.pick(L().goThatWay));
-    await walkWith(ctx, 'visitor', there);
-    if (went !== f.side) {
-      // The signs on that side show other places: the guest notices, and the hiker comes back.
-      const other = ctx.pick(Object.keys(SIGNS).filter((id) => SIGNS[id].points === went));
-      ctx.stage.point(`sign:${other}`);
-      await guestSays(ctx, L().otherWay(L().signTo[other]));
-      await walkWith(ctx, 'visitor', STAND.visitor);
+    let ok = await tryWay(ctx, went, f.side);
+    if (!ok && result?.mine) {
+      // The levels down, help within the visit. Level 1: the guest looks at the sign, and the child shows again.
+      ctx.stage.point(SIGN);
+      await guestSays(ctx, L().signPoints);
+      ok = await showAgain(ctx, f.side);
+      if (!ok) {
+        // Level 2: Piko shows the arrow: which way goes the same way?
+        await ctx.lookTogether();
+        ctx.stage.point(SIGN);
+        await pikoSays(ctx, L().sameWay);
+        ok = await showAgain(ctx, f.side);
+      }
+      if (!ok) {
+        // Level 3: the hiker walks a little the way of the sign, and the mill comes into sight.
+        await tryWay(ctx, f.side, f.side);
+        ctx.stage.point('mill');
+        await ctx.say('visitor', ctx.pick(L().millThere));
+      }
+    } else if (!ok) {
       ctx.stage.point(SIGN);
       await pikoSays(ctx, L().lookAtSign);
+      await tryWay(ctx, f.side, f.side);
     }
     // The result, after every answer: the way and the side, and the mill back there.
     ctx.stage.point(`way:${f.side}`);
@@ -62,6 +77,27 @@ events['way-to-mill.way'] = {
     showHeld(ctx, true);
   },
 };
+
+// The hiker walks a few steps the way that was shown. On the wrong side the signs show other places: the guest
+// notices, and the hiker comes back. Returns whether it was the way to the mill.
+async function tryWay(ctx, way, side) {
+  const end = MARKS[`way:${way}`].at, there = { x: (STAND.visitor.x + end.x) / 2, y: STAND.visitor.y };
+  await walkWith(ctx, 'visitor', there);
+  if (way === side) return true;
+  const other = ctx.pick(Object.keys(SIGNS).filter((id) => SIGNS[id].points === way));
+  ctx.stage.point(`sign:${other}`);
+  await guestSays(ctx, L().otherWay(L().signTo[other]));
+  await walkWith(ctx, 'visitor', STAND.visitor);
+  return false;
+}
+// The child shows the way once more (not scored), and the hiker tries it.
+async function showAgain(ctx, side) {
+  const v = await ctx.stage.answer({ kind: 'side', areas: WAYS, wait: 15000 });
+  if (!['left', 'right'].includes(v)) return false;
+  await ctx.say('player', L().toSide(L().side[v]));
+  await pikoSays(ctx, takeUp(ctx, v));
+  return tryWay(ctx, v, side);
+}
 
 export default {
   activity: 'way-to-mill',

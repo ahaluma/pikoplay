@@ -7,6 +7,7 @@
 //
 // Nobody judges an answer. Every answer plays out: the block the child picks stands at the bottom until the next
 // one tumbles off it; the block on the slope is let go and rolls or stays (docs/concept.md, "Every answer counts").
+import { takeUp } from '../../play/visit.js';
 import { SOLIDS } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut, asks } from './go-out.js';
@@ -176,6 +177,7 @@ events['soft-shapes.tower'] = {
       if (again) {
         const k = Number(String(again).split('-')[1]);
         await ctx.say('player', L().bottomSay(name(k)));
+        await ctx.say(piko, takeUp(ctx, again));
         bottom = await tryBottom(ctx, k);
       }
     }

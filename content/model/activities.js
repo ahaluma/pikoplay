@@ -164,7 +164,7 @@ export default [
     open: [{ id: 'way-to-mill.wave', what: 'The friends wave to the hiker.' }],
     end: 'the hiker is on the way',
     events: [
-      { id: 'way-to-mill.way', what: 'The hiker asks the way to the mill; the signpost shows it goes left. Everybody faces the way the child looks. Which way is left? The hiker walks the way the child showed; the other way shows other places.',
+      { id: 'way-to-mill.way', what: 'The hiker asks the way to the mill; the signpost shows it goes left. Everybody faces the way the child looks. Which way is left? The hiker walks the way the child showed; the other way shows other places, and the hiker comes back. Then the guest looks at the sign, Piko shows the arrow, and at last the hiker walks the way of the sign and sees the mill.',
         questions: ['S3:apply'], layout: 'row', required: true },
     ],
   },
