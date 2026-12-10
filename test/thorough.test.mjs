@@ -13,6 +13,7 @@ import pond from '../src/stations/pond/feed-ducks.js';
 import diveDucks from '../src/stations/pond/dive-ducks.js';
 import shareCrumbs from '../src/stations/pond/share-crumbs.js';
 import pickFlowers from '../src/stations/pond/pick-flowers.js';
+import crossMeadow from '../src/stations/pond/cross-meadow.js';
 import shareSnack from '../src/stations/picnic/share-snack.js';
 import pourJuice from '../src/stations/picnic/pour-juice.js';
 import pretzels from '../src/stations/crossroads/pretzels.js';
@@ -37,7 +38,7 @@ import { seeded } from '../tools/simulate.mjs';
 
 import tidyTreehouse from '../src/stations/treehouse/tidy-treehouse.js';
 import playTreehouse from '../src/stations/treehouse/play-treehouse.js';
-const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'pick-flowers': pickFlowers, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow };
+const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'pick-flowers': pickFlowers, 'cross-meadow': crossMeadow, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow };
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {

@@ -24,6 +24,8 @@ export default [
   }),
   // Flowers by the path: no number range, how many flowers comes from chance (the script).
   sequence({ activity: 'pick-flowers', start: () => ({}), samples: [{}] }),
+  // Across the meadow: no number range either.
+  sequence({ activity: 'cross-meadow', start: () => ({}), samples: [{}] }),
   // Over the ditch: two boards, no number range.
   sequence({ activity: 'cross-ditch', start: () => ({ across: false }), samples: [{}] }),
 ];

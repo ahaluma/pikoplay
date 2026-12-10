@@ -783,6 +783,28 @@ export default [
     ],
   },
   {
+    // Across the meadow (station 3c, added 10 December 2026): the way to the pond goes across one of the two
+    // meadows by the path, and we want to tread on as few flowers as we can. Where are fewer?
+    id: 'cross-meadow',
+    name: 'Across the meadow',
+    station: 'pond',
+    setting: 'cross-meadow',
+    twins: [],
+    guests: [1, 1],
+    ranges: [],
+    occasions: ['The way to the pond goes across a meadow. We want to squash as few flowers as we can.', 'Flowers on both meadows. Which one shall we cross?'],
+    parents: {
+      why: 'Where are fewer? Comparing two amounts at a glance, from the other side: fewer is as important a word as more.',
+      tip: 'On a walk, ask: Where are fewer puddles, here or there? Then walk where there are fewer.',
+    },
+    open: [{ id: 'cross-meadow.walk', what: 'The friends walk carefully between the flowers.' }],
+    end: 'everybody is across, and the flowers are fine',
+    events: [
+      { id: 'cross-meadow.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are fewer? Or the guest points: fewer here. We step onto the meadow that was said; flowers trodden flat show it, they stand up again, and we cross the other meadow.',
+        questions: ['N1-fewer:recognize', 'N1-fewer:check'], layout: 'side-by-side', required: true },
+    ],
+  },
+  {
     // The board over the ditch (station 3b): we want to get across dry, and the board must lie on both banks.
     // Two boards side by side: which one is longer?
     id: 'cross-ditch',
