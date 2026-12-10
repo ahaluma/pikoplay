@@ -133,6 +133,26 @@ export default [
     played: true,
   },
   {
+    // The little train (new on 10 December 2026, plans/bahn-station-bericht.md): the guest would like to sit in the
+    // third car; put it in (N11). Below it: count the cars from the locomotive up to it (N4), at last Piko counts.
+    // Above it, from 5: a child of the playground would like to sit between two of us (S2, the later event).
+    activity: 'little-train',
+    type: 'ordinal',
+    main: { apply: 'N11:do', check: 'N11:check' },
+    down: [
+      { question: 'N4:do', hint: 'Where do you start counting?' },
+      { question: null, hint: 'Piko counts from the locomotive.', always: true },
+    ],
+    entry: [[0, 1], [5, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5]],
+    up: [
+      { event: 'little-train.between', age: 5, after: 5 },
+    ],
+    played: true,
+  },
+  {
     // A mat for everybody in the line (8c): up to five children wait. Above it: one goes home, one comes (the later
     // events of the visit).
     activity: 'slide-mats',

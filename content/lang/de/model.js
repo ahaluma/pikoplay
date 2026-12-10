@@ -139,6 +139,11 @@ export const activities = {
     why: 'Drei Finger für drei Waffeln: Ihr Kind erkennt ein Fingerbild als Zahl auf einen Blick, ohne zu zählen, und verbindet es damit, wie viele wir sind.',
     tip: 'Zeigen Sie eine Zahl mit den Fingern und fragen Sie: Wie viele sind das? Oder bitten Sie Ihr Kind, Ihnen drei mit den Fingern zu zeigen.',
   },
+  'little-train': {
+    name: 'Die kleine Bahn',
+    why: 'Erster, zweiter, dritter: Eine Ordnungszahl sagt, wo etwas in einer Reihe steht, und gezählt wird von vorne. Das ist etwas anderes als „wie viele“.',
+    tip: 'Fragen Sie auf der Treppe oder in der Schlange: Welche ist die dritte Stufe? Wo fangen wir an zu zählen?',
+  },
   'frog-pond': {
     name: 'Dem kleinen Frosch nach Hause helfen',
     why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, und die nächste liegt eins weiter. Wie viele Sprünge noch fehlen, heißt: bis zum Ziel weiterzählen.',

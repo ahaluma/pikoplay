@@ -44,6 +44,16 @@ export default [
       'ice-cream-van.cones': (w) => w.people,
     },
   })),
+  // The little train. World: how many cars it has (three, five from 5). Who sits where is the script's business.
+  sequence({
+    activity: 'little-train',
+    start: ({ range = 3 }) => ({ cars: range >= 5 ? 5 : 3 }),
+    samples: [{ range: 3 }, { range: 5 }],
+    numberOf: (w) => w.cars,
+    number: {
+      'little-train.between': () => null,
+    },
+  }),
   // At the frog pond. World: Pip's home, the lily pad with the highest number (5 for the youngest, else 10). Where
   // Pip sits is the script's business: it calls him to where each scene can be played. The numerals and the
   // number track have no number range; counting along, hopping and the missing hops go up to his home.

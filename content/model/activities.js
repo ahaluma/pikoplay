@@ -349,6 +349,33 @@ export default [
     ],
   },
   {
+    // The little train (new on 10 December 2026, plans/bahn-station-bericht.md): a locomotive with three cars (five
+    // from 5), one in each. The driver shows that counting starts at the locomotive. The main task: the guest would
+    // like to sit in the third car, and the child puts it in (or the guest gets in and says which car it is). The
+    // place in a row (ordinal numbers) comes here, not at the slide, where pushing into the queue felt unfair.
+    id: 'little-train',
+    name: 'The little train',
+    station: 'playground',
+    setting: 'little-train',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5],
+    occasions: ['A little train stands on the playground. There is room for one in each car.', 'The little train is about to leave. Who sits where?'],
+    orders: [['little-train.seats', 'little-train.between']],
+    parents: {
+      why: 'First, second, third: an ordinal number says where something is in a row, and counting starts at the front. That is something else than how many.',
+      tip: 'On a staircase or in a queue, ask: Which is the third step? Where do we start counting?',
+    },
+    open: [{ id: 'little-train.ride', what: 'The train drives a round; everybody waves from their car.' }],
+    end: 'everybody rode a round',
+    events: [
+      { id: 'little-train.seats', what: 'The guest would like to sit in the third car (of three: the second or third; of five: the third, fourth or fifth): the child puts it in, by drag or tap. Or the guest gets in by itself and says which car it is, right about half the time (it counted the locomotive too, or from the back). If it is not the wished car, the guest wonders. Levels down: count the cars from the locomotive up to the wished one; at last Piko counts. Then we get in too.',
+        questions: ['N11:do', 'N11:check', ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
+      { id: 'little-train.between', what: 'Up, from 5: a child of the playground comes running and would like to sit between two of us. Which car is it?',
+        questions: ['S2:do'], layout: 'row' },
+    ],
+  },
+  {
     // A mat for everybody in the line (station 8c; the ladder of plans/hauptaufgabe-stufen-konzept.md,
     // content/model/main-tasks.js): the child puts the mats out by the box, one for each child in the line. When it
     // does not fit: say how many children, count them together, bring each a mat. Above it, once the main task is

@@ -17,11 +17,12 @@ import { toStage, SCALE } from './scene.js';
 import { SLIDE_SCRIPTS } from './queue-slide.js';
 import { VAN_SCRIPTS } from './ice-cream-van.js';
 import frogPond from './frog-pond.js';
+import littleTrain from './little-train.js';
 import { SEESAW_SCRIPTS } from './seesaw-sandpit.js';
 
-export const SCRIPTS = { ...SLIDE_SCRIPTS, ...VAN_SCRIPTS, 'frog-pond': frogPond, ...SEESAW_SCRIPTS };
+export const SCRIPTS = { ...SLIDE_SCRIPTS, ...VAN_SCRIPTS, 'frog-pond': frogPond, 'little-train': littleTrain, ...SEESAW_SCRIPTS };
 // Which part of the playground each activity plays in (src/stage/backdrops/playground.js).
-const PART = { 'slide-turn': 'slide', 'slide-mats': 'slide', 'ice-cream-van': 'van', 'frog-pond': 'pond', seesaw: 'seesaw', sandpit: 'seesaw' };
+const PART = { 'slide-turn': 'slide', 'slide-mats': 'slide', 'ice-cream-van': 'van', 'little-train': 'train', 'frog-pond': 'pond', seesaw: 'seesaw', sandpit: 'seesaw' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
