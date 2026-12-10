@@ -67,5 +67,6 @@ export default {
   notHomeYet: "He's not home yet.",
   intoWater: 'Splash! {baby} hopped into the water. He climbs back onto his pad.',
   hoppedPast: 'Oops, he hopped right past.',
+  hoppedAlready: (m) => `He has already hopped ${m === 1 ? 'one' : NUMBER[m]}. We count on.`,
   homeResult: (k) => (k === 1 ? 'One more hop. {baby} is home.' : `${cap(NUMBER[k])} more hops. {baby} is home.`),
 };

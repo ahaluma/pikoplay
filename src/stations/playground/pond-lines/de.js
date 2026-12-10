@@ -64,5 +64,6 @@ export default {
   notHomeYet: 'Er ist ja noch nicht zu Hause.',
   intoWater: 'Platsch! {baby} ist ins Wasser gehüpft. Er klettert zurück auf seine Seerose.',
   hoppedPast: 'Hoppla, er ist vorbeigehüpft.',
+  hoppedAlready: (m) => (m === 1 ? 'Einen Sprung hat er schon gemacht. Wir zählen weiter.' : `${cap(ZAHL[m])} Sprünge hat er schon gemacht. Wir zählen weiter.`),
   homeResult: (k) => (k === 1 ? 'Noch ein Sprung. {baby} ist zu Hause.' : `Noch ${ZAHL[k]} Sprünge. {baby} ist zu Hause.`),
 };

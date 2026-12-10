@@ -231,7 +231,10 @@ events['frog-pond.tired'] = {
       ctx.byHand = true;
       ctx.invited = true;
       ctx.countAlongSaid = true;
-      await hop(ctx, H, 'hops', piko(ctx));
+      // The hops since he got tired count: we count on from them, so the count ends with all the hops home.
+      const done = ctx.v.pip - ctx.facts.p;
+      if (done > 0) await pikoSays(ctx, L().hoppedAlready(done));
+      await hop(ctx, H, 'hops', piko(ctx), done);
     }
     if (result) await pikoSays(ctx, L().homeResult(k));
   },
