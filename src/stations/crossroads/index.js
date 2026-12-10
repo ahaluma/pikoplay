@@ -16,21 +16,17 @@ import { toStage, SCALE } from './scene.js';
 import pretzels from './pretzels.js';
 import whoComesAlong from './who-comes-along.js';
 import wayToMill from './way-to-mill.js';
-import meadow from './meadow.js';
-import * as meadowScene from './meadow-scene.js';
-import { meadowBackdrop } from '../../stage/backdrops/meadow.js';
 import { atSignpost, tiredAtSignpost } from './signpost.js';
 import { signOf } from '../../frame/day.js';
 
-export const SCRIPTS = { pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, meadow };
-// Where each activity plays: at the signpost, or at the fence of the meadow by the crossroads (each with its own
-// script units). The signs of places that cannot be played yet are grey.
+export const SCRIPTS = { pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill };
+// Every activity plays at the signpost (the meadow is the pasture now, a place of its own: src/stations/pasture).
+// The signs of places that cannot be played yet are grey.
 const atTheSignpost = { backdrop: () => crossroadsBackdrop(signsOf(PLACE_IDS)), toStage, scale: SCALE };
 const SCENES = {
   pretzels: atTheSignpost,
   'who-comes-along': atTheSignpost,
   'way-to-mill': atTheSignpost,
-  meadow: { backdrop: meadowBackdrop, toStage: meadowScene.toStage, scale: meadowScene.SCALE },
 };
 
 // The sign each built station is reached by: the brook lies on the way to the playground.

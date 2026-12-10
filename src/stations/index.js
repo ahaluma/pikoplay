@@ -19,6 +19,7 @@
 export const STATIONS = [
   { id: 'crossroads', load: () => import('./crossroads/index.js') },
   { id: 'pond', load: () => import('./pond/index.js') },
+  { id: 'pasture', load: () => import('./pasture/index.js') },
   { id: 'picnic', load: () => import('./picnic/index.js') },
   { id: 'brook', load: () => import('./brook/index.js') },
   { id: 'playground', load: () => import('./playground/index.js') },

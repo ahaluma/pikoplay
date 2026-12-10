@@ -16,8 +16,8 @@ const guests = (from, to) => ({ id: 'guests', what: 'guests who come along', fro
 
 export default [
   {
-    // Where the day begins (docs/concept.md, the road to Version 1, step 5). The friends meet at the signpost,
-    // see who comes along, and somebody passing by asks the way; or they watch the animals on the meadow.
+    // Where the day begins (docs/concept.md, the road to Version 1, step 5). The friends meet at the signpost:
+    // pretzels for the way, somebody walking along, or a hiker asking the way to the mill.
     id: 'crossroads', name: 'Crossroads', kind: 'crossroads',
     wish: ['Let us meet at the signpost.', 'Good morning! I will wait at the signpost.'],
     setup: {
@@ -25,12 +25,26 @@ export default [
       knobs: [
         range([3, 5, 10]),
         guests(1, 1),
-        // The meadow (docs/station-plans.md): how many animals are on it, and which kind today. Cows stay at
-        // five or fewer (content/model/states/crossroads.js).
+      ],
+      activities: ['pretzels', 'who-comes-along', 'way-to-mill'],
+    },
+  },
+  {
+    // The pasture (the flow of 10 December 2026): a place of its own, reached by the sign to the picnic meadow.
+    // Sheep, cows or blackbirds at the fence; some come and go, and the farmer asks whether all are there.
+    id: 'pasture', name: 'Pasture', kind: 'place',
+    wish: ['Let us go and see the sheep on the pasture.', 'I would like to visit the animals on the pasture. I brought an apple.'],
+    setup: {
+      id: 'pasture', name: 'Fence, shed and tree',
+      knobs: [
+        range([3, 5, 10]),
+        guests(1, 1),
+        // How many animals are on it, and which kind today. Cows stay at five or fewer
+        // (content/model/states/pasture.js).
         { id: 'animals', what: 'animals on the meadow', from: 2, to: 8, learning: true },
         { id: 'kind', what: 'which animals are on the meadow', values: ['sheep', 'cows', 'blackbirds'] },
       ],
-      activities: ['pretzels', 'who-comes-along', 'way-to-mill', 'meadow'],
+      activities: ['meadow', 'all-there'],
     },
   },
   {
