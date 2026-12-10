@@ -611,6 +611,24 @@ Object.assign(PICTURE, {
   nut: () => '<ellipse cx="0" cy="2" rx="7" ry="7.5" fill="#b07a3c" stroke="#7a4f22" stroke-width="2"/><path d="M-7 -1 Q0 -9 7 -1 Q0 -4 -7 -1 Z" fill="#7a4f22"/><ellipse cx="-2.5" cy="3" rx="2" ry="2.6" fill="#fff" opacity=".3"/>',
   'nut-bag': () => '<ellipse cx="0" cy="18" rx="18" ry="4" fill="#0002"/><path d="M-16 16 Q-20 -6 -8 -12 L8 -12 Q20 -6 16 16 Z" fill="#d8c39a" stroke="#a88f5f" stroke-width="2.4"/><path d="M-9 -12 Q0 -20 9 -12" stroke="#a88f5f" stroke-width="2.4" fill="none"/><path d="M-10 -8 H10" stroke="#a88f5f" stroke-width="2"/>',
 });
+// The hen house at the pasture: a nest of straw (i: 1 for the wide nest that holds up to ten), a hen sitting (i 0)
+// or standing (i 1), and a straw ring the guest lays on a place of the carton it keeps free.
+const nest = (wide) => {
+  const w = wide ? 66 : 46;
+  let straw = '';
+  for (let k = -w + 8; k < w - 6; k += 9) straw += `<path d="M${k} ${4 + (k % 3)} q5 -7 11 -1" stroke="#c99a3c" stroke-width="2.2" fill="none"/>`;
+  return `<ellipse cx="0" cy="12" rx="${w + 4}" ry="7" fill="#0002"/><path d="M${-w} -2 Q0 26 ${w} -2 Q${w - 4} 14 0 15 Q${-w + 4} 14 ${-w} -2 Z" fill="#e3b75a" stroke="#b48a33" stroke-width="2.4"/><ellipse cx="0" cy="-1" rx="${w - 3}" ry="6" fill="#d4a548" opacity=".55"/>${straw}`;
+};
+const hen = (standing) => {
+  const legs = standing ? '<path d="M-6 16 V30 M6 16 V30 M-10 30 H-2 M2 30 H10" stroke="#e8a23a" stroke-width="2.8" stroke-linecap="round"/>' : '';
+  const y = standing ? -6 : 0;
+  return `${legs}<g transform="translate(0 ${y})"><path d="M-30 6 Q-34 -16 -16 -14 Q-6 -26 10 -16 Q26 -22 24 -2 Q22 18 -2 20 Q-26 20 -30 6 Z" fill="#fbf4e6" stroke="#cdbb9a" stroke-width="2.4"/><path d="M-30 -2 Q-40 -14 -34 -24 Q-26 -14 -24 -8 Z" fill="#e9dcc2" stroke="#cdbb9a" stroke-width="2"/><circle cx="14" cy="-20" r="11" fill="#fbf4e6" stroke="#cdbb9a" stroke-width="2.4"/><path d="M8 -30 q2 -7 5 -1 q3 -7 5 0 q4 -5 4 3 Z" fill="#e0413c"/><path d="M24 -20 L32 -17 L24 -15 Z" fill="#f0a830"/><path d="M19 -12 q3 6 -1 8 q-3 -3 1 -8 Z" fill="#e0413c"/><circle cx="17" cy="-22" r="2" fill="#333"/><path d="M-12 0 Q0 10 12 0" stroke="#e5d6b8" stroke-width="2.4" fill="none"/></g>`;
+};
+Object.assign(PICTURE, {
+  nest: (wide = 0) => nest(Boolean(wide)),
+  hen: (standing = 0) => hen(Boolean(standing)),
+  'keep-ring': () => '<circle cx="0" cy="0" r="9" fill="none" stroke="#e3b75a" stroke-width="3.2"/><circle cx="0" cy="0" r="9" fill="none" stroke="#b48a33" stroke-width="1" stroke-dasharray="3 3"/>',
+});
 
 export function thingPicture(kind, i = 0) {
   if (!PICTURE[kind]) throw new Error(`Unknown thing: ${kind}`);
@@ -631,7 +649,7 @@ export const THING_SIZE = {
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18], hand: [30, 44], locomotive: [62, 46], 'train-car': [44, 30], pebble: [24, 16], flag: [30, 66],
-  egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22], squirrel: [60, 70], nut: [16, 16], 'nut-bag': [40, 40],
+  egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22], squirrel: [60, 70], nut: [16, 16], 'nut-bag': [40, 40], nest: [100, 34], hen: [64, 66], 'keep-ring': [20, 20],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
   plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'sun-hat': [24, 14], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };

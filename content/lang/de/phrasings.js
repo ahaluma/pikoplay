@@ -140,6 +140,18 @@ export default {
     big: ['{n} {things} sind an zwei Plätzen. Wie können sie sich verteilen?', 'Verteil {n} {things} auf zwei Plätze. Zeig noch eine andere Art.'],
     school: ['{n} {things} verteilen sich auf zwei Plätze. Welche Möglichkeiten gibt es?', 'Verteil {n} {things} auf zwei Plätze und zeig danach eine andere Art.'],
   },
+  'N14:predict': {
+    little: ['{n} sind es zusammen. {m} sind hier. Wie viele sind am anderen Platz?', 'Es sind {n}, und {m} sind hier. Wie viele sind am anderen Platz?'],
+    middle: ['{n} {things} sind es zusammen, {m} sind hier. Wie viele sind am anderen Platz?', 'Es sind {n} {things}. {m} sind hier. Wie viele sind am anderen Platz?'],
+    big: ['{n} {things} sind es zusammen. {m} sind hier. Wie viele sind am anderen Platz?', 'Von {n} {things} sind {m} hier. Wie viele sind am anderen Platz?'],
+    school: ['{n} {things} sind es zusammen, und {m} davon sind hier. Wie viele sind am anderen Platz?', 'Von {n} {things} sind {m} hier. Wie viele sind am anderen Platz?'],
+  },
+  'N14:check': {
+    little: ['{who} sagt, wie viele am anderen Platz sind. Stimmt das?', 'Wie viele sind am anderen Platz? Hat {who} recht?'],
+    middle: ['{who} sagt, wie viele am anderen Platz sind. Stimmt das?', '{n} zusammen, {m} hier. Weiß {who}, wie viele am anderen Platz sind?'],
+    big: ['{n} {things} zusammen, {m} hier. Weiß {who}, wie viele am anderen Platz sind?', 'Hat {who} recht damit, wie viele am anderen Platz sind?'],
+    school: ['{n} {things} zusammen, und {m} hier. Hat {who} recht damit, wie viele am anderen Platz sind?', 'Hat {who} recht damit, wie viele am anderen Platz sind?'],
+  },
   // N15 missing part
   'N15:predict': {
     little: ['Es sind {n}. Du siehst {m}. Wie viele sind versteckt?', 'Es sind {n}, und hier sind {m}. Wie viele sind versteckt?'],
@@ -740,6 +752,13 @@ export default {
     middle: ['Wir zählen rückwärts. Wie geht es weiter?', 'Rückwärts: zehn, neun, acht … Und dann?'],
     big: ['Wir zählen rückwärts von {n}. Wie geht es weiter?', 'Rückwärts gezählt: Was kommt danach?'],
     school: ['Wir zählen rückwärts von {n}. Welche Zahl kommt jetzt?', 'Rückwärts gezählt: Welche Zahl kommt jetzt?'],
+  },
+  // G2 Zehnerpartner: ein Zehnerfeld, zum Teil voll.
+  'G2:recognize': {
+    little: ['{m} sind drin. Wie viele kommen noch dazu bis zehn?', 'Wie viele kommen noch dazu bis zehn?'],
+    middle: ['{m} sind drin. Wie viele kommen noch dazu bis zehn?', 'Zehn passen hinein. {m} sind drin. Wie viele kommen noch dazu?'],
+    big: ['{m} {things} sind drin. Wie viele kommen noch dazu bis zehn?', 'Zehn passen hinein, {m} sind drin. Wie viele brauchen wir mehr bis zehn?'],
+    school: ['{m} {things} sind drin. Wie viele kommen noch dazu, damit es zehn sind?', 'Zehn passen hinein, und {m} sind drin. Wie viele brauchen wir mehr bis zehn?'],
   },
   'G8:predict': {
     little: ['Rollt er hinunter?', 'Rollt der Block?'],

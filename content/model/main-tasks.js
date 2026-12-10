@@ -129,6 +129,29 @@ export default [
     played: true,
   },
   {
+    // The eggs in the hen house (new, plans/fehlende-faehigkeiten-bericht.md): so many eggs together, some here, how
+    // many under the hen (N14)? Below it: the hen gets up and the child says how many lie in her nest (N6), counting
+    // them together (N4), at last Piko counts them into the carton. Above it: seven eggs for a cake (N5 up to 10,
+    // from 5), and how many more to make ten (G2, from 6).
+    activity: 'eggs',
+    type: 'split',
+    main: { apply: 'N14:predict', check: 'N14:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'I cannot see under the hen.' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Piko counts them into the carton.', always: true },
+    ],
+    entry: [[0, 2], [5, 1], [5.5, 0]],
+    ranges: [3, 5, 10],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5], [6, 10]],
+    up: [
+      { event: 'eggs.cake', age: 5, after: 5 },
+      { event: 'eggs.ten', age: 6, after: 5 },
+    ],
+    played: true,
+  },
+  {
     // Are they still all the balls (17a, the amount stays the same since 10 December 2026,
     // plans/hauptaufgaben-vielfalt-bericht.md)? The balls rolled far apart over the rug: back in the board, how many
     // will there be (N7)? Above it, from about 5 and a half: the tray has too few balls in the basket, how many are

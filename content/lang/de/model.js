@@ -224,6 +224,11 @@ export const activities = {
     why: 'Ein weit verstreuter Haufen sieht nach mehr aus. Wer hat weniger? Ihr Kind vergleicht zwei Mengen nach der Anzahl, nicht nach dem Platz, den sie brauchen.',
     tip: 'Legen Sie fünf Knöpfe eng zusammen und vier weit auseinander. Fragen Sie: Wo sind weniger? Dann legen Sie sie nebeneinander.',
   },
+  eggs: {
+    name: 'Eier im Hühnerstall',
+    why: 'Fünf Eier sind es zusammen, drei liegen hier: Wie viele sind unter dem Huhn? Ihr Kind zerlegt eine Zahl in zwei Teile und findet den Teil, der versteckt ist.',
+    tip: 'Verstecken Sie einige von fünf Knöpfen in der Hand: Fünf sind es zusammen, drei liegen auf dem Tisch. Wie viele sind in meiner Hand?',
+  },
   'all-there': {
     name: 'Sind alle da?',
     why: 'Ihr Kind kennt das Ganze und sieht einen Teil, und findet heraus, wie viele versteckt sind: der erste Schritt zum Zerlegen von Zahlen.',

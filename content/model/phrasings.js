@@ -140,6 +140,18 @@ export default {
     big: ['{n} {things} swim in two places. How can they split up?', 'Put {n} {things} into two places. Show another way too.'],
     school: ['{n} {things} split up between two places. Which ways are there?', 'Put {n} {things} into two places, then show another way.'],
   },
+  'N14:predict': {
+    little: ['{n} together. {m} are here. How many are in the other place?', 'There are {n}, and {m} are here. How many are in the other place?'],
+    middle: ['{n} {things} together, {m} are here. How many are in the other place?', 'There are {n} {things}. {m} are here. How many are in the other place?'],
+    big: ['{n} {things} together. {m} are here. How many are in the other place?', 'Of {n} {things}, {m} are here. How many are in the other place?'],
+    school: ['{n} {things} together, and {m} of them are here. How many are in the other place?', 'Of {n} {things}, {m} are here. How many are in the other place?'],
+  },
+  'N14:check': {
+    little: ['{who} says how many are in the other place. Is that right?', 'How many are in the other place? Is {who} right?'],
+    middle: ['{who} says how many are in the other place. Is that right?', '{n} together, {m} here. Does {who} know how many are in the other place?'],
+    big: ['{n} {things} together, {m} here. Does {who} know how many are in the other place?', 'Is {who} right about how many are in the other place?'],
+    school: ['{n} {things} together, and {m} here. Is {who} right about how many are in the other place?', 'Is {who} right about how many are in the other place?'],
+  },
   // N15 missing part
   'N15:predict': {
     little: ['There are {n}. You see {m}. How many are hidden?', 'There are {n} in all, and {m} are here. How many are hidden?'],
@@ -740,6 +752,13 @@ export default {
     middle: ['We count backwards. What comes next?', 'Backwards: ten, nine, eight … And then?'],
     big: ['We count backwards from {n}. What comes next?', 'Counting backwards, what comes after that?'],
     school: ['We count backwards from {n}. Which number comes next?', 'Counting backwards: which number comes next?'],
+  },
+  // G2 pairs that make ten: a ten frame, partly filled.
+  'G2:recognize': {
+    little: ['{m} are in. How many more to make ten?', 'How many more to make ten?'],
+    middle: ['{m} are in. How many more to make ten?', 'There is room for ten. {m} are in. How many more?'],
+    big: ['{m} {things} are in. How many more to make ten?', 'Ten fit in, {m} are in. How many more to make ten?'],
+    school: ['{m} {things} are in. How many more to make ten?', 'Ten fit in, and {m} are in. How many more to make ten?'],
   },
   'G8:predict': {
     little: ['Will it roll down?', 'Does it roll?'],
