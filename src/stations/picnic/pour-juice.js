@@ -124,12 +124,16 @@ events['pour-juice.cups'] = {
   async show(ctx) {
     return { people: ctx.roles.length, shift: Math.floor(ctx.random() * 2) };
   },
+  // Piko says the problem; the guest fetches them and needs to know how many: it asks the child (the user's duck
+  // example of 10 December 2026).
   async prepare(ctx, type) {
-    if (type) await guestSays(ctx, L().getCupsFor);
+    if (!type) return;
+    await pikoSays(ctx, L().cupEach);
+    await guestSays(ctx, L().getCupsFor);
   },
   questions: {
     'N8-same:apply': (ctx) => ({
-      answer: { kind: 'number', options: numberCards(ctx.facts.people, ctx.facts.shift, { min: 1, max: 20 }) },
+      who: piko(ctx), answer: { kind: 'number', options: numberCards(ctx.facts.people, ctx.facts.shift, { min: 1, max: 20 }) },
       correct: ctx.facts.people, say: (v) => L().cupsSay(v),
     }),
   },

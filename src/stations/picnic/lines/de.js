@@ -38,7 +38,8 @@ export default {
 
   // ---------- 4a: die Teller. Der Gast nimmt so viele aus dem Korb, wie das Kind sagt.
   getPlates: (k) => (k === 1 ? 'Dann nehme ich einen Teller heraus.' : `Dann nehme ich ${word(k, 'de')} Teller heraus.`),
-  getPlatesFor: ['Ich hole die Teller aus dem Korb.', 'Ich nehme die Teller heraus.'],
+  plateEach: ['Jeder braucht einen Teller.', 'Für jeden von uns einen Teller.'],
+  getPlatesFor: ['Ich hole die Teller aus dem Korb. Aber wie viele?', 'Ich nehme die Teller heraus. Wie viele brauche ich denn?'],
   noPlate: 'Ich habe ja keinen Teller!',
   youNoPlate: 'Du hast ja keinen Teller!',
   plateLeft: (k) => (k === 1 ? 'Ein Teller ist übrig.' : `${W(k)} Teller sind übrig.`),

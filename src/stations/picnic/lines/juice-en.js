@@ -40,7 +40,8 @@ export default {
   sameHigh: "Now both are just as high. It's the same juice.",
 
   // ---------- Piko as teacher (plans/picnic-teacher-report.md, B)
-  getCupsFor: ["I'll get the cups from the basket.", "I'll fetch the cups."],
+  cupEach: ['Everybody gets a cup of juice.', 'A cup for each of us.'],
+  getCupsFor: ["I'll get the cups from the basket. But how many?", "I'll fetch the cups. How many do I need?"],
   cupLeft: (k) => (k === 1 ? "There's a cup left over." : `There are ${word(k, 'en')} cups left over.`),
   cupsBack: (k) => (k === 1 ? 'It goes back into the basket.' : 'They go back into the basket.'),
   cupsResult: (n) => `${W(n)} of us, ${cups(n)}.`,
