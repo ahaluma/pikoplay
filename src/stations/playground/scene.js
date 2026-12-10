@@ -45,8 +45,15 @@ export const stepOfPlace = (n, p) => (p < n ? n - p : null);
 const PATH_Y = at('line:0').y;
 export const besideSpot = (p) => ({ x: p.x + 22, y: PATH_Y + 26 });
 export const markOver = (p) => ({ x: p.x, y: p.y - 60 });
-export const STEP_PICTURES = { block: (n, colour) => thingPicture('slide-block', n * 10 + colour) };
-export const STEP_SIZE = { block: (n) => slideBlockSize(n).map((v) => v / 2), tower: (n, i) => { const [w, h] = slideBlockSize(n); return [w / 2, (h * i) / 2]; } };
+// The guest's own tower of spare blocks: block j from the bottom, and standing on top of k blocks. The box at
+// the foot of the ladder with the mats and the spare blocks.
+export const PILE_AT = (n, j) => at(`pile:${n}:${j}`);
+export const ONPILE_AT = (n, k) => at(`onpile:${n}:${k}`);
+export const BOX = at('box');
+// A mat somebody holds: in front of them, a little above the ground.
+export const HELD = (p) => ({ x: p.x + 18, y: p.y - 34 });
+export const STEP_PICTURES = { block: (n, colour) => thingPicture('slide-block', n * 10 + colour), mat: (i) => thingPicture('slide-mat', i), box: () => thingPicture('mat-box'), shoe: () => thingPicture('shoe') };
+export const STEP_SIZE = { mat: THING_SIZE['slide-mat'], box: THING_SIZE['mat-box'], shoe: THING_SIZE.shoe, block: (n) => slideBlockSize(n).map((v) => v / 2), tower: (n, i) => { const [w, h] = slideBlockSize(n); return [w / 2, (h * i) / 2]; } };
 
 // ---------- The ice-cream van
 

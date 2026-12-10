@@ -15,12 +15,12 @@ import { PICKABLE } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { characterName, HAND_WAIT_MS, byHandVoice } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk, numberCards, oneOrMore } from '../story.js';
+import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards, oneOrMore } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './phrasings.js';
 import {
   STAND, OFF, TOP, BOTTOM, AWAY, KIDS, MARK_SIZE, stepsFor, lineSpots, stepOfPlace, besideSpot, markOver, BLOCK_AT, TOWER_AT, FALLEN_AT,
-  STEP_PICTURES, STEP_SIZE,
+  STEP_PICTURES, STEP_SIZE, PILE_AT, ONPILE_AT, BOX, HELD,
 } from './scene.js';
 
 const L = () => linesFor(LINES);
@@ -32,6 +32,19 @@ const MOST_PLACE = 4;
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
 const talk = (ctx, key, a = ctx.friend()) => storyTalk(ctx, LINES, key, { a });
 const shuffle = (ctx, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Piko asks, counts along and says the result; the guest fetches, tries first and notices (docs/concept.md, Piko
+// as teacher). Without a guest Piko does both.
+const piko = (ctx) => (ctx.roles.includes('piko') ? 'piko' : ctx.friend());
+const guest = (ctx) => (ctx.roles.includes('guest') ? 'guest' : piko(ctx));
+const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
+const guestSays = (ctx, v) => ctx.say(guest(ctx), fillLine(ctx, one(ctx, v)), { keep: true });
+const pikoSays = (ctx, v) => ctx.say(piko(ctx), fillLine(ctx, one(ctx, v)), { keep: true });
+// After the child's answer the child counts and Piko counts along.
+async function countTogether(ctx, ids, { from = 1 } = {}) {
+  ctx.byHand = true;
+  ctx.checker = piko(ctx);
+  await ctx.count(piko(ctx), ids, { from });
+}
 
 // ---------- Who is who
 
@@ -58,17 +71,51 @@ async function newKid(ctx, at) {
 }
 
 // Everybody in the line goes to their place: on the steps, the first at the top; who does not fit waits below.
-const lineUp = (ctx, ms = 900) => Promise.all(ctx.q.line.map((c, i) => ctx.stage.walk(c, ctx.q.spot[i], ms)));
+const lineUp = (ctx, ms = 900) => Promise.all(ctx.q.line.map((c, i) => walkWith(ctx, c, ctx.q.spot[i], ms)));
+
+// ---------- The mats to slide on (plans/playground-teacher-report.md, A5)
+
+// Somebody walks, and the mat they hold goes along.
+function walkWith(ctx, c, to, ms) {
+  const mat = ctx.q.mats.get(c);
+  return Promise.all([ctx.stage.walk(c, to, ms), mat ? ctx.stage.move(mat, HELD(to), ms) : null]);
+}
+// A new mat out of the box (the red one is colour 9).
+async function newMat(ctx, at, colour = null) {
+  const q = ctx.q, id = `mat-${(q.next += 1)}`;
+  await ctx.stage.add(id, STEP_PICTURES.mat(colour ?? q.next % 4), BOX, { size: STEP_SIZE.mat, layer: 'front' });
+  await ctx.stage.move(id, at, 350);
+  return id;
+}
+// Somebody in the line gets a mat from the box.
+async function giveMat(ctx, c) {
+  const id = await newMat(ctx, HELD(ctx.q.spot[ctx.q.line.indexOf(c)]));
+  ctx.q.mats.set(c, id);
+}
+// Somebody leaves with their mat, or slid down on it: the mat goes too.
+function dropMat(ctx, c) {
+  const mat = ctx.q.mats.get(c);
+  if (mat) ctx.stage.remove(mat);
+  ctx.q.mats.delete(c);
+}
 // The step somebody in the line stands on (1 at the bottom), or null below the steps.
 const stepOf = (ctx, c) => { const p = ctx.q.line.indexOf(c); return p < 0 ? null : stepOfPlace(ctx.q.n, p); };
 const onSteps = (ctx) => ctx.q.line.filter((c) => stepOf(ctx, c) !== null);
 
 // Whoever is at the front steps onto the platform and slides down. A child of the playground runs off.
-async function slideDown(ctx, c) {
+async function slideDown(ctx, c, { again = false } = {}) {
   const { stage, q } = ctx;
   q.line = q.line.filter((x) => x !== c);
-  await stage.walk(c, TOP, 600);
-  await stage.walk(c, BOTTOM, 500);
+  await walkWith(ctx, c, TOP, 600);
+  await walkWith(ctx, c, BOTTOM, 500);
+  dropMat(ctx, c);
+  if (isKid(ctx, c) && again) {
+    // A child of the playground runs round and queues up again at the back (before we all slide at the end).
+    await stage.say(c, ctx.pick(L().again));
+    q.line.push(c);
+    await stage.walk(c, q.spot[q.line.length - 1], 1600);
+    return;
+  }
   if (isKid(ctx, c)) await stage.walk(c, OFF.right, 1200);
   else await stage.walk(c, { x: AWAY.x - q.down.length * 70, y: AWAY.y }, 600);
   if (!isKid(ctx, c)) q.down.push(c);
@@ -151,11 +198,13 @@ const sayWho = (ctx, c) => (c === me(ctx) ? L().meSay : L().nameSay(nameOf(c)));
 
 const events = {};
 
-// Who is at the front of the line? The child taps a child of the playground. Afterwards: the front is at the
-// ladder (Eulentour r.vorne, r.vorneIst).
+// Who is first in the line? The first one may slide now, and the guest calls them (plans/playground-teacher-
+// report.md, A1). The guest calls whoever the child tapped; somebody further down only points up to the top.
+// Then the one at the top is found from the top, and slides.
 events['queue-slide.front'] = {
   async show(ctx) {
     await tell(ctx, 'lineThere');
+    await guestSays(ctx, L().callFirst);
     return { first: ctx.q.line[0] };
   },
   questions: {
@@ -165,24 +214,32 @@ events['queue-slide.front'] = {
     }),
   },
   async reveal(ctx, result) {
-    const first = ctx.facts.first;
-    if (ctx.agreed) return;
-    if (!result) { await ctx.anyone(L().frontIs(nameOf(first))); return; }
-    if (!ctx.checking) return;
-    const who = ctx.shower();
-    await ctx.say(who, L().frontIsTop);
-    ctx.stage.point?.(first);
-    await ctx.say(who, L().frontIs(nameOf(first)));
+    const first = ctx.facts.first, tapped = result?.value ?? first;
+    ctx.stage.point?.(tapped);
+    await guestSays(ctx, L().yourTurnName(nameOf(tapped)));
+    if (tapped !== first) {
+      // The one called looks up to the top, where somebody still stands. Counted from the top together.
+      ctx.stage.point?.(first);
+      await guestSays(ctx, L().stillAbove(nameOf(tapped)));
+      await countPlaces(ctx, piko(ctx), 0);
+      await guestSays(ctx, L().yourTurnName(nameOf(first)));
+    }
+    await pikoSays(ctx, L().firstWas(nameOf(first)));
+    await slideDown(ctx, first, { again: true });
+    await lineUp(ctx);
   },
 };
 
-// Who stands on the third step, counted from the bottom? The child taps somebody on the steps. Afterwards,
-// if it did not fit, the one tapped is where they are, and somebody counts the steps from the bottom: "First.
-// Second. Third." (new in PikoPlay: the steps of blocks; asked by name so the child answers by tapping)
+// A shoe fell from the third step, counted from the bottom; the guest takes it up to whoever stands there
+// (plans/playground-teacher-report.md, A2). The guest holds it up to the one the child tapped; if it is not
+// theirs, the steps are counted together from the bottom and the guest takes it to the right one.
 events['queue-slide.which-step'] = {
   async show(ctx) {
-    await tell(ctx, 'stepsLook');
     const who = ctx.pick(kidsOnSteps(ctx)), k = stepOf(ctx, who);
+    const at = FALLEN_AT(ctx.q.n);
+    await ctx.stage.add('shoe', STEP_PICTURES.shoe(), { x: at.x + 70, y: at.y + 10 }, { size: STEP_SIZE.shoe, layer: 'front' });
+    await pikoSays(ctx, L().shoeFell(k));
+    await guestSays(ctx, L().takeItUp);
     return { who, k, vars: { place: L().stepWord(k) } };
   },
   questions: {
@@ -193,24 +250,38 @@ events['queue-slide.which-step'] = {
   },
   async reveal(ctx, result) {
     const { who, k } = ctx.facts;
-    if (ctx.agreed) return;
-    const tapped = result?.value;
-    if (tapped && tapped !== who && ctx.checking) {
-      const shower = ctx.shower();
-      ctx.stage.point?.(tapped);
-      await ctx.say(shower, L().onStep(nameOf(tapped), stepOf(ctx, tapped)));
-      await countSteps(ctx, shower, k);
+    const tapped = result?.value && ctx.q.line.includes(result.value) ? result.value : who;
+    await holdShoeTo(ctx, tapped);
+    if (tapped !== who) {
+      if (isKid(ctx, tapped)) await ctx.stage.say(tapped, ctx.pick(L().notMyShoe));
+      else if (tapped !== me(ctx)) await ctx.say(roleOf(ctx, tapped), ctx.pick(L().notMyShoe));
+      await guestSays(ctx, L().notTheirs(nameOf(tapped)));
+      await countSteps(ctx, piko(ctx), k);
+      await holdShoeTo(ctx, who);
     }
-    ctx.stage.point?.(who);
-    await ctx.anyone(L().onStep(nameOf(who), k));
+    if (isKid(ctx, who)) await ctx.stage.say(who, ctx.pick(L().thanks));
+    ctx.stage.remove('shoe');
+    await pikoSays(ctx, L().shoeResult(nameOf(who), k));
+    await ctx.stage.walk(ctx.character(guest(ctx)), STAND[guest(ctx)] ?? STAND.guest, 900);
   },
 };
 
-// How many blocks does the step under a child of the playground have? The step's number and its blocks are the
-// same. Somebody counts the blocks, from the bottom up.
+// The guest takes the shoe to somebody in the line and holds it up to them.
+async function holdShoeTo(ctx, c) {
+  const spot = ctx.q.spot[ctx.q.line.indexOf(c)], g = ctx.character(guest(ctx));
+  const by = besideSpot(spot);
+  await Promise.all([ctx.stage.walk(g, by, 900), ctx.stage.move('shoe', { x: by.x + 10, y: by.y - 50 }, 900)]);
+  ctx.stage.point?.(c);
+  await ctx.stage.move('shoe', { x: spot.x, y: spot.y - 40 }, 400);
+}
+
+// The guest wants to stand as high as a child of the playground on the steps: it builds a tower of spare blocks
+// left of the line, as many as that child's step has (plans/playground-teacher-report.md, A3). How many blocks
+// does that step have? The guest builds the child's number, climbs on and sees whether it is as high.
 events['queue-slide.blocks'] = {
   async show(ctx) {
     const who = ctx.pick(kidsOnSteps(ctx));
+    await guestSays(ctx, L().towerIntro(nameOf(who)));
     return { who, k: stepOf(ctx, who), shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -221,20 +292,41 @@ events['queue-slide.blocks'] = {
     }),
   },
   async reveal(ctx, result) {
-    const { k } = ctx.facts;
-    if (ctx.agreed) return;
-    if (result && ctx.checking) await ctx.count(ctx.shower(), ctx.q.stacks[k]);
-    await ctx.anyone(L().stepHas(k));
+    const { who, k } = ctx.facts;
+    const said = typeof result?.value === 'number' ? result.value : k;
+    await guestSays(ctx, L().buildN(said));
+    await buildTower(ctx, said);
+    await climbTower(ctx);
+    if (said !== k) {
+      await guestSays(ctx, said < k ? L().iAmLower(nameOf(who)) : L().iAmHigher(nameOf(who)));
+      await countTogether(ctx, ctx.q.stacks[k]);
+      await pikoSays(ctx, L().stepHas(k));
+      await guestSays(ctx, said < k ? L().putOn(k - said) : L().takeOff(said - k));
+      await buildTower(ctx, k);
+      await climbTower(ctx);
+    }
+    await guestSays(ctx, L().iAmLevel(nameOf(who)));
+    await pikoSays(ctx, L().towerResult(nameOf(who), k));
+    ctx.q.towerFor = who;
+    await stepOffTower(ctx);
   },
 };
 
-// Climbing up, one step after the other: the next step has one block more. How many? Somebody counts the
-// blocks of the next step.
+// The rabbit will soon climb one step up: when the first one slides, everybody climbs a step. The guest wants to
+// be as high again. The next step has one block more: how many? (plans/playground-teacher-report.md, A4)
 events['queue-slide.next-step'] = {
   async show(ctx) {
-    await tell(ctx, 'climbSoon');
-    const who = ctx.pick(nextStepCandidates(ctx));
-    return { who, k: stepOf(ctx, who), shift: Math.floor(ctx.random() * 3) };
+    const q = ctx.q, may = nextStepCandidates(ctx);
+    const who = may.includes(q.towerFor) ? q.towerFor : ctx.pick(may), k = stepOf(ctx, who);
+    // The guest's tower is as high as the rabbit's step: built and counted now if it is not yet.
+    if (q.pile.length !== k) {
+      await guestSays(ctx, L().likeStep(nameOf(who)));
+      await buildTower(ctx, k);
+      await ctx.count(guest(ctx), [...q.pile]);
+    }
+    await guestSays(ctx, L().climbIntro(nameOf(who)));
+    q.towerFor = who;
+    return { who, k, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
     'N9-more:predict': (ctx) => ({
@@ -244,14 +336,50 @@ events['queue-slide.next-step'] = {
     }),
   },
   async reveal(ctx, result) {
-    const { k } = ctx.facts;
-    if (ctx.agreed) return;
-    if (result && ctx.checking) await ctx.count(ctx.shower(), ctx.q.stacks[k + 1]);
-    await ctx.anyone(L().nextHas(k + 1));
+    const { who, k } = ctx.facts, q = ctx.q;
+    const said = typeof result?.value === 'number' ? result.value : k + 1;
+    await guestSays(ctx, L().towerTo(said));
+    await buildTower(ctx, said);
+    // The first one slides, and everybody climbs one step up.
+    await tell(ctx, 'climbUp');
+    await slideDown(ctx, q.line[0], { again: true });
+    await lineUp(ctx);
+    await climbTower(ctx);
+    if (said !== k + 1) {
+      await guestSays(ctx, said < k + 1 ? L().iAmLower(nameOf(who)) : L().iAmHigher(nameOf(who)));
+      await countTogether(ctx, q.stacks[k + 1]);
+      await pikoSays(ctx, L().nextHas(k + 1));
+      await guestSays(ctx, said < k + 1 ? L().putOn(k + 1 - said) : L().takeOff(said - k - 1));
+      await buildTower(ctx, k + 1);
+      await climbTower(ctx);
+    }
+    await guestSays(ctx, L().iAmLevel(nameOf(who)));
+    await pikoSays(ctx, L().nextResult(k));
+    await stepOffTower(ctx);
   },
 };
 
-// More children come and join the back of the line. How many are waiting now? (Eulentour r.kommen*, r.wieJetzt)
+// The guest's tower of spare blocks: as many blocks as k, taken from the box or put back into it.
+async function buildTower(ctx, k) {
+  const q = ctx.q, n = q.n;
+  while (q.pile.length > k) {
+    const id = q.pile.pop();
+    await ctx.stage.move(id, BOX, 300);
+    ctx.stage.remove(id);
+  }
+  while (q.pile.length < k) {
+    const j = q.pile.length, id = `pile-${(q.next += 1)}`;
+    await ctx.stage.add(id, STEP_PICTURES.block(n, j % 5), BOX, { size: STEP_SIZE.block(n), layer: 'things' });
+    await ctx.stage.move(id, PILE_AT(n, j), 350);
+    q.pile.push(id);
+  }
+}
+const climbTower = (ctx) => ctx.stage.walk(ctx.character(guest(ctx)), ONPILE_AT(ctx.q.n, ctx.q.pile.length), 700);
+const stepOffTower = (ctx) => { const p = ONPILE_AT(ctx.q.n, 0); return ctx.stage.walk(ctx.character(guest(ctx)), { x: p.x + 60, y: p.y }, 700); };
+
+// Some children come and join the line, or some go home. How many are waiting now? Everybody waiting needs a mat,
+// and the guest brings the child's number (plans/playground-teacher-report.md, A5). (Eulentour r.kommen*,
+// r.gehen*, r.wieJetzt, r.wieNoch)
 events['queue-slide.come'] = {
   async show(ctx) {
     const m = kidsWaiting(ctx).length, k = oneOrMore(ctx, 'queue-slide.come', ['N9-more'], ['N16'], 2, Math.min(2, 5 - m));
@@ -261,6 +389,7 @@ events['queue-slide.come'] = {
       ctx.q.line.push(c);
       await ctx.stage.walk(c, ctx.q.spot[ctx.q.line.length - 1], 1300);
     }
+    await guestSays(ctx, L().getMats);
     return { m, k, n: m + k, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -276,14 +405,17 @@ events['queue-slide.come'] = {
     }),
   },
   async reveal(ctx, result) {
-    const n = ctx.facts.n;
-    if (ctx.agreed) return;
-    if (result && ctx.checking) await ctx.count(ctx.shower(), kidsWaiting(ctx));
-    await ctx.anyone(L().nowWaiting(n));
+    await matsFor(ctx, result, ctx.facts.n, async () => {
+      // Counted on over the newcomers: the ones who were waiting already, then every newcomer by hand.
+      const kids = kidsWaiting(ctx), { m } = ctx.facts;
+      ctx.stage.point?.(kids[m - 1]);
+      await pikoSays(ctx, L().countOnFrom(m));
+      ctx.invited = true;
+      await countTogether(ctx, kids.slice(m), { from: m + 1 });
+    });
   },
 };
 
-// Some children are called home and go. How many are still waiting? (Eulentour r.gehen*, r.wieNoch)
 events['queue-slide.go'] = {
   async show(ctx) {
     const kids = kidsWaiting(ctx), n = kids.length;
@@ -293,7 +425,10 @@ events['queue-slide.go'] = {
     await tell(ctx, k === 1 ? 'calledHomeOne' : 'calledHome');
     for (const c of going) await ctx.stage.say(c, ctx.pick(L().bye));
     ctx.q.line = ctx.q.line.filter((c) => !going.includes(c));
-    await Promise.all(going.map((c, i) => ctx.stage.walk(c, { x: OFF.left.x - i * 90, y: OFF.left.y }, 1500)));
+    await Promise.all(going.map((c, i) => walkWith(ctx, c, { x: OFF.left.x - i * 90, y: OFF.left.y }, 1500)));
+    for (const c of going) dropMat(ctx, c);
+    await lineUp(ctx);
+    await guestSays(ctx, L().getMats);
     return { n, k, left: n - k, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -309,17 +444,43 @@ events['queue-slide.go'] = {
     }),
   },
   async reveal(ctx, result) {
-    const left = ctx.facts.left;
-    await lineUp(ctx);
-    if (ctx.agreed) return;
-    if (result && ctx.checking) await ctx.count(ctx.shower(), kidsWaiting(ctx));
-    await ctx.anyone(L().stillWaiting(left));
+    await matsFor(ctx, result, ctx.facts.left, () => countTogether(ctx, kidsWaiting(ctx)));
   },
 };
 
-// A block falls off a step nobody stands on. Which step is missing it? The child puts the block onto a step,
-// by tap or by drag; it stays where the child put it. Afterwards somebody looks along the steps, and a block
-// that sits on the wrong step goes to the step that is missing it (new in PikoPlay: the steps of blocks).
+// The guest brings the child's number of mats from the box and hands them along the line, one to each child of the
+// playground who has none yet. A child without a mat or a mat left over shows how it fits; then the children are
+// counted together (count()), and the guest fetches what is missing or puts back what is left over.
+async function matsFor(ctx, result, n, count) {
+  const q = ctx.q;
+  const said = typeof result?.value === 'number' ? result.value : n;
+  await guestSays(ctx, L().matsN(said));
+  const need = kidsWaiting(ctx).filter((c) => !q.mats.has(c));
+  const extra = [];
+  for (let i = 0; i < said; i++) {
+    if (i < need.length) await giveMat(ctx, need[i]);
+    else extra.push(await newMat(ctx, { x: BOX.x - 40 - (i - need.length) * 30, y: BOX.y - 30 }));
+  }
+  const without = need.slice(said);
+  if (without.length || extra.length) {
+    if (without.length) { ctx.stage.point?.(without[0]); await guestSays(ctx, L().noMat(nameOf(without[0]))); } else await guestSays(ctx, L().matsLeft(extra.length));
+    await count();
+    await pikoSays(ctx, L().nowWaiting(n));
+    if (without.length) {
+      await guestSays(ctx, L().fetchMat(without.length));
+      for (const c of without) await giveMat(ctx, c);
+    } else {
+      await guestSays(ctx, L().matsBack(extra.length));
+      for (const id of extra) { await ctx.stage.move(id, BOX, 300); ctx.stage.remove(id); }
+    }
+  }
+  await pikoSays(ctx, L().matsResult(n));
+}
+
+// A block falls off a step nobody stands on. Which step is missing it? The child puts the block onto a step, by
+// tap or by drag; it stays where the child put it (plans/playground-teacher-report.md, A6). On another step the
+// guest notices one too many there, the blocks of that step are counted together, and the child moves the block;
+// the guest helps after a pause.
 events['queue-slide.fallen'] = {
   async show(ctx) {
     const q = ctx.q, free = freeSteps(ctx);
@@ -332,47 +493,58 @@ events['queue-slide.fallen'] = {
     await tell(ctx, 'blockFell');
     await ctx.stage.move(id, FALLEN_AT(q.n), 700);
     await addStepMarks(ctx);
+    await tell(ctx, 'everyStep', piko(ctx));
     return { m, id };
   },
   questions: {
     'P4:recognize': (ctx) => ({
       childOnly: true,
-      answer: {
-        kind: 'feed', things: () => (ctx.q.fallen ? [ctx.q.fallen] : []), targets: () => Array.from({ length: ctx.q.n }, (_, i) => stepMark(i + 1)),
-        until: () => !ctx.q.fallen,
-        onFeed: async (thing, target) => {
-          const i = Number(String(target).split(':')[1]);
-          ctx.q.fallen = null;
-          ctx.q.putOn = i;
-          await putBlock(ctx, thing, i, 400);
-        },
-      },
+      answer: fallenSpec(ctx),
       check: () => ctx.q.putOn === ctx.facts.m,
     }),
   },
   async reveal(ctx) {
     const q = ctx.q, { m, id } = ctx.facts;
-    const who = ctx.shower();
-    // Nobody put it back: a friend knows where it belongs.
     if (q.fallen) {
-      ctx.stage.point?.(stepMark(m));
-      await ctx.say(who, L().belongsTo(m));
+      // Nobody put it back: the guest puts it where it is missing.
+      await guestSays(ctx, L().guestPuts);
       q.fallen = null;
       await putBlock(ctx, id, m);
-      return;
+      q.putOn = m;
+    } else if (q.putOn !== m) {
+      // On the wrong step: one too many there. Its blocks are counted together, then the child moves the block.
+      const k = q.putOn;
+      ctx.stage.point?.(stepMark(k));
+      await guestSays(ctx, L().oneTooManyHere);
+      await ctx.lookTogether();
+      await countTogether(ctx, [...q.stacks[k]]);
+      await pikoSays(ctx, L().tooMany(k));
+      ctx.stage.point?.(stepMark(m));
+      await pikoSays(ctx, L().oneMissing(m));
+      await pikoSays(ctx, L().moveIt);
+      q.fallen = id;
+      await ctx.stage.answer({ ...fallenSpec(ctx), wait: HAND_WAIT_MS });
+      if (q.fallen || q.putOn !== m) {
+        await guestSays(ctx, L().guestPuts);
+        q.fallen = null;
+        await putBlock(ctx, id, m);
+        q.putOn = m;
+      }
     }
-    if (q.putOn === m) { await ctx.anyone(L().allRight); return; }
-    // On the wrong step: one too many there, one missing here.
-    const k = q.putOn;
-    ctx.stage.point?.(stepMark(k));
-    await ctx.say(who, L().tooMany(k));
-    ctx.stage.point?.(stepMark(m));
-    await ctx.say(who, L().oneMissing(m));
-    await putBlock(ctx, id, m);
-    q.putOn = m;
-    await ctx.anyone(L().allRight);
+    await pikoSays(ctx, L().fallenResult(m));
   },
 };
+// The child puts the fallen block onto a step.
+const fallenSpec = (ctx) => ({
+  kind: 'feed', things: () => (ctx.q.fallen ? [ctx.q.fallen] : []), targets: () => Array.from({ length: ctx.q.n }, (_, i) => stepMark(i + 1)),
+  until: () => !ctx.q.fallen,
+  onFeed: async (thing, target) => {
+    const i = Number(String(target).split(':')[1]);
+    ctx.q.fallen = null;
+    ctx.q.putOn = i;
+    await putBlock(ctx, thing, i, 400);
+  },
+});
 
 // The steps nobody stands on: those below the last in the line.
 const freeSteps = (ctx) => Array.from({ length: Math.max(0, ctx.q.n - ctx.q.line.length) }, (_, i) => i + 1);
@@ -467,7 +639,7 @@ async function makeRoom(ctx) {
   const { q } = ctx, gap = ctx.facts.gap;
   if (q.gapOpen) return;
   q.gapOpen = true;
-  await Promise.all(q.line.slice(gap).map((c, i) => ctx.stage.walk(c, q.spot[gap + 1 + i], 700)));
+  await Promise.all(q.line.slice(gap).map((c, i) => walkWith(ctx, c, q.spot[gap + 1 + i], 700)));
   await addMarks(ctx, q.line.length + 1);
   const waver = q.line[gap];
   if (isKid(ctx, waver)) await ctx.stage.say(waver, ctx.pick(L().comeHere));
@@ -612,7 +784,8 @@ export default {
     'queue-slide.move-up': () => !(ctx.q.line.indexOf(me(ctx)) > 0),
     'queue-slide.which-step': () => !kidsOnSteps(ctx).length,
     'queue-slide.blocks': () => !kidsOnSteps(ctx).length,
-    'queue-slide.next-step': () => !nextStepCandidates(ctx).length,
+    'queue-slide.next-step': () => !nextStepCandidates(ctx).length || !isKid(ctx, ctx.q.line[0]),
+    'queue-slide.front': () => !isKid(ctx, ctx.q.line[0]),
     'queue-slide.fallen': () => !freeSteps(ctx).length,
     'queue-slide.higher': () => onSteps(ctx).length < 2,
   }[event]?.() ?? false),
@@ -623,15 +796,22 @@ export default {
     ctx.q = {
       n, spot: lineSpots(n), line: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c))), marks: 0, down: [],
       gapOpen: false, joinType: null, stacks: [], stepMarks: false, fallen: null, putOn: null,
+      mats: new Map(), pile: [], next: 0, towerFor: null,
     };
     stage.backdrop();
     await buildSteps(ctx);
+    // The box at the foot of the ladder, with the mats and the spare blocks.
+    await stage.add('mat-box', STEP_PICTURES.box(), BOX, { size: STEP_SIZE.box, layer: 'things' });
     // The children of the playground already wait on the steps, the first at the top.
     for (let i = 0; i < w.waiting; i++) ctx.q.line.push(await newKid(ctx, ctx.q.spot[i]));
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
     // Everybody wants to slide (Eulentour r.ankommen.*).
     await talk(ctx, 'arrive');
+    // Everybody slides on a mat today.
+    ctx.stage.point?.('mat-box');
+    // One of the two lines by the number of steps, not by chance: the visit's chances stay as they were.
+    await pikoSays(ctx, L().matsWhy[ctx.q.n % L().matsWhy.length]);
   },
   async end(ctx) {
     const { stage, q } = ctx;
@@ -640,6 +820,8 @@ export default {
       const c = ctx.character(r);
       if (ctx.roles.includes(r) && !q.line.includes(c) && !q.down.includes(c)) { q.line.push(c); await stage.walk(c, q.spot[q.line.length - 1], 1200); }
     }
+    // Whoever has no mat yet takes one from the box.
+    for (const c of q.line) if (!q.mats.has(c)) await giveMat(ctx, c);
     while (q.line.length) {
       const c = q.line[0];
       if (c === me(ctx)) await ctx.anyone(L().yourTurn);

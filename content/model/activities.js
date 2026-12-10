@@ -321,10 +321,11 @@ export default [
       // Before we join, we watch the line on the steps of blocks: who is first, which step, how many blocks, the
       // next step, some come, some go, a block falls off. Then we join, wait, compare two on the steps, and the
       // line moves up.
-      // Three ways, so that a visit of five events still reaches the end of the line.
+      // Three ways, so that a visit of five events still reaches the end of the line. Some come or some go, not
+      // both: the guest hands out the mats once (plans/playground-teacher-report.md, A5).
       ['queue-slide.front', 'queue-slide.which-step', 'queue-slide.blocks', 'queue-slide.come', 'queue-slide.join', 'queue-slide.neighbours', 'queue-slide.move-up'],
       ['queue-slide.blocks', 'queue-slide.next-step', 'queue-slide.go', 'queue-slide.fallen', 'queue-slide.join', 'queue-slide.higher', 'queue-slide.move-up'],
-      ['queue-slide.front', 'queue-slide.come', 'queue-slide.go', 'queue-slide.fallen', 'queue-slide.join', 'queue-slide.neighbours', 'queue-slide.higher', 'queue-slide.move-up'],
+      ['queue-slide.front', 'queue-slide.come', 'queue-slide.fallen', 'queue-slide.join', 'queue-slide.neighbours', 'queue-slide.higher', 'queue-slide.move-up'],
     ],
     parents: {
       why: 'A line has a front: first, second, third. Who stands in front of you and who behind you is the same line seen from you. On steps of blocks, the step\'s number is its blocks, and each step has one more.',

@@ -66,6 +66,12 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   together; the guest hops onto the bridge with the child's number of hops up to the last new board, counted on from
   the old boards when it does not fit ("Four and two more. Six boards, six hops."); every new board has to hold, and
   the child's character tries the one the child taps.
+- **Queueing at the slide with Piko as teacher, first part** (step 4, playground, plans/playground-teacher-report.md,
+  A1 to A6): everybody slides on a mat. The guest calls whoever the child names as first, takes the lost shoe to
+  whoever the child names on the third step, builds a tower of the child's number of spare blocks to stand as high
+  as a child on the steps (and one block more when everybody climbs a step), and brings the child's number of mats
+  after some came or went; the fallen block stays where the child put it until the child moves it. The guest
+  notices what does not fit, the child counts with Piko, and Piko says the result after every answer.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
@@ -76,7 +82,7 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 ## Next
 
 1. **Piko as teacher** ([concept](concept.md#who-says-what-piko-the-guest-and-the-player)), in small PRs:
-   the list of every question and the shared reaction logic are done; the pond, the crossroads with the meadow, the picnic and the brook are done; next station by station,
+   the list of every question and the shared reaction logic are done; the pond, the crossroads with the meadow, the picnic and the brook are done, the playground is under way (the slide's first part done; next the slide's second part, the ice-cream van, the frog pond, the seesaw and sandpit); next station by station,
    each with a report first (crossroads with meadow, picnic, brook, playground, home): every question as a practical
    problem with a visible ending, the guest noticing and naming its mistake, Piko's remaining claims moved to the
    guest, and the scripts' `ctx.agreed` checks removed; then the treehouse with the guest; then docs, tests and
