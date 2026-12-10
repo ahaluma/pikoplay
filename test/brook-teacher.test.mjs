@@ -155,3 +155,89 @@ test('in German every new line is German', async () => {
     for (const l of stage.log.filter((x) => x.text)) assert.doesNotMatch(l.text, /\{|\}|undefined|\b(the|is|with|comes|red|blue|yellow|purple)\b/, `seed ${seed}: "${l.text}"`);
   }
 });
+
+// The claims the visits added to the memory (it keeps the last ten).
+function newOnes(before, after) {
+  for (let k = Math.min(before.length, after.length); k >= 0; k--) {
+    const tail = before.slice(before.length - k);
+    if (after.slice(0, k).every((x, i) => x === tail[i])) return after.slice(k);
+  }
+  return after;
+}
+
+test('every claim at the railing is the guest\'s, right about half the time and never three alike in a row', async () => {
+  let claims = [];
+  const heard = [];
+  let n = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const checks = ALL.filter((q) => typeOf(q).endsWith(':check'));
+    const r = await visit(seed, { first: checks[seed % checks.length], claims, age: 3 + (seed % 4) });
+    r.said.forEach((l, i) => {
+      if (l.answer !== 'yesno') return;
+      n += 1;
+      assert.equal(r.said[i - 2].character, GUEST, `seed ${seed}: "${r.said[i - 2].text}"`);
+    });
+    heard.push(...newOnes(claims, r.claims));
+    claims = r.claims;
+  }
+  assert.ok(n > 150 && heard.length > 150, `claims ${n}, heard ${heard.length}`);
+  const share = heard.filter(Boolean).length / heard.length;
+  assert.ok(share > 0.4 && share < 0.6, `right ${share}`);
+  for (let i = 2; i < heard.length; i++) assert.ok(!(heard[i] === heard[i - 1] && heard[i] === heard[i - 2]), `three alike at ${i}`);
+});
+
+test('every check at the repair ends with its result, and the railing is whole', async () => {
+  for (const t of ['P2:check', 'P3:check', 'P4:check', 'P5:check', 'P6:check']) {
+    let seen = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      const first = withType(t);
+      const { said, asked, railing } = await visit(seed, { first, age: 6 });
+      if (!asked.includes(first)) continue;
+      seen += 1;
+      assert.deepEqual(railing.have, railing.want, `${t} seed ${seed}`);
+      const text = said.map((l) => l.text);
+      const answered = said.findIndex((l) => l.answer === 'yesno');
+      assert.ok(text.some((x, k) => k > answered && ROW.test(x ?? '')), `${t} seed ${seed}: no result`);
+    }
+    assert.ok(seen > 5, t);
+  }
+});
+
+test('the bundle is laid along the railing; a wrong one is noticed by the guest, and the result is said after every answer', async () => {
+  let wrong = 0;
+  for (const t of ['P7:recognize', 'P7:check']) {
+    for (let seed = 1; seed <= 60; seed++) {
+      const first = withType(t);
+      const { said, asked } = await visit(seed, { first, age: 3 + (seed % 4) });
+      if (!asked.includes(first)) continue;
+      const text = said.map((l) => l.text);
+      const answered = said.findIndex((l) => ['pick', 'yesno'].includes(l.answer));
+      const lay = text.findIndex((x, k) => k > answered && EN.layAlong.includes(x));
+      assert.ok(lay > answered, `${t} seed ${seed}: not laid along`);
+      const result = text.findIndex((x, k) => k > lay && /(Then again|Then it starts all over again)/.test(x ?? ''));
+      assert.ok(result > lay, `${t} seed ${seed}: no result`);
+      assert.ok(EN.bundles.includes(text.find((x) => EN.bundles.includes(x))), `${t} seed ${seed}: no reason`);
+      const notice = text.findIndex((x) => EN.noticeBundle.includes(x));
+      if (notice < 0) continue;
+      wrong += 1;
+      assert.equal(said[notice].character, GUEST);
+      assert.ok(notice < result && text[notice + 1] === EN.layRight);
+    }
+  }
+  assert.ok(wrong > 10, `wrong ${wrong}`);
+});
+
+test('the loose slat: the guest feels it, Piko knocks it tight, and the result is said after every answer', async () => {
+  const first = withType('N11:recognize');
+  let seen = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const { said, asked } = await visit(seed, { first });
+    if (!asked.includes(first)) continue;
+    seen += 1;
+    const feel = said.find((l) => /slat from the left\.$/.test(l.text ?? ''));
+    assert.equal(feel.character, GUEST);
+    const result = said.find((l) => /was loose\. Now it holds\.$/.test(l.text ?? ''));
+    assert.equal(result?.character, 'piko', `seed ${seed}`);
+  }
+  assert.ok(seen > 10);
+});

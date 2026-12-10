@@ -52,8 +52,8 @@ export default {
   whereWas: (old, c) => `${cap(COLOUR[c])} goes everywhere ${COLOUR[old]} was.`,
   planHere: (c) => `On the plan there's a ${COLOUR[c]} one here.`,
   then: (c) => `Then comes ${COLOUR[c]}.`,
-  claimNext: (c) => `Next comes ${COLOUR[c]}.`,
-  claimWrong: 'This one is wrong.',
+  claimNext: (c) => `Next comes ${COLOUR[c]}. I'll put it in.`,
+  claimWrong: "This one is wrong. I'll swap it.",
   claimLikePlan: 'Now it looks like the plan.',
   claimSame: (c) => `It's the same pattern, only ${COLOUR[c]}.`,
   colourSay: (c) => `${cap(COLOUR[c])}.`,
@@ -80,6 +80,23 @@ export default {
   fillAgain: ['Can you put slats into the gaps?', 'Will you fill the gaps?'],
   iHelp: ["I'll help.", "I'll help you."],
   mistakeMixed: ['Oh, I mixed them up.', 'Oops, I mixed them up.'],
+  // The child's answer to the guest's claims, said by the player's character.
+  likePlanSay: (yes) => (yes ? 'Yes, it looks like the plan.' : "I don't think it looks like the plan."),
+  samePatternSay: (yes) => (yes ? "Yes, it's the same pattern." : "I don't think it's the same pattern."),
+  nextSay: (yes, c) => (yes ? `Yes, ${COLOUR[c]} comes next.` : `I don't think ${COLOUR[c]} comes next.`),
+  wrongSay: (yes) => (yes ? 'Yes, that one is wrong.' : "I don't think that one is wrong."),
+  coreClaimSay: (yes) => (yes ? 'Yes, that comes again and again.' : "I don't think that comes again and again."),
+  holdPlan: ["I'll hold the plan next to it. Look!", "Look, I'll hold the plan next to the railing."],
+  pikoHoldsPlan: "I'll hold the plan under the railing.",
+  // The bundles of spare slats for the next flood (P7).
+  bundles: ["For the next flood we'll keep spare slats in the box, tied in bundles. One bundle should be the piece that comes again and again.", "Let's tie spare slats into bundles for the next flood. One bundle should be the piece that comes again and again."],
+  layAlong: ["I'll lay it along the railing.", "I'll hold it along the railing."],
+  noticeBundle: ["Here it doesn't fit.", "Oh, here it doesn't match."],
+  layRight: "Let's lay this one along.",
+  mistakeBundle: ['Oh, I tied the wrong one.', 'Oops, my bundle was the wrong one.'],
+  // The wobbling slat (N11).
+  knockTight: "I'll knock it tight.",
+  countFromLeft: "Shall we count together, from the left? You tap, and I'll count along.",
   // The results, said after every answer.
   rowThen: (cs, c) => `${cap(cs.map((x) => COLOUR[x]).join(', '))}. Then comes ${COLOUR[c]}.`,
   atEnd: (cs, c) => `${cap(cs.map((x) => COLOUR[x]).join(', '))}. At the end comes ${COLOUR[c]}.`,
@@ -88,7 +105,7 @@ export default {
 
   // ---------- Again and again (Eulentour gel.kern*)
   coreSay: (cs) => `${cap(list(cs.map((c) => COLOUR[c])))}.`,
-  claimCore: (cs) => `${cap(list(cs.map((c) => COLOUR[c])))}, again and again.`,
+  claimCore: (cs) => `I've tied one already. ${cap(list(cs.map((c) => COLOUR[c])))}, again and again.`,
   core: (cs) => (cs.length === 2
     ? `${cap(COLOUR[cs[0]])} and ${COLOUR[cs[1]]}. Then again ${COLOUR[cs[0]]} and ${COLOUR[cs[1]]}.`
     : `${cap(list(cs.map((c) => COLOUR[c])))}. Then it starts all over again.`),
@@ -96,7 +113,7 @@ export default {
   // ---------- The wobbling slat (Eulentour gel.wackelt, gel.ichTe, gel.te, gel.locker)
   feelsLoose: (i) => `Something wobbles when I lean on it. It's the ${ORDINAL[i]} slat from the left.`,
   thisOne: 'This one.',
-  thisHolds: 'This one holds.',
+  thisHolds: ["That one doesn't wobble.", 'That one holds.'],
   countOrdinal: (i) => `${cap(ORDINAL[i])}.`,
   wasLoose: (i) => `The ${ORDINAL[i]} one was loose. Now it holds.`,
 
@@ -141,5 +158,4 @@ export default {
     [['a', 'Now everybody can get to the playground again.'], ['p', 'And where do we go?'], ['a', "Back to the signpost. Then we'll see."]],
   ],
 
-  right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 };
