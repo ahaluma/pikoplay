@@ -99,14 +99,14 @@ test('the numbers stay on the pads: up to 5 for the youngest, up to 10 later', a
   }
 });
 
-test('Pip hops to the pad the child taps; then somebody reads it and he hops on to the right one', async () => {
+test('Pip hops to the pad the child taps; then we read the numbers together and he hops on to the right one', async () => {
   let shown = 0, asked = 0;
   for (let seed = 1; seed <= 80; seed++) {
     const { stage, asked: q } = await run(seed, { answer: WRONG, first: 'N20:do', age: 5 });
     if (!q.includes('N20:do')) continue;
     asked += 1;
     const text = said(stage);
-    if (text.some(startsCheck) && text.some((t) => /^This is the \w+\.$/.test(t)) && text.some((t) => /^Here(?: is|'s) the \w+\.$/.test(t))) shown += 1;
+    if (text.some(startsCheck) && text.some((t) => /^(Shall we|Let's) read the numbers together/.test(t)) && text.some((t) => /^Here is the \w+\. \w+ sits on the \w+\.$/.test(t))) shown += 1;
   }
   assert.ok(asked > 0, 'N20:do never asked');
   assert.ok(shown > 0, 'nobody read the pad');
@@ -118,7 +118,7 @@ test('as many hops as the child says: Pip falls short or hops too far, and then 
     const { stage, asked: q } = await run(seed, { answer: WRONG, first: 'N15-5:recognize', age: 6, range: 5 });
     if (!q.some((x) => model.question[x].type === 'N15:recognize')) continue;
     const text = said(stage);
-    if (text.some((t) => /^(He isn't there yet|Oops, that was too far)/.test(t)) && text.some((t) => /^Snap!/.test(t))) played += 1;
+    if (text.some((t) => /^(He's not there yet\.|Oops, too far\.)$/.test(t)) && text.some((t) => /^Snap!/.test(t))) played += 1;
   }
   assert.ok(played > 0, 'the child\'s hops never played out');
 });

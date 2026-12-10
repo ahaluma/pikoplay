@@ -30,10 +30,6 @@ export default {
   snap: ['Schnapp! {baby} hat die Fliege gefangen.', 'Schnapp! Die Fliege schmeckt {baby}.'],
 
   // ---------- Jemand zählt mit (Eulentour f.ichZaehle, f.nochmalZaehlen)
-  iCount: 'Ich zähle mit, wie {baby} hüpft.',
-  landedOn: (n) => `Jetzt sitzt er auf der ${NAME[n]}.`,
-  countAgain: 'Ich zähle noch einmal.',
-  sitsOn: (n) => `Er sitzt jetzt auf der ${NAME[n]}.`,
 
   // ---------- Immer ein Blatt weiter (Eulentour f.zaehlenMit, f.dann, f.ichAuf)
   weCountAlong: ['{baby} hüpft immer ein Blatt weiter. Wir zählen mit.', '{baby} hüpft Blatt für Blatt. Wir zählen mit.'],
@@ -43,8 +39,6 @@ export default {
   // ---------- Wo ist die Vier (Eulentour f.wohin, f.hier, f.ichDa)
   whereTo: ['{baby} weiß nicht, wohin er hüpfen soll.', '{baby} schaut sich um. Wohin soll er hüpfen?'],
   thereIs: (n) => `Da ist die ${NAME[n]}.`,
-  thisIs: (n) => `Das ist die ${NAME[n]}.`,
-  hereIs: (n) => `Hier ist die ${NAME[n]}.`,
 
   // ---------- Das Blatt (Eulentour f.wind, f.laub, f.unterIst)
   wind: ['Der Wind weht ein Blatt auf den Teich.', 'Huiii! Ein Blatt fliegt auf den Teich.'],
@@ -55,7 +49,6 @@ export default {
   fliesAhead: ['Vorne summt eine Fliege. {baby} will nach vorne.', 'Weiter vorne ist eine Fliege. Da will {baby} hin.'],
   noFlyHere: ['Hier ist keine Fliege.', 'Hier hinten ist keine Fliege.'],
   isBigger: (a, b) => `Die ${NAME[a]} ist größer als die ${NAME[b]}.`,
-  isSmaller: (a, b) => `Die ${NAME[a]} ist kleiner als die ${NAME[b]}.`,
 
   // ---------- Nach vorne und zurück (Eulentour f.blaetterVor, f.blaetterZurueck, f.hintenFliege, f.ichLandet)
   padsForward: (n) => `{baby}, hüpf ${blaetter(n)} nach vorne!`,
@@ -66,9 +59,6 @@ export default {
   // ---------- Die Fliege (Eulentour f.fliegeSitzt, f.ichBrauche, f.waren)
   flySits: (n) => `Die Fliege sitzt auf der ${NAME[n]}.`,
   needsHops: (n) => `Er braucht ${spruenge(n)}.`,
-  notThereYet: 'Er ist noch nicht da. Er hüpft weiter.',
-  tooFar: 'Hoppla, das war zu weit. Er hüpft zurück.',
-  thatWere: (n) => (n === 1 ? 'Das war ein Sprung.' : `Das waren ${ZAHL[n]} Sprünge.`),
 
   // ---------- Müde (Eulentour f.muede, f.fehlt)
   tired: ['{baby} ist schon ein bisschen müde.', '{baby} ist vom vielen Hüpfen müde.'],
@@ -85,6 +75,45 @@ export default {
     [['a', 'Tschüss, kleiner Frosch.'], ['p', 'Gehen wir zurück?'], ['a', 'Ja. {Komm|Kommt}, wir gehen zurück zur Brücke.']],
     [['a', 'Jetzt ist er wieder bei seiner Mama.'], ['b?', 'Tschüss, {baby}!'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Zurück zur Brücke.']],
   ],
+
+  // ---------- Piko als Lehrerin (plans/playground-teacher-report.md, Abschnitt C)
+  readTogether: ['Lesen wir die Zahlen zusammen? Du tippst, und ich lese vor.', 'Wir lesen die Zahlen zusammen. Du tippst, und ich lese vor.'],
+  thenTogether: 'Du tippst, und ich sage die Zahlen mit.',
+  countHopsTogether: 'Zählen wir die Sprünge zusammen? Du tippst, und ich zähle mit.',
+  mumCalls: ['Seine Mama ruft: Wo bist du, {baby}?', 'Seine Mama ruft nach {baby}. Sie will wissen, wo er ist.'],
+  iCount: 'Ich zähle mit, wie {baby} hüpft, und rufe es seiner Mama zu.',
+  landedOn: (n) => `Mama, er sitzt auf der ${NAME[n]}!`,
+  mumLooks: (n) => `Seine Mama schaut zur ${NAME[n]} hinüber.`,
+  croakHere: 'Quak! {baby} quakt von seiner Seerose, und seine Mama dreht sich zu ihm um.',
+  iSkipped: 'Oh, ich habe eine ausgelassen.',
+  pipOn: (n) => `{baby} sitzt auf der ${NAME[n]}.`,
+  notNext: 'Das war nicht die nächste Seerose.',
+  isThis: (n) => `Ist das die ${NAME[n]}?`,
+  foundResult: (n) => `Hier ist die ${NAME[n]}. {baby} sitzt auf der ${NAME[n]}.`,
+  mumCantSee: 'Seine Mama sieht ihn nicht. Wir rufen es ihr zu.',
+  onThe: (n) => `Auf der ${NAME[n]}!`,
+  wrongPad: 'Sie schaut auf die falsche Seerose.',
+  onlyIfCalled: '{baby} will auf das Blatt hüpfen. Er hüpft aber nur, wenn wir die Zahl rufen.',
+  notOnLeaf: 'Er sitzt ja gar nicht auf dem Blatt.',
+  underWas: (n) => `Unter dem Blatt war die ${NAME[n]}.`,
+  flyWillSit: ['Die Fliege setzt sich dahin, wo du sagst.', 'Wo du sagst, da setzt sich die Fliege hin.'],
+  flyOverThere: 'Die Fliege ist ja da drüben!',
+  flyComes: 'Die Fliege summt zu {baby} hinüber.',
+  forwardResult: (p, k, q) => `Von der ${NAME[p]} ${blaetter(k)} weiter. {baby} sitzt auf der ${NAME[q]}.`,
+  backResult: (p, k, q) => `Von der ${NAME[p]} ${blaetter(k)} zurück. {baby} sitzt auf der ${NAME[q]}.`,
+  notThereYet: 'Er ist ja noch nicht da.',
+  tooFar: 'Hoppla, zu weit.',
+  toFly: (k) => (k === 1 ? 'Bis zur Fliege ist es ein Sprung.' : `Bis zur Fliege sind es ${ZAHL[k]} Sprünge.`),
+  notHomeYet: 'Er ist ja noch nicht zu Hause.',
+  intoWater: 'Platsch! {baby} ist ins Wasser gehüpft. Er klettert zurück auf seine Seerose.',
+  hoppedPast: 'Hoppla, er ist vorbeigehüpft.',
+  homeResult: (k) => (k === 1 ? 'Noch ein Sprung. {baby} ist zu Hause.' : `Noch ${ZAHL[k]} Sprünge. {baby} ist zu Hause.`),
+  nameClaim: (name) => `Heute heißt er bestimmt ${name}. Ich rufe ihn.`,
+  callName: (name) => `${name}!`,
+  noTurn: 'Er dreht sich nicht um.',
+  mixedUp: 'Er hört mich nicht. Ich habe die Namen verwechselt.',
+  callToday: '{baby}!',
+  turns: 'Er dreht sich um. Quak!',
 
   // ---------- Wie heißt er heute? (Eulentour f.name.*; src/core/frog-name.js) Was der Gast sagt, sagt ohne Gast
   // die Figur des Spielers, aber nur als Frage (player*).
@@ -117,7 +146,6 @@ export default {
   playerSuspect: ['Kommen die Namen nach einem Muster?', 'Steckt da ein Muster drin?'],
   nameWatch: { little: ['Wir passen gut auf.'], middle: ['Beim nächsten Mal passen wir gut auf.', 'Mal sehen, wie er beim nächsten Mal heißt.'] },
   nameSeeIf: { little: ['Wir hören gut zu.'], middle: ['Mal sehen, ob die Namen wieder nach dem Muster kommen.', 'Mal sehen, wie Piko ihn heute nennt.'] },
-  nameClaim: (name) => `Heute heißt er bestimmt ${name}.`,
   nameToday: ['Heute heißt er {baby}.'],
   namePattern: {
     AB: { little: ['Einmal {a}. Einmal {b}.'], middle: ['Einmal {a}, einmal {b}. So nenne ich ihn.'] },

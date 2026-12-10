@@ -5,9 +5,11 @@
 // on the pads on the way. At home Pip and his mum dive into the water: "Three, two, one! Splash!"
 //
 // The pads are a number track from 0 to 5 (younger children) or 0 to 10. There are no plus or minus signs:
-// "two pads forward". Nobody judges an answer. Every answer plays out: Pip hops to the pad the child taps, or as
-// many hops as the child says, and lands there; afterwards somebody reads the pad ("This is the five.") or
-// counts the hops, and Pip hops on to the right one (docs/concept.md, "Every answer counts").
+// "two pads forward". Piko is the teacher (plans/playground-teacher-report.md, section C, agreed 10 December 2026).
+// Nobody judges an answer. Every answer is tried out: Pip hops onto the pad the child taps, or the child's number
+// of hops; his mum looks to the pad we call; the fly lands where the child says Pip will land; the guest calls him
+// by the name it claims. If it does not fit, the guest notices, we read the numbers or count the hops together
+// (every tap the next pad), Pip hops on to the right one, and Piko says the result after every answer.
 //
 // The baby frog's name changes from visit to visit in a pattern (src/core/frog-name.js): "Pip" in the lines is
 // written {baby}, and everything said here gets today's name (begin wraps ctx.say). Before he hops, the friends
@@ -15,7 +17,7 @@
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
 import { HAND_WAIT_MS, byHandVoice } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk, lineOf, numberCards, oneOrMore } from '../story.js';
+import { linesFor, fillLine, text as storyText, talk as storyTalk, lineOf, numberCards, oneOrMore } from '../story.js';
 import { frogName, planName, rememberName } from '../../core/frog-name.js';
 import { LINES } from './pond-lines.js';
 import PHRASINGS from './pond-phrasings.js';
@@ -113,45 +115,92 @@ const padsFrom = (ctx, a, b) => { const out = []; for (let i = Math.max(0, a); i
 const padOf = (id) => Number(String(id).split(':')[1]);
 const cards = (ctx, n) => numberCards(n, ctx.facts.shift, { min: 0, max: home(ctx) });
 
+// ---------- Piko as teacher (plans/playground-teacher-report.md, section C)
+
+// Piko asks, says the numbers along and says the result; the guest calls, counts first and notices. Without a
+// guest Piko does both.
+const piko = (ctx) => (ctx.roles.includes('piko') ? 'piko' : ctx.friend());
+const guest = (ctx) => (ctx.roles.includes('guest') ? 'guest' : piko(ctx));
+const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
+const guestSays = (ctx, v) => ctx.say(guest(ctx), fillLine(ctx, one(ctx, v)), { keep: true });
+const pikoSays = (ctx, v) => ctx.say(piko(ctx), fillLine(ctx, one(ctx, v)), { keep: true });
+// The pads from a to b, in the order Pip goes (forward or back).
+const padsBetween = (ctx, a, b) => (a <= b ? padsFrom(ctx, a, b) : padsFrom(ctx, b, a).reverse());
+
+// Saying the numbers together (plans/playground-teacher-report.md, "Saying the numbers together"): every tap
+// anywhere makes the next pad blink and Piko reads its number. After a while without a tap she goes on alone.
+// word: what she says for the i-th pad (its number, or the hop count).
+async function sayAlong(ctx, ids, invite, word = (id) => L().numberSay(padOf(id))) {
+  const who = piko(ctx);
+  ctx.byHand = true;
+  ctx.checker = who;
+  await pikoSays(ctx, invite);
+  ctx.invited = true;
+  ctx.countAlongSaid = true;
+  const sayAt = (i) => ctx.stage.say(ctx.character(who), word(ids[i], i));
+  const got = await ctx.stage.answer({ kind: 'countAlong', ids: [...ids], wait: HAND_WAIT_MS, onCount: (i) => sayAt(i - 1) });
+  if (got !== null) return;
+  for (const i of ids.keys()) {
+    ctx.stage.point?.(ids[i]);
+    await sayAt(i);
+  }
+}
+const readTogether = (ctx, a, b) => sayAlong(ctx, padsBetween(ctx, a, b), L().readTogether);
+
+// Pip's mum looks where we call. If Pip is not there, he croaks from his pad and she turns to him.
+async function mumLooks(ctx, at) {
+  ctx.stage.point?.(padId(at));
+  await pikoSays(ctx, L().mumLooks(at));
+  if (at === ctx.v.pip) return true;
+  ctx.stage.point?.('pip');
+  await tell(ctx, 'croakHere', piko(ctx));
+  return false;
+}
+
 // ---------- The events
 
 const events = {};
 
-// A friend counts along while Pip hops, and sometimes skips a number. Did they count right? (Eulentour
-// f.ichZaehle, f.nochmalZaehlen)
+// The guest counts the pads aloud while Pip hops and calls the number over to his mum, and sometimes skips one
+// (right about half the time, ctx.guestRight()). Is that right? (Eulentour f.ichZaehle)
 events['frog-pond.count'] = {
   async show(ctx) {
     await bringInto(ctx, 'count');
-    const counter = ctx.pick(ctx.rested(ctx.roles.filter((r) => r !== 'player'), 1));
-    const from = ctx.v.pip, to = from + (home(ctx) > 5 ? 3 : 2), skips = ctx.random() < 0.5;
-    await ctx.say(counter, L().iCount);
-    // Pip hops; the counter names each pad, and skips one if they slip.
+    await tell(ctx, 'mumCalls', piko(ctx));
+    const from = ctx.v.pip, to = from + (home(ctx) > 5 ? 3 : 2), skips = ctx.roles.includes('guest') && !ctx.guestRight();
+    await guestSays(ctx, L().iCount);
+    // Pip hops; the guest names each pad, and skips one if the claim is not to fit.
     for (let i = from + 1; i <= to; i++) {
       ctx.v.pip = i;
       await ctx.stage.move('pip', PIP_AT(i, home(ctx)), HOP);
-      await ctx.say(counter, L().numberSay(skips && i >= from + 2 ? i + 1 : i));
+      await ctx.say(guest(ctx), L().numberSay(skips && i >= from + 2 ? i + 1 : i));
     }
-    return { counter, from, to, skips, vars: { things: L().things.pads } };
+    return { from, to, skips, called: skips ? to + 1 : to, vars: { things: L().things.pads } };
   },
   questions: {
     'N3:check': (ctx) => ({
-      who: ctx.facts.counter, claim: L().landedOn(ctx.facts.skips ? ctx.facts.to + 1 : ctx.facts.to),
+      who: guest(ctx), claim: L().landedOn(ctx.facts.called),
       answer: { kind: 'yesno' }, correct: !ctx.facts.skips, say: (v) => L().right(v),
     }),
   },
   async reveal(ctx, result) {
-    const { from, to, skips, counter } = ctx.facts;
-    if (!skips && (ctx.agreed || !result || !ctx.checking)) return;
-    // Somebody counts again, pointing at each pad.
-    const who = skips ? ctx.shower(counter) : ctx.shower();
-    await ctx.say(who, L().countAgain);
-    for (let i = from + 1; i <= to; i++) { ctx.stage.point?.(padId(i)); await ctx.say(who, L().numberSay(i)); }
-    await ctx.say(who, L().sitsOn(to));
+    const { from, to, skips, called } = ctx.facts;
+    if (!result) return;
+    // On yes his mum looks to the pad the guest called; on no we say the numbers together first.
+    const doubt = result.value === false;
+    if (!doubt) {
+      if (!(await mumLooks(ctx, called))) await guestSays(ctx, L().iSkipped);
+    }
+    if (doubt || skips) {
+      await sayAlong(ctx, padsFrom(ctx, from + 1, to), doubt ? L().thenTogether : L().readTogether);
+      if (doubt && skips) await guestSays(ctx, L().iSkipped);
+    }
+    await pikoSays(ctx, L().pipOn(to));
   },
 };
 
-// Pip hops one pad further each time; we count along, then stop. Where does he hop now? (Eulentour
-// f.zaehlenMit, f.weiterZ, f.dann)
+// Pip hops one pad further each time; we count along, then stop. Where does he hop now? Pip hops onto the pad the
+// child taps. (Eulentour f.zaehlenMit, f.weiterZ, f.dann)
 events['frog-pond.further'] = {
   async show(ctx) {
     await bringInto(ctx, 'further');
@@ -167,19 +216,20 @@ events['frog-pond.further'] = {
     }),
   },
   async reveal(ctx, result) {
-    const { q } = ctx.facts;
-    // Pip hops where the child tapped; then, if it is not the next one, somebody says what comes next.
+    const { q } = ctx.facts, from = q - 1;
     const tapped = result?.value ? padOf(result.value) : q;
     await hop(ctx, tapped);
     if (tapped !== q) {
-      ctx.stage.point?.(padId(q));
-      await ctx.say(ctx.shower(), L().after(q - 1, q));
-      await hop(ctx, q, 'numbers', ctx.shower());
+      await guestSays(ctx, L().notNext);
+      await readTogether(ctx, from, q);
+      await hop(ctx, q);
     }
+    if (result) await pikoSays(ctx, L().after(from, q));
   },
 };
 
-// Pip does not know where to go. Where is the lily pad with the four? (Eulentour f.wohin, f.suche, f.hier)
+// Pip does not know where to go. Where is the lily pad with the four? Pip hops onto the pad the child taps.
+// (Eulentour f.wohin, f.suche, f.hier)
 events['frog-pond.find'] = {
   async show(ctx) {
     await bringInto(ctx, 'find');
@@ -197,18 +247,18 @@ events['frog-pond.find'] = {
   async reveal(ctx, result) {
     const { q } = ctx.facts;
     const tapped = result?.value ? padOf(result.value) : q;
-    await hop(ctx, tapped, 'numbers');
+    await hop(ctx, tapped);
     if (tapped !== q) {
-      const who = ctx.shower();
-      await ctx.say(who, L().thisIs(tapped));
-      ctx.stage.point?.(padId(q));
-      await ctx.say(who, L().hereIs(q));
-      await hop(ctx, q, 'numbers', who);
+      await guestSays(ctx, L().isThis(q));
+      await readTogether(ctx, tapped, q);
+      await hop(ctx, q);
     }
+    if (result) await pikoSays(ctx, L().foundResult(q));
   },
 };
 
-// A fly lures Pip a little further. Which pad is he on now? (Eulentour f.fliege, f.lesen, f.sitzt)
+// A fly lures Pip a little further. His mum cannot see him: which pad is he on? We call it to her, and she looks
+// there. (Eulentour f.fliege, f.lesen, f.sitzt)
 events['frog-pond.read'] = {
   async show(ctx) {
     await bringInto(ctx, 'read');
@@ -217,24 +267,30 @@ events['frog-pond.read'] = {
     await flyTo(ctx, q);
     await hop(ctx, q);
     await snap(ctx);
-    return { q, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.pads } };
+    await tell(ctx, 'mumCantSee', piko(ctx));
+    return { p, q, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.pads } };
   },
   questions: {
     'N20:recognize': (ctx) => ({
       answer: { kind: 'number', options: cards(ctx, ctx.facts.q) },
-      correct: ctx.facts.q, say: (v) => L().sitsOn(v), pointAt: () => 'pip',
+      correct: ctx.facts.q, say: (v) => L().onThe(v), pointAt: () => 'pip',
     }),
   },
   async reveal(ctx, result) {
-    if (!result || ctx.agreed || !ctx.checking) return;
-    const who = ctx.shower();
-    ctx.stage.point?.(padId(ctx.facts.q));
-    await ctx.say(who, L().sitsOn(ctx.facts.q));
+    const { p, q } = ctx.facts;
+    if (!result) return;
+    const said = typeof result.value === 'number' ? result.value : q;
+    if (!(await mumLooks(ctx, said))) {
+      await guestSays(ctx, L().wrongPad);
+      await readTogether(ctx, p, q);
+    }
+    await pikoSays(ctx, L().pipOn(q));
   },
 };
 
-// The wind blows a leaf onto a pad in front of Pip. Which number is under the leaf? (Eulentour f.wind, f.laub,
-// f.unter, f.unterIst)
+// The wind blows a leaf onto a pad in front of Pip. He wants onto it, but only hops where somebody calls a
+// number: which number is under the leaf? The guest calls it, and Pip hops there. (Eulentour f.wind, f.laub,
+// f.unter, f.huepfAuf, f.unterIst)
 events['frog-pond.leaf'] = {
   async show(ctx) {
     await bringInto(ctx, 'leaf');
@@ -244,7 +300,8 @@ events['frog-pond.leaf'] = {
     await ctx.stage.move('leaf', NUMBER_AT(q, home(ctx)), 1300);
     ctx.v.leaf = true;
     await tell(ctx, 'onANumber');
-    return { q, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.pads } };
+    await tell(ctx, 'onlyIfCalled', piko(ctx));
+    return { p, q, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.pads } };
   },
   questions: {
     'N10:recognize': (ctx) => ({
@@ -253,19 +310,27 @@ events['frog-pond.leaf'] = {
     }),
   },
   async reveal(ctx, result) {
-    // The leaf blows away; whatever was said, everybody sees the number now.
+    const { q } = ctx.facts;
+    if (result) {
+      const said = typeof result.value === 'number' ? result.value : q;
+      await guestSays(ctx, L().hopOnto(said));
+      await hop(ctx, said);
+      if (said !== q) {
+        await guestSays(ctx, L().notOnLeaf);
+        await readTogether(ctx, said, q);
+        await hop(ctx, q);
+      }
+    }
+    // The wind blows the leaf away; everybody sees the number now.
     await ctx.stage.move('leaf', WIND[1], 900);
     ctx.stage.remove('leaf');
     ctx.v.leaf = false;
-    if (result && !ctx.agreed && ctx.checking) {
-      ctx.stage.point?.(padId(ctx.facts.q));
-      await ctx.say(ctx.shower(), L().underIs(ctx.facts.q));
-    }
+    if (result) await pikoSays(ctx, L().underWas(q));
   },
 };
 
-// Flies buzz at the front, Pip wants to go forward. Where is a number bigger than three? (Eulentour f.vorne,
-// f.groesser, f.istGroesser)
+// Flies buzz at the front, Pip wants to go forward. Where is a number bigger than three? Pip hops onto the pad
+// the child taps. (Eulentour f.vorne, f.groesser, f.istGroesser)
 events['frog-pond.bigger'] = {
   async show(ctx) {
     await bringInto(ctx, 'bigger');
@@ -288,24 +353,39 @@ events['frog-pond.bigger'] = {
   async reveal(ctx, result) {
     const { p } = ctx.facts;
     const tapped = result?.value ? padOf(result.value) : p + 1;
-    // Pip hops where the child tapped. Ahead of him the fly lands there and he snaps it; behind him there is
-    // no fly: it is still buzzing ahead.
+    // Ahead of him the fly lands there and he snaps it; behind him there is no fly: it is still buzzing ahead.
+    let to = tapped;
     if (tapped > p) await flyTo(ctx, tapped);
-    await hop(ctx, tapped, 'numbers');
-    if (tapped > p) await snap(ctx);
-    else {
-      const who = ctx.shower();
-      await tell(ctx, 'noFlyHere', who);
-      await ctx.say(who, L().isSmaller(tapped, p));
-      await ctx.say(who, L().isBigger(p + 1, p));
-      await flyTo(ctx, p + 1);
-      await hop(ctx, p + 1, 'numbers', who);
-      await snap(ctx);
+    await hop(ctx, tapped);
+    if (tapped <= p) {
+      await guestSays(ctx, L().noFlyHere);
+      to = p + 1;
+      await readTogether(ctx, tapped, to);
+      await flyTo(ctx, to);
+      await hop(ctx, to);
     }
+    await snap(ctx);
+    if (result) await pikoSays(ctx, L().isBigger(to, p));
   },
 };
 
-// "Pip, hop two pads forward!" Where will he land? (Eulentour f.blaetterVor, f.landet, f.sitzt)
+// "Pip, hop two pads forward!" or back. Where will he land? The fly lands on the pad the child says; Pip hops as
+// he was told while the hops are counted, and catches the fly if it sits there. (Eulentour f.blaetterVor,
+// f.blaetterZurueck, f.landet, f.sitzt)
+async function hopAsTold(ctx, result) {
+  const { p, k, q } = ctx.facts;
+  const said = typeof result?.value === 'number' ? result.value : q;
+  if (result) await flyTo(ctx, said);
+  await hop(ctx, q, 'hops', piko(ctx));
+  if (said !== q) {
+    await guestSays(ctx, L().flyOverThere);
+    await tell(ctx, 'flyComes', piko(ctx));
+    await flyTo(ctx, q);
+  }
+  await snap(ctx);
+  if (result) await pikoSays(ctx, q > p ? L().forwardResult(p, k, q) : L().backResult(p, k, q));
+}
+
 events['frog-pond.forward'] = {
   async show(ctx) {
     await bringInto(ctx, 'forward');
@@ -313,7 +393,8 @@ events['frog-pond.forward'] = {
     const p = ctx.v.pip, most = home(ctx) - 1 - p;
     const k = oneOrMore(ctx, 'frog-pond.forward', ['N9-more'], ['N16'], Math.max(2, hopsUpTo(ctx, most)), most);
     ctx.stage.point?.(padId(p));
-    await ctx.say(caller(ctx), L().padsForward(k));
+    await guestSays(ctx, L().padsForward(k));
+    await pikoSays(ctx, L().flyWillSit);
     return { p, k, q: p + k, shift: Math.floor(ctx.random() * 3), vars: { m: p, k, things: L().things.pads } };
   },
   questions: {
@@ -328,12 +409,7 @@ events['frog-pond.forward'] = {
       correct: ctx.facts.q, say: (v) => L().landsOn(v),
     }),
   },
-  async reveal(ctx, result) {
-    // Pip hops as he was told; somebody counts the hops, and says where he sits.
-    const who = ctx.shower();
-    await hop(ctx, ctx.facts.q, 'hops', who);
-    if (!ctx.agreed) await ctx.say(who, L().sitsOn(ctx.facts.q));
-  },
+  reveal: hopAsTold,
 };
 
 // A fly sits further along. How many hops does Pip need to the fly? Pip hops as many as the child says.
@@ -355,20 +431,20 @@ events['frog-pond.fly'] = {
   },
   async reveal(ctx, result) {
     const { p, k, q } = ctx.facts, v = ctx.v;
-    // Pip hops the number of hops the child said; somebody counts them.
     const said = typeof result?.value === 'number' ? result.value : k;
-    const who = ctx.shower();
-    await hop(ctx, Math.min(home(ctx) - 1, p + said), 'hops', who);
+    // Pip hops the number of hops the child said, counted together.
+    await hop(ctx, Math.min(home(ctx), p + said), 'hops', piko(ctx));
     if (v.pip < q) {
       // The counting goes on where it stopped, so the last number is the number of hops.
-      await ctx.say(who, L().notThereYet);
-      await hop(ctx, q, 'hops', who, v.pip - p);
+      await guestSays(ctx, L().notThereYet);
+      await hop(ctx, q, 'hops', piko(ctx), v.pip - p);
     } else if (v.pip > q) {
-      await ctx.say(who, L().tooFar);
-      await hop(ctx, q, null, who);
+      await guestSays(ctx, L().tooFar);
+      await hop(ctx, q);
+      await sayAlong(ctx, padsFrom(ctx, p + 1, q), L().countHopsTogether, (id, i) => L().numberSay(i + 1));
     }
     await snap(ctx);
-    if (said !== k || ctx.checking) await ctx.say(who, L().thatWere(k));
+    if (result) await pikoSays(ctx, L().toFly(k));
   },
 };
 
@@ -378,9 +454,10 @@ events['frog-pond.back'] = {
   async show(ctx) {
     await bringInto(ctx, 'back');
     const p = ctx.v.pip, k = oneOrMore(ctx, 'frog-pond.back', ['N9-fewer'], ['N17'], Math.max(2, hopsUpTo(ctx, p)), p);
-    await tell(ctx, 'flyBehind', ctx.other(caller(ctx)));
+    await tell(ctx, 'flyBehind', piko(ctx));
     await flyTo(ctx, Math.max(0, p - 1), { high: true });
-    await ctx.say(caller(ctx), L().padsBack(k));
+    await guestSays(ctx, L().padsBack(k));
+    await pikoSays(ctx, L().flyWillSit);
     return { p, k, q: p - k, shift: Math.floor(ctx.random() * 3), vars: { n: p, k, things: L().things.pads } };
   },
   questions: {
@@ -395,17 +472,12 @@ events['frog-pond.back'] = {
       correct: ctx.facts.q, say: (v) => L().landsOn(v),
     }),
   },
-  async reveal(ctx) {
-    const who = ctx.shower();
-    await flyTo(ctx, ctx.facts.q);
-    await hop(ctx, ctx.facts.q, 'hops', who);
-    await snap(ctx);
-    if (!ctx.agreed) await ctx.say(who, L().sitsOn(ctx.facts.q));
-  },
+  reveal: hopAsTold,
 };
 
-// Pip is tired. How many hops are still missing to get home? Then he hops home, and somebody counts the hops.
-// (Eulentour f.muede, f.bisHause, f.fehlt)
+// Pip is tired. How many hops are still missing to get home? Pip hops the child's number: short of home he hops on,
+// past it he lands in the water and climbs back. The hops are counted together. (Eulentour f.muede, f.bisHause,
+// f.fehlt)
 events['frog-pond.tired'] = {
   async show(ctx) {
     await bringInto(ctx, 'tired');
@@ -421,11 +493,24 @@ events['frog-pond.tired'] = {
       correct: ctx.facts.k, say: (v) => L().missingHops(v),
     }),
   },
-  async reveal(ctx) {
-    const who = ctx.shower();
-    await ctx.say(caller(ctx), L().hopHome);
-    await hop(ctx, home(ctx), 'hops', who);
-    if (!ctx.agreed) await ctx.say(who, L().thatWere(ctx.facts.k));
+  async reveal(ctx, result) {
+    const { p, k } = ctx.facts, H = home(ctx);
+    const said = typeof result?.value === 'number' ? result.value : k;
+    await guestSays(ctx, L().padsForward(said));
+    await hop(ctx, Math.min(H, p + said), 'hops', piko(ctx));
+    if (said < k) {
+      await guestSays(ctx, L().notHomeYet);
+      await hop(ctx, H, 'hops', piko(ctx), said);
+    } else if (said > k) {
+      // One hop too many: past his home into the water, splash, and he climbs back onto his pad.
+      const at = PIP_AT(H, H);
+      await ctx.stage.move('pip', { x: at.x + 70, y: at.y + 30 }, HOP);
+      await ctx.say(piko(ctx), L().numberSay(k + 1));
+      await tell(ctx, 'intoWater', piko(ctx));
+      await guestSays(ctx, L().hoppedPast);
+      await ctx.stage.move('pip', at, HOP);
+    }
+    if (result) await pikoSays(ctx, L().homeResult(k));
   },
 };
 
@@ -464,12 +549,19 @@ events['frog-pond.name'] = {
     let right = false;
     if (phase === 'guess' && result?.mine) {
       right = result.correct;
-      await named(ctx, 'nameToday', 'piko');
-      // After the child's answer Piko says how she calls him; she still says he simply has several names.
-      if (ctx.checking) {
-        const [a, b, c] = plan.names;
-        await ctx.say('piko', lineOf(ctx, L().namePattern[plan.pattern], { a, b: b ?? a, c: c ?? a }));
+      // The guest calls him by the name it said. Right: he turns and croaks. Wrong: he does not turn, the guest
+      // names its slip, and Piko calls him by today's name. Then the result: today's name and the pattern.
+      const { candidate } = plan.guess;
+      await ctx.sayRaw('guest', L().callName(candidate));
+      if (candidate !== plan.today) {
+        await named(ctx, 'noTurn', 'piko');
+        await named(ctx, 'mixedUp', 'guest');
+        await named(ctx, 'callToday', 'piko');
       }
+      await named(ctx, 'turns', 'piko');
+      await named(ctx, 'nameToday', 'piko');
+      const [a, b, c] = plan.names;
+      await ctx.say('piko', lineOf(ctx, L().namePattern[plan.pattern], { a, b: b ?? a, c: c ?? a }));
       await named(ctx, 'nameMany', 'piko');
     } else if (phase === 'guess' || phase === 'suspicion') {
       // The names keep coming back. Piko reads out what she called him last.
@@ -515,6 +607,12 @@ events['frog-pond.name'] = {
 function claimFor(ctx, skill) {
   const plan = ctx.v.name;
   if (plan.phase !== 'guess' || plan.guess?.skill !== skill || !ctx.roles.includes('guest')) return null;
+  // Right about half the time over the days (ctx.guestRight()); a wrong claim takes another of his names.
+  if (plan.guess.right === undefined) {
+    const right = ctx.guestRight(), others = plan.names.filter((n) => n !== plan.today);
+    plan.guess.right = right || !others.length;
+    plan.guess.candidate = plan.guess.right ? plan.today : others[Math.floor(ctx.random() * others.length)];
+  }
   const { candidate } = plan.guess;
   return {
     childOnly: true, who: 'guest', claim: L().nameClaim(candidate),

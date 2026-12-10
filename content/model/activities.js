@@ -421,7 +421,7 @@ export default [
     events: [
       { id: 'frog-pond.name', what: 'Piko calls the baby frog by a name, a different one on each visit, in a pattern. Once the pattern is suspected, the guest says his name for today. Is that right?',
         questions: ['P3:check', 'P5:check'], layout: 'row', required: true },
-      { id: 'frog-pond.count', what: 'A friend counts the pads while Pip hops, and sometimes skips a number. Did they count right?',
+      { id: 'frog-pond.count', what: 'The guest counts the pads while Pip hops and calls the number to his mum, and sometimes skips one. Did they count right? His mum looks where it was called.',
         questions: ranged('N3:check', [5, 10]), layout: 'row' },
       { id: 'frog-pond.further', what: 'Pip hops one pad further each time; we count along. Where does he hop now?',
         questions: ['N10:predict'], layout: 'row' },
