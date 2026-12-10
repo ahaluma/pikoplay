@@ -85,7 +85,8 @@ test('the player\'s character only asks or says the child\'s answer, never "Let\
       else assert.fail(`seed ${seed}: the player's character said "${l.text}"`);
     });
   }
-  assert.ok(asked > 0 && answered > 0, `asked ${asked}, answered ${answered}`);
+  // Since 10 December 2026 nobody asks the group, so at the pond the player's character may ask nothing at all.
+  assert.ok(answered > 0, `asked ${asked}, answered ${answered}`);
 });
 
 test('feeding the ducks is a ladder: it starts on one level and goes down, as help, only while the bread does not fit', async () => {
