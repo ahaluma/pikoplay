@@ -13,12 +13,12 @@ export default {
     big: ['{n} went in, {k} came out. {who} says {m} are left. Is that right?', '{who} is sure {m} pretzels are left in the bag. Is that right?'],
     school: ['{n} in the bag, {k} taken out. {who} says {m} are left. Is that right?', '{who} claims {m} pretzels are left in the bag. Is that right?'],
   },
-  // A level down: the pretzels stay on the bench, and we see them taken.
+  // A level down: the pretzels stay on the cloth, and we see them taken.
   'N6:recognize': {
-    little: ['We ate {k} of them. How many are left on the bench?', 'How many pretzels are left on the bench?'],
-    middle: ['There were {n} pretzels, and we ate {k} of them. How many are left on the bench?', 'Look at the bench. How many pretzels are left for the way home?'],
-    big: ['There were {n} pretzels on the bench, and we ate {k} of them. How many are left?', 'How many pretzels are left on the bench for the way home?'],
-    school: ['{n} pretzels lay on the bench, and {k} were taken. How many are left?', 'How many pretzels are left on the bench for the way home?'],
+    little: ['We ate {k} of them. How many are left on the cloth?', 'How many pretzels are left on the cloth?'],
+    middle: ['There were {n} pretzels, and we ate {k} of them. How many are left on the cloth?', 'Look at the cloth. How many pretzels are left for the way home?'],
+    big: ['There were {n} pretzels on the cloth, and we ate {k} of them. How many are left?', 'How many pretzels are left on the cloth for the way home?'],
+    school: ['{n} pretzels lay on the cloth, and {k} were taken. How many are left?', 'How many pretzels are left on the cloth for the way home?'],
   },
   'N4:do': {
     little: ["How many are left for the way home? Shall we count them together? I'll count along.", "How many pretzels are left? Count them with me. I'll count along."],

@@ -35,6 +35,8 @@ export default {
     [['p', 'I brought some pretzels. Shall we keep them for later?'], ['a', 'Some of them. A few we can eat now.']],
   ],
   pretzelsN: (n) => (n === 0 ? 'No pretzels.' : n === 1 ? 'One pretzel.' : `${W(n)} pretzels.`),
+  // Food never lies on the bare bench: a cloth goes down first.
+  cloth: ["Wait, a cloth goes down first. The bench is dirty.", "I'll spread a cloth first, so the pretzels stay clean."],
   forHome: ['Some now, and the rest for the way home.', 'We keep some for the way home.'],
   intoBag: ['Into the bag with them, then they stay fresh.', "They go into the bag. Then they won't get dry."],
   whoHungry: ['Who would like one now?', 'Who is hungry already?'],
@@ -44,8 +46,8 @@ export default {
   // The guest's claim, after shaking the bag.
   shakeBag: ["I'll give the bag a shake.", 'Let me feel the bag.'],
   claimLeft: (m) => (m === 0 ? "The bag is empty now." : m === 1 ? "There's one left in there." : `There are ${word(m, 'en')} left in there.`),
-  // The ending: the bag is tipped out on the bench.
-  tipOut: ["I'll tip them out on the bench.", "Let's tip out the bag."],
+  // The ending: the bag is tipped out on the cloth.
+  tipOut: ["I'll tip them out on the cloth.", "Let's tip out the bag."],
   soMany: (k) => (k === 1 ? "Oh, there's one!" : `Oh, there are ${word(k, 'en')}!`),
   onlyThere: (k) => (k === 0 ? "Oh, there aren't any." : k === 1 ? "Oh, there's only one." : `Oh, there are only ${word(k, 'en')}.`),
   mistake: ['Oh, I only guessed.', 'Oops, I felt wrong.'],

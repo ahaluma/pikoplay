@@ -15,12 +15,12 @@ export default {
     big: ['{n} kamen hinein, {k} heraus. {who} sagt: {m} sind übrig. Stimmt das?', '{who} ist sich sicher: {m} Brezeln sind übrig. Stimmt das?'],
     school: ['{n} in der Tüte, {k} herausgenommen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} behauptet, in der Tüte sind {m} Brezeln übrig. Stimmt das?'],
   },
-  // Eine Stufe tiefer: Die Brezeln bleiben auf der Bank, man sieht, wie sie genommen werden (Eulentour „Wie viele sind übrig?“).
+  // Eine Stufe tiefer: Die Brezeln bleiben auf dem Tuch, man sieht, wie sie genommen werden (Eulentour „Wie viele sind übrig?“).
   'N6:recognize': {
-    little: ['Wir haben {k} davon gegessen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf der Bank übrig?'],
-    middle: ['Es waren {n} Brezeln, und wir haben {k} davon gegessen. Wie viele sind übrig?', 'Schau auf die Bank. Wie viele Brezeln sind für den Heimweg übrig?'],
-    big: ['Auf der Bank lagen {n} Brezeln, und wir haben {k} davon gegessen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf der Bank für den Heimweg übrig?'],
-    school: ['{n} Brezeln lagen auf der Bank, {k} wurden genommen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf der Bank für den Heimweg übrig?'],
+    little: ['Wir haben {k} davon gegessen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf dem Tuch übrig?'],
+    middle: ['Es waren {n} Brezeln, und wir haben {k} davon gegessen. Wie viele sind übrig?', 'Schau aufs Tuch. Wie viele Brezeln sind für den Heimweg übrig?'],
+    big: ['Auf dem Tuch lagen {n} Brezeln, und wir haben {k} davon gegessen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf dem Tuch für den Heimweg übrig?'],
+    school: ['{n} Brezeln lagen auf dem Tuch, {k} wurden genommen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf dem Tuch für den Heimweg übrig?'],
   },
   'N4:do': {
     little: ['Wie viele sind für den Heimweg übrig? Zählen wir sie zusammen? Ich zähle mit.', 'Wie viele Brezeln sind übrig? Zähl sie mit mir. Ich zähle mit.'],
