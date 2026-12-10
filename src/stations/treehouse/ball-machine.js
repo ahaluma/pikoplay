@@ -45,7 +45,7 @@ async function turnOnce(ctx, who) {
   const id = ballId(g.balls);
   g.balls += 1;
   await stage.add(id, P.ball(COLOURS.indexOf(colour)), MACHINE_OUT, { size: SIZE.ball, layer: 'front' });
-  await piko(ctx, L().colour[colour]);
+  await piko(ctx, L().colour[colour], undefined, { it: id });
   if (owner) {
     await stage.move(id, IN_TRAY(owner, g[owner].length, g.target), 400);
     g[owner].push(id);

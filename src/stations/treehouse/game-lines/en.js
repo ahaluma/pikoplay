@@ -22,11 +22,11 @@ export default {
   yourTurn: ["Now it's your turn.", "It's your turn again."],
   myTurn: ["Now I'll turn.", "It's my turn."],
   colour: {
-    blue: ['Blue. That one is for you.', 'A blue one. You get it.'],
-    red: ['Red. That one is for me.', 'A red one. I get it.'],
+    blue: ['Blue. {@it}That one is for you.', 'A blue one. You get it.'],
+    red: ['Red. {@it}That one is for me.', 'A red one. I get it.'],
     yellow: {
-      little: ['Yellow. That one is for nobody.', "A yellow one. It doesn't count."],
-      middle: ['Yellow. That one is for nobody.', "A yellow one. It doesn't count."],
+      little: ['Yellow. {@it}That one is for nobody.', "A yellow one. It doesn't count."],
+      middle: ['Yellow. {@it}That one is for nobody.', "A yellow one. It doesn't count."],
       big: ["Yellow. It isn't yours or mine, so it doesn't count."],
       school: ["Yellow. It isn't yours or mine, so nobody gets it."],
     },
@@ -208,8 +208,8 @@ export default {
     yellow: ['Most of them are yellow. I guess yellow.', 'I guess yellow. Most of them are yellow.'],
   },
   keepYou: { blue: ['Blue! The ball is yours.'], red: ['Red! The ball is yours.'], yellow: ['Yellow! The ball is yours.'] },
-  keepMe: { blue: ["Blue! I'll keep that one."], red: ["Red! I'll keep that one."], yellow: ["Yellow! I'll keep that one."] },
-  nobody: { blue: ['Blue. Nobody gets that one.', 'A blue one. It goes back into the box.'], red: ['Red. Nobody gets that one.', 'A red one. It goes back into the box.'], yellow: ['Yellow. Nobody gets that one.', 'A yellow one. It goes back into the box.'] },
+  keepMe: { blue: ["Blue! I'll keep {@it}that one."], red: ["Red! I'll keep {@it}that one."], yellow: ["Yellow! I'll keep {@it}that one."] },
+  nobody: { blue: ['Blue. Nobody gets {@it}that one.', 'A blue one. It goes back into the box.'], red: ['Red. Nobody gets {@it}that one.', 'A red one. It goes back into the box.'], yellow: ['Yellow. Nobody gets {@it}that one.', 'A yellow one. It goes back into the box.'] },
   kept: (me, piko) => `You kept ${balls(me)}. I kept ${balls(piko)}.`,
   colourWon: {
     me: { little: ['You have more balls.'], middle: ['You kept more balls.', 'You guessed right more often.'], big: ['You guessed right more often than me.', 'You kept more balls. Luck was on your side today.'] },
