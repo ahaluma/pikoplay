@@ -94,3 +94,21 @@ export const PICTURES = {
 };
 // Half width and height of each picture, for tap areas and rings.
 export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])) };
+
+// ---------- The boat hire (plans/fehlende-faehigkeiten-bericht.md, G15 dividing into groups)
+//
+// The children from the playground wait on the bank right of the friends, side by side, or in pairs. The pedal
+// boats lie at the hire off to the right and are pulled along the jetty in a row; two children sit in each.
+// For the round they go out onto the water and come back.
+export const BOATS = {
+  wait: (i, n) => ({ x: 520 + i * Math.min(100, 760 / Math.max(1, n)), y: BANK_Y + 6 }),
+  // Pair p, child j (0 or 1) of it; a child alone at the end stands a little apart.
+  pair: (p, j) => ({ x: 520 + p * 170 + j * 58, y: BANK_Y + 6 }),
+  boat: (b, n) => ({ x: 560 + b * Math.min(160, 860 / Math.max(1, n)), y: 500 }),
+  seat: (b, n, j) => { const p = BOATS.boat(b, n); return { x: p.x + (j === 0 ? -25 : 25) + (j > 1 ? 12 : 0), y: p.y - 26 - (j > 1 ? 10 : 0) }; },
+  hire: { x: 1720, y: 500 },
+  out: (b, n) => ({ x: 360 + b * Math.min(180, 1000 / Math.max(1, n)), y: 650 }),
+  gone: { x: 1800, y: BANK_Y + 6 },
+};
+export const BOAT_PICTURES = { kid: (i) => thingPicture('kid', i), boat: () => thingPicture('pedal-boat') };
+export const BOAT_SIZE = { kid: THING_SIZE.kid, boat: THING_SIZE['pedal-boat'] };

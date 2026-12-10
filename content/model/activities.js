@@ -286,6 +286,32 @@ export default [
     ],
   },
   {
+    // The boat hire at the pond (new, plans/fehlende-faehigkeiten-bericht.md, G15 dividing into groups, school
+    // preparation): children from the playground want to go out in the pedal boats, exactly two in each. How many
+    // boats do they need? Up from 6½: more children come running, does each have a partner, how many are left over.
+    id: 'boats',
+    name: 'The boat hire',
+    station: 'pond',
+    setting: 'boats',
+    twins: [],
+    guests: [1, 1],
+    ranges: [10],
+    occasions: ['The boat hire at the pond is open, and children from the playground want to go out.', 'Pedal boats! Some children would like a ride.'],
+    orders: [['boats.hire', 'boats.late']],
+    parents: {
+      why: 'Six children, two in each boat: how many boats? Your child divides an amount into equal groups, the beginning of dividing.',
+      tip: 'Share socks into pairs or children into twos and ask before: How many pairs will that be? Then check together.',
+    },
+    open: [],
+    end: 'everybody goes out for a round in the pedal boats, two in each',
+    events: [
+      { id: 'boats.hire', what: 'Four or six children, exactly two fit in each pedal boat: how many boats do they need (or the guest says how many and asks)? The guest pulls that many along the jetty and the children get in two by two: children left on the bank, or a boat rocking empty, show it. Levels down: the boats are there and the children got in as they came, are there as many in each boat (a boat with three wobbles, one with a single child goes round in circles); the children stand in pairs, how many pairs; Piko puts them in pair by pair. Then a round on the pond.',
+        questions: ['G15:predict', 'G15:check', 'G14:recognize', 'G5:recognize'], layout: 'row', required: true },
+      { id: 'boats.late', what: 'From 6½: one or two more children come running. Does each child have a partner, or how many are left over? They stand in pairs; a child alone goes with Piko.',
+        questions: ['G6:predict', 'G16:predict'], layout: 'row' },
+    ],
+  },
+  {
     // The juice at the picnic (station 4c of the flow of 10 December 2026): everybody should have the same juice.
     // One cup for each of us, then the friends pour, and the see-through cups show who has more. Higher is not
     // always more: a wide cup holds more at the same height. In the end: "Three cups, all the same."

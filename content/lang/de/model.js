@@ -229,6 +229,11 @@ export const activities = {
     why: 'Fünf Eier sind es zusammen, drei liegen hier: Wie viele sind unter dem Huhn? Ihr Kind zerlegt eine Zahl in zwei Teile und findet den Teil, der versteckt ist.',
     tip: 'Verstecken Sie einige von fünf Knöpfen in der Hand: Fünf sind es zusammen, drei liegen auf dem Tisch. Wie viele sind in meiner Hand?',
   },
+  boats: {
+    name: 'Der Bootsverleih',
+    why: 'Sechs Kinder, zwei in jedes Boot: Wie viele Boote? Ihr Kind teilt eine Menge in gleich große Gruppen auf, der Anfang vom Teilen.',
+    tip: 'Sortieren Sie Socken zu Paaren oder Kinder zu zweit und fragen Sie vorher: Wie viele Paare werden das? Dann zählen Sie gemeinsam nach.',
+  },
   'all-there': {
     name: 'Sind alle da?',
     why: 'Ihr Kind kennt das Ganze und sieht einen Teil, und findet heraus, wie viele versteckt sind: der erste Schritt zum Zerlegen von Zahlen.',
