@@ -12,7 +12,8 @@ export default [
   // is the script's business: places are ordinal numbers without a number range.
   ...['slide-turn', 'slide-mats'].map((activity) => sequence({
     activity,
-    start: ({ guests, waiting, range = 3 }) => ({ people: 2 + guests, waiting, steps: range >= 10 ? 10 : range >= 5 ? 5 : 3 }),
+    // At the mats one more child comes: two wait for the youngest (three then), three or four up to 5.
+    start: ({ guests, waiting, range = 3 }) => ({ people: 2 + guests, waiting: activity === 'slide-mats' ? (range >= 5 ? Math.min(Math.max(waiting, 3), 4) : 2) : waiting, steps: range >= 10 ? 10 : range >= 5 ? 5 : 3 }),
     samples: [{ guests: 1, waiting: 2, range: 3 }, { guests: 1, waiting: 3, range: 5 }, { guests: 1, waiting: 4, range: 10 }],
     numberOf: (w) => w.waiting,
     when: {
@@ -24,7 +25,6 @@ export default [
       'slide-mats.go': (w) => withChange(w, { waiting: w.waiting - GO(w.waiting) }),
     },
     number: {
-      'slide-mats.mats': (w) => w.waiting,
       'slide-mats.come': (w) => w.waiting + COME(w.waiting),
       'slide-mats.go': (w) => w.waiting,
       'slide-turn.front': () => null,

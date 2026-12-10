@@ -30,14 +30,6 @@ export const MOVE_UP = {
 
 
 // Erst kommt eins dazu oder geht eins weg, später mehrere (N16:apply, N17:apply oben).
-export const COME_ONE = {
-  'N9-more:recognize': {
-    little: ['{m} {things} warten. Da kommt eins mehr. Wie viele sind es jetzt?', '{m} {things} warten, und eins kommt dazu. Wie viele sind es jetzt?'],
-    middle: ['{m} {things} warten, und eins mehr kommt dazu. Wie viele warten jetzt?', '{m} {things} stehen in der Reihe. Eins mehr kommt. Wie viele sind es jetzt?'],
-    big: ['{m} {things} warten, dann kommt eins mehr dazu. Wie viele warten jetzt?', 'In der Reihe waren {m} {things}, und eins mehr kommt. Wie viele sind es jetzt?'],
-    school: ['{m} {things} warten an der Rutsche. Dann kommt eins mehr dazu. Wie viele warten jetzt?', 'In der Reihe stehen {m} {things}. Dann kommt noch eins mehr dazu. Wie viele warten jetzt?'],
-  },
-};
 export const GO_ONE = {
   'N9-fewer:recognize': {
     little: ['{n} {things} warten. Eins geht heim. Wie viele warten noch?', 'Ein Kind geht nach Hause. Wie viele warten noch?'],
@@ -57,20 +49,20 @@ export const COUNT = {
   },
 };
 
-// Matten für die Reihe als Leiter (8c): das Kind legt die Matten neben die Kiste; der Gast fragt, ob es reicht;
-// die Kinder zusammen zählen, wenn es nicht gepasst hat.
-export const MATS = {
-  'N8-same:apply': {
-    little: ['Jedes Kind in der Reihe braucht eine Matte. Leg für jedes eine hin.', 'Für jedes Kind eine Matte. Leg die Matten neben die Kiste.'],
-    middle: ['Jedes Kind in der Reihe braucht eine Matte. Leg für jedes eine hin.', 'Alle rutschen auf einer Matte, jedes Kind auf einer. Legst du die Matten neben die Kiste?'],
-    big: ['Leg Matten neben die Kiste, für jedes Kind in der Reihe eine.', 'Jedes Kind in der Reihe bekommt genau eine Matte. Legst du die Matten neben die Kiste?'],
-    school: ['Leg die Matten neben die Kiste: Jedes Kind in der Reihe soll genau eine bekommen.', 'Jedes Kind soll genau eine Matte haben, sonst gibt es Streit. Legst du die Matten neben die Kiste?'],
+// Noch ein Kind kommt (8c, die Hauptaufgabe seit 10. Dezember 2026): Wie viele Matten brauchen wir dann? Oder der
+// Gast sagt, wie viele. Darunter: Wie viele warten jetzt (COUNT), und die Kinder zusammen zählen.
+export const ONE_MORE = {
+  'N9-more:predict': {
+    little: ['{n} Kinder warten. Gleich kommt noch eins dazu. Wie viele Matten brauchen wir dann?', 'Gleich kommt noch ein Kind dazu. Wie viele Matten brauchen wir dann?'],
+    middle: ['{n} Kinder haben eine Matte. Gleich kommt eins dazu. Wie viele Matten brauchen wir dann?', '{n} Kinder warten, und eins kommt noch dazu. Wie viele Matten brauchen wir?'],
+    big: ['{n} Kinder warten mit ihren Matten, und eins kommt noch dazu. Wie viele Matten brauchen wir dann?', 'Zu den {n} Kindern kommt gleich eins dazu. Wie viele Matten brauchen wir dann?'],
+    school: ['{n} Kinder warten an der Rutsche, und gleich kommt noch eins dazu. Wie viele Matten brauchen wir insgesamt?', 'Denk voraus: {n} Kinder und eins dazu. Wie viele Matten sind das?'],
   },
-  'N8-same:check': {
-    little: ['{who} sagt: Das reicht. Stimmt das?', '{who} meint, die Matten reichen. Stimmt das?'],
-    middle: ['{who} sagt: Die Matten reichen für die ganze Reihe. Stimmt das?', '{who} meint, das reicht für alle. Stimmt das?'],
-    big: ['{who} schaut die Matten an und sagt: Das reicht. Stimmt das?', '{who} ist sicher, die Matten reichen für alle Kinder. Stimmt das?'],
-    school: ['{who} behauptet, die Matten neben der Kiste reichen für die ganze Reihe. Stimmt das?', '{who} sagt, es liegen genug Matten für alle Kinder da. Stimmt das?'],
+  'N9-more:check': {
+    little: ['{n} warten, und eins kommt dazu. {who} sagt: {m} Matten. Stimmt das?', 'Eins kommt dazu. {who} sagt: {m} Matten. Stimmt das?'],
+    middle: ['{n} warten, und eins kommt dazu. {who} sagt: {m} Matten. Stimmt das?', 'Zu den {n} kommt eins dazu. {who} sagt: {m} Matten. Stimmt das?'],
+    big: ['{n} Kinder warten, und eins kommt dazu. {who} sagt: Wir brauchen {m} Matten. Stimmt das?', '{who} rechnet: {n} Kinder und eins dazu brauchen {m} Matten. Stimmt das?'],
+    school: ['Zu den {n} Kindern kommt eins dazu. {who} sagt: Wir brauchen {m} Matten. Stimmt das?', '{who} behauptet: {n} Kinder und eins dazu brauchen {m} Matten. Stimmt das?'],
   },
   'N4:do': {
     little: ['Zählen wir die Kinder zusammen, jedes einmal? Ich zähle mit.', 'Zähl die Kinder, jedes nur einmal. Ich zähle mit.'],

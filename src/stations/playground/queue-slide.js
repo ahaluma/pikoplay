@@ -7,9 +7,8 @@
 //      taps along. After a tap that does not fit the help comes in levels (plans/hauptaufgabe-stufen-konzept.md):
 //      1. the guest asks who is right at the front, 2. Piko points at the first and the child counts on.
 //      The hat the wind blows off is struck.
-//   8c "Mats for the line" (slide-mats): the ladder of "one for each": the child gets a mat ready for each child in
-//      the line. Above it, once that is secure: one more comes or one goes home, and the mats are made to match the
-//      child's number.
+//   8c "One more for the slide" (slide-mats, since 10 December 2026): everybody in the line has a mat, and one more
+//      child is coming. How many mats will we need then (N9)? Above it, from 5: one goes home.
 // The shoe, the block tower, the fallen block, the hat higher up and several coming at once are struck.
 //
 // Nobody judges an answer. Every answer is tried out in the world: the guest calls, carries, builds and brings
@@ -19,8 +18,7 @@
 import { PICKABLE } from '../../../content/characters.js';
 import { table } from '../../../content/lang/index.js';
 import { language, SOURCE } from '../../core/languages.js';
-import { characterName, HAND_WAIT_MS, byHandVoice, plannedTask, takeUp } from '../../play/visit.js';
-import { oneEachScene } from '../one-each.js';
+import { characterName, HAND_WAIT_MS, byHandVoice, plannedTask, takeUp, Word } from '../../play/visit.js';
 import { linesFor, fillLine, text as storyText, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './phrasings.js';
@@ -261,14 +259,19 @@ events['slide-turn.front'] = {
   },
 };
 
-// A mat for everybody in the line (station 8c), as a ladder of "one for each" (src/stations/one-each.js,
-// plans/hauptaufgabe-stufen-konzept.md). The main task: the child puts mats out on the grass by the box, apart from
-// the line, and then each child in the line takes one (or the guest puts some out first and asks whether it is
-// enough). When it does not fit: how many children, then counting them together, then each child its mat.
+// One more child is coming (station 8c, the main task since 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md).
+// The children in the line took their mats from the box, without a question, and climbed up. Then a child calls
+// from the edge of the playground: it is coming too. How many mats will we need then (or the guest says how many
+// and asks)? The guest makes the mats match the number: it puts more by the box, or takes some back. The child
+// arrives and takes one: somebody without a mat or a mat left over shows how it fits, and the guest notices.
+// Levels down: the child is there, how many are waiting now; counting them together; at last Piko counts.
+// "Three, and one more comes. Four children, four mats."
 //   ctx.q.pile   the mats lying ready by the box
 const PILE = { x: BOX.x + 78, y: BOX.y + 6 };
 const pileAt = (k) => ({ x: PILE.x, y: PILE.y - 6 * k });
 const withoutMat = (ctx) => kidsWaiting(ctx).filter((c) => !ctx.q.mats.has(c));
+// Where the child who calls stands: at the left edge of the playground, far from the slide.
+const CALLING = { x: OFF.left.x + 9 * 60 + 60, y: STAND.player.y };
 
 // Puts mats out of the box by it, or back into the box, until k lie there.
 async function pileReady(ctx, k, from = null) {
@@ -293,82 +296,138 @@ async function takeMat(ctx, c, id = null) {
   await settle(ctx);
   return true;
 }
-// The guest's name as Piko calls it: "Pinguin", "Penguin".
-const callGuest = (ctx) => { const n = ctx.name(guest(ctx)); return n.name ?? String(n).replace(/^the /, '').replace(/^./, (x) => x.toUpperCase()); };
+const oneMore = () => L().oneMore;
 
-// The lines of the ladder, by the names src/stations/one-each.js uses.
-function matsLine(ctx, key, ...args) {
-  if (key === 'result') return L().matsResult(args[0]);
-  if (key === 'noticeWaiting') { const w = withoutMat(ctx); return w.length === 1 ? L().noMat(nameOf(w[0])) : L().matsLadder.noticeSeveral(w.length); }
-  const v = L().matsLadder[key];
-  return typeof v === 'function' ? v(...args) : v;
+// The child who called arrives and joins the line at the back.
+async function arrive(ctx) {
+  const f = ctx.facts, q = ctx.q;
+  if (f.arrived) return;
+  f.arrived = true;
+  q.line.push(f.kid);
+  await ctx.stage.walk(f.kid, spotFor(ctx, f.kid), 1500);
+  await ctx.stage.say(f.kid, ctx.pick(oneMore().arrives));
+}
+// The guest makes the mats match the number said: more by the box, or some taken back from the back of the line.
+// Then whoever has none takes one. true when it fits; otherwise the guest notices what does not.
+async function tryMats(ctx, said) {
+  const q = ctx.q, kids = kidsWaiting(ctx), have = kids.filter((c) => q.mats.has(c)).length;
+  await guestSays(ctx, L().matsAll(said));
+  if (said > have) await pileReady(ctx, said - have);
+  else if (said < have) {
+    await guestSays(ctx, L().takeBack(have - said));
+    for (const c of kids.filter((x) => q.mats.has(x)).slice(said)) { await ctx.stage.move(q.mats.get(c), BOX, 300); dropMat(ctx, c); }
+    await settle(ctx);
+  }
+  await arrive(ctx);
+  for (const c of withoutMat(ctx)) if (!(await takeMat(ctx, c))) break;
+  const w = withoutMat(ctx);
+  if (w.length) {
+    for (const c of w) ctx.stage.point?.(c);
+    await guestSays(ctx, w.length === 1 ? L().noMat(nameOf(w[0])) : oneMore().noticeSeveral(w.length));
+    return false;
+  }
+  if (q.pile.length) {
+    for (const id of q.pile) ctx.stage.point?.(id);
+    await guestSays(ctx, L().matsLeft(q.pile.length));
+    return false;
+  }
+  return true;
+}
+// After the count: the mats left over go back into the box, and whoever has none gets one.
+async function fixMats(ctx) {
+  const q = ctx.q;
+  if (q.pile.length) { await guestSays(ctx, L().matsBack(q.pile.length)); await pileReady(ctx, 0); }
+  const w = withoutMat(ctx);
+  if (w.length) {
+    await guestSays(ctx, L().fetchMat(w.length));
+    for (const c of w) await giveMat(ctx, c);
+  }
 }
 
-events['slide-mats.mats'] = oneEachScene({
-  async setUp(ctx) {
-    ctx.q.pile = [];
-    if (!ctx.stage.where?.('mat-pile')) await ctx.stage.add('mat-pile', '', PILE, { size: [56, 40], layer: 'front' });
-    return kidsWaiting(ctx).length;
-  },
-  ready: (ctx) => ctx.q.pile.length,
-  received: (ctx) => kidsWaiting(ctx).length - withoutMat(ctx).length,
-  waiting: withoutMat,
-  recipients: kidsWaiting,
-  setReady: (ctx, k) => pileReady(ctx, k),
-  // Mats out of the box onto the grass by it, one per tap (or drag).
-  putOut: (ctx) => ({ kind: 'putOut', from: 'mat-box', to: 'mat-pile', picture: STEP_PICTURES.mat(0), max: 8, onPut: (at) => pileReady(ctx, ctx.q.pile.length + 1, at) }),
-  // Everybody in the line who has none takes one, from the front.
-  async handOut(ctx) {
-    for (const c of withoutMat(ctx)) if (!(await takeMat(ctx, c))) break;
-  },
-  // Each child without a mat gets one, one by one; the child hands them out, and the friends help.
-  async oneEach(ctx, count) {
-    const q = ctx.q;
-    await pileReady(ctx, withoutMat(ctx).length);
-    await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...q.pile], targets: () => withoutMat(ctx), onFeed: async (id, c) => { if (await takeMat(ctx, c, id)) await count(); }, until: () => !q.pile.length || !withoutMat(ctx).length });
-    for (const c of withoutMat(ctx)) { if (!q.pile.length) await pileReady(ctx, 1); if (await takeMat(ctx, c)) await count(); }
-  },
-  piko,
-  guest,
-  say: (ctx, who, v, o = {}) => ctx.say(who, fillLine(ctx, one(ctx, v)), { keep: true, ...o }),
-  line: matsLine,
-  callGuest,
-  numberSay: (n) => L().matsLadder.total(n),
-  cards: (ctx, f) => numberCards(f.n, f.shift, { min: 1, max: 9 }),
-});
-
-// Some children come and join the line, or some go home. How many are waiting now? Everybody waiting needs a mat,
-// and the guest brings the child's number (plans/playground-teacher-report.md, A5). (Eulentour r.kommen*,
-// r.gehen*, r.wieJetzt, r.wieNoch)
 events['slide-mats.come'] = {
+  ladder: true,
   async show(ctx) {
-    // One comes (several at once is struck, the flow of 10 December 2026).
-    const m = kidsWaiting(ctx).length, k = 1;
-    await tell(ctx, k === 1 ? 'moreComeOne' : 'moreCome');
-    for (let i = 0; i < k; i++) {
-      const c = await newKid(ctx, OFF.left);
-      ctx.q.line.push(c);
-      await ctx.stage.walk(c, spotFor(ctx, c), 1300);
+    return { set: false, shown: false, doubted: false, arrived: false, shift: Math.floor(ctx.random() * 3), vars: {} };
+  },
+
+  async level(ctx, level, { first }) {
+    const f = ctx.facts, q = ctx.q;
+    if (!f.set) {
+      f.set = true;
+      // Everybody in the line takes a mat and climbs up, without a question.
+      ctx.stage.point?.('mat-box');
+      await pikoSays(ctx, oneMore().takeYours);
+      for (const c of withoutMat(ctx)) await giveMat(ctx, c);
+      const m = kidsWaiting(ctx).length, n = m + 1;
+      // The guest's number: right about half the time; else it forgot the new child, or added two.
+      const right = ctx.roles.includes('guest') && ctx.guestRight();
+      const mistake = right ? null : ctx.random() < 0.6 ? 'forgot' : 'tooMany';
+      const claim = !ctx.roles.includes('guest') ? null : right ? n : mistake === 'forgot' ? m : n + 1;
+      // The child who calls, at the edge of the playground.
+      const kid = q.pool.shift();
+      q.kids.push(kid);
+      await ctx.stage.addCharacter(kid, CALLING, `kid${(q.kids.length - 1) % KIDS}`, { standing: true });
+      await ctx.stage.say(kid, ctx.pick(oneMore().kidCalls));
+      Object.assign(f, { m, n, kid, claim, mistake });
     }
-    await guestSays(ctx, L().needsMatToo);
-    return { m, k, n: m + k, shift: Math.floor(ctx.random() * 3) };
+    // Below the main task the child is already there.
+    if (level >= 1) await arrive(ctx);
+    if (first || f.shown || f.doubted) return;
+    if (level === 1) await guestSays(ctx, oneMore().hintNow);
+    if (level === 2) await guestSays(ctx, oneMore().hintCount);
   },
+
   questions: {
-    'N9-more:recognize': (ctx) => (ctx.facts.k === 1 ? {
-      vars: { m: ctx.facts.m },
-      answer: { kind: 'number', options: numberCards(ctx.facts.n, ctx.facts.shift, { min: 1, max: 9 }) },
-      correct: ctx.facts.n, say: (v) => L().numberSay(v),
-    } : null),
+    'N9-more:predict': (ctx, f = ctx.facts) => ({
+      vars: { n: f.m }, answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1, max: 9 }) }, correct: f.n, say: (v) => L().numberSay(v),
+    }),
+    'N9-more:check': (ctx, f = ctx.facts) => (f.claim == null ? null : {
+      who: 'guest', vars: { n: f.m, m: f.claim }, claim: ctx.pick(oneMore().claimNeed(f.claim)), answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (yes) => oneMore().right(yes),
+    }),
+    'N6:recognize': (ctx, f = ctx.facts) => ({
+      answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1, max: 9 }) }, correct: f.n, say: (v) => L().numberSay(v),
+    }),
+    // Counting the children in the line together: every tap anywhere is the next child, Piko counts along.
+    'N4:do': (ctx) => ({ answer: { kind: 'countAlong', ids: kidsWaiting(ctx), countAloud: true }, check: (v) => v?.counted === ctx.facts.n }),
   },
+
   async reveal(ctx, result) {
-    await matsFor(ctx, result, ctx.facts.n, async () => {
-      // Counted on over the newcomers: the ones who were waiting already, then every newcomer by hand.
-      const kids = kidsWaiting(ctx), { m } = ctx.facts;
-      ctx.stage.point?.(kids[m - 1]);
-      await pikoSays(ctx, L().countOnFrom(m));
-      ctx.invited = true;
-      await countTogether(ctx, kids.slice(m), { from: m + 1 });
-    });
+    const f = ctx.facts, level = ctx.level, v = result && !result.none ? result.value : null;
+    if (level === 0 && result?.type === 'N9-more:check') {
+      if (v === false) { f.doubted = true; await arrive(ctx); return 2; }
+      if (await tryMats(ctx, f.claim)) return true;
+      await guestSays(ctx, oneMore().mistake[f.mistake ?? 'forgot']);
+      f.shown = true;
+      await ctx.lookTogether();
+      return 2;
+    }
+    if (level <= 1) {
+      if (typeof v !== 'number') return false;
+      if (await tryMats(ctx, v)) return true;
+      f.shown = true;
+      await ctx.lookTogether();
+      return 2;
+    }
+    if (level === 2) {
+      if (result?.value?.counted !== f.n) return false;
+      await pikoSays(ctx, L().nowWaiting(f.n));
+      await fixMats(ctx);
+      return true;
+    }
+    // The lowest level: Piko counts the children in the line aloud, pointing at each.
+    for (const [i, c] of kidsWaiting(ctx).entries()) await ctx.say(piko(ctx), `${Word(i + 1)}.`, { keep: true, at: c });
+    await pikoSays(ctx, L().nowWaiting(f.n));
+    await fixMats(ctx);
+    return true;
+  },
+
+  // A rightly doubted claim of the guest is the main task solved, even though we counted afterwards.
+  solvedOn: (ctx, level) => (ctx.facts.doubted && ctx.facts.claim !== ctx.facts.n ? 0 : level),
+
+  async solved(ctx) {
+    await arrive(ctx);
+    await fixMats(ctx);
+    await pikoSays(ctx, oneMore().result(ctx.facts.m, ctx.facts.n));
   },
 };
 
@@ -604,8 +663,8 @@ const STATIONS = {
   // 8: when is it my turn? We queue up at the back first (you always join at the back), then: who slides first;
   // who slides as the second, or the guest's place in the line.
   'slide-turn': { scenes: ['slide-turn.front', 'slide-turn.move-up'], must: ['slide-turn.move-up'], joined: true },
-  // 8c: a mat for everybody in the line. How many are in it; one slides, one comes.
-  'slide-mats': { scenes: ['slide-mats.mats', 'slide-mats.go', 'slide-mats.come'], must: ['slide-mats.mats'], joined: false, why: true, climb: true, ups: ['slide-mats.go', 'slide-mats.come'] },
+  // 8c: one more child is coming: how many mats then? From 5, one goes home.
+  'slide-mats': { scenes: ['slide-mats.come', 'slide-mats.go'], must: ['slide-mats.come'], joined: false, why: true, climb: true, ups: ['slide-mats.go'] },
 };
 
 function slideScript(activity) {

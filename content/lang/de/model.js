@@ -130,9 +130,9 @@ export const activities = {
     tip: 'Fragen Sie in der Schlange beim Bäcker oder an der Rutsche: An welcher Stelle stehen wir? Wer ist vor uns dran?',
   },
   'slide-mats': {
-    name: 'Matten für die Rutsche',
-    why: 'Für jedes Kind eine Matte: Wer zählt, wie viele warten, weiß, wie viele Matten man braucht. Kommt eins dazu, braucht man eine mehr.',
-    tip: 'Fragen Sie beim Tischdecken: Wie viele sind wir? Wie viele Teller brauchen wir? Und wenn Oma noch kommt?',
+    name: 'Noch einer zum Rutschen',
+    why: 'Drei Kinder warten, und eins kommt noch: Ihr Kind überlegt, wie viele es dann sind, bevor das Kind da ist. Einer mehr ist die nächste Zahl.',
+    tip: 'Wenn gleich jemand dazukommt, fragen Sie: Wie viele sind wir dann? Und wie viele Teller brauchen wir?',
   },
   'ice-cream-van': {
     name: 'Am Eiswagen',
