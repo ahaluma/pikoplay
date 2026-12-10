@@ -97,6 +97,7 @@
  "src/stage/figures.js",
  "src/stage/input.js",
  "src/stage/packs.js",
+ "src/stage/pointer.js",
  "src/stage/script-stage.js",
  "src/stage/speech.js",
  "src/stage/stage.js",

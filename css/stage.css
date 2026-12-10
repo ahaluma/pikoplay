@@ -112,3 +112,8 @@ body{background:var(--sky);color:var(--ink);font:17px/1.45 Fredoka,ui-rounded,sy
 @media (orientation:portrait){
   #app{inset:auto;top:0;left:100vw;width:100vh;height:100vw;width:100dvh;transform-origin:0 0;transform:rotate(90deg)}
 }
+/* The pointer (src/stage/pointer.js): a character points at what it talks about, in its own colour. Never
+   golden: gold stays the tap help. It fades in; the thing it points at hops once. */
+.pointer{pointer-events:none;animation:pop .25s ease-out}
+.thing>g.pointed{animation:pointed .45s ease-out;transform-box:fill-box;transform-origin:center bottom}
+@keyframes pointed{40%{transform:translateY(-10px)}}

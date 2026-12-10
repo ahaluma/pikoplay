@@ -47,6 +47,8 @@ export function fakeStage({ answer = null } = {}) {
     scale() {},
     where(id) { return things.get(id)?.at; },
     point() {},
+    pointWith(c, at) { if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ points: c, at }); },
+    unpointWith() {},
     nod() {},
     async gesture() {},
     look() {},
