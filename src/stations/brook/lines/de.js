@@ -29,8 +29,15 @@ export default {
   // ---------- Sortieren (Eulentour sort.*)
   muddled: ['Die Latten liegen alle durcheinander. So finden wir nie die richtige.', 'So ein Durcheinander. So finden wir keine.'],
   iSort: ['Ich lege gleiche Farben zusammen.', 'Ich sortiere sie.'],
-  sorted: (c) => `Jetzt liegt ${cap(F[c])} bei ${cap(F[c])}.`,
-  claimSorted: 'Jetzt ist alles sortiert.',
+  ownCloth: ['Jede Farbe kommt auf ihr Tuch.', 'Jede Farbe hat ihr eigenes Tuch.'],
+  // Das Ergebnis nach dem Sortieren (Eulentour sort.gut, für alle Farben).
+  sorted: (cs) => `Jetzt liegt ${list(cs.map((c) => `${cap(F[c])} bei ${cap(F[c])}`))}.`,
+  claimSorted: ['Ich glaube, jetzt ist alles sortiert.', 'Ich glaube, jetzt liegt alles auf dem richtigen Tuch.'],
+  sortedSay: (yes) => (yes ? 'Ja, die sind sortiert.' : 'Ich glaube, die sind nicht sortiert.'),
+  iSortRest: 'Die übrigen lege ich auf ihre Tücher.',
+  takeCloths: ['Ich trage die Tücher zum Geländer.', 'Ich bringe die Tücher zum Geländer.'],
+  noticeCloth: (c, m) => [`Da liegt ja eine ${FE[c]} bei den ${FEN[m]}!`, `Oh, eine ${FE[c]} liegt bei den ${FEN[m]}!`],
+  lookCloths: ['Schauen wir die Tücher zusammen an.', 'Schauen wir uns die Tücher zusammen an?'],
   toItsOwn: (c) => `Die ${FE[c]} zu den ${FEN[c]}.`,
 
   // ---------- Das Geländer (Eulentour gel.*)
@@ -58,6 +65,25 @@ export default {
   likePlan: 'Jetzt sieht es aus wie auf dem Plan.',
   whole: 'Das Geländer ist wieder ganz.',
   iPutIn: 'Ich setze sie ein.',
+
+  // ---------- Piko als Lehrerin: ausprobieren und die Farben zusammen sagen (plans/brook-teacher-report.md)
+  fetchNext: ['Ich hole die nächste Latte.', 'Ich hole gleich die nächste Latte.'],
+  endFirst: ['Die letzte Latte setzen wir zuerst ein. Die hält das Geländer am Pfosten.', 'Die letzte Latte kommt zuerst hinein. Die hält das Geländer am Pfosten.'],
+  iSwap: ['Die tausche ich aus.', 'Die tausche ich gleich aus.'],
+  noticePlan: ['Hier ist es anders als auf dem Plan.', 'Oh, hier sieht es nicht aus wie auf dem Plan.'],
+  noticeRow: ['Hier stimmt etwas nicht.', 'Hm, hier stimmt etwas nicht.'],
+  noticeTwo: ['Jetzt passen ja zwei nicht!', 'Oh, jetzt passen zwei nicht!'],
+  sayTogether: ['Sagen wir die Farben zusammen, von links? Du tippst, und ich sage mit.', 'Wir sagen die Farben zusammen, von links. Du tippst, und ich sage mit.'],
+  outThis: 'Die hier kommt heraus.',
+  outThese: 'Die hier kommen heraus.',
+  fillAgain: ['Setzt du Latten in die Lücken?', 'Füllst du die Lücken?'],
+  iHelp: ['Ich helfe mit.', 'Ich helfe dir.'],
+  mistakeMixed: ['Ach, die habe ich verwechselt.', 'Hoppla, die habe ich verwechselt.'],
+  // Die Ergebnisse, nach jeder Antwort gesagt.
+  rowThen: (cs, c) => `${cap(cs.map((x) => F[x]).join(', '))}. Dann kommt ${F[c]}.`,
+  atEnd: (cs, c) => `${cap(cs.map((x) => F[x]).join(', '))}. Ans Ende kommt ${F[c]}.`,
+  rowFits: (cs) => `${cap(cs.map((x) => F[x]).join(', '))}. Jetzt passt es.`,
+  transferDone: (old, c) => `${cap(F[c])} kommt überall hin, wo ${F[old]} war. Das gleiche Muster.`,
 
   // ---------- Immer wieder (Eulentour gel.kern2, gel.kern3)
   coreSay: (cs) => `${cap(list(cs.map((c) => F[c])))}.`,
