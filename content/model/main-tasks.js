@@ -66,23 +66,24 @@ export default [
     played: true,
   },
   {
-    // Feeding at the pasture (5a): one piece of apple for each animal, as at the pond. Above it: several come or go
-    // (the later events of the visit), and some are behind the shed (5b, from 5½).
+    // The farmer lets more out (5a, the addition since 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md):
+    // some graze, more come out of the shed; how many will there be then (N16)? Below it: they come out and the
+    // child says how many there are now (N6), counting them together (N4), at last Piko counts. Above it: some go
+    // back in (the later event of the visit, N17), and some are behind the shed (5b, from 5½).
     activity: 'meadow',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'add-to',
+    main: { apply: 'N16:predict', check: 'N16:check' },
     down: [
-      { question: 'N6:recognize', hint: 'I would need to know how many animals there are first.' },
+      { question: 'N6:recognize', hint: 'I cannot picture that.' },
       { question: 'N4:do', hint: 'Now I do not know how many there are.' },
-      { question: null, hint: 'Who has a piece already, and who not?', always: true },
+      { question: null, hint: 'Piko counts them.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [3, 5, 10],
+    entry: [[0, 2], [4, 1], [4.5, 0]],
+    ranges: [3, 5],
     start: [[0, 3], [5, 5]],
-    top: [[0, 5], [5, 10]],
+    top: [[0, 3], [5, 5]],
     up: [
-      { event: 'meadow.several-come', age: 4, after: 3 },
-      { event: 'meadow.several-go', age: 4, after: 3 },
+      { event: 'meadow.several-go', age: 5, after: 3 },
       { activity: 'all-there', age: 5.5, after: 5 },
     ],
     played: true,

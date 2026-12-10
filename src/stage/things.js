@@ -543,6 +543,15 @@ export const plankSize = (i) => [Math.max(6, i) * 3, 13];
 // What somebody brought to the meadow for the animals: a whole apple, or a few blueberries for the blackbirds.
 Object.assign(PICTURE, {
   'whole-apple': () => '<ellipse cx="0" cy="13" rx="11" ry="3" fill="#0002"/><path d="M0 -8 Q-14 -14 -14 0 Q-14 13 -4 13 Q0 11 4 13 Q14 13 14 0 Q14 -14 0 -8Z" fill="#e2393b" stroke="#b5262a" stroke-width="2"/><path d="M0 -8 Q1 -15 5 -17" fill="none" stroke="#5a3a22" stroke-width="2.4" stroke-linecap="round"/><path d="M4 -14 Q11 -19 14 -13 Q8 -10 4 -14Z" fill="#6fae3c"/><path d="M-8 -4 Q-9 2 -6 6" fill="none" stroke="#fff8" stroke-width="2.4" stroke-linecap="round"/>',
+  // Chalk lines on the shed wall, one for each animal, every fifth across the four before (the pasture's tally).
+  tally: (n = 0) => {
+    const groups = Math.ceil(n / 5), lines = [];
+    for (let i = 0; i < n; i++) {
+      const x0 = -12 - (groups - 1) * 15 + Math.floor(i / 5) * 30, j = i % 5;
+      lines.push(j < 4 ? `<path d="M${x0 + j * 7} -12 V12"/>` : `<path d="M${x0 - 4} 9 L${x0 + 25} -9"/>`);
+    }
+    return `<g fill="none" stroke="#f6f3ea" stroke-width="3.2" stroke-linecap="round" opacity=".92">${lines.join('')}</g>`;
+  },
   berries: () => '<ellipse cx="0" cy="9" rx="15" ry="3.5" fill="#0002"/><g fill="#3f4f9e" stroke="#2c3874" stroke-width="1.8"><circle cx="-8" cy="2" r="6.5"/><circle cx="8" cy="2" r="6.5"/><circle cx="0" cy="-5" r="6.5"/></g><g fill="#fff" opacity=".35"><circle cx="-10" cy="0" r="1.8"/><circle cx="6" cy="0" r="1.8"/><circle cx="-2" cy="-7" r="1.8"/></g>',
 });
 // These animals are drawn from the side with the beak to the left; they turn to where they swim or fly.
@@ -567,7 +576,7 @@ export const THING_SIZE = {
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
-  'whole-apple': [16, 18], berries: [18, 14],
+  'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
   plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'sun-hat': [24, 14], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],

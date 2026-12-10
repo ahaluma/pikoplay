@@ -205,9 +205,9 @@ export const activities = {
     tip: 'Bauen Sie zusammen einen Turm und fragen Sie: Welcher Klotz kommt nach unten? Warum geht der Ball nicht?',
   },
   meadow: {
-    name: 'Kommen und gehen',
-    why: 'Wenn mehrere Tiere kommen oder gehen, sieht Ihr Kind, wie sich die Zahl ändert, und rechnet dazu und weg, noch ganz ohne Plus und Minus.',
-    tip: 'Wenn Sie draußen Vögel oder Tiere sehen, fragen Sie: Wie viele sind das? Und wenn zwei dazukommen: Wie viele sind es jetzt?',
+    name: 'Der Bauer lässt noch welche heraus',
+    why: 'Drei Schafe sind draußen, zwei kommen noch: Wie viele sind es dann? Ihr Kind rechnet dazu, bevor es das Ergebnis sieht, und die Kreidestriche des Bauern zeigen, ob es passt. Später gehen ein paar wieder hinein, und Ihr Kind nimmt weg.',
+    tip: 'Wenn noch Gäste an den Tisch kommen, fragen Sie vorher: Wie viele sind wir dann? Und dann zählen Sie gemeinsam nach.',
   },
   'all-there': {
     name: 'Sind alle da?',

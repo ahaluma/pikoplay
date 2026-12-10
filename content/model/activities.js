@@ -121,37 +121,30 @@ export default [
     ],
   },
   {
-    // Feeding at the pasture (station 5a of the flow of 10 December 2026; the ladder of
-    // plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js): sheep, cows or blackbirds, one kind per
-    // visit, and every animal gets a piece of the apple (a berry for blackbirds). The main task: the child puts the
-    // pieces on the fence. When it does not fit: say how many animals, count them together, bring each its piece.
-    // Above it, once the main task is secure: several come out of the shed or go in (N16 add to, N17 take away).
+    // The farmer lets more out (station 5a, the addition since 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md).
     id: 'meadow',
-    name: 'Feeding at the pasture',
+    name: 'The farmer lets more out',
     station: 'pasture',
     setting: 'meadow',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5, 10],
-    occasions: ['Sheep, cows or blackbirds are on the pasture today.', 'Somebody brought an apple for the animals: one piece for each.'],
+    ranges: [3, 5],
+    occasions: ['Tonight the farmer takes the animals back in, and he lets some more out first.', 'The farmer needs to know how many animals are out.'],
     orders: [
-      // Feeding first. Then, as levels up, several come and several go, in either order.
-      ['meadow.feed', 'meadow.several-come', 'meadow.several-go'],
-      ['meadow.feed', 'meadow.several-go', 'meadow.several-come'],
+      // The farmer lets more out first. Then, as a level up, some go back in.
+      ['meadow.let-out', 'meadow.several-go'],
     ],
     parents: {
-      why: 'One piece of apple for each animal: your child finds out how many animals there are and puts out just as many pieces. Later, when several come or go, your child sees how the number changes, and adds or takes away without writing a sum.',
-      tip: 'When you feed animals or hand things out, let your child get them ready first: one for each. And when two more come, how many do we need now?',
+      why: 'Three sheep are out, two more come: how many then? Your child adds before seeing the result, and the farmer\'s chalk lines show whether it fits. Later some go back in, and your child takes away.',
+      tip: 'When more people join at the table or more cars park, ask first: how many will there be then? Then count together.',
     },
     open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the blackbirds hop about.' }],
-    end: 'the animals graze on, and the friends go on',
+    end: 'the farmer knows how many are out, and the friends go on',
     events: [
-      { id: 'meadow.feed', what: 'Every animal on the meadow should get one piece of apple (one berry). The child puts the pieces on the fence (or the guest does and asks if it is enough), then the animals come and eat. If one waits or a piece is left: how many animals are there; if that does not fit either, they are counted together; at last each gets its piece one by one.',
-        questions: [...ranged('N8-same:apply'), ...ranged('N8-same:check'), ...ranged('N6:recognize'), ...ranged('N4:do')], layout: 'spread', required: true },
-      { id: 'meadow.several-come', what: 'Several animals come out of the shed. How many are on the meadow now, or will there be? One piece for each.',
-        questions: [...ranged('N16:apply'), ...ranged('N16:predict'), ...ranged('N16:check'), ...ranged('N16:do', [3, 5])], layout: 'spread', arriving: true },
-      { id: 'meadow.several-go', what: 'Several animals go into the shed or fly away. How many are left on the meadow, or will be? One piece for each.',
-        questions: [...ranged('N17:apply'), ...ranged('N17:predict'), ...ranged('N17:check')], layout: 'spread', arriving: true },
+      { id: 'meadow.let-out', what: 'Tonight the farmer takes them all back into the shed and must know how many are out. Some graze, more wait in the door (or fly over, for the bird count): how many will there be then (or the guest says how many and asks)? The farmer puts the number as chalk lines on the shed wall, then they come out. Lines and animals do not match: the guest notices, the farmer wipes the lines off. Levels down: they come out and the child says how many there are now; they are counted together; Piko counts.',
+        questions: [...ranged('N16:predict', [3, 5]), ...ranged('N16:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'spread', required: true },
+      { id: 'meadow.several-go', what: 'From 5: some go back into the shed or fly away. How many are left out? The farmer changes his lines; when they do not match, the animals are counted together.',
+        questions: [...ranged('N17:apply', [3, 5]), ...ranged('N17:predict', [3, 5]), ...ranged('N17:check', [3, 5])], layout: 'spread', arriving: true },
     ],
   },
   {
