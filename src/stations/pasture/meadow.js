@@ -264,6 +264,11 @@ async function feed(ctx, k, {
       await Promise.all(more.map((id, j) => ctx.stage.move(id, at.eat(kind, slot(n + j)), 800)));
       for (const [j, id] of more.entries()) { ctx.stage.remove(left[j]); ctx.stage.nod?.(id); }
       eaters.push(...more);
+      // The count ended before they came: we count on with the ones who came out, so it ends with the total.
+      if (counted) {
+        await countTogether(ctx, more, eaters.length - more.length + 1);
+        await pikoSays(ctx, L().are(eaters.length, kind));
+      }
     } else {
       await guestSays(ctx, L().keepIt(left.length));
       for (const id of left) { await ctx.stage.move(id, ctx.stage.where?.('gift') ?? ON_FENCE, 280); ctx.stage.remove(id); }

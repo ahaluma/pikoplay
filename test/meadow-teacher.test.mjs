@@ -152,3 +152,32 @@ test('nobody agrees, says "Let\'s check." or praises, and the German is German',
     }
   }
 });
+
+test('when more come out of the door for pieces left over, the count goes on with them and ends with the total', async () => {
+  let seen = 0;
+  // The child lets out only one animal, so pieces are left over.
+  const once = async (spec, first) => (spec.kind === 'putOut' ? (await spec.onPut?.(), 1) : first(spec));
+  for (let seed = 1; seed <= 300; seed++) {
+    const { said } = await visit(seed, { answer: once });
+    const texts = said.map((l) => l.text ?? '');
+    texts.forEach((t, i) => {
+      if (!/still waiting at the door\.$/.test(t)) return;
+      const r = texts.findIndex((x, j) => j > i && /^\w+ (sheep|cows?|blackbirds?), \w+ (pieces?|berry|berries)\. One for each\.$/.test(x));
+      if (r < 0) return;
+      const total = texts[r].split(' ')[0];
+      // Before the result, Piko says the total the count ended with ("Three cows."), not only the count before.
+      assert.ok(texts.slice(i, r).some((x) => new RegExp(`^${total} (sheep|cows?|blackbirds?)\\.$`).test(x)), `seed ${seed}: ${texts.slice(i - 4, r + 1).join(' | ')}`);
+      seen += 1;
+    });
+  }
+  assert.ok(seen > 3, `seen ${seen}`);
+});
+
+test('the ones going into the shed are not told goodbye in the middle of the visit', async () => {
+  for (let seed = 1; seed <= 120; seed++) {
+    const { said } = await visit(seed);
+    const texts = said.map((l) => l.text ?? '');
+    const last = texts.length - 4;
+    texts.forEach((t, i) => assert.ok(i >= last || !/^Bye, (sheep|cows|blackbirds)!$/.test(t), `seed ${seed}: "${t}" at ${i} of ${texts.length}`));
+  }
+});
