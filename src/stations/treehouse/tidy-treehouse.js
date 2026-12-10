@@ -22,6 +22,7 @@ import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
 import * as colours from './colour-game.js';
+import * as dice from './dice-game.js';
 import { STAND, BELOW, HATCH, SLOT, NEST, TRACK, HOLLOW, TRAY, IN_TRAY, BASKET, READY, READY_AT, PICTURES as P, SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
@@ -275,6 +276,11 @@ export default {
       await colours.play(ctx);
       await colours.finish(ctx);
       await colours.putAway(ctx);
+    } else if (game === 'dice') {
+      await dice.setUp(ctx, size);
+      await dice.play(ctx);
+      await dice.finish(ctx);
+      await dice.putAway(ctx);
     } else if (game === 'beads') {
       await beads.setUp(ctx, size);
       await beads.play(ctx);

@@ -2,11 +2,12 @@
 // (js/stationen/baumhaus/saetze.js und saetze-alter.js: heute.*, ku.*, ta.*, d.*, me.*, w.*, pe.*); die Eule heißt hier Piko.
 // Dieselben Schlüssel wie game-lines/en.js. Im Baumhaus sind nur Piko und die Figur des Spielers; die Figur des
 // Spielers sagt nur, was das Kind antwortet.
+import { word, Word } from '../../../play/visit.js';
 export default {
   words: { things: 'Kugeln', singular: { Kugeln: 'Kugel', Perlen: 'Perle' } },
   things: { balls: 'Kugeln', pairs: 'Paare', beads: 'Perlen' },
   // ---------- Ein Spiel (Eulentour heute.*)
-  today: { balls: 'Heute nehmen wir die Kugeln.', cards: 'Heute nehmen wir die Karten.', beads: 'Heute nehmen wir die Perlen.', colours: 'Heute raten wir Farben.' },
+  today: { balls: 'Heute nehmen wir die Kugeln.', cards: 'Heute nehmen wir die Karten.', beads: 'Heute nehmen wir die Perlen.', colours: 'Heute raten wir Farben.', dice: 'Heute spielen wir das Würfelspiel.' },
   // ---------- Der Kugelautomat (Eulentour ku.*)
   rules: {
     little: ['Blau für dich. Rot für mich.'],
@@ -75,7 +76,7 @@ export default {
   },
   // ---------- Welches Spiel (Eulentour w.*)
   which: ['Welches Spiel spielen wir?'],
-  take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.', colours: 'Ich möchte Farben raten.' },
+  take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.', colours: 'Ich möchte Farben raten.', dice: 'Ich nehme das Würfelspiel.' },
   then: ['Dann spielen wir das.'],
   starBoth: ['Wir bekommen beide einen Stern.', 'Für jeden von uns kommt ein Stern an die Tafel.'],
   // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
@@ -128,6 +129,32 @@ export default {
     : `Du hast ${pairsN(me)}, ich ${pairsN(other)}. ${kind === 'me' ? 'Du hast mehr.' : kind === 'other' ? 'Ich habe mehr.' : 'Wir haben gleich viele.'}`),
   myPairs: (n) => `Ich habe ${pairsN(n)}.`,
   guestMost: ['{who} hat die meisten Paare gefunden.'],
+  // ---------- Das Würfelspiel (17d)
+  takeBox: { 0: 'Ich nehme die Kugeln.', 1: 'Ich nehme die Schachtel mit den Karten.' },
+  cardsOrDice: ['Spielen wir Memory oder das Würfelspiel?', 'In der Schachtel sind zwei Spiele. Memory oder Würfelspiel?'],
+  iChoose: ['Ich habe beim Würfelspiel gewonnen. Ich darf aussuchen.', 'Heute darf ich aussuchen.'],
+  youChoose: ['Du hast beim Würfelspiel gewonnen. Du darfst aussuchen.', 'Heute suchst du aus.'],
+  diceRule: {
+    little: ['Wir würfeln und ziehen so viele Felder weiter.'],
+    middle: ['Wir würfeln und ziehen so viele Felder weiter.'],
+    big: ['Wir würfeln. So viele Punkte, so viele Felder geht die Figur weiter.'],
+    school: ['Wir würfeln. So viele Punkte der Würfel zeigt, so viele Felder zieht die Figur weiter.'],
+  },
+  diceWin: ['Wer zuerst am Ziel ist, darf beim nächsten Mal das Spiel aussuchen.'],
+  youRoll: ['Du würfelst.', 'Tipp, dann rollt der Würfel.'],
+  iRoll: ['Jetzt würfle ich.', 'Ich bin mit Würfeln dran.'],
+  diceWon: { me: ['Du bist zuerst am Ziel. Beim nächsten Mal suchst du das Spiel aus.'], piko: ['Ich bin zuerst am Ziel. Beim nächsten Mal suche ich das Spiel aus.'], guest: ['Ich bin zuerst am Ziel! Beim nächsten Mal suche ich aus.'] },
+  dotsSay: (n) => (n === 1 ? 'Ein Punkt.' : `${Word(n)} Punkte.`),
+  dots: (n) => (n === 1 ? 'Ein Punkt.' : `${Word(n)} Punkte.`),
+  dotsFields: (n) => (n === 1 ? 'Ein Punkt, ein Feld.' : `${Word(n)} Punkte, ${word(n)} Felder.`),
+  landSay: (i) => `Auf Feld ${word(i)}.`,
+  countOn: (k, m, to) => `${Word(k)} und ${word(m)}, ${word(to)}.`,
+  guestWonders: ['Hm, zeigt der Würfel so viele Punkte?', 'Waren das so viele Punkte?'],
+  guestWondersOn: ['Hm, waren das so viele Felder?', 'Ist die Figur so weit gegangen?'],
+  countDots: ['Zählen wir die Punkte zusammen?', 'Wir zählen die Punkte zusammen.'],
+  fieldByField: ['Zurück, und jetzt Feld für Feld.', 'Die Figur geht zurück. Jetzt ziehen wir Feld für Feld.'],
+  countOnFrom: (k) => `Du stehst auf Feld ${word(k)}. Von da zählen wir weiter.`,
+  countWord: (n) => `${Word(n)}.`,
   // ---------- Perlen verstecken (Eulentour pe.*)
   beadsOn: (n) => `An der Kette sind ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n} Perlen.`,
   cover: {
@@ -162,7 +189,7 @@ export default {
   },
   // ---------- Rate die Farbe (neu, die Idee des Nutzers vom 9. Dezember 2026; nicht aus Eulentour)
   raceOrColours: ['Spielen wir Wettrennen oder Farben raten?', 'In der Kiste sind zwei Spiele. Spielen wir Wettrennen oder Farben raten?'],
-  takeMachine: { balls: 'Ich möchte Wettrennen spielen.', colours: 'Ich möchte Farben raten.' },
+  takeMachine: { balls: 'Ich möchte Wettrennen spielen.', colours: 'Ich möchte Farben raten.', cards: 'Ich möchte Memory spielen.', dice: 'Ich möchte das Würfelspiel spielen.' },
   colourRule: {
     little: ['Wir raten die Farbe. Wenn du richtig rätst, darfst du die Kugel behalten.'],
     middle: ['Wir raten, welche Farbe herauskommt. Wer richtig rät, behält die Kugel.'],

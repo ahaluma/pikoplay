@@ -13,12 +13,15 @@ export const L = () => linesFor(LINES);
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 // How long Piko waits for the child's turn before she takes it for the child.
 export const TURN_MS = 15000;
-// The games, in order; the chalkboard of a game has its number. The boxes on the shelf: 0 balls, 1 cards, 2 beads;
-// both games at the machine (the race and guessing the colour) live in the ball box.
+// The games with a chalkboard, in order; the chalkboard of a game has its number. The boxes on the shelf: 0 balls,
+// 1 cards, 2 beads; both games at the machine (the race and guessing the colour) live in the ball box, memory and
+// the dice game in the box of cards. The dice game has no chalkboard: whoever wins it chooses the next game.
 export const GAMES = ['balls', 'cards', 'beads', 'colours'];
-export const BOX_OF = { balls: 0, cards: 1, beads: 2, colours: 0 };
+export const BOX_OF = { balls: 0, cards: 1, beads: 2, colours: 0, dice: 1 };
 // The games that can be played.
-export const BUILT = ['balls', 'cards', 'beads', 'colours'];
+export const BUILT = ['balls', 'cards', 'beads', 'colours', 'dice'];
+// The picture of each game when a box holds two.
+const CHOICE_PICTURE = { balls: 'race', colours: 'colours', cards: 'cards', dice: 'dice' };
 
 // A line: a string, a list (one is picked) or a table by age group.
 export function line(ctx, v, vars = {}) {
@@ -82,12 +85,22 @@ export function nextGame(ctx) {
   return open[Math.floor(ctx.random() * open.length)] ?? BUILT[0];
 }
 // "Which game shall we play?" The child taps a box on the shelf; the choice is open and not scored. The player's
-// character says it, and Piko agrees. The ball box holds two games: then Piko asks "The race or guessing the
-// colour?", and the child taps one of two pictures. Without a tap, Piko takes the game whose turn it is.
-// (Eulentour w.*)
+// character says it, and Piko agrees. A box with two games: then Piko asks "The race or guessing the colour?" (or
+// "Memory or the dice game?"), and the child taps one of two pictures. Without a tap, Piko takes the game whose
+// turn it is. (Eulentour w.*) Whoever won the dice game last time chooses: the guest or Piko say which game.
 export async function chooseGame(ctx) {
   if (ctx.plan.game) return ctx.plan.game;
+  const chooser = ctx.plan.chooser;
+  ctx.plan.chooser = null;
+  if (chooser && chooser !== 'me' && ctx.roles.includes(chooser)) {
+    const game = nextGame(ctx);
+    await ctx.say(chooser, line(ctx, L().iChoose));
+    await ctx.say(chooser, line(ctx, L().take[game]));
+    if (chooser !== 'piko') await piko(ctx, L().then);
+    return game;
+  }
   await ctx.stage.look('piko', 'player');
+  if (chooser === 'me') await piko(ctx, L().youChoose);
   await piko(ctx, L().which);
   const boxes = [...new Set(BUILT.map((g) => BOX_OF[g]))];
   const tap = await ctx.stage.answer({ kind: 'pick', ids: boxes.map(boxId), wait: TURN_MS * 2 });
@@ -99,18 +112,18 @@ export async function chooseGame(ctx) {
     return inBox[0];
   }
   if (inBox.length > 1) {
-    await ctx.say('player', L().take.balls);
-    return machineGame(ctx);
+    await ctx.say('player', line(ctx, L().takeBox[j]));
+    return boxGame(ctx, inBox);
   }
   const game = nextGame(ctx);
   await piko(ctx, L().take[game]);
   return game;
 }
-// The race or guessing the colour? Two pictures on the rug; without a tap, the one whose turn it is.
-async function machineGame(ctx) {
-  const kinds = ['balls', 'colours'];
-  for (const [i, k] of kinds.entries()) await ctx.stage.add(`choice-${k}`, P.choice(k === 'balls' ? 'race' : 'colours'), CHOICE[i], { size: SIZE.choice, layer: 'front' });
-  await piko(ctx, L().raceOrColours);
+// The race or guessing the colour, memory or the dice game? Two pictures on the rug; without a tap, the one whose
+// turn it is.
+async function boxGame(ctx, kinds) {
+  for (const [i, k] of kinds.entries()) await ctx.stage.add(`choice-${k}`, P.choice(CHOICE_PICTURE[k]), CHOICE[i], { size: SIZE.choice, layer: 'front' });
+  await piko(ctx, kinds.includes('dice') ? L().cardsOrDice : L().raceOrColours);
   const tap = await ctx.stage.answer({ kind: 'pick', ids: kinds.map((k) => `choice-${k}`), wait: TURN_MS * 2 });
   const chosen = typeof tap === 'string' ? tap.split('-')[1] : null;
   for (const k of kinds) ctx.stage.remove(`choice-${k}`);

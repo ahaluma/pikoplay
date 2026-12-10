@@ -1,6 +1,6 @@
 // The treehouse as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/treehouse.js).
-import { layout, place, readyAt, hollowAt, trayAt, cardAt, pairAt, beadAt, starAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
+import { layout, place, readyAt, hollowAt, trayAt, cardAt, pairAt, beadAt, starAt, fieldAt, pieceAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -48,6 +48,12 @@ export const STAR = (side, k) => starAt(side, k);
 // Guessing the colour: the colour buttons (blue, red, yellow), and the two pictures to choose the game at the machine.
 export const GUESS = [0, 1, 2].map((i) => at(`guess:${i}`));
 export const CHOICE = [0, 1].map((i) => at(`choice:${i}`));
+
+// The dice game: the board, the die, field i of a board of n, and where the piece of a side stands on field i.
+export const DICE_BOARD = at('dice:board');
+export const DIE = at('dice:die');
+export const FIELD = (i, n) => fieldAt(i, n);
+export const PIECE = (side, i, n) => pieceAt(side, i, n);
 
 export const PICTURES = TREEHOUSE_PICTURES;
 export const SIZE = { ...TREEHOUSE_SIZE, place: [34, 28] };
