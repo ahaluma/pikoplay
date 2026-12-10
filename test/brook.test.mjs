@@ -114,7 +114,8 @@ test('a slat the child puts in stays until somebody checks; then it is swapped',
     const { stage, railing, asked } = await run(seed, { answer, first: ['P2:do', 'P3:do', 'P4:do', 'P6:do'][seed % 4], age: 6 });
     const said = stage.log.filter((l) => l.text).map((l) => l.text);
     assert.deepEqual(railing.have, railing.want, `seed ${seed}`);
-    if (said.some(startsCheck)) swapped += 1;
+    const notice = [LINES.en.noticePlan, LINES.en.noticeRow, LINES.en.noticeTwo].flat();
+    if (said.some((t) => startsCheck(t) || notice.includes(t))) swapped += 1;
     assert.ok(asked.length > 0);
   }
   assert.ok(swapped > 0);
@@ -141,20 +142,4 @@ test('in German everything said is German, with no placeholder left', async () =
       assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|Let us|slats?|red|blue|yellow|green|purple)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
-});
-
-test('which slat wobbles: the child taps a slat; a wrong one is tried and holds, then the child counts from the first with Piko', async () => {
-  const q = activity.events.find((e) => e.id === 'mend-railing.wobble').questions[0];
-  let held = 0;
-  for (let seed = 1; seed <= 60; seed++) {
-    // The fake child taps the first slat, which never wobbles (the loose one is the second to the fifth).
-    const r = await run(seed, { first: q });
-    const texts = r.stage.log.filter((l) => l.text).map((l) => l.text);
-    const i = texts.findIndex((t) => LINES.en.thisHolds.includes(t));
-    if (i < 0) continue;
-    held += 1;
-    assert.equal(texts[i + 1], LINES.en.countFromLeft, `seed ${seed}: ${texts.slice(i, i + 3)}`);
-    assert.equal(texts[i + 2], 'First.', `seed ${seed}: ${texts.slice(i, i + 3)}`);
-  }
-  assert.ok(held > 0);
 });

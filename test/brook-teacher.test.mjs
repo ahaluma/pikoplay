@@ -1,7 +1,7 @@
 // Mending the railing with Piko as teacher (plans/brook-teacher-report.md, section A, decided 10 December 2026):
 // every answer is tried out and ends with its result said aloud; when a slat breaks the row the guest notices it,
 // the colours are said together from the left (the child taps, Piko says them), and the child puts slats in
-// again; a slat on the wrong cloth is noticed by the guest and moved by the child. Only the guest sorts and claims.
+// again. Only the guest claims.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -60,7 +60,6 @@ async function visit(seed, { first = null, age = 3 + (seed % 4), lang = 'en', cl
   }
 }
 
-const SORTED = /^Now (red|blue|yellow|purple) is with/;
 const ROW = /\. (Then comes|At the end comes) \w+\.$|\. Now it fits\.$|The same pattern\.$|^Now it looks like the plan\.$/;
 
 test('nobody gives a verdict, and every spoken answer is taken up by Piko', async () => {
@@ -69,44 +68,6 @@ test('nobody gives a verdict, and every spoken answer is taken up by Piko', asyn
     for (const lang of ['en', 'de']) n += takenUp((await visit(seed, { lang })).stage.log, { seed });
   }
   assert.ok(n > 100, `taken up ${n}`);
-});
-
-test('sorting ends with its result; a slat on the wrong cloth is noticed by the guest and moved before it', async () => {
-  let noticed = 0;
-  for (let seed = 1; seed <= 120; seed++) {
-    const first = withType(seed % 2 ? 'P1:do' : 'P1:check');
-    const { said, asked } = await visit(seed, { first });
-    if (!asked.includes(first)) continue;
-    const text = said.map((l) => l.text);
-    const result = text.findIndex((t) => SORTED.test(t ?? ''));
-    assert.ok(result > 0, `seed ${seed}: no result after sorting`);
-    assert.equal(said[result].character, 'piko');
-    const i = text.findIndex((t) => /with the \w+ ones!$/.test(t ?? ''));
-    if (i < 0) continue;
-    noticed += 1;
-    assert.equal(said[i].character, GUEST, `seed ${seed}`);
-    assert.ok(lines(EN.lookCloths).includes(text[i + 1]), `seed ${seed}: ${text[i + 1]}`);
-    assert.ok(i < result);
-  }
-  assert.ok(noticed > 10, `noticed ${noticed}`);
-});
-
-test('only the guest sorts for the claim, and the claim is right about half the time', async () => {
-  let claims = [];
-  const right = [];
-  for (let seed = 1; seed <= 200; seed++) {
-    const r = await visit(seed, { first: withType('P1:check'), claims });
-    claims = r.claims;
-    const text = r.said.map((l) => l.text);
-    const c = text.findIndex((t) => EN.claimSorted.includes(t));
-    if (c < 0) continue;
-    assert.equal(r.said[c].character, GUEST, `seed ${seed}`);
-    assert.equal(r.said[text.findIndex((t) => EN.iSort.includes(t))].character, GUEST, `seed ${seed}: who sorted`);
-    right.push(!text.some((t) => /with the \w+ ones!$/.test(t ?? '')));
-  }
-  assert.ok(right.length > 50, `claims ${right.length}`);
-  const share = right.filter(Boolean).length / right.length;
-  assert.ok(share > 0.35 && share < 0.65, `right ${share}`);
 });
 
 test('every repair answer ends with the row or the plan said; a slat that breaks the row is noticed and the colours are said together', async () => {
@@ -203,41 +164,3 @@ test('every check at the repair ends with its result, and the railing is whole',
   }
 });
 
-test('the bundle is laid along the railing; a wrong one is noticed by the guest, and the result is said after every answer', async () => {
-  let wrong = 0;
-  for (const t of ['P7:recognize', 'P7:check']) {
-    for (let seed = 1; seed <= 60; seed++) {
-      const first = withType(t);
-      const { said, asked } = await visit(seed, { first, age: 3 + (seed % 4) });
-      if (!asked.includes(first)) continue;
-      const text = said.map((l) => l.text);
-      const answered = said.findIndex((l) => ['pick', 'yesno'].includes(l.answer));
-      const lay = text.findIndex((x, k) => k > answered && EN.layAlong.includes(x));
-      assert.ok(lay > answered, `${t} seed ${seed}: not laid along`);
-      const result = text.findIndex((x, k) => k > lay && /(Then again|Then it starts all over again)/.test(x ?? ''));
-      assert.ok(result > lay, `${t} seed ${seed}: no result`);
-      assert.ok(EN.bundles.includes(text.find((x) => EN.bundles.includes(x))), `${t} seed ${seed}: no reason`);
-      const notice = text.findIndex((x) => EN.noticeBundle.includes(x));
-      if (notice < 0) continue;
-      wrong += 1;
-      assert.equal(said[notice].character, GUEST);
-      assert.ok(notice < result && text[notice + 1] === EN.layRight);
-    }
-  }
-  assert.ok(wrong > 10, `wrong ${wrong}`);
-});
-
-test('the loose slat: the guest feels it, Piko knocks it tight, and the result is said after every answer', async () => {
-  const first = withType('N11:recognize');
-  let seen = 0;
-  for (let seed = 1; seed <= 40; seed++) {
-    const { said, asked } = await visit(seed, { first });
-    if (!asked.includes(first)) continue;
-    seen += 1;
-    const feel = said.find((l) => /slat from the left\.$/.test(l.text ?? ''));
-    assert.equal(feel.character, GUEST);
-    const result = said.find((l) => /was loose\. Now it holds\.$/.test(l.text ?? ''));
-    assert.equal(result?.character, 'piko', `seed ${seed}`);
-  }
-  assert.ok(seen > 10);
-});

@@ -110,6 +110,7 @@
  "src/stations/brook/phrasings.js",
  "src/stations/brook/phrasings/de.js",
  "src/stations/brook/phrasings/en.js",
+ "src/stations/brook/railing-bundles.js",
  "src/stations/brook/scene.js",
  "src/stations/crossroads/index.js",
  "src/stations/crossroads/lines.js",

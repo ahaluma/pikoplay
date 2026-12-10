@@ -120,8 +120,13 @@ export const activities = {
     why: 'Muster sind Regeln, die man sieht: rot, blau, rot, blau. Wer die Regel sieht, kann weitermachen, Fehler finden und sie mit anderen Farben legen.',
     tip: 'Legen Sie ein Muster mit Löffeln und Gabeln oder bunten Klötzen. Hören Sie in der Mitte auf und fragen Sie: Was kommt als Nächstes?',
   },
+  'railing-bundles': {
+    name: 'Bündel fürs Geländer',
+    why: 'Wer das Stück findet, das immer wiederkommt, hat die Regel des Musters gefunden und kann es so lang legen, wie es sein muss.',
+    tip: 'Legen Sie ein Muster mit Löffeln und Gabeln: Löffel, Gabel, Gabel, Löffel, Gabel, Gabel. Fragen Sie: Welches kleine Stück kommt immer wieder?',
+  },
   'mend-floor': {
-    name: 'Boden reparieren',
+    name: 'Das Loch in der Brücke',
     why: 'Messen fängt mit der Frage an: Wie viele davon passen hinein? Und ein Brett hält nur, wenn es lang genug ist.',
     tip: 'Messen Sie den Tisch mit Löffeln oder ein Zimmer mit Schritten: Wie viele passen? Erst schätzen, dann probieren.',
   },

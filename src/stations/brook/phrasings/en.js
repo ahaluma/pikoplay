@@ -29,18 +29,6 @@ const next = {
 };
 
 export default {
-  'P1:do': {
-    little: ['Put the slats of the same colour together, please.', 'Put slats of one colour together.'],
-    middle: ['Can you put the slats together by colour?', 'Put the slats together by colour, please.'],
-    big: ['The slats are mixed up. Can you put the same colours together?', 'Can you sort the slats by colour?'],
-    school: ['The slats are mixed up. Can you sort them by their colour?', 'Sort the slats, please: the same colours together.'],
-  },
-  'P1:check': {
-    little: ['{who} says the slats are sorted now. Is that right?', '{who} thinks all the slats are sorted. Is that right?'],
-    middle: ['{who} says the slats are sorted by colour. Is that right?', '{who} thinks the same slats are together now. Is that right?'],
-    big: ['{who} looks at the slats and says they are all sorted. Is that right?', '{who} is sure the slats are sorted by colour. Is that right?'],
-    school: ['{who} claims that the slats are sorted by colour. Is that right?', '{who} says slats of the same colour lie together now. Is that right?'],
-  },
   // Two or three slats are missing: the shared wording speaks of one gap.
   'P2:do': {
     little: ['Which slats go in the gaps?', 'Look at the plan. Which slat goes where?'],
@@ -98,12 +86,6 @@ export default {
     big: ['{who} points at a few slats: these come again and again. Is that right?', '{who} is sure that part of the railing repeats. Is that right?'],
     school: ['{who} claims the railing is made of that part again and again. Is that right?', '{who} says those slats keep coming again. Is that right?'],
   },
-  'N11:recognize': {
-    little: ['The first slat is on the left. Which one is the {place}?', 'Start with the first slat on the left. Where is the {place}?'],
-    middle: ['Start at the first slat on the left. Where is the {place}?', 'Count from the first slat on the left. Where is the {place}?'],
-    big: ['The first slat is on the far left. Which one is the {place}?', 'Start counting at the first slat on the left. Which is the {place}?'],
-    school: ['Counting from the first slat on the left, which one is the {place}?', 'Count the slats from the first one on the left. Which one is the {place}?'],
-  },
   'M1:predict': {
     little: ['Which board is long enough?', 'Which board reaches across the hole?'],
     middle: ['Which board is long enough for the hole?', 'Look at both. Which board reaches across the hole?'],
@@ -116,13 +98,6 @@ export default {
     middle: ['One board is this wide. How many fit into the hole?', 'How many boards will fit into the hole?'],
     big: ['One board is this wide. How many boards will fit into the hole?', 'Before we lay them: how many boards will fit into the hole?'],
     school: ['One board is this wide. How many of them will fit into the hole?', 'Think before we lay them. How many boards will fit into the hole?'],
-  },
-  // The new boards are lighter than the old ones.
-  'N18:predict': {
-    little: ['There are {n} old boards and {k} new ones. How many is that altogether?', '{n} boards were already there. Then {k} new ones came. How many boards altogether?'],
-    middle: ['{n} old boards were there. {k} new ones came. How many boards is that altogether?', 'There were {n} boards, and {k} new ones came. How many boards are there now?'],
-    big: ['{n} old boards were there already, and {k} new ones came. How many boards is that altogether?', 'Count on from {n}: {k} new boards came. How many is that altogether?'],
-    school: ['There were {n} old boards already. Count on: {k} new ones came. How many boards is that altogether?', 'Start at {n} and count on {k}. How many boards is that altogether?'],
   },
   'N11:apply': {
     little: ['Count from the left and go to {place}.', 'Count from the left. Can you go to {place}?'],
