@@ -299,10 +299,10 @@ const events = {};
 // child says how many there are now (N6), counting them together (N4), at last Piko counts. The farmer is counted
 // by nobody and counts nothing (ctx.join, maths: false): he writes and wipes.
 //   ctx.v.tally   the number of chalk lines on the wall
-const LET_OUT = { 3: [[1, 2]], 5: [[2, 2], [1, 3], [2, 3], [3, 2]] };
+const LET_OUT = { 3: [[1, 2]], 5: [[2, 2], [1, 3], [2, 3], [3, 2]], 10: [[4, 2], [3, 3], [5, 2], [4, 3], [5, 3], [6, 4]] };
 // How many graze already and how many come, for the range of the visit (small numbers first).
 function letOutNumbers(ctx, range) {
-  const all = LET_OUT[range >= 5 ? 5 : 3], fit = all.filter(([m, k]) => m + k === ctx.world?.animals);
+  const all = LET_OUT[range >= 10 ? 10 : range >= 5 ? 5 : 3], fit = all.filter(([m, k]) => m + k === ctx.world?.animals);
   const [m, k] = ctx.pick(fit.length ? fit : all);
   return { m, k, range };
 }
@@ -369,11 +369,11 @@ events['meadow.let-out'] = {
   },
 
   questions: {
-    'N16:predict': (ctx, f = ctx.facts) => ({ vars: { m: f.m, k: f.k }, answer: { kind: 'number', options: cards(ctx, f.n, 6) }, correct: f.n, say: say.then(ctx) }),
+    'N16:predict': (ctx, f = ctx.facts) => ({ vars: { m: f.m, k: f.k }, answer: { kind: 'number', options: cards(ctx, f.n, f.n > 5 ? 10 : 6) }, correct: f.n, say: say.then(ctx) }),
     'N16:check': (ctx, f = ctx.facts) => (f.claim == null ? null : {
       who: PARTNER, vars: { m: f.m, k: f.k, n: f.claim }, claim: L().claimThen(f.claim, ctx.v.kind), answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (yes) => L().rightSay(yes),
     }),
-    'N6:recognize': (ctx, f = ctx.facts) => ({ answer: { kind: 'number', options: cards(ctx, f.n, 6) }, correct: f.n, say: say.now(ctx) }),
+    'N6:recognize': (ctx, f = ctx.facts) => ({ answer: { kind: 'number', options: cards(ctx, f.n, f.n > 5 ? 10 : 6) }, correct: f.n, say: say.now(ctx) }),
     // Counting together: every tap anywhere is the next animal, Piko counts along.
     'N4:do': (ctx) => ({ answer: { kind: 'countAlong', ids: row(ctx), countAloud: true }, check: (v) => v?.counted === ctx.facts.n }),
   },

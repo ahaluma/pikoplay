@@ -137,6 +137,7 @@ export default {
   allFound: ['Alle Paare sind gefunden.', 'Keine Karte liegt mehr verdeckt da.'],
   claimMore: ['Ich glaube, ich habe mehr Paare.', 'Ich glaube, ich hab mehr.'],
   claimOops: ['Oh, ich habe ja weniger.', 'Oh, da hab ich mich verguckt.'],
+  claimSame: ['Oh, wir haben ja gleich viele.', 'Oh, das ist ja gleich.'],
   oneToOne: ['Ich lege jedem Paar eins gegenüber.', 'Jetzt lege ich immer eins gegenüber.'],
   pickAgain: ['Schau, wo ein Paar allein liegt. Wer hat mehr Paare?', 'Schau, was sich gegenüberliegt. Wer hat mehr?'],
   whoMoreSay: (side, name) => (side === 'me' ? 'Ich habe mehr Paare.' : side === 'piko' ? 'Du hast mehr Paare.' : `${cap(String(name))} hat mehr Paare.`),
