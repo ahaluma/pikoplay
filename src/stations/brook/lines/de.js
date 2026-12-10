@@ -52,6 +52,10 @@ export default {
   sayTogether: ['Sagen wir die Farben zusammen, von links? Du tippst, und ich sage mit.', 'Wir sagen die Farben zusammen, von links. Du tippst, und ich sage mit.'],
   outThis: 'Die hier kommt heraus.',
   outThese: 'Die hier kommen heraus.',
+  // Die Hilfe, wenn eine Latte nicht passt: wie war das, die Farben zusammen sagen, Piko setzt die erste ein.
+  howWasIt: ['Wie war das noch mal?', 'Hm, wie war das noch mal?'],
+  iPutFirst: ['Ich setze die erste Latte ein.', 'Ich fange an, mit der ersten Latte.'],
+  yourNext: ['Und du die nächste.', 'Jetzt du, die nächste.'],
   fillAgain: ['Setzt du Latten in die Lücken?', 'Füllst du die Lücken?'],
   iHelp: ['Ich helfe mit.', 'Ich helfe dir.'],
   mistakeMixed: ['Ach, die habe ich verwechselt.', 'Hoppla, die habe ich verwechselt.'],

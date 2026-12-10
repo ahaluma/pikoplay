@@ -53,6 +53,10 @@ export default {
   sayTogether: ["Shall we say the colours together, from the left? You tap, and I'll say them with you.", "Let's say the colours together, from the left. You tap, and I'll say them with you."],
   outThis: 'This one comes out.',
   outThese: 'These come out.',
+  // The help when a slat does not fit: how did it go, say the colours together, Piko puts in the first.
+  howWasIt: ['How did it go again?', 'Hmm, how did it go again?'],
+  iPutFirst: ["I'll put in the first slat.", "I'll start with the first slat."],
+  yourNext: ['And you the next one.', 'Now you, the next one.'],
   fillAgain: ['Can you put slats into the gaps?', 'Will you fill the gaps?'],
   iHelp: ["I'll help.", "I'll help you."],
   mistakeMixed: ['Oh, I mixed them up.', 'Oops, I mixed them up.'],
