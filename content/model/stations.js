@@ -135,7 +135,7 @@ export default [
         // How many shapes of soft blocks there are in the jumping room: sphere and cube, then the cylinder, then the cuboid.
         { id: 'shapes', what: 'shapes of soft blocks', from: 2, to: 4, learning: true },
       ],
-      activities: ['bake-order', 'bake-cake', 'lay-table', 'lay-spoons', 'tidy-room', 'build-stairs', 'soft-shapes', 'soft-patterns'],
+      activities: ['bake-order', 'bake-cake', 'lay-table', 'lay-spoons', 'tidy-room', 'hide-seek', 'shape-box', 'build-stairs', 'soft-shapes', 'soft-patterns'],
     },
   },
   {

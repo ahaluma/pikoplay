@@ -1,6 +1,9 @@
-// Tidying up the bedroom played through the visit runner with a fake stage: every event is staged, visits end with
-// every toy in the box of its kind, the blocks in the shape box, the ball and the teddy in their places and the one
-// who hid found again; every answer plays out, the player's character only asks, and the German is German.
+// The three stations of the bedroom (14a the floor free to play, 14b hide and seek, 14c the shape box) played
+// through the visit runner with a fake stage: every event is staged, visits end with every toy in the box of its
+// kind, the blocks in the shape box, the ball and the teddy in their places and the one who hid found again; a
+// toy in a wrong box gets the levels down (the guest asks, then Piko puts one in and the child shows the next);
+// hide and seek counts to ten together and offers two places after a wrong look; every answer plays out, the
+// player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -9,6 +12,8 @@ import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
 import script from '../src/stations/home/tidy-room.js';
+import hideSeek from '../src/stations/home/hide-seek.js';
+import shapeBox from '../src/stations/home/shape-box.js';
 import { SCRIPTS } from '../src/stations/home/index.js';
 import PHRASINGS, { TERMS } from '../src/stations/home/tidy-phrasings.js';
 import { LINES } from '../src/stations/home/tidy-lines.js';
@@ -18,19 +23,20 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import { startsCheck } from './helpers/reaction.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'tidy-room');
-const activity = model.activity['tidy-room'];
+const ROOM = ['tidy-room', 'hide-seek', 'shape-box'];
+const SCRIPT = { 'tidy-room': script, 'hide-seek': hideSeek, 'shape-box': shapeBox };
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, player = PLAYERS[seed % 4] } = {}) {
+async function run(seed, { act = ROOM[seed % 3], age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, first = null, player = PLAYERS[seed % 4] } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['home'], random });
+    const activity = model.activity[act], sm = stateModels.find((x) => x.activity === act), script = SCRIPT[act];
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     Object.assign(p, {
-      activity: 'tidy-room', group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests },
+      activity: act, group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests },
       questions: first ? [first, ...all.filter((q) => q !== first)] : all,
     });
     const stage = fakeStage({ answer });
@@ -46,12 +52,15 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
 const said = (stage) => stage.log.filter((l) => l.text).map((l) => l.text);
 const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
 
-test('tidying up is a script of home, and every event stages its questions', () => {
-  assert.equal(SCRIPTS['tidy-room'], script);
-  for (const e of activity.events) {
-    const scene = script.events[e.id];
-    assert.ok(scene, `no scene for ${e.id}`);
-    for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
+test('the three stations of the bedroom are scripts of home, and every event stages its questions', () => {
+  for (const act of ROOM) {
+    assert.equal(SCRIPTS[act], SCRIPT[act]);
+    assert.ok(model.station.home.setup.activities.includes(act), act);
+    for (const e of model.activity[act].events) {
+      const scene = SCRIPT[act].events[e.id];
+      assert.ok(scene, `no scene for ${e.id}`);
+      for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
+    }
   }
 });
 
@@ -95,36 +104,46 @@ test('300 visits end with everything in its place and the one who hid found agai
     assert.notEqual(v.ball, 'floor', `seed ${seed}: ball`);
     assert.notEqual(v.teddy, 'floor', `seed ${seed}: teddy`);
     if (v.hider) { hid += 1; assert.ok(v.found && v.roles.includes(v.hider), `seed ${seed}: ${v.hider} still hidden`); }
-    assert.equal(r.events[0], 'tidy-room.toys');
+    assert.equal(r.events[0], { 'tidy-room': 'tidy-room.toys', 'hide-seek': r.events[0], 'shape-box': 'shape-box.shapes' }[r.plan.activity]);
+    if (r.plan.activity === 'hide-seek') assert.ok(r.events.includes('hide-seek.hide'), `seed ${seed}: no hide and seek`);
   }
   assert.ok(hid > 30, `${hid} games of hide and seek`);
-  assert.equal(events.size, activity.events.length, [...events].join(', '));
+  assert.equal(events.size, ROOM.reduce((n, a) => n + model.activity[a].events.length, 0), [...events].join(', '));
   assert.deepEqual([...asked].sort(), ['P1:do', 'P1:recognize', 'S1:do', 'S1:recognize', 'S2:check', 'S2:do', 'S2:recognize', 'S4:recognize', 'S6:predict']);
 });
 
-test('a toy in the wrong box stays there until somebody looks into the boxes', async () => {
+test('toys in a wrong box: the guest asks where it goes, then Piko puts one in and the child shows the next', async () => {
   let moved = 0;
   for (let seed = 1; seed <= 40; seed++) {
     // The fake child puts every toy into the first box.
-    const { stage, asked } = await run(seed, { first: 'P1:do' });
+    const { stage, asked, after } = await run(seed, { act: 'tidy-room', guests: 1, first: 'P1:do', answer: (spec, first) => (spec.kind === 'pick' ? spec.ids.find((id) => id !== 'box-0') ?? spec.ids[0] : first(spec)) });
     if (!asked.includes('P1:do')) continue;
-    const text = said(stage);
-    const i = text.findIndex((t) => / goes with the /.test(t));
-    assert.ok(i > 0 && text.slice(0, i).some(startsCheck), `seed ${seed}`);
+    const lines = stage.log.filter((l) => l.text), text = lines.map((l) => l.text);
+    // Level 1: the guest asks; level 2: Piko puts one in, and the child shows the box for the next.
+    const ask = lines.findIndex((l) => /^(Where does this go\?|Hmm\. Where does this one go\?)$/.test(l.text));
+    assert.ok(ask > 0 && !['piko', PLAYERS[seed % 4]].includes(lines[ask].character), `seed ${seed}: the guest asks`);
+    const i = text.findIndex((t, k) => k > ask && / goes with the /.test(t));
+    assert.ok(i > ask && lines[i].character === 'piko' && text.slice(ask, i).some(startsCheck), `seed ${seed}: Piko puts one in`);
+    assert.ok(text.slice(i).some((t) => /^(And this one\?|And where does this go\?)$/.test(t)), `seed ${seed}: the child the next`);
+    for (const t of after.toys) assert.equal(after.kinds[t.box], t.kind, `seed ${seed}`);
     moved += 1;
   }
   assert.ok(moved > 0);
 });
 
-test('in hide and seek the friends look where the child points first', async () => {
+test('in hide and seek we count to ten together, look where the child points first, then offer two places', async () => {
   let looked = 0;
   for (let seed = 1; seed <= 120; seed++) {
-    const { stage, asked, after } = await run(seed, { answer: WRONG, age: 5 });
+    const { stage, asked, after } = await run(seed, { act: 'hide-seek', answer: WRONG, age: 5, guests: 1 });
     const q = asked.find((x) => /^S[12]:recognize$/.test(x));
     if (!q || !after.hider) continue;
     const text = said(stage);
     const pointed = stage.log.filter((l) => l.answer === 'pick').length;
-    if (text.includes('There is nobody here.') || text.includes('Hee hee. Not there!')) looked += 1;
+    if (text.includes("There's nobody here.") || text.includes('Hee hee. Not there!')) {
+      looked += 1;
+      assert.ok(text.some((t) => /^Where else can .+ be\? .+ or .+\?$/.test(t)), `seed ${seed}: two places`);
+    }
+    assert.ok(text.includes('Ten. Coming!'), `seed ${seed}: we count to ten`);
     assert.ok(pointed > 0);
   }
   assert.ok(looked > 0, 'nobody looked in the wrong place');

@@ -2,6 +2,8 @@
 // Eulentour's bedroom (js/stationen/zuhause/saetze.en.js: a.*, v.*, z.*) where there is a line. The same keys as
 // tidy-lines/de.js. Conversations are lists of turns [who, line]: 'a' a friend, 'b' another friend ('b?' only when
 // there is one), 'p' the player's character (it only asks). It is the player's room.
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
 export default {
   words: { things: 'toys', figure: 'Piko', place: 'under the bed', singular: {} },
   things: { toys: 'toys', blocks: 'blocks', ball: 'ball', teddy: 'teddy' },
@@ -12,9 +14,19 @@ export default {
     [['a', 'Your room is a bit messy.'], ['p', 'Will you help me tidy up?'], ['a', "We'll help you."], ['b?', "Then let's start."]],
   ],
 
+  arrivePlay: [
+    [['a', 'The ball and the teddy are lying on the floor.'], ['p', 'What shall we play?'], ['b', "First we put those two away. Then let's play hide and seek."]],
+    [['a', 'Almost everything is tidy here.'], ['a', 'Only the ball and the teddy are lying about.'], ['p', 'Shall we play hide and seek then?'], ['b?', 'Oh yes.']],
+  ],
+  arriveBlocks: [
+    [['a', 'The blocks from the shape box are lying here.'], ['p', 'Will you help me put them back?'], ['b', 'Sure.']],
+    [['a', 'The blocks fell out of the shape box.'], ['p', 'Where do they go?'], ['a', 'Each one into its hole.']],
+  ],
   // ---------- The toys (Eulentour a.jedes, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
   eachBox: ['Everything has its own box.', 'Look, every box has a picture on it.'],
   whereTo: ['Where does this go?', 'What about this one?'],
+  guestWhere: ['Where does this go?', 'Hmm. Where does this one go?'],
+  andThis: ['And this one?', 'And where does this go?'],
   toBox: { car: 'In the box with the cars.', doll: 'In the box with the dolls.', dino: 'In the box with the dinosaurs.', plane: 'In the box with the planes.', top: 'In the box with the spinning tops.' },
   belongs: {
     car: ['That has wheels. It goes with the cars.', "That's a car. It goes with the cars."],
@@ -55,8 +67,9 @@ export default {
   // ---------- Hide and seek (Eulentour a.frei, a.spielen, v.spielen, v.zaehlen, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe)
   floorFree: ['Now the floor is clear. Now we can play.', "The floor is clear. Let's play!"],
   iHide: ["We're playing hide and seek. I'll hide.", "Hide and seek! I'll hide."],
-  lookAway: ['We count to three. No peeking!', 'No peeking. We count to three.'],
-  countThree: ['One.', 'Two.', 'Three.'],
+  lookAway: ['We count to ten together. No peeking!', 'No peeking. We count to ten together.'],
+  countTen: ['One.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.', 'Seven.', 'Eight.', 'Nine.', 'Ten. Coming!'],
+  twoPlaces: (name, a, b) => { const at = { curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' }; return `Where else can ${name} be? ${cap(at[a])} or ${at[b]}?`; },
   hearSomething: ['Something is wiggling there.', 'Something moved over there.'],
   hidePlace: { curtain: 'behind the curtain', chest: 'in the chest', tent: 'behind the tent', bed: 'under the loft bed' },
   hideSay: { curtain: 'Behind the curtain.', chest: 'In the chest.', tent: 'Behind the tent.', bed: 'Under the loft bed.' },

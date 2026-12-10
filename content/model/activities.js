@@ -719,35 +719,79 @@ export default [
     ],
   },
   {
+    // The floor free to play (14a): every toy goes into the box of its kind. Levels down within the visit: the
+    // guest asks where a toy in a wrong box goes, then Piko puts one into its box and the child shows the next.
     id: 'tidy-room',
-    name: 'Tidying up the bedroom',
+    name: 'The floor free to play',
     station: 'home',
     setting: 'tidy-room',
     twins: [],
     guests: [1, 1],
     occasions: ['Everything is lying on the floor in the bedroom. You cannot play like this.', 'We want to play, but the floor is full of toys.'],
     orders: [
-      // The toys into their boxes, the blocks into the shape box, the ball and the teddy, then hide and seek.
-      ['tidy-room.toys', 'tidy-room.shapes', 'tidy-room.ball', 'tidy-room.teddy', 'tidy-room.hide'],
-      ['tidy-room.toys', 'tidy-room.teddy', 'tidy-room.shapes', 'tidy-room.ball', 'tidy-room.hide'],
+      ['tidy-room.toys'],
     ],
     parents: {
-      why: 'Tidying up is sorting: every thing has its box. Words like under, between and behind tell where things are.',
-      tip: 'Tidy up together and ask: Which box does this go in? Where does the ball belong?',
+      why: 'Tidying up is sorting: every thing has its box. Your child looks for what toys have in common.',
+      tip: 'Tidy up together and ask: Which box does this go in?',
     },
     open: [],
-    end: 'the floor is free, and we play hide and seek',
+    end: 'every toy is in its box, and the floor is free',
     events: [
-      { id: 'tidy-room.toys', what: 'Every toy has its box: the cars to the cars. Which box does this go in?',
+      { id: 'tidy-room.toys', what: 'Every toy has its box: the cars to the cars. Put them away, or which box does this one go in? A toy in a wrong box: the guest asks where it goes; then Piko puts one in, and the child shows the next.',
         questions: ['P1:do', 'P1:recognize'], layout: 'spread', required: true },
-      { id: 'tidy-room.shapes', what: 'The blocks go into the shape box. Which block fits this hole? Will it fit if we turn it?',
-        questions: ['S4:recognize', 'S6:predict'], layout: 'row' },
-      { id: 'tidy-room.ball', what: 'The ball belongs under the bed (or on it, or next to it).',
+    ],
+  },
+  {
+    // Hide and seek (14b): the ball and the teddy go to their places first, then somebody hides. We count to ten
+    // together; a look in the wrong place finds nobody, and then only two places are left to choose from.
+    id: 'hide-seek',
+    name: 'Hide and seek',
+    station: 'home',
+    setting: 'tidy-room',
+    twins: [],
+    guests: [1, 1],
+    occasions: ['The bedroom is nearly tidy. Only the ball and the teddy are lying about.', 'We want to play hide and seek in the bedroom.'],
+    orders: [
+      ['hide-seek.ball', 'hide-seek.teddy', 'hide-seek.hide'],
+      ['hide-seek.teddy', 'hide-seek.ball', 'hide-seek.hide'],
+    ],
+    parents: {
+      why: 'Words like under, between and behind tell where things are. In hide and seek your child needs them to say where somebody is.',
+      tip: 'Play hide and seek at home and ask: Where is she? Under the table, behind the curtain?',
+    },
+    open: [],
+    end: 'the one who hid is found again',
+    events: [
+      { id: 'hide-seek.ball', what: 'The ball belongs under the bed (or on it, or next to it).',
         questions: ['S1:do'], layout: 'spread' },
-      { id: 'tidy-room.teddy', what: 'The teddy sits between the pillows (or in front of them).',
+      { id: 'hide-seek.teddy', what: 'The teddy sits between the pillows (or in front of them).',
         questions: ['S2:do'], layout: 'spread' },
-      { id: 'tidy-room.hide', what: 'The floor is free. Somebody hides: behind the curtain, in the chest, behind the tent, under the loft bed. Where?',
-        questions: ['S1:recognize', 'S2:recognize', 'S2:check'], layout: 'spread' },
+      { id: 'hide-seek.hide', what: 'The floor is free. Somebody hides while we count to ten together: behind the curtain, in the chest, behind the tent, under the loft bed. Where? A wrong place: nobody there, then two places to choose from.',
+        questions: ['S1:recognize', 'S2:recognize', 'S2:check'], layout: 'spread', required: true },
+    ],
+  },
+  {
+    // The shape box (14c): the blocks go into the shape box. Its levels and the level up come with its rebuild.
+    id: 'shape-box',
+    name: 'The shape box',
+    station: 'home',
+    setting: 'tidy-room',
+    twins: [],
+    guests: [1, 1],
+    occasions: ['The blocks fell out of the shape box.', 'The shape box is empty, and the blocks lie on the floor.'],
+    orders: [
+      ['shape-box.shapes'],
+    ],
+    parents: {
+      why: 'Fitting a block into its hole means looking at shapes, and sometimes turning a block in your head first.',
+      tip: 'Play with a shape box together and ask: Which one fits here? Does it fit if we turn it?',
+    },
+    open: [],
+    end: 'every block is in the shape box',
+    events: [
+      { id: 'shape-box.shapes', what: 'The blocks go into the shape box. Which block fits this hole? Will it fit if we turn it?',
+        questions: ['S4:recognize', 'S6:predict'], layout: 'row', required: true },
     ],
   },
   {

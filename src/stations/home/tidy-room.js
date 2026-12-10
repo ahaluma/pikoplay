@@ -1,7 +1,8 @@
-// Tidying up the bedroom (content/model/activities.js): home, from Eulentour H2 (docs/station-plans.md, home).
-// Everything is lying on the floor of the player's bedroom. The toys go into their boxes by kind, the blocks into
-// the shape box, the ball under the bed and the teddy between the pillows. When the floor is free, somebody
-// hides (the guest, or Piko), and the others look for them.
+// The floor free to play (14a; plans/hauptaufgabe-stufen-konzept.md, home), from Eulentour H2: the toys are lying
+// on the floor of the player's bedroom, and every toy goes into the box of its kind. When a toy is in a wrong box,
+// the levels down help within the visit: the guest takes it out and asks where it goes, then Piko puts one into
+// its box and the child shows the box for the next. The same room has two more stations, whose scenes are here
+// too: hide and seek with the ball and the teddy first (14b, hide-seek.js), and the shape box (14c, shape-box.js).
 //
 // Nobody judges an answer. Every answer plays out: the toy the child puts in a box lies there until somebody
 // notices ("That has wheels. It goes with the cars.") and moves it; a block put to a hole it does not fit stays
@@ -148,16 +149,43 @@ events['tidy-room.toys'] = {
       return;
     }
     await putAway(ctx);
-    if (v.toys.every((t) => t.box === boxOf(ctx, t))) { await tell(ctx, 'allInBoxes'); return; }
-    await ctx.lookTogether();
-    await checkBoxes(ctx, ctx.shower());
+    if (!wrongBoxed(ctx).length) { await tell(ctx, 'allInBoxes'); return; }
+    // Level 1: the guest takes a toy out of the wrong box and asks where it goes; the child shows a box (not scored).
+    const g = guestRole(ctx), piko = pikoRole(ctx);
+    await askBox(ctx, wrongBoxed(ctx)[0], g, 'guestWhere');
+    // Level 2: still one in a wrong box: Piko puts one into its box, and the child shows the box for the next.
+    if (wrongBoxed(ctx).length) {
+      await ctx.lookTogether();
+      const [first, next] = wrongBoxed(ctx);
+      ctx.stage.show(toyId(first.i), true);
+      ctx.stage.point?.(toyId(first.i));
+      await ctx.say(piko, ctx.pick(L().belongs[TOY_KINDS[first.kind]]));
+      await intoBox(ctx, first, boxOf(ctx, first));
+      if (next) await askBox(ctx, next, piko, 'andThis');
+    }
+    await checkBoxes(ctx, piko);
     await tell(ctx, 'allInBoxes');
   },
 };
+const wrongBoxed = (ctx) => ctx.v.toys.filter((t) => t.box !== null && t.box !== boxOf(ctx, t));
+const guestRole = (ctx) => (ctx.roles.includes('guest') ? 'guest' : ctx.friend());
+const pikoRole = (ctx) => (ctx.roles.includes('piko') ? 'piko' : ctx.friend());
+// Somebody takes the toy out and holds it up: the child shows the box, and the toy goes in there.
+async function askBox(ctx, toy, who, key) {
+  ctx.stage.show(toyId(toy.i), true);
+  toy.box = null;
+  await ctx.stage.move(toyId(toy.i), { x: TOY_AT[0].x + 40, y: TOY_AT[0].y - 60 }, 400);
+  ctx.stage.point?.(toyId(toy.i));
+  await tell(ctx, key, who);
+  const picked = await ctx.stage.answer({ kind: 'pick', ids: ctx.v.kinds.map((_, j) => boxId(j)), wait: 15000 });
+  const j = picked ? Number(String(picked).split('-')[1]) : boxOf(ctx, toy);
+  if (picked) await ctx.say('player', L().toBox[kindName(ctx, j)]);
+  await intoBox(ctx, toy, j);
+}
 
 // The blocks go into the shape box: which block fits into this hole (S4 recognize)? It does not fit: will it fit
 // if we turn it (S6 predict)? (Eulentour a.box, a.welcherKlotz, a.form.*, a.passtNicht, a.drehen, a.jetztPasst)
-events['tidy-room.shapes'] = {
+events['shape-box.shapes'] = {
   async show(ctx) {
     await ctx.stage.view('floor');
     await tell(ctx, 'blocksBox');
@@ -223,7 +251,7 @@ events['tidy-room.shapes'] = {
 
 // The ball belongs under the bed (or on it, or next to it): put it there (S1 do). (Eulentour a.ball, a.ballIst,
 // a.ballOhne)
-events['tidy-room.ball'] = {
+events['hide-seek.ball'] = {
   async show(ctx) {
     await ctx.stage.view('wide');
     const where = ctx.pick(['under', 'under', 'on', 'next']);
@@ -259,7 +287,7 @@ events['tidy-room.ball'] = {
 
 // The teddy sits between the pillows (or in front of them): put it there (S2 do). (Eulentour a.teddy, a.teddyIst,
 // a.teddyOhne)
-events['tidy-room.teddy'] = {
+events['hide-seek.teddy'] = {
   async show(ctx) {
     await ctx.stage.view('wide');
     const where = ctx.pick(['between', 'between', 'front']);
@@ -310,7 +338,7 @@ async function tidyAll(ctx) {
 // (Eulentour a.frei, a.spielen, v.spielen, v.zaehlen, v.wo, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe,
 // VERSTECKE)
 const SPOT_OF = { curtain: 'behind', chest: 'in', tent: 'behind', bed: 'under' };
-events['tidy-room.hide'] = {
+events['hide-seek.hide'] = {
   async show(ctx) {
     await ctx.stage.view('wide');
     const v = ctx.v;
@@ -320,14 +348,15 @@ events['tidy-room.hide'] = {
     const spot = ctx.pick(HIDEOUT_NAMES);
     v.hidden = spot;
     await tell(ctx, 'iHide', v.hider);
-    const counter = ctx.roles.find((r) => r !== 'player' && r !== v.hider) ?? 'player';
+    const counter = (ctx.roles.includes('piko') && v.hider !== 'piko' ? 'piko' : ctx.roles.find((r) => r !== 'player' && r !== v.hider)) ?? 'player';
     v.counter = counter;
     if (counter !== 'player') await tell(ctx, 'lookAway', counter);
     // While they count, the hider is gone in a wink: nobody sees where to (src/stage/script-stage.js, put). The
     // hider does not walk out of the room, because the hiding place is in it.
-    if (counter !== 'player') await ctx.say(counter, L().countThree[0]);
+    // We count to ten together (14b, level 1): the counter counts aloud, and the child counts along.
+    if (counter !== 'player') await ctx.say(counter, L().countTen[0]);
     ctx.stage.put(ctx.character(v.hider), HIDE[spot], { hidden: true });
-    if (counter !== 'player') for (const n of L().countThree.slice(1)) await ctx.say(counter, n);
+    if (counter !== 'player') for (const n of L().countTen.slice(1)) await ctx.say(counter, n);
     // Something moves where they hide (a hint, Eulentour v.sehe).
     await ctx.stage.add('wiggle', P.wiggle(), WIGGLE[spot], { size: [16, 22], layer: 'front' });
     if (counter !== 'player') await tell(ctx, 'hearSomething', counter);
@@ -360,10 +389,24 @@ events['tidy-room.hide'] = {
     if (result?.mine && typeof result.value === 'string') first = result.value.split('-')[1];
     else if (result?.mine && result.type === 'S2:check' && result.value === true) first = f.guess;
     const seeker = f.counter !== 'player' ? f.counter : 'player';
-    if (first && first !== f.spot) {
-      await ctx.stage.walk(ctx.character(seeker), BY_HIDE[first], 900);
+    const lookIn = async (where) => {
+      await ctx.stage.walk(ctx.character(seeker), BY_HIDE[where], 900);
       if (seeker !== 'player') await ctx.say(seeker, L().nobody);
       else await ctx.say(v.hider, L().notThere);
+    };
+    if (first && first !== f.spot) {
+      await lookIn(first);
+      // Level 2: only two places are left to choose from, where something moved and one more; the child picks
+      // one (not scored), and we look there.
+      const other = ctx.pick(Object.keys(SPOT_OF).filter((x) => x !== f.spot && x !== first));
+      const two = ctx.random() < 0.5 ? [f.spot, other] : [other, f.spot];
+      const asker = ctx.roles.includes('piko') && v.hider !== 'piko' ? 'piko' : seeker;
+      for (const x of two) ctx.stage.point?.(`hide-${x}`);
+      await ctx.say(asker, L().twoPlaces(ctx.name(v.hider), two[0], two[1]));
+      const picked = await ctx.stage.answer({ kind: 'pick', ids: two.map((x) => `hide-${x}`), wait: 15000 });
+      const second = picked ? String(picked).split('-')[1] : null;
+      if (second) await ctx.say('player', L().hideSay[second]);
+      if (second && second !== f.spot) await lookIn(second);
     }
     await ctx.stage.walk(ctx.character(seeker), BY_HIDE[f.spot], 900);
     // Found: the hider comes out.
@@ -395,23 +438,33 @@ export default {
       .map((t) => [ctx.random(), t]).sort((a, b) => a[0] - b[0]).map(([, t], i) => ({ ...t, i, box: null }));
     // One block lies turned (sometimes two).
     const turned = [1, 2][Math.floor(ctx.random() * 2)];
+    // Three stations play in this room (14a toys, 14b hide and seek with the ball and the teddy, 14c the shape box):
+    // only the things of the station played lie on the floor, the rest are in their places already.
+    const own = ctx.plan?.activity ?? 'tidy-room';
+    if (own !== 'tidy-room') for (const t of toys) t.box = kinds.indexOf(t.kind);
+    const hide = own === 'hide-seek';
     ctx.v = {
-      kinds, toys, blocks: [0, 1, 2].map((s) => ({ in: false, turned: s === turned })), ball: 'floor', teddy: 'floor',
+      kinds, toys, blocks: [0, 1, 2].map((s) => ({ in: own !== 'shape-box', turned: s === turned })),
+      ball: hide ? 'floor' : 'under', teddy: hide ? 'floor' : 'between',
       spots: [], hider: null, hidden: null, found: false, tidied: false,
     };
     stage.backdrop();
     for (const [j, kind] of kinds.entries()) await stage.add(boxId(j), P.toybox(kind), BOX[j], { size: SIZE.toybox, layer: 'front' });
     await stage.add('shapes', P.shapebox(), SHAPES, { size: SIZE.shapebox, layer: 'front' });
     for (const s of [0, 1, 2]) await stage.add(holeId(s), '', holeAt(s), { size: [16, 14], layer: 'front' });
-    for (const s of [0, 1, 2]) await stage.add(blockId(s), P.block(s, ctx.v.blocks[s].turned), BLOCK_AT[s], { size: SIZE.block, layer: 'front' });
-    for (const t of toys) await stage.add(toyId(t.i), P.toy(t.kind, t.colour), TOY_AT[t.i], { size: SIZE.toy, layer: 'front' });
-    await stage.add('ball', P.ball(), BALL.floor, { size: SIZE.ball, layer: 'front' });
-    await stage.add('teddy', P.teddy(), TEDDY.floor, { size: SIZE.teddy, layer: 'front' });
+    for (const s of [0, 1, 2]) if (!ctx.v.blocks[s].in) await stage.add(blockId(s), P.block(s, ctx.v.blocks[s].turned), BLOCK_AT[s], { size: SIZE.block, layer: 'front' });
+    for (const t of toys) {
+      await stage.add(toyId(t.i), P.toy(t.kind, t.colour), t.box === null ? TOY_AT[t.i] : BOX[t.box], { size: SIZE.toy, layer: 'front' });
+      if (t.box !== null) stage.show(toyId(t.i), false);
+    }
+    await stage.add('ball', P.ball(), BALL[ctx.v.ball], { size: SIZE.ball, layer: 'front' });
+    await stage.add('teddy', P.teddy(), TEDDY[ctx.v.teddy], { size: SIZE.teddy, layer: 'front' });
     for (const [s, at] of Object.entries(HIDE_SPOT)) await stage.add(`hide-${s}`, '', at, { size: HIDE_SIZE[s], layer: 'front' });
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), ROOM_STAND[r], 1400 + i * 250)));
-    // The player's room: a friend sees the mess, the player's character asks for help (Eulentour a.an.*).
-    await talk(ctx, 'arrive');
+    // The player's room: a friend sees the mess, the player's character asks for help (Eulentour a.an.*). For hide
+    // and seek only the ball and the teddy lie about.
+    await talk(ctx, own === 'hide-seek' ? 'arrivePlay' : own === 'shape-box' ? 'arriveBlocks' : 'arrive');
   },
   async end(ctx) {
     const { stage, v } = ctx;
@@ -425,5 +478,8 @@ export default {
     // Going on (Eulentour a.ab.*, z.raus, z.rausJa).
     await goOut(ctx, () => talk(ctx, 'moveOn'));
   },
-  events,
+  events: { 'tidy-room.toys': events['tidy-room.toys'] },
 };
+
+// The other two stations of the room (src/stations/home/hide-seek.js, shape-box.js) take their events from here.
+export const ROOM_EVENTS = events;
