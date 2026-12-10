@@ -52,25 +52,25 @@ function gate(then) {
   show();
 }
 
-// ---------- Overview: all children
+// ---------- Overview: all children (as in Eulentour's parents' view, docs/frame.md#parents-area): first only
+// the children, each with a line about what it practises and an idea for everyday life. Then playing it
+// yourself, and everything else in "Help & info", closed until a parent opens it.
 
 function overview() {
   const data = load();
   const cards = data.children.map((c) => {
-    const left = timeLeft(c);
+    const left = timeLeft(c), tip = report(model, c).tip;
     return `<a class="kid" href="#child/${esc(c.id)}">${face(c.state.profile.character, { label: '' })}
-      <span><b>${esc(c.name)}</b>, ${t('overview.years', { age: c.state.profile.age })}<br><small>${esc(summaryLine(model, c))}</small><br>
-      <small>${left > 0 ? t('overview.today', { played: minutesText(playedToday(c)), minutes: c.minutes }) : t('overview.over')}</small></span></a>`;
+      <span class="who"><b>${esc(c.name)}</b>, ${t('overview.years', { age: c.state.profile.age })}<br><small>${esc(summaryLine(model, c))}</small><br>
+      <small>${left > 0 ? t('overview.today', { played: minutesText(playedToday(c)), minutes: c.minutes }) : t('overview.over')}</small>
+      ${tip ? `<span class="everyday"><b>${t('child.everyday')}</b><span>${esc(tip)}</span></span>` : ''}</span><span class="arrow" aria-hidden="true">›</span></a>`;
   }).join('');
   main.innerHTML = `<section class="panel"><h1>${t('overview.h')}</h1>
     ${data.children.length ? `<div class="kids">${cards}</div>` : `<p>${t('overview.none')}</p>`}
     ${canAdd(data) ? `<a class="primary" href="#add">${t('overview.add')}</a>` : `<p class="note">${t('overview.most', { n: MAX_CHILDREN })}</p>`}
     </section>
     ${runSection(data)}
-    ${languageSection()}
-    ${dataSection(data)}
-    ${deviceSection()}
-    ${helpSection()}`;
+    ${helpSection(data)}`;
   wireLanguage();
   wireRun();
   wireData();
@@ -86,12 +86,13 @@ const playLink = (run) => `play.html?run=${encodeURIComponent(run.id)}`;
 function runSection(data) {
   const runs = [...(data.runs ?? [])].reverse().map((r) => `<li>${t('run.item', { age: r.age, places: esc(placesText(r)), date: dateText(r.started) })},
     ${r.finished ? t('run.finished') : t('run.unfinished')}: <a href="#run/${esc(r.id)}">${t('run.report')}</a>${r.finished ? '' : ` · <a href="${playLink(r)}">${t('run.continue')}</a>`}</li>`).join('');
-  return `<section class="panel"><h2>${t('run.h')}</h2><p>${t('run.p')}</p>
+  return `<section class="panel"><h2>${t('run.h')}</h2><p>${t('run.best')}</p>
+    <details class="run-choose"><summary>${t('run.choose')}</summary><p class="note">${t('run.p')}</p>
     <form class="run-form">
       <fieldset><legend>${t('run.age')}</legend>${choice('run-age', AGES, 4)}</fieldset>
       <fieldset><legend>${t('run.places')}</legend>${choice('run-places', ['all', ...STATION_IDS], 'all', (v) => (v === 'all' ? t('run.all') : esc(stationName(model, v))))}</fieldset>
       <div class="buttons"><button class="primary">${t('run.start')}</button></div>
-    </form>
+    </form></details>
     ${runs ? `<h3>${t('run.list')}</h3><ul>${runs}</ul>` : ''}</section>`;
 }
 
@@ -141,8 +142,8 @@ function runPage(id) {
 
 function languageSection() {
   if (LANGUAGE_CHOICE.length < 2) return '';
-  return `<section class="panel"><h2>${t('language.h')}</h2><p class="note">${t('language.p')}</p>
-    <form class="device-language">${choice('language', LANGUAGE_CHOICE, deviceLanguage(), languageName)}</form></section>`;
+  return part(t('language.h'), `<p class="note">${t('language.p')}</p>
+    <form class="device-language">${choice('language', LANGUAGE_CHOICE, deviceLanguage(), languageName)}</form>`);
 }
 
 function wireLanguage() {
@@ -180,7 +181,7 @@ function form(child = null) {
       <fieldset><legend>${t('form.countsTo')}</legend>${choice('countsTo', COUNTS_TO, p.countsTo ?? 0, countsText)}
         <p class="note">${t('form.countsNote')}</p></fieldset>
       <fieldset><legend>${t('form.character')}</legend><div class="choice characters">${PICKABLE.map((c) => `<label><input type="radio" name="character" value="${c}"${c === p.character ? ' checked' : ''}><span>${face(c)}<small>${esc(nameOf(c))}</small></span></label>`).join('')}</div></fieldset>
-      <div class="buttons"><a class="secondary" href="${child ? `#child/${esc(child.id)}` : '#'}">${t('form.cancel')}</a><button class="primary">${t(child ? 'form.save' : 'form.addButton')}</button></div>
+      <div class="buttons"><a class="secondary" href="${child ? `#child/${esc(child.id)}/profile` : '#'}">${t('form.cancel')}</a><button class="primary">${t(child ? 'form.save' : 'form.addButton')}</button></div>
     </form></section>`;
   const f = main.querySelector('form');
   // The name the way a friend will say it, in the language chosen for the child: if it sounds wrong, the
@@ -205,7 +206,7 @@ function form(child = null) {
     f.querySelector('button.primary').disabled = true;
     if (child) {
       update((d) => editChild(d, child.id, fields));
-      location.hash = `#child/${child.id}`;
+      location.hash = `#child/${child.id}/profile`;
     } else {
       const c = newChild(fields);
       update((d) => addChild(d, c));
@@ -214,34 +215,66 @@ function form(child = null) {
   });
 }
 
-// ---------- One child
+// ---------- One child: a head with the face, then three tabs as in Eulentour: what the child is learning,
+// its profile, its data. The tab is in the address (#child/<id>/profile), so Back and Cancel return to it.
 
-function childPage(id) {
+const TABS = ['learning', 'profile', 'data'];
+
+function childPage(id, tab = 'learning') {
   const child = childById(load(), id);
   if (!child) { location.hash = ''; return; }
-  const r = report(model, child), p = child.state.profile;
-  const list = (items, empty) => (items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p class="note">${empty}</p>`);
-  const name = esc(child.name);
+  if (!TABS.includes(tab)) tab = 'learning';
+  const p = child.state.profile, name = esc(child.name);
   const line = t('child.line', { age: p.age, character: esc(nameOf(p.character)), minutes: child.minutes });
-  const spoken = LANGUAGE_CHOICE.length > 1 ? `, ${languageName(p.language)}` : '';
+  const tabs = TABS.map((k) => `<a role="tab" href="#child/${esc(child.id)}${k === 'learning' ? '' : `/${k}`}" aria-selected="${k === tab}">${t(`tab.${k}`)}</a>`).join('');
   main.innerHTML = `<p><a href="#">${t('child.all')}</a></p>
-    <section class="panel"><div class="child-head">${face(p.character, { label: '' })}<div><h1>${name}</h1>
-      <p>${p.sex ? `${sexText(p.sex)}, ` : ''}${line}${spoken}</p></div></div>
-      <div class="buttons"><a class="secondary" href="#edit/${esc(child.id)}">${t('child.edit')}</a>
-      ${mayPlayAgain(child) ? `<button class="secondary" data-act="again">${t('child.again')}</button>` : ''}</div></section>
-    <section class="panel"><h2>${t('child.everyday')}</h2><p>${esc(r.tip)}</p></section>
-    <section class="panel"><h2>${t('child.learning', { name })}</h2>
-      ${r.played ? '' : `<p class="note">${t('child.notPlayed')}</p>`}
-      <h3>${t('child.practising')}</h3>${list(r.practising, t('child.practisingNone'))}
-      <h3>${t('child.next')}</h3>${list(r.next, t('child.nextNone'))}
-      <h3>${t('child.secure')}</h3>${list(r.secure, t('child.secureNone'))}
-      <p class="note">${t('child.secureNote')}</p></section>
-    <section class="panel"><h2>${t('child.data', { name })}</h2>
-      <div class="buttons"><button class="secondary" data-act="reset">${t('child.reset')}</button><button class="danger" data-act="remove">${t('child.remove', { name })}</button></div>
-      <div class="confirm" hidden></div></section>`;
-  main.querySelector('[data-act=again]')?.addEventListener('click', () => { update((d) => restartToday(d, id)); childPage(id); });
-  main.querySelector('[data-act=reset]').addEventListener('click', () => confirm(t('child.resetAsk', { name }), t('child.resetYes'), () => { update((d) => resetLearning(d, id)); childPage(id); }));
-  main.querySelector('[data-act=remove]').addEventListener('click', () => confirm(t('child.removeAsk', { name }), t('child.removeYes'), () => { update((d) => removeChild(d, id)); location.hash = ''; }));
+    <section class="panel child"><div class="child-head">${face(p.character, { label: '' })}<div><h1>${name}</h1>
+      <p>${line}</p><p class="note">${esc(summaryLine(model, child))}</p></div></div>
+      <nav class="tabs" role="tablist">${tabs}</nav>
+      <div class="tab" role="tabpanel">${{ learning: learningTab, profile: profileTab, data: dataTab }[tab](child)}</div></section>`;
+  main.querySelector('[data-act=again]')?.addEventListener('click', () => { update((d) => restartToday(d, id)); childPage(id, tab); });
+  main.querySelector('[data-act=reset]')?.addEventListener('click', () => confirm(t('child.resetAsk', { name }), t('child.resetYes'), () => { update((d) => resetLearning(d, id)); childPage(id, tab); }));
+  main.querySelector('[data-act=remove]')?.addEventListener('click', () => confirm(t('child.removeAsk', { name }), t('child.removeYes'), () => { update((d) => removeChild(d, id)); location.hash = ''; }));
+  if (tab === 'data') wireData();
+}
+
+function learningTab(child) {
+  const r = report(model, child), name = esc(child.name);
+  const list = (items, empty) => (items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p class="note">${empty}</p>`);
+  return `${r.tip ? `<div class="everyday"><b>${t('child.everyday')}</b><p>${esc(r.tip)}</p></div>` : ''}
+    <h2>${t('child.learning', { name })}</h2>
+    ${r.played ? '' : `<p class="note">${t('child.notPlayed')}</p>`}
+    <h3>${t('child.practising')}</h3>${list(r.practising, t('child.practisingNone'))}
+    <h3>${t('child.next')}</h3>${list(r.next, t('child.nextNone'))}
+    <h3>${t('child.secure')}</h3>${list(r.secure, t('child.secureNone'))}
+    <p class="note">${t('child.secureNote')}</p>`;
+}
+
+function profileTab(child) {
+  const p = child.state.profile, left = timeLeft(child);
+  const rows = [
+    [t('form.name'), esc(child.name)],
+    [t('profile.sayName'), t(p.sayName === false ? 'profile.sayNameOff' : 'profile.sayNameOn')],
+    [t('form.age'), t('overview.years', { age: p.age })],
+    [t('form.sex'), sexText(p.sex ?? 'none')],
+    [t('profile.character'), `<span class="with-face">${face(p.character, { label: '' })}${esc(nameOf(p.character))}</span>`],
+    [t('profile.minutes'), t('profile.minutesValue', { minutes: child.minutes })],
+    [t('form.countsTo'), countsText(p.countsTo ?? 0)],
+    ...(LANGUAGE_CHOICE.length > 1 ? [[t('form.language'), languageName(p.language)]] : []),
+    [t('profile.today'), left > 0 ? t('profile.todayValue', { played: minutesText(playedToday(child)), minutes: child.minutes }) : t('overview.over')],
+  ];
+  return `<dl class="profile">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <div class="buttons"><a class="primary" href="#edit/${esc(child.id)}">${t('child.edit')}</a>
+    ${mayPlayAgain(child) ? `<button class="secondary" data-act="again">${t('child.again')}</button>` : ''}</div>`;
+}
+
+function dataTab(child) {
+  const name = esc(child.name);
+  return `<h3>${t('child.backupH')}</h3><p>${t('data.p')}</p><p class="note">${t('child.backupNote')}</p>
+    <div class="buttons"><button class="secondary" data-act="backup">${t('data.backup')}</button></div>
+    <h3>${t('child.data', { name })}</h3>
+    <div class="buttons"><button class="secondary" data-act="reset">${t('child.reset')}</button><button class="danger" data-act="remove">${t('child.remove', { name })}</button></div>
+    <div class="confirm" hidden></div>`;
 }
 
 // Asks once, in place, with Cancel and a red button.
@@ -257,19 +290,18 @@ function confirm(question, yes, then) {
 // ---------- Data: keep, back up, delete
 
 function dataSection(data) {
-  return `<section class="panel"><h2>${t('data.h')}</h2>
-    <p>${t('data.p')}</p>
+  return part(t('data.h'), `<p>${t('data.p')}</p>
     <p class="note" id="persist-status"></p>
     <div class="buttons">${data.children.length ? `<button class="secondary" data-act="backup">${t('data.backup')}</button>` : ''}
       <label class="secondary file">${t('data.restore')}<input type="file" accept=".json,application/json" hidden data-act="restore"></label>
       ${data.children.length ? `<button class="danger" data-act="wipe">${t('data.wipe')}</button>` : ''}</div>
-    <div class="confirm" hidden></div></section>`;
+    <div class="confirm" hidden></div>`, { open: !data.children.length, cls: 'data' });
 }
 
 async function wireData() {
   const status = main.querySelector('#persist-status');
   const s = navigator.storage;
-  if (s?.persisted) {
+  if (status && s?.persisted) {
     const kept = await s.persisted().catch(() => false);
     status.innerHTML = kept ? t('data.kept') : t('data.mayClear');
     status.querySelector('[data-act=persist]')?.addEventListener('click', async () => { await s.persist().catch(() => false); wireData(); });
@@ -282,14 +314,14 @@ async function wireData() {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  main.querySelector('[data-act=restore]').addEventListener('change', async (e) => {
+  main.querySelector('[data-act=restore]')?.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const data = readBackup(await file.text());
     if (!data) { confirmData(t('data.notBackup'), null); return; }
-    confirmData(t('data.restoreAsk', { names: data.children.map((c) => esc(c.name)).join(', ') }), () => { save(data); location.hash = ''; overview(); });
+    confirmData(t('data.restoreAsk', { names: data.children.map((c) => esc(c.name)).join(', ') }), () => { save(data); location.hash = ''; route(); });
   });
-  main.querySelector('[data-act=wipe]')?.addEventListener('click', () => confirmData(t('data.wipeAsk'), () => { clearAll(); save(emptyData()); overview(); }));
+  main.querySelector('[data-act=wipe]')?.addEventListener('click', () => confirmData(t('data.wipeAsk'), () => { clearAll(); save(emptyData()); location.hash = ''; route(); }));
 }
 
 function confirmData(question, then) {
@@ -304,7 +336,7 @@ function confirmData(question, then) {
 // ---------- This device: speech, a voice per language, offline (src/frame/device.js)
 
 function deviceSection() {
-  return `<section class="panel device"><h2>${t('device.h')}</h2><p>${t('device.p')}</p><ul class="checks" id="device-checks"></ul></section>`;
+  return part(t('device.h'), `<p>${t('device.p')}</p><ul class="checks" id="device-checks"></ul>`, { cls: 'device' });
 }
 
 // The languages worth checking: the children's, else the device's; each one only once.
@@ -347,31 +379,41 @@ async function wireDevice(data) {
   // The page may have moved on while the voices were loading.
   if (!list.isConnected) return;
   list.innerHTML = rows.join('');
+  // Something that keeps the game silent opens "This device" by itself.
+  if (check.inApp || check.speech !== 'ok' || Object.values(check.voices).includes('missing')) list.closest('details')?.setAttribute('open', '');
   for (const b of list.querySelectorAll('[data-listen]')) {
     b.addEventListener('click', () => new Speaker({ language: b.dataset.listen }).speak('piko', t('device.sample', {}, b.dataset.listen)));
   }
 }
 
-function helpSection() {
+// One part of "Help & info": closed until a parent opens it (Eulentour's "Hilfe & Infos").
+function part(title, inner, { open = false, cls = '' } = {}) {
+  return `<details${open ? ' open' : ''}${cls ? ` class="${cls}"` : ''}><summary>${title}</summary><div class="inner">${inner}</div></details>`;
+}
+
+function helpSection(data) {
   const playing = ['sound', 'sideways', 'start', 'tired'].map((k) => `<li>${t(`help.playing.${k}`)}</li>`).join('');
   return `<section class="panel help"><h2>${t('help.h')}</h2>
-    <details><summary>${t('help.how.h')}</summary><p>${t('help.how.p')}</p></details>
-    <details><summary>${t('help.answers.h')}</summary><p>${t('help.answers.p')}</p></details>
-    <details><summary>${t('help.levels.h')}</summary><p>${t('help.levels.p')}</p></details>
-    <details><summary>${t('help.playing.h')}</summary><ul>${playing}</ul></details>
-    <details><summary>${t('help.device.h')}</summary><ul>${[1, 2, 3, 4].map((n) => `<li>${t(`help.device.${n}`)}</li>`).join('')}</ul></details>
-    <details><summary>${t('help.privacy.h')}</summary><p>${t('help.privacy.p')}</p></details>
-    <details><summary>${t('help.offline.h')}</summary><p>${t('help.offline.p')}</p></details>
+    ${part(t('help.how.h'), `<p>${t('help.how.p')}</p>`)}
+    ${part(t('help.answers.h'), `<p>${t('help.answers.p')}</p>`)}
+    ${part(t('help.levels.h'), `<p>${t('help.levels.p')}</p>`)}
+    ${part(t('help.playing.h'), `<ul>${playing}</ul>`)}
+    ${deviceSection()}
+    ${part(t('help.device.h'), `<ul>${[1, 2, 3, 4].map((n) => `<li>${t(`help.device.${n}`)}</li>`).join('')}</ul>`)}
+    ${languageSection()}
+    ${dataSection(data)}
+    ${part(t('help.privacy.h'), `<p>${t('help.privacy.p')}</p>`)}
+    ${part(t('help.offline.h'), `<p>${t('help.offline.p')}</p>`)}
   </section>`;
 }
 
-// ---------- Routing by the address: #, #add, #child/<id>, #edit/<id>, #run/<id>
+// ---------- Routing by the address: #, #add, #child/<id>[/<tab>], #edit/<id>, #run/<id>
 
 function route() {
-  const [what, id] = location.hash.slice(1).split('/');
+  const [what, id, tab] = location.hash.slice(1).split('/');
   if (what === 'add') form();
   else if (what === 'edit') form(childById(load(), id));
-  else if (what === 'child') childPage(id);
+  else if (what === 'child') childPage(id, tab);
   else if (what === 'run') runPage(decodeURIComponent(id ?? ''));
   else overview();
   keepAddressLanguage(main);

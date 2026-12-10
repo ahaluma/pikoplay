@@ -15,26 +15,46 @@
 <meta property="og:description" data-t-content="site.ogDescription" content="Count, share, compare and measure in everyday situations. No points, no ads, no account. Works offline.">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="site">
+<body class="site landing">
 <header class="top"><a class="brand" href="./"><img src="icons/piko.svg" alt="" width="36" height="36">PikoPlay</a>
 <nav><a href="parents.html" data-t="nav.parents">Parents</a><a href="install.html" data-t="nav.install">Install</a><a href="play.html" class="play" data-t="nav.play">Play</a></nav></header>
 
-<main>
-<section class="hero">
-  <div class="hero-text">
+<div class="hero">
+  <div class="hero-scene" id="scene" role="img" data-t-label="landing.friends" aria-label="Piko and friends"></div>
+  <section class="board">
     <h1 data-t="landing.h1">Maths with friends, for children aged 3 to 6</h1>
     <p data-t="landing.intro">Your child walks through a small world as its own character, together with Piko the owl and other friends. Feeding the ducks, sharing a picnic, building a bridge: maths is simply what the situation needs.</p>
-    <div class="cta"><a class="primary" href="play.html" data-t="landing.start">Start playing</a><button class="secondary" data-install hidden data-t="landing.installApp">Install the app</button><a class="secondary" href="install.html" data-t="landing.howToInstall">How to install</a></div>
-    <p class="note" data-t="landing.free">Free. No ads, no account. Works offline once opened.</p>
-  </div>
-  <div class="hero-pic" id="friends" data-t-label="landing.friends" aria-label="Piko and friends"></div>
+    <div class="cta"><a class="primary big" href="play.html" data-t="landing.start">Start playing</a><a class="secondary" href="parents.html" data-t="landing.forParents">For parents</a><button class="secondary" data-install hidden data-t="landing.installApp">Install the app</button></div>
+    <p class="note"><span data-t="landing.free">Free. No ads, no account. Works offline once opened.</span> <a href="install.html" data-t="landing.howToInstall">How to install</a></p>
+  </section>
+</div>
+
+<main>
+<section class="day">
+  <h2 data-t="landing.day.h">A day with Piko</h2>
+  <p class="lead" data-t="landing.day.p">Every day is a small outing with friends. Your child helps decide where to go, and the maths comes from what happens there.</p>
+  <ol class="steps-day">
+    <li><div class="pic" data-pic="meadow"></div><h3 data-t="landing.day.1.h">Meet at the signpost</h3><p data-t="landing.day.1.p">The day begins at the crossroads. A guest is waiting on the bench and comes along. Your child and the friends take turns choosing the way.</p></li>
+    <li><div class="pic" data-pic="pond"></div><h3 data-t="landing.day.2.h">Maths because the story needs it</h3><p data-t="landing.day.2.p">At the pond the ducks are hungry: how many pieces of bread do we need? Counting, sharing and comparing happen because the outing needs them.</p></li>
+    <li><div class="pic" data-pic="friends"></div><h3 data-t="landing.day.3.h">Every answer is tried out</h3><p data-t="landing.day.3.p">If 4 pieces of bread go out for 5 ducks, one duck is still waiting. The guest notices, Piko and your child count together, and in the end everyone sees and hears the solution.</p></li>
+    <li><div class="pic" data-pic="home"></div><h3 data-t="landing.day.4.h">Tired in the evening</h3><p data-t="landing.day.4.p">When the play time is over, the friends get tired and walk home. Piko plays in her treehouse, your child's character at home, and the stars come out. Until tomorrow.</p></li>
+  </ol>
 </section>
 
-<section class="features">
-  <article><h2 data-t="landing.read.h">Nothing to read</h2><p data-t="landing.read.p">Everything is spoken. The pictures explain the situation; a gentle glow and a pointing hand show what to tap.</p></article>
-  <article><h2 data-t="landing.points.h">No points, no pressure</h2><p data-t="landing.points.p">No stars, no streaks, no praise as a verdict. Doing nothing is never a mistake, and your child can go home at any time.</p></article>
-  <article><h2 data-t="landing.turns.h">Learning with friends</h2><p data-t="landing.turns.p">Piko sets up each task, asks the question and shows the solution at the end. A guest comes along who learns with your child: brings things, tries first, and sometimes gets it wrong. Your child's character asks questions too.</p></article>
-  <article><h2 data-t="landing.grows.h">Grows with your child</h2><p data-t="landing.grows.p">Every task comes with smaller steps as help. The game starts on a step that suits your child's age and moves up as soon as your child manages without help. Children who are further along get first-grade content.</p></article>
+<section>
+  <h2 data-t="landing.features.h">What makes PikoPlay different</h2>
+  <div class="features">
+    <article><h3 data-t="landing.read.h">Nothing to read</h3><p data-t="landing.read.p">Everything is spoken. The pictures explain the situation; a gentle glow and a pointing hand show what to tap.</p></article>
+    <article><h3 data-t="landing.points.h">No points, no pressure</h3><p data-t="landing.points.p">No stars, no streaks, no praise as a verdict. Doing nothing is never a mistake, and your child can go home at any time.</p></article>
+    <article><h3 data-t="landing.turns.h">Learning with friends</h3><p data-t="landing.turns.p">Piko sets up each task, asks the question and shows the solution at the end. A guest comes along who learns with your child: brings things, tries first, and sometimes gets it wrong. Your child's character asks questions too.</p></article>
+    <article><h3 data-t="landing.grows.h">Grows with your child</h3><p data-t="landing.grows.p">Every task comes with smaller steps as help. The game starts on a step that suits your child's age and moves up as soon as your child manages without help. Children who are further along get first-grade content.</p></article>
+  </div>
+</section>
+
+<section class="band">
+  <h2 data-t="landing.places.h">Places to play</h2>
+  <p data-t="landing.places.p">PikoPlay grows place by place. New places appear here as soon as they are ready.</p>
+  <ul class="places" id="places"></ul>
 </section>
 
 <section class="band">
@@ -43,21 +63,18 @@
   <ul class="cast" id="cast"></ul>
 </section>
 
-<section>
-  <h2 data-t="landing.places.h">Places to play</h2>
-  <p data-t="landing.places.p">PikoPlay grows place by place. New places appear here as soon as they are ready.</p>
-  <ul class="places" id="places"></ul>
-</section>
-
 <section class="parents-band">
-  <h2 data-t="landing.parents.h">For parents</h2>
-  <ul>
-    <li data-t="landing.parents.children">Up to six children per device, each with their own character and play time.</li>
-    <li data-t="landing.parents.tired">When the play time is over, the friends get tired and say goodbye until tomorrow.</li>
-    <li data-t="landing.parents.report">See in plain words what your child is practising, with ideas for everyday life.</li>
-    <li data-t="landing.parents.device">Everything stays on this device. Download a backup file whenever you like.</li>
-  </ul>
-  <a class="primary" href="parents.html" data-t="landing.parents.open">Open the parents' area</a>
+  <div>
+    <h2 data-t="landing.parents.h">For parents</h2>
+    <ul>
+      <li data-t="landing.parents.children">Up to six children per device, each with their own character and play time.</li>
+      <li data-t="landing.parents.tired">When the play time is over, the friends get tired and say goodbye until tomorrow.</li>
+      <li data-t="landing.parents.report">See in plain words what your child is practising, with ideas for everyday life.</li>
+      <li data-t="landing.parents.device">Everything stays on this device. Download a backup file whenever you like.</li>
+    </ul>
+    <a class="primary" href="parents.html" data-t="landing.parents.open">Open the parents' area</a>
+  </div>
+  <div class="parents-pic" id="parents-pic" aria-hidden="true"></div>
 </section>
 </main>
 

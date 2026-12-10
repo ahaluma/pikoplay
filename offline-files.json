@@ -77,6 +77,7 @@
  "src/frame/report.js",
  "src/frame/run-day.js",
  "src/frame/run-report.js",
+ "src/frame/scene.js",
  "src/frame/screen.js",
  "src/frame/storage.js",
  "src/play/visit.js",
