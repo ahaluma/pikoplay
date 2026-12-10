@@ -35,6 +35,10 @@
 .empty p.tip{font-size:15px;color:#5a3a22;background:#fff3d6;border-radius:12px;padding:8px 12px}
 .big{display:inline-block;appearance:none;border:0;border-radius:999px;background:#3d8f5a;color:#fff;font:600 20px Fredoka,ui-rounded,system-ui,sans-serif;padding:12px 28px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #2a6a40}
 .small{display:block;margin-top:12px;color:#5a3a22}
+.empty .try{margin-top:18px}
+.empty .try p{margin:0 0 8px;font-size:16px}
+.empty .ages{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.empty .age{border:3px solid #3d8f5a;border-radius:999px;color:#2a6a40;font:600 17px Fredoka,ui-rounded,system-ui,sans-serif;padding:6px 14px;text-decoration:none;background:#fff}
 
 /* Between two visits: one big round arrow, pulsing. */
 .again .round{width:clamp(110px,24vmin,180px);height:clamp(110px,24vmin,180px);animation:beckon 1.2s ease-in-out infinite}

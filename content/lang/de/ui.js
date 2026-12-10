@@ -62,6 +62,7 @@ export default {
   'game.website': 'Zur Startseite',
   'game.empty': 'Noch kein Kind angelegt. Eltern legen es unter „Eltern“ an.',
   'game.add': 'Kind hinzufügen',
+  'game.try': 'Oder erst einmal selbst spielen – für welches Alter?',
   'game.about': 'Über PikoPlay',
   'game.home': 'Zurück zum Start',
   'game.playOn': 'Noch eine Runde',
