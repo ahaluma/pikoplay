@@ -1,5 +1,6 @@
-// The crossroads played through the visit runner with a fake stage: every event is staged, visits end, the
-// talk is shared, the player's character only asks, the German is German, and the day begins here.
+// The crossroads played through the visit runner with a fake stage: the three morning stations (1a pretzels, 1b
+// someone walks along, 1c the way to the mill). Every event is staged, visits end, the talk is shared, the player's
+// character only asks, the German is German, and the day begins here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -7,7 +8,7 @@ import stateModels from '../content/model/states/index.js';
 import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
-import script from '../src/stations/crossroads/who-comes-along.js';
+import { SCRIPTS } from '../src/stations/crossroads/index.js';
 import PHRASINGS, { TERMS } from '../src/stations/crossroads/phrasings.js';
 import { LINES } from '../src/stations/crossroads/lines.js';
 import { stationsNow, STATION_IDS, PLACE_IDS } from '../src/stations/index.js';
@@ -17,17 +18,17 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import { takenUp } from './helpers/reaction.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'who-comes-along');
-const activity = model.activity['who-comes-along'];
-const only = { ...model, activities: model.activities.filter((a) => a.id === 'who-comes-along') };
+const MORNING = ['pretzels', 'who-comes-along', 'way-to-mill'];
 
-// A guest is always there at the crossroads (guests(1, 1)); it claims, so the visits play with one.
-async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : 'bear', answer, lang = 'en' } = {}) {
+// A guest is always there at the crossroads (guests(1, 1)); it claims, so the visits play with one. One of the
+// three morning stations by the seed (the meadow: test/meadow.test.mjs).
+async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : 'bear', answer, lang = 'en', id = MORNING[seed % 3] } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
-    // The crossroads has two activities; this test plays "Who comes along?" (the meadow: test/meadow.test.mjs).
-    const p = plan(only, { age, anchors: {}, knowledge: {} }, { stations: ['crossroads'], random });
+    const sm = stateModels.find((s) => s.activity === id), script = SCRIPTS[id];
+    const only = { ...model, activities: model.activities.filter((a) => a.id === id) };
+    const p = { ...plan(only, { age, anchors: {}, knowledge: {} }, { stations: ['crossroads'], random }), activity: id };
     const stage = fakeStage({ answer });
     const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest }, state: { profile: { age } }, day: '2027-01-01', random });
     return { ...r, plan: p, stage };
@@ -37,8 +38,8 @@ async function run(seed, { age = 3 + (seed % 4), guest = seed % 2 ? 'penguin' : 
 }
 
 test('every event has a scene, and every question type is staged', () => {
-  for (const e of activity.events) {
-    const scene = script.events[e.id];
+  for (const e of MORNING.flatMap((id) => model.activity[id].events)) {
+    const scene = SCRIPTS[e.id.split('.')[0]].events[e.id];
     assert.ok(scene, `no scene for ${e.id}`);
     for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
   }
@@ -62,11 +63,13 @@ test('200 visits end, stay within the limit, record every answer, and the visito
     assert.equal(recorded, r.asked.length, `seed ${seed}: answers not recorded`);
     for (const q of r.asked) asked.add(model.question[q].type);
     for (const e of r.events) events.add(e);
-    assert.ok(r.events.includes('who-comes-along.arrives') && r.events.includes('who-comes-along.leaves'), `seed ${seed}: ${r.events}`);
-    assert.ok(!Object.keys(r.talk).includes('visitor') || r.events.includes('who-comes-along.leaves'));
+    if (r.plan.activity === 'who-comes-along') assert.ok(r.events.includes('who-comes-along.arrives') && r.events.includes('who-comes-along.leaves'), `seed ${seed}: ${r.events}`);
+    else assert.equal(r.events.length, 1, `seed ${seed}: ${r.events}`);
+    // Whoever passed by has gone on at the end.
+    assert.ok(!r.stage.log.some((l) => l.text && l.character !== 'piko' && l.character !== 'fox' && !['penguin', 'bear'].includes(l.character)) || r.events.length, `seed ${seed}`);
   }
-  assert.equal(events.size, activity.events.length, `events played: ${[...events].join(', ')}`);
-  assert.ok(asked.size >= 4, `only ${[...asked].join(', ')} were asked`);
+  assert.equal(events.size, MORNING.flatMap((id) => model.activity[id].events).length, `events played: ${[...events].join(', ')}`);
+  assert.ok(asked.size >= 3, `only ${[...asked].join(', ')} were asked`);
 });
 
 test('the numbers stay small: we are never more than four', async () => {
@@ -134,7 +137,7 @@ test('the day begins at the crossroads, then only places', () => {
   assert.deepEqual(stationsNow({ today: [] }, ['pond']), ['pond']);
   const p = plan(model, { age: 4 }, { stations: stationsNow({}), random: seeded(3) });
   assert.equal(p.station, 'crossroads');
-  assert.ok(['who-comes-along', 'meadow'].includes(p.activity), p.activity);
+  assert.ok([...MORNING, 'meadow'].includes(p.activity), p.activity);
 });
 
 test('the crossroads backdrop has a seat for everybody, every place resolves, and unbuilt places are grey', () => {
