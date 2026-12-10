@@ -1,15 +1,13 @@
-// The staircase to the platform (content/model/activities.js): home, new in PikoPlay (docs/station-plans.md,
-// home). In the jumping room a high soft platform stands by the wall, and the staircase up to it is made of towers
-// of soft blocks: the first step one block high, the next one block more. The staircase has fallen apart. The
-// friends stand the steps up again from small to big, compare two of them, the top step wobbles and loses blocks
-// that roll under the platform, and in the end everybody climbs up, counting the steps, and jumps down onto the
-// big mat.
+// The staircase to the platform (15; plans/hauptaufgabe-stufen-konzept.md, home), new in PikoPlay. In the
+// jumping room a high soft platform stands by the wall, and the staircase up to it is made of towers of soft blocks: the first step one block high, the next one block more. The staircase has fallen apart. The
+// main task: stand the steps up again from the smallest to the biggest (or the guest does, and says every step is
+// higher than the one before). Above it, from 5: the top step wobbles and loses blocks that roll under the
+// platform; it needs one more than the step before. In the end everybody climbs up and jumps down onto the mat.
 //
 // Nobody judges an answer. Every answer plays out: the steps stand where the child puts them until somebody
 // climbs up and finds a step that is too high ("This one is smaller. It goes further forward."); as many blocks
 // as the child says are put on the top step until somebody counts it against the step before and takes some off
-// or fetches more; the friends count the steps to the top (docs/concept.md, "Every answer counts").
-import { byHandVoice } from '../../play/visit.js';
+// or fetches more (docs/concept.md, "Every answer counts").
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { goOut, asks } from './go-out.js';
 import { LINES } from './stairs-lines.js';
@@ -116,6 +114,8 @@ async function countStep(ctx, who, i) {
   const ids = await marks(ctx, i);
   await ctx.count(who, ids);
   for (const id of ids) ctx.stage.remove(id);
+  // Counting ends by saying the total.
+  await ctx.say(who, L().blocksTotal(ids.length));
 }
 
 // ---------- Blocks on and off the top step
@@ -165,16 +165,37 @@ async function mendTop(ctx) {
 
 const events = {};
 
-// Stand the steps up from small to big (M2 do), or which step goes here (M2 recognize)?
+// Stand the steps up from small to big (M2 do, the main task), which step goes here (M2 recognize), or the guest
+// stands them up and says every step is higher than the one before (M2 check). The levels down are help within the
+// visit: the guest climbs up and finds a step that is crooked, and the child says which step goes there; still not
+// in order, two steps are compared side by side; for the youngest Piko stands the smallest step first.
+const guestRole = (ctx) => (ctx.roles.includes('guest') ? 'guest' : ctx.friend());
+const pikoRole = (ctx) => (ctx.roles.includes('piko') ? 'piko' : ctx.friend());
+const firstWrong = (ctx) => ctx.v.row.findIndex((k, i) => k !== i + 1);
 events['build-stairs.order'] = {
   async show(ctx) {
     await tell(ctx, 'eachStep');
-    return { vars: { things: L().things.steps } };
+    return { builder: ctx.roles.includes('guest') ? 'guest' : null, vars: { things: L().things.steps } };
   },
   async prepare(ctx, type) {
-    if (type === 'M2:do') return;
+    const v = ctx.v;
+    if (type === 'M2:check') {
+      // The guest stands them up, from small to big, but maybe two neighbours swapped (right about half the time).
+      const g = guestRole(ctx);
+      ctx.facts.ordered = ctx.guestRight();
+      await tell(ctx, 'guestBuilds', g);
+      const order = [...Array(v.n).keys()].map((i) => i + 1);
+      if (!ctx.facts.ordered) { const i = Math.floor(ctx.random() * (v.n - 1)); [order[i], order[i + 1]] = [order[i + 1], order[i]]; }
+      for (const [i, k] of order.entries()) await standUp(ctx, k, i, 300);
+      return;
+    }
+    if (type === 'M2:do') {
+      // Level 3 as the start for the youngest: Piko stands the smallest step first.
+      if (ctx.plan.group === 'little') { await tell(ctx, 'smallestFirst', pikoRole(ctx)); await carry(ctx, 1, 0); }
+      return;
+    }
     // From four steps on, the smallest one stands already, so three are left to choose from.
-    if (ctx.v.n >= 4) {
+    if (v.n >= 4) {
       await tell(ctx, 'smallestFirst');
       await carry(ctx, 1, 0);
     }
@@ -196,64 +217,53 @@ events['build-stairs.order'] = {
       correct: stepId((ctx.facts.at ?? freeSlots(ctx)[0]) + 1),
       say: (id) => L().colourSay[ctx.v.steps[kOf(id) - 1].colour], pointAt: (id) => id,
     }),
+    'M2:check': (ctx) => (ctx.facts.builder === 'guest' ? {
+      who: 'guest', claim: ctx.pick(L().stairsClaim), answer: { kind: 'yesno' }, correct: ctx.facts.ordered, say: (yes) => L().stairsSay(yes),
+    } : null),
   },
   async reveal(ctx, result) {
+    const v = ctx.v;
     const byHand = result?.mine && result.type === 'M2:do' && !result.none;
     if (result?.type === 'M2:recognize' && result.value) {
       // The step the child picked (or the one a friend said) stands here; the others stand up after it.
       await carry(ctx, kOf(result.value), ctx.facts.at);
       await tell(ctx, 'restSteps');
-    } else if (!byHand) await tell(ctx, 'together');
+    } else if (!byHand && result?.type !== 'M2:check') await tell(ctx, 'together');
     await standRest(ctx);
     if (inOrder(ctx)) {
       if (!(result && ctx.agreed)) await tell(ctx, 'looksLikeStairs');
       return;
     }
-    if (byHand) await ctx.lookTogether();
-    await climbAndMend(ctx, ctx.shower());
-  },
-};
-
-// Somebody says: this step is higher than that one. Is that right (M1 check)? Clearly different for the
-// youngest (two blocks apart), side by side later (one block apart).
-events['build-stairs.compare'] = {
-  async show(ctx) {
-    const v = ctx.v;
-    await tell(ctx, 'lookSteps');
-    const near = ['big', 'school'].includes(ctx.plan.group);
-    const a = Math.floor(ctx.random() * (v.n - (near ? 1 : 2))), b = a + (near ? 1 : 2);
-    const [x, y] = ctx.random() < 0.5 ? [b, a] : [a, b];
-    // The two steps the claim is about are shown one after the other: this one, and that one.
-    const claimant = ctx.friend();
-    ctx.stage.point?.(stepId(v.row[x]));
-    await ctx.say(claimant, L().thisStep);
-    ctx.stage.point?.(stepId(v.row[y]));
-    await ctx.say(claimant, L().thatStep);
-    return { x, y, claimant, vars: { things: L().things.steps } };
-  },
-  questions: {
-    'M1:check': (ctx) => ({
-      who: ctx.facts.claimant, claim: ctx.pick(L().higherClaim),
-      before: async () => { ctx.stage.point?.(stepId(ctx.v.row[ctx.facts.x])); },
-      answer: { kind: 'yesno' }, correct: height(ctx, ctx.facts.x) > height(ctx, ctx.facts.y), say: (yes) => L().higherSay(yes),
-    }),
-  },
-  async reveal(ctx, result) {
-    if (!result) return;
-    const { x, y } = ctx.facts, hx = height(ctx, x), hy = height(ctx, y);
-    const [high, low] = hx > hy ? [x, y] : [y, x];
-    if (result && ctx.agreed) {
-      ctx.stage.point?.(stepId(ctx.v.row[high]));
-      await ctx.anyone(L().blocksMore(Math.abs(hx - hy), high === x));
-      return;
+    const piko = pikoRole(ctx);
+    if (byHand) {
+      // Level 1: the guest climbs up to the first crooked step and says so; the child says which step goes there.
+      const g = guestRole(ctx), i = firstWrong(ctx);
+      await ctx.stage.walk(ctx.character(g), v.g.foot, 600);
+      for (let j = 0; j < i; j++) await climbTo(ctx, g, j, 350);
+      ctx.stage.point?.(stepId(v.row[i]));
+      await tell(ctx, 'crooked', g);
+      if (i > 0) await climbDown(ctx, g, i - 1); else await ctx.stage.walk(ctx.character(g), ROOM_STAND[g], 600);
+      ctx.stage.point?.(slotId(i));
+      await tell(ctx, 'whichHere', piko);
+      const picked = await ctx.stage.answer({ kind: 'pick', ids: v.row.slice(i).map(stepId), wait: 15000 });
+      if (picked) {
+        await ctx.say('player', L().colourSay[v.steps[kOf(picked) - 1].colour]);
+        await forward(ctx, v.row.indexOf(kOf(picked)), i);
+      }
+      // Level 2: still not in order: two steps side by side, counted; the smaller one goes forward.
+      if (!inOrder(ctx)) {
+        await ctx.lookTogether();
+        const w = firstWrong(ctx), j = v.row.indexOf(w + 1);
+        await countStep(ctx, piko, w);
+        await countStep(ctx, piko, j);
+        ctx.stage.point?.(stepId(w + 1));
+        await ctx.say(piko, L().smallerForward);
+        await forward(ctx, j, w);
+      }
     }
-    // Somebody counts the blocks of both steps.
-    const who = ctx.shower();
-    await countStep(ctx, who, x);
-    await countStep(ctx, who, y);
-    ctx.stage.point?.(stepId(ctx.v.row[high]));
-    await ctx.say(who, high === x ? L().thisHigher : L().thatHigher);
-    await ctx.say(who, L().blocksMore(height(ctx, high) - height(ctx, low)));
+    // Then somebody climbs up step by step, and any step still too high is moved.
+    await climbAndMend(ctx, byHand ? piko : ctx.shower());
+    if (result?.type === 'M2:check' && !ctx.facts.ordered) await tell(ctx, 'stairsMistake', 'guest');
   },
 };
 
@@ -315,48 +325,33 @@ events['build-stairs.short'] = {
   },
 };
 
-// The staircase stands: how many steps up to the top (N6 recognize)? Then everybody climbs up onto the platform
-// and jumps down onto the mat, one after the other.
-events['build-stairs.climb'] = {
-  async show(ctx) {
-    await mendTop(ctx);
-    await tell(ctx, 'standsNow');
-    return { shift: Math.floor(ctx.random() * 3), vars: { things: L().things.steps } };
-  },
-  questions: {
-    'N6:recognize': (ctx) => ({
-      answer: { kind: 'number', options: numberCards(ctx.v.n, ctx.facts.shift ?? 1, { min: 2, max: 7 }) },
-      correct: ctx.v.n, say: (x) => L().stepsSay(x),
-    }),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v;
-    const first = ctx.shower();
-    // Counted step by step (by hand when the child's answer did not fit), then up we go.
-    // Counting ends by saying the total (docs/concept.md, "Counting by hand").
-    if (!(result && ctx.agreed)) {
-      await ctx.count(first, v.row.map(stepId));
-      await ctx.say(ctx.byHand ? byHandVoice(ctx) ?? first : first, L().stepsSay(v.row.length));
-    }
-    await tell(ctx, 'upWeGo', first);
-    for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
-      await ctx.stage.walk(ctx.character(r), v.g.foot, 500);
-      for (let i = 0; i < v.n; i++) await climbTo(ctx, r, i, 260);
-      await ctx.stage.walk(ctx.character(r), v.g.top, 300);
-      await ctx.stage.walk(ctx.character(r), SIT[r] ?? SIT.guest, 500);
-    }
-    v.up = true;
-    await tell(ctx, 'upTop');
-    // And down onto the mat: everybody jumps, one after the other.
-    await tell(ctx, 'jumpNow');
-    for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
-      await ctx.stage.walk(ctx.character(r), ON_MAT[r] ?? ON_MAT.guest, 450);
-      ctx.stage.gesture?.(ctx.character(r), 'hop');
-    }
-    v.jumped = true;
-    await tell(ctx, 'landed');
-  },
-};
+// The staircase stands: everybody climbs up onto the platform and jumps down onto the mat, one after the other.
+// (Counting the steps on the way up is gone: 15 of the flow of 10 December 2026.)
+async function climbAndJump(ctx) {
+  const v = ctx.v;
+  await standRest(ctx);
+  if (!inOrder(ctx)) await climbAndMend(ctx, pikoRole(ctx));
+  await mendTop(ctx);
+  await tell(ctx, 'standsNow');
+  const first = ctx.friend();
+  await tell(ctx, 'upWeGo', first);
+  for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
+    await ctx.stage.walk(ctx.character(r), v.g.foot, 500);
+    for (let i = 0; i < v.n; i++) await climbTo(ctx, r, i, 260);
+    await ctx.stage.walk(ctx.character(r), v.g.top, 300);
+    await ctx.stage.walk(ctx.character(r), SIT[r] ?? SIT.guest, 500);
+  }
+  v.up = true;
+  await tell(ctx, 'upTop');
+  // And down onto the mat: everybody jumps, one after the other.
+  await tell(ctx, 'jumpNow');
+  for (const r of [first, ...ctx.roles.filter((x) => x !== first)]) {
+    await ctx.stage.walk(ctx.character(r), ON_MAT[r] ?? ON_MAT.guest, 450);
+    ctx.stage.gesture?.(ctx.character(r), 'hop');
+  }
+  v.jumped = true;
+  await tell(ctx, 'landed');
+}
 
 // ---------- Arriving and going on
 
@@ -382,8 +377,11 @@ export default {
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), ROOM_STAND[r], 1400 + i * 250)));
     await talk(ctx, 'arrive');
   },
+  // The level up (one block more, N9 and N15): from 5, once the order is known.
+  leaveOut: (ctx, event) => event === 'build-stairs.short' && ['little', 'middle'].includes(ctx.plan.group),
   async end(ctx) {
     const { stage, v } = ctx;
+    await climbAndJump(ctx);
     // Going on: everybody is down on the mat after the jump, and out we go (the climb always comes, but the end
     // does not rely on it: whoever is still up climbs down). When Piko asks whether we go out again, she asks once
     // everybody is down.

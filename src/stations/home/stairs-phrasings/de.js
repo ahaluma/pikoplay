@@ -37,4 +37,10 @@ export default {
     big: ['Schau dir die Treppe an. Wie viele Stufen sind es bis zur Plattform?', 'Wie viele Stufen steigen wir bis zur Plattform hinauf?'],
     school: ['Schau dir die ganze Treppe an. Wie viele Stufen führen zur Plattform hinauf?', 'Wie viele Stufen müssen wir bis zur Plattform hinaufsteigen?'],
   },
+  'M2:check': {
+    little: ['{who} hat die Treppe gebaut. Passt das?', '{who} ist fertig. Passt die Treppe?'],
+    middle: ['{who} hat die {things} geordnet. Passt die Treppe?', '{who} sagt: Meine Treppe ist geordnet. Stimmt das?'],
+    big: ['{who} hat die {things} der Höhe nach geordnet. Passt die Treppe?', '{who} ist sich sicher: Die Treppe ist geordnet. Stimmt das?'],
+    school: ['{who} behauptet: Die {things} stehen von der kleinsten zur größten. Stimmt das?', '{who} hat die {things} geordnet. Ist die Treppe ohne Fehler?'],
+  },
 };

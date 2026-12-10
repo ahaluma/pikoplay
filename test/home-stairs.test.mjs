@@ -36,7 +36,7 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
     });
     const stage = fakeStage({ answer });
     let after = null;
-    const watched = { ...script, end: async (ctx) => { after = { ...ctx.v, row: [...ctx.v.row], steps: ctx.v.steps.map((t) => ({ ...t })) }; await script.end(ctx); } };
+    const watched = { ...script, end: async (ctx) => { await script.end(ctx); after = { ...ctx.v, row: [...ctx.v.row], steps: ctx.v.steps.map((t) => ({ ...t })) }; } };
     const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player, guest: guests ? (player === 'bear' ? 'hedgehog' : 'bear') : null }, state: { profile: { age } }, day: '2027-01-01', random });
     return { ...r, plan: p, stage, after, player };
   } finally {
@@ -98,24 +98,42 @@ test('300 visits end with the steps in order, the top step whole and everybody j
     for (const t of v.steps) assert.equal(t.has, t.k, `seed ${seed}: step ${t.k} has ${t.has}`);
     assert.ok(v.up && v.jumped, `seed ${seed}: nobody jumped onto the mat`);
     assert.equal(r.events[0], 'build-stairs.order');
-    assert.equal(r.events.at(-1), 'build-stairs.climb');
+    // The level up only from 5.
+    if (['little', 'middle'].includes(r.plan.group)) assert.ok(!r.events.includes('build-stairs.short'), `seed ${seed}: short`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['M1:check', 'M2:do', 'M2:recognize', 'N15:recognize', 'N6:recognize', 'N9-more:predict']);
+  assert.deepEqual([...asked].sort(), ['M2:check', 'M2:do', 'M2:recognize', 'N15:recognize', 'N9-more:predict']);
 });
 
-test('steps put in the wrong order stand there until somebody climbs up and finds one too high', async () => {
-  let mended = 0;
-  for (let seed = 1; seed <= 40; seed++) {
-    // The fake child stands the last lying step in the first free place: not in order.
-    const { stage, asked } = await run(seed, { first: 'M2:do' });
+test('steps in the wrong order: the guest finds one crooked, the child says which goes there, then two are compared', async () => {
+  let mended = 0, compared = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // The fake child stands the last lying step in the first free place: not in order. Asked which step goes
+    // there, it picks the last one.
+    const { stage, asked, after } = await run(seed, { first: 'M2:do', guests: 1, age: 4 + (seed % 3), answer: WRONG });
     if (!asked.includes('M2:do')) continue;
-    const text = said(stage);
-    const i = text.indexOf('This one is smaller. It goes in front.');
-    assert.ok(i > 0 && text.slice(0, i).some(startsCheck), `seed ${seed}`);
+    const lines = stage.log.filter((l) => l.text), text = lines.map((l) => l.text);
+    const crooked = lines.findIndex((l) => /^(This one's all crooked\.|It's all crooked here\.)$/.test(l.text));
+    if (crooked < 0) continue;
+    assert.ok(!['piko', PLAYERS[seed % 4]].includes(lines[crooked].character), `seed ${seed}: the guest finds it`);
+    assert.ok(/^(Which step goes here\?|Which step belongs here\?)$/.test(text[crooked + 1]), `seed ${seed}`);
+    const i = text.indexOf('This one is smaller. It goes in front.', crooked);
+    if (i > 0) { assert.ok(text.slice(crooked, i).some(startsCheck), `seed ${seed}`); compared += 1; }
+    assert.deepEqual(after.row, [...Array(after.n).keys()].map((k) => k + 1), `seed ${seed}`);
     mended += 1;
   }
-  assert.ok(mended > 0);
+  assert.ok(mended > 10 && compared > 0, `mended ${mended}, compared ${compared}`);
+});
+
+test('the guest stands the steps up and says every step is higher; two swapped are found, and the guest names it', async () => {
+  let named = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const { stage, asked } = await run(seed, { first: 'M2:check', guests: 1, answer: seed % 2 ? WRONG : undefined });
+    if (!asked.includes('M2:check')) continue;
+    const text = said(stage);
+    if (text.some((t) => /swapped those two|the wrong way round/.test(t))) { assert.ok(text.includes("This one is too high. My foot can't reach."), `seed ${seed}`); named += 1; }
+  }
+  assert.ok(named > 5, `named ${named}`);
 });
 
 test('as many blocks as the child says go on the top step, and somebody evens it out', async () => {
