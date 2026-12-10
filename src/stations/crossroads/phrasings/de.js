@@ -8,17 +8,30 @@ export default {
     big: ['Wir stehen alle in einer Reihe. Wie viele sind wir heute?', 'Wie viele von uns machen heute den Ausflug?'],
     school: ['Schau unsere Reihe entlang. Wie viele sind wir heute?', 'Wie viele von uns sind heute beim Ausflug dabei?'],
   },
+  // Die Hauptaufgabe: Brezeln auf die Bank legen, für jeden eine.
+  'N8-same:apply': {
+    little: ['Jeder soll eine Brezel kriegen. Leg für jeden eine auf die Bank.', 'Für jeden von uns eine Brezel. Leg sie auf die Bank.'],
+    middle: ['Jeder soll eine Brezel kriegen. Leg für jeden eine auf die Bank.', 'Für jeden von uns eine Brezel. Legst du sie schon mal auf die Bank?'],
+    big: ['Leg für jeden von uns eine Brezel auf die Bank.', 'Jeder kriegt genau eine Brezel für unterwegs. Legst du sie auf die Bank?'],
+    school: ['Leg für jeden von uns genau eine Brezel auf die Bank.', 'Jeder soll genau eine Brezel für unterwegs kriegen. Legst du sie auf die Bank?'],
+  },
+  'N8-same:check': {
+    little: ['{who} sagt: Die Brezeln reichen. Stimmt das?', '{who} meint, das reicht für uns alle. Stimmt das?'],
+    middle: ['{who} sagt: Die Brezeln reichen für alle. Stimmt das?', '{who} meint, es liegen genug Brezeln für alle da. Stimmt das?'],
+    big: ['{who} schaut auf die Bank und sagt: Das reicht für alle. Stimmt das?', '{who} ist sicher, die Brezeln reichen für uns alle. Stimmt das?'],
+    school: ['{who} behauptet, auf der Bank liegen genug Brezeln für alle. Stimmt das?', '{who} sagt, es sind genug Brezeln für uns alle da. Stimmt das?'],
+  },
+  'N4:do': {
+    little: ['Zählen wir uns zusammen, jeden einmal? Ich zähle mit.', 'Zähl uns, jeden nur einmal. Ich zähle mit.'],
+    middle: ['Zählen wir uns zusammen, jeden einmal? Ich zähle mit.', 'Zähl uns, jeden nur einmal. Ich zähle mit.'],
+    big: ['Zählen wir uns zusammen, jeden einmal? Du zählst, ich zähle mit.', 'Zähl uns der Reihe nach, jeden nur einmal. Ich zähle mit.'],
+    school: ['Zähl unsere Reihe entlang, jeden genau einmal. Ich zähle mit.', 'Zählen wir uns zusammen? Jeden genau einmal, ich zähle mit.'],
+  },
   'N9-more:recognize': {
     little: ['Einer kommt dazu. Wie viele sind wir jetzt?', 'Da kommt noch einer dazu. Wie viele sind wir jetzt?'],
     middle: ['Wir waren {n}. Einer kommt dazu. Wie viele sind wir jetzt?', 'Zu uns kommt einer dazu. Wie viele sind wir jetzt?'],
     big: ['Wir waren {n}, und jetzt kommt einer dazu. Wie viele sind wir jetzt?', 'Zu unserer Gruppe von {n} kommt einer dazu. Wie viele sind wir jetzt?'],
     school: ['Wir waren {n}. Dann kam noch einer dazu. Wie viele sind wir jetzt?', 'Zu uns {n} kommt einer dazu. Wie viele sind wir jetzt?'],
-  },
-  'N4:check': {
-    little: ['{who} hat uns gezählt. Wurde jeder einmal gezählt?', 'Hat {who} jeden gezählt?'],
-    middle: ['{who} hat uns gezählt. Hat {who} jeden einmal gezählt?', 'Hat {who} jeden von uns einmal gezählt?'],
-    big: ['{who} hat die Reihe entlang gezählt. Hat {who} jeden einmal gezählt?', 'Denk daran, wie {who} gezählt hat. Hat {who} jeden einmal gezählt?'],
-    school: ['{who} hat unsere Reihe gezählt. Hat {who} jeden genau einmal gezählt?', 'Denk daran, wie {who} uns gezählt hat. Wurde jeder genau einmal gezählt?'],
   },
   'S3:apply': {
     little: ['Wo ist {place}?', 'Welcher Weg geht nach {place}?'],

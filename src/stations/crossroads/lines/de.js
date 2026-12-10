@@ -46,13 +46,9 @@ export default {
     [['p', 'Ich habe Brezeln mitgebracht. Wer will eine?'], ['a', 'Oh ja, jeder von uns kriegt eine.']],
   ],
   // Piko gibt dem Gast die Aufgabe; der Gast weiß nicht, wie viele er rausholen soll, und fragt das Kind.
-  handOutAsk: ['{guest}, gibst du jedem eine?', '{guest}, verteilst du die Brezeln? Jeder kriegt eine.'],
   howManyOut: ['Gern. Aber wie viele muss ich rausholen?', 'Mach ich. Aber wie viele hole ich raus?'],
   takeOut: (n) => (n === 1 ? 'Dann hole ich eine raus.' : `Dann hole ich ${w(n)} raus.`),
   // Der Gast zählt uns erst und vergisst sich manchmal selbst (Eulentour zaehlen.ich, verzaehlt.mich).
-  countFirst: ['Ich zähle uns. Dann weiß ich, wie viele ich raushole.', 'Ich zähle uns erst mal.'],
-  claimUs: (n) => `${W(n)} sind wir. Also ${w(n)} Brezeln.`,
-  forgotMe: ['Ach, mich habe ich vergessen.', 'Ach, mich selbst habe ich vergessen!'],
 
   // ---------- Was der Gast bemerkt, und das Ergebnis (derselbe Satz nach jeder Antwort)
   noticeMine: ['Oh, ich habe ja keine Brezel!', 'Oh, für mich ist keine mehr da!'],
@@ -62,6 +58,24 @@ export default {
   putBack: (k) => (k === 1 ? 'Die kommt wieder in die Tüte.' : 'Die kommen wieder in die Tüte.'),
   oneMore: (k) => (k === 1 ? 'Ich hole noch eine.' : `Ich hole noch ${w(k)}.`),
   result: (n, left) => `${W(n)} sind wir, ${w(n)} Brezeln. ${left === 0 ? 'Jetzt ist die Tüte leer.' : left === 1 ? 'Eine bleibt in der Tüte.' : `${W(left)} bleiben in der Tüte.`}`,
+  // ---------- Die Leiter (plans/hauptaufgabe-stufen-konzept.md): Brezeln auf die Bank legen, dann nimmt sich jeder
+  // eine. Beim Absteigen sagt der Gast aus eigener Not, was ihm fehlt.
+  problem: ['Jeder soll eine Brezel kriegen.', 'Für jeden von uns eine Brezel.'],
+  askGuest: (g) => [`${g}, legst du die Brezeln auf die Bank?`, `${g}, magst du die Brezeln auf die Bank legen?`],
+  tryFirst: ['Ich lege schon mal Brezeln auf die Bank.', 'Ich lege mal ein paar Brezeln hin.'],
+  claimEnough: ['Das reicht für alle.', 'Ich glaube, das reicht für uns.'],
+  fits: ['Jetzt hat jeder eine.', 'Lecker, für jeden eine.'],
+  mistake: { guessed: ['Oh, das waren doch zu wenig.', 'Ach, ich habe nur geraten.'], miscounted: ['Oh, ich habe mich verzählt.', 'Ups, da habe ich falsch gezählt.'] },
+  hintHowMany: ['Wie viele muss ich denn hinlegen?', 'Wie viele sind wir eigentlich?'],
+  hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele wir sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind wir denn?'],
+  hintEach: ['Wer hat denn schon eine, und wer nicht?', 'Wer hat schon eine Brezel?'],
+  eachTogether: ['Komm, wir geben jedem seine Brezel. Eine für den, eine für den.', 'Jeder bekommt seine Brezel. Eine nach der anderen.'],
+  needN: (n) => `${W(n)} sind wir, dann brauchen wir ${w(n)} Brezeln.`,
+  addN: (k) => (k === 1 ? 'Dann lege ich noch eine dazu.' : `Dann lege ich noch ${w(k)} dazu.`),
+  takeN: (k) => (k === 1 ? 'Dann tue ich eine zurück in die Tüte.' : `Dann tue ich ${w(k)} zurück in die Tüte.`),
+  putOutN: (n) => (n === 1 ? 'Dann lege ich eine hin.' : `Dann lege ich ${w(n)} hin.`),
+  fetchMore: ['Holst du noch Brezeln aus der Tüte?', 'Legst du noch Brezeln dazu?'],
+  keepIt: ['Die heben wir für später auf.', 'Die kommt für später in die Tüte.'],
 
   // ---------- Der Weg zur Mühle (1c): Der Wanderer probiert den Weg, den das Kind gezeigt hat (Eulentour weg.*).
   lookingFor: (to) => `{hello} Ich suche den Weg ${to}.`,

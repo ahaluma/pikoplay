@@ -51,7 +51,8 @@ test('the guest\'s count of us is right about half the time over the visits, nev
     heard.push(...newOnes(claims, r.claims));
     claims = r.claims;
   }
-  assert.ok(heard.length > 60, `only ${heard.length} claims`);
+  // The guest tries the main task first about every second visit on it (src/stations/one-each.js).
+  assert.ok(heard.length > 30, `only ${heard.length} claims`);
   const share = heard.filter(Boolean).length / heard.length;
   assert.ok(share > 0.4 && share < 0.6, `right ${share}`);
   for (let i = 2; i < heard.length; i++) assert.ok(!(heard[i] === heard[i - 1] && heard[i] === heard[i - 2]), `three alike at ${i}`);
@@ -68,7 +69,7 @@ test('only the guest claims, and asks the child for help; Piko and the one passi
       assert.equal(said[i - 1].character, 'bear', `seed ${seed}: "${said[i - 1].text}"`);
     });
   }
-  assert.ok(n > 30, `claims ${n}`);
+  assert.ok(n > 10, `claims ${n}`);
 });
 
 test('the one passing by never counts, claims or says how many we are', async () => {
@@ -86,7 +87,16 @@ test('every answer plays out and ends with the result, the same sentence whateve
   const RESULT = /^(There (are|is) \w+ of us, \w+ (pretzels\. .*|places\.)|The way .* goes (left|right)\.)$/;
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
-    const { said } = await visit(seed);
+    const id = MORNING[seed % 3];
+    const { said } = await visit(seed, { id });
+    // Pretzels are a ladder: the result comes once, at the end (test/crossroads-ladder in the next test).
+    if (id === 'pretzels') {
+      const results = said.filter((x) => x.text && RESULT.test(x.text));
+      assert.equal(results.length, 1, `seed ${seed}`);
+      assert.equal(results[0].character, 'piko');
+      endings += 1;
+      return;
+    }
     said.forEach((l, i) => {
       if (!['number', 'yesno', 'side'].includes(l.answer)) return;
       // Before the next question, the result is said by Piko.
@@ -99,7 +109,7 @@ test('every answer plays out and ends with the result, the same sentence whateve
       endings += 1;
     });
   }
-  assert.ok(endings > 150, `endings ${endings}`);
+  assert.ok(endings > 120, `endings ${endings}`);
 });
 
 test('nobody agrees, nobody says "Let\'s check.", and nobody praises the child', async () => {
@@ -113,21 +123,16 @@ test('nobody agrees, nobody says "Let\'s check.", and nobody praises the child',
   }
 });
 
-test('when the guest forgot itself and the child went along, the guest has no pretzel, notices, and says so after the count', async () => {
+test('when the guest\'s try did not fit and the child went along, the world shows it, and only then the guest names its mistake', async () => {
   let seen = 0;
   for (let seed = 1; seed <= 300 && seen < 5; seed++) {
-    const { said } = await visit(seed, { id: 'pretzels', answer: (spec, first) => (spec.kind === 'yesno' ? true : spec.kind === 'number' ? spec.options[1] : spec.kind === 'side' ? 'left' : first(spec)) });
-    const i = said.findIndex((l) => /^There are (\w+) of us\. So \w+ pretzels\.$/.test(l.text ?? ''));
-    if (i < 0) continue;
-    const claim = /^There are (\w+) of us/.exec(said[i].text)[1];
-    const notice = said.slice(i).findIndex((l) => /haven't got a pretzel|none for me/.test(l.text ?? ''));
-    const counted = said.slice(i).find((l) => /^There are (\w+) of us\.$/.test(l.text ?? ''));
-    if (notice < 0) continue;
+    const { said } = await visit(seed, { id: 'pretzels', answer: (spec, first) => (spec.kind === 'yesno' ? true : spec.kind === 'number' ? spec.options[1] : first(spec)) });
+    const mistake = said.findIndex((l) => /miscounted|counted wrong|wasn't enough|only guessed/.test(l.text ?? ''));
+    if (mistake < 0) continue;
     seen += 1;
-    assert.notEqual(counted && /^There are (\w+)/.exec(counted.text)[1], claim, `seed ${seed}`);
-    const mistake = said.slice(i + notice).findIndex((l) => /forgot to count myself|left myself out/.test(l.text ?? ''));
-    const count = said.slice(i + notice).findIndex((l) => l.answer === 'countAlong');
-    assert.ok(mistake > count && count > 0, `seed ${seed}: the guest names its mistake only after the count`);
+    assert.equal(said[mistake].character, 'bear');
+    const shown = said.slice(0, mistake).findIndex((l) => /haven't got a pretzel|none for me|pretzels? left over|haven't got one/.test(l.text ?? ''));
+    assert.ok(shown >= 0, `seed ${seed}: the guest named its mistake before the world showed it`);
   }
   assert.ok(seen > 0);
 });

@@ -46,4 +46,21 @@ export default [
     up: [{ activity: 'dive-ducks', age: 5, after: 5 }],
     played: true,
   },
+  {
+    // Pretzels for the way (1a): one for each of us, always three. Somebody walking along (1b) comes above it.
+    activity: 'pretzels',
+    type: 'one-each',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'How many do I have to take out?' },
+      { question: 'N4:do', hint: 'Now I do not know how many we are.' },
+      { question: null, hint: 'Who has one already, and who not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [3],
+    start: [[0, 3]],
+    top: [[0, 3]],
+    up: [{ activity: 'who-comes-along', age: 4, after: 3 }],
+    played: true,
+  },
 ];

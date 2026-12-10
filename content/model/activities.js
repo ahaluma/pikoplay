@@ -110,14 +110,14 @@ export default [
     ranges: [3],
     occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody brought pretzels for the way, one for each of us.'],
     parents: {
-      why: 'One pretzel for each of us: your child counts who is there, and sees that the number tells how many are needed.',
-      tip: 'When you hand out snacks, ask first: How many are we? Then take out that many.',
+      why: 'One pretzel for each of us: your child gets them ready before anybody takes one, so it has to find out how many we are and put out just as many.',
+      tip: 'When you hand out snacks, let your child get them ready first: one for each of us.',
     },
     open: [{ id: 'pretzels.eat', what: 'Everybody holds their pretzel for the way.' }],
     end: 'setting off',
     events: [
-      { id: 'pretzels.how-many', what: 'Everybody should get a pretzel. How many are we? Or the guest counts us, and may forget itself: did it count each of us once? The guest takes that many out of the bag; somebody without one, or one left over, shows it.',
-        questions: [...ranged('N6:recognize', [3]), ...ranged('N4:check', [3])], layout: 'row', required: true },
+      { id: 'pretzels.share', what: 'Everybody should get a pretzel. The child puts pretzels on the bench for each of us (or the guest does and asks if it is enough), then everybody takes one. If somebody has none or one is left: how many are we; then we count us together; at last each of us gets theirs one by one.',
+        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3]), ...ranged('N6:recognize', [3]), ...ranged('N4:do', [3])], layout: 'row', required: true },
     ],
   },
   {

@@ -158,7 +158,7 @@ test('after the child\'s answer, the child counts us along: every tap is the nex
     stage.log.forEach((l, i) => {
       if (l.answer !== 'countAlong') return;
       along += 1;
-      assert.ok(stage.log[i - 1].text.endsWith("You count, and I'll count along."), `seed ${seed}`);
+      assert.ok(/count along\.$/.test(stage.log[i - 1].text), `seed ${seed}: ${stage.log[i - 1].text}`);
       assert.equal(stage.log[i + 1].text, 'One.', `seed ${seed}`);
       // Piko counts along; where a script still has Piko make the claim herself, another friend does.
       assert.notEqual(stage.log[i + 1].character, 'fox', `seed ${seed}`);
