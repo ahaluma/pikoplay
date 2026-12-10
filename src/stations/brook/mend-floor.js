@@ -24,7 +24,7 @@ import { takeUp } from '../../play/visit.js';
 import { linesFor, text as storyText, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { SLATS, BOARDS, STAND, OFF, SLOT, SHELF, BOX, BOARD, ON, PICTURES, SIZE } from './scene.js';
+import { SLATS, BOARDS, STAND, OFF, SLOT, PILE, PAIR, BOX, BOARD, ON, PICTURES, SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
 const MOVE = 360;
@@ -43,6 +43,7 @@ async function countTogether(ctx, ids, { from = 1 } = {}) {
 }
 const floorId = (i) => `floor:${i}`;
 const holeId = (i) => `hole:${i}`;
+const pileAt = (i) => { const p = PILE[i % PILE.length], up = Math.floor(i / PILE.length) * 14; return { x: p.x + up, y: p.y - up }; };
 const open = (ctx) => ctx.floor.hole.filter((i) => !ctx.floor.laid[i]);
 
 // ---------- Boards
@@ -87,14 +88,16 @@ const events = {};
 events['mend-floor.board'] = {
   async show(ctx) {
     const longFirst = ctx.random() < 0.5;
-    const longAt = SHELF[longFirst ? 0 : 1], shortAt = SHELF[longFirst ? 1 : 0];
+    // The two boards lie apart, with room between them, so each is easy to see and to tap.
+    const longAt = PAIR[longFirst ? 0 : 1], shortAt = PAIR[longFirst ? 1 : 0];
     const long = await newBoard(ctx, longAt);
     const short = await newBoard(ctx, shortAt, 'short');
     await tell(ctx, 'twoBoards');
     await pikoSays(ctx, L().mustLie);
-    // Where the short one lies when the two are laid side by side: right next to the long one.
-    const besideLong = { x: longAt.x + SIZE.fresh[0] + 4, y: longAt.y };
-    return { long, short, shortAt, besideLong };
+    // Where the short one lies when the two are laid side by side: next to the long one, with a little room
+    // between them and the back ends together, so one sees which is longer.
+    const besideLong = { x: PAIR[1].x, y: longAt.y - SIZE.fresh[1] + SIZE.short[1] };
+    return { long, short, longAt, shortAt, besideLong };
   },
   questions: {
     'M1:predict': (ctx) => ({
@@ -125,12 +128,14 @@ events['mend-floor.board'] = {
       if (help === 'bothBeams') await guestSays(ctx, L().bothBeams);
       else {
         await ctx.lookTogether();
-        // Side by side, the left ends together: one sees which is longer.
+        // Side by side, the back ends together: one sees which is longer. The long one goes to the left place.
+        await ctx.stage.move(f.long, PAIR[0], MOVE);
         await ctx.stage.move(f.short, f.besideLong, MOVE);
         await pikoSays(ctx, L().sideBySide);
       }
       const again = await ctx.stage.answer({ kind: 'pick', ids: [f.long, f.short].sort(), wait: 15000 });
       if (help === 'sideBySide') await ctx.stage.move(f.short, f.shortAt, MOVE);
+      if (help === 'sideBySide') await ctx.stage.move(f.long, f.longAt, MOVE);
       if (!again) continue;
       picked = again;
       await ctx.say('player', L().boardSay(again === f.long));
@@ -139,7 +144,7 @@ events['mend-floor.board'] = {
     ctx.stage.remove(f.short);
     await ctx.stage.move(f.long, probe, MOVE);
     await pikoSays(ctx, L().reachesLong);
-    await ctx.stage.move(f.long, SHELF[0], MOVE);
+    await ctx.stage.move(f.long, PAIR[0], MOVE);
     ctx.floor.model = f.long;
     ctx.floor.long = true;
   },
@@ -170,7 +175,8 @@ events['mend-floor.measure'] = {
     f.model = null;
     // As many boards as the answer says come out of the box.
     await guestSays(ctx, L().getN(k));
-    for (let i = 0; i < k; i++) f.loose.push(await newBoard(ctx, { x: SHELF[i % 6].x + Math.floor(i / 6) * 20, y: SHELF[i % 6].y - Math.floor(i / 6) * 20 }));
+    // Each board gets its own place with room around it (seven places; more boards than that lie on the last ones).
+    for (let i = 0; i < k; i++) f.loose.push(await newBoard(ctx, pileAt(i)));
     // The child lays them in; when nothing happens for a while, the guest does.
     await pikoSays(ctx, L().layIn);
     await ctx.stage.answer(laySpec(ctx, HAND_WAIT_MS));
@@ -188,7 +194,7 @@ events['mend-floor.measure'] = {
       await pikoSays(ctx, L().placesSay(n));
       if (left.length) {
         await guestSays(ctx, L().fetchMore(left.length));
-        for (const i of left) await layIn(ctx, await newBoard(ctx, SHELF[0]), i);
+        for (const i of left) await layIn(ctx, await newBoard(ctx, PILE[0]), i);
       } else {
         await guestSays(ctx, L().leftOverBoards(f.loose.length));
         for (const id of [...f.loose]) await back(ctx, id);
@@ -231,7 +237,7 @@ export default {
     const { stage } = ctx, f = ctx.floor;
     // Whatever is still open is mended before anybody walks across.
     for (const id of [...f.loose]) await back(ctx, id);
-    for (const i of open(ctx)) await layIn(ctx, await newBoard(ctx, SHELF[0]), i);
+    for (const i of open(ctx)) await layIn(ctx, await newBoard(ctx, PILE[0]), i);
     if (f.model) await back(ctx, f.model);
     stage.change('box', PICTURES.box());
     // Piko brings both sub-tasks together: "Long enough, and three boards. The hole is closed."

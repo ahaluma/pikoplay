@@ -23,6 +23,13 @@ const POSTS = [18, 36, 54, 72];
 export const BOX_AT = { x: 2.45, y: 6.0 };
 // The slats taken out of the box lie on the grass right of it.
 const SHELF = { x: 4.95, step: 0.9 };
+// Boards out of the box lie apart, so each one is easy to see and to take: first on the grass right of the box
+// (two by two, between the box and the bridge), then in a row below the box. Board centres in scene units.
+const PILE = [[310, 266], [404, 266], [310, 336], [404, 336], [55, 412], [139, 412], [223, 412]];
+// The two boards to compare (the long one and the short one) lie side by side with room between them.
+const PAIR = [[310, 300], [404, 300]];
+// The bundles of slats to choose from lie in a row below the box, apart from each other.
+const BUNDLE = { x: 46, step: 90, y: 410 };
 export const SLATS = 8;
 
 export function layout() {
@@ -41,10 +48,12 @@ const slatX = (i) => BRIDGE.from + (BRIDGE.length - SLATS) / 2 + i + 0.5;
 //   'slat:2'      a place in the railing (the third)     'plan:2'   the same place on the plan in the box lid
 //   'box'         the bridge box                         'mat:1'    a cloth for sorting (0 to 2)
 //   'shelf:4'     a place on the grass for slats out of the box (0 to 5)
+//   'pile:4'      a place for a board out of the box (0 to 6)  'pair:1'   one of the two boards to compare
+//   'bundle:2'    a bundle of slats to choose from (0 to 2)
 //   'board:3'     the fourth board of the floor          'on:3'     whoever stands on it
 //   'deck:start', 'deck:middle'   on the bridge        'across'    beyond the bridge, on the path
 //   'left', 'right'   outside the picture
-export const PLACES = ['slat', 'plan', 'box', 'mat', 'shelf', 'board', 'on', 'deck', 'across', 'left', 'right'];
+export const PLACES = ['slat', 'plan', 'box', 'mat', 'shelf', 'pile', 'pair', 'bundle', 'board', 'on', 'deck', 'across', 'left', 'right'];
 // The floor has eight boards, one field wide each.
 export const BOARDS = 8;
 export function place(name, L) {
@@ -55,6 +64,9 @@ export function place(name, L) {
   if (a === 'box' && b === undefined) return field(BOX_AT.x, BOX_AT.y, 2.1, 0.5);
   if (a === 'mat' && one(3)) return field(1.05 + i * 1.4, 6.65, 0.62, 0.42);
   if (a === 'shelf' && one(6)) return field(SHELF.x + (i % 3) * SHELF.step, 4.5 + Math.floor(i / 3) * 1.02, 0.45, 0.5);
+  if (a === 'pile' && one(PILE.length)) return { x: PILE[i][0], y: PILE[i][1], rx: 27, ry: 28 };
+  if (a === 'pair' && one(PAIR.length)) return { x: PAIR[i][0], y: PAIR[i][1], rx: 27, ry: 28 };
+  if (a === 'bundle' && one(3)) return { x: BUNDLE.x + i * BUNDLE.step, y: BUNDLE.y, rx: 40, ry: 34 };
   if (a === 'board' && one(BOARDS)) return field(BRIDGE.from + i + 0.5, (BRIDGE.back + BRIDGE.front) / 2, 0.45, 0.47);
   if (a === 'on' && one(BOARDS)) return field(BRIDGE.from + i + 0.5, BRIDGE.deck, 0.4, 0.3);
   if (a === 'deck' && b === 'start') return field(BRIDGE.from + 0.4, BRIDGE.deck, 0.4, 0.3);
