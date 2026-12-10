@@ -50,26 +50,13 @@ export default {
   },
 };
 // Rate die Farbe: vor dem Raten (colour) und danach in den Reihen (kept).
+// Rate die Farbe (ab etwa 6½): vor dem Raten sind die Kugeln in den Beutel gekommen.
 export const colour = {
-  'N8-more:recognize': {
-    little: ['Welche Farbe haben die meisten Kugeln?', 'Welche Farbe gibt es am meisten?'],
-    middle: ['Von welcher Farbe sind die meisten Kugeln drin?', 'Schau in den Automaten. Welche Farbe gibt es am meisten?'],
-    big: ['Schau genau in den Automaten. Von welcher Farbe sind die meisten drin?', 'Welche Farbe ist am häufigsten im Automaten?'],
-    school: ['Schau genau in den Automaten. Von welcher Farbe sind die meisten Kugeln drin?', 'Welche Farbe kommt im Automaten am häufigsten vor?'],
-  },
   'G13:predict': {
-    little: ['Können {things} herauskommen?', 'Können vielleicht {things} herauskommen?'],
-    middle: ['Können jetzt {things} herauskommen?', 'Schau in den Automaten. Können {things} herauskommen?'],
-    big: ['Schau in den Automaten. Können {things} herauskommen?', 'Ist es möglich, dass {things} herauskommen?'],
-    school: ['Schau in den Automaten. Ist es möglich, dass {things} herauskommen?', 'Können jetzt überhaupt {things} herauskommen?'],
-  },
-};
-export const kept = {
-  'N8-more:recognize': {
-    little: ['Wer hat mehr Kugeln?', 'Wer hat mehr Kugeln behalten?'],
-    middle: ['Wer hat mehr Kugeln behalten?', 'Schau die Reihen an. Wer hat mehr Kugeln?'],
-    big: ['Schau die beiden Reihen an. Wer hat mehr Kugeln behalten?', 'Wer hat mehr Kugeln, du oder ich?'],
-    school: ['Vergleich die beiden Reihen. Wer hat mehr Kugeln behalten?', 'Wer hat mehr Kugeln behalten, du oder ich?'],
+    little: ['Welche Farbe kommt wohl heraus? Können {things} herauskommen?', 'Können {things} aus dem Beutel kommen?'],
+    middle: ['Welche Farbe kommt wohl heraus? Können {things} herauskommen?', 'Denk an den Beutel. Können {things} herauskommen?'],
+    big: ['Welche Farbe kommt wohl heraus? Können überhaupt {things} herauskommen?', 'Ist es möglich, dass {things} aus dem Beutel kommen?'],
+    school: ['Denk daran, was in den Beutel kam. Ist es möglich, dass {things} herauskommen?', 'Welche Farbe kommt wohl heraus? Können überhaupt {things} herauskommen?'],
   },
 };
 export const on = {

@@ -50,26 +50,13 @@ export default {
   },
 };
 // Guess the colour: before a guess (colour) and afterwards in the rows (kept).
+// Guess the colour (from about 6 and a half): before a guess, the balls went into the bag.
 export const colour = {
-  'N8-more:recognize': {
-    little: ['Which colour is there most of?', 'Which colour has the most balls?'],
-    middle: ['Which colour has the most balls inside?', 'Look in the machine. Which colour is there most of?'],
-    big: ['Look closely in the machine. Which colour has the most balls?', 'Which colour is there most of in the machine?'],
-    school: ['Look closely in the machine. Which colour has the most balls?', 'Which colour comes up most often in the machine?'],
-  },
   'G13:predict': {
-    little: ['Can {things} come out?', 'Could {things} come out?'],
-    middle: ['Can {things} come out now?', 'Look in the machine. Can {things} come out?'],
-    big: ['Look in the machine. Can {things} come out?', 'Is it possible that {things} come out?'],
-    school: ['Look in the machine. Is it possible that {things} come out?', 'Can {things} come out at all now?'],
-  },
-};
-export const kept = {
-  'N8-more:recognize': {
-    little: ['Who has more balls?', 'Who kept more balls?'],
-    middle: ['Who kept more balls?', 'Look at the rows. Who has more balls?'],
-    big: ['Look at both rows. Who kept more balls?', 'Who has more balls, you or me?'],
-    school: ['Compare the two rows. Who kept more balls?', 'Who kept more balls, you or me?'],
+    little: ['Which colour will come out? Can {things} come out?', 'Can {things} come out of the bag?'],
+    middle: ['Which colour will come out? Can {things} come out?', 'Think of the bag. Can {things} come out?'],
+    big: ['Which colour will come out? Can {things} come out at all?', 'Is it possible that {things} come out of the bag?'],
+    school: ['Think of what went into the bag. Is it possible that {things} come out?', 'Which colour will come out? Can {things} come out at all?'],
   },
 };
 export const on = {

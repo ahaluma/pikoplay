@@ -925,10 +925,10 @@ export default [
     orders: [
       // The game; after the ball machine the balls go back into the track (and how many are still missing), after
       // memory for three the pairs of the child and the guest lie in two rows (17b: who has more, how many more).
-      // Guessing the colour: before a guess (colour), afterwards the balls kept in two rows (kept, more).
+      // Guessing the colour (from about 6 and a half, 17c): before a guess, can this colour come out (colour).
       // The dice game (17d): how many dots at a roll of the child (game), from about 5 and a half where the piece
       // lands, counting on (on).
-      ['play-treehouse.game', 'play-treehouse.on', 'play-treehouse.colour', 'play-treehouse.kept', 'play-treehouse.back', 'play-treehouse.left', 'play-treehouse.more'],
+      ['play-treehouse.game', 'play-treehouse.on', 'play-treehouse.colour', 'play-treehouse.back', 'play-treehouse.left', 'play-treehouse.more'],
     ],
     parents: {
       why: 'A game against each other, and a short talk afterwards: who has more, how many more, how many are missing?',
@@ -945,11 +945,9 @@ export default [
         questions: ranged('N5:do', [3, 5]), layout: 'track' },
       { id: 'play-treehouse.left', what: 'Only after the balls went back: Piko adds hers, and places stay empty. How many balls are still missing?',
         questions: ranged('N15:apply', [5, 10]), layout: 'track' },
-      { id: 'play-treehouse.colour', what: 'Guessing the colour, before a guess: which colour is there most of in the machine? Can balls of this colour come out at all?',
-        questions: [...ranged('N8-more:recognize', [5, 10]), 'G13:predict'], layout: 'track' },
-      { id: 'play-treehouse.kept', what: 'After guessing the colour: the balls each kept lie in two rows. Who kept more?',
-        questions: ranged('N8-more:recognize', [5]), layout: 'rows' },
-      { id: 'play-treehouse.more', what: 'After memory (the child and the guest) or guessing the colour (the child and Piko), when one has more: how many more is that?',
+      { id: 'play-treehouse.colour', what: 'Guessing the colour, from about 6 and a half (17c): balls are drawn from a bag, and before a guess the balls can be seen going in. Which colour will come out; can balls of this colour come out at all? After an answer that does not fit, the guest wonders what is inside, the bag is emptied, the balls of that colour are counted together, and Piko says what can come out.',
+        questions: ['G13:predict'], layout: 'track' },
+      { id: 'play-treehouse.more', what: 'After memory, when the child or the guest has more: how many more pairs is that?',
         questions: ranged('N19:recognize', [5, 10]), layout: 'rows' },
     ],
   },
