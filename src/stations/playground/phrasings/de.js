@@ -35,11 +35,12 @@ export default {
 };
 
 export const MOVE_UP = {
+  // Alle rutschen der Reihe nach, von oben: Wer rutscht als Zweiter, als Dritter …? ({place}: „Zweiter")
   'N11:recognize': {
-    little: ['Zähl von oben. Wer steht an {place} Stelle?', 'Fang oben an. Wer steht jetzt an {place} Stelle?'],
-    middle: ['Die Reihe ist weitergerückt. Von oben gezählt: Wer steht an {place} Stelle?', 'Zähl von oben. Wer steht jetzt an {place} Stelle?'],
-    big: ['Ein paar sind schon gerutscht. Von oben gezählt: Wer steht an {place} Stelle?', 'Zähl von oben her. Wer ist jetzt an {place} Stelle?'],
-    school: ['Die Reihe ist vorgerückt. Von oben gezählt: Wer steht jetzt an {place} Stelle?', 'Ein paar Kinder sind schon gerutscht. Wer steht an {place} Stelle, von oben gezählt?'],
+    little: ['Zähl von oben. Wer rutscht als {place}?', 'Fang oben an. Wer rutscht als {place}?'],
+    middle: ['Wir rutschen der Reihe nach, von oben. Wer rutscht als {place}?', 'Von oben gezählt: Wer rutscht als {place}?'],
+    big: ['Alle rutschen nacheinander, von oben her. Wer rutscht als {place}?', 'Zähl von oben in der Reihe. Wer rutscht als {place}?'],
+    school: ['Wir rutschen alle der Reihe nach, oben fängt es an. Wer rutscht als {place}?', 'Von oben auf der Treppe gezählt: Wer rutscht als {place}?'],
   },
 };
 

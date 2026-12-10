@@ -38,11 +38,12 @@ export default {
 // The line moved up: which place is the child's character in now? The same question type as "who is first",
 // in other words (src/play/visit.js, eventPhrasings).
 export const MOVE_UP = {
+  // Everybody slides in order from the top: who slides second, third, ...? ({place}: "second")
   'N11:recognize': {
-    little: ['Count from the top. Who is {place} now?', 'Start at the top. Who is {place} in line?'],
-    middle: ['The line moved up. Counting from the top, who is {place} now?', 'Count from the top. Who is in the {place} place now?'],
-    big: ['Some have slid down already. Counting from the top, who is {place}?', 'Count from the top down. Who is {place} in the line now?'],
-    school: ['The line has moved up. Counting from the top, who is in the {place} place?', 'Some children have slid down. Who is {place} now, counting from the top?'],
+    little: ['Count from the top. Who slides {place}?', 'Start at the top. Who goes down {place}?'],
+    middle: ['We slide one after the other, from the top. Who slides {place}?', 'Counting from the top, who slides {place}?'],
+    big: ['Everybody slides in turn, from the top. Who slides {place}?', 'Count from the top of the line. Who goes down the slide {place}?'],
+    school: ['We all slide in order, starting at the top. Who will slide {place}?', 'Counting from the top of the steps, who goes down the slide {place}?'],
   },
 };
 
