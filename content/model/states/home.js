@@ -38,8 +38,18 @@ export default [
     numberOf: (w) => w.total,
     number: {
       'lay-table.chairs': (w) => w.total,
-      'lay-table.spoons': () => null,
     },
+  }),
+  // The spoon on the right (13b). World: as eating at home, four or five at the table; the spoons have no number.
+  sequence({
+    activity: 'lay-spoons',
+    start: ({ guests = 1, table = 4 }) => {
+      const people = 2 + guests, total = Math.min(5, Math.max(table, people + 1));
+      return { people, total, visitors: total - people };
+    },
+    samples: [{ guests: 1, table: 4 }, { guests: 1, table: 5 }],
+    numberOf: () => null,
+    number: { 'lay-spoons.right': () => null },
   }),
   // Tidying up the bedroom: the toys come first; how many toys and kinds there are is the script's business (by
   // age group), and nothing in it is about a number range.

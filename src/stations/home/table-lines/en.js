@@ -44,6 +44,13 @@ export default {
   nowRight: 'Now they are all on the right.',
   allRight: 'All the spoons are on the right.',
 
+  // ---------- The spoons, levels down (13b): the guest asks, Piko shows the right side, Piko moves one first
+  whereSpoon: ['Where does the spoon go again?', 'Which side does the spoon go on?'],
+  rightIsHere: ['Right is here, on this side of the plate.', 'The spoon goes to the right of the plate. Right is here.'],
+  showOne: ["Look, I'll move this one to the right.", "I'll put this one to the right of the plate."],
+  andThisOne: ['And this one?', 'And where does this one go?'],
+  spoonMistake: ['Oh, I put that one on the wrong side.', 'Oops, that one was on the left.'],
+
   // ---------- The doorbell (Eulentour t.klingelt, t.komm, t.kommt, t.nochJemand, t.jetztTeller, t.setzt)
   ring: ["The doorbell is ringing. I'll open the door.", "Ding dong! I'll open the door."],
   hello: ['{hello}'],

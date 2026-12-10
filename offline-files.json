@@ -141,6 +141,7 @@
  "src/stations/home/build-stairs.js",
  "src/stations/home/go-out.js",
  "src/stations/home/index.js",
+ "src/stations/home/lay-spoons.js",
  "src/stations/home/lay-table.js",
  "src/stations/home/order-phrasings.js",
  "src/stations/home/order-phrasings/de.js",

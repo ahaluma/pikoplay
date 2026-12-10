@@ -18,14 +18,15 @@ import { toStage, SCALE } from './scene.js';
 import bakeCake from './bake-cake.js';
 import bakeOrder from './bake-order.js';
 import layTable from './lay-table.js';
+import laySpoons from './lay-spoons.js';
 import tidyRoom from './tidy-room.js';
 import buildStairs from './build-stairs.js';
 import softShapes from './soft-shapes.js';
 import softPatterns from './soft-patterns.js';
 
-export const SCRIPTS = { 'bake-order': bakeOrder, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns };
+export const SCRIPTS = { 'bake-order': bakeOrder, 'bake-cake': bakeCake, 'lay-table': layTable, 'lay-spoons': laySpoons, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns };
 // Which room each activity plays in (src/stage/backdrops/home.js).
-const ROOM = { 'bake-order': 'kitchen', 'bake-cake': 'kitchen', 'lay-table': 'dining', 'tidy-room': 'bedroom', 'build-stairs': 'jumping', 'soft-shapes': 'jumping', 'soft-patterns': 'jumping' };
+const ROOM = { 'bake-order': 'kitchen', 'bake-cake': 'kitchen', 'lay-table': 'dining', 'lay-spoons': 'dining', 'tidy-room': 'bedroom', 'build-stairs': 'jumping', 'soft-shapes': 'jumping', 'soft-patterns': 'jumping' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

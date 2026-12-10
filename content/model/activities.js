@@ -666,8 +666,8 @@ export default [
     // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js):
     // the visitors ring first and stand in the room, then everybody should sit at the table with a plate. The child
     // puts plates out on the dresser, one for each of us. When it does not fit: say how many we are, count us
-    // together, bring each a plate. Above it, from 6: chairs are short, how many are missing? The spoons stay here
-    // until they get their own station (13b). We are three and the visitors one or two: four or five at the table.
+    // together, bring each a plate. Above it, from 6: chairs are short, how many are missing? The spoons are their
+    // own station (lay-spoons, 13b). We are three and the visitors one or two: four or five at the table.
     id: 'lay-table',
     name: 'Eating at home',
     station: 'home',
@@ -677,7 +677,7 @@ export default [
     ranges: [5],
     occasions: ['There is soup for dinner, and visitors are coming.', 'The doorbell rings: our visitors. Everybody needs a plate.'],
     orders: [
-      ['lay-table.plates', 'lay-table.chairs', 'lay-table.spoons'],
+      ['lay-table.plates', 'lay-table.chairs'],
     ],
     parents: {
       why: 'Laying the table is matching: one plate for each person. Your child finds out how many we are and puts out just as many plates.',
@@ -690,8 +690,32 @@ export default [
         questions: [...ranged('N8-same:apply', [5]), ...ranged('N8-same:check', [5]), ...ranged('N6:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
       { id: 'lay-table.chairs', what: 'From 6: some places have no chair. How many chairs are missing? That many are fetched from the wall.',
         questions: ranged('N19:apply', [5]), layout: 'row' },
-      { id: 'lay-table.spoons', what: 'The spoon goes to the right of the plate. Put the spoons down; are all of them on the right?',
-        questions: ['S3:do', 'S3:check'], layout: 'row' },
+    ],
+  },
+  {
+    // The spoon on the right (13b): its own station in the dining room. The plates are on the table; the spoon goes
+    // to the right of each plate. Levels down within the visit: the guest asks where the spoon goes, then Piko moves
+    // one first and the child the next.
+    id: 'lay-spoons',
+    name: 'The spoon on the right',
+    station: 'home',
+    setting: 'lay-table',
+    twins: [],
+    guests: [1, 1],
+    ranges: [],
+    occasions: ['There is soup for dinner, and visitors are coming. The plates are on the table already.', 'The plates are on the table. Now the spoons.'],
+    orders: [
+      ['lay-spoons.right'],
+    ],
+    parents: {
+      why: 'Right and left are hard words for young children. Laying the spoon on the right of every plate practises them in a real job.',
+      tip: 'When you lay the table, say where things go: the spoon to the right of the plate.',
+    },
+    open: [],
+    end: 'every spoon lies on the right, everybody has eaten, and the visitors go home',
+    events: [
+      { id: 'lay-spoons.right', what: 'The spoon goes to the right of the plate. The child lays the spoons, or the guest does and says all are on the right. A spoon on the left: the guest asks where it goes, Piko shows the right side; then Piko moves one first.',
+        questions: ['S3:do', 'S3:check'], layout: 'row', required: true },
     ],
   },
   {

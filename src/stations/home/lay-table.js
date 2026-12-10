@@ -4,8 +4,8 @@
 // The main task: the child puts plates from the dresser on its top, one for each of us, and then everybody takes
 // one to their place (or the guest gets them first and asks whether it is enough). When it does not fit: how many
 // are we, then counting us together, then each a plate, one by one. Above it, from 6 once that is secure: chairs
-// are short, how many are missing (N19)? The spoons on the right stay here until they get a station of their own
-// (13b). Then everybody sits down, eats the soup, and the visitors go home.
+// are short, how many are missing (N19)? The spoons on the right are a station of their own (13b,
+// src/stations/home/lay-spoons.js) in the same room. Then everybody sits down, eats the soup, and the visitors go home.
 //
 // Nobody judges an answer. Every answer plays out in the room: as many plates as the child puts out lie on the
 // dresser until everybody takes one; as many chairs as the child says are fetched from the wall; a spoon laid on
@@ -117,8 +117,9 @@ const spotId = (seat, side) => `spot-${side}-${seat}`;
 const spoonless = (ctx) => laidSeats(ctx).filter((s) => !ctx.v.spoon[s]);
 const leftSpoons = (ctx) => laidSeats(ctx).filter((s) => ctx.v.spoon[s]?.side === 'l');
 // Places for the spoons, as things the child can put a spoon on.
-async function spoonSpots(ctx) {
-  for (const seat of laidSeats(ctx)) {
+const spoonSpots = (ctx) => spoonSpotsAt(ctx, laidSeats(ctx));
+async function spoonSpotsAt(ctx, seats) {
+  for (const seat of seats) {
     for (const side of ['r', 'l']) {
       const id = spotId(seat, side);
       if (!ctx.v.spots.includes(id)) { await ctx.stage.add(id, '', SPOON[seat][side], { size: SIZE.spoon, layer: 'front' }); ctx.v.spots.push(id); }
@@ -318,10 +319,14 @@ events['lay-table.chairs'] = {
   },
 };
 
-// The spoon goes to the right of the plate: put them down (S3 do), or are all of them on the right (S3 check)?
+// The spoon goes to the right of the plate (13b, its own station: src/stations/home/lay-spoons.js): put them down
+// (S3 do, the main task), or the guest lays them and says all are on the right (S3 check). When a spoon lies on the
+// left, the levels down are help within the visit: first the guest asks where the spoon goes and Piko shows which
+// side is right, and the child moves its spoons once more; if one is still on the left, Piko moves one as an example
+// and the child does the next. At the end everybody goes round the table and every spoon lies on the right.
 // (Eulentour t.loeffelRechts, t.legstLoeffel, t.dasRechts, t.fertig, t.alleRechts, t.dieserLinks, t.jetztRechts,
 // t.alleRechtsJa)
-events['lay-table.spoons'] = {
+export const spoonsScene = {
   async show(ctx) {
     const v = ctx.v;
     await ensureLaidPlates(ctx);
@@ -378,10 +383,55 @@ events['lay-table.spoons'] = {
     const byHand = result?.mine && result.type === 'S3:do';
     if (byHand && !leftSpoons(ctx).length) { await tell(ctx, 'thatsRight'); return; }
     if (result && ctx.agreed && !leftSpoons(ctx).length) return;
-    if (byHand) await ctx.lookTogether();
-    await spoonsRight(ctx, ctx.shower(ctx.facts.layer ?? null));
+    const piko = pikoRole(ctx);
+    if (byHand) {
+      // Level 1: the guest sees a spoon on the left and asks; Piko shows which side is right; the child moves its
+      // spoons once more (not scored).
+      await spoonSpotsAt(ctx, leftSpoons(ctx));
+      ctx.stage.point?.(v.spoon[leftSpoons(ctx)[0]].id);
+      await tell(ctx, 'whereSpoon', guestRole(ctx));
+      ctx.stage.point?.(spotId(leftSpoons(ctx)[0], 'r'));
+      await tell(ctx, 'rightIsHere', piko);
+      await moveAgain(ctx, leftSpoons(ctx));
+      // Level 2: still one on the left: Piko moves one as an example, and the child does the next.
+      if (leftSpoons(ctx).length) {
+        await ctx.lookTogether();
+        const [first, next] = leftSpoons(ctx);
+        ctx.stage.point?.(v.spoon[first].id);
+        await tell(ctx, 'showOne', piko);
+        await laySpoon(ctx, v.spoon[first].id, first, 'r');
+        if (next !== undefined) {
+          ctx.stage.point?.(v.spoon[next].id);
+          await tell(ctx, 'andThisOne', piko);
+          await moveAgain(ctx, [next]);
+        }
+      }
+    }
+    const wasLeft = leftSpoons(ctx).length > 0;
+    await spoonsRight(ctx, byHand ? piko : ctx.shower(ctx.facts.layer ?? null));
+    // The guest laid one on the left and said all were right: once it is seen, the guest names it lightly.
+    if (!byHand && wasLeft && ctx.facts.layer === 'guest' && result?.type === 'S3:check') await tell(ctx, 'spoonMistake', 'guest');
   },
 };
+// The child moves the spoons of these places once more, each at most once (onto the right or the left of its plate).
+async function moveAgain(ctx, seats) {
+  const v = ctx.v, moved = new Set();
+  await spoonSpotsAt(ctx, seats);
+  const open = () => seats.filter((s) => !moved.has(s) && v.spoon[s]);
+  await ctx.stage.answer({
+    kind: 'feed', wait: 15000, things: () => open().map((s) => v.spoon[s].id),
+    targets: () => open().flatMap((s) => [spotId(s, 'r'), spotId(s, 'l')]),
+    until: () => !open().length,
+    onFeed: async (id, target) => {
+      const [, side, seat] = target.split('-');
+      const from = seats.find((s) => v.spoon[s]?.id === id);
+      if (from === undefined || Number(seat) !== from) return;
+      moved.add(from);
+      await laySpoon(ctx, id, from, side, 200);
+    },
+  });
+  clearSpots(ctx);
+}
 // The spoons need plates to lie beside: those are there before.
 async function ensureLaidPlates(ctx) {
   for (const r of withoutPlate(ctx)) { if (!ctx.v.ready.length) await readyPlates(ctx, 1); await takePlateFor(ctx, r); }
@@ -391,7 +441,12 @@ async function ensureLaidPlates(ctx) {
 
 // The levels up of the plates (content/model/main-tasks.js, up by event): chairs short only from 6, once a plate
 // for everybody is secure. A plan made by hand (tests, a thorough run) gets them whenever it asks.
-const chairsNow = (ctx) => { const t = plannedTask(ctx.plan, 'lay-table'); return !t || (t.up ?? []).includes('lay-table.chairs'); };
+// The spoon on the right (13b) plays in the same room: there every chair is at the table.
+const chairsNow = (ctx) => {
+  if (ctx.plan?.activity && ctx.plan.activity !== 'lay-table') return false;
+  const t = plannedTask(ctx.plan, 'lay-table');
+  return !t || (t.up ?? []).includes('lay-table.chairs');
+};
 
 export default {
   activity: 'lay-table',
