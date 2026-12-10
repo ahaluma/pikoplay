@@ -5,8 +5,8 @@ export default {
   'N6:recognize': {
     little: ['Wie viele sind wir?', 'Wie viele sind wir heute?'],
     middle: ['Wie viele sind wir heute?', 'Schau uns alle an. Wie viele sind wir?'],
-    big: ['Wir stehen alle in einer Reihe. Wie viele sind wir heute?', 'Wie viele von uns machen heute den Ausflug?'],
-    school: ['Schau unsere Reihe entlang. Wie viele sind wir heute?', 'Wie viele von uns sind heute beim Ausflug dabei?'],
+    big: ['Wir stehen alle in einer Reihe. Wie viele sind wir heute?', 'Wie viele sind wir?'],
+    school: ['Schau unsere Reihe entlang. Wie viele sind wir heute?', 'Wie viele sind wir?'],
   },
   // Die Hauptaufgabe: Brezeln auf die Bank legen, für jeden eine.
   'N8-same:apply': {
