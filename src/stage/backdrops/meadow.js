@@ -10,8 +10,8 @@ import { Q, WIDTH, views, sky } from './grid.js';
 
 const GROUND = 3.35, HORIZON = 1.3;
 const SCALE = 0.7;
-// Where the friends stand on the path.
-const STAND = { piko: 3.6, player: 5.4, guest: 7.2 };
+// Where the friends stand on the path, and somebody passing by (the farmer of "Are they all there?").
+const STAND = { piko: 3.6, player: 5.4, guest: 7.2, visitor: 9.4 };
 // The path at the back: its back and front edge.
 const PATH = { back: 2.75, front: 3.75 };
 // The fence in front of the path: the top rail, and the gate.

@@ -132,6 +132,8 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
     so a long order rarely reaches its end: give the activity a second, shorter order.
   - Question specs whose mode is set in `prepare` must return a stub before it and `null` after if they don't
     fit. Feed answers are scored by the spec's `check()` and, where the result does not fit, checked after `ctx.lookTogether()`.
+  - `ctx.stage.where(id)` is undefined when the thing is not on the stage, on the real stage as on the fake one;
+    the fake stage takes the backdrop's `seats`, so a character without a seat fails in the tests too.
   - Add every new script to `test/thorough.test.mjs`; run `node tools/offline-files.mjs` after adding files.
 - **Checks:** `npm test` and `npm run check` (model validation: sentences in a row per age group, terms, at
   least two wordings each) must pass. Say in every PR whether the visuals were looked at in a browser.

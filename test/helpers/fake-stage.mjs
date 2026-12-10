@@ -1,7 +1,9 @@
 // A stage without DOM for tests: does everything at once, logs what is said and answers by a rule.
 import { plain, marks } from '../../src/stage/pointer.js';
 //   answer(spec) => value   how the "child" answers; default: the first option
-export function fakeStage({ answer = null } = {}) {
+//   seats: the seats of the station's backdrop (layout().seats); when given, a character whose role has no
+//          seat is an error, as on the real stage (seatOf in src/stage/stage.js)
+export function fakeStage({ answer = null, seats = null } = {}) {
   const things = new Map();
   const log = [];
   let clock = 0;
@@ -54,7 +56,7 @@ export function fakeStage({ answer = null } = {}) {
     async gesture() {},
     look() {},
     think() {},
-    async addCharacter(c, at, role) { if (!role) throw new Error(`No role for ${c}`); things.set(`fig:${c}`, { at }); },
+    async addCharacter(c, at, role) { if (!role) throw new Error(`No role for ${c}`); if (seats && !seats[role]) throw new Error(`No seat for "${role}"`); things.set(`fig:${c}`, { at }); },
     async walk(c, at) { things.get(`fig:${c}`).at = at; },
     put(c, at) { things.get(`fig:${c}`).at = at; },
     async turn(c, back = true) { if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ turn: c, back }); },

@@ -82,8 +82,8 @@ test('the own wording follows the rules, and every line is there in every langua
 
 test('the meadow has the path, the fence, the shed and the tree, with room for every animal', () => {
   const b = meadowBackdrop();
-  for (const p of ['stand:piko', 'stand:player', 'stand:guest', 'spot:0', 'spot:8', 'rail:0', 'branch:5', 'door', 'behind:shed', 'behind:tree', 'tree', 'meadow', 'sky:left', 'sky:right', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
-  for (const p of ['spot:9', 'spot:01', 'stand:visitor', 'behind:bench', 'spot:1:2']) assert.equal(b.place(p, b.layout), null, p);
+  for (const p of ['stand:piko', 'stand:player', 'stand:guest', 'stand:visitor', 'spot:0', 'spot:8', 'rail:0', 'branch:5', 'door', 'behind:shed', 'behind:tree', 'tree', 'meadow', 'sky:left', 'sky:right', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['spot:9', 'spot:01', 'behind:bench', 'spot:1:2']) assert.equal(b.place(p, b.layout), null, p);
   // The friends stand on the path at the back and face the meadow in front of them: every spot, the fence and
   // the meadow lie below them; at the signpost they stand on the path too.
   for (const r of ['piko', 'player', 'guest']) {
