@@ -76,53 +76,85 @@ test('200 visits end, ask every question somewhere, and leave everybody with the
   assert.deepEqual([...asked].sort(), ['M4:apply', 'M4:check', 'M4:predict', 'M4:recognize', 'N8-same:apply']);
 });
 
-test('as many cups come out as the child says; too few get one more, too many go back', async () => {
-  let fewer = 0, more = 0;
+test('as many cups come out as the child says; the guest notices, we count us, and the result comes after every answer', async () => {
+  let fewer = 0, more = 0, fits = 0;
   for (let seed = 1; seed <= 60; seed++) {
-    const wrong = seed % 2 ? 'fewer' : 'more';
-    const answer = (spec, first) => (spec.kind === 'number' ? (wrong === 'fewer' ? spec.options[0] : spec.options.at(-1)) : first(spec));
-    const { stage, asked, plan: p } = await run(seed, { answer });
+    const pick = seed % 3;
+    const answer = (spec, first) => (spec.kind === 'number' ? spec.options[pick] : first(spec));
+    const { stage, asked, plan: p } = await run(seed, { answer, guests: 1 });
     if (!asked.some((q) => q.startsWith('N8-same'))) continue;
     const n = p.setup.guests + 2, text = said(stage);
     const i = text.findIndex((t) => /^I will take \w+ cups? out of the basket\.$/.test(t));
     const k = ['one', 'two', 'three', 'four', 'five'].indexOf(/take (\w+)/.exec(text[i])[1]) + 1;
+    const end = text.findIndex((t, j) => j > i && /^Three of us, three cups\.$/.test(t));
+    assert.ok(end > i, `seed ${seed}: ${text.join(' | ')}`);
+    const part = text.slice(i, end);
     if (k < n) {
       fewer += 1;
-      assert.ok(text.includes("I don't have a cup yet.") || text.includes("You don't have a cup yet."), `seed ${seed}: ${text.join(' | ')}`);
-      assert.ok(text.some((t) => /^I will get (one|two) more\.$/.test(t)), `seed ${seed}`);
+      assert.ok(part.includes("I don't have a cup yet."), `seed ${seed}: ${part.join(' | ')}`);
+      assert.ok(part.includes('One.') && part.some((t) => /^I will get (one|two) more\.$/.test(t)), `seed ${seed}`);
     } else if (k > n) {
       more += 1;
-      assert.ok(text.some((t) => /left over\. (It goes|They go) back into the basket\.$/.test(t)), `seed ${seed}: ${text.join(' | ')}`);
-    }
+      assert.ok(part.some((t) => /left over\.$/.test(t)) && part.some((t) => /back into the basket\.$/.test(t)), `seed ${seed}: ${part.join(' | ')}`);
+    } else fits += 1;
   }
-  assert.ok(fewer > 0 && more > 0, `fewer ${fewer}, more ${more}`);
+  assert.ok(fewer > 0 && more > 0 && fits > 0, `fewer ${fewer}, more ${more}, fits ${fits}`);
 });
 
-test('a wrong answer plays out: Piko takes it up without a verdict, and somebody shows it by pouring', async () => {
-  let checks = 0, tried = 0, poured = 0;
+test('every answer plays out: the cup picked is poured from, the band goes where the child said, the cup for later is always tried', async () => {
+  let grew = 0, band = 0, tried = 0, checks = 0;
   for (let seed = 1; seed <= 80; seed++) {
-    // Always the wrong one: yes to the claim, "as high" when pouring over, the cup for later, the cup with less.
+    // Always the wrong one: "as high" when pouring over, the cup for later, the cup with less.
     const answer = (spec, first) => {
-      if (spec.kind === 'yesno') return true;
+      if (spec.kind === 'yesno') return seed % 2 === 0;
       if (spec.kind === 'picture') return 'same';
-      if (spec.kind === 'pick') return spec.ids.at(-1) === 'bottle' ? spec.ids[0] : spec.ids.at(-1);
+      if (spec.kind === 'pick') return spec.ids.at(-1) === 'bottle' ? spec.ids[0] : spec.ids[seed % 2];
       return first(spec);
     };
-    const { stage } = await run(seed, { answer, age: 5 + (seed % 2) });
-    const log = stage.log.filter((l) => l.text);
-    // Piko takes every answer up without a verdict; nobody agrees and nobody says "Let's check.".
+    const { stage } = await run(seed, { answer, age: 5 + (seed % 2), guests: 1 });
     checks += takenUp(stage.log, { seed });
-    const text = log.map((l) => l.text);
-    if (text.includes('The cup.')) {
+    const text = said(stage);
+    if (text.includes("Then I'll pour some over from that one.")) {
+      const i = text.indexOf("Then I'll pour some over from that one.");
+      assert.ok(text.slice(i).some((t) => /^Now (we all have the same|it is fair)\.$/.test(t)), `seed ${seed}: ${text.slice(i).join(' | ')}`);
+      if (text.slice(i).some((t) => /even emptier/.test(t))) grew += 1;
+    }
+    if (text.includes("I'll put the rubber band there.")) {
+      band += 1;
+      assert.ok(text.includes("The juice doesn't reach the band!"), `seed ${seed}`);
+      assert.ok(text.includes("It's lower now. But it's still the same juice."), `seed ${seed}`);
+    }
+    if (text.includes('The cup.') || text.includes('The bottle.')) {
       tried += 1;
-      assert.ok(text.includes('The cup is full, and there is still juice in the bottle.'), `seed ${seed}`);
+      assert.ok(text.includes("It doesn't all fit!") && text.includes("The bottle holds more. Let's take the bottle."), `seed ${seed}`);
     }
-    if (text.includes("Yes, that's right.") && text.some((t) => /^(My juice is higher|Look, mine is higher)/.test(t))) {
-      poured += 1;
-      assert.ok(text.includes("Now both are just as high. It's the same juice."), `seed ${seed}: ${text.join(' | ')}`);
-    }
+    assert.ok(!text.some((t) => /Let us look closely|Let's check/.test(t)), `seed ${seed}`);
   }
-  assert.ok(checks > 0 && tried > 0 && poured > 0, `checks ${checks}, tried ${tried}, poured ${poured}`);
+  assert.ok(checks > 0 && grew > 0 && band > 0 && tried > 0, `checks ${checks}, grew ${grew}, band ${band}, tried ${tried}`);
+});
+
+test('tall and wide: the guest\'s claim is right about half the time, and the cups always end side by side', async () => {
+  let claims = [];
+  let right = 0, all = 0, wentAlong = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const answer = (spec, first) => (spec.kind === 'yesno' ? seed % 3 > 0 : first(spec));
+    const r = await run(seed, { answer, age: 5 + (seed % 2), guests: 1 });
+    const text = said(r.stage);
+    const i = text.findIndex((t) => /^(Mine is higher|Look, mine is higher)/.test(t));
+    if (i < 0) continue;
+    all += 1;
+    if (/same\.$/.test(text[i])) right += 1;
+    for (const l of r.stage.log) if (l.text === text[i]) assert.equal(l.character, 'bear', `seed ${seed}`);
+    assert.ok(text.slice(i).includes("Now both are just as high. It's the same juice."), `seed ${seed}: ${text.slice(i).join(' | ')}`);
+    if (text.slice(i).includes('Here, some more for you.')) {
+      wentAlong += 1;
+      assert.ok(text.slice(i).includes('Oh, now you have more. My cup was only thinner.'), `seed ${seed}`);
+    }
+    claims = r.claims;
+  }
+  assert.ok(all > 50, `only ${all}`);
+  assert.ok(right / all > 0.35 && right / all < 0.65, `right ${right} of ${all}`);
+  assert.ok(wentAlong > 0);
 });
 
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {

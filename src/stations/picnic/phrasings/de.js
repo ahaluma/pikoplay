@@ -57,8 +57,8 @@ export default {
   // Teller ein Becher. Wie viele hole ich?“, saft.C2: „Jeder bekommt einen Becher voll.“
   'N8-same:apply': {
     little: ['Für jeden einen Becher. Wie viele Becher brauchen wir?', 'Jeder kriegt einen Becher. Wie viele Becher sind das?'],
-    middle: ['Für jeden einen Becher. Wie viele Becher brauchen wir?', 'Jeder von uns bekommt einen Becher. Wie viele hole ich?'],
-    big: ['Jeder bekommt einen Becher voll. Wie viele Becher brauchen wir?', 'Für jeden von uns ein Becher. Wie viele Becher soll ich holen?'],
+    middle: ['Für jeden einen Becher. Wie viele Becher brauchen wir?', 'Jeder von uns bekommt einen Becher. Wie viele sind das?'],
+    big: ['Jeder bekommt einen Becher voll. Wie viele Becher brauchen wir?', 'Für jeden von uns ein Becher. Wie viele Becher sind das?'],
     school: ['Jeder von uns soll genau einen Becher bekommen. Wie viele Becher brauchen wir?', 'Genau ein Becher für jeden von uns. Wie viele Becher sind das?'],
   },
   'M4:recognize': {

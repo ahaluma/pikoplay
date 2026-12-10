@@ -41,6 +41,9 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   plate is counted together and the child evens it out by hand; what is left over goes next to the box as the
   child says, is counted when it does not fit, and goes into the box. One more, comparing and spreading out
   follow.
+- **Pouring the juice with Piko as teacher** (step 6, plans/picnic-teacher-report.md, B): as many cups as the
+  child says, pouring from the cup the child picks, a rubber band where the child says the juice will stand, the
+  guest's tall-and-wide claim right about half the time, and the cup for later always tried.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
