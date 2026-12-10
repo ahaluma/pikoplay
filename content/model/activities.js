@@ -809,9 +809,9 @@ export default [
     ranges: [3, 5],
     occasions: ['The staircase up to the platform in the jumping room has fallen apart.', 'The steps up to the platform lie all over the floor.'],
     orders: [
-      // The steps in order, two steps compared, the top step wobbles and loses blocks, then up and down onto the mat.
-      ['build-stairs.order', 'build-stairs.compare', 'build-stairs.short', 'build-stairs.climb'],
-      ['build-stairs.order', 'build-stairs.short', 'build-stairs.compare', 'build-stairs.climb'],
+      // The main task (15): the steps in order. Above it, from 5: the top step wobbles and needs one block more than
+      // the step before. Then everybody climbs up and jumps onto the mat (the end of the visit).
+      ['build-stairs.order', 'build-stairs.short'],
     ],
     parents: {
       why: 'Stairs are towers from small to big: every step one block higher than the one before.',
@@ -820,14 +820,10 @@ export default [
     open: [],
     end: 'the staircase stands, everybody climbs up to the platform and jumps down onto the mat',
     events: [
-      { id: 'build-stairs.order', what: 'The steps are towers of soft blocks. Put them in order, from the smallest to the biggest. Which step goes here?',
-        questions: ['M2:do', 'M2:recognize'], layout: 'row', required: true },
-      { id: 'build-stairs.compare', what: 'Somebody says: this step is higher than that one. Is that right?',
-        questions: ['M1:check'], layout: 'row' },
-      { id: 'build-stairs.short', what: 'The top step wobbles, and blocks roll under the platform. It needs one more than the step before. How many are missing?',
+      { id: 'build-stairs.order', what: 'The steps are towers of soft blocks. Put them in order, from the smallest to the biggest; which step goes here; or the guest stands them up and says every step is higher than the one before. Out of order: the guest climbs up and finds one crooked, the child says which step goes there; then two steps side by side.',
+        questions: ['M2:do', 'M2:recognize', 'M2:check'], layout: 'row', required: true },
+      { id: 'build-stairs.short', what: 'From 5: the top step wobbles, and blocks roll under the platform. It needs one more than the step before. How many are missing?',
         questions: [...ranged('N9-more:predict', [3, 5]), ...ranged('N15:recognize', [3, 5])], layout: 'row' },
-      { id: 'build-stairs.climb', what: 'The staircase stands. How many steps up to the platform?',
-        questions: ranged('N6:recognize', [3, 5]), layout: 'row', required: true },
     ],
   },
   {

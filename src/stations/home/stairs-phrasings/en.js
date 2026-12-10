@@ -37,4 +37,10 @@ export default {
     big: ['Look at the staircase. How many steps go up to the platform?', 'How many steps do we climb up to the platform?'],
     school: ['Look at the whole staircase. How many steps lead up to the platform?', 'How many steps do we have to climb up to the platform?'],
   },
+  'M2:check': {
+    little: ['{who} built the stairs. Are they right?', '{who} is done. Are the stairs right?'],
+    middle: ['{who} put them in order. Are the stairs right?', '{who} says: my stairs are in order. Is that right?'],
+    big: ['{who} put the {things} in order by height. Are the stairs right?', '{who} is sure the stairs are in order. Is that right?'],
+    school: ['{who} claims the {things} stand from smallest to biggest. Is that right?', '{who} put the {things} in order. Are the stairs without a mistake?'],
+  },
 };

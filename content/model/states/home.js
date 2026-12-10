@@ -77,7 +77,6 @@ export default [
     numberOf: (w) => w.steps,
     number: {
       'build-stairs.order': () => null,
-      'build-stairs.compare': () => null,
     },
   }),
   // Shapes in the jumping room: how many shapes of soft blocks there are (2 to 4) and how often we jump at the end
