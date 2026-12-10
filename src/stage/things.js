@@ -175,15 +175,18 @@ Object.assign(PICTURE, {
 });
 
 // The bridge at the brook (Eulentour js/quer/bachdinge.js): the slats of the railing, the bridge box with the
-// plan in its lid, and the cloths the slats are sorted onto. A slat is 44 wide and 96 high, origin in its
+// plan in its lid, and the cloths the slats are sorted onto. A slat is 32 wide and 96 high, origin in its
 // middle; i is its colour: 0 red, 1 blue, 2 yellow, 3 purple (no green: it would melt into the meadow).
-export const SLAT = { w: 44, h: 96 };
+// Slimmer than Eulentour's (44 wide), so neighbouring slats in the railing stand clearly apart and each is easy to tap.
+export const SLAT = { w: 32, h: 96 };
 export const SLAT_COLOURS = ['#d9534f', '#3d8bd3', '#f2c230', '#9a63c9'];
 const SLAT_EDGES = ['#a93b38', '#2a68a6', '#c79a1e', '#6e3fa0'];
 const slat = (i, fill = null) => {
   const b = SLAT.w / 2, h = SLAT.h / 2, c = ((i % 4) + 4) % 4;
   return `<path d="M${-b} ${h} V${-h + b} A${b} ${b} 0 0 1 ${b} ${-h + b} V${h}Z" fill="${fill ?? SLAT_COLOURS[c]}" stroke="${fill ? '#8a7a66' : SLAT_EDGES[c]}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 ${h - 8} V-18" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round"/>`;
 };
+// The step between the slats of a bundle (slat-part).
+export const PART_SLAT = 22;
 export const BRIDGE_BOX = { w: 252, h: 40, lid: 96 };
 const bridgeBox = (open) => {
   const b = BRIDGE_BOX.w / 2, h = BRIDGE_BOX.h, d = BRIDGE_BOX.lid;
@@ -205,12 +208,12 @@ Object.assign(PICTURE, {
   // A cloth in one colour: the slats of that colour go onto it when sorting.
   mat: (i = 0) => `<rect x="-38" y="-26" width="76" height="52" rx="10" fill="${SLAT_COLOURS[i % 4]}" opacity=".35" stroke="${SLAT_EDGES[i % 4]}" stroke-width="4" stroke-dasharray="10 6"/>`,
   // An empty place in the railing: a dashed outline where a slat belongs.
-  'slat-gap': () => `<path d="M-22 48 V-26 A22 22 0 0 1 22 -26 V48Z" fill="#fffaf0" fill-opacity=".35" stroke="#8a6248" stroke-width="3" stroke-dasharray="8 6"/>`,
+  'slat-gap': () => { const b = SLAT.w / 2, h = SLAT.h / 2; return `<path d="M${-b} ${h} V${-h + b} A${b} ${b} 0 0 1 ${b} ${-h + b} V${h}Z" fill="#fffaf0" fill-opacity=".35" stroke="#8a6248" stroke-width="3" stroke-dasharray="8 6"/>`; },
   // A part of a pattern as a choice: small slats side by side on a little board. i: each slat's colour plus
   // one, as digits from left to right (12: red, then blue; 122: red, blue, blue).
   'slat-part': (i = 12) => {
-    const cs = String(i).split('').map((d) => Number(d) - 1), w = cs.length * 26 + 14;
-    return `<rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="10" fill="#fffaf0" stroke="#e7d6b8" stroke-width="3"/>${cs.map((c, k) => `<g transform="translate(${(k - (cs.length - 1) / 2) * 26} 0) scale(.5)">${slat(c)}</g>`).join('')}`;
+    const cs = String(i).split('').map((d) => Number(d) - 1), w = cs.length * PART_SLAT + 12;
+    return `<rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="10" fill="#fffaf0" stroke="#e7d6b8" stroke-width="3"/>${cs.map((c, k) => `<g transform="translate(${(k - (cs.length - 1) / 2) * PART_SLAT} 0) scale(.5)">${slat(c)}</g>`).join('')}`;
   },
   // A board of the bridge floor lies across both beams (Eulentour bohle); the short one does not reach.
   board: () => plank(54, 56),
@@ -560,7 +563,7 @@ export const THING_SIZE = {
   plate: [2.5 * SNACK_PLACE, SNACK_PLACE], tray: [2.5 * SNACK_PLACE, 2 * SNACK_PLACE], box: [42, 36], 'box-open': [42, 36],
   napkin: [30, 30], crumpled: [26, 26], 'mole-hill': [42, 30], bin: [34, 40], blanket: [740, 140],
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
-  slat: [26, 50], 'slat-small': [22, 28], 'board-new': [54, 56], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
+  slat: [29, 50], 'slat-small': [22, 28], 'board-new': [54, 56], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [29, 50], 'slat-part': [43, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],

@@ -8,7 +8,7 @@
 // The short frame: one line on arriving, the box stands there, the maths, one closing line, go across.
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { SLATS, STAND, OFF, SLOT, SHELF, BOX, DECK, PICTURES, SIZE } from './scene.js';
+import { SLATS, STAND, OFF, SLOT, BUNDLE, BOX, DECK, PICTURES, SIZE, partSize } from './scene.js';
 import { L, tell, guest, guestSays, pikoSays, shuffle, SHORT, LONG, MOVE, newSlat, gone, markGap, putIn, showPlan, sortRailing, whole } from './mend-railing.js';
 
 const bundleFits = (cs, want, from) => want.every((c, i) => i < from || c === cs[(i - from) % cs.length]);
@@ -51,7 +51,8 @@ events['railing-bundles.bundle'] = {
     await pikoSays(ctx, L().bundlesLong);
     for (const [k, cs] of parts.entries()) {
       ids.push(`part-${k}`);
-      await ctx.stage.add(`part-${k}`, PICTURES.part(cs), SHELF[k], { size: SIZE.part, layer: 'front' });
+      // The bundles lie in a row below the box, apart from each other, so each one is easy to tap.
+      await ctx.stage.add(`part-${k}`, PICTURES.part(cs), BUNDLE[k], { size: partSize(cs), layer: 'front' });
     }
     // The guest's bundle for the claim: right about half the time.
     const claim = ctx.guestRight() ? core : others[0];
@@ -79,7 +80,7 @@ events['railing-bundles.bundle'] = {
       await guestSays(ctx, L().noticeBundle, ctx.bridge.have[placed.at(-1)]);
       await guestSays(ctx, L().outAgain);
       await takeOut(ctx, placed);
-      await ctx.stage.move(tried, SHELF[f.ids.indexOf(tried)], MOVE);
+      await ctx.stage.move(tried, BUNDLE[f.ids.indexOf(tried)], MOVE);
       await pikoSays(ctx, L().layRight, right);
       await layIn(ctx, right, f.core);
       if (result?.type === 'P7:check') await guestSays(ctx, L().mistakeBundle);
