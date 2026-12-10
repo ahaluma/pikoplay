@@ -52,8 +52,11 @@ export const ONPILE_AT = (n, k) => at(`onpile:${n}:${k}`);
 export const BOX = at('box');
 // A mat somebody holds: in front of them, a little above the ground.
 export const HELD = (p) => ({ x: p.x + 18, y: p.y - 34 });
-export const STEP_PICTURES = { block: (n, colour) => thingPicture('slide-block', n * 10 + colour), mat: (i) => thingPicture('slide-mat', i), box: () => thingPicture('mat-box'), shoe: () => thingPicture('shoe') };
-export const STEP_SIZE = { mat: THING_SIZE['slide-mat'], box: THING_SIZE['mat-box'], shoe: THING_SIZE.shoe, block: (n) => slideBlockSize(n).map((v) => v / 2), tower: (n, i) => { const [w, h] = slideBlockSize(n); return [w / 2, (h * i) / 2]; } };
+// A sun hat held up in front of somebody (or lying `low` units lower, at their feet); where the wind brings it from.
+export const HAT_AT = (p, low = 0) => ({ x: p.x - 16, y: p.y - 48 + low });
+export const WIND_FROM = at('wind:0');
+export const STEP_PICTURES = { block: (n, colour) => thingPicture('slide-block', n * 10 + colour), mat: (i) => thingPicture('slide-mat', i), box: () => thingPicture('mat-box'), shoe: () => thingPicture('shoe'), hat: (i) => thingPicture('sun-hat', i) };
+export const STEP_SIZE = { mat: THING_SIZE['slide-mat'], box: THING_SIZE['mat-box'], shoe: THING_SIZE.shoe, hat: THING_SIZE['sun-hat'], block: (n) => slideBlockSize(n).map((v) => v / 2), tower: (n, i) => { const [w, h] = slideBlockSize(n); return [w / 2, (h * i) / 2]; } };
 
 // ---------- The ice-cream van
 

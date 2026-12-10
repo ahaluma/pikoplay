@@ -150,11 +150,70 @@ test('a block on the wrong step: the guest notices, the step is counted together
   assert.ok(moved > 5, `moved ${moved}`);
 });
 
-test('in German the first part is German, with no placeholder left', async () => {
-  for (const event of Object.keys(RESULT)) {
+test('in German the slide is German, with no placeholder left', async () => {
+  for (const event of [...Object.keys(RESULT), 'queue-slide.join', 'queue-slide.neighbours', 'queue-slide.higher', 'queue-slide.move-up']) {
     for (let seed = 1; seed <= 20; seed++) {
       const { stage } = await visit(seed, { event, lang: 'de' });
-      for (const l of stage.log.filter((x) => x.text)) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|mats?|step|block|tower)\b/, `${event} seed ${seed}: "${l.text}"`);
+      for (const l of stage.log.filter((x) => x.text)) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|mats?|step|block|tower|slid|self|you)\b/, `${event} seed ${seed}: "${l.text}"`);
     }
   }
+});
+
+// ---------- The second part (A7 to A10): joining, the hats, sliding in order
+
+const RESULT2 = {
+  'queue-slide.join': (t) => /^Now you're standing (in the \w+ place|in front of [\w ]+|between [\w ]+ and [\w ]+)\.$/.test(t),
+  'queue-slide.neighbours': (t) => /^[\w ]+ is standing (in front of|behind) you\. It's [\w ]+'s hat\.$/.test(t),
+  'queue-slide.higher': (t) => /^[\w ]+ is \w+ steps? higher than [\w ]+\.$/.test(t),
+  'queue-slide.move-up': (t) => /^([\w ]+ slid \w+|You slid \w+|[\w ]+ was in the \w+ place and slid \w+)\.$/.test(t),
+};
+
+test('joining, the hats and sliding in order end with their result, said by Piko, whatever was answered', async () => {
+  for (const [event, isResult] of Object.entries(RESULT2)) {
+    let seen = 0;
+    const seeds = event === 'queue-slide.higher' ? 300 : 80;
+    for (let seed = 1; seed <= seeds; seed++) {
+      const { said, answers } = await visit(seed, { event, range: event === 'queue-slide.higher' ? [5, 10][seed % 2] : undefined });
+      const asked = answers.filter((a) => a.event === event).length;
+      if (!asked) continue;
+      seen += 1;
+      const results = said.filter((l) => l.text && isResult(l.text));
+      assert.equal(results.length, asked, `${event} seed ${seed}`);
+      for (const r of results) assert.equal(r.character, 'piko', `${event} seed ${seed}`);
+    }
+    assert.ok(seen > 4, `${event} seen ${seen}`);
+  }
+});
+
+test('the last scene always comes: everybody slides in order, and nothing is played after it', async () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    const { events } = await visit(seed);
+    assert.equal(events.at(-1), 'queue-slide.move-up', `seed ${seed}: ${events.join(', ')}`);
+    assert.ok(events.includes('queue-slide.join'), `seed ${seed}`);
+  }
+});
+
+test('only the guest claims, right about half the time, and a wrong place claim is found out by sliding', async () => {
+  const right = { 'S2:check': [0, 0], 'N11:check': [0, 0] };
+  let foundOut = 0;
+  for (let seed = 1; seed <= 400; seed++) {
+    const { said, answers } = await visit(seed, { event: seed % 2 ? 'queue-slide.move-up' : 'queue-slide.neighbours', wrong: false });
+    for (const a of answers) {
+      const type = model.question[a.question].type;
+      if (!(type in right)) continue;
+      right[type][a.expected ? 0 : 1] += 1;
+      const claim = said.findIndex((l) => l.answer === 'yesno');
+      assert.equal(said[claim - 2]?.character ?? said[claim - 1].character, GUEST, `seed ${seed}`);
+      if (type === 'N11:check' && !a.expected) {
+        assert.ok(said.some((l) => [...EN.notYet, ...EN.already].includes(l.text)), `seed ${seed}`);
+        foundOut += 1;
+      }
+    }
+  }
+  for (const [type, [yes, no]] of Object.entries(right)) {
+    assert.ok(yes + no > 20, `${type}: ${yes + no}`);
+    const share = yes / (yes + no);
+    assert.ok(share > 0.3 && share < 0.7, `${type}: right ${yes} of ${yes + no}`);
+  }
+  assert.ok(foundOut > 5, `found out ${foundOut}`);
 });

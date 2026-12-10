@@ -522,7 +522,14 @@ const slideMat = (i) => {
   const [fill, edge] = i === 9 ? ['#ef5b5b', '#b83232'] : MAT_COLOURS[i % MAT_COLOURS.length];
   return `<rect x="-22" y="-14" width="44" height="28" rx="8" fill="${fill}" stroke="${edge}" stroke-width="3"/><path d="M-14 -6 H14 M-14 2 H14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>`;
 };
+// A sun hat with a wide brim (A8 and A9): yellow, pink or light blue, a ribbon round it. Origin in the middle.
+const HAT_COLOURS = [['#f6d24a', '#c79a16'], ['#f3a0c0', '#c4628a'], ['#9fd3f0', '#4f9bc7']];
+const sunHat = (i) => {
+  const [fill, edge] = HAT_COLOURS[i % HAT_COLOURS.length];
+  return `<ellipse cx="0" cy="6" rx="22" ry="6" fill="${fill}" stroke="${edge}" stroke-width="2.5"/><path d="M-12 5 Q-12 -12 0 -12 Q12 -12 12 5Z" fill="${fill}" stroke="${edge}" stroke-width="2.5"/><path d="M-12 1 H12" stroke="#e5533d" stroke-width="3.5"/>`;
+};
 Object.assign(PICTURE, {
+  'sun-hat': (i = 0) => sunHat(i),
   'slide-mat': (i = 0) => slideMat(i),
   'mat-box': () => '<ellipse cx="0" cy="22" rx="40" ry="6" fill="#0002"/><rect x="-36" y="-14" width="72" height="36" rx="6" fill="#c98b4f" stroke="#8e5a2c" stroke-width="3"/>'
     + '<rect x="-30" y="-24" width="26" height="14" rx="4" fill="#5aa3e8" stroke="#2f7fd0" stroke-width="2.5"/><rect x="2" y="-22" width="26" height="12" rx="4" fill="#6cc08b" stroke="#3f9260" stroke-width="2.5"/>'
@@ -581,7 +588,7 @@ export const THING_SIZE = {
   'whole-apple': [16, 18], berries: [18, 14],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
-  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
+  plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'sun-hat': [24, 14], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };
 
 // ---------- Cards: the dot picture on top, the numeral below
