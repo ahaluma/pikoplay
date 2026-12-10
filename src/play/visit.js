@@ -445,7 +445,7 @@ export function ladderOf(model, sm, plan, state) {
   const all = [];
   for (let l = 0; l <= mt.down.length; l++) all.push({ level: l, question: levelQuestion(model, mt, l, range, view), always: always(mt, l) });
   const hits = wanted.map((q) => all.findIndex((x) => x.question === q)).filter((i) => i >= 0);
-  const start = hits.length ? hits[0] : startLevel(mt, {}, age);
+  const start = hits.length ? Math.min(...hits) : startLevel(mt, {}, age);
   return { type: mt.type, activity: mt.activity, range, ranges: mt.ranges, start, view: start === 0 ? view : 'apply', levels: all.slice(start), up: [] };
 }
 
