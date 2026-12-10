@@ -1,20 +1,19 @@
-// Putting the ball game away complete (17a; plans/hauptaufgabe-stufen-konzept.md, the treehouse): Piko's treehouse,
-// from Eulentour B1 (docs/station-plans.md, the treehouse). Piko, the player's character and the guest climb up the
-// ladder. Yesterday's ball game still lies on the rug, its balls in the basket. The main task: in every hollow of
-// the game goes one ball. The child takes as many balls out of the basket as there are hollows, and the guest puts
-// them in (the ladder of "one for each", src/stations/one-each.js). Below it: the guest needs to know how many
-// hollows there are, then the hollows are counted together, then one ball into each hollow, one by one. Above it,
-// from about 5 and a half once that is secure: the tray of the game has five hollows but only three balls are left
-// in the basket. How many are missing? They lie under the nest. Then the game goes onto the shelf, and the game of
-// the day is played (games.js: the ball machine, memory, hiding beads or guessing the colour).
+// Putting the ball game away complete (17a; plans/hauptaufgaben-vielfalt-bericht.md, the treehouse): Piko's
+// treehouse, from Eulentour B1 (docs/station-plans.md, the treehouse). Piko, the player's character and the guest
+// climb up the ladder. Yesterday's ball game still lies on the rug, every ball in its hollow. The guest bumps the
+// board and the balls roll far apart: are they still all the balls (the amount stays the same, N7)? Below it: how
+// many balls are on the rug, counting them together, Piko counts. Above it, from about 5 and a half once that is
+// secure: the tray of the game has five hollows but only three balls are left in the basket. How many are
+// missing? They lie under the nest. Then the game goes onto the shelf, and the game of the day is played
+// (games.js: the ball machine, memory, hiding beads or guessing the colour).
 //
-// Nobody judges an answer. Every answer plays out: as many balls as the child took go in, and a hollow left empty or
-// a ball left over shows how it fits; as many balls as the child says are missing are fetched from under the nest
-// (docs/concept.md, "Every answer counts"). Only the guest makes wrong claims; Piko never does.
+// Nobody judges an answer. Every answer plays out: as many balls as the child says go back into the board, and a
+// ball left on the rug or a hollow left empty shows how it fits; as many balls as the child says are missing are
+// fetched from under the nest (docs/concept.md, "Every answer counts"). Only the guest makes wrong claims; Piko
+// never does.
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { thingPicture } from '../../stage/things.js';
-import { oneEachScene } from '../one-each.js';
-import { plannedTask } from '../../play/visit.js';
+import { plannedTask, Word } from '../../play/visit.js';
 import { LINES } from './tidy-lines.js';
 import PHRASINGS from './tidy-phrasings.js';
 import { L as GAME, piko, guest, hasGuest, addBoards, nextGame } from './games.js';
@@ -31,7 +30,6 @@ const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 const tell = (ctx, key, who = 'piko', vars = {}) => ctx.say(who, storyText(ctx, LINES, key, vars));
 const talk = (ctx, key, vars = {}) => storyTalk(ctx, LINES, key, { a: 'piko', vars });
 const guestRole = (ctx) => (ctx.roles.includes('guest') ? 'guest' : 'piko');
-const callGuest = (ctx) => { const n = ctx.name('guest'); return String(n?.name ?? n).replace(/^(the|der|die|das) /i, '').replace(/^./, (x) => x.toUpperCase()); };
 // A line of a table by age group (a list is picked), or as it is.
 function byGroup(ctx, v) {
   if (v && typeof v === 'object' && !Array.isArray(v)) {
@@ -91,54 +89,142 @@ async function shelveGame(ctx) {
   Object.assign(v, { hollow: [], gameOut: false });
 }
 
-// The lines of the ladder, by the names src/stations/one-each.js uses.
-function ladderLine(ctx, key, ...args) {
-  const v = L().ballsLadder[key];
-  return typeof v === 'function' ? v(...args) : v;
-}
-
 const events = {};
 
-events['tidy-treehouse.balls'] = oneEachScene({
-  async setUp(ctx) {
-    const v = ctx.v;
+// Are they still all the balls (the amount stays the same, N7, since 10 December 2026,
+// plans/hauptaufgaben-vielfalt-bericht.md)? The balls lie in the board; the guest bumps it, and they roll far
+// apart over the rug. The guest's typical mistake: now there are lots more, some aren't ours. Every answer plays
+// out: the guest puts that many back into the board; too few leave balls on the rug, too many make the guest put
+// the "strange" ones into the basket, and hollows stay empty. Levels down: how many balls are on the rug (N6),
+// counting them together (N4), at last Piko puts them back while she counts. "Still five balls. They were only
+// further apart." (Eulentour)
+//   ctx.v.loose   the balls lying on the rug; ctx.v.aside  the balls the guest put into the basket
+const SPREAD = {
+  3: [{ x: 224, y: 436 }, { x: 600, y: 342 }, { x: 520, y: 452 }],
+  5: [{ x: 210, y: 434 }, { x: 604, y: 336 }, { x: 300, y: 456 }, { x: 618, y: 428 }, { x: 494, y: 458 }],
+};
+const xOf = (ctx, id) => (ctx.v.hollow.includes(id) ? HOLLOW(ctx.v.hollow.indexOf(id), ctx.v.n).x : ctx.v.at[id]?.x ?? 0);
+// Every ball of the game, left to right as they lie now: in the board, on the rug.
+const allBalls = (ctx) => [...ctx.v.hollow.filter(Boolean), ...ctx.v.loose].sort((a, b) => xOf(ctx, a) - xOf(ctx, b));
+
+// The guest puts k loose balls back into the empty hollows, from left to right.
+async function putBackIn(ctx, k) {
+  const v = ctx.v;
+  for (let i = 0; i < k && v.loose.length; i++) {
+    const j = empty(ctx)[0];
+    if (j === undefined) break;
+    const id = v.loose.shift();
+    v.hollow[j] = id;
+    await ctx.stage.move(id, HOLLOW(j, v.n), 300);
+  }
+}
+// What the child (or the guest) said, played out: true when it fits.
+async function tryBalls(ctx, c) {
+  const v = ctx.v, n = v.n, g = guestRole(ctx);
+  if (c > n) {
+    // "Some aren't ours": the guest puts the strange ones into the basket, and the rest go into the board.
+    const k = Math.min(c - n, n - 1);
+    await ctx.say(g, L().notOurs(k), { keep: true });
+    for (const id of v.loose.splice(v.loose.length - k, k)) { v.aside.push(id); await ctx.stage.move(id, BASKET, 300); }
+    await ctx.say(g, ctx.pick(L().putBack), { keep: true });
+    await putBackIn(ctx, v.loose.length);
+    for (const j of empty(ctx)) ctx.stage.point?.(hollowId(j));
+    await ctx.say(g, L().hollowEmpty(empty(ctx).length), { keep: true });
+    // They come back onto the rug, where they lay.
+    await ctx.say(g, ctx.pick(L().outOfBasket(v.aside.length)), { keep: true });
+    for (const id of v.aside.splice(0)) { v.loose.push(id); await ctx.stage.move(id, v.at[id], 300); }
+    return false;
+  }
+  await ctx.say(g, ctx.pick(L().putBack), { keep: true });
+  await putBackIn(ctx, c);
+  if (!v.loose.length) return true;
+  for (const id of v.loose) ctx.stage.point?.(id);
+  await ctx.say(g, L().stillOnRug(v.loose.length), { keep: true });
+  return false;
+}
+
+events['tidy-treehouse.balls'] = {
+  ladder: true,
+  async show(ctx) {
+    const v = ctx.v, n = v.n;
     ctx.stage.point?.('track');
     await tell(ctx, 'gameOut');
-    if (!ctx.stage.where?.('ready')) await ctx.stage.add('ready', '', READY, { size: [90, 14], layer: 'front' });
-    return v.n;
+    // The balls lie in the board; Piko says how many, then the guest bumps it and they roll far apart.
+    await ctx.say('piko', L().inBoard(n), { keep: true });
+    await ctx.say(guestRole(ctx), ctx.pick(L().bump), { keep: true });
+    v.at = {};
+    const spots = SPREAD[n >= 5 ? 5 : 3];
+    for (const [j, id] of v.hollow.entries()) {
+      v.at[id] = spots[j % spots.length];
+      await ctx.stage.move(id, v.at[id], 420);
+    }
+    v.loose = v.hollow.filter(Boolean);
+    v.hollow = Array(n).fill(null);
+    await ctx.say('piko', ctx.pick(L().rolledAll), { keep: true });
+    await ctx.say('piko', ctx.pick(L().backIn), { keep: true });
+    // The guest's claim: right about half the time; wrong, it mostly sees more (the balls lie further apart).
+    const right = hasGuest(ctx) && ctx.guestRight();
+    const claim = !hasGuest(ctx) ? null : right ? n : ctx.random() < 0.75 ? n + 1 + (n >= 5 && ctx.random() < 0.5 ? 1 : 0) : n - 1;
+    return { n, claim, doubted: false, shown: false, shift: Math.floor(ctx.random() * 3), vars: { n, things: L().things.balls } };
   },
-  ready: (ctx) => ctx.v.ready.length,
-  received: (ctx) => ctx.v.hollow.filter(Boolean).length,
-  waiting: (ctx) => empty(ctx).map(hollowId),
-  recipients: (ctx) => ctx.v.hollow.map((_, j) => hollowId(j)),
-  setReady,
-  // A ball from the basket onto the rug in front of the game, one per tap (or drag).
-  putOut: (ctx) => ({ kind: 'putOut', from: 'basket', to: 'ready', picture: P.ball(0), max: 8, onPut: () => setReady(ctx, ctx.v.ready.length + 1) }),
-  // The guest puts the balls lying ready into the empty hollows, from left to right.
-  async handOut(ctx) {
-    for (const j of empty(ctx)) if (!(await fill(ctx, j))) break;
+
+  async level(ctx, level, { first }) {
+    const f = ctx.facts;
+    if (first || f.shown || f.doubted) return;
+    if (level === 1) await ctx.say(guestRole(ctx), ctx.pick(L().hintHowMany), { keep: true });
+    if (level === 2) await ctx.say(guestRole(ctx), ctx.pick(L().hintCount), { keep: true });
   },
-  // Each empty hollow gets its ball, one by one; the child puts them in, and the guest helps.
-  async oneEach(ctx, count) {
-    const v = ctx.v, idx = (id) => Number(String(id).split('-')[1]);
-    await setReady(ctx, empty(ctx).length);
-    await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...v.ready], targets: () => empty(ctx).map(hollowId), onFeed: async (id, target) => { if (await fill(ctx, idx(target), id)) await count(); }, until: () => !v.ready.length || !empty(ctx).length });
-    for (const j of empty(ctx)) { if (!v.ready.length) await setReady(ctx, 1); if (await fill(ctx, j)) await count(); }
+
+  questions: {
+    'N7:predict': (ctx, f = ctx.facts) => ({ vars: { n: f.n }, answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1, max: 7 }) }, correct: f.n, say: (k) => L().thenN(k) }),
+    'N7:check': (ctx, f = ctx.facts) => (f.claim == null ? null : {
+      who: 'guest', vars: { n: f.claim }, claim: L().claimBalls(f.claim, f.n), answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (yes) => L().rightSay(yes),
+    }),
+    'N6:recognize': (ctx, f = ctx.facts) => ({ answer: { kind: 'number', options: numberCards(f.n, f.shift, { min: 1, max: 7 }) }, correct: f.n, say: (k) => L().onRugN(k) }),
+    // Counting together: every tap anywhere is the next ball, Piko counts along.
+    'N4:do': (ctx) => ({ answer: { kind: 'countAlong', ids: allBalls(ctx), countAloud: true }, check: (v) => v?.counted === ctx.facts.n }),
   },
-  piko: () => 'piko',
-  guest: guestRole,
-  say: (ctx, who, v, o = {}) => ctx.say(who, byGroup(ctx, v), { keep: true, ...o }),
-  line: ladderLine,
-  callGuest,
-  numberSay: (n) => L().ballsLadder.total(n),
-  cards: (ctx, f) => numberCards(f.n, f.shift, { min: 1, max: 6 }),
-  vars: () => ({ things: L().things.hollows }),
-  // The game is complete: it goes into its box on the shelf.
-  async done(ctx) {
+
+  async reveal(ctx, result) {
+    const f = ctx.facts, level = ctx.level, v = result && !result.none ? result.value : null;
+    if (level === 0 && result?.type === 'N7:check') {
+      if (v === false) { f.doubted = true; return 2; }
+      if (await tryBalls(ctx, f.claim)) return true;
+      await ctx.say(guestRole(ctx), ctx.pick(L().mistake), { keep: true });
+      f.shown = true;
+      await ctx.lookTogether();
+      return 2;
+    }
+    if (level <= 1) {
+      if (await tryBalls(ctx, typeof v === 'number' ? v : f.n)) return true;
+      f.shown = true;
+      await ctx.lookTogether();
+      return 2;
+    }
+    if (level === 2) {
+      if (result?.value?.counted !== f.n) return false;
+      await ctx.say('piko', L().ballsN(f.n), { keep: true });
+      await putBackIn(ctx, ctx.v.loose.length);
+      return true;
+    }
+    // The lowest level: Piko counts every ball, and puts the loose ones back.
+    for (const [i, id] of allBalls(ctx).entries()) await ctx.say('piko', `${Word(i + 1)}.`, { keep: true, at: id });
+    await ctx.say('piko', L().ballsN(f.n), { keep: true });
+    await putBackIn(ctx, ctx.v.loose.length);
+    return true;
+  },
+
+  // A rightly doubted claim of the guest is the main task solved, even though the balls were counted afterwards.
+  solvedOn: (ctx, level) => (ctx.facts.doubted && ctx.facts.claim !== ctx.facts.n ? 0 : level),
+
+  // Piko brings it together, whatever happened; the game is complete and goes into its box on the shelf.
+  async solved(ctx) {
+    await putBackIn(ctx, ctx.v.loose.length);
+    await ctx.say('piko', L().stillN(ctx.facts.n), { keep: true });
     await tell(ctx, 'toShelf', guestRole(ctx));
     await shelveGame(ctx);
   },
-});
+};
 
 // A level up (from about 5 and a half): the tray of the game has five hollows, but only three balls are left in
 // the basket. How many are missing (N15 apply)? As many as the child says are fetched from under the nest, where
@@ -239,13 +325,14 @@ export default {
     const { stage } = ctx;
     // How many hollows the game has: three or five, by the number range.
     const n = ctx.world?.hollows ?? (ctx.plan.setup?.range >= 5 ? 5 : 3);
-    ctx.v = { n, hollow: Array(n).fill(null), ready: [], gameOut: true, trayBalls: [], trayOut: false, boxes: [0, 1, 2].map((j) => ({ where: `slot:${j}`, at: SLOT[j] })) };
+    ctx.v = { n, hollow: Array(n).fill(null), ready: [], loose: [], aside: [], at: {}, gameOut: true, trayBalls: [], trayOut: false, boxes: [0, 1, 2].map((j) => ({ where: `slot:${j}`, at: SLOT[j] })) };
     stage.backdrop();
     for (const j of [0, 1, 2]) await stage.add(`box-${j}`, P.box(j), SLOT[j], { size: SIZE.box, layer: 'front' });
     await addBoards(ctx);
-    // Yesterday's game on the rug: the track with its hollows, and the basket of balls beside it.
+    // Yesterday's game on the rug: the board with a ball in every hollow, and the basket beside it.
     await stage.add('track', P.track(n), TRACK, { size: SIZE.track(n), layer: 'front' });
     for (let j = 0; j < n; j++) await stage.add(hollowId(j), '', HOLLOW(j, n), { size: [14, 14], layer: 'front' });
+    for (let j = 0; j < n; j++) ctx.v.hollow[j] = await newBall(ctx, HOLLOW(j, n));
     await stage.add('basket', thingPicture('basket'), BASKET, { size: [42, 28], layer: 'front' });
     // Up the ladder: everybody comes up through the hatch.
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), BELOW, r, { standing: true });

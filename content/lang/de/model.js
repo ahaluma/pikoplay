@@ -216,8 +216,8 @@ export const activities = {
   },
   'tidy-treehouse': {
     name: 'Baumhaus: das Spiel vollständig wegräumen',
-    why: 'Eine Kugel für jede Mulde ist Zuordnen eins zu eins: so viele Kugeln wie Mulden. Wie viele fehlen, ist der Schritt zum Abziehen.',
-    tip: 'Fragen Sie beim Wegräumen eines Spiels: Ist alles da? Wie viele fehlen?',
+    why: 'Fünf Kugeln liegen weit auseinander und sehen nach mehr aus. Sind es noch fünf? Ihr Kind erfährt, dass eine Anzahl gleich bleibt, egal wie die Dinge liegen. Wie viele fehlen, ist der Schritt zum Abziehen.',
+    tip: 'Legen Sie ein paar Löffel dicht zusammen, dann weit auseinander, und fragen Sie: Sind es jetzt mehr oder immer noch gleich viele?',
   },
   'play-treehouse': {
     name: 'Baumhaus: spielen und danach',
