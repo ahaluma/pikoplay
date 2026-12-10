@@ -1,5 +1,5 @@
-// The slide at the playground played through the visit runner with a fake stage: every event is staged, visits
-// end with everybody slid, the child's character goes to the place the child taps, the numbers stay small, the
+// The slide at the playground (stations 8a to 8c: whose turn, joining the line, mats for the line) played
+// through the visit runner with a fake stage: every event is staged, visits end with everybody slid, the child's character goes to the place the child taps, the numbers stay small, the
 // player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +8,7 @@ import stateModels from '../content/model/states/index.js';
 import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
-import script from '../src/stations/playground/queue-slide.js';
+import { SLIDE_SCRIPTS } from '../src/stations/playground/queue-slide.js';
 import { SCRIPTS } from '../src/stations/playground/index.js';
 import { STATION_IDS } from '../src/stations/index.js';
 import { signsOf } from '../src/stations/crossroads/index.js';
@@ -20,19 +20,20 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import { startsCheck } from './helpers/reaction.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'queue-slide');
-const activity = model.activity['queue-slide'];
+const SLIDES = ['slide-turn', 'queue-slide', 'slide-mats'];
+const EVENTS = SLIDES.flatMap((a) => model.activity[a].events);
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 
 // The child may get any question of the activity. first: this question comes first in the plan.
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, waiting = 2 + (seed % 3), first = null, range = waiting >= 4 ? 5 : 3 } = {}) {
+async function run(seed, { id = SLIDES[seed % 3], age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, waiting = 2 + (seed % 3), first = null, range = waiting >= 4 ? 5 : 3 } = {}) {
   setLanguage(lang);
+  const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = SLIDE_SCRIPTS[id];
   try {
     const random = seeded(seed);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['playground'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     Object.assign(p, {
-      activity: 'queue-slide', group: GROUP(age), most: 5, anchorQuestions: [],
+      activity: id, group: GROUP(age), most: 5, anchorQuestions: [],
       setup: { ...p.setup, guests, range, waiting },
       questions: first ? [first, ...all.filter((q) => q !== first)] : all,
     });
@@ -51,9 +52,9 @@ const said = (stage) => stage.log.filter((l) => l.text).map((l) => l.text);
 test('the playground is a station with its own sign, and every event stages its questions', () => {
   assert.ok(STATION_IDS.includes('playground'));
   assert.ok(signsOf(STATION_IDS).includes('playground'));
-  assert.equal(SCRIPTS['queue-slide'], script);
-  for (const e of activity.events) {
-    const scene = script.events[e.id];
+  for (const id of SLIDES) assert.equal(SCRIPTS[id], SLIDE_SCRIPTS[id]);
+  for (const e of EVENTS) {
+    const scene = SLIDE_SCRIPTS[e.id.split('.')[0]].events[e.id];
     assert.ok(scene, `no scene for ${e.id}`);
     for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
   }
@@ -93,30 +94,27 @@ test('200 visits end, ask every question somewhere, and everybody slides in the 
     assert.equal(r.after.down.length, 2 + (seed % 2), `seed ${seed}: not everybody slid`);
     assert.ok(r.after.kids <= KIDS, `seed ${seed}: ${r.after.kids} children`);
   }
-  assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['N11:check', 'N11:do', 'N11:recognize', 'N16:apply', 'N17:apply', 'N19:recognize', 'N6:recognize', 'N9-fewer:recognize', 'N9-more:predict', 'N9-more:recognize', 'P4:recognize', 'S2:check', 'S2:do', 'S2:recognize']);
+  assert.equal(events.size, EVENTS.length, [...events].join(', '));
+  const types = new Set(EVENTS.flatMap((e) => e.questions).map((q) => model.question[q].type));
+  assert.deepEqual([...asked].sort(), [...types].sort());
 });
 
-test('the steps: as many as the range, step i has i blocks, and a block that fell off ends on its step', async () => {
-  let fell = 0;
+test('the steps: as many as the range, and step i has i blocks', async () => {
   for (let seed = 1; seed <= 80; seed++) {
     const range = [3, 5, 10][seed % 3];
     // The child puts the fallen block on the first step, mostly the wrong one.
     const r = await run(seed, { range, waiting: range === 10 ? 4 : 2 + (seed % 3) });
     assert.equal(r.after.n, range);
     assert.deepEqual(r.after.stacks.slice(1), Array.from({ length: range }, (_, i) => i + 1), `seed ${seed}`);
-    if (r.events.includes('queue-slide.fallen')) fell += 1;
   }
-  assert.ok(fell > 0, 'no block fell');
 });
 
-test('one comes or goes when the child practises one more, more than one for adding and taking away', async () => {
+test('one comes or goes at a time (several at once is struck, 10 December 2026)', async () => {
   for (let seed = 1; seed <= 80; seed++) {
     const { answers } = await run(seed);
     for (const a of answers) {
       const t = model.question[a.question].type;
       if (t === 'N9-more:recognize' || t === 'N9-fewer:recognize') assert.match(a.text, /\b(one|1)\b/i, `seed ${seed}: ${a.text}`);
-      if (t === 'N16:apply' || t === 'N17:apply') assert.doesNotMatch(a.text, /\b1 (go|come)/, `seed ${seed}: ${a.text}`);
     }
   }
 });
@@ -135,7 +133,7 @@ test('the child\'s character goes to the place the child taps; then somebody cou
   for (let seed = 1; seed <= 60; seed++) {
     // The child taps the place at the front, which is taken.
     const answer = (spec, first) => (spec.kind === 'pick' && spec.ids[0]?.startsWith('place:') ? spec.ids[0] : first(spec));
-    const { stage, asked: q } = await run(seed, { answer, first: 'N11:do', age: 6 });
+    const { stage, asked: q } = await run(seed, { id: 'queue-slide', answer, first: 'N11:do', age: 6 });
     if (!q.includes('N11:do')) continue;
     asked += 1;
     const text = said(stage);
@@ -173,7 +171,7 @@ test('ordinal questions are answered by tapping somebody, and sometimes the one 
   for (let seed = 1; seed <= 120; seed++) {
     // The child taps its own character whenever it can.
     const answer = (spec, first) => (spec.kind === 'pick' && spec.ids.includes('fox') ? 'fox' : first(spec));
-    const r = await run(seed, { answer, waiting: 4 });
+    const r = await run(seed, { id: seed % 2 ? 'slide-turn' : 'queue-slide', answer, waiting: 4 });
     assert.ok(!r.stage.log.some((l) => l.answer === 'words'), `seed ${seed}`);
     if (r.stage.log.some((l) => l.character === 'fox' && l.text === 'Me.')) me += 1;
   }

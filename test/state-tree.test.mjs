@@ -11,7 +11,7 @@ test('every built activity has a state model without dead ends or circles', () =
 });
 
 test('merging keeps the tree small', () => {
-  const slide = stateModels.find((s) => s.activity === 'queue-slide');
+  const slide = stateModels.find((s) => s.activity === 'slide-mats');
   const t = tree(model, slide, slide.start(slide.samples[0]));
   assert.ok(t.nodes.size < t.raw, `${t.nodes.size} nodes from ${t.raw} states`);
 });

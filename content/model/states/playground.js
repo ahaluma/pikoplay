@@ -1,41 +1,38 @@
 // State models at the playground.
 import { sequence, withChange } from './sequence.js';
 
-// How many children come or go, from how many wait: small numbers, and never more than five waiting.
-export const COME = (waiting) => (waiting % 2) + 1;
-export const GO = (waiting) => (waiting >= 4 ? 2 : 1);
+// How many children come or go: one at a time (several at once is struck, the flow of 10 December 2026), and never
+// more than five waiting.
+export const COME = () => 1;
+export const GO = () => 1;
 
 export default [
-  // Queueing at the slide. World: how many children of the playground wait in the line, and how many of us go
-  // down the slide (the player's character, Piko and the guest). The line we join is the script's business:
-  // places are ordinal numbers without a number range.
-  sequence({
-    activity: 'queue-slide',
+  // The slide (stations 8a to 8c). World: how many children of the playground wait in the line, how many of us go
+  // down the slide (the player's character, Piko and the guest), and how many steps the slide has. The line we join
+  // is the script's business: places are ordinal numbers without a number range.
+  ...['slide-turn', 'queue-slide', 'slide-mats'].map((activity) => sequence({
+    activity,
     start: ({ guests, waiting, range = 3 }) => ({ people: 2 + guests, waiting, steps: range >= 10 ? 10 : range >= 5 ? 5 : 3 }),
     samples: [{ guests: 1, waiting: 2, range: 3 }, { guests: 1, waiting: 3, range: 5 }, { guests: 1, waiting: 4, range: 10 }],
     numberOf: (w) => w.waiting,
     when: {
-      'queue-slide.come': (w) => w.waiting + COME(w.waiting) <= 5,
-      'queue-slide.go': (w) => w.waiting >= 2,
+      'slide-mats.come': (w) => w.waiting + COME(w.waiting) <= 5,
+      'slide-mats.go': (w) => w.waiting >= 2,
     },
     then: {
-      'queue-slide.come': (w) => withChange(w, { waiting: w.waiting + COME(w.waiting) }),
-      'queue-slide.go': (w) => withChange(w, { waiting: w.waiting - GO(w.waiting) }),
+      'slide-mats.come': (w) => withChange(w, { waiting: w.waiting + COME(w.waiting) }),
+      'slide-mats.go': (w) => withChange(w, { waiting: w.waiting - GO(w.waiting) }),
     },
     number: {
-      'queue-slide.come': (w) => w.waiting + COME(w.waiting),
-      'queue-slide.front': () => null,
-      'queue-slide.which-step': () => null,
-      'queue-slide.fallen': () => null,
-      // The steps: as many as the range (3, 5 or 10); the blocks of a step, one more, how many steps higher.
-      'queue-slide.blocks': (w) => w.steps,
-      'queue-slide.next-step': (w) => w.steps,
-      'queue-slide.higher': (w) => w.steps,
+      'slide-mats.count': (w) => w.waiting,
+      'slide-mats.come': (w) => w.waiting + COME(w.waiting),
+      'slide-mats.go': (w) => w.waiting,
+      'slide-turn.front': () => null,
       'queue-slide.join': () => null,
       'queue-slide.neighbours': () => null,
-      'queue-slide.move-up': () => null,
+      'slide-turn.move-up': () => null,
     },
-  }),
+  })),
   // At the ice-cream van. World: how many of us want an ice cream (the player's character, Piko and the guest)
   // and how many children of the playground queue in front of us. The chain and the flavours have no number
   // range; the bench compares at most three scoops.
