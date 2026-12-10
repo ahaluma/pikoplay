@@ -170,7 +170,8 @@ function form(child = null) {
       <p class="note">${t('form.sayNameNote')}</p>
       <fieldset><legend>${t('form.sex')}</legend>${choice('sex', [...SEXES, 'none'], p.sex ?? 'none', sexText)}
         <p class="note">${t('form.sexNote')}</p></fieldset>
-      <fieldset><legend>${t('form.age')}</legend>${choice('age', AGES, p.age)}</fieldset>
+      <fieldset><legend>${t('form.age')}</legend>${choice('age', AGES, p.age)}
+        <p class="note">${t('form.ageNote')}</p></fieldset>
       ${languages.length > 1 ? `<fieldset><legend>${t('form.language')}</legend>${choice('language', languages, p.language, languageName)}
         <p class="note">${t('form.languageNote')}</p></fieldset>` : `<input type="hidden" name="language" value="${esc(p.language)}">`}
       <fieldset><legend>${t('form.minutes')}</legend>${choice('minutes', MINUTES, child?.minutes ?? data.settings.minutes)}
@@ -345,6 +346,8 @@ function helpSection() {
   const playing = ['sound', 'sideways', 'start', 'tired'].map((k) => `<li>${t(`help.playing.${k}`)}</li>`).join('');
   return `<section class="panel help"><h2>${t('help.h')}</h2>
     <details><summary>${t('help.how.h')}</summary><p>${t('help.how.p')}</p></details>
+    <details><summary>${t('help.answers.h')}</summary><p>${t('help.answers.p')}</p></details>
+    <details><summary>${t('help.levels.h')}</summary><p>${t('help.levels.p')}</p></details>
     <details><summary>${t('help.playing.h')}</summary><ul>${playing}</ul></details>
     <details><summary>${t('help.device.h')}</summary><ul>${[1, 2, 3, 4].map((n) => `<li>${t(`help.device.${n}`)}</li>`).join('')}</ul></details>
     <details><summary>${t('help.privacy.h')}</summary><p>${t('help.privacy.p')}</p></details>

@@ -70,7 +70,7 @@ Up to six children per device (`MAX_CHILDREN`, `src/frame/children.js`). Each ha
 | Name | required, at most 20 characters, letters, hyphen, space | the friends call the child by it |
 | Say the name | on, off (on by default) | when Piko or the guest asks the child something, the question begins with the name ("Mia, how many ducks are there?"). "Hear the name" says it with a friend's voice in the child's language; if the device says it wrongly, the parents switch it off and the friends say "you" |
 | Sex | girl, boy, not given | the voice of the player's character ([stage](stage.md#speech)); guests sound different from it |
-| Age | 3, 4, 5, 6 | starting point for the controller, speech pace |
+| Age | 3, 4, 5, 6 | starting point for the controller, the entry level of every main task (3: counting, 4 and 5: say how many, 6: the main task; `entry` in `content/model/main-tasks.js`), speech pace |
 | Play time | 5, 10, 15, 20 minutes per day | then the friends get tired |
 | Counts safely up to | not sure, 3, 5, 10, 20 | optional; where the counting probe starts |
 | Character | Smiley or one of the animals (`PICKABLE`) | the child's own character |
@@ -86,7 +86,7 @@ Changing the age keeps what the child has shown. New characters (kangaroo, pengu
 - **A child:** an idea for everyday life (the `parents.tip` of the activity that practises what comes now), what the child is practising, what comes next (up to three skills), and what it has shown securely, all from the controller (`src/frame/report.js`), as skill names, never as scores. Edit, play again today, start learning from scratch, remove.
 - **Data on this device:** whether the browser keeps the data permanently (and a button to ask for it), download a backup file, load a backup (replaces everything, after asking), delete everything. Every deletion asks once, in place.
 - **This device:** speech, a voice per language, offline ([what a device needs](#what-a-device-needs)).
-- **Help:** how it works, good to know, privacy, install and offline.
+- **Help:** how it works, why nobody says "wrong" (every answer is played out in the world and the solution comes at the end), how the game finds the right step (the ladder of a main task: entry by age, help steps below, one step up after a visit solved without help, larger numbers once the main task is secure), good to know, what a device needs, privacy, install and offline.
 
 ## Playing it yourself
 
