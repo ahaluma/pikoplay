@@ -64,7 +64,7 @@ events['railing-bundles.bundle'] = {
     }),
     'P7:check': (ctx, f = ctx.facts) => ({
       who: f.claimant, claim: L().claimCore(f.claim),
-      before: () => ctx.stage.point?.(f.ids[f.parts.indexOf(f.claim)]),
+      claimAt: f.ids[f.parts.indexOf(f.claim)],
       answer: { kind: 'yesno' }, correct: f.claim === f.core, say: (v) => L().coreClaimSay(v),
     }),
   },
@@ -76,12 +76,11 @@ events['railing-bundles.bundle'] = {
     await guestSays(ctx, L().layAlong);
     const { placed, ok } = await layIn(ctx, tried, f.parts[f.ids.indexOf(tried)]);
     if (!ok) {
-      ctx.stage.point?.(ctx.bridge.have[placed.at(-1)]);
-      await guestSays(ctx, L().noticeBundle);
+      await guestSays(ctx, L().noticeBundle, ctx.bridge.have[placed.at(-1)]);
       await guestSays(ctx, L().outAgain);
       await takeOut(ctx, placed);
       await ctx.stage.move(tried, SHELF[f.ids.indexOf(tried)], MOVE);
-      await pikoSays(ctx, L().layRight);
+      await pikoSays(ctx, L().layRight, right);
       await layIn(ctx, right, f.core);
       if (result?.type === 'P7:check') await guestSays(ctx, L().mistakeBundle);
     }

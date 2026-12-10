@@ -32,8 +32,9 @@ export const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend
 export const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
 // One of several wordings (a list is picked); a sentence the speaker says of themselves stays with them.
 const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
-export const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
-export const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+// at: what the speaker points at while saying it (a thing's id), as for ctx.say.
+export const guestSays = (ctx, v, at = null) => ctx.say(guest(ctx), one(ctx, v), { keep: true, at });
+export const pikoSays = (ctx, v, at = null) => ctx.say(piko(ctx), one(ctx, v), { keep: true, at });
 export const shuffle = (ctx, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // The patterns: two colours taking turns, then three-part ones (docs/station-plans.md).
@@ -157,8 +158,7 @@ export async function sortRailing(ctx, who = ctx.shower()) {
   const b = ctx.bridge;
   let talked = false;
   for (const i of wrongOnes(ctx)) {
-    ctx.stage.point?.(b.have[i]);
-    if (!talked) await ctx.say(who, b.mode === 'transfer' ? L().whereWas(b.colours[b.core[0]], b.foreign) : b.plan > i ? L().planHere(b.want[i]) : b.mode.startsWith('continue') ? L().then(b.want[i]) : L().swapThis);
+    if (!talked) await ctx.say(who, b.mode === 'transfer' ? L().whereWas(b.colours[b.core[0]], b.foreign) : b.plan > i ? L().planHere(b.want[i]) : b.mode.startsWith('continue') ? L().then(b.want[i]) : L().swapThis, { at: b.have[i] });
     talked = true;
     await putIn(ctx, i, await newSlat(ctx, b.want[i], SLOT[i]));
   }
@@ -181,13 +181,11 @@ async function sayColours(ctx, ids) {
   await pikoSays(ctx, L().sayTogether);
   ctx.invited = true;
   ctx.countAlongSaid = true;
-  const colour = (i) => ctx.stage.say(ctx.character(who), L().colourSay(colourOf(ctx, ids[i])));
+  // The colour word with the pointer on its slat: it hops from slat to slat.
+  const colour = (i) => ctx.stage.say(ctx.character(who), `{@it}${L().colourSay(colourOf(ctx, ids[i]))}`, { at: { it: ids[i] } });
   const got = await ctx.stage.answer({ kind: 'countAlong', ids: [...ids], wait: HAND_WAIT_MS, onCount: (i) => colour(i - 1) });
   if (got !== null) return;
-  for (const [i, id] of ids.entries()) {
-    ctx.stage.point?.(id);
-    await colour(i);
-  }
+  for (const i of ids.keys()) await colour(i);
 }
 
 // After an answer: the gaps still open are filled by the guest, as they belong. If a slat breaks the row, the
@@ -206,8 +204,7 @@ async function mendTogether(ctx, { two = false, mistake = false } = {}) {
   let wrong = wrongOnes(ctx);
   await clearSupply(ctx);
   if (!wrong.length) return;
-  ctx.stage.point?.(b.have[wrong[0]]);
-  await guestSays(ctx, two && wrong.length > 1 ? L().noticeTwo : b.mode === 'copy' && b.plan > wrong[0] ? L().noticePlan : L().noticeRow);
+  await guestSays(ctx, two && wrong.length > 1 ? L().noticeTwo : b.mode === 'copy' && b.plan > wrong[0] ? L().noticePlan : L().noticeRow, b.have[wrong[0]]);
   for (const help of HELP) {
     if (help === 'howWasIt') await guestSays(ctx, L().howWasIt);
     if (help === 'sayTogether') {
@@ -217,7 +214,7 @@ async function mendTogether(ctx, { two = false, mistake = false } = {}) {
     // Piko takes out what does not fit; for the last help also the slat next to it, so Piko can put in the first
     // and the child the next.
     const out = help === 'pikoFirst' && wrong.length === 1 ? [wrong[0] > 0 ? wrong[0] - 1 : wrong[0] + 1, wrong[0]].sort((x, y) => x - y) : wrong;
-    await pikoSays(ctx, out.length === 1 ? L().outThis : L().outThese);
+    await pikoSays(ctx, out.length === 1 ? L().outThis : L().outThese, out.length === 1 ? b.have[out[0]] : null);
     for (const i of out) {
       await gone(ctx, b.have[i]);
       b.have[i] = null;
@@ -241,8 +238,7 @@ async function mendTogether(ctx, { two = false, mistake = false } = {}) {
     await clearSupply(ctx);
     wrong = wrongOnes(ctx);
     if (!wrong.length) break;
-    ctx.stage.point?.(b.have[wrong[0]]);
-    await guestSays(ctx, L().noticeRow);
+    await guestSays(ctx, L().noticeRow, b.have[wrong[0]]);
   }
   // Still a slat that breaks the row: Piko swaps it, and the railing is as before.
   if (wrong.length) await sortRailing(ctx, piko(ctx));
@@ -357,8 +353,8 @@ events['mend-railing.repair'] = {
       if (r === false) return null;
       if (r === null) return stub('yesno');
       return {
-        who: b.claimant, claim: L().claimWrong, before: () => ctx.stage.point?.(b.have[b.claimAt]),
-        answer: { kind: 'yesno' }, correct: b.claimAt === b.swap, say: (v) => L().wrongSay(v),
+        who: b.claimant, claim: L().claimWrong, claimAt: b.have[b.claimAt],
+        answer: { kind: 'yesno' }, correct: b.claimAt === b.swap, say: (v) => L().wrongSay(v), pointAt: () => b.have[b.claimAt],
       };
     },
     'P6:do': (ctx) => (ready(ctx, 'P6:do') === false ? null : { answer: fillSpec(ctx), check: () => whole(ctx) }),
@@ -392,8 +388,7 @@ events['mend-railing.repair'] = {
           // The guest swaps the slat it pointed at; if that was a right one, now two break the row.
           const i = b.claimAt, now = colourOf(ctx, b.have[i]);
           const other = i === b.swap ? b.want[i] : b.colours[b.core.find((k) => b.colours[k] !== now)];
-          ctx.stage.point?.(b.have[i]);
-          await guestSays(ctx, L().iSwap);
+          await guestSays(ctx, L().iSwap, b.have[i]);
           await putIn(ctx, i, await newSlat(ctx, other, SLOT[i]));
           two = true;
         }
@@ -410,8 +405,7 @@ events['mend-railing.repair'] = {
       const i = b.have.indexOf(result.value);
       const now = colourOf(ctx, result.value);
       const other = i === b.swap ? b.want[i] : b.colours[b.core.find((k) => b.colours[k] !== now)];
-      ctx.stage.point?.(result.value);
-      await guestSays(ctx, L().iSwap);
+      await guestSays(ctx, L().iSwap, result.value);
       await putIn(ctx, i, await newSlat(ctx, other, SLOT[i]));
       two = true;
     }
@@ -430,7 +424,12 @@ function choose(ctx, type, end = false) {
     answer: { kind: 'pick', ids: [...b.supply] },
     correct: b.supply.find((id) => colourOf(ctx, id) === b.want[target]),
     say: (v) => L().colourSay(colourOf(ctx, v)), pointAt: (v) => v,
-    before: end ? () => ctx.stage.point?.(`gap:${target}`) : undefined,
+    // Piko points at the end of the railing for a moment; no pointer stands while the child answers.
+    before: end ? async () => {
+      await ctx.stage.pointWith(ctx.character(piko(ctx)), `gap:${target}`);
+      await ctx.stage.wait(1200);
+      ctx.stage.unpointWith();
+    } : undefined,
   };
 }
 

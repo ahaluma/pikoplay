@@ -33,8 +33,9 @@ const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES,
 const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
 const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
 const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
-const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
-const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+// at: what the speaker points at while saying it (a thing's id), as for ctx.say.
+const guestSays = (ctx, v, at = null) => ctx.say(guest(ctx), one(ctx, v), { keep: true, at });
+const pikoSays = (ctx, v, at = null) => ctx.say(piko(ctx), one(ctx, v), { keep: true, at });
 // The child counts, Piko counts along (every tap anywhere is the next one).
 async function countTogether(ctx, ids, { from = 1 } = {}) {
   ctx.byHand = true;
@@ -90,7 +91,9 @@ events['mend-floor.board'] = {
     const longAt = SHELF[longFirst ? 0 : 1], shortAt = SHELF[longFirst ? 1 : 0];
     const long = await newBoard(ctx, longAt);
     const short = await newBoard(ctx, shortAt, 'short');
-    await tell(ctx, 'twoBoards');
+    // Both boards are shown alike, in a random order: which is long enough stays for the child to find out.
+    const [first, second] = ctx.random() < 0.5 ? [long, short] : [short, long];
+    await ctx.anyone(storyText(ctx, LINES, 'twoBoards'), undefined, { at: { first, second } });
     await pikoSays(ctx, L().mustLie);
     // Where the short one lies when the two are laid side by side: right next to the long one.
     const besideLong = { x: longAt.x + SIZE.fresh[0] + 4, y: longAt.y };
@@ -153,8 +156,7 @@ events['mend-floor.measure'] = {
     const f = ctx.floor;
     await guestSays(ctx, L().needBoards);
     const model = f.model ?? floorId(f.hole[0] - 1);
-    ctx.stage.point?.(model);
-    await tell(ctx, 'oneWide', piko(ctx));
+    await ctx.say(piko(ctx), storyText(ctx, LINES, 'oneWide'), { at: model });
     return { n: f.hole.length, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
@@ -181,7 +183,7 @@ events['mend-floor.measure'] = {
     if (open(ctx).length || f.loose.length) {
       // Too few: water still shows. Too many: a board lies on the grass. The places are counted together.
       const left = open(ctx);
-      if (left.length) { ctx.stage.point?.(holeId(left[0])); await guestSays(ctx, L().noticeHole); } else await guestSays(ctx, L().noticeLeft(f.loose.length));
+      if (left.length) await guestSays(ctx, L().noticeHole, holeId(left[0])); else await guestSays(ctx, L().noticeLeft(f.loose.length));
       await pikoSays(ctx, L().countHole);
       ctx.invited = true;
       await countTogether(ctx, f.hole.map((i) => f.laid[i] ?? holeId(i)));
