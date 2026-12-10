@@ -21,9 +21,7 @@ import { seeded } from '../tools/simulate.mjs';
 const SCRIPTS = { 'feed-ducks': pond, 'who-comes-along': whoComesAlong, 'bake-cake': bakeCake, 'lay-table': layTable, 'frog-pond': frogPond, meadow };
 const ONE = /^N9-(more|fewer)-/, MORE = /^N1[67]-/;
 // The events where something comes or goes.
-const EVENTS = ['who-comes-along.arrives', 'who-comes-along.leaves', 'meadow.several-come', 'meadow.several-go', 'frog-pond.forward', 'frog-pond.back'];
-// Pip's hops name the pad he sits on, which may be the 1: only the questions about one hop are checked there.
-const PADS = ['frog-pond.forward', 'frog-pond.back'];
+const EVENTS = ['who-comes-along.arrives', 'who-comes-along.leaves', 'meadow.several-come', 'meadow.several-go'];
 
 async function answersOf(age, seed) {
   const random = seeded(seed);
@@ -50,16 +48,19 @@ test('one more and one fewer say one; adding and taking away bring more than one
       // At the meadow the animals there before may be one ("There was 1 cow, and 3 more came."): there only "1 more"
       // must not be said.
       const one = a.event.startsWith('meadow.') ? /\b(1|one) (more|fewer)\b|\b(1|One) (came|went|joined|left)\b/ : /\b1\b/;
-      if (MORE.test(a.question) && !PADS.includes(a.event)) { seen.more += 1; assert.doesNotMatch(a.text, one, `${a.question}: ${a.text}`); }
+      if (MORE.test(a.question)) { seen.more += 1; assert.doesNotMatch(a.text, one, `${a.question}: ${a.text}`); }
     }
   }
   assert.ok(seen.one > 0 && seen.more > 0, JSON.stringify(seen));
 });
 
 test('the plan decides: the question about one comes first when the plan wants it first', () => {
-  const ctx = (questions, asked = []) => ({ model, plan: { questions }, asked });
-  assert.equal(wantsOne(ctx(['N9-more-5:predict', 'N16-5:predict']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), true);
-  assert.equal(wantsOne(ctx(['N16-5:predict', 'N9-more-5:predict']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
-  assert.equal(wantsOne(ctx(['N9-more-5:predict', 'N16-5:predict'], ['N9-more-5:predict']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
-  assert.equal(wantsOne(ctx(['N6-3:recognize']), 'frog-pond.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), null);
+  // No event of the model holds both one more and adding since hopping forward at the frog pond was struck, so a
+  // small model of its own: one scene with both.
+  const own = { activity: { hop: { events: [{ id: 'hop.forward', questions: ['N9-more-5:predict', 'N16-5:predict'] }] } } };
+  const ctx = (questions, asked = []) => ({ model: own, plan: { questions }, asked });
+  assert.equal(wantsOne(ctx(['N9-more-5:predict', 'N16-5:predict']), 'hop.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), true);
+  assert.equal(wantsOne(ctx(['N16-5:predict', 'N9-more-5:predict']), 'hop.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
+  assert.equal(wantsOne(ctx(['N9-more-5:predict', 'N16-5:predict'], ['N9-more-5:predict']), 'hop.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), false);
+  assert.equal(wantsOne(ctx(['N6-3:recognize']), 'hop.forward', ['N9-more', 'N9-fewer'], ['N16', 'N17']), null);
 });

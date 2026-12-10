@@ -13,11 +13,6 @@ export default {
 
   // ---------- The cups (Eulentour P1.becher.*)
   getCups: (k) => `I will take ${cups(k)} out of the basket.`,
-  cupsSay: (k) => `${cap(cups(k))}.`,
-  noCup: "I don't have a cup yet.",
-  youNoCup: "You don't have a cup yet.",
-  weAre: (n) => `There are ${word(n, 'en')} of us. We need ${cups(n)}.`,
-  oneMore: (k) => (k === 1 ? 'I will get one more.' : `I will get ${word(k, 'en')} more.`),
 
   // ---------- Pouring, who has more (Eulentour saft.C2)
   iPour: ['I will pour the juice.', "I'll pour some for everybody."],
@@ -41,14 +36,15 @@ export default {
 
   // ---------- Piko as teacher (plans/picnic-teacher-report.md, B)
   cupEach: ['Everybody gets a cup of juice.', 'A cup for each of us.'],
-  getCupsFor: ["I'll get the cups from the basket. But how many?", "I'll fetch the cups. How many do I need?"],
-  cupLeft: (k) => (k === 1 ? "There's a cup left over." : `There are ${word(k, 'en')} cups left over.`),
-  cupsBack: (k) => (k === 1 ? 'It goes back into the basket.' : 'They go back into the basket.'),
-  cupsResult: (n) => `${W(n)} of us, ${cups(n)}.`,
   letMePour: ['Let me pour! Oops.', 'Can I pour? Oh, oops.'],
   fairRule: ["It should be fair. We'll pour some from the cup with more into the other.", "Let's make it fair. Some juice goes from the cup with more into the other."],
   pourFrom: "Then I'll pour some over from that one.",
   evenEmptier: (self) => (self ? 'Now mine is even emptier!' : 'Now yours is even emptier!'),
+  // The help when the cup with less was picked: the guest says where there is more; then side by side.
+  moreAt: (self) => (self ? 'Mine has more.' : 'Yours has more.'),
+  nothingLeft: (self) => (self ? "There's nothing left in mine!" : "There's nothing left in yours!"),
+  sideBySide: ["I'll put them side by side. They're the same cups.", 'Now both cups stand side by side. They are the same size.'],
+  moreHere: ['This cup has more juice.', 'The juice is higher here. This one has more.'],
   lookCloser: 'Shall we look together?',
   pourEven: "I'll pour some over, so both are the same.",
   bandThere: "I'll put the rubber band there.",

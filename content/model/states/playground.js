@@ -7,10 +7,10 @@ export const COME = () => 1;
 export const GO = () => 1;
 
 export default [
-  // The slide (stations 8a to 8c). World: how many children of the playground wait in the line, how many of us go
+  // The slide (stations 8 and 8c). World: how many children of the playground wait in the line, how many of us go
   // down the slide (the player's character, Piko and the guest), and how many steps the slide has. The line we join
   // is the script's business: places are ordinal numbers without a number range.
-  ...['slide-turn', 'queue-slide', 'slide-mats'].map((activity) => sequence({
+  ...['slide-turn', 'slide-mats'].map((activity) => sequence({
     activity,
     start: ({ guests, waiting, range = 3 }) => ({ people: 2 + guests, waiting, steps: range >= 10 ? 10 : range >= 5 ? 5 : 3 }),
     samples: [{ guests: 1, waiting: 2, range: 3 }, { guests: 1, waiting: 3, range: 5 }, { guests: 1, waiting: 4, range: 10 }],
@@ -28,8 +28,7 @@ export default [
       'slide-mats.come': (w) => w.waiting + COME(w.waiting),
       'slide-mats.go': (w) => w.waiting,
       'slide-turn.front': () => null,
-      'queue-slide.join': () => null,
-      'queue-slide.neighbours': () => null,
+      'slide-turn.join': () => null,
       'slide-turn.move-up': () => null,
     },
   })),
@@ -54,12 +53,8 @@ export default [
     samples: [{ range: 3 }, { range: 5 }, { range: 10 }],
     numberOf: (w) => w.home,
     number: {
-      'frog-pond.name': () => null,
       'frog-pond.further': () => null,
       'frog-pond.find': () => null,
-      'frog-pond.read': () => null,
-      'frog-pond.leaf': () => null,
-      'frog-pond.bigger': () => null,
     },
   }),
   // At the seesaw and the sandpit. Comparing weight and length and measuring with buckets have no number range,

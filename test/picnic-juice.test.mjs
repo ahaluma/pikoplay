@@ -1,5 +1,5 @@
 // The juice at the picnic played through the visit runner with a fake stage: every event is staged, visits
-// end, every answer plays out (as many cups come out as the child says), in the end everybody has the same juice, the player's character only asks, and the German is German.
+// end, every answer plays out (the cup picked is poured from, then the help comes in levels), in the end everybody has the same juice, the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -74,32 +74,43 @@ test('200 visits end, ask every question somewhere, and leave everybody with the
     if (r.plan.group === 'little') assert.ok(!r.events.some((e) => /pour-over|tall-wide/.test(e)), `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, activity.events.length, `events played: ${[...events].join(', ')}`);
-  assert.deepEqual([...asked].sort(), ['M4:check', 'M4:predict', 'M4:recognize', 'N8-same:apply']);
+  assert.deepEqual([...asked].sort(), ['M4:check', 'M4:predict', 'M4:recognize']);
 });
 
-test('as many cups come out as the child says; the guest notices, we count us, and the result comes after every answer', async () => {
-  let fewer = 0, more = 0, fits = 0;
-  for (let seed = 1; seed <= 60; seed++) {
-    const pick = seed % 3;
-    const answer = (spec, first) => (spec.kind === 'number' ? spec.options[pick] : first(spec));
-    const { stage, asked, plan: p } = await run(seed, { answer, guests: 1 });
-    if (!asked.some((q) => q.startsWith('N8-same'))) continue;
-    const n = p.setup.guests + 2, text = said(stage);
-    const i = text.findIndex((t) => /^I will take \w+ cups? out of the basket\.$/.test(t));
-    const k = ['one', 'two', 'three', 'four', 'five'].indexOf(/take (\w+)/.exec(text[i])[1]) + 1;
-    const end = text.findIndex((t, j) => j > i && /^Three of us, three cups\.$/.test(t));
-    assert.ok(end > i, `seed ${seed}: ${text.join(' | ')}`);
-    const part = text.slice(i, end);
-    if (k < n) {
-      fewer += 1;
-      assert.ok(part.includes("I don't have a cup yet."), `seed ${seed}: ${part.join(' | ')}`);
-      assert.ok(part.includes('One.') && part.some((t) => /^I will get (one|two) more\.$/.test(t)), `seed ${seed}`);
-    } else if (k > n) {
-      more += 1;
-      assert.ok(part.some((t) => /left over\.$/.test(t)) && part.some((t) => /back into the basket\.$/.test(t)), `seed ${seed}: ${part.join(' | ')}`);
-    } else fits += 1;
+test('no question how many cups: one comes out for each of us, and nobody is asked', async () => {
+  for (let seed = 1; seed <= 20; seed++) {
+    const { stage, asked, plan: p } = await run(seed, { guests: 1 });
+    assert.ok(!asked.some((q) => q.startsWith('N8')), `seed ${seed}: ${asked}`);
+    assert.ok(said(stage).includes('I will take three cups out of the basket.'), `seed ${seed}`);
+    assert.equal(p.setup.guests, 1);
   }
-  assert.ok(fewer > 0 && more > 0 && fits > 0, `fewer ${fewer}, more ${more}, fits ${fits}`);
+});
+
+test('which cup has more: after the one with less, the guest says where there is more, then the cups stand side by side', async () => {
+  let first = 0, second = 0, last = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    // The same cup again and again, and after a few picks the other one: half the seeds start with the cup with
+    // less, and some stay with it to the end.
+    let picks = 0;
+    const answer = (spec, first) => {
+      if (spec.kind !== 'pick') return first(spec);
+      picks += 1;
+      return spec.ids[(seed + (picks > 1 + (seed % 3) ? 1 : 0)) % 2];
+    };
+    const { stage } = await run(seed, { answer, age: 3 + (seed % 4), guests: 1 });
+    const text = said(stage);
+    const grew = text.findIndex((t) => /even emptier|nothing left in/.test(t));
+    if (grew < 0) continue;
+    const hint = text.findIndex((t, j) => j > grew && /^(Mine|Yours) has more\.$/.test(t));
+    assert.ok(hint > grew, `seed ${seed}: ${text.slice(grew).join(' | ')}`);
+    first += 1;
+    const side = text.findIndex((t, j) => j > hint && /side by side/.test(t));
+    if (side > 0) second += 1;
+    if (text.some((t) => /^(This cup has more juice|The juice is higher here)/.test(t))) last += 1;
+    const end = text.findIndex((t, j) => j > grew && /^Now (we all have the same|it is fair)\.$/.test(t));
+    assert.ok(end > grew, `seed ${seed}: no result`);
+  }
+  assert.ok(first > 10 && second > 0 && last > 0, `first ${first}, second ${second}, last ${last}`);
 });
 
 test('every answer plays out: the cup picked is poured from, and the band goes where the child said', async () => {

@@ -12,9 +12,10 @@
 // fit (docs/concept.md, "Every answer counts"). The child puts every slat in by tap or drag.
 //
 // Piko as teacher (decided 9 December 2026, plans/brook-teacher-report.md, section A): every answer is tried
-// out, and the result is said after every answer. When a slat breaks the row, the guest notices it, Piko and the
-// child say the colours together from the left (every tap the next slat and its colour), Piko takes out what
-// does not fit and the child puts slats in again by hand; the guest helps only after a pause. The guest
+// out, and the result is said after every answer. When a slat breaks the row, the guest notices it, Piko takes
+// out what does not fit and the child puts slats in again by hand, with more help each time: the guest asks how
+// it went, then Piko and the child say the colours together from the left (every tap the next slat and its
+// colour), then Piko puts in the first slat and the child the next; the guest helps only after a pause. The guest
 // fetches, sorts and claims; Piko never claims.
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { HAND_WAIT_MS } from '../../play/visit.js';
@@ -190,8 +191,11 @@ async function sayColours(ctx, ids) {
 }
 
 // After an answer: the gaps still open are filled by the guest, as they belong. If a slat breaks the row, the
-// guest notices it, the colours are said together up to it, Piko takes out what does not fit, and the child
-// puts slats in again by hand; after a pause the guest helps. mistake: the guest's own slip, named afterwards.
+// guest notices it, Piko takes out what does not fit, and the child puts slats in again by hand, with more help
+// each time (plans/hauptaufgabe-stufen-konzept.md): 1. the guest asks how it went, 2. we say the colours
+// together from the left, 3. Piko puts in the first slat and the child the next. After a pause the guest helps;
+// if it still does not fit, Piko swaps what is left. mistake: the guest's own slip, named afterwards.
+const HELP = ['howWasIt', 'sayTogether', 'pikoFirst'];
 async function mendTogether(ctx, { two = false, mistake = false } = {}) {
   const b = ctx.bridge;
   const left = empty(ctx);
@@ -199,28 +203,49 @@ async function mendTogether(ctx, { two = false, mistake = false } = {}) {
     await guestSays(ctx, b.missing.some((i) => b.have[i]) ? L().rest : L().iPutIn);
     for (const i of left) await putIn(ctx, i, await newSlat(ctx, b.want[i], SLOT[i]));
   }
-  const wrong = wrongOnes(ctx);
+  let wrong = wrongOnes(ctx);
   await clearSupply(ctx);
   if (!wrong.length) return;
   ctx.stage.point?.(b.have[wrong[0]]);
   await guestSays(ctx, two && wrong.length > 1 ? L().noticeTwo : b.mode === 'copy' && b.plan > wrong[0] ? L().noticePlan : L().noticeRow);
-  await sayColours(ctx, b.have.slice(0, wrong.at(-1) + 1));
-  // Piko takes out what does not fit; the right colours lie on the grass, with one other to choose from.
-  await pikoSays(ctx, wrong.length === 1 ? L().outThis : L().outThese);
-  for (const i of wrong) {
-    await gone(ctx, b.have[i]);
-    b.have[i] = null;
-    await markGap(ctx, i);
+  for (const help of HELP) {
+    if (help === 'howWasIt') await guestSays(ctx, L().howWasIt);
+    if (help === 'sayTogether') {
+      await ctx.lookTogether();
+      await sayColours(ctx, b.have.slice(0, wrong.at(-1) + 1));
+    }
+    // Piko takes out what does not fit; for the last help also the slat next to it, so Piko can put in the first
+    // and the child the next.
+    const out = help === 'pikoFirst' && wrong.length === 1 ? [wrong[0] > 0 ? wrong[0] - 1 : wrong[0] + 1, wrong[0]].sort((x, y) => x - y) : wrong;
+    await pikoSays(ctx, out.length === 1 ? L().outThis : L().outThese);
+    for (const i of out) {
+      await gone(ctx, b.have[i]);
+      b.have[i] = null;
+      await markGap(ctx, i);
+    }
+    // The right colours lie on the grass, with one other to choose from.
+    const other = b.colours.find((c) => !out.some((i) => b.want[i] === c)) ?? b.foreign;
+    await lay(ctx, shuffle(ctx, [...out.map((i) => b.want[i]), other]));
+    if (help === 'pikoFirst') {
+      const i = out[0], id = b.supply.find((x) => colourOf(ctx, x) === b.want[i]);
+      await pikoSays(ctx, L().iPutFirst);
+      await putIn(ctx, i, id ?? await newSlat(ctx, b.want[i], SLOT[i]));
+      await pikoSays(ctx, L().yourNext);
+    } else await pikoSays(ctx, L().fillAgain);
+    await ctx.stage.answer(fillSpec(ctx, HAND_WAIT_MS));
+    if (empty(ctx).length) {
+      // Nothing happened for a while: the guest puts in the rest, as they belong.
+      await guestSays(ctx, L().iHelp);
+      for (const i of empty(ctx)) await putIn(ctx, i, await newSlat(ctx, b.want[i], SLOT[i]));
+    }
+    await clearSupply(ctx);
+    wrong = wrongOnes(ctx);
+    if (!wrong.length) break;
+    ctx.stage.point?.(b.have[wrong[0]]);
+    await guestSays(ctx, L().noticeRow);
   }
-  const other = b.colours.find((c) => !wrong.some((i) => b.want[i] === c)) ?? b.foreign;
-  await lay(ctx, shuffle(ctx, [...wrong.map((i) => b.want[i]), other]));
-  await pikoSays(ctx, L().fillAgain);
-  await ctx.stage.answer(fillSpec(ctx, HAND_WAIT_MS));
-  if (!whole(ctx)) {
-    await guestSays(ctx, L().iHelp);
-    for (const i of b.want.map((_, k) => k).filter((k) => !fits(ctx, k))) await putIn(ctx, i, await newSlat(ctx, b.want[i], SLOT[i]));
-  }
-  await clearSupply(ctx);
+  // Still a slat that breaks the row: Piko swaps it, and the railing is as before.
+  if (wrong.length) await sortRailing(ctx, piko(ctx));
   if (mistake) await guestSays(ctx, L().mistakeMixed);
 }
 

@@ -2,12 +2,6 @@
 // which speaks of ducks and a row of swimmers): the line on the steps of blocks up to the slide, the children
 // waiting in it.
 export default {
-  'S2:check': {
-    little: ['{who} says who stands where. Is that right?', '{who} tells us who stands where. Is that right?'],
-    middle: ['{who} says who stands where in the line. Is that right?', '{who} told us who stands where in the line. Is that right?'],
-    big: ['{who} looked at the line and said who stands where. Is that right?', '{who} is sure who stands where in the line. Is that right?'],
-    school: ['{who} claims to know who stands where in the line. Is that right?', '{who} looked along the line and said who stands where. Is that right?'],
-  },
   // Somebody says which place they have in the line; nobody counts it aloud before.
   'N11:check': {
     little: ['{who} says which place it is. Is that right?', '{who} tells us the place in the line. Is that right?'],

@@ -27,9 +27,6 @@ export const NAPKIN = Object.fromEntries(Object.entries(PLATE).map(([r, p]) => [
 // station 4b). What is left over after sharing goes next to it, in a row to its left.
 export const MOLE = field(14.4, 8.1);
 export const byMole = (i) => ({ x: MOLE.x - 96 - i * SNACK_PLACE, y: MOLE.y + 12 });
-// The plates for station 4a lie in a stack in the basket left of the tray; a plate nobody needs waits on the tray.
-export const PLATE_BASKET = { x: TRAY.x - 200, y: TRAY.y + 96 };
-export const sparePlace = (i) => ({ x: TRAY.x, y: TRAY.y - 30 + i * 40 });
 
 // A place on the tray (five by four, 0 to 19) and on a plate (five by two, 0 to 9), in script units. The
 // pictures are scaled with the stage, so a place is SNACK_PLACE wide.

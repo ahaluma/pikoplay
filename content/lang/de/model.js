@@ -97,12 +97,6 @@ export const skills = {
 };
 
 export const activities = {
-  // Eulentour K1 „Wer kommt mit?“: eltern.satz und eltern.vorschlag.
-  'picnic-plates': {
-    name: 'Teller für alle',
-    why: 'Für jeden einen Teller: Ihr Kind ordnet zwei Mengen eins zu eins zu, Leute und Teller.',
-    tip: 'Lassen Sie Ihr Kind den Tisch decken: für jeden, der mitisst, einen Teller. Wie viele Teller brauchen wir?',
-  },
   'share-snack': {
     name: 'Gerecht teilen',
     why: 'Gerecht teilen heißt: Jeder bekommt gleich viele. Und manchmal bleibt etwas übrig.',
@@ -131,14 +125,9 @@ export const activities = {
     tip: 'Messen Sie den Tisch mit Löffeln oder ein Zimmer mit Schritten: Wie viele passen? Erst schätzen, dann probieren.',
   },
   'slide-turn': {
-    name: 'Wer ist dran?',
-    why: 'Eine Reihe hat ein Vorne: Der Erste ist dran, dann rückt jeder eins vor. Wer weiß, wo vorne ist, weiß auch, wann er selbst dran ist.',
-    tip: 'Fragen Sie in einer Schlange: Wer ist als Nächstes dran? Und wer danach?',
-  },
-  'queue-slide': {
     name: 'Anstellen an der Rutsche',
-    why: 'Eine Reihe hat ein Vorne: Erster, Zweiter, Dritter. Wer vor dir und wer hinter dir steht, ist dieselbe Reihe, von dir aus gesehen.',
-    tip: 'Fragen Sie in der Schlange beim Bäcker oder an der Rutsche: An welcher Stelle stehen wir? Wer steht vor uns?',
+    why: 'Eine Reihe hat ein Vorne: Der Erste ist dran, dann rückt jeder eins vor. Wer weiß, wo vorne ist, weiß auch, wann er selbst dran ist.',
+    tip: 'Fragen Sie in der Schlange beim Bäcker oder an der Rutsche: An welcher Stelle stehen wir? Wer ist vor uns dran?',
   },
   'slide-mats': {
     name: 'Matten für die Rutsche',
@@ -157,8 +146,8 @@ export const activities = {
   },
   'frog-pond': {
     name: 'Dem kleinen Frosch nach Hause helfen',
-    why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, die nächste liegt eins weiter, und eine größere Zahl liegt weiter vorne. Vor- und Zurückhüpfen ist Dazutun und Wegnehmen, noch ganz ohne Plus und Minus.',
-    tip: 'Hüpfen Sie über Pflastersteine oder Treppenstufen und zählen Sie mit: Wo bist du nach zwei weiteren? Wie viele fehlen noch bis oben?',
+    why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, und die nächste liegt eins weiter. Wie viele Sprünge noch fehlen, heißt: bis zum Ziel weiterzählen.',
+    tip: 'Hüpfen Sie über Pflastersteine oder Treppenstufen und zählen Sie mit: Wie viele fehlen noch bis oben?',
   },
   'seesaw-sandpit': {
     name: 'An der Wippe und im Sandkasten',
@@ -264,11 +253,6 @@ export const activities = {
     name: 'Enten tauchen',
     why: 'Enten unter Wasser sind trotzdem da: Ihr Kind lernt, dass eine Menge gleich bleibt, auch wenn man einen Teil nicht sieht.',
     tip: 'Legen Sie ein Tuch über ein paar Spielsachen und fragen Sie: Wie viele sind es insgesamt?',
-  },
-  'cross-meadow': {
-    name: 'Über die Wiese',
-    why: 'Wo sind weniger? Zwei Mengen auf einen Blick vergleichen, diesmal von der anderen Seite: „weniger“ ist ein genauso wichtiges Wort wie „mehr“.',
-    tip: 'Fragen Sie beim Spaziergang: Wo sind weniger Pfützen, hier oder dort? Dann gehen Sie dort, wo weniger sind.',
   },
   'pick-flowers': {
     name: 'Blumen am Weg',

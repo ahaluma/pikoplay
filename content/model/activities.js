@@ -226,32 +226,6 @@ export default [
     ],
   },
   {
-    // Plates for everybody (station 4a of the flow of 10 December 2026). We unpack, and everybody needs a plate:
-    // how many of us are there, or how many plates do we take out of the basket? The guest takes out as many as
-    // the child says. Then the picnic runs on: the guest shares out the snack, the rest goes to the mole, we eat.
-    id: 'picnic-plates',
-    name: 'Plates for everybody',
-    station: 'picnic',
-    setting: 'picnic-plates',
-    twins: [],
-    guests: [1, 1],
-    ranges: [3],
-    occasions: ['I am hungry. Let us have a picnic.', 'I brought a snack for all of us.'],
-    parents: {
-      why: 'One plate for each of us: your child matches two amounts one to one, people and plates.',
-      tip: 'Let your child lay the table: one plate for everybody who eats. How many plates do we need?',
-    },
-    open: [
-      { id: 'picnic-plates.eat', what: 'The guest shares out the snack, what is left goes to the mole, and everybody eats.' },
-      { id: 'picnic-plates.tidy', what: 'The child puts the napkin into the bin.' },
-    ],
-    end: 'eaten, the mole has its piece, and tidied up',
-    events: [
-      { id: 'picnic-plates.plates', what: 'Everybody needs a plate. How many of us are there, or how many plates do we take out? That many come out of the basket.',
-        questions: [...ranged('N6:recognize', [3]), ...ranged('N8-same:apply', [3])], layout: 'side-by-side', required: true },
-    ],
-  },
-  {
     // Sharing fairly (station 4b of the flow of 10 December 2026): everybody should get the same number, and one
     // piece is always left for the mole that lives by the blanket. The tray never shares out exactly (4, 5, 7 or
     // 8). The child shares out onto the three plates; from 5, how many are left for the mole; from 6, the full
@@ -296,9 +270,9 @@ export default [
     ranges: [3],
     occasions: ['I am thirsty. Let us have a picnic.', 'I brought juice for all of us.'],
     orders: [
-      // The cups come out before anybody pours.
-      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.pour-over', 'pour-juice.tall-wide'],
-      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.tall-wide', 'pour-juice.pour-over'],
+      // Which has more comes first, before anybody pours over.
+      ['pour-juice.which-more', 'pour-juice.pour-over', 'pour-juice.tall-wide'],
+      ['pour-juice.which-more', 'pour-juice.tall-wide', 'pour-juice.pour-over'],
     ],
     parents: {
       why: 'Which cup holds more is not only how high the juice stands: in a wide cup the same juice stands lower.',
@@ -309,10 +283,8 @@ export default [
     ],
     end: 'drunk and tidied up',
     events: [
-      { id: 'pour-juice.cups', what: 'One cup for each of us. How many cups do we need? As many cups come out as the child says.',
-        questions: ranged('N8-same:apply', [3]), layout: 'side-by-side', required: true },
       { id: 'pour-juice.which-more', what: 'A friend pours, and one cup gets more. In which cup is more juice? Then it is poured fair.',
-        questions: ['M4:recognize'], layout: 'side-by-side' },
+        questions: ['M4:recognize'], layout: 'side-by-side', required: true },
       { id: 'pour-juice.pour-over', what: 'A friend pours their juice from the tall cup into the wide one. How high will it be?',
         questions: ['M4:predict'], layout: 'side-by-side' },
       { id: 'pour-juice.tall-wide', what: 'The same juice in a tall and a wide cup. A friend says: higher is more. Is that right?',
@@ -373,8 +345,8 @@ export default [
   },
   {
     // Mending the floor at the brook (Eulentour W1, the floor; docs/station-plans.md, the brook). The flood took
-    // boards out of the floor. Which board reaches across both beams? How many boards fit into the hole? Up to the
-    // hole there are some already: how many with the new ones? Then everybody walks across, board by board.
+    // boards out of the floor. Which board reaches across both beams (the main task)? Up: how many boards fit into
+    // the hole? Then everybody walks across.
     id: 'mend-floor',
     name: 'Mending the floor',
     station: 'brook',
@@ -384,7 +356,7 @@ export default [
     ranges: [3, 5],
     occasions: ['The flood broke the bridge. Let us mend it.', 'There is a hole in the bridge. We can fix it.'],
     orders: [
-      ['mend-floor.board', 'mend-floor.measure', 'mend-floor.cross'],
+      ['mend-floor.board', 'mend-floor.measure'],
     ],
     parents: {
       why: 'Measuring starts with the question: how many of these fit? And a board only holds if it is long enough.',
@@ -396,16 +368,16 @@ export default [
     end: 'mended and across',
     events: [
       { id: 'mend-floor.board', what: 'A long and a short board. Which one reaches across both beams? The chosen one is tried.',
-        questions: ['M1:predict'], layout: 'side-by-side' },
+        questions: ['M1:predict'], layout: 'side-by-side', required: true },
       { id: 'mend-floor.measure', what: 'One board is this wide. How many fit into the hole? As many go in as the child says.',
-        questions: ['M5:predict'], layout: 'row', required: true },
-      { id: 'mend-floor.cross', what: 'On the mended bridge: a friend stands on one board. Can you go to the fourth?',
-        questions: ['N11:apply'], layout: 'row' },
+        questions: ['M5:predict'], layout: 'row' },
     ],
   },
   {
-    // When is it my turn (station 8a of the flow of 10 December 2026)? The friends wait at the back of the line at
-    // the slide. Who slides first? Who slides second, or which place is the guest in (so when does it slide)?
+    // When is it my turn (station 8 of the flow of 10 December 2026, 8a and 8b merged)? Who slides first? Up: somebody
+    // makes room, stand in the third place or between two. Then who slides second, or which place is the
+    // guest in (so when does it slide)? After a tap that does not fit: who is right at the front, then Piko points
+    // at the first and the child counts on.
     // Everybody slides in order: "First the rabbit, then the mouse, then you."
     id: 'slide-turn',
     name: 'When is it my turn?',
@@ -415,6 +387,7 @@ export default [
     guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['Everybody wants to slide. When is it our turn?', 'Some are waiting at the slide already. We wait for our turn.'],
+    orders: [['slide-turn.front', 'slide-turn.join', 'slide-turn.move-up']],
     parents: {
       why: 'A line has a front: first, second, third. Whoever knows the places knows when it is their turn.',
       tip: 'When you queue at the bakery or the slide, ask: Which place are we in? Who goes before us?',
@@ -424,33 +397,10 @@ export default [
     events: [
       { id: 'slide-turn.front', what: 'Children of the playground wait on the steps. Who is first, at the top? The guest calls them.',
         questions: ['N11:recognize'], layout: 'row' },
+      { id: 'slide-turn.join', what: 'Up: we join the line. Somebody makes room (the third place, between two), and we go into the room.',
+        questions: ['N11:do', 'S2:do'], layout: 'row' },
       { id: 'slide-turn.move-up', what: 'Everybody slides in order from the top. Who slides second (the red mat is for them)? Or the guest says its place, and so when it slides.',
         questions: ['N11:recognize', 'N11:check'], layout: 'row', required: true },
-    ],
-  },
-  {
-    // Joining our friends in the line (station 8b): we want to stand next to them. Somebody makes room: stand in
-    // the third place, or between the fox and the hedgehog. Who stands in front of you? "Fox, you, hedgehog."
-    id: 'queue-slide',
-    name: 'Joining the line',
-    station: 'playground',
-    setting: 'queue-slide',
-    twins: [],
-    guests: [1, 1],
-    ranges: [3, 5, 10],
-    occasions: ['Everybody wants to slide. We join the line.', 'Our friends wait at the slide. We want to stand with them.'],
-    orders: [['queue-slide.join', 'queue-slide.neighbours']],
-    parents: {
-      why: 'In front of, behind, between: who stands where in a line is the same line seen from you.',
-      tip: 'When you queue, ask: Who is in front of us? Who is behind us? Can you stand between me and Dad?',
-    },
-    open: [{ id: 'queue-slide.slide', what: 'Everybody slides down, the player\'s character too.' }],
-    end: 'everybody slid',
-    events: [
-      { id: 'queue-slide.join', what: 'We join the line: somebody makes room (the third place, between two), and we go into the room.',
-        questions: ['N11:do', 'S2:do'], layout: 'row', required: true },
-      { id: 'queue-slide.neighbours', what: 'Waiting in the line, the wind blows off the hat of whoever stands in front of you (or behind you). Who do you give it to? Or the guest says whose it is.',
-        questions: ['S2:recognize', 'S2:check'], layout: 'row' },
     ],
   },
   {
@@ -537,45 +487,23 @@ export default [
     ranges: [5, 10],
     occasions: ['Somebody is croaking at the pond. A little frog cannot find home.', 'A very small frog sits on a lily pad and looks sad.'],
     orders: [
-      // Pip hops along the lily pads, a number track, from 0 to his home: counting along first, then reading and
-      // finding numbers, then hopping forward and back, and at last how many hops are still missing to get home.
-      // His name comes first: Piko names him, and once the pattern is suspected, is today's name right?
-      ['frog-pond.name', 'frog-pond.count', 'frog-pond.further', 'frog-pond.find', 'frog-pond.read', 'frog-pond.leaf', 'frog-pond.bigger',
-        'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
-      // For the hopping (Eulentour's first-grade level): finding a number first, then forward, the fly, back and
-      // home, so a visit of five scenes reaches them.
-      ['frog-pond.name', 'frog-pond.find', 'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
+      // Pip hops along the lily pads, a number track, from 0 to his home: one pad further each time, the numbers
+      // (up, from 5), and the main task last: how many hops are still missing to get home?
+      ['frog-pond.further', 'frog-pond.find', 'frog-pond.tired'],
     ],
     parents: {
-      why: 'Lily pads with numbers are a number track: each number has its place, the next one is one further, and a bigger number lies further along. Hopping forward and back is adding and taking away before any plus or minus sign.',
-      tip: 'Hop along paving stones or stairs and count the steps: Where will you be after two more? How many are still missing to the top?',
+      why: 'Lily pads with numbers are a number track: each number has its place, and the next one is one further. How many hops are still missing is counting on to a goal.',
+      tip: 'Hop along paving stones or stairs and count the steps: How many are still missing to the top?',
     },
     open: [{ id: 'frog-pond.home', what: 'Pip hops home; he and his mum dive into the water.' }],
     end: 'Pip is home and dived with his mum',
     events: [
-      { id: 'frog-pond.name', what: 'Piko calls the baby frog by a name, a different one on each visit, in a pattern. Once the pattern is suspected, the guest says his name for today. Is that right?',
-        questions: ['P3:check', 'P5:check'], layout: 'row', required: true },
-      { id: 'frog-pond.count', what: 'The guest counts the pads while Pip hops and calls the number to his mum, and sometimes skips one. Did they count right? His mum looks where it was called.',
-        questions: ranged('N3:check', [5, 10]), layout: 'row' },
       { id: 'frog-pond.further', what: 'Pip hops one pad further each time; we count along. Where does he hop now?',
         questions: ['N10:predict'], layout: 'row' },
-      { id: 'frog-pond.find', what: 'Pip does not know where to go. Where is the lily pad with the four?',
+      { id: 'frog-pond.find', what: 'Up, from 5: Pip does not know where to go. Where is the lily pad with the four?',
         questions: ['N20:do'], layout: 'row' },
-      { id: 'frog-pond.read', what: 'A fly lures Pip a little further. Which pad is he on now?',
-        questions: ['N20:recognize'], layout: 'row' },
-      { id: 'frog-pond.leaf', what: 'The wind blows a leaf onto a pad. Which number is under the leaf?',
-        questions: ['N10:recognize'], layout: 'row', hidden: true },
-      { id: 'frog-pond.bigger', what: 'Flies buzz up ahead. Where is a number bigger than the one Pip is on?',
-        questions: ['N10:do'], layout: 'row' },
-      // One pad first (one more, one fewer), later more (adding, taking away): decided 9 December 2026.
-      { id: 'frog-pond.forward', what: 'Somebody calls: hop two pads forward! Where will Pip land?',
-        questions: [...ranged('N9-more:predict', [5, 10]), ...ranged('N16:predict', [5, 10])], layout: 'row' },
-      { id: 'frog-pond.fly', what: 'A fly sits further along. How many hops does Pip need to the fly?',
-        questions: ranged('N15:recognize', [5, 10]), layout: 'row' },
-      { id: 'frog-pond.back', what: 'A fly buzzes behind Pip. Hop two pads back! Where will he land?',
-        questions: [...ranged('N9-fewer:predict', [5, 10]), ...ranged('N17:predict', [5, 10])], layout: 'row' },
-      { id: 'frog-pond.tired', what: 'Pip is tired. How many hops are still missing to get home? Then he hops home.',
-        questions: ranged('N15:apply', [5, 10]), layout: 'row' },
+      { id: 'frog-pond.tired', what: 'Pip is tired. How many hops are still missing to get home? He hops that many; then how far is it still, then pad by pad.',
+        questions: ranged('N15:apply', [5, 10]), layout: 'row', required: true },
     ],
   },
   {
@@ -897,6 +825,10 @@ export default [
     guests: [1, 1],
     ranges: [],
     occasions: ['Flowers bloom on both sides of the path. We want a big bunch.', 'A big bunch of flowers for the nest.'],
+    orders: [
+      // The main task (3a): where are more? Above it, from about 5½: where are fewer, across the meadow (3c).
+      ['pick-flowers.where', 'pick-flowers.cross'],
+    ],
     parents: {
       why: 'Where are more? Comparing two amounts at a glance comes before counting them.',
       tip: 'On a walk, ask: Where are more flowers, here or there? Then pick where there are many.',
@@ -904,30 +836,10 @@ export default [
     open: [{ id: 'pick-flowers.smell', what: 'The friends smell the flowers.' }],
     end: 'everybody has flowers, and the bunch is big',
     events: [
-      { id: 'pick-flowers.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are more? Or the guest points: more here. We pick where it was said; a tiny bunch shows it, and we go over to the other meadow.',
+      { id: 'pick-flowers.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are more? Or the guest points: more here. We go where it was said: the guest sees only a few and the child says again; then the flowers stand in two rows side by side; or a tiny bunch shows it, and we go over to the other meadow.',
         questions: ['N1-more:recognize', 'N1-more:check'], layout: 'side-by-side', required: true },
-    ],
-  },
-  {
-    // Across the meadow (station 3c, added 10 December 2026): the way to the pond goes across one of the two
-    // meadows by the path, and we want to tread on as few flowers as we can. Where are fewer?
-    id: 'cross-meadow',
-    name: 'Across the meadow',
-    station: 'pond',
-    setting: 'cross-meadow',
-    twins: [],
-    guests: [1, 1],
-    ranges: [],
-    occasions: ['The way to the pond goes across a meadow. We want to squash as few flowers as we can.', 'Flowers on both meadows. Which one shall we cross?'],
-    parents: {
-      why: 'Where are fewer? Comparing two amounts at a glance, from the other side: fewer is as important a word as more.',
-      tip: 'On a walk, ask: Where are fewer puddles, here or there? Then walk where there are fewer.',
-    },
-    open: [{ id: 'cross-meadow.walk', what: 'The friends walk carefully between the flowers.' }],
-    end: 'everybody is across, and the flowers are fine',
-    events: [
-      { id: 'cross-meadow.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are fewer? Or the guest points: fewer here. We step onto the meadow that was said; flowers trodden flat show it, they stand up again, and we cross the other meadow.',
-        questions: ['N1-fewer:recognize', 'N1-fewer:check'], layout: 'side-by-side', required: true },
+      { id: 'pick-flowers.cross', what: 'From about 5½ (3c): further on, the path crosses two other meadows, and we want to squash as few flowers as we can. Where are fewer? Or the guest points: fewer here. We step onto the meadow that was said; flowers trodden flat show it, they stand up again, and we cross the other meadow.',
+        questions: ['N1-fewer:recognize', 'N1-fewer:check'], layout: 'side-by-side' },
     ],
   },
   {
@@ -951,7 +863,7 @@ export default [
     events: [
       { id: 'cross-ditch.compare', what: 'Two boards lie askew. Push them to the stick, or say which one is longer; that one is tried first.',
         questions: ['M1:do', 'M1:recognize'], layout: 'side-by-side', required: true },
-      { id: 'cross-ditch.across', what: 'The guest says: this board reaches across. It is tried; a short one slips into the water and the long one holds.',
+      { id: 'cross-ditch.across', what: 'The board the child picked, or the guest\'s, is tried; a short one slips into the water and the long one holds. After the child\'s short board: the guest says a board must lie on both sides and the child picks again; then both go to the stick; then the long one is tried. For the oldest the boards are nearly the same length.',
         questions: ['M1:check'], layout: 'side-by-side', required: true },
     ],
   },

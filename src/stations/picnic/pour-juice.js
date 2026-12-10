@@ -1,18 +1,22 @@
 // Pouring the juice (station 4c of the flow of 10 December 2026, plans/grober-verlauf-stationen.md): everybody
-// should have the same juice. One cup for each of us: how many cups? Then a friend pours, and the see-through
-// cups show who has more (from 4½). Higher is not always more: in a wide cup the same juice stands lower. In
+// should have the same juice. One cup for each of us comes out of the basket (how many cups is no question any
+// more, plans/hauptaufgabe-stufen-konzept.md). Then a friend pours, and the see-through cups show who has more:
+// in which cup is more? A cup that does not fit is poured from all the same, and then the help comes in levels:
+// 1. the guest says where there is more, 2. we look together, the two cups side by side, cups alike. Up: a
+// tall and a wide cup (from 5). Higher is not always more: in a wide cup the same juice stands lower. In
 // the end the juice is poured over until all stand the same: "Three cups, all the same."
 //
 // The short frame: one line on arriving, "Let's unpack", the things come out without talk, the maths, then we
 // drink, one line to pack up and one to go. The bottle for later is struck (the flow of 10 December 2026).
 //
 // Piko as teacher (decided 9 December 2026, plans/picnic-teacher-report.md, B): every answer is tried out. The
-// guest fetches as many cups as the child says, pours from the cup the child picked, and pours into the wide cup
+// guest pours from the cup the child picked, and pours into the wide cup
 // past the rubber band Piko put where the child said. Piko
 // asks, takes up the answer without a verdict, invites the child to count or look together and says the result
 // after every answer ("Three of us, three cups."). The guest makes the one claim (tall and wide), right about
 // half the time, notices what does not fit and names its own mistake.
-import { linesFor, text as storyText, numberCards } from '../story.js';
+import { linesFor, text as storyText } from '../story.js';
+import { takeUp } from '../../play/visit.js';
 import { JUICE_LINES as LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { STAND, OFF, BLANKET, CUP, BESIDE, BASKET, BOTTLE, JUICE, PICTURES, SIZE } from './scene.js';
@@ -117,60 +121,6 @@ async function countTogether(ctx, ids) {
 
 const events = {};
 
-// One cup for each of us (B1). The guest fetches them and needs to know how many: as many cups come out as the
-// child says. Somebody without a cup, or a cup left over, shows it; the guest notices, we count us together, and
-// the guest fetches one more or puts it back. "Three of us, three cups."
-events['pour-juice.cups'] = {
-  async show(ctx) {
-    return { people: ctx.roles.length, shift: Math.floor(ctx.random() * 2) };
-  },
-  // Piko says the problem; the guest fetches them and needs to know how many: it asks the child (the user's duck
-  // example of 10 December 2026).
-  async prepare(ctx, type) {
-    if (!type) return;
-    await pikoSays(ctx, L().cupEach);
-    await guestSays(ctx, L().getCupsFor);
-  },
-  questions: {
-    'N8-same:apply': (ctx) => ({
-      who: piko(ctx), answer: { kind: 'number', options: numberCards(ctx.facts.people, ctx.facts.shift, { min: 1, max: 20 }) },
-      correct: ctx.facts.people, say: (v) => L().cupsSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const n = ctx.facts.people, j = ctx.juice;
-    const k = result?.mine && typeof result.value === 'number' ? result.value : n;
-    // Piko and the child first, the guest's cup last: when one is missing, the guest is the one waiting.
-    const order = [piko(ctx), 'player', ...ctx.roles.filter((r) => r !== 'player' && r !== piko(ctx))];
-    await guestSays(ctx, L().getCups(k));
-    const extra = [];
-    for (let i = 0; i < k; i++) {
-      if (i < n) j.mine[order[i]] = await newCup(ctx, false, CUP[order[i]]);
-      else extra.push(await newCup(ctx, false, { x: BASKET.x - 120 - 70 * (i - n), y: BASKET.y + 80 }));
-    }
-    if (k !== n) {
-      const without = order.slice(k);
-      if (without.length) {
-        for (const r of without) ctx.stage.point?.(ctx.character(r));
-        await guestSays(ctx, without.includes(guest(ctx)) ? L().noCup : L().youNoCup);
-      } else {
-        for (const id of extra) ctx.stage.point?.(id);
-        await guestSays(ctx, L().cupLeft(extra.length));
-      }
-      await countTogether(ctx, ctx.roles.map((r) => ctx.character(r)));
-      await pikoSays(ctx, L().weAre(n));
-      if (without.length) {
-        await guestSays(ctx, L().oneMore(without.length));
-        for (const r of without) j.mine[r] = await newCup(ctx, false, CUP[r]);
-      } else {
-        await guestSays(ctx, L().cupsBack(extra.length));
-        for (const id of extra) await putAway(ctx, id);
-      }
-    }
-    await pikoSays(ctx, L().cupsResult(n));
-  },
-};
-
 // The guest pours (it wants to try) and pours unevenly (B2). It should be fair: we pour some from the cup with
 // more into the other, and the child says which that is. Same-shaped cups for the younger ones; for the older
 // ones the guest's cup is wide, with the juice as high as in the child's tall cup. From the cup the child picked
@@ -215,15 +165,50 @@ events['pour-juice.which-more'] = {
   },
   async reveal(ctx, result) {
     const f = ctx.facts, g = f.other;
-    const picked = result?.mine && result.value ? (result.value === cupOf(ctx, 'player') ? 'player' : g) : f.rich;
-    const to = picked === 'player' ? g : 'player';
+    const roleOf = (id) => (id === cupOf(ctx, 'player') ? 'player' : g);
+    const toOther = (r) => (r === 'player' ? g : 'player');
+    let picked = result?.mine && result.value ? roleOf(result.value) : f.rich;
     await guestSays(ctx, L().pourFrom);
-    await pour(ctx, cupOf(ctx, picked), cupOf(ctx, to), f.give);
-    if (picked !== f.rich) {
-      // The gap grew: the one with less now has even less.
+    await pour(ctx, cupOf(ctx, picked), cupOf(ctx, toOther(picked)), f.give);
+    // The cup with less was picked: the gap grew, the guest notices, and the child picks again, with more help
+    // each time. Every pick is poured from.
+    for (const help of ['guestSays', 'sideBySide', null]) {
+      if (picked === f.rich) break;
       ctx.stage.point?.(cupOf(ctx, f.poor));
-      await guestSays(ctx, L().evenEmptier(f.poor === g));
-      await pikoSays(ctx, L().lookCloser);
+      await guestSays(ctx, sipsOf(ctx, cupOf(ctx, f.poor)) ? L().evenEmptier(f.poor === g) : L().nothingLeft(f.poor === g));
+      if (!help) {
+        // Still the one with less: Piko shows where there is more, and it is made fair.
+        ctx.stage.point?.(cupOf(ctx, f.rich));
+        await pikoSays(ctx, L().moreHere);
+        break;
+      }
+      let back = null;
+      if (help === 'guestSays') {
+        ctx.stage.point?.(cupOf(ctx, f.rich));
+        await guestSays(ctx, L().moreAt(f.rich === g));
+      } else {
+        await ctx.lookTogether();
+        // Cups alike, side by side: the wide cup is poured into a tall one like the child's first.
+        if (ctx.juice.cups[cupOf(ctx, g)].wide) {
+          await guestSays(ctx, L().pourIntoSame);
+          await changeCup(ctx, g, false);
+        }
+        back = cupOf(ctx, f.poor);
+        await ctx.stage.move(back, BESIDE[f.rich], MOVE);
+        await pikoSays(ctx, L().sideBySide);
+      }
+      const ids = [cupOf(ctx, 'player'), cupOf(ctx, g)];
+      const again = await ctx.stage.answer({ kind: 'pick', ids, wait: 15000 });
+      if (back) await ctx.stage.move(back, CUP[f.poor], MOVE);
+      if (!again) continue;
+      picked = roleOf(again);
+      await ctx.say('player', picked === 'player' ? L().iHaveMore : L().hasMore(ctx.name(g)));
+      await pikoSays(ctx, takeUp(ctx, again));
+      await guestSays(ctx, L().pourFrom);
+      if (picked === f.rich) {
+        const a = sipsOf(ctx, cupOf(ctx, f.rich)), b = sipsOf(ctx, cupOf(ctx, f.poor));
+        await pour(ctx, cupOf(ctx, f.rich), cupOf(ctx, f.poor), (a - b) / 2);
+      } else await pour(ctx, cupOf(ctx, f.poor), cupOf(ctx, f.rich), 1);
     }
     // The wide cup goes into a tall one like the child's, so "the same" can be seen.
     if (ctx.juice.cups[cupOf(ctx, g)].wide) {
@@ -378,6 +363,10 @@ export default {
     ctx.juice.bringer = bringer;
     await takeOut(ctx, 'blanket', packs.blanket, BLANKET);
     await Promise.all([takeOut(ctx, 'basket', packs.basket, BASKET), takeOut(ctx, 'bottle', bringer, BOTTLE)]);
+    // One cup for each of us: the guest takes them out of the basket.
+    await pikoSays(ctx, L().cupEach);
+    await guestSays(ctx, L().getCups(ctx.roles.length));
+    for (const r of [piko(ctx), 'player', ...ctx.roles.filter((x) => x !== 'player' && x !== piko(ctx))]) ctx.juice.mine[r] = await newCup(ctx, false, CUP[r]);
   },
   async end(ctx) {
     const { stage } = ctx, j = ctx.juice;

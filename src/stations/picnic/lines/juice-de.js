@@ -13,11 +13,6 @@ export default {
 
   // ---------- Die Becher (Eulentour P1.becher.*)
   getCups: (k) => `Ich hole ${becher(k)} aus dem Korb.`,
-  cupsSay: (k) => `${cap(becher(k))}.`,
-  noCup: 'Ich habe noch keinen Becher.',
-  youNoCup: 'Du hast noch keinen Becher.',
-  weAre: (n) => `Wir sind ${word(n, 'de')}. Wir brauchen ${word(n, 'de')} Becher.`,
-  oneMore: (k) => (k === 1 ? 'Ich hole noch einen.' : `Ich hole noch ${word(k, 'de')}.`),
 
   // ---------- Einschenken, wer hat mehr (Eulentour saft.C2)
   iPour: ['Ich schenke den Saft ein.', 'Ich schenke allen ein.'],
@@ -41,14 +36,15 @@ export default {
 
   // ---------- Piko als Lehrerin (plans/picnic-teacher-report.md, B)
   cupEach: ['Jeder kriegt einen Becher Saft.', 'Für jeden von uns einen Becher.'],
-  getCupsFor: ['Ich hole die Becher aus dem Korb. Aber wie viele?', 'Ich hole die Becher. Wie viele brauche ich denn?'],
-  cupLeft: (k) => (k === 1 ? 'Da ist ja ein Becher übrig.' : `Da sind ja ${word(k, 'de')} Becher übrig.`),
-  cupsBack: (k) => (k === 1 ? 'Der kommt zurück in den Korb.' : 'Die kommen zurück in den Korb.'),
-  cupsResult: (n) => `${W(n)} sind wir, ${becher(n)}.`,
   letMePour: ['Darf ich einschenken? Hoppla.', 'Ich schenke ein! Oh, hoppla.'],
   fairRule: ['Es soll gerecht sein. Aus dem Becher mit mehr gießen wir etwas rüber.', 'Das machen wir gerecht. Aus dem Becher mit mehr kommt etwas in den anderen.'],
   pourFrom: 'Dann gieße ich aus dem etwas rüber.',
   evenEmptier: (self) => (self ? 'Jetzt ist meiner ja noch leerer!' : 'Jetzt ist deiner ja noch leerer!'),
+  // Die Hilfe, wenn der Becher mit weniger gewählt wurde: der Gast sagt, wo mehr ist; dann nebeneinander.
+  moreAt: (self) => (self ? 'Bei mir ist ja mehr.' : 'Bei dir ist ja mehr.'),
+  nothingLeft: (self) => (self ? 'In meinem ist ja gar nichts mehr!' : 'In deinem ist ja gar nichts mehr!'),
+  sideBySide: ['Ich stelle sie nebeneinander. Es sind gleiche Becher.', 'Jetzt stehen beide Becher nebeneinander. Sie sind gleich groß.'],
+  moreHere: ['In diesem Becher ist mehr Saft.', 'Hier steht der Saft höher. Hier ist mehr.'],
   lookCloser: 'Schauen wir zusammen hin?',
   pourEven: 'Ich gieße etwas rüber, dann ist es gleich.',
   bandThere: 'Da mache ich das Gummiband hin.',

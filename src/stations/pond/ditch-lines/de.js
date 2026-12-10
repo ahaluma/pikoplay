@@ -10,6 +10,8 @@ export default {
 
   wantBunch: ['Ich möchte einen großen Strauß fürs Nest pflücken.', 'Wir pflücken einen Strauß fürs Nest. Einen großen!'],
   rightSay: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
+  onlyFew: ['Hier sind aber nur wenige.', 'Hm, hier stehen ja nur ein paar.'],
+  twoRows: ['Wir stellen die Blumen in zwei Reihen nebeneinander.', '{Schau|Schaut}, so stehen sie in zwei Reihen, Blume neben Blume.'],
   tinyBunch: ['Das wird ja nur ein winziger Strauß.', 'Hm. Das gibt nur ein Sträußchen.'],
 
   // ---------- Zwei Bretter (Eulentour ordnen.sehen, ordnen.gut)
@@ -27,6 +29,9 @@ export default {
   reachSay: (yes) => (yes ? 'Ja, das reicht.' : 'Ich glaube, das reicht nicht.'),
   letsTry: ['Das probieren wir aus.', 'Wir probieren es.'],
   splash: 'Platsch!',
+  thatBoard: ['Das da.', 'Das hier.'],
+  bothSides: ['Das Brett muss auf beiden Seiten aufliegen.', 'Hm. Das muss hier und da drüben liegen.'],
+  toStick: ['Wir schieben beide Bretter an den Stock.', 'Komm, wir legen beide an den Stock.'],
   tooShort: ['Es ist zu kurz.', 'Es reicht nicht.'],
   fishOut: ['Ich fische es raus.', 'Schnell, ich hole es aus dem Wasser.'],
   longest: ['Wir nehmen das lange.', 'Dann das lange.'],

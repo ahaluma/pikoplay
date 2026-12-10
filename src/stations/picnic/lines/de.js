@@ -1,4 +1,4 @@
-// What the friends say at the picnic with the snack (stations 4a and 4b of the flow of 10 December 2026), in
+// What the friends say at the picnic with the snack (station 4b of the flow of 10 December 2026), in
 // German. The lines come from Eulentour's picnic
 // (js/stationen/picknick/saetze.js: ankommen.*, decke.*, auspacken.*, saft.*, tablett.*, verteilen.*, 6a to 6f,
 // einigen.*, appetit.*, satt.*, tuecher.*, aufraeumen.*, weiter.*) where it has one, and are otherwise written
@@ -36,20 +36,6 @@ export default {
   moleLives: ['Hier wohnt der Maulwurf. Für ihn lassen wir immer ein Stück übrig.', 'Schau, ein Maulwurfshügel. Dem Maulwurf lassen wir immer ein Stück übrig.'],
   unpack: ['Lass uns auspacken.', 'Jetzt packen wir aus.'],
 
-  // ---------- 4a: die Teller. Der Gast nimmt so viele aus dem Korb, wie das Kind sagt.
-  getPlates: (k) => (k === 1 ? 'Dann nehme ich einen Teller heraus.' : `Dann nehme ich ${word(k, 'de')} Teller heraus.`),
-  plateEach: ['Jeder braucht einen Teller.', 'Für jeden von uns einen Teller.'],
-  getPlatesFor: ['Ich hole die Teller aus dem Korb. Aber wie viele?', 'Ich nehme die Teller heraus. Wie viele brauche ich denn?'],
-  noPlate: 'Ich habe ja keinen Teller!',
-  youNoPlate: 'Du hast ja keinen Teller!',
-  plateLeft: (k) => (k === 1 ? 'Ein Teller ist übrig.' : `${W(k)} Teller sind übrig.`),
-  weAre: (n) => `Wir sind ${word(n, 'de')}.`,
-  weAreSay: (n) => (n === 1 ? 'Ich bin allein.' : `Wir sind ${word(n, 'de')}.`),
-  platesSay: (n) => (n === 1 ? 'Ein Teller.' : `${W(n)} Teller.`),
-  morePlates: (k) => (k === 1 ? 'Ich hole noch einen.' : `Ich hole noch ${word(k, 'de')}.`),
-  platesBack: (k) => (k === 1 ? 'Der kommt zurück in den Korb.' : 'Die kommen zurück in den Korb.'),
-  platesResult: (n) => `${W(n)} sind wir, ${word(n, 'de')} Teller.`,
-
   // ---------- 4b: die Schüssel und das Teilen
   keepForLater: ['Das sind zu viele für jetzt. Die anderen heben wir für später auf.', 'Ein paar kommen für später zurück in die Dose.'],
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
@@ -69,6 +55,13 @@ export default {
   // Eulentour 6d.A1 „Du hast mehr als ich.“
   moreThanMe: (name) => (name ? `${cap(name.nom ?? name)} hat ja mehr als ich!` : 'Du hast ja mehr als ich!'),
   fewerThan: (name) => (name ? `${cap(name.nom ?? name)} hat ja weniger!` : 'Du hast ja weniger!'),
+  iHaveMore: (name) => (name ? `Ich habe ja mehr als ${name.nom ?? name}!` : 'Ich habe ja mehr als du!'),
+  // Die Hilfe, wenn es nicht gleich viele werden: alles zurück, reihum, und Piko legt die erste Runde.
+  allBack: ['Wir legen alle zurück aufs Tablett. Dann teilen wir noch mal.', 'Alle wieder aufs Tablett, und noch einmal von vorn.'],
+  takeTurns: ['Immer reihum: {Einer} für jeden Teller, dann wieder {einer} für jeden.', 'Reihum, jeder {einen}. Dann kommt die nächste Runde.'],
+  eachPlate: ['Jeder von uns hat einen Teller.', 'Schau, für jeden ist ein Teller da.'],
+  firstRound: ['Ich lege die erste Runde: {einen} auf jeden Teller.', 'Ich fange an. Auf jeden Teller {einen}.'],
+  goOn: ['Jetzt du. Immer reihum.', 'Machst du weiter? Wieder {einen} für jeden.'],
   youHave: (n) => `Du hast ${word(n, 'de')}.`,
   iHave: (n) => `Ich habe ${word(n, 'de')}.`,
   hasN: (name, n) => `${cap(name.nom ?? name)} hat ${word(n, 'de')}.`,

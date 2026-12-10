@@ -1,8 +1,10 @@
 // The hole in the bridge (station 6 of the flow of 10 December 2026, plans/grober-verlauf-stationen.md). The
-// bridge has a hole, and we make it safe before anybody goes across. Which board reaches across both beams? One
-// board is this wide: how many fit into the hole? As many come out of the box as the child says, and the child
-// lays them in. Piko does the other sub-task and brings it together: "Long enough, and three boards. The hole is
-// closed." Then, if there is time, can you go to the fourth board? "Old and new boards together" is struck.
+// bridge has a hole, and we make it safe before anybody goes across. The main task: which board reaches across
+// both beams (M1)? A short board picked falls into the water, and the help comes in levels
+// (plans/hauptaufgabe-stufen-konzept.md): 1. the guest says a board has to lie on both beams, 2. the two boards
+// side by side, 3. we try the other one. Up (M5): one board is this wide, how many fit into the hole? As many
+// come out of the box as the child says, and the child lays them in. Piko brings it together: "Long enough, and
+// three boards. The hole is closed." "Old and new boards together" and "up to the fourth board" are struck.
 //
 // The short frame: one line on arriving ("Oh, the bridge has a hole."), the boards lie there without talk, the
 // maths, "Now it holds.", and everybody goes across.
@@ -15,10 +17,10 @@
 // and the result is said after every answer. The guest tries first (lays the board across, fetches the boards,
 // hops onto the new boards) and notices what does not fit; Piko asks, invites the child to count together, counts
 // along and says the result. The board the child picks is tried first; the guest fetches the child's number of
-// boards and the places in the hole are counted when it does not fit; the guest hops the child's number of hops
-// up to the last new board; the child's character tries the new board the child taps.
+// boards and the places in the hole are counted when it does not fit.
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { HAND_WAIT_MS } from '../../play/visit.js';
+import { takeUp } from '../../play/visit.js';
 import { linesFor, text as storyText, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
@@ -38,24 +40,6 @@ async function countTogether(ctx, ids, { from = 1 } = {}) {
   ctx.byHand = true;
   ctx.checker = piko(ctx);
   await ctx.count(piko(ctx), ids, { from });
-}
-// The child counts places from the left, Piko says first, second, third.
-async function countPlaces(ctx, ids) {
-  const who = piko(ctx);
-  const say = (i) => ctx.stage.say(ctx.character(who), L().countBoard(i));
-  const got = await ctx.stage.answer({ kind: 'countAlong', ids, wait: HAND_WAIT_MS, onCount: (i) => say(i - 1) });
-  if (got !== null) return;
-  for (const [i, id] of ids.entries()) {
-    ctx.stage.point?.(id);
-    await say(i);
-  }
-}
-// A new board gives a little when somebody steps on it, and holds.
-async function creak(ctx, id) {
-  const at = ctx.stage.where?.(id);
-  if (!at) return;
-  await ctx.stage.move(id, { x: at.x, y: at.y + 4 }, 120);
-  await ctx.stage.move(id, at, 120);
 }
 const floorId = (i) => `floor:${i}`;
 const holeId = (i) => `hole:${i}`;
@@ -103,11 +87,14 @@ const events = {};
 events['mend-floor.board'] = {
   async show(ctx) {
     const longFirst = ctx.random() < 0.5;
-    const long = await newBoard(ctx, SHELF[longFirst ? 0 : 1]);
-    const short = await newBoard(ctx, SHELF[longFirst ? 1 : 0], 'short');
+    const longAt = SHELF[longFirst ? 0 : 1], shortAt = SHELF[longFirst ? 1 : 0];
+    const long = await newBoard(ctx, longAt);
+    const short = await newBoard(ctx, shortAt, 'short');
     await tell(ctx, 'twoBoards');
     await pikoSays(ctx, L().mustLie);
-    return { long, short };
+    // Where the short one lies when the two are laid side by side: right next to the long one.
+    const besideLong = { x: longAt.x + SIZE.fresh[0] + 4, y: longAt.y };
+    return { long, short, shortAt, besideLong };
   },
   questions: {
     'M1:predict': (ctx) => ({
@@ -117,15 +104,37 @@ events['mend-floor.board'] = {
   },
   async reveal(ctx, result) {
     const f = ctx.facts, probe = { x: BOARD[ctx.floor.hole[0]].x, y: BOARD[ctx.floor.hole[0]].y };
-    // The board the child chose is tried first.
-    const first = result?.value ?? f.long;
-    await guestSays(ctx, L().tryIt);
-    if (first === f.short) {
+    // The board the child chose is tried first. A short one falls into the brook and is fished out.
+    const tryShort = async () => {
       await ctx.stage.move(f.short, probe, MOVE);
       await ctx.stage.move(f.short, { x: probe.x, y: probe.y + 140 }, 500);
       await guestSays(ctx, L().fellIn);
-      await ctx.stage.move(f.short, SHELF[1], MOVE);
-      await guestSays(ctx, L().takeLong);
+      await ctx.stage.move(f.short, f.shortAt, MOVE);
+    };
+    let picked = result?.value ?? f.long;
+    await guestSays(ctx, L().tryIt);
+    // The short one: the child picks again, with more help each time; every pick is tried.
+    for (const help of ['bothBeams', 'sideBySide', 'tryOther']) {
+      if (picked !== f.short) break;
+      await tryShort();
+      if (help === 'tryOther') {
+        await pikoSays(ctx, L().tryOther);
+        picked = f.long;
+        break;
+      }
+      if (help === 'bothBeams') await guestSays(ctx, L().bothBeams);
+      else {
+        await ctx.lookTogether();
+        // Side by side, the left ends together: one sees which is longer.
+        await ctx.stage.move(f.short, f.besideLong, MOVE);
+        await pikoSays(ctx, L().sideBySide);
+      }
+      const again = await ctx.stage.answer({ kind: 'pick', ids: [f.long, f.short].sort(), wait: 15000 });
+      if (help === 'sideBySide') await ctx.stage.move(f.short, f.shortAt, MOVE);
+      if (!again) continue;
+      picked = again;
+      await ctx.say('player', L().boardSay(again === f.long));
+      await pikoSays(ctx, takeUp(ctx, again));
     }
     ctx.stage.remove(f.short);
     await ctx.stage.move(f.long, probe, MOVE);
@@ -189,54 +198,6 @@ events['mend-floor.measure'] = {
     await ctx.anyone(L().floorWhole);
   },
 };
-
-// Every new board has to hold before we all go across. The guest stands on one; the child's character tries the
-// new board the child taps (Eulentour hin.ich, hin.geh). A new board gives a little and holds. If the child went
-// elsewhere, the guest notices that nobody tried the asked one yet, and the boards are counted from the left.
-events['mend-floor.cross'] = {
-  async show(ctx) {
-    const hole = ctx.floor.hole;
-    // The asked board is a new one, the third to the fifth.
-    const can = hole.filter((i) => i >= 2 && i <= 4);
-    const b = can.length ? ctx.pick(can) : hole[0];
-    const others = hole.filter((i) => i !== b);
-    const a = others.length ? ctx.pick(others) : 1;
-    const g = guest(ctx);
-    await ctx.stage.walk(ctx.character(g), ON[a], 1200);
-    await creak(ctx, boardAt(ctx, a));
-    await ctx.say(g, L().standOn(a), { keep: true });
-    await pikoSays(ctx, L().mustHold);
-    return { a, b, guest: g };
-  },
-  questions: {
-    // Only the child is asked: the child's character goes there.
-    'N11:apply': (ctx) => ({
-      childOnly: true, vars: { place: L().placeBoard(ctx.facts.b) },
-      answer: { kind: 'pick', ids: Array.from({ length: BOARDS }, (_, i) => boardAt(ctx, i)) },
-      correct: boardAt(ctx, ctx.facts.b), say: () => L().thisBoard, pointAt: (v) => v,
-    }),
-  },
-  async reveal(ctx, result) {
-    const { b } = ctx.facts;
-    const ids = Array.from({ length: BOARDS }, (_, i) => boardAt(ctx, i));
-    const chosen = result?.mine && result.value ? ids.indexOf(result.value) : b;
-    // The child's character goes where the child tapped; a new board gives a little.
-    await ctx.stage.walk(ctx.character('player'), ON[chosen], 1200);
-    if (ctx.floor.hole.includes(chosen)) await creak(ctx, ids[chosen]);
-    if (chosen !== b) {
-      await guestSays(ctx, L().notTried(b));
-      ctx.byHand = true;
-      await pikoSays(ctx, L().countBoardsLeft);
-      await countPlaces(ctx, ids.slice(0, b + 1));
-      await ctx.stage.walk(ctx.character('player'), ON[b], 1200);
-      await creak(ctx, ids[b]);
-    }
-    await pikoSays(ctx, L().boardHolds(b));
-  },
-};
-
-// The board lying at place i of the floor: an old one, or one laid into the hole.
-const boardAt = (ctx, i) => ctx.floor.laid[i] ?? floorId(i);
 
 // ---------- Arriving and going across
 

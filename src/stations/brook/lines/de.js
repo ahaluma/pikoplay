@@ -4,8 +4,6 @@
 const F = ['rot', 'blau', 'gelb', 'lila'];
 const FE = ['rote', 'blaue', 'gelbe', 'lila'];
 const FEN = ['roten', 'blauen', 'gelben', 'lila'];
-const TE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte'];
-const TEN = ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften', 'sechsten', 'siebten', 'achten'];
 const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const list = (cs) => (cs.length === 2 ? `${cs[0]} und ${cs[1]}` : `${cs.slice(0, -1).join(', ')} und ${cs.at(-1)}`);
@@ -54,6 +52,10 @@ export default {
   sayTogether: ['Sagen wir die Farben zusammen, von links? Du tippst, und ich sage mit.', 'Wir sagen die Farben zusammen, von links. Du tippst, und ich sage mit.'],
   outThis: 'Die hier kommt heraus.',
   outThese: 'Die hier kommen heraus.',
+  // Die Hilfe, wenn eine Latte nicht passt: wie war das, die Farben zusammen sagen, Piko setzt die erste ein.
+  howWasIt: ['Wie war das noch mal?', 'Hm, wie war das noch mal?'],
+  iPutFirst: ['Ich setze die erste Latte ein.', 'Ich fange an, mit der ersten Latte.'],
+  yourNext: ['Und du die nächste.', 'Jetzt du, die nächste.'],
   fillAgain: ['Setzt du Latten in die Lücken?', 'Füllst du die Lücken?'],
   iHelp: ['Ich helfe mit.', 'Ich helfe dir.'],
   mistakeMixed: ['Ach, die habe ich verwechselt.', 'Hoppla, die habe ich verwechselt.'],
@@ -94,24 +96,20 @@ export default {
   leftOverBoards: (k) => (k === 1 ? 'Ein Brett ist übrig. Das kommt zurück in die Kiste.' : `${cap(ZAHL[k])} Bretter sind übrig. Die kommen zurück in die Kiste.`),
   holeFits: (n) => `${cap(ZAHL[n])} Bretter passen hinein.`,
   floorWhole: 'Jetzt ist der Boden wieder ganz.',
-  standOn: (i) => `Ich stehe auf dem ${TEN[i]} Brett.`,
-  placeBoard: (i) => `das ${TE[i]} Brett`,
-  thisBoard: 'Das hier.',
-  countBoard: (i) => `Das ${TE[i]}.`,
 
   // Piko als Lehrerin (plans/brook-teacher-report.md, Abschnitt B).
   mustLie: ['Ein Brett muss auf beiden Balken liegen, sonst fällt es ins Wasser.', 'Ein Brett muss auf beiden Balken liegen. Sonst fällt es ins Wasser.'],
   fellIn: ['Oh, es ist ins Wasser gefallen. Ich fische es heraus.', 'Hoppla, es ist hineingefallen. Ich fische es heraus.'],
+  // Die Hilfe, wenn das kurze Brett gewählt wurde: auf beiden Balken, nebeneinander, das andere probieren.
+  bothBeams: ['Das Brett muss doch auf beiden Balken liegen.', 'Oh, es muss ja auf beiden Balken liegen.'],
+  sideBySide: ['Ich lege sie nebeneinander. Dann sieht man, welches länger ist.', 'Schau, nebeneinander. Das eine ist länger.'],
+  tryOther: ['Dann probieren wir das andere.', 'Jetzt nehmen wir das andere Brett.'],
   reachesLong: 'Das lange reicht über beide Balken.',
   needBoards: ['Ich hole die Bretter. Wie viele brauche ich?', 'Ich hole gleich die Bretter. Wie viele brauche ich?'],
   noticeHole: ['Da ist ja noch ein Loch!', 'Oh, da ist noch Wasser!'],
   noticeLeft: (k) => (k === 1 ? ['Ein Brett ist übrig.', 'Oh, da ist ein Brett übrig.'] : [`${cap(ZAHL[k] ?? String(k))} Bretter sind übrig.`, `Oh, ${ZAHL[k] ?? k} Bretter sind übrig.`]),
   countHole: ['Zählen wir die Plätze im Loch zusammen.', 'Zählen wir die Plätze im Loch zusammen?'],
   placesSay: (n) => `${cap(ZAHL[n])} Plätze.`,
-  mustHold: ['Jedes neue Brett muss halten, bevor wir alle hinübergehen.', 'Bevor wir alle hinübergehen, muss jedes neue Brett halten.'],
-  notTried: (i) => [`Und das ${TE[i]}? Da war noch keiner drauf.`, `Auf dem ${TEN[i]} stand noch keiner.`],
-  countBoardsLeft: 'Zählen wir die Bretter zusammen, von links? Du tippst, und ich zähle mit.',
-  boardHolds: (i) => `Das ${TE[i]} Brett. Es hält.`,
 
 
   // ---------- Der kurze Rahmen und Station 7c (der Ablauf vom 10. Dezember 2026)

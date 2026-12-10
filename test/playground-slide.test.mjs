@@ -20,12 +20,12 @@ import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 import { startsCheck } from './helpers/reaction.mjs';
 
-const SLIDES = ['slide-turn', 'queue-slide', 'slide-mats'];
+const SLIDES = ['slide-turn', 'slide-mats'];
 const EVENTS = SLIDES.flatMap((a) => model.activity[a].events);
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 
 // The child may get any question of the activity. first: this question comes first in the plan.
-async function run(seed, { id = SLIDES[seed % 3], age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, waiting = 2 + (seed % 3), first = null, range = waiting >= 4 ? 5 : 3 } = {}) {
+async function run(seed, { id = SLIDES[Math.floor(seed / 4) % 2], age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, waiting = 2 + (seed % 3), first = null, range = waiting >= 4 ? 5 : 3 } = {}) {
   setLanguage(lang);
   const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = SLIDE_SCRIPTS[id];
   try {
@@ -133,7 +133,7 @@ test('the child\'s character goes to the place the child taps; then somebody cou
   for (let seed = 1; seed <= 60; seed++) {
     // The child taps the place at the front, which is taken.
     const answer = (spec, first) => (spec.kind === 'pick' && spec.ids[0]?.startsWith('place:') ? spec.ids[0] : first(spec));
-    const { stage, asked: q } = await run(seed, { id: 'queue-slide', answer, first: 'N11:do', age: 6 });
+    const { stage, asked: q } = await run(seed, { id: 'slide-turn', answer, first: 'N11:do', age: 6 });
     if (!q.includes('N11:do')) continue;
     asked += 1;
     const text = said(stage);
@@ -171,7 +171,7 @@ test('ordinal questions are answered by tapping somebody, and sometimes the one 
   for (let seed = 1; seed <= 120; seed++) {
     // The child taps its own character whenever it can.
     const answer = (spec, first) => (spec.kind === 'pick' && spec.ids.includes('fox') ? 'fox' : first(spec));
-    const r = await run(seed, { id: seed % 2 ? 'slide-turn' : 'queue-slide', answer, waiting: 4 });
+    const r = await run(seed, { id: 'slide-turn', answer, waiting: 4 });
     assert.ok(!r.stage.log.some((l) => l.answer === 'words'), `seed ${seed}`);
     if (r.stage.log.some((l) => l.character === 'fox' && l.text === 'Me.')) me += 1;
   }

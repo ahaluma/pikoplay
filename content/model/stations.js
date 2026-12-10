@@ -58,12 +58,12 @@ export default [
         { id: 'ducks', what: 'ducks on the pond', from: 2, to: 20, learning: true, memory: true },
         { id: 'bread', what: 'pieces of bread', from: 1, to: 10, learning: true },
       ],
-      activities: ['feed-ducks', 'dive-ducks', 'share-crumbs', 'pick-flowers', 'cross-meadow', 'cross-ditch'],
+      activities: ['feed-ducks', 'dive-ducks', 'share-crumbs', 'pick-flowers', 'cross-ditch'],
     },
   },
   {
-    // The picnic (stations 4a to 4c of the flow of 10 December 2026): plates for everybody, sharing fairly with a
-    // piece left for the mole, or the juice in see-through cups until all are the same.
+    // The picnic (stations 4b and 4c of the flow of 10 December 2026): sharing fairly with a piece left for the
+    // mole, or the juice in see-through cups until all are the same.
     id: 'picnic', name: 'Picnic', kind: 'place',
     wish: ['I am hungry. Let us have a picnic.', 'I would like a picnic on the meadow. I brought a snack.'],
     setup: {
@@ -76,7 +76,7 @@ export default [
         // for counting to twenty and estimating.
         { id: 'snacks', what: 'pieces on the tray at first', from: 3, to: 20, learning: true },
       ],
-      activities: ['picnic-plates', 'share-snack', 'pour-juice'],
+      activities: ['share-snack', 'pour-juice'],
     },
   },
   {
@@ -112,7 +112,7 @@ export default [
         // How many children of the playground queue in front of us at the ice-cream van: one, then up to three.
         { id: 'ahead', what: 'children in front of us at the ice-cream van', from: 1, to: 3, learning: true },
       ],
-      activities: ['slide-turn', 'queue-slide', 'slide-mats', 'ice-cream-van', 'ice-cream-scoops', 'frog-pond', 'seesaw-sandpit'],
+      activities: ['slide-turn', 'slide-mats', 'ice-cream-van', 'ice-cream-scoops', 'frog-pond', 'seesaw-sandpit'],
     },
   },
   {

@@ -1,4 +1,4 @@
-// What the friends say at the picnic with the snack (stations 4a and 4b of the flow of 10 December 2026), in
+// What the friends say at the picnic with the snack (station 4b of the flow of 10 December 2026), in
 // English (docs/languages.md). The same keys in every language; a test
 // checks it. Conversations are lists of turns [who, line]: 'a' a friend, 'b' another friend ('b?' only when
 // there is one), 'p' the player's character (it only asks). {snacks} and {Snacks} are today's snack, {k} a
@@ -30,20 +30,6 @@ export default {
   moleLives: ['A mole lives here. We always leave a piece for it.', 'Look, a molehill. We always leave a piece for the mole.'],
   unpack: ["Let's unpack.", 'Time to unpack.'],
 
-  // ---------- 4a: the plates. The guest takes as many out of the basket as the child says.
-  getPlates: (k) => (k === 1 ? "I'll take out one plate." : `I'll take out ${word(k, 'en')} plates.`),
-  plateEach: ['Everybody needs a plate.', 'A plate for each of us.'],
-  getPlatesFor: ["I'll get the plates out of the basket. But how many?", "I'll take the plates out. How many do I need?"],
-  noPlate: "I haven't got a plate!",
-  youNoPlate: "You haven't got a plate!",
-  plateLeft: (k) => (k === 1 ? 'One plate is left over.' : `${W(k)} plates are left over.`),
-  weAre: (n) => `There are ${word(n, 'en')} of us.`,
-  weAreSay: (n) => (n === 1 ? "There's one of us." : `There are ${word(n, 'en')} of us.`),
-  platesSay: (n) => (n === 1 ? 'One plate.' : `${W(n)} plates.`),
-  morePlates: (k) => (k === 1 ? "I'll get one more." : `I'll get ${word(k, 'en')} more.`),
-  platesBack: (k) => (k === 1 ? 'That one goes back in the basket.' : 'Those go back in the basket.'),
-  platesResult: (n) => `${W(n)} of us, ${word(n, 'en')} plates.`,
-
   // ---------- 4b: the bowl and the sharing
   keepForLater: ["That's too many for now. We'll keep the others for later.", 'We keep some in the box for later.'],
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
@@ -60,6 +46,13 @@ export default {
   putBackMany: ["Let's put these back. Then everybody has {k}.", 'These go back on the tray, so everybody has {k}.'],
   moreThanMe: (name) => (name ? `${cap(name)} has more than me!` : "You've got more than me!"),
   fewerThan: (name) => (name ? `${cap(name)} has fewer!` : "You've got fewer!"),
+  iHaveMore: (name) => (name ? `I've got more than ${name}!` : "I've got more than you!"),
+  // The help when the plates do not come out the same: all back, take turns, and Piko lays the first round.
+  allBack: ["Let's put them all back on the tray and share again.", 'All back on the tray, and once more from the start.'],
+  takeTurns: ['Take turns: one for each plate, then one more for each.', 'Round and round, one each. Then the next round.'],
+  eachPlate: ['Each of us has a plate.', 'Look, there is a plate for each of us.'],
+  firstRound: ["I'll do the first round: one on each plate.", "I'll start. One on every plate."],
+  goOn: ['Now you. Round and round.', 'Will you go on? One more for each.'],
   youHave: (n) => `You have ${word(n, 'en')}.`,
   iHave: (n) => `I have ${word(n, 'en')}.`,
   hasN: (name, n) => `${cap(name)} has ${word(n, 'en')}.`,

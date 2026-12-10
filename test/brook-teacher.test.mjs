@@ -70,7 +70,7 @@ test('nobody gives a verdict, and every spoken answer is taken up by Piko', asyn
   assert.ok(n > 100, `taken up ${n}`);
 });
 
-test('every repair answer ends with the row or the plan said; a slat that breaks the row is noticed and the colours are said together', async () => {
+test('every repair answer ends with the row or the plan said; a slat that breaks the row is noticed, the guest asks how it went, then the colours are said together', async () => {
   const types = ['P2:do', 'P3:do', 'P4:do', 'P5:do', 'P6:do', 'P3:recognize', 'P3:predict', 'P5:recognize', 'P5:predict', 'P4:recognize'];
   let together = 0;
   for (const t of types) {
@@ -85,14 +85,20 @@ test('every repair answer ends with the row or the plan said; a slat that breaks
       assert.ok(result > answered, `${t} seed ${seed}: no result`);
       const notice = text.findIndex((x, k) => k > answered && k < result && [...EN.noticePlan, ...EN.noticeRow, ...EN.noticeTwo].includes(x));
       if (notice < 0) continue;
-      together += 1;
       assert.equal(said[notice].character, GUEST);
-      assert.ok(EN.sayTogether.includes(text[notice + 1]), `${t} seed ${seed}: "${text[notice + 1]}"`);
-      assert.equal(said[notice + 2].answer, 'countAlong');
-      assert.match(text[notice + 3], /^(Red|Blue|Yellow|Purple)\.$/);
+      // The first help: the guest asks how it went, and the child puts slats in again.
+      assert.ok(EN.howWasIt.includes(text[notice + 1]), `${t} seed ${seed}: "${text[notice + 1]}"`);
+      // The second help, when it still breaks the row: the colours said together from the left.
+      const again = text.findIndex((x, k) => k > notice + 1 && k < result && EN.noticeRow.includes(x));
+      if (again < 0) continue;
+      const say = text.findIndex((x, k) => k > again && EN.sayTogether.includes(x));
+      assert.ok(say > again && say < result, `${t} seed ${seed}: ${text.slice(again, result).join(' | ')}`);
+      assert.equal(said[say + 1].answer, 'countAlong');
+      assert.match(text[say + 2], /^(Red|Blue|Yellow|Purple)\.$/);
+      together += 1;
     }
   }
-  assert.ok(together > 40, `said together ${together}`);
+  assert.ok(together > 10, `said together ${together}`);
 });
 
 test('the guest fetches the next slat, and Piko says why the last one goes in first', async () => {
@@ -164,3 +170,22 @@ test('every check at the repair ends with its result, and the railing is whole',
   }
 });
 
+test('the third help: Piko puts in the first slat and the child the next, and the railing is as before', async () => {
+  let third = 0;
+  for (const t of ['P2:do', 'P3:do', 'P4:do', 'P5:do', 'P6:do']) {
+    for (let seed = 1; seed <= 40; seed++) {
+      const first = withType(t);
+      const { said, asked, railing } = await visit(seed, { first, age: 6 });
+      if (!asked.includes(first)) continue;
+      const text = said.map((l) => l.text);
+      const i = text.findIndex((x) => EN.iPutFirst.includes(x));
+      if (i < 0) continue;
+      third += 1;
+      assert.equal(said[i].character, 'piko', `${t} seed ${seed}`);
+      assert.ok(EN.yourNext.includes(text[i + 1]), `${t} seed ${seed}: "${text[i + 1]}"`);
+      assert.ok(text.slice(0, i).some((x) => EN.sayTogether.includes(x)), `${t} seed ${seed}: no colours said before`);
+      assert.deepEqual(railing.have, railing.want, `${t} seed ${seed}`);
+    }
+  }
+  assert.ok(third > 0, `third ${third}`);
+});

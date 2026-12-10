@@ -2,12 +2,6 @@
 // Enten und einer Reihe Schwimmender sprechen): die Reihe an der Rutsche, die Kinder darin. Aus Eulentour
 // (js/stationen/spielplatz/saetze.js: r.vorne, r.gleich, r.wieJetzt, r.wieNoch, r.wievielte), wo es passt.
 export default {
-  'S2:check': {
-    little: ['{who} sagt, wer wo steht. Stimmt das?', 'Wer steht wo? {who} sagt es. Stimmt das?'],
-    middle: ['{who} sagt, wer wo in der Reihe steht. Stimmt das?', '{who} hat gesagt, wer wo in der Reihe steht. Stimmt das?'],
-    big: ['{who} hat sich die Reihe angeschaut und gesagt, wer wo steht. Stimmt das?', '{who} ist sich sicher, wer wo in der Reihe steht. Stimmt das?'],
-    school: ['{who} behauptet zu wissen, wer wo in der Reihe steht. Stimmt das?', '{who} hat die Reihe entlanggeschaut und gesagt, wer wo steht. Stimmt das?'],
-  },
   'N11:check': {
     little: ['{who} nennt die Stelle. Stimmt das?', '{who} sagt, an welcher Stelle das ist. Stimmt das?'],
     middle: ['{who} sagt, welche Stelle das ist. Stimmt das?', '{who} nennt die Stelle in der Reihe. Stimmt das?'],

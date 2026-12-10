@@ -2,7 +2,6 @@
 // checks it. Conversations are lists of turns [who, line]: 'a' a friend, 'b' another friend ('b?' only when
 // there is one), 'p' the player's character (it only asks). {Look|Look} the form for one listener or several.
 const COLOUR = ['red', 'blue', 'yellow', 'purple'];
-const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const list = (cs) => (cs.length === 2 ? `${cs[0]} and ${cs[1]}` : `${cs.slice(0, -1).join(', ')} and ${cs.at(-1)}`);
@@ -54,6 +53,10 @@ export default {
   sayTogether: ["Shall we say the colours together, from the left? You tap, and I'll say them with you.", "Let's say the colours together, from the left. You tap, and I'll say them with you."],
   outThis: 'This one comes out.',
   outThese: 'These come out.',
+  // The help when a slat does not fit: how did it go, say the colours together, Piko puts in the first.
+  howWasIt: ['How did it go again?', 'Hmm, how did it go again?'],
+  iPutFirst: ["I'll put in the first slat.", "I'll start with the first slat."],
+  yourNext: ['And you the next one.', 'Now you, the next one.'],
   fillAgain: ['Can you put slats into the gaps?', 'Will you fill the gaps?'],
   iHelp: ["I'll help.", "I'll help you."],
   mistakeMixed: ['Oh, I mixed them up.', 'Oops, I mixed them up.'],
@@ -94,24 +97,20 @@ export default {
   leftOverBoards: (k) => (k === 1 ? 'One board is left over. It goes back into the box.' : `${cap(NUMBER[k])} boards are left over. They go back into the box.`),
   holeFits: (n) => `${cap(NUMBER[n])} boards fit in.`,
   floorWhole: 'Now the floor is whole again.',
-  standOn: (i) => `I'm standing on the ${ORDINAL[i]} board.`,
-  placeBoard: (i) => `the ${ORDINAL[i]} board`,
-  thisBoard: 'This one.',
-  countBoard: (i) => `${cap(ORDINAL[i])}.`,
 
   // Piko as teacher (plans/brook-teacher-report.md, section B).
   mustLie: ['A board has to lie on both beams, or it falls into the water.', 'A board must lie on both beams. Otherwise it falls into the water.'],
   fellIn: ["Oh, it fell into the water. I'll fish it out.", "Oops, it fell in. I'll fish it out."],
+  // The help when the short board was picked: on both beams, side by side, try the other one.
+  bothBeams: ['The board has to lie on both beams.', 'Oh, it has to lie on both beams.'],
+  sideBySide: ["I'll lay them side by side. Then you can see which is longer.", 'Look, side by side. One is longer.'],
+  tryOther: ["Then let's try the other one.", "Now we'll take the other board."],
   reachesLong: 'The long one reaches across both beams.',
   needBoards: ["I'll get the boards. How many do I need?", "I'll fetch the boards. How many do I need?"],
   noticeHole: ["There's still a hole!", "Oh, there's still water there!"],
   noticeLeft: (k) => (k === 1 ? ['One board is left over.', "Oh, there's a board left over."] : [`${cap(NUMBER[k] ?? String(k))} boards are left over.`, `Oh, ${NUMBER[k] ?? k} boards are left over.`]),
   countHole: ["Let's count the places in the hole together.", 'Shall we count the places in the hole together?'],
   placesSay: (n) => `${cap(NUMBER[n])} places.`,
-  mustHold: ['Every new board has to hold before we all go across.', 'Before we all go across, every new board has to hold.'],
-  notTried: (i) => [`And the ${ORDINAL[i]} one? Nobody has tried it yet.`, `Nobody has stood on the ${ORDINAL[i]} one yet.`],
-  countBoardsLeft: "Shall we count the boards together, from the left? You tap, and I'll count along.",
-  boardHolds: (i) => `The ${ORDINAL[i]} board. It holds.`,
 
 
   // ---------- The short frame and station 7c (the flow of 10 December 2026)

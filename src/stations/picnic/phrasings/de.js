@@ -22,14 +22,7 @@ export default {
     big: ['Verteilst du die {things}? Wir sollen alle gleich viele bekommen.', 'Teil die {things} so aus, dass alle gleich viele haben.'],
     school: ['Verteil die {things} gerecht, sodass alle gleich viele bekommen.', 'Teilst du die {things} so aus, dass wir alle gleich viele haben?'],
   },
-  // Der Saft (pour-juice.js): Becher, der breite Becher und die Flasche. Eulentour P1.becher.An: „Für jeden
-  // Teller ein Becher. Wie viele hole ich?“, saft.C2: „Jeder bekommt einen Becher voll.“
-  'N8-same:apply': {
-    little: ['Für jeden einen Becher. Wie viele Becher brauchen wir?', 'Jeder kriegt einen Becher. Wie viele Becher sind das?'],
-    middle: ['Für jeden einen Becher. Wie viele Becher brauchen wir?', 'Jeder von uns bekommt einen Becher. Wie viele sind das?'],
-    big: ['Jeder bekommt einen Becher voll. Wie viele Becher brauchen wir?', 'Für jeden von uns ein Becher. Wie viele Becher sind das?'],
-    school: ['Jeder von uns soll genau einen Becher bekommen. Wie viele Becher brauchen wir?', 'Genau ein Becher für jeden von uns. Wie viele Becher sind das?'],
-  },
+  // Der Saft (pour-juice.js): Becher, der breite Becher und die Flasche.
   'M4:recognize': {
     little: ['Wo ist mehr Saft drin?', 'In welchem Becher ist mehr Saft?'],
     middle: ['In welchem Becher ist mehr Saft?', 'Schau beide Becher an. Wo ist mehr Saft?'],

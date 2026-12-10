@@ -1,5 +1,5 @@
-// Across the meadow (station 3c, added on 10 December 2026 after the flow of that morning): the way to the pond
-// goes across one of the two meadows by the path, and we want to trample as few flowers as possible. The
+// Across the meadow (3c, the level up of the flowers by the path since the station reports of 10 December 2026):
+// further on, the path crosses one of two meadows, and we want to trample as few flowers as possible. The
 // child's sub-task: where are fewer flowers (N1-fewer:recognize), or is the guest right that there are fewer on
 // one side (N1-fewer:check, right about half the time)?
 //
@@ -7,8 +7,6 @@
 // trodden flat: the guest notices, everybody steps back, Piko shows both meadows, and the flowers stand up
 // again. Then we cross where there are fewer, carefully between them, and Piko brings it together: "Here are
 // fewer flowers. We can walk between them."
-//
-// A short visit: arrive with one line, the meadows are just there, the maths, one closing line, leave.
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { linesFor, text as storyText } from '../story.js';
 import { LINES } from './ditch-lines.js';
@@ -37,9 +35,8 @@ async function stepOn(ctx, side) {
   return flat;
 }
 
-const events = {};
-
-events['cross-meadow.where'] = {
+// The level up of the flowers by the path (pick-flowers.js, 'pick-flowers.cross').
+export const crossScene = {
   async show(ctx) {
     // The guest's claim: right (the side with fewer) or wrong (the other), half and half.
     const side = ctx.guestRight() ? ctx.v.fewer : ctx.v.more;
@@ -81,25 +78,4 @@ events['cross-meadow.where'] = {
     ctx.stage.point?.(`meadow-${v.fewer}`);
     await pikoSays(ctx, L().fewerResult);
   },
-};
-
-export default {
-  activity: 'cross-meadow',
-  words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.flowerWords])),
-  phrasings: PHRASINGS,
-  unstaged: {},
-  async begin(ctx) {
-    const { stage } = ctx;
-    stage.backdrop();
-    ctx.v = await plantMeadows(ctx);
-    for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), HERE[r], 1400 + i * 250)));
-    await tell(ctx, 'meadowArrive', piko(ctx));
-  },
-  async end(ctx) {
-    const { stage } = ctx;
-    await tell(ctx, 'meadowClosing');
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.right.x + i * 120, y: OFF.right.y }, 2200)));
-  },
-  events,
 };

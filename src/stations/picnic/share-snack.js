@@ -8,19 +8,53 @@
 // strawberries. Two, two, two. One is left for the mole." At the end the mole comes out of its hill and takes it.
 //
 // Nobody says the sharing was wrong: when the plates do not come out the same, it shows on the plates before
-// the rest goes to the mole. The guest notices, the plates are counted together, and the child evens them out
-// (or the friends sort it out).
+// the rest goes to the mole. The guest notices, everything goes back onto the tray, and the child shares again,
+// with more help each time (plans/hauptaufgabe-stufen-konzept.md): 1. just again, 2. take turns, one each,
+// 3. everybody has a plate, and Piko lays the first round (what was "Plates for everybody", 4a). If it still
+// does not come out the same, the plates are counted together and the child evens them out (or the friends sort
+// it out).
 import { numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { T, text, guestSays, pikoSays, said, countTogether, sharing, fair, snackWords, fillTray, keepForLater, roundRobin, friendsShare,
-  shareSpec, done, evenSpec, sortOut, noticeUnfair, plateSays, toMole, shareResult, arrive, finish } from './picnic.js';
+import { T, text, plateId, guestSays, pikoSays, said, countTogether, sharing, fair, snackWords, fillTray, keepForLater, roundRobin, friendsShare,
+  shareSpec, done, allBack, firstRound, evenSpec, sortOut, noticeUnfair, plateSays, toMole, shareResult, arrive, finish } from './picnic.js';
 
 // Of 5, 10 and 20, the one nearest to n.
 const PACK_SIZES = [5, 10, 20];
 const about = (n) => PACK_SIZES.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
 
 const events = {};
+
+// The child shares out what is on the tray; the guest helps with the rest when nothing happens for a while.
+async function shareOut(ctx) {
+  if (!done(ctx)) await ctx.stage.answer(shareSpec(ctx, 15000));
+  if (!done(ctx)) {
+    await guestSays(ctx, T(ctx).iHelp);
+    await roundRobin(ctx);
+  }
+}
+
+// The plates did not come out the same: the guest notices, all go back onto the tray, and the child shares
+// again, with more help each time. Stops as soon as the plates are the same.
+const HELP = ['again', 'takeTurns', 'firstRound'];
+async function shareAgain(ctx) {
+  for (const help of HELP) {
+    if (fair(ctx)) return;
+    await noticeUnfair(ctx);
+    if (help !== 'again') await ctx.lookTogether();
+    await pikoSays(ctx, text(ctx, 'allBack'));
+    await allBack(ctx);
+    if (help === 'takeTurns') await pikoSays(ctx, text(ctx, 'takeTurns'));
+    if (help === 'firstRound') {
+      for (const r of sharing(ctx)) ctx.stage.point?.(plateId(r));
+      await pikoSays(ctx, text(ctx, 'eachPlate'));
+      await pikoSays(ctx, text(ctx, 'firstRound'));
+      await firstRound(ctx);
+      if (!done(ctx)) await pikoSays(ctx, text(ctx, 'goOn'));
+    }
+    await shareOut(ctx);
+  }
+}
 
 // The full bowl (from 6): before we share, how many have we got? Counted by hand, or estimated and then counted
 // together. More than we share now go back into the box for later.
@@ -101,14 +135,16 @@ events['share-snack.share'] = {
     }
     // The child shares by hand, also when nobody asked it as a question; the guest helps when nothing happens
     // for a while.
-    if (result?.type !== 'N12:do' && !done(ctx)) await ctx.stage.answer(shareSpec(ctx, 15000));
-    if (!done(ctx)) {
+    if (result?.type !== 'N12:do') await shareOut(ctx);
+    else if (!done(ctx)) {
       await guestSays(ctx, T(ctx).iHelp);
       await roundRobin(ctx);
     }
+    await shareAgain(ctx);
     if (fair(ctx)) await guestSays(ctx, ctx.pick(T(ctx).thanks));
     else {
-      // Not the same: the guest notices, we count every plate together, and the child evens it out by hand.
+      // Still not the same after all the help: the guest notices, we count every plate together, and the child
+      // evens it out by hand.
       // If nothing happens for a while, the friends sort it out (Eulentour 6d, einigen.*).
       await noticeUnfair(ctx);
       for (const r of sharing(ctx)) {

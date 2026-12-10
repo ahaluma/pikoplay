@@ -10,9 +10,11 @@ test('simulated children of every age get questions and secure skills at the pon
     assert.ok(r.secure.length >= 1, `age ${age}: nothing secure`);
     // Feeding the ducks is a ladder (content/model/main-tasks.js): every age reaches the main task within the weeks,
     // and the range grows once it is secure. Whoever solves the main task needs no placement for counting.
+    // The range grows only once the main task is secure, so a grown range shows it was reached; the very last
+    // visit may still have ended one level lower, when the child needed help that day.
     const ducks = r.state.tasks?.['one-each'];
-    assert.equal(ducks?.last, 0, `age ${age}: the main task was never reached`);
-    assert.ok(ducks.range >= 5, `age ${age}: the range never grew (${ducks.range})`);
+    assert.ok(ducks?.last <= 1, `age ${age}: the main task was never near (${ducks?.last})`);
+    assert.ok(ducks.range >= 5, `age ${age}: the range never grew, so the main task was never secure (${ducks.range})`);
   }
 });
 

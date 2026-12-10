@@ -11,6 +11,8 @@ export default {
 
   wantBunch: ["I'd like to pick a big bunch of flowers for the nest.", "Let's pick flowers for the nest. A big bunch!"],
   rightSay: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
+  onlyFew: ['There are only a few here.', 'Hmm, there are only a couple here.'],
+  twoRows: ["Let's put the flowers in two rows, side by side.", 'Look, now they stand in two rows, flower next to flower.'],
   tinyBunch: ["That's only a tiny bunch.", 'Hmm. That would be a tiny bunch.'],
 
   // ---------- Two boards (Eulentour ordnen.sehen, ordnen.gut)
@@ -28,6 +30,9 @@ export default {
   reachSay: (yes) => (yes ? 'Yes, it reaches.' : "I don't think it reaches."),
   letsTry: ["Let's try it.", "Let's see."],
   splash: 'Splash!',
+  thatBoard: ['That one.', 'This one.'],
+  bothSides: ['The board has to lie on both sides.', 'Hmm. It has to lie here and over there.'],
+  toStick: ["Let's push both boards to the stick.", "Come on, we'll lay both at the stick."],
   tooShort: ["It's too short.", "It doesn't reach."],
   fishOut: ["I'll fish it out.", "Quick, I'll get it out of the water."],
   longest: ["Let's take the long one.", 'The long one, then.'],

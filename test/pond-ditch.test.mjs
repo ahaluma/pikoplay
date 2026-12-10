@@ -11,7 +11,6 @@ import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
 import ditchScript from '../src/stations/pond/cross-ditch.js';
 import flowersScript from '../src/stations/pond/pick-flowers.js';
-import meadowScript from '../src/stations/pond/cross-meadow.js';
 import { SCRIPTS } from '../src/stations/pond/index.js';
 import PHRASINGS, { TERMS } from '../src/stations/pond/ditch-phrasings.js';
 import { LINES } from '../src/stations/pond/ditch-lines.js';
@@ -21,13 +20,16 @@ import { thingPicture } from '../src/stage/things.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS_HERE = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript, 'cross-meadow': meadowScript };
+const SCRIPTS_HERE = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript };
+// The meadow where there are fewer (3c) is the level up of the flowers from about 5½: 'cross-meadow' here is the
+// flowers played by an older child who starts with it.
 const IDS = ['cross-ditch', 'pick-flowers', 'cross-meadow'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 
 async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = 1, first = null, player = PLAYERS[seed % 4], id = IDS[seed % 3] } = {}) {
   setLanguage(lang);
+  if (id === 'cross-meadow') { id = 'pick-flowers'; age = Math.max(age, 6); first = first ?? 'N1-fewer:recognize'; }
   const script = SCRIPTS_HERE[id], sm = stateModels.find((s) => s.activity === id), activity = model.activity[id];
   try {
     const random = seeded(seed);
@@ -89,14 +91,16 @@ test('300 visits end: at the ditch with the long board across, at the flowers wi
       assert.equal(v.boards[1].at, 'across');
       assert.equal(v.boards.length, 2);
       assert.deepEqual(r.events, ['cross-ditch.compare', 'cross-ditch.across']);
-    } else if (id === 'cross-meadow') {
+    } else if (id === 'cross-meadow' && r.events.includes('pick-flowers.cross')) {
       assert.ok(said(r.stage).some((t) => LINES.en.fewerResult.includes(t)), `seed ${seed}: no crossing where there are fewer`);
-    } else {
-      assert.equal(v.left[v.more].length, 0, `seed ${seed}: the big meadow was not picked`);
+    } else if (id === 'pick-flowers') {
+      // After the level up the meadows are new ones further on.
+      if (!r.events.includes('pick-flowers.cross')) assert.equal(v.left[v.more].length, 0, `seed ${seed}: the big meadow was not picked`);
       assert.ok(said(r.stage).some((t) => LINES.en.bigBunch.includes(t)), `seed ${seed}: no big bunch`);
     }
   }
   assert.equal(events.size, 4, [...events].join(', '));
+  for (const e of events) assert.ok(!e.startsWith('cross-meadow.'), e);
   assert.deepEqual([...asked].sort(), ['M1:check', 'M1:do', 'M1:recognize', 'N1-fewer:check', 'N1-fewer:recognize', 'N1-more:check', 'N1-more:recognize']);
 });
 

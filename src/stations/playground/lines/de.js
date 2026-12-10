@@ -6,7 +6,6 @@ const TER = ['erster', 'zweiter', 'dritter', 'vierter', 'fünfter', 'sechster', 
 const TEN = TE.map((t) => `${t}n`);
 const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
-const seite = { front: 'vor dir', back: 'hinter dir' };
 
 export default {
   words: { things: 'Kinder', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'in der Reihe', singular: { Kinder: 'ein Kind' } },
@@ -41,7 +40,6 @@ export default {
 
   // ---------- Warten (Eulentour r.werVor, r.stehtVor, r.ichVor)
   waiting: ['Warten ist gar nicht so leicht.', 'Bald sind wir dran.'],
-  relPlace: (dir) => seite[dir],
 
   // ---------- Vorrücken (Eulentour r.wievielte, r.duJetzt)
   movesUp: ['{Schau|Schaut}, es geht voran.', 'Jetzt geht es schneller.'],
@@ -76,14 +74,10 @@ export default {
   nowInPlace: (i) => `Jetzt stehst du an ${TER[i]} Stelle.`,
   nowInFront: (n) => `Jetzt stehst du vor ${n.dat}.`,
   nowBetween: (a, b) => `Jetzt stehst du zwischen ${a.dat} und ${b.dat}.`,
-  myHat: ['Mein Hut!', 'Das ist mein Hut!'],
-  hatBlew: (dir) => `{Schau|Schaut}, der Wind hat einen Hut heruntergeweht. Der gehört dem, der ${seite[dir]} steht.`,
-  hatClaim: (n, dir) => `Das ist der Hut von ${n.dat}. ${cap(n.nom)} steht ${seite[dir]}.`,
-  thenLook: ['Dann schauen wir mal.', 'Dann schauen wir, wer das ist.'],
-  guestHands: ['Ich gebe ihn hin.', 'Hier, ich reiche ihn weiter.'],
-  mixedUp: ['Ach, die habe ich verwechselt.', 'Hoppla, die habe ich verwechselt.'],
-  hatIs: (n) => `Oh, das ist der Hut von ${n.dat}.`,
-  hatResult: (n, dir) => `${cap(n.nom)} steht ${seite[dir]}. Das ist der Hut von ${n.dat}.`,
+  // Die Hilfe, wenn jemand anderes die rote Matte hat: wer ist ganz vorn, dann zählt das Kind von dort weiter.
+  whoFront: ['Wer ist denn ganz vorn?', 'Wer steht denn ganz oben?'],
+  hereFirst: (n) => `${cap(n.nom)} steht ganz vorn. Von da zählen wir weiter.`,
+  youAre: (i) => `Du stehst an ${TER[i]} Stelle.`,
   slideAs: (i) => cap(TER[i]),
   redMat: (i) => `Ich habe die rote Matte. Die ist für den, der an ${TER[i]} Stelle rutscht.`,
   claimSlide: (i) => `Ich stehe an ${TER[i]} Stelle. Dann rutsche ich an ${TER[i]} Stelle.`,
