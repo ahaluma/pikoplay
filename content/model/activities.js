@@ -481,28 +481,38 @@ export default [
     twins: [],
     guests: [1, 1],
     ranges: [3],
-    occasions: ['It is hot, and the ice-cream van is here. We queue up.', 'The ice-cream van has come. We would like an ice cream.'],
-    orders: [
-      // We queue up; at the front the seller's chain is broken and we mend it; then cones, scoops and the bench.
-      ['ice-cream-van.queue', 'ice-cream-van.chain', 'ice-cream-van.cones', 'ice-cream-van.scoops', 'ice-cream-van.bench'],
-    ],
+    occasions: ['It is hot, and the ice-cream van is here. Everybody gets a cone.', 'The ice-cream van has come. We would like an ice cream.'],
     parents: {
-      why: 'A pattern goes on the same way: whoever sees how it goes knows the next ring and finds the wrong one. Sharing fairly means everybody gets the same number.',
-      tip: 'Make a chain of coloured things together (clothes pegs, beads), leave one out and ask: Which one is missing?',
+      why: 'One cone for each of us: your child matches one to one and finds out how many are needed.',
+      tip: 'When you buy something for the family, ask first: How many do we need, so that everybody gets one?',
     },
     open: [{ id: 'ice-cream-van.eat', what: 'Everybody picks a flavour and eats on the bench.' }],
     end: 'everybody ate their ice cream',
     events: [
-      { id: 'ice-cream-van.queue', what: 'Children queue at the van. Who is last (we stand behind them)? How many are in front of us (the guest waits for that many)?',
-        questions: ['N11:recognize', ...ranged('N6:recognize', [3])], layout: 'row' },
-      { id: 'ice-cream-van.chain', what: 'At the front the seller\'s chain of rings is broken or mended wrongly. Which ring comes next, which goes into the gap, which is swapped?',
-        questions: ['P3:predict', 'P5:predict', 'P4:do', 'P4:recognize'], layout: 'row', required: true },
-      { id: 'ice-cream-van.cones', what: 'The seller puts out cones. Are there enough for everybody? On no the seller gets one more first.',
-        questions: ranged('N8-same:recognize', [3]), layout: 'row' },
-      { id: 'ice-cream-van.scoops', what: 'The seller has scoops left. Share them fairly, or say how many each gets and the guest deals that many.',
-        questions: ['N12:do', 'N12:apply'], layout: 'side-by-side' },
-      { id: 'ice-cream-van.bench', what: 'On the bench the guest\'s scoop melts or the guest gives the child one. How many more scoops does the child have? The child eats those first, then we eat together.',
-        questions: ranged('N19:recognize', [3]), layout: 'side-by-side' },
+      { id: 'ice-cream-van.cones', what: 'Everybody gets a cone with ice cream. The guest orders: how many cones do we need, or is the guest\'s number enough? The seller puts out what was ordered; somebody without a cone or a cone left over shows how it fits, and only then do we count us.',
+        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3])], layout: 'row', required: true },
+    ],
+  },
+  {
+    // More scoops (station 9b, from 6): the guest got more scoops than the child, and everybody should have the
+    // same. How many more has the guest? The seller puts the child's number onto the child's cone.
+    id: 'ice-cream-scoops',
+    name: 'More scoops',
+    station: 'playground',
+    setting: 'ice-cream-van',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3],
+    occasions: ['It is hot, and the ice-cream van is here.', 'The ice-cream van has come again.'],
+    parents: {
+      why: 'Two amounts side by side: how many more has one? Your child sees the difference and makes them the same.',
+      tip: 'Lay two rows of buttons side by side and ask: How many more are in this row? What do we need so both have the same?',
+    },
+    open: [{ id: 'ice-cream-scoops.eat', what: 'Everybody eats on the bench.' }],
+    end: 'everybody ate their ice cream',
+    events: [
+      { id: 'ice-cream-scoops.more', what: 'The guest has more scoops than the child. How many more? The seller puts the child\'s number onto the child\'s cone; if they still differ, the scoops are counted together and put right.',
+        questions: ranged('N19:recognize', [3]), layout: 'side-by-side', required: true },
     ],
   },
   {

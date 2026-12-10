@@ -15,13 +15,13 @@ import { playgroundBackdrop } from '../../stage/backdrops/playground.js';
 import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
 import { SLIDE_SCRIPTS } from './queue-slide.js';
-import iceCreamVan from './ice-cream-van.js';
+import { VAN_SCRIPTS } from './ice-cream-van.js';
 import frogPond from './frog-pond.js';
 import seesawSandpit from './seesaw-sandpit.js';
 
-export const SCRIPTS = { ...SLIDE_SCRIPTS, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit };
+export const SCRIPTS = { ...SLIDE_SCRIPTS, ...VAN_SCRIPTS, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit };
 // Which part of the playground each activity plays in (src/stage/backdrops/playground.js).
-const PART = { 'slide-turn': 'slide', 'queue-slide': 'slide', 'slide-mats': 'slide', 'ice-cream-van': 'van', 'frog-pond': 'pond', 'seesaw-sandpit': 'seesaw' };
+const PART = { 'slide-turn': 'slide', 'queue-slide': 'slide', 'slide-mats': 'slide', 'ice-cream-van': 'van', 'ice-cream-scoops': 'van', 'frog-pond': 'pond', 'seesaw-sandpit': 'seesaw' };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

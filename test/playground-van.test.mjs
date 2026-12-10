@@ -1,6 +1,7 @@
-// The ice-cream van at the playground played through the visit runner with a fake stage: every event is staged,
-// visits end with everybody eating on the bench, the chain is whole, the scoops end up shared fairly, the numbers stay small, the player's character only asks, and the German is
-// German.
+// The ice-cream van at the playground (stations 9a and 9b of the flow of 10 December 2026) played through the
+// visit runner with a fake stage: every event is staged, visits end with a cone for each of us on the bench, the
+// guest asks or claims and the world shows how it fits, we count only when it does not fit, the seller says no
+// maths, the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -8,59 +9,55 @@ import stateModels from '../content/model/states/index.js';
 import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
-import script from '../src/stations/playground/ice-cream-van.js';
+import { VAN_SCRIPTS, sellerFor } from '../src/stations/playground/ice-cream-van.js';
 import { SCRIPTS } from '../src/stations/playground/index.js';
 import PHRASINGS, { TERMS } from '../src/stations/playground/van-phrasings.js';
 import { LINES } from '../src/stations/playground/van-lines.js';
 import { playgroundBackdrop, KIDS } from '../src/stage/backdrops/playground.js';
 import { seatOf } from '../src/stage/stage.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
+import { takenUp } from './helpers/reaction.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'ice-cream-van');
-const activity = model.activity['ice-cream-van'];
+const VANS = ['ice-cream-van', 'ice-cream-scoops'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
+const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
+const GUEST = 'bear';
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, ahead = 1 + (seed % 3), first = null } = {}) {
+async function run(seed, { id = VANS[seed % 2], age = id === 'ice-cream-scoops' ? 6 : 3 + (seed % 4), answer, lang = 'en', guests = 1, ahead = 1 + (seed % 3) } = {}) {
   setLanguage(lang);
+  const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = VAN_SCRIPTS[id];
   try {
-    const random = seeded(seed);
+    const random = seeded(seed * 7919);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['playground'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
-    Object.assign(p, {
-      activity: 'ice-cream-van', group: GROUP(age), most: 5, anchorQuestions: [],
-      setup: { ...p.setup, guests, range: 3, ahead },
-      questions: first ? [first, ...all.filter((q) => q !== first)] : all,
-    });
+    Object.assign(p, { activity: id, group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests, range: 3, ahead }, questions: all });
     const stage = fakeStage({ answer });
-    let after = null, chain = null;
+    let after = null;
     const watched = {
       ...script,
-      events: Object.fromEntries(Object.entries(script.events).map(([id, e]) => [id, id === 'ice-cream-van.chain'
-        ? { ...e, reveal: async (ctx, result) => { await e.reveal(ctx, result); chain = { whole: ctx.v.chain.want.every((w, j) => ctx.v.colour[ctx.v.chain.have[j]] === w), mode: ctx.v.chain.mode }; } }
-        : e])),
       end: async (ctx) => {
+        after = { cones: ctx.v.cones.map((c) => ({ role: c.role, n: c.n })), people: ctx.roles.length, seller: ctx.v.seller, ours: ctx.roles.map((r) => ctx.character(r)), kids: ctx.v.kids.length };
         await script.end(ctx);
-        const cones = ctx.v.cones.map((c) => c.n);
-        after = { cones, onBench: ctx.v.onBench, people: ctx.roles.length, seller: ctx.v.seller, ours: ctx.roles.map((r) => ctx.character(r)), kids: ctx.v.kids.length };
+        after.onBench = ctx.v.onBench;
+        after.end = ctx.v.cones.map((c) => ({ role: c.role, n: c.n }));
       },
     };
-    const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player: 'fox', guest: guests ? 'bear' : null }, state: { profile: { age } }, day: '2027-01-01', random });
-    return { ...r, plan: p, stage, after, chain };
+    const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player: 'fox', guest: guests ? GUEST : null }, state: { profile: { age } }, day: '2027-01-01', random });
+    return { ...r, plan: p, stage, after, said: stage.log.filter((l) => l.text || l.answer) };
   } finally {
     setLanguage('en');
   }
 }
 
-const said = (stage) => stage.log.filter((l) => l.text).map((l) => l.text);
-const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
-
-test('the ice-cream van is a script of the playground, and every event stages its questions', () => {
-  assert.equal(SCRIPTS['ice-cream-van'], script);
-  for (const e of activity.events) {
-    const scene = script.events[e.id];
-    assert.ok(scene, `no scene for ${e.id}`);
-    for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
+test('the van stations are scripts of the playground, and every event stages its questions', () => {
+  for (const id of VANS) {
+    assert.equal(SCRIPTS[id], VAN_SCRIPTS[id]);
+    for (const e of model.activity[id].events) {
+      const scene = VAN_SCRIPTS[id].events[e.id];
+      assert.ok(scene, `no scene for ${e.id}`);
+      for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
+    }
   }
 });
 
@@ -73,36 +70,75 @@ test('the van\'s own wording follows the rules, and every line is there in every
 test('the van part of the backdrop has a seat for the seller and every place resolves', () => {
   const b = playgroundBackdrop('van');
   for (const k of ['piko', 'player', 'guest', 'seller', ...Array.from({ length: KIDS }, (_, i) => `kid${i}`)]) assert.ok(seatOf(b.layout, k), k);
-  for (const p of ['queue:0', 'queue:7', 'holder:3', 'counter:8', 'chain:6', 'hook:1', 'loose:2', 'bench:2', 'treat:2', 'bin', 'holder:4', 'served:2']) assert.ok(b.place(p, b.layout), p);
-  assert.match(b.paint(b.layout).world, /<path|<rect/);
+  for (const p of ['queue:0', 'queue:7', 'holder:4', 'counter:8', 'bench:2', 'treat:2', 'served:2']) assert.ok(b.place(p, b.layout), p);
 });
 
-test('200 visits end, ask every question somewhere, mend the chain and end on the bench with fair shares', async () => {
-  const asked = new Set(), events = new Set();
+test('200 visits end with a cone for each of us, the same scoops for all, on the bench, and ask every question', async () => {
+  const asked = new Set();
   for (let seed = 1; seed <= 200; seed++) {
     const r = await run(seed, { answer: seed % 3 === 0 ? WRONG : undefined });
-    assert.ok(r.asked.length <= r.plan.most);
     for (const q of r.asked) asked.add(model.question[q].type);
-    for (const e of r.events) events.add(e);
-    assert.ok(r.chain?.whole, `seed ${seed}: the chain is still broken (${r.chain?.mode})`);
-    assert.equal(r.after.cones.length, r.after.people, `seed ${seed}: ${r.after.cones.length} cones for ${r.after.people}`);
+    assert.equal(r.after.end.length, r.after.people, `seed ${seed}: ${r.after.end.length} cones for ${r.after.people}`);
+    assert.ok(r.after.end.every((c) => c.role), `seed ${seed}: a cone nobody has`);
+    assert.ok(r.after.end.every((c) => c.n === r.after.end[0].n && c.n >= 1), `seed ${seed}: ${r.after.end.map((c) => c.n)}`);
     assert.ok(r.after.onBench, `seed ${seed}: nobody went to the bench`);
     assert.ok(r.after.seller && !r.after.ours.includes(r.after.seller), `seed ${seed}: the seller is one of us`);
-    assert.ok(r.after.kids <= KIDS, `seed ${seed}: ${r.after.kids} children`);
-    if (!r.events.includes('ice-cream-van.bench')) assert.ok(r.after.cones.every((n) => n === r.after.cones[0]), `seed ${seed}: unfair ${r.after.cones}`);
+    assert.ok(r.after.kids <= KIDS, `seed ${seed}`);
   }
-  assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['N11:recognize', 'N12:apply', 'N12:do', 'N19:recognize', 'N6:recognize', 'N8-same:recognize', 'P3:predict', 'P4:do', 'P4:recognize', 'P5:predict']);
+  assert.deepEqual([...asked].sort(), ['N19:recognize', 'N8-same:apply', 'N8-same:check']);
 });
 
-test('the numbers stay small: at most three in front of us, at most three scoops more', async () => {
+// Choosing a flavour is no maths: the seller answers it, not Piko.
+test('nobody gives a verdict, and every spoken answer is taken up', async () => {
+  let n = 0;
+  for (let seed = 1; seed <= 80; seed++) n += takenUp((await run(seed, { answer: seed % 2 ? WRONG : undefined })).stage.log.filter((l) => l.answer !== 'picture'), { seed });
+  assert.ok(n > 60, `taken up ${n}`);
+});
+
+test('9a: the guest orders the child\'s number; we count us only when somebody has no cone or one is left over', async () => {
+  let counted = 0, fits = 0;
   for (let seed = 1; seed <= 120; seed++) {
-    const { answers } = await run(seed);
-    for (const a of answers) if (typeof a.expected === 'number') assert.ok(a.expected <= 3, `seed ${seed}: ${a.question} ${a.expected}`);
+    const { said, answers } = await run(seed, { id: 'ice-cream-van', answer: seed % 2 ? WRONG : undefined });
+    const a = answers.find((x) => x.event === 'ice-cream-van.cones');
+    if (!a) continue;
+    const text = said.map((l) => l.text ?? '');
+    const askAt = text.findIndex((t) => t === a.text || /enough|reicht/.test(t));
+    const off = text.findIndex((t) => /got a cone!|left over/.test(t));
+    const count = said.findIndex((l) => l.answer === 'countAlong');
+    const ok = typeof a.value === 'number' ? a.correct : a.expected;
+    if (ok) { assert.equal(count, -1, `seed ${seed}: counted although it fitted`); fits += 1; continue; }
+    assert.ok(off > askAt && count > off, `seed ${seed}: ${text.join(' | ')}`);
+    assert.equal(said[off].character, GUEST);
+    assert.ok(text.includes('Three of us, three cones.') || text.some((t) => /^\w+ of us, \w+ cones\.$/.test(t)), `seed ${seed}`);
+    counted += 1;
+  }
+  assert.ok(counted > 10 && fits > 10, `counted ${counted}, fitted ${fits}`);
+});
+
+test('9b: the seller puts the child\'s number on; if it still differs the guest notices and the scoops are counted', async () => {
+  let noticed = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const { said, answers } = await run(seed, { id: 'ice-cream-scoops', answer: seed % 2 ? WRONG : undefined });
+    const a = answers.find((x) => x.event === 'ice-cream-scoops.more');
+    if (!a) continue;
+    const text = said.map((l) => l.text ?? '');
+    const off = text.findIndex((t) => /^(Now you have more than me|You still have fewer than me)\.$/.test(t));
+    if (a.correct) { assert.equal(off, -1, `seed ${seed}`); continue; }
+    assert.ok(off > 0 && said.slice(off).some((l) => l.answer === 'countAlong'), `seed ${seed}`);
+    assert.ok(said.some((l) => l.character === 'piko' && /more\. Now you have the same\.$/.test(l.text ?? '')), `seed ${seed}`);
+    noticed += 1;
+  }
+  assert.ok(noticed > 5, `noticed ${noticed}`);
+});
+
+test('the seller says no maths: no numbers beyond repeating an order', async () => {
+  for (let seed = 1; seed <= 60; seed++) {
+    const { stage, after } = await run(seed);
+    for (const l of stage.log.filter((x) => x.text && x.character === after.seller)) assert.doesNotMatch(l.text, /\b(fewer|count|same|enough)\b/i, `seed ${seed}: "${l.text}"`);
   }
 });
 
-test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
+test('the player\'s character only asks, or says the child\'s answer', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
       const { stage } = await run(seed, { lang });
@@ -118,15 +154,12 @@ test('the player\'s character only asks, or says the child\'s answer, never "Let
 
 test('in German everything said is German, with no placeholder left', async () => {
   for (let seed = 1; seed <= 60; seed++) {
-    const { stage } = await run(seed, { lang: 'de' });
-    for (const l of stage.log.filter((x) => x.text)) {
-      assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|Let us|queue|ring|scoops?|cones?|red|blue|yellow)\b/, `seed ${seed}: "${l.text}"`);
-    }
+    const { stage } = await run(seed, { lang: 'de', answer: seed % 2 ? WRONG : undefined });
+    for (const l of stage.log.filter((x) => x.text)) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|queue|scoops?|cones?)\b/, `seed ${seed}: "${l.text}"`);
   }
 });
 
-test('the seller: the polar bear, else the bear, else the kangaroo, else any free animal', async () => {
-  const { sellerFor } = await import('../src/stations/playground/ice-cream-van.js');
+test('the seller: the polar bear, else the bear, else the kangaroo, else any free animal', () => {
   const ctx = { random: () => 0.5 };
   assert.equal(sellerFor(ctx, ['fox', 'piko']), 'polarbear');
   assert.equal(sellerFor(ctx, ['polarbear', 'piko']), 'bear');
