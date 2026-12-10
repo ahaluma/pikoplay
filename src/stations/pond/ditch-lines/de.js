@@ -48,6 +48,17 @@ export default {
   lotsThere: ['Dort sind viel mehr.', '{Schau|Schaut}, dort sind ganz viele.'],
   goOver: ['Dann pflücken wir dort.', '{Komm|Kommt}, wir gehen da hin.'],
   bigBunch: ['Hier sind viel mehr. Das wird ein großer Strauß.', 'Hier sind ganz viele. Das gibt einen großen Strauß.'],
+  // ---------- Über die Wiese (cross-meadow.js): Der Weg zum Teich geht quer über eine Wiese.
+  meadowArrive: ['Zum Teich geht es quer über eine Wiese. Dabei wollen wir möglichst wenige Blumen zertreten.', 'Wir gehen über die Wiese zum Teich. Wir wollen so wenig Blumen wie möglich platt treten.'],
+  meadowClosing: ['Alle sind drüben, und den Blumen geht es gut. Weiter zum Teich.', 'Wir sind drüben. {Komm|Kommt}, zum Teich.'],
+  claimFewer: ['Hier sind weniger Blumen. Hier gehen wir lang.', 'Hier sind weniger. Ich gehe hier lang.'],
+  trodden: ['Oh nein, hier treten wir ja lauter Blumen platt!', 'Hoppla, wir treten ja Blumen platt!'],
+  thoughtFewer: ['Ach, ich dachte, hier sind weniger.', 'Hoppla, da habe ich nur kurz geguckt.'],
+  standUp: ['Puh, die richten sich wieder auf.', 'Gut, die Blumen stehen wieder auf.'],
+  manyHere: ['Hier sind ganz viele Blumen.', 'Hier stehen viele Blumen.'],
+  fewThere: (h) => `Dort sind nur ${ZAHL[h]}.`,
+  crossThere: ['Dann gehen wir dort lang.', '{Komm|Kommt}, wir gehen da lang.'],
+  fewerResult: ['Hier sind weniger Blumen. Wir gehen vorsichtig dazwischen durch.', 'Hier sind weniger Blumen. Da passen wir gut dazwischen durch.'],
   // ---------- Das Brett (cross-ditch.js): Piko führt alles zusammen.
   reachResult: ['Das lange Brett liegt hier auf und da auf. Es hält.', 'Das lange Brett liegt auf beiden Seiten. Es hält.'],
 };

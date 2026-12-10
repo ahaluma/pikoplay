@@ -15,6 +15,20 @@ export default {
     big: ['{who} zeigt auf eine Seite: Dort sind mehr Blumen. Stimmt das?', '{who} ist sich sicher, wo mehr sind. Stimmt das?'],
     school: ['{who} behauptet: Auf der Seite sind mehr Blumen. Stimmt das?', '{who} zeigt auf eine Seite und sagt, dort sind mehr. Stimmt das?'],
   },
+  // Über die Wiese: Der Weg geht über eine der zwei Wiesen, und wir wollen möglichst wenige Blumen zertreten.
+  'N1-fewer:recognize': {
+    little: ['Wir wollen möglichst wenige Blumen zertreten. Wo sind weniger {things}?', 'Auf welcher Wiese sind weniger {things}? Da gehen wir drüber.'],
+    middle: ['Wir wollen so wenig Blumen wie möglich platt treten. Wo sind weniger {things}?', 'Damit wir kaum Blumen zertreten: Auf welcher Wiese sind weniger {things}?'],
+    big: ['Wir gehen dort, wo wir am wenigsten Blumen zertreten. Auf welcher Wiese sind weniger {things}?', 'Auf welcher Wiese am Weg sind weniger {things}? Über die gehen wir.'],
+    school: ['Vergleich die beiden Wiesen: Wo sind weniger {things}? Da gehen wir hinüber.', 'Damit wir möglichst wenige Blumen zertreten: Auf welcher Wiese sind weniger {things}?'],
+  },
+  // Jemand zeigt auf eine Wiese und sagt, dort sind weniger: der Satz nennt keine Seite, das Zeigen zeigt sie.
+  'N1-fewer:check': {
+    little: ['{who} sagt, wo weniger Blumen sind. Stimmt das?', '{who} zeigt hin und sagt: Dort sind weniger Blumen. Stimmt das?'],
+    middle: ['{who} sagt, wo weniger Blumen sind. Stimmt das?', '{who} zeigt auf eine Wiese: Dort sind weniger Blumen. Stimmt das?'],
+    big: ['{who} zeigt auf eine Wiese: Dort sind weniger Blumen. Stimmt das?', '{who} ist sich sicher, wo weniger sind. Stimmt das?'],
+    school: ['{who} behauptet: Auf der Wiese sind weniger Blumen. Stimmt das?', '{who} zeigt auf eine Wiese und sagt, dort sind weniger. Stimmt das?'],
+  },
   'M1:do': {
     little: ['Schieb die Bretter an den Stock.', 'Schieb beide Bretter an den Stock, bitte.'],
     middle: ['Schiebst du die Bretter an den Stock? Dann sieht man es.', 'Schieb beide Bretter an den Stock. Dann sieht man, welches länger ist.'],

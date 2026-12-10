@@ -44,7 +44,7 @@ export default [
         { id: 'ducks', what: 'ducks on the pond', from: 2, to: 20, learning: true, memory: true },
         { id: 'bread', what: 'pieces of bread', from: 1, to: 10, learning: true },
       ],
-      activities: ['feed-ducks', 'dive-ducks', 'share-crumbs', 'pick-flowers', 'cross-ditch'],
+      activities: ['feed-ducks', 'dive-ducks', 'share-crumbs', 'pick-flowers', 'cross-meadow', 'cross-ditch'],
     },
   },
   {

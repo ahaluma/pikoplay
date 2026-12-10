@@ -126,10 +126,11 @@ test('no fixed number of questions to the child, and never one question straight
 test('after the child\'s answer Piko takes it up the same way, right or wrong: nobody agrees, nobody says "Let\'s check."', async () => {
   const lines = { right: new Set(), wrong: new Set() };
   let taken = 0, results = 0, numbers = 0;
-  for (let seed = 1; seed <= 60; seed++) {
+  for (let seed = 1; seed <= 150; seed++) {
     for (const wrong of [false, true]) {
-      // The "child" answers the first option, or one that does not fit.
-      const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec)) : null;
+      // The "child" answers the first option, or one that does not fit (a yes or a no by turns, so that a "yes"
+      // can miss too).
+      const answer = wrong ? (spec, first) => (spec.kind === 'yesno' ? seed % 2 === 0 : spec.kind === 'number' ? spec.options.at(-1) : first(spec)) : null;
       const { stage, answers } = await run(seed, { answer, open: seed % 2 === 0 });
       taken += takenUp(stage.log, { seed });
       const said = stage.log.filter((l) => l.text || l.answer);

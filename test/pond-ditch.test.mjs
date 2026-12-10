@@ -11,6 +11,7 @@ import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
 import ditchScript from '../src/stations/pond/cross-ditch.js';
 import flowersScript from '../src/stations/pond/pick-flowers.js';
+import meadowScript from '../src/stations/pond/cross-meadow.js';
 import { SCRIPTS } from '../src/stations/pond/index.js';
 import PHRASINGS, { TERMS } from '../src/stations/pond/ditch-phrasings.js';
 import { LINES } from '../src/stations/pond/ditch-lines.js';
@@ -20,11 +21,12 @@ import { thingPicture } from '../src/stage/things.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS_HERE = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript };
+const SCRIPTS_HERE = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript, 'cross-meadow': meadowScript };
+const IDS = ['cross-ditch', 'pick-flowers', 'cross-meadow'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = 1, first = null, player = PLAYERS[seed % 4], id = seed % 2 ? 'cross-ditch' : 'pick-flowers' } = {}) {
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = 1, first = null, player = PLAYERS[seed % 4], id = IDS[seed % 3] } = {}) {
   setLanguage(lang);
   const script = SCRIPTS_HERE[id], sm = stateModels.find((s) => s.activity === id), activity = model.activity[id];
   try {
@@ -74,11 +76,11 @@ test('the ditch has a path on both sides and the stick, and only the long board 
   assert.notEqual(thingPicture('plank', 10), thingPicture('plank', 30));
 });
 
-test('300 visits end: at the ditch with the long board across and everybody over there, at the flowers with a big bunch', async () => {
+test('300 visits end: at the ditch with the long board across, at the flowers with a big bunch, across the meadow where there are fewer', async () => {
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 300; seed++) {
-    const id = seed % 2 ? 'cross-ditch' : 'pick-flowers';
-    const r = await run(seed, { id, answer: seed % 3 === 0 ? WRONG : undefined });
+    const id = IDS[seed % 3];
+    const r = await run(seed, { id, answer: seed % 4 === 0 ? WRONG : undefined });
     for (const q of r.asked) asked.add(model.question[q].type);
     for (const e of r.events) events.add(e);
     const v = r.after;
@@ -87,13 +89,15 @@ test('300 visits end: at the ditch with the long board across and everybody over
       assert.equal(v.boards[1].at, 'across');
       assert.equal(v.boards.length, 2);
       assert.deepEqual(r.events, ['cross-ditch.compare', 'cross-ditch.across']);
+    } else if (id === 'cross-meadow') {
+      assert.ok(said(r.stage).some((t) => LINES.en.fewerResult.includes(t)), `seed ${seed}: no crossing where there are fewer`);
     } else {
       assert.equal(v.left[v.more].length, 0, `seed ${seed}: the big meadow was not picked`);
       assert.ok(said(r.stage).some((t) => LINES.en.bigBunch.includes(t)), `seed ${seed}: no big bunch`);
     }
   }
-  assert.equal(events.size, 3, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['M1:check', 'M1:do', 'M1:recognize', 'N1-more:check', 'N1-more:recognize']);
+  assert.equal(events.size, 4, [...events].join(', '));
+  assert.deepEqual([...asked].sort(), ['M1:check', 'M1:do', 'M1:recognize', 'N1-fewer:check', 'N1-fewer:recognize', 'N1-more:check', 'N1-more:recognize']);
 });
 
 test('a short board is tried whatever the child says, slips into the water and is fished out', async () => {
