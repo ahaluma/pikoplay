@@ -136,6 +136,7 @@ export default {
     cows: ['Ich teile den Apfel in Stücke. Für jede Kuh eins.', 'Jede Kuh bekommt ein Stück Apfel.'],
     blackbirds: ['Ich lege die Beeren hin. Für jede Amsel eine.', 'Jede Amsel bekommt eine Beere.'],
   },
+  howManyPieces: { sheep: ['Aber wie viele Stücke brauche ich?', 'Hm, wie viele Stücke sind das?'], cows: ['Aber wie viele Stücke brauche ich?', 'Hm, wie viele Stücke sind das?'], blackbirds: ['Aber wie viele Beeren brauche ich?', 'Hm, wie viele Beeren sind das?'] },
   newOnesToo: { sheep: 'Die Neuen wollen auch ein Stück.', cows: 'Die Neuen wollen auch ein Stück.', blackbirds: 'Die Neuen wollen auch eine Beere.' },
   stayersGet: { sheep: 'Die, die bleiben, bekommen ein Stück.', cows: 'Die, die bleiben, bekommen ein Stück.', blackbirds: 'Die, die bleiben, bekommen eine Beere.' },
   putOut: (n, kind) => `Dann lege ich ${food(n, kind)} hin.`,

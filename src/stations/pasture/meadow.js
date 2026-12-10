@@ -300,8 +300,13 @@ events['meadow.how-many'] = {
     const at = slip ? Math.floor(ctx.random() * (n - (slip === 'skipped' ? 1 : 0))) : -1;
     return { n, slip, at, claim: ctx.roles.includes(PARTNER) ? (slip === 'skipped' ? n - 1 : slip === 'twice' ? n + 1 : n) : null, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
   },
+  // The guest is to lay out the pieces and needs to know how many: it asks the child (the user's duck example of
+  // 10 December 2026). The guest's own count (N6:check) brings its own lead-in.
+  async prepare(ctx, type) {
+    if (type === 'N6:recognize' && ctx.roles.includes(PARTNER)) await guestSays(ctx, lineOf(ctx, 'howManyPieces'));
+  },
   questions: {
-    'N6:recognize': (ctx) => ({ answer: { kind: 'number', options: cards(ctx, ctx.facts.n) }, correct: ctx.facts.n, say: say.are(ctx) }),
+    'N6:recognize': (ctx) => ({ who: ctx.roles.includes(PARTNER) ? TEACHER : undefined, answer: { kind: 'number', options: cards(ctx, ctx.facts.n) }, correct: ctx.facts.n, say: say.are(ctx) }),
     'N6:check': (ctx) => {
       const { claim, slip, at } = ctx.facts;
       const spec = checkSpec(ctx, { n: claim }, `${L().are(claim, ctx.v.kind)} ${L().soFood(claim, ctx.v.kind)}`, !slip);

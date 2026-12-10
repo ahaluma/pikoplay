@@ -139,6 +139,7 @@ export default {
     cows: ["I'll break the apple into pieces. One for each cow.", 'Every cow gets a piece of apple.'],
     blackbirds: ["I'll put the berries out. One for each blackbird.", 'Every blackbird gets a berry.'],
   },
+  howManyPieces: { sheep: ['But how many pieces do I need?', 'Hmm, how many pieces is that?'], cows: ['But how many pieces do I need?', 'Hmm, how many pieces is that?'], blackbirds: ['But how many berries do I need?', 'Hmm, how many berries is that?'] },
   newOnesToo: { sheep: 'The new ones want a piece too.', cows: 'The new ones want a piece too.', blackbirds: 'The new ones want a berry too.' },
   stayersGet: { sheep: 'The ones that stay get a piece.', cows: 'The ones that stay get a piece.', blackbirds: 'The ones that stay get a berry.' },
   putOut: (n, kind) => `Then I'll put out ${food(n, kind)}.`,
