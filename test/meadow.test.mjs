@@ -1,7 +1,7 @@
 // The pasture (a place of its own since the flow of 10 December 2026: coming and going, and are all there?) played
 // through the visit runner with a fake stage: every event is staged, the
 // animals on the meadow always match the story's number, changes stay in the visit's number range, every answer
-// plays out (animals the child brings are sorted out, hidden ones come back), the player's character only asks,
+// plays out (the farmer's chalk lines end as many as the animals, hidden ones come back), the player's character only asks,
 // and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -44,7 +44,7 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
     const watched = {
       ...script,
       end: async (ctx) => {
-        after = { on: ctx.v.on.length, world: ctx.world.animals, kind: ctx.v.kind, visible: ctx.v.on.filter((id) => stage.things.get(id)?.visible !== false).length };
+        after = { tally: ctx.v.tally, on: ctx.v.on.length, world: ctx.world.animals, kind: ctx.v.kind, visible: ctx.v.on.filter((id) => stage.things.get(id)?.visible !== false).length };
         await script.end(ctx);
       },
     };
@@ -132,27 +132,27 @@ test('300 visits end with as many animals on the meadow as the story says, every
     assert.equal(r.after.on, r.after.world, `seed ${seed}: ${r.after.on} animals, the story says ${r.after.world}`);
     assert.equal(r.after.visible, r.after.on, `seed ${seed}: an animal is still hidden`);
     if (r.after.kind === 'cows') assert.ok(r.after.on <= 5);
-    assert.equal(r.events[0], 'meadow.feed');
+    assert.equal(r.events[0], 'meadow.let-out');
+    assert.equal(r.after.tally, r.after.on, `seed ${seed}: ${r.after.tally} chalk lines for ${r.after.on}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
   const types = [...new Set(activity.events.flatMap((e) => e.questions).map((q) => model.question[q].type))].sort();
   assert.deepEqual([...asked].sort(), types);
 });
 
-test('animals the child brings stay until somebody sorts them out: one too many goes back, one missing comes', async () => {
-  let back = 0, more = 0;
+test('lines that do not match the animals are noticed by the guest and wiped off; the lines end as many as the animals', async () => {
+  let more = 0, fewer = 0;
   for (let seed = 1; seed <= 120; seed++) {
-    for (const [only, put] of [['N16-5:do', 4], ['N16-5:do', 1]]) {
-      const answer = (spec, first) => (spec.kind === 'putOut' ? (async () => { for (let i = 0; i < put; i++) await spec.onPut?.(); return put; })() : first(spec));
-      const r = await run(seed, { only, answer, animals: 4, kind: KINDS[seed % 3] });
-      if (!r.asked.includes(only)) continue;
+    for (const pick of [(o) => o[0], (o) => o.at(-1)]) {
+      const answer = (spec, first) => (spec.kind === 'number' ? pick(spec.options) : spec.kind === 'yesno' ? true : first(spec));
+      const r = await run(seed, { only: seed % 2 ? 'N16-3:predict' : 'N16-5:predict', answer, age: 6 });
       const text = said(r.stage);
-      if (text.some((t) => /back into the shed|flies? off again/.test(t))) back += 1;
-      if (text.some((t) => /still waiting at the door|still flying in/.test(t))) more += 1;
-      assert.equal(r.after.on, r.after.world, `seed ${seed}: ${only}`);
+      if (text.some((t) => /than lines!|lines aren't enough/.test(t))) more += 1;
+      if (text.some((t) => /more lines than|too many lines/.test(t))) fewer += 1;
+      assert.equal(r.after.tally, r.after.on, `seed ${seed}`);
     }
   }
-  assert.ok(back > 0 && more > 0, `back ${back}, more ${more}`);
+  assert.ok(more > 0 && fewer > 0, `more ${more}, fewer ${fewer}`);
 });
 
 test('the farmer says how many; hidden animals come out again and are counted after an answer that did not fit', async () => {
