@@ -43,6 +43,13 @@ export default {
   nowRight: 'Jetzt liegen alle rechts.',
   allRight: 'Alle Löffel liegen rechts.',
 
+  // ---------- The spoons, levels down (13b): the guest asks, Piko shows the right side, Piko moves one first
+  whereSpoon: ['Wohin kommt der Löffel nochmal?', 'Auf welche Seite kommt der Löffel?'],
+  rightIsHere: ['Rechts ist hier, auf dieser Seite vom Teller.', 'Der Löffel kommt rechts neben den Teller. Rechts ist hier.'],
+  showOne: ['Schau, diesen lege ich nach rechts.', 'Den hier lege ich rechts neben den Teller.'],
+  andThisOne: ['Und dieser hier?', 'Und wohin kommt dieser?'],
+  spoonMistake: ['Oh, den hab ich auf die falsche Seite gelegt.', 'Huch, der lag ja links.'],
+
   // ---------- Es klingelt (Eulentour t.klingelt, t.komm, t.kommt, t.nochJemand, t.jetztTeller, t.setzt)
   ring: ['Es klingelt. Ich mache auf.', 'Ding dong! Ich mache auf.'],
   hello: ['{hello}'],

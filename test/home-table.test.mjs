@@ -1,5 +1,5 @@
 // Eating at home played through the visit runner with a fake stage: every event is staged, visits end with
-// everybody at the table with a plate and a chair (and the spoon on the right), every answer plays out, the player's character only asks, and the German is German.
+// everybody at the table with a plate and a chair, every answer plays out, the player's character only asks, and the German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -15,7 +15,6 @@ import { homeBackdrop } from '../src/stage/backdrops/home.js';
 import { thingPicture } from '../src/stage/things.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
-import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'lay-table');
 const activity = model.activity['lay-table'];
@@ -77,7 +76,7 @@ test('the dining room has five places with plate, napkin, spoon and chair, spare
   assert.ok(thingPicture('dish', 1) !== thingPicture('dish', 0));
 });
 
-test('300 visits end with a plate and a chair for everybody, the spoons on the right and the visitors gone home', async () => {
+test('300 visits end with a plate and a chair for everybody, and the visitors gone home', async () => {
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 300; seed++) {
     const r = await run(seed, { answer: seed % 3 === 0 ? WRONG : undefined });
@@ -88,16 +87,13 @@ test('300 visits end with a plate and a chair for everybody, the spoons on the r
     assert.equal(v.plates, v.total, `seed ${seed}: ${v.plates} plates for ${v.total}`);
     assert.deepEqual(v.ready, [], `seed ${seed}: plates left on the dresser`);
     const seats = [2, 1, 3, 0, 4].slice(0, v.total);
-    for (const s of seats) {
-      assert.ok(v.chair.has(s), `seed ${seed}: no chair at ${s}`);
-      if (r.events.includes('lay-table.spoons')) assert.equal(v.spoon[s]?.side, 'r', `seed ${seed}: spoon at ${s}`);
-    }
+    for (const s of seats) assert.ok(v.chair.has(s), `seed ${seed}: no chair at ${s}`);
     assert.ok(v.ate, `seed ${seed}: nobody ate`);
     assert.ok(v.visitors.length >= 1 && v.roles.every((x) => !x.startsWith('visitor')), `seed ${seed}: visitors`);
     assert.equal(r.events[0], 'lay-table.plates', `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['N19:apply', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check', 'S3:check', 'S3:do']);
+  assert.deepEqual([...asked].sort(), ['N19:apply', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check']);
 });
 
 test('the plates end with everybody holding one, and one result said by Piko', async () => {
@@ -107,27 +103,6 @@ test('the plates end with everybody holding one, and one result said by Piko', a
     assert.equal(results.length, 1, `seed ${seed}`);
     assert.equal(results[0].character, 'piko', `seed ${seed}`);
   }
-});
-
-test('a spoon laid on the left stays there until somebody goes round the table', async () => {
-  // The child lays every spoon on the left of its plate.
-  const left = (spec, first) => {
-    if (spec.kind !== 'feed' || !spec.targets().some((t) => t.startsWith('spot-'))) return first(spec);
-    return (async () => {
-      while (!spec.until()) await spec.onFeed(spec.things()[0], spec.targets().find((t) => t.startsWith('spot-l-')));
-      return true;
-    })();
-  };
-  let moved = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    const { stage, asked } = await run(seed, { first: 'S3:do', age: 6, answer: left });
-    if (!asked.includes('S3:do')) continue;
-    const text = said(stage);
-    const i = text.indexOf('This spoon is on the left.');
-    assert.ok(i > 0 && text.slice(0, i).some(startsCheck), `seed ${seed}`);
-    moved += 1;
-  }
-  assert.ok(moved > 0);
 });
 
 test('too few plates play out: somebody is left without one, and the guest notices', async () => {

@@ -195,6 +195,11 @@ export const activities = {
     why: 'Für jeden einen Teller ist Zuordnen eins zu eins. Wenn Stühle fehlen, fragt Ihr Kind: Wie viele fehlen?',
     tip: 'Lassen Sie Ihr Kind für alle Teller hinstellen und fragen Sie: Hat jeder einen?',
   },
+  'lay-spoons': {
+    name: 'Der Löffel liegt rechts',
+    why: 'Rechts und links sind für kleine Kinder schwere Wörter. Wer den Löffel rechts neben jeden Teller legt, übt sie bei einer echten Aufgabe.',
+    tip: 'Sagen Sie beim Tischdecken, wo etwas hinkommt: der Löffel rechts neben den Teller.',
+  },
   'tidy-room': {
     name: 'Kinderzimmer aufräumen',
     why: 'Aufräumen ist Sortieren: Jedes Ding hat seine Kiste. Wörter wie unter, zwischen und hinter sagen, wo etwas ist.',
