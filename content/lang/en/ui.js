@@ -42,6 +42,8 @@ export default {
   'place.crossroads.what': 'Who comes along today?',
   'place.pond': 'Pond',
   'place.pond.what': 'Feeding the ducks',
+  'place.pasture': 'Pasture',
+  'place.pasture.what': 'Sheep, cows and blackbirds come and go',
   'place.picnic': 'Picnic',
   'place.picnic.what': 'Sharing juice and biscuits',
   'place.brook': 'Brook',

@@ -74,11 +74,6 @@ export default {
   },
   // Why we count.
   // A few blackbirds fly past.
-  lookUp: { little: ['{Look|Look} up!', 'Birds!'], middle: ['{Look|Look} up, quick!', 'Something is flying past.'], big: ['{Look|Look} up, quick! Something black is flying past.', 'Listen to the wings. Something is flying past.'] },
-  inTheTree: ['Gone! Into the tree.', 'They are hiding in the leaves.'],
-  inTheTreeOne: ['Gone! Into the tree.', "It's hiding in the leaves."],
-  flyOn: ['Now they fly on.', 'Off they go again.'],
-  flyOnOne: ['Now it flies on.', 'Off it goes again.'],
   // One or several come.
   oneComing: {
     sheep: ['{Look|Look}, another sheep is in the doorway.', 'One more is coming out of the shed.'],
@@ -122,7 +117,6 @@ export default {
     cows: ['One is walking round the shed.', '{Look|Look}, one is going round the shed.'],
     blackbirds: ['One is hopping into the tree.', '{Look|Look}, one flies up into the tree.'],
   },
-  whereAreThey: ["Now I can't see them all.", 'Now some of them are hiding.'],
   comeOut: {
     sheep: ['Here they come back.', 'They are coming out again.'],
     cows: ['Here they come back.', 'They are coming out again.'],
@@ -134,8 +128,6 @@ export default {
     blackbirds: ['Here it comes back.', "It's hopping down again."],
   },
   // While the friends go over to the signpost, more come.
-  lookAtSignpost: ["Where shall we go today? Let's go and look at the signpost.", "Let's go over to the signpost for a moment."],
-  moreNow: ['{Look|Look}, the meadow has changed!', 'Has something changed on the meadow?'],
   goodbye: {
     sheep: [[['a', 'Bye, sheep!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, sheep!']]],
     cows: [[['a', 'Bye, cows!'], ['p', 'Can we come back tomorrow?'], ['b?', 'Of course.']], [['a', 'Time to go.'], ['b?', 'Bye, cows!']]],
@@ -147,7 +139,6 @@ export default {
     cows: ["I'll break the apple into pieces. One for each cow.", 'Every cow gets a piece of apple.'],
     blackbirds: ["I'll put the berries out. One for each blackbird.", 'Every blackbird gets a berry.'],
   },
-  berryEach: ['Each one gets a berry from the bush.', "I'll pick a berry for each of them."],
   newOnesToo: { sheep: 'The new ones want a piece too.', cows: 'The new ones want a piece too.', blackbirds: 'The new ones want a berry too.' },
   stayersGet: { sheep: 'The ones that stay get a piece.', cows: 'The ones that stay get a piece.', blackbirds: 'The ones that stay get a berry.' },
   putOut: (n, kind) => `Then I'll put out ${food(n, kind)}.`,
@@ -174,10 +165,9 @@ export default {
   putThere: (n, kind) => `Then I'll put ${food(n, kind)} ${kind === 'blackbirds' ? 'under the tree' : 'by the shed'}.`,
   hideResult: (m, h, kind) => `${W(m)} here, ${w(h)} ${PLACE[kind]}. ${W(m + h)} ${m + h === 1 ? ONE[kind] : MANY[kind]}.`,
   // The ones that came while we looked away (B6): straw on their backs, a leaf for a blackbird.
-  newNeed: {
-    sheep: ["The new ones have straw on their backs. They haven't had a piece yet.", "The ones with straw haven't had any apple yet."],
-    cows: ["The new ones have straw on their backs. They haven't had a piece yet.", "The ones with straw haven't had any apple yet."],
-    blackbirds: ["The new ones have a leaf on their backs. They haven't had a berry yet.", "The ones with a leaf haven't had a berry yet."],
-  },
-  changedResult: (m, k, kind) => `${W(m)} and ${w(k)} more. ${W(m + k)} ${MANY[kind]}.`,
+  // ---------- Are all there (5b): the farmer comes by.
+  farmerAsks: (n, kind) => `{hello} I have ${word(n, 'en')} ${MANY[kind]}. Are they all here?`,
+  notAllInSight: ["I can't see them all.", 'Some must be behind the shed.'],
+  allHere: ['They are all here.', 'Everyone is here.'],
+  farmerGlad: ['All here. Thank you!', 'Wonderful, they are all here.'],
 };

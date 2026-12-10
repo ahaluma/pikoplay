@@ -1,27 +1,29 @@
-// On the meadow (content/model/activities.js): the meadow right by the crossroads (docs/station-plans.md, the
-// meadow). Before they set off, the friends stop at the fence and watch: today there are sheep, cows or
-// blackbirds, one kind per visit. Animals come and go in two steps: first always one (one more, one fewer), later
-// several (add to, take away). A few blackbirds fly past into the tree; some animals hide behind the shed or in the
-// tree; and while the friends go over to the signpost, more animals come.
+// The pasture (the flow of 10 December 2026, plans/grober-verlauf-stationen.md): a place of its own, the meadow
+// with a fence, a shed and a tree. Today there are sheep, cows or blackbirds, one kind per visit. Two small
+// stations share this file: coming and going (5a, 'meadow': how many are there, then several come out of the
+// shed or go in) and are all there (5b, 'all-there': some walk behind the shed, the farmer says how many he
+// has, and how many are hidden?).
 //
 // Piko as teacher (plans/crossroads-teacher-report.md, B): whoever brought it put an apple on the fence (berries
 // on a blackbird day), and every animal gets one piece. The child's number is how many pieces the guest lays on
 // the fence; the animals come up and eat, and one still waiting or a piece left over shows how it fits. The
 // guest notices, the child counts the animals with Piko, and Piko says the result after every answer ("Four
 // sheep, four pieces. One for each."). Only the guest claims, right about half the time (ctx.guestRight()), and
-// names its own mistake after the count. Newcomers want a piece too, the ones that stay get a piece, the
-// blackbirds flying past get a berry each, and the hidden ones get theirs by the shed (under the tree). When the
-// guest put out too many pieces, the child lets animals out until every piece has one; the ones that came while
-// we looked away have straw on their backs and still need a piece.
+// names its own mistake after the count. Newcomers want a piece too, the ones that stay get a piece, and the
+// hidden ones get theirs by the shed. When the guest put out too many pieces, the child lets animals out until
+// every piece has one. The farmer is counted by nobody and counts nothing (ctx.join, maths: false).
 import { table } from '../../../content/lang/index.js';
+import { PICKABLE } from '../../../content/characters.js';
 import { Word } from '../../play/visit.js';
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { linesFor, fillLine, numberCards } from '../story.js';
 import { LINES } from './meadow-lines.js';
 import PHRASINGS from './meadow-phrasings.js';
-import { OFF, STAND, SPOTS, BRANCHES, BEHIND, SKY, WAITING, MARKS, ON_FENCE, BY_SIGNPOST, PICTURES as P, SIZE, FEED_PLACES, ON_RAIL, AT_FENCE, FOOD, FOOD_SIZE, HIDE_PLACES, BY_HIDEOUT, AT_HIDEOUT } from './meadow-scene.js';
+import { OFF, STAND, SPOTS, BEHIND, SKY, WAITING, MARKS, ON_FENCE, PICTURES as P, SIZE, FEED_PLACES, ON_RAIL, AT_FENCE, FOOD, FOOD_SIZE, HIDE_PLACES, BY_HIDEOUT, AT_HIDEOUT } from './meadow-scene.js';
 
 const L = () => linesFor(LINES);
+// Where the farmer stops, right of the friends.
+const FARMER = { x: STAND.guest.x + 130, y: STAND.guest.y };
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 
 // A line of the meadow: a string, a list (one is picked), a table by age group, or a table by kind of animal
@@ -352,40 +354,6 @@ events['meadow.how-many'] = {
   },
 };
 
-// A few blackbirds fly past and vanish into the crown of the tree. How many were there (N2 recognize)? They will
-// come down for a berry each: the number is how many berries go on the fence (B2).
-events['meadow.fly-past'] = {
-  async show(ctx) {
-    const k = 1 + Math.floor(ctx.random() * 3);
-    await tell(ctx, 'lookUp');
-    const ids = [];
-    for (let i = 0; i < k; i++) {
-      const id = `past-${i}`;
-      await ctx.stage.add(id, P.animal('blackbirds', { flying: true, right: true }), { x: SKY.left.x - i * 50, y: SKY.left.y + i * 30 }, { size: SIZE.animal('blackbirds'), layer: 'front' });
-      ids.push(id);
-    }
-    await Promise.all(ids.map((id, i) => ctx.stage.move(id, BRANCHES[i], 900)));
-    for (const id of ids) ctx.stage.show(id, false);
-    await tell(ctx, k === 1 ? 'inTheTreeOne' : 'inTheTree');
-    await guestSays(ctx, L().berryEach);
-    return { k, ids, shift: 0 };
-  },
-  questions: {
-    'N2:recognize': (ctx) => ({ answer: { kind: 'number', options: [1, 2, 3], dots: true }, correct: ctx.facts.k, say: (n) => L().are(n, 'blackbirds') }),
-  },
-  async reveal(ctx, result) {
-    const { k, ids } = ctx.facts, v = answered(result), b = typeof v === 'number' ? v : k;
-    // They hop out of the tree and come down to the fence, one by one.
-    for (const id of ids) { ctx.stage.change(id, P.animal('blackbirds')); ctx.stage.show(id, true); }
-    await guestSays(ctx, L().putOut(b, 'blackbirds'));
-    await feed(ctx, b, { eaters: ids, kind: 'blackbirds', back: false });
-    await tell(ctx, k === 1 ? 'flyOnOne' : 'flyOn');
-    for (const id of ids) ctx.stage.change(id, P.animal('blackbirds', { flying: true, right: true }));
-    await Promise.all(ids.map((id) => ctx.stage.move(id, SKY.right, 900)));
-    for (const id of ids) ctx.stage.remove(id);
-  },
-};
-
 // The step of one or several coming: they wait in sight, and come onto the meadow before the question, or after
 // it when the question asks what will be (predict) or asks the child to bring them (do).
 function coming(step) {
@@ -472,7 +440,6 @@ function coming(step) {
   };
 }
 
-events['meadow.one-comes'] = coming('one');
 events['meadow.several-come'] = coming('several');
 
 // The step of one or several going: they get ready (turn to the shed, flap their wings), and go before the
@@ -528,23 +495,30 @@ function going(step) {
   };
 }
 
-events['meadow.one-goes'] = going('one');
 events['meadow.several-go'] = going('several');
 
-// Some animals go behind the shed, or the blackbirds hop into the tree. We know how many there are: how many are
-// hidden (N15 predict)? They get their pieces too (B5): the guest lays the child's number by the shed (under the
-// tree), the hidden ones come out to eat, and the child counts them with Piko.
-events['meadow.hide'] = {
+// Are all there (5b)? Some animals walk round behind the shed; then the farmer comes by and says how many he
+// has. How many are behind the shed (N15 predict)? They get their pieces too (B5): the guest lays the child's
+// number by the shed, the hidden ones come out to eat, and the child counts them with Piko. Then Piko says that
+// all are there, and the farmer goes on.
+const hidden = {};
+hidden['all-there.hide'] = {
   async show(ctx) {
     const n = ctx.v.on.length, h = 1 + Math.floor(ctx.random() * (n - 1));
-    const ids = row(ctx).slice(-h), to = flies(ctx) ? BEHIND.tree : BEHIND.shed;
+    const ids = row(ctx).slice(-h);
     await tell(ctx, h === 1 ? 'oneHides' : 'someHide');
     for (const id of ids) {
-      if (flies(ctx)) ctx.stage.change(id, picture(ctx, { flying: true }, id));
-      await ctx.stage.move(id, to, 700);
+      await ctx.stage.move(id, BEHIND.shed, 700);
       ctx.stage.show(id, false);
     }
-    await tell(ctx, 'whereAreThey');
+    // The farmer comes along the path and stops by the friends; he is counted by nobody and counts nothing.
+    const taken = ctx.roles.map((r) => ctx.character(r));
+    ctx.v.farmer = ctx.pick(PICKABLE.filter((c) => !taken.includes(c)));
+    await ctx.stage.addCharacter(ctx.v.farmer, OFF.right, 'visitor', { standing: true });
+    await ctx.stage.walk(ctx.v.farmer, FARMER, 1600);
+    ctx.join('visitor', ctx.v.farmer, { maths: false });
+    await ctx.say('visitor', L().farmerAsks(n, ctx.v.kind));
+    await tell(ctx, 'notAllInSight');
     await guestSays(ctx, lineOf(ctx, 'hiddenGet'));
     return { n, h, ids, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx), hideout: L().hideout[ctx.v.kind] } };
   },
@@ -562,91 +536,74 @@ events['meadow.hide'] = {
     const laid = await layOut(ctx, k, { at });
     await tell(ctx, h === 1 ? 'comesOut' : 'comeOut');
     await feed(ctx, laid.length, { eaters: ids, laid, at, are: L().hidden(h, kind), result: L().hideResult(n - h, h, kind), always: true });
-  },
-};
-
-// While the friends go over to the signpost, more animals come, with straw on their backs (a leaf for the
-// blackbirds). Before there were m, now there are n: how many came (N15 apply)? They still need a piece (B6):
-// the child's number goes on the fence, the ones with straw come to eat, and the child counts on from m with Piko.
-events['meadow.changed'] = {
-  async show(ctx) {
-    const m = ctx.v.on.length, k = (ctx.next?.animals ?? m + 1) - m;
-    await tell(ctx, 'lookAtSignpost');
-    // The signpost stands at the left end of the path: the friends go over to it and turn round to look at it,
-    // as the child sees it, with their backs to the meadow; then they come back and face the meadow again.
-    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), BY_SIGNPOST[r] ?? BY_SIGNPOST.guest, 900)));
-    await Promise.all(ctx.roles.map((r) => ctx.stage.turn(ctx.character(r), true)));
-    const ids = await waitInSight(ctx, k);
-    ctx.v.straw = new Set(ids);
-    for (const id of ids) ctx.stage.change(id, picture(ctx, { flying: flies(ctx) }, id));
-    await comeIn(ctx, ids);
-    await Promise.all(ctx.roles.map((r) => ctx.stage.turn(ctx.character(r), false)));
-    await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), STAND[r] ?? STAND.guest, 900)));
-    await tell(ctx, 'moreNow');
-    await guestSays(ctx, lineOf(ctx, 'newNeed'));
-    return { m, k, n: m + k, ids, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx) } };
-  },
-  questions: {
-    'N15:apply': (ctx) => ({
-      vars: { m: ctx.facts.m, n: ctx.facts.n },
-      answer: { kind: 'number', options: cards(ctx, ctx.facts.k, 5) }, correct: ctx.facts.k, say: say.came(ctx),
-    }),
-  },
-  async reveal(ctx, result) {
-    const { m, k, ids } = ctx.facts, v = answered(result), kind = ctx.v.kind;
-    const pieces = typeof v === 'number' ? v : k;
-    await guestSays(ctx, L().putOut(pieces, kind));
-    await feed(ctx, pieces, { eaters: ids, countOn: { m, ids }, are: L().came(k, kind), result: L().changedResult(m, k, kind), always: true });
-    // Having eaten, they shake the straw off.
-    ctx.v.straw = null;
-    for (const id of ids) if (ctx.v.on.includes(id)) ctx.stage.change(id, picture(ctx));
+    await pikoSays(ctx, L().allHere);
+    await ctx.say('visitor', ctx.pick(L().farmerGlad));
+    await ctx.say('visitor', '{bye}');
+    ctx.leave('visitor');
+    await ctx.stage.walk(ctx.v.farmer, OFF.right, 1800);
   },
 };
 
 // ---------- Arriving and setting off
+
+// Arriving at the fence: the animals are on the meadow already, the friends come along the path, and whoever
+// brought it lays the apple (or the blueberries) on the fence.
+async function arrive(ctx) {
+  const { stage } = ctx;
+  const kind = ctx.world?.kind ?? ctx.plan.setup?.kind ?? 'sheep';
+  ctx.v = { kind, on: [], spot: {}, coming: [], going: [], made: 0, later: false, laid: null, straw: null };
+  stage.backdrop();
+  for (const [id, m] of Object.entries(MARKS)) await stage.add(id, '', m.at, { size: m.size, layer: 'front' });
+  // The animals are on the meadow already, spread out with room between them.
+  const n = ctx.world?.animals ?? 3;
+  const spots = SPOTS.map((_, i) => i).sort(() => ctx.random() - 0.5).slice(0, n);
+  for (const s of spots) {
+    const id = await newAnimal(ctx, SPOTS[s]);
+    ctx.v.spot[id] = s;
+    ctx.v.on.push(id);
+  }
+  // The friends come along the path and stop at the fence.
+  for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
+  await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
+  await talk(ctx, 'arrive');
+  // Somebody brought something for the animals: an apple, or blueberries for the blackbirds. Bringing rotates,
+  // the player's character too; then it only asks, and a friend says the rest.
+  // Whoever brought the apple (or the blueberries) shows it and lays it on the fence, where the animals see it.
+  const who = ctx.brings(flies(ctx) ? 'berries' : 'apple');
+  const hand = STAND[who] ?? STAND.guest;
+  await stage.add('gift', P.gift(kind), { x: hand.x + 34, y: hand.y - 70 }, { size: SIZE.gift(kind), layer: 'front' });
+  if (who === 'player') await talk(ctx, 'broughtMine');
+  else await tell(ctx, 'brought', who);
+  await stage.move('gift', ON_FENCE, 700);
+}
 
 export default {
   activity: 'meadow',
   words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
   phrasings: PHRASINGS,
   unstaged: {},
-  async begin(ctx) {
-    const { stage } = ctx;
-    const kind = ctx.world?.kind ?? ctx.plan.setup?.kind ?? 'sheep';
-    ctx.v = { kind, on: [], spot: {}, coming: [], going: [], made: 0, later: false, laid: null, straw: null };
-    stage.backdrop();
-    for (const [id, m] of Object.entries(MARKS)) await stage.add(id, '', m.at, { size: m.size, layer: 'front' });
-    // The animals are on the meadow already, spread out with room between them.
-    const n = ctx.world?.animals ?? 3;
-    const spots = SPOTS.map((_, i) => i).sort(() => ctx.random() - 0.5).slice(0, n);
-    for (const s of spots) {
-      const id = await newAnimal(ctx, SPOTS[s]);
-      ctx.v.spot[id] = s;
-      ctx.v.on.push(id);
-    }
-    // The friends come along the path from the signpost and stop at the fence.
-    for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
-    await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-    await talk(ctx, 'arrive');
-    // Somebody brought something for the animals: an apple, or blueberries for the blackbirds. Bringing rotates,
-    // the player's character too; then it only asks, and a friend says the rest.
-    // Whoever brought the apple (or the blueberries) shows it and lays it on the fence, where the animals see it.
-    const who = ctx.brings(flies(ctx) ? 'berries' : 'apple');
-    const hand = STAND[who] ?? STAND.guest;
-    await stage.add('gift', P.gift(kind), { x: hand.x + 34, y: hand.y - 70 }, { size: SIZE.gift(kind), layer: 'front' });
-    if (who === 'player') await talk(ctx, 'broughtMine');
-    else await tell(ctx, 'brought', who);
-    await stage.move('gift', ON_FENCE, 700);
-  },
-  // The friends say goodbye and go back to the signpost, where they choose the next place
-  // (src/stations/crossroads/signpost.js).
-  async end(ctx) {
-    for (const id of ctx.v.coming) ctx.stage.remove(id);
-    for (const id of ctx.v.going) ctx.stage.change(id, picture(ctx, {}, id));
-    ctx.v.coming = [];
-    ctx.v.going = [];
-    await talk(ctx, 'goodbye');
-    await Promise.all(ctx.roles.map((r, i) => ctx.stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2200)));
-  },
+  begin: arrive,
+  // The friends say goodbye and go on (the frame brings them back to the signpost).
+  end: leaveFence,
   events,
+};
+
+async function leaveFence(ctx) {
+  for (const id of ctx.v.coming) ctx.stage.remove(id);
+  for (const id of ctx.v.going) ctx.stage.change(id, picture(ctx, {}, id));
+  ctx.v.coming = [];
+  ctx.v.going = [];
+  await talk(ctx, 'goodbye');
+  await Promise.all(ctx.roles.map((r, i) => ctx.stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2200)));
+}
+
+// Are all there (5b): the same fence and arrival, the farmer's sheep or cows.
+export const allThere = {
+  activity: 'all-there',
+  words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
+  phrasings: PHRASINGS,
+  unstaged: {},
+  begin: arrive,
+  end: leaveFence,
+  events: hidden,
 };

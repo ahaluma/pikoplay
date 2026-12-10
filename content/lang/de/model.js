@@ -186,9 +186,14 @@ export const activities = {
     tip: 'Legen Sie Löffel und Gabeln abwechselnd in eine Reihe und fragen Sie: Was kommt als Nächstes?',
   },
   meadow: {
-    name: 'Auf der Wiese',
-    why: 'Wenn Tiere kommen und gehen, sieht Ihr Kind: Eins mehr oder eins weniger ändert die Zahl, später auch mehrere.',
-    tip: 'Wenn Sie draußen Vögel oder Tiere sehen, fragen Sie: Wie viele sind das? Und wenn einer wegfliegt: Wie viele sind noch da?',
+    name: 'Kommen und gehen',
+    why: 'Wenn mehrere Tiere kommen oder gehen, sieht Ihr Kind, wie sich die Zahl ändert, und rechnet dazu und weg, noch ganz ohne Plus und Minus.',
+    tip: 'Wenn Sie draußen Vögel oder Tiere sehen, fragen Sie: Wie viele sind das? Und wenn zwei dazukommen: Wie viele sind es jetzt?',
+  },
+  'all-there': {
+    name: 'Sind alle da?',
+    why: 'Ihr Kind kennt das Ganze und sieht einen Teil, und findet heraus, wie viele versteckt sind: der erste Schritt zum Zerlegen von Zahlen.',
+    tip: 'Legen Sie fünf Löffel hin und verstecken Sie einige unter einem Tuch: Fünf Löffel, drei siehst du. Wie viele sind unter dem Tuch?',
   },
   'cross-ditch': {
     name: 'Über den Graben',
@@ -235,6 +240,7 @@ export const activities = {
 export const stations = {
   crossroads: 'Kreuzung',
   pond: 'Teich',
+  pasture: 'Weide',
   picnic: 'Picknick',
   brook: 'Bach',
   playground: 'Spielplatz',

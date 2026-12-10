@@ -19,8 +19,9 @@ export const placesToday = (today = []) => new Set(today.filter((s) => s !== 'cr
 // The play time is over and the child has been to enough places today: the friends get tired at the signpost.
 export const isTired = (msLeft, today = []) => msLeft <= 0 && placesToday(today) >= MIN_PLACES;
 
-// The sign each station is reached by: the brook lies on the way to the playground.
-export const SIGN_OF = { brook: 'playground' };
+// The sign each station is reached by: the brook lies on the way to the playground, and the pasture on the way
+// to the picnic meadow.
+export const SIGN_OF = { brook: 'playground', pasture: 'picnic' };
 export const signOf = (station) => SIGN_OF[station] ?? station;
 // The stations behind a sign, among those that are built.
 export const placesOf = (sign, built) => built.filter((id) => signOf(id) === sign);

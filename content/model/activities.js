@@ -171,51 +171,60 @@ export default [
     ],
   },
   {
-    // The meadow by the crossroads (docs/station-plans.md, the meadow): sheep, cows or blackbirds, one kind per
-    // visit. Animals come and go in two steps: first always one (N9 one more, one fewer), later several (N16
-    // add to, N17 take away); the skills' requirements keep that order. Hiding behind the shed and "what
-    // changed" only from about 5½.
+    // Coming and going (station 5a of the flow of 10 December 2026, at the pasture): sheep, cows or blackbirds,
+    // one kind per visit, and every animal on the meadow gets a piece of the apple (berries for blackbirds). How
+    // many are there? Then several come out of the shed or go in (N16 add to, N17 take away): how many are on the
+    // meadow now? The child's number is how many pieces the guest lays on the fence. One more and one fewer,
+    // blackbirds flying past and "what changed" are gone from here.
     id: 'meadow',
-    name: 'On the meadow',
-    station: 'crossroads',
+    name: 'Coming and going',
+    station: 'pasture',
     setting: 'meadow',
     twins: [],
     guests: [1, 1],
     ranges: [3, 5, 10],
-    occasions: ['Sheep, cows or blackbirds are on the meadow by the signpost today.', 'The friends watch the animals at the fence before they set off.'],
+    occasions: ['Sheep, cows or blackbirds are on the pasture today.', 'Somebody brought an apple for the animals: one piece for each.'],
     orders: [
-      // We count the animals first. Then they come and go, one or several at a time; which question the child
-      // gets (one more before several more) is the controller's choice. The orders let the numbers stay small
-      // (two become three and then one, one becomes three), and each of the rarer scenes (blackbirds flying past,
-      // hiding, what changed) comes early in one of them.
-      ['meadow.how-many', 'meadow.fly-past', 'meadow.one-comes', 'meadow.several-go', 'meadow.several-come', 'meadow.hide'],
-      ['meadow.how-many', 'meadow.hide', 'meadow.one-goes', 'meadow.several-come', 'meadow.one-comes', 'meadow.several-go'],
-      ['meadow.how-many', 'meadow.one-comes', 'meadow.one-goes', 'meadow.changed', 'meadow.several-go', 'meadow.fly-past'],
+      // We count the animals first. Then several come and several go, in either order.
+      ['meadow.how-many', 'meadow.several-come', 'meadow.several-go'],
+      ['meadow.how-many', 'meadow.several-go', 'meadow.several-come'],
     ],
     parents: {
-      why: 'When animals come and go, your child sees that one more or one fewer changes the number, and later that several do.',
-      tip: 'When you see birds or animals outside, ask: How many are there? And when one flies away, how many are left?',
+      why: 'When several animals come or go, your child sees how the number changes, and adds or takes away without writing a sum.',
+      tip: 'When you see birds or animals outside, ask: How many are there? And when two more come, how many are there now?',
     },
     open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the blackbirds hop about.' }],
-    end: 'the animals graze on, and the friends go back to the signpost',
+    end: 'the animals graze on, and the friends go on',
     events: [
-      { id: 'meadow.how-many', what: 'Sheep, cows or blackbirds are on the meadow. How many are there? Count each once.',
+      { id: 'meadow.how-many', what: 'Sheep, cows or blackbirds are on the meadow, and each gets a piece. How many are there? Count each once.',
         questions: [...ranged('N6:recognize'), ...ranged('N4:do'), ...ranged('N6:check')], layout: 'spread', required: true },
-      { id: 'meadow.fly-past', what: 'A few blackbirds fly past and land in the tree. How many were there?',
-        questions: ['N2:recognize'], layout: 'spread', arriving: true },
-      { id: 'meadow.one-comes', what: 'One more animal comes onto the meadow. How many are there now, or will there be?',
-        questions: [...ranged('N9-more:recognize'), ...ranged('N9-more:predict'), ...ranged('N9-more:check'), ...ranged('N9-more:do', [3, 5])],
-        layout: 'spread', arriving: true, required: true },
-      { id: 'meadow.one-goes', what: 'One animal goes into the shed or flies away. How many are there now, or will there be?',
-        questions: [...ranged('N9-fewer:recognize'), ...ranged('N9-fewer:predict'), ...ranged('N9-fewer:check')], layout: 'spread', arriving: true },
-      { id: 'meadow.several-come', what: 'Several animals come onto the meadow. How many are there now, or will there be?',
+      { id: 'meadow.several-come', what: 'Several animals come out of the shed. How many are on the meadow now, or will there be? One piece for each.',
         questions: [...ranged('N16:apply'), ...ranged('N16:predict'), ...ranged('N16:check'), ...ranged('N16:do', [3, 5])], layout: 'spread', arriving: true },
-      { id: 'meadow.several-go', what: 'Several animals go into the shed or fly away. How many are left, or will be?',
+      { id: 'meadow.several-go', what: 'Several animals go into the shed or fly away. How many are left on the meadow, or will be? One piece for each.',
         questions: [...ranged('N17:apply'), ...ranged('N17:predict'), ...ranged('N17:check')], layout: 'spread', arriving: true },
-      { id: 'meadow.hide', what: 'Some animals are behind the shed or in the tree. We know how many there are; how many are hidden?',
-        questions: ranged('N15:predict', [3, 5]), layout: 'spread', hidden: true },
-      { id: 'meadow.changed', what: 'While the friends look at the signpost, more animals come. Before there were some, now more: how many came?',
-        questions: ranged('N15:apply', [3, 5]), layout: 'spread', arriving: true },
+    ],
+  },
+  {
+    // Are all there (station 5b)? The farmer comes by and says how many sheep (or cows) he has. Some are behind the
+    // shed: how many are hidden (N15, from about 5½, which the controller decides)? They get their pieces by the
+    // shed, come out to eat, and Piko says: "Three here, two behind the shed. Five. They are all here."
+    id: 'all-there',
+    name: 'Are they all there?',
+    station: 'pasture',
+    setting: 'all-there',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5],
+    occasions: ['The farmer comes by: are all the sheep there?', 'Some sheep are behind the shed.'],
+    parents: {
+      why: 'Knowing the whole and seeing a part, your child works out the part that is hidden: the first step towards splitting numbers.',
+      tip: 'Hide some of five spoons under a cloth and ask: Five spoons, three are here. How many are under the cloth?',
+    },
+    open: [{ id: 'all-there.watch', what: 'The friends watch the animals come out from behind the shed.' }],
+    end: 'all the animals are there, and the farmer is glad',
+    events: [
+      { id: 'all-there.hide', what: 'The farmer says how many animals he has; some are behind the shed. How many are hidden? That many pieces go by the shed, and they come out to eat.',
+        questions: ranged('N15:predict', [3, 5]), layout: 'spread', hidden: true, required: true },
     ],
   },
   {

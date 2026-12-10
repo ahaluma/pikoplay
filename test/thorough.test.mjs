@@ -32,13 +32,13 @@ import buildStairs from '../src/stations/home/build-stairs.js';
 import softShapes from '../src/stations/home/soft-shapes.js';
 import softPatterns from '../src/stations/home/soft-patterns.js';
 import crossDitch from '../src/stations/pond/cross-ditch.js';
-import meadow from '../src/stations/crossroads/meadow.js';
+import meadow, { allThere } from '../src/stations/pasture/meadow.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
 import tidyTreehouse from '../src/stations/treehouse/tidy-treehouse.js';
 import playTreehouse from '../src/stations/treehouse/play-treehouse.js';
-const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'pick-flowers': pickFlowers, 'cross-meadow': crossMeadow, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow };
+const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'pick-flowers': pickFlowers, 'cross-meadow': crossMeadow, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'queue-slide': queueSlide, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow, 'all-there': allThere };
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {
