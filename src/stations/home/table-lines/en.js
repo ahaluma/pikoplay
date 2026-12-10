@@ -16,34 +16,9 @@ export default {
     [['a', "I'm hungry."], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming.'], ['b?', "Then let's lay the table."]],
     [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming soon.'], ['b?', "Then let's lay the table."]],
   ],
-  arriveAlone: [
-    [['a', "I'm hungry."], ['p', 'What are we having today?'], ['a', 'Soup. It smells good.'], ['b?', "Then let's lay the table."]],
-    [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', "Today we're having soup."], ['b?', "Let's lay the table."]],
-  ],
   hands: ['Our hands are washed. We can start.', 'Hands are clean. Off we go.'],
-  weAre: (people, visitors) => (visitors
-    ? `There are ${NUMBER[people]} of us, and ${visitors === 1 ? 'one more is' : `${NUMBER[visitors]} more are`} coming.`
-    : `There are ${NUMBER[people]} of us.`),
-
-  // ---------- The plates (Eulentour t.schrank, t.ichHoleTeller, t.brauchenTeller, t.platzLeer, t.zuViel, t.jederTeller)
-  cupboard: ['The plates are in the cupboard.', 'The plates are over there in the cupboard.'],
-  getPlates: ["I'll get the plates.", "I'll get them."],
-  getPlatesMine: [
-    [['p', 'Shall I get the plates?'], ['a', 'Yes, please.']],
-    [['p', 'Can I get the plates?'], ['a', "Yes. It's your turn."]],
-  ],
-  needPlates: (n) => `We need ${plates(n)}.`,
-  everyPlace: ['Every place has a plate.', "There's a plate at every place."],
-  needBecause: (people, visitors, n) => (visitors
-    ? `${cap(NUMBER[people])} of us and ${visitors === 1 ? 'one visitor' : `${NUMBER[visitors]} visitors`}. We need ${plates(n)}.`
-    : `There are ${NUMBER[people]} of us. We need ${plates(n)}.`),
-  missingPlates: (k) => (k === 1 ? "A plate is still missing here. I'll get it." : `${cap(NUMBER[k])} plates are still missing. I'll get them.`),
-  tooManyPlates: (k) => (k === 1 ? 'One plate is left over. It goes back.' : `${cap(NUMBER[k])} plates are left over. They go back.`),
-
   // ---------- The chairs (Eulentour t.fehltWas, t.ohneStuhl, t.stuehleJa, t.fehlenStuehle, t.fehltStuhl, t.holeStuehle)
   lookChairs: ['Have a look at the chairs at the table.', 'Look at the chairs at the table.'],
-  enoughSay: (yes) => (yes ? 'Yes, there are enough chairs.' : "No, there aren't enough chairs."),
-  noChair: 'This plate has no chair.',
   chairsMissingSay: (n) => (n === 1 ? 'One chair is missing.' : `${cap(NUMBER[n])} chairs are missing.`),
   getChairs: ["I'll get them from the wall.", "There are more chairs by the wall. I'll get them."],
   getChairsMine: [
@@ -52,7 +27,6 @@ export default {
   ],
   chairLeft: ['That chair was one too many. It goes back to the wall.', 'One chair is left over. It goes back to the wall.'],
   stillNoChair: ['This plate still has no chair.', 'One plate still has no chair.'],
-  everyChair: ['Every plate has a chair.', "Now there's a chair at every plate."],
   anotherChair: ["I'll get one more chair.", "We need another chair. I'll get it."],
 
   // ---------- The spoons (Eulentour t.loeffelRechts, t.legstLoeffel, t.dasRechts, t.fertig, t.dieserLinks, t.jetztRechts, t.alleRechtsJa)
@@ -70,52 +44,15 @@ export default {
   nowRight: 'Now they are all on the right.',
   allRight: 'All the spoons are on the right.',
 
-  // ---------- The napkins (Eulentour t.ohne2, t.eckig, t.tellerRund)
-  getNapkins: ["I'll put the napkins out.", "I'll get the napkins."],
-  getNapkinsMine: [
-    [['p', 'Shall I put the napkins out?'], ['a', 'Yes, please.']],
-    [['p', 'Can I get the napkins?'], ['a', "Yes. It's your turn."]],
-  ],
-  napkinsSquare: ['The napkins are square.', 'Look, the napkins have four corners.'],
-  shapes: { round: 'round', three: 'shaped like a triangle' },
-  thingSay: { dish: 'The plate.', napkin: 'The napkin.', sandwiches: 'The sandwiches.' },
-  shapeIs: { dish: 'The plate is round.', napkin: 'The napkin has four corners.', sandwiches: 'The sandwiches have three corners.' },
-  laidQuietly: ['Now the table is laid.', 'There. The table is laid.'],
-
   // ---------- The doorbell (Eulentour t.klingelt, t.komm, t.kommt, t.nochJemand, t.jetztTeller, t.setzt)
   ring: ["The doorbell is ringing. I'll open the door.", "Ding dong! I'll open the door."],
   hello: ['{hello}'],
   welcome: ["How nice that you're here. Come in.", '{hello} Come in.'],
   welcomeAll: ["How nice that you're all here. Come in.", '{hello} Come in.'],
-  cameAlong: ['Someone else has come along too.', 'I brought a friend along. Is that all right?'],
-  surprise: ['{hello} I was just passing by.', '{hello} Something smells good here.'],
-  ofCourse: ['Come in. Eat with us.', "{hello} Come in, there's enough soup."],
-  needPlatesNow: (n) => `Now we need ${plates(n)}.`,
-  platesBack: (k) => (k === 1 ? 'Then one plate goes back.' : `Then ${NUMBER[k]} plates go back.`),
-  cameIn: (m, k, n) => `${cap(NUMBER[m])} live here, and ${NUMBER[k]} came in. That makes ${NUMBER[n]}.`,
-  sitDown: ["Sit down. There's a place for everyone.", 'Come, sit down.'],
-
-  // ---------- Sitting down (Eulentour t.sitzen, t.kommenNochSind, t.kommtNoch1)
-  sittingAlready: (k) => (k === 1 ? "I'm sitting already." : `${cap(NUMBER[k])} of us are sitting already.`),
-  comingSay: (n) => (n === 1 ? 'One more is coming.' : `${cap(NUMBER[n])} more are coming.`),
-  emptyChairs: 'These chairs are still empty.',
-  comeSit: ['Come and sit with us.', 'Come, sit down too.'],
-
   // ---------- The meal (Eulentour t.appetit, t.warm.Suppe, t.schmeckt)
   appetite: ['Enjoy your meal.', 'Enjoy!'],
   warm: ['The soup is nice and warm.', 'Mmm, warm soup.'],
   tastes: ['Thank you. It tastes good.', 'This soup is good.'],
-
-  // ---------- The cake (Eulentour t.geschnitten, t.fuerDich, t.jederHat, t.jederEins, t.ohneKuchen, t.kuchenGut)
-  cakeToo: ["And now there's cake.", "There's cake for dessert."],
-  cut: (n) => `I have cut ${NUMBER[n]} pieces.`,
-  eachGetsSay: (k) => (k === 1 ? 'Everyone gets one piece.' : `Everyone gets ${NUMBER[k]} pieces.`),
-  eachHasSay: (k) => (k === 1 ? 'Everyone has one piece.' : `Everyone has ${NUMBER[k]} pieces.`),
-  notSame: 'Not everyone has the same number.',
-  stillOnCake: 'There are still pieces on the cake plate.',
-  oneForYou: 'One for you.',
-  cakeGood: ['The cake tastes good.', 'Mmm, good cake.'],
-  cakeQuiet: ['A piece of cake for everyone.', 'And a piece of cake for everyone.'],
 
   // ---------- Going home (Eulentour t.ab.*, z.bisMorgenGast, z.raus, z.rausJa)
   thanks: ['Thank you for the meal.', 'It was lovely at your house.'],
@@ -124,4 +61,37 @@ export default {
     [['a', "I'm full."], ['p', 'Shall we go out again?'], ['a', "Yes. Let's go back to the crossroads."]],
     [['a', 'That was a lovely meal.'], ['p', 'Where are we going now?'], ['a', 'Out again, to the crossroads.']],
   ],
+
+  // ---------- A plate for everybody as a ladder (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js):
+  // the child puts plates on the dresser, then everybody takes one. Never "you did …": the guest speaks of itself.
+  platesLadder: {
+    problem: ['Everybody should sit at the table with a plate.', 'Everybody needs a plate, our visitors too.'],
+    askGuest: (g) => [`${g}, can you get the plates from the cupboard?`, `${g}, would you put the plates on the dresser?`],
+    guestUnsure: ['How many, though? I need to know how many of us there are.', "Hmm, how many are we now, with our visitors? Otherwise I don't know how many plates."],
+    tryFirst: ["I'll put some plates out.", "I'll get some plates."],
+    claimEnough: ["That's enough for everybody.", "I think that's enough."],
+    right: (yes) => (yes ? "Yes, they're enough." : "No, they're not enough."),
+    noticeMine: "I haven't got a plate!",
+    noticeOther: (n) => `${cap(String(n))} hasn't got a plate yet!`,
+    noticeSeveral: (k) => `${cap(NUMBER[k])} of us haven't got a plate yet!`,
+    noticeLeft: (k) => (k === 1 ? "There's still a plate on the dresser." : `There are still ${NUMBER[k]} plates on the dresser.`),
+    fits: ['Now everybody has a plate.', 'Every place has a plate.'],
+    mistake: { guessed: ['Oh, I forgot our visitors.', 'Oops, I only guessed.'], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
+    hintHowMany: ["I'd need to know how many of us there are first.", 'How many are we, anyway, with our visitors?'],
+    hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
+    hintEach: ["Who has a plate already, and who hasn't?", 'Who has got one already?'],
+    eachTogether: ["Come on, let's give everybody their plate. One for you, one for you.", "Let's bring each of us a plate. One for this one, one for that one."],
+    total: (n) => `We are ${NUMBER[n]}.`,
+    needN: (n) => `We are ${NUMBER[n]}, so we need ${plates(n)}.`,
+    addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),
+    takeN: (k) => (k === 1 ? "Then I'll put one back." : `Then I'll put ${NUMBER[k]} back.`),
+    putOutN: (n) => `Then I'll get ${plates(n)}.`,
+    putBack: (k) => (k === 1 ? "One is too many. I'll put it back." : `${cap(NUMBER[k])} are too many. I'll put them back.`),
+    fetchMore: 'Can you get more plates from the cupboard?',
+    getMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${NUMBER[k]} more.`),
+    keepIt: 'They go back into the cupboard.',
+    result: (n) => `We are ${NUMBER[n]}, ${plates(n)}. Everybody has one.`,
+  },
+  // How many chairs were missing (from 6): what was at the table, and what came.
+  chairsResult: (n, m, k) => `${cap(plates(n))}, ${NUMBER[m]} chairs were there. ${k === 1 ? 'One was' : `${cap(NUMBER[k])} were`} missing. Now everybody sits.`,
 };

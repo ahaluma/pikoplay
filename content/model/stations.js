@@ -128,8 +128,8 @@ export default [
         guests(1, 1),
         // How many eggs the recipe needs: two or three, four or five, up to eight (docs/station-plans.md).
         { id: 'eggs', what: 'eggs the recipe needs', from: 2, to: 8, learning: true },
-        // How many sit at the table in the end, after the doorbell (at least one more than we are at home).
-        { id: 'table', what: 'places at the table in the end', from: 3, to: 5, learning: true },
+        // How many sit at the table, the visitors who rang included (we are three, so four or five).
+        { id: 'table', what: 'places at the table, visitors included', from: 4, to: 5, learning: true },
         // How many steps the staircase up to the platform in the jumping room has: three for the youngest, four or five later.
         { id: 'steps', what: 'steps up to the platform', from: 3, to: 5, learning: true },
         // How many shapes of soft blocks there are in the jumping room: sphere and cube, then the cylinder, then the cuboid.
