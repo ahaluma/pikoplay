@@ -5,6 +5,7 @@
 //   ?fast  everything at 3 % of the time    ?mute  captions instead of speech    ?lang=de  in that language
 //   ?run=<id>  a parent plays a thorough run (src/core/thorough.js) instead of a child: every question once,
 //              no play time, nothing counts for any child; the report is in the parents' area
+//   ?try=<age> a new run of all places for that age, then as ?run=<id>: parents play before there is a child
 //
 // The cards are in the device's language; while a child plays, the child's own language holds
 // (docs/languages.md).
@@ -19,8 +20,8 @@ import { STATION_IDS, PLACE_IDS, TREEHOUSE, loadStation, stationsNow, DAY_START 
 import { SIGNS } from '../stage/backdrops/crossroads.js';
 import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, invites } from './day.js';
 import { load, update, runById, keepRun } from './storage.js';
-import { thoroughPlan, afterVisit, openCount } from '../core/thorough.js';
-import { childById, timeLeft, addPlayTime, today } from './children.js';
+import { thoroughPlan, afterVisit, openCount, newRun } from '../core/thorough.js';
+import { childById, timeLeft, addPlayTime, today, AGES } from './children.js';
 import { face } from './faces.js';
 import { enterFullscreen, KeepAwake } from './screen.js';
 import { registerOffline } from './offline.js';
@@ -53,10 +54,27 @@ function home() {
        <a class="corner parents" href="parents.html" aria-label="${t('game.forParents')}">${PARENTS}<span>${t('nav.parents')}</span></a>
        <a class="corner site" href="./" aria-label="${t('game.website')}">${HOUSE}</a>`
     : `<div class="empty">${face('piko', { label: 'Piko' })}<h1>PikoPlay</h1><p>${t('game.empty')}</p>
-       ${homeScreenTip()}<a class="big" href="parents.html#add">${t('game.add')}</a><a class="small" href="./">${t('game.about')}</a></div>`;
+       ${homeScreenTip()}<a class="big" href="parents.html#add">${t('game.add')}</a>${tryYourself()}<a class="small" href="./">${t('game.about')}</a></div>`;
   app.insertAdjacentHTML('beforeend', silentNote());
   keepAddressLanguage(app);
   for (const b of app.querySelectorAll('.child')) b.addEventListener('click', () => start(b.dataset.id));
+}
+
+// Before the first child, parents can play it themselves right away (docs/frame.md#playing-it-yourself): one
+// button per age starts a run of all places, as "Play it yourself" in the parents' area does.
+const tryYourself = () => `<div class="try"><p>${t('game.try')}</p>
+  <div class="ages">${AGES.map((age) => `<a class="age" href="play.html?try=${age}">${t('overview.years', { age })}</a>`).join('')}</div></div>`;
+
+// ?try=<age>: a new run of all places, kept like one started in the parents' area; the address becomes ?run=<id>,
+// so loading the page again goes on with the same run instead of starting another.
+function tryRun(age) {
+  if (!AGES.includes(age)) return home();
+  const run = newRun(model, { age, stations: STATION_IDS });
+  update((d) => keepRun(d, run));
+  params.delete('try');
+  params.set('run', run.id);
+  history.replaceState(null, '', `${location.pathname}?${params}`);
+  runScreen(run.id);
 }
 
 // A note for the parents where the game would stay silent: an app's built-in browser, or a browser without
@@ -362,4 +380,5 @@ async function runVisit(id) {
 translatePage();
 registerOffline();
 if (params.get('run')) runScreen(params.get('run'));
+else if (params.get('try')) tryRun(Number(params.get('try')));
 else home();
