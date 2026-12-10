@@ -79,18 +79,16 @@ export default [
       'build-stairs.order': () => null,
     },
   }),
-  // Shapes in the jumping room: how many shapes of soft blocks there are (2 to 4) and how often we jump at the end
-  // (three, then five). Which blocks lie where is the script's business.
+  // A tall tower in the jumping room (16): how many shapes of soft blocks there are (2 to 4). Which blocks lie where
+  // is the script's business.
   sequence({
     activity: 'soft-shapes',
-    start: ({ shapes = 2, range = 3 }) => ({ shapes, jumps: range >= 5 ? 5 : 3 }),
-    samples: [{ guests: 1, shapes: 2, range: 3 }, { guests: 1, shapes: 4, range: 5 }, { guests: 1, shapes: 3, range: 5 }],
-    numberOf: (w) => w.jumps,
+    start: ({ shapes = 2 }) => ({ shapes }),
+    samples: [{ guests: 1, shapes: 2 }, { guests: 1, shapes: 4 }, { guests: 1, shapes: 3 }],
+    numberOf: () => null,
     number: {
-      'soft-shapes.sort': () => null,
-      'soft-shapes.which': () => null,
+      'soft-shapes.tower': () => null,
       'soft-shapes.roll': () => null,
-      'soft-shapes.stack': () => null,
     },
   }),
   // Snakes in the jumping room: how often we jump at the end (three, then five). Which snakes are laid is the

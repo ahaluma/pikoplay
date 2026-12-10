@@ -64,6 +64,20 @@ export default {
   nowRolls: 'Jetzt rollt er!',
 
   // ---------- Können wir einen draufstellen?
+  // ---------- Ein hoher Turm (16)
+  arriveTower: [
+    [['a', 'Juhu, das Hüpfzimmer!'], ['a', 'Schau mal, die weichen Blöcke.'], ['p', 'Was bauen wir damit?'], ['b?', 'Einen ganz hohen Turm!']],
+    [['a', 'Hier liegen die weichen Blöcke.'], ['p', 'Bauen wir einen Turm?'], ['a', 'Au ja. So hoch wie möglich!']],
+  ],
+  towerHigh: ['Wir bauen einen hohen Turm. Hier soll er stehen.', 'Hier bauen wir den Turm, so hoch es geht.'],
+  bottomSay: (k) => `${gross(FORM[k].nom)}.`,
+  bottomClaim: (k) => `${gross(FORM[k].nom)} kommt nach unten. Darauf können wir gut bauen.`,
+  flatBottom: ['Unten brauchen wir einen Block, der oben flach ist.', 'Für unten brauchen wir einen Block mit einer flachen Seite oben.'],
+  pikoCube: ['Ich nehme den Würfel. Der ist oben flach.', 'Schau, der Würfel. Der ist oben flach.'],
+  rollsOff: ['Und die Kugel rollt weg.', 'Die Kugel rollt einfach weg.'],
+  stackMistake: ['Oh. Darauf hält ja nichts.', 'Ach so, darauf bleibt nichts liegen.'],
+  higher: ['Und jetzt immer höher.', 'Jetzt kommen die anderen Blöcke obendrauf.'],
+  knockDown: ['So ein hoher Turm! Und jetzt: umwerfen!', 'Der Turm ist fertig. Eins, zwei, drei: umwerfen!'],
   tower: ['Wir bauen einen kleinen Turm.', 'Ich möchte einen kleinen Turm bauen.'],
   holdUp: ['Ich habe noch einen kleinen Würfel. Wohin damit?', 'Wo stelle ich diesen Würfel drauf?'],
   onThis: 'Auf den hier.',

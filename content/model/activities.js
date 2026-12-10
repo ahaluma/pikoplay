@@ -828,35 +828,29 @@ export default [
   },
   {
     id: 'soft-shapes',
-    name: 'Shapes in the jumping room',
+    name: 'A tall tower',
     station: 'home',
     setting: 'soft-shapes',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5],
-    occasions: ['The soft blocks lie all over the jumping room. Let us tidy them into the baskets.', 'Before we jump, the soft blocks go into their baskets.'],
+    ranges: [],
+    occasions: ['The soft blocks are in the jumping room. Let us build a tall tower.', 'We want to build a tower as tall as we can.'],
     orders: [
-      // The blocks into their baskets by shape, which block is which, does it roll, can we stack it, then jumping.
-      ['soft-shapes.sort', 'soft-shapes.which', 'soft-shapes.roll', 'soft-shapes.stack', 'soft-shapes.jump'],
-      ['soft-shapes.sort', 'soft-shapes.stack', 'soft-shapes.which', 'soft-shapes.roll', 'soft-shapes.jump'],
+      // The main task (16): which block goes at the bottom, then the tower grows and is knocked over onto the mat.
+      // Above it, from 6: does this block roll down the slope?
+      ['soft-shapes.tower', 'soft-shapes.roll'],
     ],
     parents: {
-      why: 'Spheres roll, cubes stand still: children learn the shapes of solids by handling them, sorting them and trying them out.',
-      tip: 'Collect a ball, a box and a tin and ask: Which one rolls? Which one can we put something on?',
+      why: 'Spheres roll, cubes stand still: building a tower, children find out which shapes can carry others.',
+      tip: 'Build a tower together and ask: Which block goes at the bottom? Why does the ball not work?',
     },
     open: [],
-    end: 'the soft blocks are in their baskets, and everybody jumps wildly on the mat',
+    end: 'the tower stands tall, and everybody knocks it over onto the mat',
     events: [
-      { id: 'soft-shapes.sort', what: 'The soft blocks lie all over the floor. Each shape has its basket. Which basket does this block go in?',
-        questions: ['P1:do', 'P1:recognize'], layout: 'spread', required: true },
-      { id: 'soft-shapes.which', what: 'One block of each shape stands in a row. Which block is round all over? Somebody says: that is a cube. Is that right?',
-        questions: ['S4:recognize', 'S4:check'], layout: 'row' },
-      { id: 'soft-shapes.roll', what: 'A block is put on top of the soft slope. Will it roll down?',
+      { id: 'soft-shapes.tower', what: 'We build a tall tower. Which block goes at the bottom (or the guest says which)? It is tried: on a sphere or a cone the next block tumbles off. Then Piko says the bottom needs a flat top; then Piko puts the cube there.',
+        questions: ['G8:recognize', 'G8:check'], layout: 'row', required: true },
+      { id: 'soft-shapes.roll', what: 'From 6: a block is put on top of the soft slope. Will it roll down?',
         questions: ['G8:predict'], layout: 'row' },
-      { id: 'soft-shapes.stack', what: 'We build a tower. Which block can we put another block on? Somebody says: we can put one on the sphere. Is that right?',
-        questions: ['G8:recognize', 'G8:check'], layout: 'row' },
-      { id: 'soft-shapes.jump', what: 'All blocks are tidied away. Now everybody jumps wildly on the mat. Jump three times!',
-        questions: ranged('N5:do', [3, 5]), layout: 'row', required: true },
     ],
   },
   {

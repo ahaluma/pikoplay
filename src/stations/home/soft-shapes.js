@@ -1,19 +1,21 @@
-// Shapes in the jumping room (content/model/activities.js): home, new in PikoPlay (plans/kinderzimmer-huepfzimmer-
-// plan.md, part 2 B). The soft blocks lie all over the jumping room: spheres and cubes, later cylinders and
-// cuboids too. They go into their baskets by shape. Then the friends take one of each out again: which block is
-// which, does it roll down the soft slope, can we put another block on it. When everything is tidy, everybody
-// jumps wildly on the big mat.
+// A tall tower in the jumping room (16; plans/hauptaufgabe-stufen-konzept.md, home), new in PikoPlay. Soft blocks:
+// spheres and cubes, later cylinders, cones and cuboids. We build a tall tower: which block goes at the bottom? The
+// block the child picks is tried at the bottom, and a block put on a round or pointed one tumbles down (a sphere
+// rolls away); Piko says what the bottom needs, then puts the cube there. The tower grows, and at the end everybody
+// knocks it over onto the mat. Above it, from 6: does this block roll down the soft slope? Sorting into baskets is
+// tidying up (14a), and jumping on the mat ends the snakes of soft blocks (soft-patterns.js), whose jump is here.
 //
-// Nobody judges an answer. Every answer plays out: a block in the wrong basket stays there until somebody looks
-// (a sphere rolls out by itself); the block the child points at is lifted and named; the block on the slope is let
-// go and rolls or stays; the little cube is put on the block the child picked and stays or falls off; the player's
-// character jumps as often as the child taps, and a friend counts along (docs/concept.md, "Every answer counts").
+// Nobody judges an answer. Every answer plays out: the block the child picks stands at the bottom until the next
+// one tumbles off it; the block on the slope is let go and rolls or stays (docs/concept.md, "Every answer counts").
 import { SOLIDS } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut, asks } from './go-out.js';
 import { LINES } from './shapes-lines.js';
 import PHRASINGS from './shapes-phrasings.js';
 import { OFF, PLAY_STAND, ON_MAT, BASKET, SOLID_AT, ROW, SLOPE, SOFT_PICTURES as P, SOFT_SIZE as SIZE } from './scene.js';
+
+// Where the tower is built: at the end of the row of blocks, before the mat.
+const TOWER = ROW[4];
 
 const L = () => linesFor(LINES);
 
@@ -62,14 +64,14 @@ async function putAway(ctx) {
 async function takeOut(ctx, id, kind, to, { lying = false, ms = 400 } = {}) {
   // A shape that has no basket today (the cone) is brought in from the side, and goes back there.
   const j = ctx.v.kinds.indexOf(kind);
-  await ctx.stage.add(id, P.solid(kind, ctx.v.colour[kind] ?? 0, lying), j >= 0 ? BASKET[j] : OFF.left, { size: SIZE.solid, layer: 'things' });
+  await ctx.stage.add(id, P.solid(kind, ctx.v.colour[kind] ?? 0, lying), j >= 0 ? BASKET[j] : SOLID_AT[7], { size: SIZE.solid, layer: 'things' });
   await ctx.stage.move(id, to, ms);
   ctx.v.out.set(id, kind);
 }
 async function backIn(ctx) {
   for (const [id, kind] of ctx.v.out) {
     const j = ctx.v.kinds.indexOf(kind);
-    await ctx.stage.move(id, j >= 0 ? BASKET[j] : OFF.left, 200);
+    await ctx.stage.move(id, j >= 0 ? BASKET[j] : SOLID_AT[7], 200);
     ctx.stage.remove(id);
   }
   ctx.v.out.clear();
@@ -77,127 +79,9 @@ async function backIn(ctx) {
 
 const events = {};
 
-// Every shape has its basket: put the blocks away (P1 do), or which basket does this one go in (P1 recognize)?
-events['soft-shapes.sort'] = {
-  async show(ctx) {
-    await tell(ctx, 'eachBasket');
-    const block = ctx.pick(onFloor(ctx));
-    return { block, holder: ctx.friend(), vars: { things: L().things.blocks } };
-  },
-  async prepare(ctx, type) {
-    if (type !== 'P1:recognize') return;
-    const { block, holder } = ctx.facts;
-    await ctx.stage.move(blockId(block.i), { x: PLAY_STAND[holder].x + 30, y: PLAY_STAND[holder].y - 40 }, 400);
-    ctx.stage.point?.(blockId(block.i));
-    await tell(ctx, 'whereTo', holder);
-  },
-  questions: {
-    'P1:do': (ctx) => ({
-      answer: {
-        kind: 'feed', things: () => onFloor(ctx).map((b) => blockId(b.i)), targets: () => ctx.v.kinds.map((_, j) => basketId(j)),
-        until: () => !onFloor(ctx).length,
-        onFeed: async (id, target) => { await intoBasket(ctx, ctx.v.blocks[Number(id.split('-')[1])], Number(target.split('-')[1]), 250); },
-      },
-      check: () => ctx.v.blocks.every((b) => b.basket === basketOf(ctx, b)),
-    }),
-    'P1:recognize': (ctx) => ({
-      who: ctx.facts.holder,
-      answer: { kind: 'pick', ids: ctx.v.kinds.map((_, j) => basketId(j)) },
-      correct: basketId(basketOf(ctx, ctx.facts.block)),
-      say: (id) => L().toBasket[name(ctx.v.kinds[Number(id.split('-')[1])])], pointAt: (id) => id,
-    }),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v, { block } = ctx.facts;
-    if (result?.type === 'P1:recognize') {
-      // The block goes into the basket the child picked; a friend looks at it.
-      const j = result.mine && result.value ? Number(result.value.split('-')[1]) : basketOf(ctx, block);
-      await intoBasket(ctx, block, j);
-      if (j !== basketOf(ctx, block)) await checkBaskets(ctx, ctx.shower());
-      await tell(ctx, 'rest');
-      await putAway(ctx);
-      return;
-    }
-    const byHand = result?.mine && result.type === 'P1:do' && !result.none;
-    if (!byHand) {
-      // Nobody asked, or nothing done: everybody puts the blocks away, shape by shape.
-      for (const [j, kind] of v.kinds.entries()) {
-        await ctx.anyone(L().kindTogether[name(kind)]);
-        for (const b of onFloor(ctx).filter((x) => basketOf(ctx, x) === j)) await intoBasket(ctx, b, j, 200);
-      }
-      return;
-    }
-    await putAway(ctx);
-    if (v.blocks.every((b) => b.basket === basketOf(ctx, b))) { await tell(ctx, 'allIn'); return; }
-    await ctx.lookTogether();
-    await checkBaskets(ctx, ctx.shower());
-    await tell(ctx, 'allIn');
-  },
-};
-
-// One block of each shape stands in a row: which one is the sphere (S4 recognize)? Somebody holds one up and says
-// what it is: is that right (S4 check)?
-const rowId = (k) => `row-${k}`;
-events['soft-shapes.which'] = {
-  async show(ctx) {
-    const v = ctx.v;
-    await tell(ctx, 'takeOut');
-    const order = v.kinds.map((k) => [ctx.random(), k]).sort((a, b) => a[0] - b[0]).map(([, k]) => k);
-    for (const [i, kind] of order.entries()) await takeOut(ctx, rowId(kind), kind, ROW[i]);
-    const target = ctx.pick(v.kinds), held = ctx.pick(v.kinds);
-    // Half the time the claim is right; otherwise another shape of the room.
-    const others = v.kinds.filter((k) => k !== held);
-    const claimed = ctx.random() < 0.5 || !others.length ? held : ctx.pick(others);
-    return { order, target, held, claimed, holder: ctx.friend(), vars: { place: L().shape[name(target)] } };
-  },
-  async prepare(ctx, type) {
-    const f = ctx.facts;
-    if (type !== 'S4:check') return;
-    const i = f.order.indexOf(f.held);
-    await ctx.stage.move(rowId(f.held), { x: ROW[i].x, y: ROW[i].y - 40 }, 350);
-    ctx.claimant = f.holder;
-  },
-  questions: {
-    'S4:recognize': (ctx) => ({
-      answer: { kind: 'pick', ids: ctx.facts.order.map(rowId) },
-      correct: rowId(ctx.facts.target), say: () => L().thisOne, pointAt: (id) => id,
-    }),
-    'S4:check': (ctx) => ({
-      who: ctx.facts.holder, claim: L().claim(name(ctx.facts.claimed)),
-      answer: { kind: 'yesno' }, correct: ctx.facts.claimed === ctx.facts.held, say: (yes) => L().rightSay(yes),
-    }),
-  },
-  async reveal(ctx, result) {
-    const f = ctx.facts;
-    if (result?.type === 'S4:check') {
-      // The one who checks names the block that is held up, and says what makes it that shape.
-      const who = ctx.shower();
-      if (!(result.mine && ctx.agreed && f.claimed === f.held)) await ctx.say(who, L().thatIs(name(f.held)));
-      await ctx.say(who, L().about[name(f.held)]);
-    } else {
-      // The block the child pointed at is lifted and named; the sphere (or the one asked for) is shown.
-      const picked = result?.mine && result.value ? Number(result.value.split('-')[1]) : f.target;
-      const who = ctx.shower();
-      if (picked !== f.target) {
-        const i = f.order.indexOf(picked);
-        await ctx.stage.move(rowId(picked), { x: ROW[i].x, y: ROW[i].y - 40 }, 350);
-        await ctx.say(who, L().thatIs(name(picked)));
-        ctx.stage.point?.(rowId(f.target));
-        await ctx.say(who, L().isHere(name(f.target)));
-      } else if (!(result && ctx.agreed)) {
-        ctx.stage.point?.(rowId(f.target));
-        await ctx.say(who, L().isHere(name(f.target)));
-      }
-      await ctx.say(who, L().about[name(f.target)]);
-    }
-    ctx.claimant = null;
-    await tell(ctx, 'backIn');
-    await backIn(ctx);
-  },
-};
-
-// A block is put on top of the soft slope: will it roll down (G8 predict)? It is let go and rolls, or stays.
 const SPHERE = SOLIDS.indexOf('sphere'), CUBE = SOLIDS.indexOf('cube'), CYLINDER = SOLIDS.indexOf('cylinder'), CUBOID = SOLIDS.indexOf('cuboid'), CONE = SOLIDS.indexOf('cone');
+
+// The level up (from 6): a block is put on top of the soft slope. Will it roll down (G8 predict)?
 events['soft-shapes.roll'] = {
   async show(ctx) {
     const v = ctx.v;
@@ -241,66 +125,106 @@ events['soft-shapes.roll'] = {
   },
 };
 
-// We build a tower: which block can we put another block on (G8 recognize)? Somebody says: on this one. Is that
-// right (G8 check)? The little cube is put on top, and stays or falls off.
+// The main task (16): we build a tall tower. Which block goes at the bottom (G8 recognize), or the guest says which
+// one (G8 check)? The block is tried at the bottom: on a round one or a pointed one the next block tumbles down,
+// and a sphere rolls away. The levels down are help within the visit: Piko says what the bottom needs (flat on
+// top) and the child picks again; still not, it is tried once more, and Piko puts the cube at the bottom. Then the
+// tower grows block by block, and at the end everybody knocks it over onto the mat.
 const standId = (k) => `stand-${k}`;
-events['soft-shapes.stack'] = {
+const HEIGHT = { [SPHERE]: 40, [CUBE]: 40, [CYLINDER]: 40, [CUBOID]: 28, [CONE]: 36 };
+const pikoRole = (ctx) => (ctx.roles.includes('piko') ? 'piko' : ctx.friend());
+const guestRole = (ctx) => (ctx.roles.includes('guest') ? 'guest' : ctx.friend());
+// Where the k-th block of the tower stands (0 at the bottom), given the kinds below it.
+const towerAt = (ctx, kind) => {
+  const below = ctx.v.tower.reduce((h, k) => h + HEIGHT[k], 0);
+  return { x: TOWER.x, y: TOWER.y + 20 - below - HEIGHT[kind] / 2 };
+};
+events['soft-shapes.tower'] = {
   async show(ctx) {
     const v = ctx.v;
-    await tell(ctx, 'tower');
-    const kinds = [SPHERE, CUBE, ...(v.kinds.includes(CYLINDER) ? [CYLINDER, CONE] : [])];
-    const order = kinds.map((k) => [ctx.random(), k]).sort((a, b) => a[0] - b[0]).map(([, k]) => k);
-    for (const [i, kind] of order.entries()) await takeOut(ctx, standId(kind), kind, ROW[i]);
-    const holder = ctx.friend();
-    await ctx.stage.add('topper', P.solid(CUBE, (v.colour[CUBE] + 1) % 5, false), { x: PLAY_STAND[holder].x + 30, y: PLAY_STAND[holder].y - 40 }, { size: SIZE.solid, layer: 'things', scale: 0.7 });
-    await tell(ctx, 'holdUp', holder);
-    return { order, holder, claimed: ctx.pick(order) };
+    await tell(ctx, 'towerHigh');
+    ctx.stage.point?.('tower-spot');
+    const claimed = ctx.pick(v.order);
+    return { claimed, builder: ctx.roles.includes('guest') ? 'guest' : null };
   },
   async prepare(ctx, type) {
-    if (type === 'G8:check') {
-      ctx.claimant = ctx.facts.holder;
-      ctx.stage.point?.(standId(ctx.facts.claimed));
-    }
+    if (type === 'G8:check') ctx.stage.point?.(standId(ctx.facts.claimed));
   },
   questions: {
     'G8:recognize': (ctx) => ({
-      answer: { kind: 'pick', ids: ctx.facts.order.map(standId) },
+      answer: { kind: 'pick', ids: ctx.v.order.map(standId) },
       correct: standId(CUBE), check: (id) => id !== null && id !== undefined && STACKS(Number(String(id).split('-')[1])),
-      say: () => L().onThis, pointAt: (id) => id,
+      say: (id) => L().bottomSay(name(Number(String(id).split('-')[1]))), pointAt: (id) => id,
     }),
-    'G8:check': (ctx) => ({
-      who: ctx.facts.holder, claim: L().stackClaim(name(ctx.facts.claimed)),
+    'G8:check': (ctx) => (ctx.facts.builder ? {
+      who: 'guest', claim: L().bottomClaim(name(ctx.facts.claimed)),
       answer: { kind: 'yesno' }, correct: STACKS(ctx.facts.claimed), say: (yes) => L().rightSay(yes),
-    }),
+    } : null),
   },
   async reveal(ctx, result) {
-    const f = ctx.facts;
-    // Where the little cube is tried first: on the block the child picked, or the one claimed, or the cube.
+    const v = ctx.v, f = ctx.facts, piko = pikoRole(ctx);
+    // Which block is tried at the bottom first: the one the child picked, the one the guest said, or the cube.
     let first = CUBE;
-    if (result?.type === 'G8:recognize' && result.mine && result.value) first = Number(result.value.split('-')[1]);
+    if (result?.type === 'G8:recognize' && result.mine && result.value) first = Number(String(result.value).split('-')[1]);
     if (result?.type === 'G8:check') first = f.claimed;
-    const on = async (kind) => {
-      const i = f.order.indexOf(kind);
-      await ctx.stage.move('topper', { x: ROW[i].x, y: ROW[i].y - 36 }, 450);
-      return i;
-    };
-    const who = ctx.shower();
-    if (!STACKS(first)) {
-      const i = await on(first);
-      // It tumbles down onto the soft floor.
-      await ctx.stage.move('topper', { x: ROW[i].x + 34, y: ROW[i].y + 18 }, 300);
-      await ctx.say(who, L().falls(name(first)));
-      first = f.order.find(STACKS) ?? CUBE;
+    const byHand = result?.mine && result.type === 'G8:recognize';
+    let bottom = await tryBottom(ctx, first);
+    if (bottom === null && byHand) {
+      // Level 1: Piko says what the bottom needs, and the child picks again (not scored).
+      await tell(ctx, 'flatBottom', piko);
+      const again = await ctx.stage.answer({ kind: 'pick', ids: v.order.filter((k) => k !== first && !v.gone.has(k)).map(standId), wait: 15000 });
+      if (again) {
+        const k = Number(String(again).split('-')[1]);
+        await ctx.say('player', L().bottomSay(name(k)));
+        bottom = await tryBottom(ctx, k);
+      }
     }
-    await on(first);
-    await ctx.say(who, L().holds(name(first)));
+    if (bottom === null) {
+      // Level 2 tried; now Piko puts the cube at the bottom.
+      if (byHand) await ctx.lookTogether();
+      await tell(ctx, 'pikoCube', piko);
+      bottom = await tryBottom(ctx, CUBE, { quiet: true });
+    }
+    if (result?.type === 'G8:check' && !STACKS(f.claimed)) await tell(ctx, 'stackMistake', 'guest');
+    // The tower grows: the blocks from the floor go on top, one after the other.
+    await tell(ctx, 'higher');
+    for (const id of [...v.floor]) {
+      const kind = v.pile[id];
+      await ctx.stage.move(id, towerAt(ctx, kind), 350);
+      v.tower.push(kind);
+      v.floor = v.floor.filter((x) => x !== id);
+      v.towerIds.push(id);
+    }
     await tell(ctx, 'towerStands');
-    ctx.claimant = null;
-    ctx.stage.remove('topper');
-    await tell(ctx, 'backIn');
-    await backIn(ctx);
+    v.built = true;
   },
 };
+// The block of this kind stands at the bottom, and a cube is put on it: it stays (the block stays at the bottom and
+// is returned), or it tumbles down (null; a sphere rolls away a little, and the block goes back in the row).
+async function tryBottom(ctx, kind, { quiet = false } = {}) {
+  const v = ctx.v, id = standId(kind), i = v.order.indexOf(kind);
+  await ctx.stage.move(id, towerAt(ctx, kind), 400);
+  if (STACKS(kind)) {
+    v.tower.push(kind);
+    v.towerIds.push(id);
+    if (!quiet) {
+      await ctx.stage.add('topper', P.solid(CUBE, (v.colour[CUBE] + 1) % 5, false), { x: TOWER.x, y: TOWER.y + 20 - HEIGHT[kind] - 16 }, { size: SIZE.solid, layer: 'things', scale: 0.7 });
+      await ctx.say(ctx.shower(), L().holds(name(kind)));
+      ctx.stage.remove('topper');
+    }
+    return kind;
+  }
+  await ctx.stage.add('topper', P.solid(CUBE, (v.colour[CUBE] + 1) % 5, false), { x: TOWER.x, y: TOWER.y + 20 - HEIGHT[kind] - 16 }, { size: SIZE.solid, layer: 'things', scale: 0.7 });
+  await ctx.stage.move('topper', { x: TOWER.x + 40, y: TOWER.y + 26 }, 300);
+  ctx.stage.remove('topper');
+  await ctx.say(ctx.shower(), L().falls(name(kind)));
+  if (kind === SPHERE) {
+    await ctx.stage.move(id, { x: TOWER.x + 90, y: TOWER.y + 20 }, 450);
+    await tell(ctx, 'rollsOff');
+  }
+  await ctx.stage.move(id, ROW[i], 400);
+  return null;
+}
 
 // Everything is tidy: everybody onto the mat. Jump three times (N5 do)! Every tap makes the player's character
 // jump once, and a friend counts along. Then everybody jumps wildly. The snakes of soft blocks end the same way
@@ -363,7 +287,6 @@ export const jumpScene = {
   },
 };
 
-events['soft-shapes.jump'] = jumpScene;
 
 // ---------- Arriving and going on
 
@@ -374,28 +297,46 @@ export default {
   unstaged: {},
   async begin(ctx) {
     const { stage } = ctx;
-    // Sphere and cube for the youngest, then the cylinder, then the cuboid: two blocks of each shape.
+    // Sphere and cube for the youngest, then the cylinder and the cone, and cuboids for the tower.
     const shapes = Math.max(2, Math.min(4, ctx.world?.shapes ?? 2));
     const kinds = [SPHERE, CUBE, CYLINDER, CUBOID].slice(0, shapes);
     const colours = [0, 1, 2, 3, 4].map((c) => [ctx.random(), c]).sort((a, b) => a[0] - b[0]).map(([, c]) => c);
     const colour = Object.fromEntries(SOLIDS.map((_, k) => [k, colours[k % 5]]));
-    const spots = [...SOLID_AT.keys()].map((i) => [ctx.random(), i]).sort((a, b) => a[0] - b[0]).map(([, i]) => i);
-    const blocks = kinds.flatMap((kind) => [0, 1].map(() => kind)).map((kind, i) => ({ i, kind, colour: (colour[kind] + i % 2) % 5, basket: null, at: spots[i] }));
-    ctx.v = { kinds, colour, blocks, out: new Map(), jumps: 0, onMat: false, jumped: false };
+    // The blocks for the bottom stand ready in a row, in a mixed order; the blocks for further up lie on the floor.
+    const choices = [SPHERE, CUBE, ...(shapes >= 3 ? [CYLINDER, CONE] : [])];
+    const order = choices.map((k) => [ctx.random(), k]).sort((a, b) => a[0] - b[0]).map(([, k]) => k);
+    const up = [CUBE, shapes >= 4 ? CUBOID : CUBE, ...(shapes >= 3 ? [CYLINDER] : [])];
+    ctx.v = { kinds: [], colour, order, tower: [], towerIds: [], floor: [], pile: {}, gone: new Set(), out: new Map(), built: false, knocked: false, onMat: false };
     stage.backdrop();
     await stage.add('slope', P.slope(), SLOPE.base, { size: SIZE.slope, layer: 'things' });
-    for (const [j, kind] of kinds.entries()) await stage.add(basketId(j), P.basket(kind), BASKET[j], { size: SIZE.basket, layer: 'front', scale: 1.3 });
-    for (const b of blocks) await stage.add(blockId(b.i), P.solid(b.kind, b.colour), SOLID_AT[b.at], { size: SIZE.solid, layer: 'things' });
+    await stage.add('tower-spot', '', TOWER, { size: [24, 12], layer: 'things' });
+    for (const [i, kind] of order.entries()) await stage.add(standId(kind), P.solid(kind, colour[kind]), ROW[i], { size: SIZE.solid, layer: 'things' });
+    for (const [j, kind] of up.entries()) {
+      const id = `up-${j}`;
+      await stage.add(id, P.solid(kind, (colour[kind] + j + 1) % 5), SOLID_AT[j * 2], { size: SIZE.solid, layer: 'things' });
+      ctx.v.floor.push(id);
+      ctx.v.pile[id] = kind;
+    }
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), PLAY_STAND[r], 1400 + i * 250)));
-    await talk(ctx, 'arrive');
+    await talk(ctx, 'arriveTower');
   },
+  // The level up (what rolls, G8 predict) from 6.
+  leaveOut: (ctx, event) => event === 'soft-shapes.roll' && ctx.plan.group !== 'school',
   async end(ctx) {
     const { stage, v } = ctx;
-    // Whatever is still out goes back quietly; the jumping always comes, but the end does not rely on it.
     await backIn(ctx);
-    await putAway(ctx);
-    if (!v.onMat) await Promise.all(ctx.roles.map((r) => stage.walk(ctx.character(r), ON_MAT[r] ?? ON_MAT.guest, 700)));
+    // The tower stands (built quietly if it was not asked): everybody knocks it over onto the mat.
+    if (!v.built) {
+      if (!v.tower.length) await tryBottom(ctx, CUBE, { quiet: true });
+      for (const id of [...v.floor]) { await stage.move(id, towerAt(ctx, v.pile[id]), 250); v.tower.push(v.pile[id]); v.towerIds.push(id); }
+      v.floor = [];
+      v.built = true;
+    }
+    await tell(ctx, 'knockDown');
+    await Promise.all(v.towerIds.map((id, k) => stage.move(id, { x: ON_MAT.piko.x - 60 + k * 30, y: ON_MAT.piko.y + 10 }, 450)));
+    v.knocked = true;
+    await tell(ctx, 'whee');
     await goOut(ctx, () => talk(ctx, 'moveOn'), asks(ctx));
   },
   events,

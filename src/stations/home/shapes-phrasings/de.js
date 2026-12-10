@@ -14,10 +14,10 @@ export default {
     school: ['Schau dir die Form vom Block an. Rollt er die Schräge hinunter?', 'Rollt dieser Block die Schräge hinunter, oder bleibt er liegen?'],
   },
   'G8:recognize': {
-    little: ['Auf welchem Block bleibt noch einer liegen?', 'Auf welchen Block passt noch einer?'],
-    middle: ['Auf welchen Block können wir noch einen stellen?', 'Auf welchem Block bleibt ein Block oben liegen?'],
-    big: ['Schau dir die Formen an. Auf welchen Block können wir einen stellen?', 'Auf welchem Block bleibt ein zweiter Block oben liegen?'],
-    school: ['Schau dir die Formen genau an. Auf welchen Block können wir noch einen stellen?', 'Auf welchem von diesen Blöcken bleibt ein zweiter Block oben liegen?'],
+    little: ['Welcher Block kommt nach unten?', 'Welchen Block stellen wir nach unten?'],
+    middle: ['Welcher Block kommt ganz nach unten, damit wir darauf bauen können?', 'Auf welchem Block können wir den Turm bauen?'],
+    big: ['Schau dir die Formen an. Welcher Block kommt nach unten, damit der Turm hält?', 'Auf welchen Block können wir die anderen stellen?'],
+    school: ['Schau dir die Formen genau an. Welcher Block trägt den Turm ganz unten?', 'Auf welchem von diesen Blöcken bleibt der Turm stehen?'],
   },
   'G8:check': {
     little: ['{who} sagt, da bleibt ein Block oben. Stimmt das?', '{who} meint, da bleibt einer oben liegen. Stimmt das?'],
