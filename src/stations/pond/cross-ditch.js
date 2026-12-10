@@ -8,9 +8,14 @@
 // leave. The flowers are a station of their own (pick-flowers.js); sorting the boards by length and the
 // footprints are gone (the flow: neither solves the problem).
 //
+// When the board the child picked is too short, the levels down help within the visit: the guest says a board
+// has to lie on both sides and the child picks again; then both boards are pushed to the stick; then the long one
+// is tried. For the oldest the two boards are nearly the same length.
+//
 // Piko as teacher (plans/pond-teacher-report.md, section B): the guest makes every claim (right about half the
 // time), tries things first, notices what does not fit and names its own mistake once the world has shown it.
 import { TEACHER, PARTNER } from '../../core/cast.js';
+import { takeUp } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { LINES } from './ditch-lines.js';
 import PHRASINGS from './ditch-phrasings.js';
@@ -56,7 +61,7 @@ async function toRow(ctx, j, i, off = 0, ms = 450) {
 
 // A board is carried to the ditch and laid across. A short one slips into the water; the guest notices it is too
 // short and fishes it out, and the longest is tried. Returns when a board lies on both banks.
-async function tryBoard(ctx, j) {
+async function tryBoard(ctx, j, { then = true } = {}) {
   const v = ctx.v, who = ctx.brings('boards');
   await walk(ctx, who, EDGE.here, 700);
   await moveBoard(ctx, j, ACROSS, 'across', 500);
@@ -64,7 +69,7 @@ async function tryBoard(ctx, j) {
     v.across = j;
     await tell(ctx, 'liesOn');
     await walk(ctx, who, HERE[who], 600);
-    return;
+    return true;
   }
   v.splashed = true;
   await moveBoard(ctx, j, WATER, 'water', 400);
@@ -75,8 +80,9 @@ async function tryBoard(ctx, j) {
   await walk(ctx, g, EDGE.here, 500);
   await moveBoard(ctx, j, JUMBLE[j % JUMBLE.length], 'jumble', 500);
   await Promise.all([walk(ctx, g, HERE[g], 600), who === g ? null : walk(ctx, who, HERE[who], 600)]);
+  if (!then) return false;
   await pikoSays(ctx, L().longest);
-  await tryBoard(ctx, longest(ctx));
+  return tryBoard(ctx, longest(ctx));
 }
 
 // Somebody walks over the board to the other side.
@@ -137,6 +143,7 @@ events['cross-ditch.compare'] = {
     if (result?.type === 'M1:recognize' && result.value) {
       // The board the child picked is the one we take: it is tried first at the ditch, where the result is said.
       v.first = jOf(result.value);
+      v.firstMine = !!result.mine;
       ctx.stage.point?.(boardId(v.first));
       await tell(ctx, 'tryFirst');
       return;
@@ -182,6 +189,29 @@ events['cross-ditch.across'] = {
       await tell(ctx, 'longest');
       j = longest(ctx);
     } else await tell(ctx, 'letsTry');
+    if (claimed === undefined && v.first !== undefined && v.firstMine && !reaches(ctx, j)) {
+      // The board the child picked is too short. The levels down, help within the visit. Level 1: the guest says
+      // what a board needs, and the child picks again (not scored).
+      await tryBoard(ctx, j, { then: false });
+      await guestSays(ctx, L().bothSides);
+      const ids = v.boards.map((_, k) => boardId(k));
+      const again = await ctx.stage.answer({ kind: 'pick', ids, wait: 15000 });
+      if (again) { await ctx.say('player', one(ctx, L().thatBoard)); await pikoSays(ctx, takeUp(ctx, again)); }
+      let k = again ? jOf(again) : longest(ctx);
+      if (k !== longest(ctx)) {
+        // Level 2: both boards to the stick, side by side; the longer one sticks out.
+        await ctx.lookTogether();
+        await pikoSays(ctx, L().toStick);
+        await Promise.all([toRow(ctx, 0, 0), toRow(ctx, longest(ctx), 1)]);
+        ctx.stage.point?.(boardId(longest(ctx)));
+        await pikoSays(ctx, L().thisLonger);
+        k = longest(ctx);
+      }
+      // Level 3: it is tried.
+      await tryBoard(ctx, k);
+      await pikoSays(ctx, L().reachResult);
+      return;
+    }
     await tryBoard(ctx, j);
     if (claimed !== undefined && !reaches(ctx, claimed)) await guestSays(ctx, L().thoughtReach);
     await pikoSays(ctx, L().reachResult);
@@ -196,8 +226,9 @@ export default {
   unstaged: {},
   async begin(ctx) {
     const { stage } = ctx;
-    // Two boards side by side: clearly different for the youngest, only a little too short from the big group on.
-    const lens = ['big', 'school'].includes(ctx.plan.group) ? [1.9, 3.0] : [1.0, 3.0];
+    // Two boards side by side: clearly different for the youngest, only a little too short from the big group on,
+    // and nearly the same length for the oldest (the level up).
+    const lens = ctx.plan.group === 'school' ? [2.0, 2.6] : ctx.plan.group === 'big' ? [1.9, 3.0] : [1.0, 3.0];
     ctx.v = { boards: lens.map((len) => ({ len, at: 'jumble', row: null, off: 0 })), across: null };
     stage.backdrop();
     await stage.add('stick', P.stick(), STICK, { size: SIZE.stick, layer: 'things' });

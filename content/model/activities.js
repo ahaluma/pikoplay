@@ -935,7 +935,7 @@ export default [
     events: [
       { id: 'cross-ditch.compare', what: 'Two boards lie askew. Push them to the stick, or say which one is longer; that one is tried first.',
         questions: ['M1:do', 'M1:recognize'], layout: 'side-by-side', required: true },
-      { id: 'cross-ditch.across', what: 'The guest says: this board reaches across. It is tried; a short one slips into the water and the long one holds.',
+      { id: 'cross-ditch.across', what: 'The board the child picked, or the guest\'s, is tried; a short one slips into the water and the long one holds. After the child\'s short board: the guest says a board must lie on both sides and the child picks again; then both go to the stick; then the long one is tried. For the oldest the boards are nearly the same length.',
         questions: ['M1:check'], layout: 'side-by-side', required: true },
     ],
   },

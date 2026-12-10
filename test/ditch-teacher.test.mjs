@@ -141,6 +141,28 @@ test('the child says the meadow with fewer: we go there, the guest sees only a f
   assert.ok(rows > 20, `rows ${rows}`);
 });
 
+test('the child picks the short board: it slips in, the guest says it must lie on both sides, the child picks again, then both go to the stick', async () => {
+  let levels = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const random = seeded(seed);
+    const p = plan(model, { age: 4, anchors: {}, knowledge: {} }, { stations: ['pond'], random });
+    Object.assign(p, { activity: 'cross-ditch', group: 'middle', most: 5, anchorQuestions: [], setup: { ...p.setup, guests: 1 }, questions: ['M1:recognize'] });
+    // The child always picks the short board (board-0).
+    const stage = fakeStage({ answer: (spec, f) => (spec.kind === 'pick' ? 'board-0' : f(spec)) });
+    await playVisit({ model, sm: stateModels.find((x) => x.activity === 'cross-ditch'), plan: p, script: SCRIPTS['cross-ditch'], stage, cast: { player: 'fox', guest: GUEST }, state: { profile: { age: 4 } }, day: '2027-01-01', random });
+    const said = stage.log.filter((l) => l.text), text = said.map((l) => l.text);
+    const both = text.findIndex((t) => EN.bothSides.includes(t));
+    if (both < 0) continue;
+    assert.equal(said[both].character, GUEST);
+    assert.ok(text.indexOf('Splash!') < both, `seed ${seed}: tried first`);
+    const stick = text.findIndex((t) => EN.toStick.includes(t));
+    assert.ok(stick > both && said[stick].character === 'piko', `seed ${seed}: to the stick`);
+    assert.ok(text.slice(stick).some((t) => EN.reachResult.includes(t)), `seed ${seed}: result`);
+    levels += 1;
+  }
+  assert.ok(levels > 20, `levels ${levels}`);
+});
+
 test('the meadow with many flowers is tried whatever the child says: flowers trodden flat, the guest notices, they stand up again, and we cross where there are fewer', async () => {
   let many = 0;
   for (let seed = 1; seed <= 120; seed++) {
