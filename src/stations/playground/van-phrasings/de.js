@@ -3,10 +3,23 @@
 export default {
   // Der Gast bestellt und fragt das Kind (9a).
   'N8-same:apply': {
-    little: ['Jeder kriegt eine Waffel. Wie viele Waffeln brauchen wir?', 'Für jeden eine Waffel. Wie viele sind das?'],
-    middle: ['Jeder von uns kriegt eine Waffel. Wie viele Waffeln brauchen wir?', 'Für jeden eine Waffel. Wie viele Waffeln sind das?'],
-    big: ['Jeder von uns soll eine Waffel bekommen. Wie viele Waffeln brauchen wir?', 'Eine Waffel für jeden von uns. Wie viele bestellen wir?'],
-    school: ['Jeder von uns soll genau eine Waffel bekommen. Wie viele Waffeln brauchen wir?', 'Genau eine Waffel für jeden von uns. Wie viele bestellen wir?'],
+    little: ['Jeder kriegt eine Waffel. Hol für jeden eine.', 'Für jeden eine Waffel. Hol die Waffeln.'],
+    middle: ['Jeder von uns kriegt eine Waffel. Hol für jeden eine.', 'Für jeden von uns eine Waffel. Holst du die Waffeln?'],
+    big: ['Hol für jeden von uns eine Waffel.', 'Jeder von uns soll genau eine Waffel bekommen. Holst du die Waffeln?'],
+    school: ['Hol für jeden von uns genau eine Waffel.', 'Jeder von uns soll genau eine Waffel mit Eis bekommen. Holst du die Waffeln?'],
+  },
+  // Uns zusammen zählen, wenn die Waffeln nicht gepasst haben (Stufe 2), und wie viele wir sind (Stufe 1).
+  'N4:do': {
+    little: ['Zählen wir uns zusammen, jeden einmal? Ich zähle mit.', 'Zähl uns, jeden nur einmal. Ich zähle mit.'],
+    middle: ['Zählen wir uns zusammen, jeden einmal? Ich zähle mit.', 'Zähl uns, jeden nur einmal. Ich zähle mit.'],
+    big: ['Zählen wir uns zusammen, jeden einmal? Du zählst, ich zähle mit.', 'Zähl uns der Reihe nach, jeden nur einmal. Ich zähle mit.'],
+    school: ['Zähl uns der Reihe nach, jeden genau einmal. Ich zähle mit.', 'Zählen wir uns zusammen? Jeden genau einmal, ich zähle mit.'],
+  },
+  'N6:recognize': {
+    little: ['Wie viele sind wir?', 'Wie viele von uns wollen ein Eis?'],
+    middle: ['Wie viele sind wir?', 'Schau uns alle an. Wie viele wollen ein Eis?'],
+    big: ['Wir stehen am Eiswagen. Wie viele sind wir?', 'Wie viele von uns wollen ein Eis?'],
+    school: ['Schau uns am Eiswagen an. Wie viele sind wir?', 'Wie viele von uns möchten ein Eis?'],
   },
   'N8-same:check': {
     little: ['{who} sagt: Die Waffeln reichen. Stimmt das?', '{who} meint, das reicht. Stimmt das?'],

@@ -23,19 +23,12 @@ export default {
   noCone: 'Ich habe ja keine Waffel!',
   coneLeft: (k) => (k === 1 ? 'Eine Waffel bleibt übrig.' : `${cap(ZAHL[k])} Waffeln bleiben übrig.`),
   weAre: (n) => `Wir sind ${ZAHL[n]}.`,
-  takeBack: 'Die nehme ich wieder zurück.',
   usCones: (n) => (n === 1 ? 'Eine Waffel für einen.' : `${cap(ZAHL[n])} sind wir, ${ZAHL[n]} Waffeln.`),
 
   enjoy: ['{Lass es dir|Lasst es euch} schmecken.', 'Guten Appetit!'],
 
   // ---------- Der kurze Rahmen und die Waffeln (Ablauf vom 10. Dezember 2026, 9a)
   arriveVan: ['Es ist so heiß. Da kommt der Eiswagen!', 'Puh, ist das heiß. {Schau|Schaut}, der Eiswagen!'],
-  coneEach: ['Jeder kriegt eine Waffel mit Eis.', 'Für jeden von uns eine Waffel mit Eis.'],
-  howManyCones: ['Ich bestelle. Aber wie viele Waffeln brauchen wir denn?', 'Ich sage, wie viele. Hm, wie viele Waffeln sind das?'],
-  conesSay: (n) => (n === 1 ? 'Eine Waffel.' : `${cap(ZAHL[n])} Waffeln.`),
-  claimCones: (n) => (n === 1 ? 'Ich bestelle eine Waffel. Das reicht für uns.' : `Ich bestelle ${ZAHL[n]} Waffeln. Das reicht für uns alle.`),
-  orderCones: (n) => (n === 1 ? 'Eine Waffel, bitte.' : `${cap(ZAHL[n])} Waffeln, bitte.`),
-  forgotMe: ['Ach, mich habe ich vergessen.', 'Hoppla, mich selbst habe ich nicht mitgezählt.'],
   iPay: ['Ich bezahle.', 'Und ich bezahle.'],
   yummy: ['Lecker. Kalt und süß.', 'Mmh, lecker.'],
   // ---------- Mehr Kugeln (9b)
@@ -53,14 +46,39 @@ export default {
   // ---------- Bestellen (Eulentour e.gutenTag, e.ichNehme, e.gern)
   hello: ['Guten Tag!', 'Hallo, ihr!'],
   whichFlavour: ['Und welche Sorte?', 'Welche Sorte möchtet ihr?'],
-  getMore: (k) => (k === 1 ? 'Ich hole noch eine.' : `Ich hole noch ${ZAHL[k]}.`),
   flavourLabel: (f) => SORTE[f],
   iTake: (f) => `Ich nehme ${SORTE[f]}, bitte.`,
   gladly: (f) => `${SORTE[f]}, gern.`,
 
   // ---------- Die Waffeln (Eulentour e.reichen, e.reichenJa, e.uebrig, e.fehlt, e.hole, e.fuerDich)
-  enoughSay: (ja) => (ja ? 'Ja, die reichen.' : 'Nein, die reichen nicht.'),
 
   // ---------- Essen und weitergehen (Eulentour e.kalt, e.meins, e.weiter.*)
   bye: 'Tschüss. Bis bald!',
+
+  // ---------- Waffeln als Leiter (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js): Das Kind holt für
+  // jeden eine Waffel in den Halter, dann nimmt sich jeder eine. Nie „du hast …“: der Gast spricht von sich.
+  conesLadder: {
+    problem: ['Jeder kriegt eine Waffel mit Eis.', 'Für jeden von uns eine Waffel, so ist es gerecht.'],
+    askGuest: (g) => [`${g}, holst du die Waffeln?`, `${g}, magst du die Waffeln bestellen?`],
+    guestUnsure: ['Wie viele denn? Dafür muss ich wissen, wie viele wir sind.', 'Hm, wie viele sind wir eigentlich? Sonst weiß ich nicht, wie viele Waffeln.'],
+    tryFirst: ['Ich bestelle mal Waffeln.', 'Ein paar Waffeln, bitte!'],
+    claimEnough: ['Das reicht für uns alle.', 'Ich glaube, das reicht.'],
+    right: (ja) => (ja ? 'Ja, die reichen.' : 'Nein, die reichen nicht.'),
+    noticeOther: (n) => `${cap(n.nom)} hat ja keine Waffel!`,
+    noticeSeveral: (k) => `${cap(ZAHL[k])} von uns haben keine Waffel!`,
+    fits: ['Jetzt hat jeder eine Waffel.', 'Alle halten ihre Waffel.'],
+    mistake: { guessed: ['Ach, mich habe ich vergessen.', 'Hoppla, mich selbst habe ich nicht mitgezählt.'], miscounted: ['Ach, da habe ich mich verzählt.', 'Oh, falsch gezählt.'] },
+    hintHowMany: ['Ich müsste erst wissen, wie viele wir sind.', 'Wie viele sind wir eigentlich?'],
+    hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele wir sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind wir denn?'],
+    hintEach: ['Wer hat denn schon eine Waffel, und wer nicht?', 'Wer hat schon eine?'],
+    eachTogether: ['Komm, wir geben jedem seine Waffel. Eine für dich, eine für dich.', 'Wir geben jedem von uns eine Waffel. Eine für den, eine für den.'],
+    needN: (n) => (n === 1 ? 'Einer, dann brauchen wir eine Waffel.' : `Wir sind ${ZAHL[n]}, dann brauchen wir ${ZAHL[n]} Waffeln.`),
+    addN: (k) => (k === 1 ? 'Dann noch eine, bitte.' : `Dann noch ${ZAHL[k]}, bitte.`),
+    takeN: (k) => (k === 1 ? 'Dann eine weniger, bitte.' : `Dann ${ZAHL[k]} weniger, bitte.`),
+    putOutN: (n) => (n === 1 ? 'Eine Waffel, bitte.' : `${cap(ZAHL[n])} Waffeln, bitte.`),
+    putBack: (k) => (k === 1 ? 'Eine ist zu viel. Die geben wir zurück.' : `${cap(ZAHL[k])} sind zu viel. Die geben wir zurück.`),
+    fetchMore: 'Holst du noch Waffeln?',
+    getMore: (k) => (k === 1 ? 'Noch eine, bitte.' : `Noch ${ZAHL[k]}, bitte.`),
+    keepIt: 'Die geben wir zurück.',
+  },
 };

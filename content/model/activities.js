@@ -501,8 +501,8 @@ export default [
     open: [{ id: 'ice-cream-van.eat', what: 'Everybody picks a flavour and eats on the bench.' }],
     end: 'everybody ate their ice cream',
     events: [
-      { id: 'ice-cream-van.cones', what: 'Everybody gets a cone with ice cream. The guest orders: how many cones do we need, or is the guest\'s number enough? The seller puts out what was ordered; somebody without a cone or a cone left over shows how it fits, and only then do we count us.',
-        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3])], layout: 'row', required: true },
+      { id: 'ice-cream-van.cones', what: 'Everybody gets a cone with ice cream. The child gets a cone into the holder for each of us (or the guest orders and asks if it is enough), then everybody takes one. If one has none or a cone is left: how many are we; if that does not fit either, we count us together; at last each gets a cone one by one.',
+        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3]), ...ranged('N6:recognize', [3]), ...ranged('N4:do', [3])], layout: 'row', required: true },
     ],
   },
   {

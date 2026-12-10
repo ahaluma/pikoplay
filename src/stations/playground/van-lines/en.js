@@ -24,19 +24,12 @@ export default {
   noCone: "I haven't got a cone!",
   coneLeft: (k) => (k === 1 ? 'One cone is left over.' : `${cap(NUMBER[k])} cones are left over.`),
   weAre: (n) => `${cap(NUMBER[n])} of us.`,
-  takeBack: "I'll take that back.",
   usCones: (n) => `${cap(NUMBER[n])} of us, ${NUMBER[n]} cones.`,
 
   enjoy: ['Enjoy your ice cream.', 'Enjoy!'],
 
   // ---------- The short frame and the cones (flow of 10 December 2026, 9a)
   arriveVan: ["It's so hot. Here comes the ice cream van!", "Phew, it's hot. {Look|Look}, the ice cream van!"],
-  coneEach: ['Everybody gets a cone with ice cream.', 'A cone with ice cream for each of us.'],
-  howManyCones: ["I'll order. But how many cones do we need?", "I'll say how many. Hmm, how many cones is that?"],
-  conesSay: (n) => (n === 1 ? 'One cone.' : `${cap(NUMBER[n])} cones.`),
-  claimCones: (n) => (n === 1 ? "I'll order one cone. That's enough for us." : `I'll order ${NUMBER[n]} cones. That's enough for all of us.`),
-  orderCones: (n) => (n === 1 ? 'One cone, please.' : `${cap(NUMBER[n])} cones, please.`),
-  forgotMe: ['Oh, I forgot myself.', "Oops, I didn't count myself."],
   iPay: ["I'll pay.", "And I'll pay."],
   yummy: ['Yummy. Cold and sweet.', 'Mmm, yummy.'],
   // ---------- More scoops (9b)
@@ -54,14 +47,39 @@ export default {
   // ---------- Ordering (Eulentour e.gutenTag, e.ichNehme, e.gern)
   hello: ['Hello!', 'Hello there!'],
   whichFlavour: ['And which flavour?', 'Which flavours would you like?'],
-  getMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${NUMBER[k]} more.`),
   flavourLabel: (f) => FLAVOUR[f],
   iTake: (f) => `I'll have ${FLAVOUR[f]}, please.`,
   gladly: (f) => `${cap(FLAVOUR[f])}, coming up.`,
 
   // ---------- The cones (Eulentour e.reichen, e.reichenJa, e.uebrig, e.fehlt, e.hole, e.fuerDich)
-  enoughSay: (yes) => (yes ? 'Yes, there are enough.' : "No, there aren't enough."),
 
   // ---------- Eating and going on (Eulentour e.kalt, e.meins, e.weiter.*)
   bye: 'Bye. Come again soon.',
+
+  // ---------- Cones as a ladder (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js): the child gets a
+  // cone into the holder for each of us, then everybody takes one. Never "you did …": the guest speaks of itself.
+  conesLadder: {
+    problem: ['Everybody gets a cone with ice cream.', "One cone for each of us, that's fair."],
+    askGuest: (g) => [`${g}, can you get the cones?`, `${g}, would you order the cones?`],
+    guestUnsure: ['How many, though? I need to know how many of us there are.', "Hmm, how many of us are there? Otherwise I don't know how many cones."],
+    tryFirst: ["I'll order some cones.", 'Some cones, please!'],
+    claimEnough: ["That's enough for all of us.", "I think that's enough."],
+    right: (yes) => (yes ? "Yes, they're enough." : "No, they're not enough."),
+    noticeOther: (n) => `${cap(n)} hasn't got a cone!`,
+    noticeSeveral: (k) => `${cap(NUMBER[k])} of us haven't got a cone!`,
+    fits: ['Now everybody has a cone.', 'Everybody is holding a cone.'],
+    mistake: { guessed: ['Oh, I forgot myself.', "Oops, I didn't count myself."], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
+    hintHowMany: ["I'd need to know how many of us there are first.", 'How many of us are there, anyway?'],
+    hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
+    hintEach: ["Who has a cone already, and who hasn't?", 'Who has got one already?'],
+    eachTogether: ["Come on, let's give everybody their cone. One for you, one for you.", "Let's give each of us a cone. One for this one, one for that one."],
+    needN: (n) => (n === 1 ? 'One of us, so we need one cone.' : `${cap(NUMBER[n])} of us, so we need ${NUMBER[n]} cones.`),
+    addN: (k) => (k === 1 ? 'One more, please.' : `${cap(NUMBER[k])} more, please.`),
+    takeN: (k) => (k === 1 ? 'One fewer, please.' : `${cap(NUMBER[k])} fewer, please.`),
+    putOutN: (n) => (n === 1 ? 'One cone, please.' : `${cap(NUMBER[n])} cones, please.`),
+    putBack: (k) => (k === 1 ? "One is too many. We'll give it back." : `${cap(NUMBER[k])} are too many. We'll give them back.`),
+    fetchMore: 'Can you get more cones?',
+    getMore: (k) => (k === 1 ? 'One more, please.' : `${cap(NUMBER[k])} more, please.`),
+    keepIt: "We'll give it back.",
+  },
 };
