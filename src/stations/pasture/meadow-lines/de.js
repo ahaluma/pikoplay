@@ -52,7 +52,7 @@ export default {
     sheep: [
       [['a', '{Schau|Schaut} mal, Schafe!'], ['p', 'Können wir ein bisschen zuschauen?'], ['b?', 'Ja, komm, wir gehen an den Zaun.']],
       [['a', 'Die Schafe sind heute auf der Wiese.'], ['p', 'Darf ich sie streicheln?'], ['a', 'Vielleicht kommt eins an den Zaun.']],
-      [['p', 'Was ist da auf der Wiese?'], ['a', 'Schafe! Die schauen wir uns an, bevor wir losgehen.']],
+      [['p', 'Was ist da auf der Wiese?'], ['a', 'Schafe! Die schauen wir uns an.']],
     ],
     cows: [
       [['a', 'Die Kühe sind heute auf der Wiese.'], ['p', 'Können wir ein bisschen zuschauen?'], ['b?', 'Ja, die sind so gemütlich.']],
@@ -75,11 +75,6 @@ export default {
     cows: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, leg ihn auf den Zaun.']], [['p', 'Mögen Kühe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
     blackbirds: [[['p', 'Mögen Amseln meine Heidelbeeren?'], ['a', 'Und wie! Amseln naschen gern Beeren.']], [['p', 'Kommen die Amseln zu meinen Beeren?'], ['a', 'Bestimmt. Beeren mögen sie sehr.']]],
   },
-  lookUp: { little: ['{Schau|Schaut} hoch!', 'Vögel!'], middle: ['{Schau|Schaut} schnell nach oben!', 'Da fliegt was vorbei.'], big: ['{Schau|Schaut} schnell nach oben! Da fliegt was Schwarzes vorbei.', '{Hör|Hört} mal, Flügel. Da fliegt was vorbei.'] },
-  inTheTree: ['Weg sind sie! In den Baum.', 'Die verstecken sich im Laub.'],
-  inTheTreeOne: ['Weg ist sie! In den Baum.', 'Die versteckt sich im Laub.'],
-  flyOn: ['Jetzt fliegen sie weiter.', 'Und schon sind sie wieder weg.'],
-  flyOnOne: ['Jetzt fliegt sie weiter.', 'Und schon ist sie wieder weg.'],
   oneComing: {
     sheep: ['{Schau|Schaut}, da steht noch ein Schaf in der Tür.', 'Da kommt noch eins aus dem Stall.'],
     cows: ['{Schau|Schaut}, da steht noch eine Kuh in der Tür.', 'Da kommt noch eine aus dem Stall.'],
@@ -120,7 +115,6 @@ export default {
     cows: ['Eine geht um den Stall herum.', '{Schau|Schaut}, eine läuft um den Stall herum.'],
     blackbirds: ['Eine hüpft in den Baum.', '{Schau|Schaut}, eine fliegt hoch in den Baum.'],
   },
-  whereAreThey: ['Jetzt sehe ich nicht mehr alle.', 'Ein paar haben sich versteckt.'],
   comeOut: {
     sheep: ['Da kommen sie wieder.', 'Jetzt kommen sie wieder raus.'],
     cows: ['Da kommen sie wieder.', 'Jetzt kommen sie wieder raus.'],
@@ -131,8 +125,6 @@ export default {
     cows: ['Da kommt sie wieder.', 'Jetzt kommt sie wieder raus.'],
     blackbirds: ['Da kommt sie wieder.', 'Jetzt hüpft sie wieder runter.'],
   },
-  lookAtSignpost: ['Wohin gehen wir heute? Gehen wir mal rüber zum Wegweiser.', 'Wir gehen kurz rüber zum Wegweiser.'],
-  moreNow: ['{Schau|Schaut} mal, auf der Wiese hat sich was getan!', 'Ist auf der Wiese was passiert?'],
   goodbye: {
     sheep: [[['a', 'Tschüss, Schafe!'], ['p', 'Kommen wir morgen wieder?'], ['b?', 'Klar.']], [['a', 'Jetzt gehen wir los.'], ['b?', 'Tschüss, Schafe!']]],
     cows: [[['a', 'Tschüss, Kühe!'], ['p', 'Kommen wir morgen wieder?'], ['b?', 'Klar.']], [['a', 'Jetzt gehen wir los.'], ['b?', 'Tschüss, Kühe!']]],
@@ -144,7 +136,6 @@ export default {
     cows: ['Ich teile den Apfel in Stücke. Für jede Kuh eins.', 'Jede Kuh bekommt ein Stück Apfel.'],
     blackbirds: ['Ich lege die Beeren hin. Für jede Amsel eine.', 'Jede Amsel bekommt eine Beere.'],
   },
-  berryEach: ['Jede bekommt eine Beere vom Strauch.', 'Ich pflücke für jede eine Beere.'],
   newOnesToo: { sheep: 'Die Neuen wollen auch ein Stück.', cows: 'Die Neuen wollen auch ein Stück.', blackbirds: 'Die Neuen wollen auch eine Beere.' },
   stayersGet: { sheep: 'Die, die bleiben, bekommen ein Stück.', cows: 'Die, die bleiben, bekommen ein Stück.', blackbirds: 'Die, die bleiben, bekommen eine Beere.' },
   putOut: (n, kind) => `Dann lege ich ${food(n, kind)} hin.`,
@@ -175,10 +166,9 @@ export default {
   putThere: (n, kind) => `Dann lege ich ${food(n, kind)} ${kind === 'blackbirds' ? 'unter den Baum' : 'an den Stall'}.`,
   hideResult: (m, h, kind) => `${Alone(m, kind)} hier, ${alone(h, kind)} ${PLACE[kind]}. ${m + h === 1 ? cap(ONE[kind]) : `${W(m + h)} ${MANY[kind]}`}.`,
   // Die, die gekommen sind, während wir weggeschaut haben (B6): Stroh auf dem Rücken, bei der Amsel ein Blatt.
-  newNeed: {
-    sheep: ['Die Neuen haben Stroh auf dem Rücken. Die haben noch kein Stück bekommen.', 'Die mit dem Stroh haben noch keinen Apfel gehabt.'],
-    cows: ['Die Neuen haben Stroh auf dem Rücken. Die haben noch kein Stück bekommen.', 'Die mit dem Stroh haben noch keinen Apfel gehabt.'],
-    blackbirds: ['Die Neuen haben ein Blatt auf dem Rücken. Die haben noch keine Beere bekommen.', 'Die mit dem Blatt haben noch keine Beere gehabt.'],
-  },
-  changedResult: (m, k, kind) => `${Alone(m, kind)} und ${alone(k, kind)} dazu. ${W(m + k)} ${MANY[kind]}.`,
+  // ---------- Sind alle da (5b): Der Bauer kommt vorbei.
+  farmerAsks: (n, kind) => `{hello} Ich habe ${w(n)} ${MANY[kind]}. Sind alle da?`,
+  notAllInSight: ['Ich sehe nicht alle.', 'Ein paar sind wohl hinter dem Stall.'],
+  allHere: ['Alle sind da.', 'Es sind alle da.'],
+  farmerGlad: ['Alle da. Danke euch!', 'Wunderbar, alle sind da.'],
 };

@@ -18,54 +18,6 @@ export default {
     big: ['{who} counted the {things} and says {n}. Is that right?', '{who} has finished counting: {n} {things}. Is that right?'],
     school: ['{who} counted the {things} on the meadow and got {n}. Is that right?', '{who} pointed at the {things} while counting and says {n}. Is that right?'],
   },
-  'N2:recognize': {
-    little: ['Whoosh! How many blackbirds flew past?', 'Gone! How many blackbirds were there?'],
-    middle: ['Some blackbirds flew past. How many?', 'How many blackbirds just flew into the tree?'],
-    big: ['A few blackbirds flew past us. How many were there?', 'Whoosh, into the tree! How many blackbirds were there?'],
-    school: ['Some blackbirds just flew past and hid in the tree. How many?', 'You saw them fly into the tree. How many blackbirds were there?'],
-  },
-  'N9-more:recognize': {
-    little: ['One more came. How many are there now?', 'One more! How many are there now?'],
-    middle: ['There were {n}, and one more came. How many are there now?', 'One more came onto the meadow. How many are there now?'],
-    big: ['There were {n} {things}, and one more came. How many are there now?', 'One more joined the {n} on the meadow. How many are there now?'],
-    school: ['There were {n} {things} on the meadow, and one more came. How many are there now?', 'One more joined the {n} {things}. How many are on the meadow now?'],
-  },
-  'N9-more:predict': {
-    little: ['One more is coming. How many will there be then?', 'There are {n}, and one more is coming. How many will there be?'],
-    middle: ['There are {n}. One more is coming. How many will there be?', 'One more is coming. How many {things} will there be?'],
-    big: ['There are {n} {things}, and one more is coming. How many will there be?', 'When one more is here, how many {things} will there be?'],
-    school: ['There are {n} {things} on the meadow, and one more is coming. How many will there be then?', 'Think ahead: {n} {things} and one more. How many will be on the meadow?'],
-  },
-  'N9-more:check': {
-    little: ['One more came. {who} says there are {m} now. Is that right?', 'There were {n}, and one more came. {who} says there are {m}. Is that right?'],
-    middle: ['There were {n}, and one more came. {who} says {m}. Is that right?', 'One more came. {who} says there are {m} now. Is that right?'],
-    big: ['There were {n} {things}, then one more came. {who} says {m}. Is that right?', '{who} works it out: {n} and one more make {m}. Is that right?'],
-    school: ['One more joined the {n} {things}. {who} says there are {m} now. Is that right?', '{who} claims that {n} and one more make {m}. Is that right?'],
-  },
-  'N9-more:do': {
-    little: ['There are {n} here. Bring just one more.', 'Bring one more onto the meadow.'],
-    middle: ['There are {n} {things}. Make it one more.', 'There are {n} {things} on the meadow. Bring one more.'],
-    big: ['There are {n} {things} on the meadow. Make it exactly one more.', 'There are {n} {things}. There should be one more on the meadow.'],
-    school: ['There are {n} {things} on the meadow. Make sure there is exactly one more.', '{n} {things} are on the meadow. Make it exactly one more.'],
-  },
-  'N9-fewer:recognize': {
-    little: ['One is gone. How many are there now?', 'Bye! How many {things} are there now?'],
-    middle: ['There were {n}, and one went away. How many are there now?', 'One went away. How many {things} are there now?'],
-    big: ['There were {n} {things}, and one went away. How many are there now?', 'One of the {n} {things} went away. How many are on the meadow now?'],
-    school: ['There were {n} {things} on the meadow, and one went away. How many are there now?', 'One of the {n} {things} went away. How many are on the meadow now?'],
-  },
-  'N9-fewer:predict': {
-    little: ['One will go. How many will there be then?', 'There are {n} {things}. One goes away. How many will there be then?'],
-    middle: ['There are {n}. One will go away. How many will there be?', 'One is about to go. How many {things} will there be?'],
-    big: ['There are {n} {things}, and one will go away. How many will there be?', 'When that one has gone, how many {things} will there be?'],
-    school: ['There are {n} {things} on the meadow, and one will go. How many will there be then?', 'Think ahead: {n} {things} and one goes away. How many will be on the meadow?'],
-  },
-  'N9-fewer:check': {
-    little: ['One went away. {who} says there are {m} now. Is that right?', 'There were {n}, and one went away. {who} says there are {m}. Is that right?'],
-    middle: ['There were {n}, and one went away. {who} says {m}. Is that right?', 'One went away. {who} says there are {m} now. Is that right?'],
-    big: ['There were {n} {things}, then one went away. {who} says {m}. Is that right?', '{who} works it out: {n} and one gone make {m}. Is that right?'],
-    school: ['One of the {n} {things} went away. {who} says there are {m} now. Is that right?', '{who} claims that {n} and one gone make {m}. Is that right?'],
-  },
   'N16:apply': {
     little: ['There were {m} {things}. {k} more came. How many are there now?', '{k} more {things} came! How many are there now?'],
     middle: ['There were {m} {things}, and {k} more came. How many are there now?', '{k} more came onto the meadow. How many {things} are there now?'],
@@ -111,13 +63,7 @@ export default {
   'N15:predict': {
     little: ['There are {n} {things}. You can see {m}. How many are {hideout}?', 'There are {n} {things}. How many are {hideout}?'],
     middle: ['There are {n} {things}. You see {m}. How many are {hideout}?', 'We know there are {n} {things}. How many are {hideout}?'],
-    big: ['There are {n} {things}, but you only see {m}. How many are {hideout}?', 'We counted {n} {things}. You can see {m}. How many are {hideout}?'],
+    big: ['There are {n} {things}, but you only see {m}. How many are {hideout}?', 'The farmer has {n} {things}. You can see {m}. How many are {hideout}?'],
     school: ['There are {n} {things} in all, and you can see {m}. How many are {hideout}?', 'Of the {n} {things} you can see {m}. How many are {hideout} right now?'],
-  },
-  'N15:apply': {
-    little: ['There were {m} {things}. Now there are {n}. How many came?', 'Now there are {n} {things}. How many came?'],
-    middle: ['Before, there were {m} {things}. Now there are {n}. How many came?', 'There were {m} {things}, and now there are {n}. How many came?'],
-    big: ['Before, there were {m} {things}. Now there are {n}. How many came while we looked away?', 'Earlier there were {m} {things}, and now there are {n}. How many came?'],
-    school: ['Before, there were {m} {things} on the meadow. Now there are {n}. How many came?', 'Before we looked at the signpost, there were {m} {things}. Now there are {n}. How many came?'],
   },
 };

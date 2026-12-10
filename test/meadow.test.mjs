@@ -1,4 +1,5 @@
-// The meadow by the crossroads played through the visit runner with a fake stage: every event is staged, the
+// The pasture (a place of its own since the flow of 10 December 2026: coming and going, and are all there?) played
+// through the visit runner with a fake stage: every event is staged, the
 // animals on the meadow always match the story's number, changes stay in the visit's number range, every answer
 // plays out (animals the child brings are sorted out, hidden ones come back), the player's character only asks,
 // and the German is German.
@@ -6,36 +7,36 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
 import stateModels from '../content/model/states/index.js';
-import { MOST_ANIMALS } from '../content/model/states/crossroads.js';
+import { MOST_ANIMALS } from '../content/model/states/pasture.js';
 import { plan } from '../src/core/controller.js';
 import { rangeOf } from '../src/core/ranges.js';
 import { tree } from '../src/core/state-tree.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
-import script from '../src/stations/crossroads/meadow.js';
-import { SCRIPTS } from '../src/stations/crossroads/index.js';
-import PHRASINGS, { TERMS } from '../src/stations/crossroads/meadow-phrasings.js';
-import { LINES } from '../src/stations/crossroads/meadow-lines.js';
+import script, { allThere } from '../src/stations/pasture/meadow.js';
+import { SCRIPTS } from '../src/stations/pasture/index.js';
+import PHRASINGS, { TERMS } from '../src/stations/pasture/meadow-phrasings.js';
+import { LINES } from '../src/stations/pasture/meadow-lines.js';
 import { meadowBackdrop } from '../src/stage/backdrops/meadow.js';
 import { animalPicture } from '../src/stage/animals.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'meadow');
 const activity = model.activity.meadow;
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 const KINDS = ['sheep', 'cows', 'blackbirds'];
 const ANIMALS = [2, 3, 4, 5, 6, 7, 8];
 
-async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, animals = ANIMALS[seed % ANIMALS.length], kind = KINDS[seed % 3], only = null, player = PLAYERS[seed % 4] } = {}) {
+async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = seed % 2, animals = ANIMALS[seed % ANIMALS.length], kind = KINDS[seed % 3], only = null, player = PLAYERS[seed % 4], id = 'meadow' } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed);
-    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['crossroads'], random });
-    const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
+    const sm = stateModels.find((s) => s.activity === id), script = SCRIPTS[id];
+    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['pasture'], random });
+    const all = model.activity[id].events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     Object.assign(p, {
-      activity: 'meadow', group: GROUP(age), most: 3, anchorQuestions: [], setup: { ...p.setup, guests, animals, kind },
+      activity: id, group: GROUP(age), most: 3, anchorQuestions: [], setup: { ...p.setup, guests, animals, kind },
       questions: only ? [only] : all,
     });
     const stage = fakeStage({ answer });
@@ -57,10 +58,11 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
 const said = (stage) => stage.log.filter((l) => l.text).map((l) => l.text);
 const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
 
-test('the meadow is a script of the crossroads, and every event stages its questions', () => {
+test('both small stations are scripts of the pasture, and every event stages its questions', () => {
   assert.equal(SCRIPTS.meadow, script);
-  for (const e of activity.events) {
-    const scene = script.events[e.id];
+  assert.equal(SCRIPTS['all-there'], allThere);
+  for (const e of [...activity.events, ...model.activity['all-there'].events]) {
+    const scene = SCRIPTS[e.id.startsWith('all-there') ? 'all-there' : 'meadow'].events[e.id];
     assert.ok(scene, `no scene for ${e.id}`);
     for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
   }
@@ -98,6 +100,7 @@ test('the meadow has the path, the fence, the shed and the tree, with room for e
 });
 
 test('changes stay in the visit\'s number range, cows stay five or fewer, and one comes before several can', () => {
+  const sm = stateModels.find((x) => x.activity === 'meadow');
   for (const kind of KINDS) {
     for (const animals of ANIMALS) {
       const start = sm.start({ animals, kind, guests: 0 });
@@ -139,9 +142,9 @@ test('300 visits end with as many animals on the meadow as the story says, every
 test('animals the child brings stay until somebody sorts them out: one too many goes back, one missing comes', async () => {
   let back = 0, more = 0;
   for (let seed = 1; seed <= 120; seed++) {
-    for (const [only, put] of [['N9-more-3:do', 3], ['N16-5:do', 1]]) {
+    for (const [only, put] of [['N16-5:do', 4], ['N16-5:do', 1]]) {
       const answer = (spec, first) => (spec.kind === 'putOut' ? (async () => { for (let i = 0; i < put; i++) await spec.onPut?.(); return put; })() : first(spec));
-      const r = await run(seed, { only, answer, animals: only.includes('-3') ? 2 : 4, kind: KINDS[seed % 3] });
+      const r = await run(seed, { only, answer, animals: 4, kind: KINDS[seed % 3] });
       if (!r.asked.includes(only)) continue;
       const text = said(r.stage);
       if (text.some((t) => /back into the shed|flies? off again/.test(t))) back += 1;
@@ -152,10 +155,11 @@ test('animals the child brings stay until somebody sorts them out: one too many 
   assert.ok(back > 0 && more > 0, `back ${back}, more ${more}`);
 });
 
-test('hidden animals come out again and are counted after an answer that did not fit', async () => {
+test('the farmer says how many; hidden animals come out again and are counted after an answer that did not fit', async () => {
   let counted = 0;
   for (let seed = 1; seed <= 120; seed++) {
-    const r = await run(seed, { only: seed % 2 ? 'N15-3:predict' : 'N15-5:predict', animals: seed % 2 ? 3 : 5, age: 6, answer: WRONG });
+    const r = await run(seed, { id: 'all-there', only: seed % 2 ? 'N15-3:predict' : 'N15-5:predict', animals: seed % 2 ? 3 : 5, age: 6, answer: WRONG });
+    assert.ok(said(r.stage).some((t) => /I have (three|four|five) (sheep|cows)\. Are they all here\?$/.test(t)) || !r.events.length, `seed ${seed}: no farmer`);
     if (!r.asked.some((q) => q.startsWith('N15'))) continue;
     const text = said(r.stage);
     assert.ok(text.some((t) => /^(Here they come back|They are coming out again|They are hopping down again|Here it comes back|It's coming out again|It's hopping down again)\.$/.test(t)), `seed ${seed}`);

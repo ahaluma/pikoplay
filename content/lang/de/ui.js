@@ -42,6 +42,8 @@ export default {
   'place.crossroads.what': 'Wer kommt heute mit?',
   'place.pond': 'Teich',
   'place.pond.what': 'Enten füttern',
+  'place.pasture': 'Weide',
+  'place.pasture.what': 'Schafe, Kühe und Amseln kommen und gehen',
   'place.picnic': 'Picknick',
   'place.picnic.what': 'Saft und Kekse teilen',
   'place.brook': 'Bach',

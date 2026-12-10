@@ -22,54 +22,6 @@ export default {
     big: ['{who} hat die {things} gezählt und sagt: {n}. Stimmt das?', '{who} ist fertig mit Zählen: {n} {things}. Stimmt das?'],
     school: ['{who} hat die {things} auf der Wiese gezählt und kommt auf {n}. Stimmt das?', '{who} hat beim Zählen auf die Tiere gezeigt und sagt: {n}. Stimmt das?'],
   },
-  'N2:recognize': {
-    little: ['Husch! Wie viele Amseln waren das?', 'Weg sind sie! Wie viele Amseln sind das gewesen?'],
-    middle: ['Da sind Amseln vorbeigeflogen. Wie viele waren es?', 'Wie viele Amseln sind gerade in den Baum geflogen?'],
-    big: ['Ein paar Amseln sind an uns vorbeigeflogen. Wie viele waren es?', 'Husch, in den Baum! Wie viele Amseln waren es?'],
-    school: ['Gerade sind Amseln vorbeigeflogen und haben sich im Baum versteckt. Wie viele waren es?', 'Du hast sie in den Baum fliegen sehen. Wie viele Amseln waren es?'],
-  },
-  'N9-more:recognize': {
-    little: ['Noch {k} {things} kommt dazu. Wie viele sind es jetzt?', 'Da kommt noch {k} {things} dazu. Wie viele sind es jetzt?'],
-    middle: ['Es waren {n}, und noch {k} {things} kam dazu. Wie viele sind es jetzt?', 'Noch {k} {things} kommt auf die Wiese dazu. Wie viele sind es jetzt?'],
-    big: ['Es waren {n} {things}, dann kam noch {k} {things} dazu. Wie viele sind es jetzt?', 'Zu den {n} auf der Wiese kommt noch {k} {things} dazu. Wie viele sind es jetzt?'],
-    school: ['Auf der Wiese waren {n} {things}, und noch {k} {things} kam dazu. Wie viele sind es jetzt?', 'Zu den {n} anderen kommt noch {k} {things} dazu. Wie viele sind jetzt auf der Wiese?'],
-  },
-  'N9-more:predict': {
-    little: ['Gleich kommt noch {k} {things} dazu. Wie viele sind es dann?', '{n} und noch {k} {things} dazu. Wie viele sind es dann?'],
-    middle: ['Es sind {n}. Gleich kommt noch {k} {things} dazu. Wie viele sind es dann?', 'Noch {k} {things} kommt gleich dazu. Wie viele {things} sind es dann?'],
-    big: ['Es sind {n} {things}, und gleich kommt noch {k} {things} dazu. Wie viele sind es dann?', 'Kommt noch {k} {things} dazu, wie viele {things} sind es dann?'],
-    school: ['Auf der Wiese sind {n} {things}, und gleich kommt noch {k} {things} dazu. Wie viele sind es dann?', 'Denk voraus: {n} {things} und noch {k} {things} dazu. Wie viele sind dann auf der Wiese?'],
-  },
-  'N9-more:check': {
-    little: ['{n} und noch {k} {things} dazu. {who} sagt: {m}. Stimmt das?', 'Noch {k} {things} kam dazu. {who} sagt: {m}. Stimmt das?'],
-    middle: ['Es waren {n}, und {k} {things} kam dazu. {who} sagt: {m}. Stimmt das?', 'Noch {k} {things} kam dazu. {who} sagt: Jetzt sind es {m}. Stimmt das?'],
-    big: ['Es waren {n} {things}, dann kam {k} {things} dazu. {who} sagt: {m}. Stimmt das?', '{who} rechnet: {n} und {k} {things} dazu sind {m}. Stimmt das?'],
-    school: ['Noch {k} {things} kam zu den {n} dazu. {who} sagt: Jetzt sind es {m}. Stimmt das?', '{who} behauptet: {n} und noch {k} {things} dazu sind {m}. Stimmt das?'],
-  },
-  'N9-more:do': {
-    little: ['Hier sind {n}. Es soll {k} {things} mehr sein.', 'Hol {k} {things} mehr her.'],
-    middle: ['Hier sind {n} {things}. Mach, dass es {k} {things} mehr ist.', 'Auf der Wiese sind {n} {things}. Hol {k} {things} mehr dazu.'],
-    big: ['Auf der Wiese sind {n} {things}. Mach, dass es genau {k} {things} mehr ist.', 'Es sind {n} {things}. Auf der Wiese soll {k} {things} mehr sein.'],
-    school: ['Auf der Wiese sind {n} {things}. Sorg dafür, dass es genau {k} {things} mehr ist.', 'Aus {n} {things} soll genau {k} {things} mehr werden. Mach das.'],
-  },
-  'N9-fewer:recognize': {
-    little: ['{k} {things} ist weg. Wie viele sind es jetzt?', 'Tschüss! Wie viele {things} sind es jetzt?'],
-    middle: ['Es waren {n}, und {k} {things} ist weg. Wie viele sind es jetzt?', '{k} {things} ist gerade weg. Wie viele {things} sind es jetzt?'],
-    big: ['Es waren {n} {things}, und {k} {things} ist weg. Wie viele sind es jetzt?', 'Jetzt ist {k} {things} weg. Wie viele sind noch auf der Wiese?'],
-    school: ['Auf der Wiese waren {n} {things}, und {k} {things} ist weg. Wie viele sind es jetzt?', '{k} {things} hat die Wiese verlassen. Wie viele sind jetzt noch da?'],
-  },
-  'N9-fewer:predict': {
-    little: ['Gleich geht {k} {things}. Wie viele sind es dann?', '{k} {things} will gleich weg. Wie viele sind es dann?'],
-    middle: ['Es sind {n}. Gleich geht {k} {things} weg. Wie viele sind es dann?', '{k} {things} will gleich weg. Wie viele {things} sind es dann?'],
-    big: ['Es sind {n} {things}, und gleich geht {k} {things} weg. Wie viele sind es dann?', 'Wenn {k} {things} weg ist, wie viele {things} sind es dann?'],
-    school: ['Auf der Wiese sind {n} {things}, und gleich geht {k} {things} weg. Wie viele sind es dann?', 'Denk voraus: {n} {things}, und {k} {things} geht weg. Wie viele sind dann auf der Wiese?'],
-  },
-  'N9-fewer:check': {
-    little: ['{k} {things} ist weg. {who} sagt: {m}. Stimmt das?', 'Es waren {n}, und {k} {things} ist weg. {who} sagt: {m}. Stimmt das?'],
-    middle: ['Es waren {n}, und {k} {things} ist weg. {who} sagt: {m}. Stimmt das?', '{k} {things} ist weg. {who} sagt: Jetzt sind es {m}. Stimmt das?'],
-    big: ['Es waren {n} {things}, dann ging {k} {things} weg. {who} sagt: {m}. Stimmt das?', '{who} rechnet: {n} und {k} weg sind {m}. Stimmt das?'],
-    school: ['{k} {things} hat die Wiese verlassen. {who} sagt: Jetzt sind es {m}. Stimmt das?', '{who} behauptet: {n} und {k} weg sind {m}. Stimmt das?'],
-  },
   'N16:apply': {
     little: ['Es waren {m} {things}. {k} kamen dazu. Wie viele sind es jetzt?', 'Da kommen noch {k} {things} dazu! Wie viele sind es jetzt?'],
     middle: ['Es waren {m} {things}, und {k} kamen dazu. Wie viele sind es jetzt?', '{k} {things} kamen auf die Wiese dazu. Wie viele sind es jetzt?'],
@@ -115,13 +67,7 @@ export default {
   'N15:predict': {
     little: ['Es sind {n} {things}. Du siehst {m}. Wie viele sind {hideout}?', 'Es sind {n} {things}. Wie viele sind {hideout}?'],
     middle: ['Es sind {n} {things}. Du siehst {m}. Wie viele sind {hideout}?', 'Wir wissen: Es sind {n} {things}. Wie viele sind {hideout}?'],
-    big: ['Es sind {n} {things}, aber du siehst nur {m}. Wie viele sind {hideout}?', 'Wir haben {n} {things} gezählt. Du siehst {m}. Wie viele sind {hideout}?'],
+    big: ['Es sind {n} {things}, aber du siehst nur {m}. Wie viele sind {hideout}?', 'Der Bauer hat {n} {things}. Du siehst {m}. Wie viele sind {hideout}?'],
     school: ['Insgesamt sind es {n} {things}, aber du siehst nur {m}. Wie viele sind {hideout}?', 'Es sind {n} {things}, und {m} siehst du. Wie viele sind gerade {hideout}?'],
-  },
-  'N15:apply': {
-    little: ['Es waren {m} {things}. Jetzt sind es {n}. Wie viele sind gekommen?', 'Jetzt sind es {n} {things}. Wie viele sind gekommen?'],
-    middle: ['Vorhin waren es {m} {things}. Jetzt sind es {n}. Wie viele sind gekommen?', 'Es waren {m} {things}, und jetzt sind es {n}. Wie viele sind gekommen?'],
-    big: ['Vorhin waren es {m} {things}, jetzt sind es {n}. Wie viele sind gekommen?', 'Eben waren es noch {m} {things}. Jetzt sind es {n}. Wie viele kamen, als wir weggeschaut haben?'],
-    school: ['Vorhin waren {m} {things} auf der Wiese. Jetzt sind es {n}. Wie viele sind gekommen?', 'Wir haben auf den Wegweiser geschaut. Vorhin waren es {m}, jetzt sind es {n}. Wie viele sind gekommen?'],
   },
 };
