@@ -42,7 +42,7 @@ export default {
 
   // ---------- Weitergehen
   moveOn: [
-    [['a', 'Das waren tolle Schlangen.'], ['p', 'Gehen wir noch einmal raus?'], ['a', 'Ja. Auf zur Kreuzung.']],
+    [['a', 'Jetzt liegen da lauter bunte Schlangen.'], ['p', 'Gehen wir noch einmal raus?'], ['a', 'Ja. Auf zur Kreuzung.']],
     [['a', 'Puh, ich bin ganz außer Atem.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Wir gehen zur Kreuzung.']],
   ],
 };
