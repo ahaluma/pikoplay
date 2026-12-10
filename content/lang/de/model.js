@@ -130,14 +130,19 @@ export const activities = {
     tip: 'Fragen Sie in der Schlange beim Bäcker oder an der Rutsche: An welcher Stelle stehen wir? Wer ist vor uns dran?',
   },
   'slide-mats': {
-    name: 'Matten für die Rutsche',
-    why: 'Für jedes Kind eine Matte: Wer zählt, wie viele warten, weiß, wie viele Matten man braucht. Kommt eins dazu, braucht man eine mehr.',
-    tip: 'Fragen Sie beim Tischdecken: Wie viele sind wir? Wie viele Teller brauchen wir? Und wenn Oma noch kommt?',
+    name: 'Noch einer zum Rutschen',
+    why: 'Drei Kinder warten, und eins kommt noch: Ihr Kind überlegt, wie viele es dann sind, bevor das Kind da ist. Einer mehr ist die nächste Zahl.',
+    tip: 'Wenn gleich jemand dazukommt, fragen Sie: Wie viele sind wir dann? Und wie viele Teller brauchen wir?',
   },
   'ice-cream-van': {
     name: 'Am Eiswagen',
-    why: 'Für jeden eine Waffel: Ihr Kind ordnet eins zu eins zu und findet heraus, wie viele man braucht.',
-    tip: 'Fragen Sie beim Einkaufen für die Familie zuerst: Wie viele brauchen wir, damit jeder eins bekommt?',
+    why: 'Drei Finger für drei Waffeln: Ihr Kind erkennt ein Fingerbild als Zahl auf einen Blick, ohne zu zählen, und verbindet es damit, wie viele wir sind.',
+    tip: 'Zeigen Sie eine Zahl mit den Fingern und fragen Sie: Wie viele sind das? Oder bitten Sie Ihr Kind, Ihnen drei mit den Fingern zu zeigen.',
+  },
+  'little-train': {
+    name: 'Die kleine Bahn',
+    why: 'Erster, zweiter, dritter: Eine Ordnungszahl sagt, wo etwas in einer Reihe steht, und gezählt wird von vorne. Das ist etwas anderes als „wie viele“.',
+    tip: 'Fragen Sie auf der Treppe oder in der Schlange: Welche ist die dritte Stufe? Wo fangen wir an zu zählen?',
   },
   'frog-pond': {
     name: 'Dem kleinen Frosch nach Hause helfen',
@@ -156,8 +161,8 @@ export const activities = {
   },
   pretzels: {
     name: 'Brezeln für unterwegs',
-    why: 'Für jeden eine Brezel: Ihr Kind zählt, wer da ist, und merkt, dass die Zahl sagt, wie viele man braucht.',
-    tip: 'Fragen Sie beim Austeilen zuerst: „Wie viele sind wir?“ Und dann nehmen Sie so viele heraus.',
+    why: 'Ein paar Brezeln werden gleich gegessen, der Rest kommt in die Tüte: Ihr Kind überlegt, wie viele noch drin sind, ohne hineinzuschauen. Das ist Wegnehmen, der erste Schritt zum Minusrechnen.',
+    tip: 'Wenn aus einer Dose etwas gegessen wurde, fragen Sie, bevor Sie hineinschauen: Wie viele sind jetzt noch drin?',
   },
   'way-to-mill': {
     name: 'Der Weg zur Mühle',
@@ -176,8 +181,8 @@ export const activities = {
   },
   'lay-table': {
     name: 'Alle sollen sitzen',
-    why: 'Für jeden einen Teller ist Zuordnen eins zu eins. Wenn Stühle fehlen, fragt Ihr Kind: Wie viele fehlen?',
-    tip: 'Lassen Sie Ihr Kind für alle Teller hinstellen und fragen Sie: Hat jeder einen?',
+    why: 'Fünf Teller, aber nur drei Stühle: Wie viele fehlen? Ihr Kind vergleicht zwei Anzahlen und findet den Unterschied.',
+    tip: 'Stellen Sie beim Tischdecken weniger Stühle als Teller hin und fragen Sie: Wie viele Stühle fehlen noch?',
   },
   'tidy-room': {
     name: 'Boden frei zum Spielen',
@@ -205,9 +210,9 @@ export const activities = {
     tip: 'Bauen Sie zusammen einen Turm und fragen Sie: Welcher Klotz kommt nach unten? Warum geht der Ball nicht?',
   },
   meadow: {
-    name: 'Kommen und gehen',
-    why: 'Wenn mehrere Tiere kommen oder gehen, sieht Ihr Kind, wie sich die Zahl ändert, und rechnet dazu und weg, noch ganz ohne Plus und Minus.',
-    tip: 'Wenn Sie draußen Vögel oder Tiere sehen, fragen Sie: Wie viele sind das? Und wenn zwei dazukommen: Wie viele sind es jetzt?',
+    name: 'Der Bauer lässt noch welche heraus',
+    why: 'Drei Schafe sind draußen, zwei kommen noch: Wie viele sind es dann? Ihr Kind rechnet dazu, bevor es das Ergebnis sieht, und die Kreidestriche des Bauern zeigen, ob es passt. Später gehen ein paar wieder hinein, und Ihr Kind nimmt weg.',
+    tip: 'Wenn noch Gäste an den Tisch kommen, fragen Sie vorher: Wie viele sind wir dann? Und dann zählen Sie gemeinsam nach.',
   },
   'all-there': {
     name: 'Sind alle da?',
@@ -216,8 +221,8 @@ export const activities = {
   },
   'tidy-treehouse': {
     name: 'Baumhaus: das Spiel vollständig wegräumen',
-    why: 'Eine Kugel für jede Mulde ist Zuordnen eins zu eins: so viele Kugeln wie Mulden. Wie viele fehlen, ist der Schritt zum Abziehen.',
-    tip: 'Fragen Sie beim Wegräumen eines Spiels: Ist alles da? Wie viele fehlen?',
+    why: 'Fünf Kugeln liegen weit auseinander und sehen nach mehr aus. Sind es noch fünf? Ihr Kind erfährt, dass eine Anzahl gleich bleibt, egal wie die Dinge liegen. Wie viele fehlen, ist der Schritt zum Abziehen.',
+    tip: 'Legen Sie ein paar Löffel dicht zusammen, dann weit auseinander, und fragen Sie: Sind es jetzt mehr oder immer noch gleich viele?',
   },
   'play-treehouse': {
     name: 'Baumhaus: spielen und danach',

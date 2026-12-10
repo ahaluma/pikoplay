@@ -1,6 +1,6 @@
 // The playground, after Eulentour (js/quer/kulissen/spielplatz.js), on the grid every backdrop shares. This file
 // does not touch the DOM. Each activity shows its part of the playground (docs/station-plans.md): the slide or
-// the ice-cream van, the frog pond, or the seesaw with the sandpit.
+// the ice-cream van, the frog pond, the seesaw with the sandpit, or the little train.
 //
 // The friends come from the left, over the bridge. The slide stands on the right: a ladder up to a platform and
 // a red chute down to the sand. Whoever waits stands in a line on the path, from the ladder to the left, so the
@@ -17,25 +17,27 @@ const SCALE = 0.62;
 // Where the friends stop when they arrive, in fields, before they join the line.
 const ROW = { player: 1.2, piko: 2.6, guest: 4.0 };
 // The slide: the ladder, the platform on top and where the chute ends.
-// The chute ends well inside the right edge, so the whole slide shows on every screen.
-export const SLIDE = { ladder: 15.5, top: 2.75, platform: 16.1, end: 18.8 };
+// A big slide (the person's wish of 10 December 2026): a high platform, ten steps up to it, and a long chute that
+// ends well inside the right edge, so the whole slide shows on every screen.
+export const SLIDE = { ladder: 14.4, top: 2.0, platform: 15.0, end: 18.8 };
 // The line: place 0 stands at the ladder, the others one step further left each. Spread out, they stand
 // further apart.
-export const LINE = { front: 14.5, step: 1.45, wide: 2.1, places: 8 };
+export const LINE = { front: 13.4, step: 1.45, wide: 2.1, places: 8 };
 // The steps up to the slide, made of soft blocks: step 1 has one block, step 2 two, up to 3, 5 or 10 steps. The
 // top step stands where the ladder stood and reaches the platform. A block is as wide as BLOCK_WIDE (in stage
 // units, by the number of steps) and as high as the platform's height shared out among the steps.
 export const STEP_COUNTS = [3, 5, 10];
-const BLOCK_WIDE = { 3: 80, 5: 64, 10: 48 };
+const BLOCK_WIDE = { 3: 80, 5: 64, 10: 52 };
 export const blockSize = (n) => ({ w: BLOCK_WIDE[n] / Q, h: (GROUND - SLIDE.top) / n });
 // Step i (1 to n): the middle of its tower and the height of its top, in fields.
 const stepX = (n, i) => SLIDE.ladder - (n - i) * blockSize(n).w;
 const stepTop = (n, i) => GROUND - i * blockSize(n).h;
 // Who waits below the steps stands on the path left of step 1.
 const belowX = (n, k) => stepX(n, 1) - blockSize(n).w / 2 - 0.75 - k * LINE.step;
-// At the mats, who has no mat yet waits at the foot of the steps, a little closer together.
-const FOOT_STEP = 1.15;
-const footX = (n, k) => stepX(n, 1) - blockSize(n).w / 2 - 0.75 - k * FOOT_STEP;
+// At the mats, who has no mat yet waits in front of the steps, by the box at their foot: the first nearest the
+// box, the others further left, a little closer together than the line.
+const FOOT_STEP = 1.0;
+const footX = (n, k) => SLIDE.ladder - 0.9 - k * FOOT_STEP;
 // Seats for the children of the playground (side characters): they already stand in the line.
 export const KIDS = 6;
 // The ice-cream van: its body, the window with the counter, where the seller stands, the chain on its side.
@@ -54,6 +56,12 @@ export const STICK = { x: 11.6 };
 // The big slide: the posts of its tower, the height of its platform, where its staircase starts and its steps.
 export const BIG = { tower: [13.1, 14.1], top: 0.8, stairs: 10.7, steps: 9 };
 export const SANDPIT = { from: 13.4, to: 19.6, y: 6.9 };
+// The little train: the locomotive on the right, facing right, and up to five cars behind it to the left; car 0
+// is the first, right behind the locomotive. The driver stands in the cab. The rails run along the path. A car's
+// middle stands TRAIN.lift above the ground (its wheels on the rails); whoever sits in it stands a little lower,
+// so the car hides their legs.
+export const TRAIN = { loco: 17.4, first: 15.55, step: 1.7, cars: 5, lift: 32 / Q, sit: 22 / Q, cab: 16.82 };
+const carX = (i) => TRAIN.first - i * TRAIN.step;
 const padAt = (i, n) => ({ x: PADS.from + (i * (PADS.to - PADS.from)) / (n - 1), y: PADS.y + (i % 2 ? -PADS.wave : PADS.wave) });
 
 export function layout() {
@@ -61,6 +69,7 @@ export function layout() {
   const seats = Object.fromEntries(Object.entries(ROW).map(([k, f]) => [k, { x: f * Q, y }]));
   for (let i = 0; i < KIDS; i++) seats[`kid${i}`] = { x: (LINE.front - i * LINE.step) * Q, y };
   seats.seller = { x: VAN.seller * Q, y };
+  seats.driver = { x: TRAIN.cab * Q, y: (GROUND - TRAIN.sit) * Q };
   return { id: 'playground', scale: SCALE, width: WIDTH * Q, ground: y, horizon: HORIZON * Q, bubbleScale: 0.5, seats, offLeft: -9 * Q, offRight: 29 * Q };
 }
 
@@ -92,8 +101,10 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'pile:5:0'  the bottom block of the guest's own tower of spare blocks, left of the line, as big as a block of
 //               the 5 steps; 'onpile:5:3' standing on top of that tower when it has 3 blocks
 //   'box'       the box at the foot of the ladder with the mats and the spare blocks
+//   'wagon:0'   the middle of the first car of the little train ('wagon:4' the fifth)
+//   'aboard:0'  whoever sits in the first car       'loco'  the locomotive's middle   'cab'  the driver in the cab
 //   'left', 'right'   outside the picture
-export const PLACES = ['step', 'block', 'tower', 'below', 'foot', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'served', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'tyre', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'mould2', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
+export const PLACES = ['wagon', 'aboard', 'loco', 'cab', 'step', 'block', 'tower', 'below', 'foot', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'served', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'tyre', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'mould2', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
 export const RINGS = 7;
 const RIDE_Y = { level: 0, down: 1, up: -1 };
 function ride(parts) {
@@ -115,7 +126,7 @@ function steps(parts) {
   if (a === 'tower' && rest.length === 2 && isStep) return field(stepX(n, i), GROUND - (i * h) / 2, w / 2, (i * h) / 2);
   if (a === 'block' && rest.length === 3 && isStep && nums[2] >= 0 && nums[2] <= n) return field(stepX(n, i), GROUND - (nums[2] + 0.5) * h, w / 2, h / 2);
   if (a === 'below' && rest.length === 2 && i >= 0 && i < LINE.places) return field(belowX(n, i), GROUND, 0.6, 0.4);
-  if (a === 'foot' && rest.length === 2 && i >= 0 && i < LINE.places) return field(footX(n, i), GROUND, 0.6, 0.4);
+  if (a === 'foot' && rest.length === 2 && i >= 0 && i < LINE.places) return field(footX(n, i), GROUND + 0.8, 0.6, 0.4);
   if (a === 'fallen' && rest.length === 1) return field(stepX(n, 1) + 0.2, GROUND + 0.75, w / 2, h / 2);
   if (a === 'pile' && rest.length === 2 && i >= 0 && i < 10) return field(PILE_X, GROUND - (i + 0.5) * h, w / 2, h / 2);
   if (a === 'onpile' && rest.length === 2 && i >= 0 && i <= 10) return field(PILE_X, GROUND - i * h, w / 2, 0.3);
@@ -165,6 +176,10 @@ export function place(name, L) {
   if (a === 'mould' && b === undefined) return field(SANDPIT.to - 2.0, SANDPIT.y - 0.3, 0.4, 0.4);
   if (a === 'bucket' && one(2)) return field(SANDPIT.to - 3.2 + i * 0.75, SANDPIT.y - 0.3, 0.3, 0.4);
   if (a === 'cake' && one(6)) return field(SANDPIT.from + 0.6 + i * 0.7, SANDPIT.y - 0.15, 0.28, 0.2);
+  if (a === 'wagon' && one(TRAIN.cars)) return field(carX(i), GROUND - TRAIN.lift, 0.75, 0.5);
+  if (a === 'aboard' && one(TRAIN.cars)) return field(carX(i), GROUND - TRAIN.sit, 0.5, 0.3);
+  if (a === 'loco' && b === undefined) return field(TRAIN.loco, GROUND - TRAIN.lift - 0.25, 1.0, 0.75);
+  if (a === 'cab' && b === undefined) return field(TRAIN.cab, GROUND - TRAIN.sit, 0.5, 0.3);
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: GROUND * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: GROUND * Q, rx: 40, ry: 20 };
   return null;
@@ -263,6 +278,15 @@ function bigSlide() {
 // The measuring stick, in front of the staircase.
 const stick = (sx) => `<rect x="${sx - 9}" y="${1.9 * Q}" width="18" height="${GROUND * Q - 1.9 * Q}" rx="5" fill="#fffaf0" stroke="#c9b48c" stroke-width="3"/>`;
 
+// The rails of the little train along the path: two rails on sleepers, from the left edge to the right one. The
+// locomotive and the cars are things (src/stage/things.js), so that they can drive a round.
+function rails() {
+  const y = GROUND * Q;
+  let sleepers = '';
+  for (let x = -600; x < WIDTH * Q + 600; x += 34) sleepers += `<rect x="${x}" y="${y - 6}" width="18" height="16" rx="2"/>`;
+  return `<g fill="#9a7552">${sleepers}</g><path d="M-600 ${y - 2} H${WIDTH * Q + 600} M-600 ${y + 7} H${WIDTH * Q + 600}" stroke="#7d8b98" stroke-width="4"/>`;
+}
+
 // The background as SVG text. Flowers grow on the meadow, never on the path or under the slide or the van.
 export function paint(L, part = 'slide') {
   const y = GROUND * Q;
@@ -281,6 +305,12 @@ export function paint(L, part = 'slide') {
   ${tree()}${seesawPart()}`;
     return { world, ground: '', front: '' };
   }
+  if (part === 'train') {
+    const world = `${sky(L.horizon)}${path}${rails()}
+  ${flowers(71, (x, fy) => fy < GROUND - 0.9 || fy > GROUND + 0.9, 1, 80, L.horizon)}
+  ${tree()}`;
+    return { world, ground: '', front: '' };
+  }
   if (part === 'pond') {
     const world = `${sky(L.horizon)}${path}
   ${flowers(67, (x, fy) => (fy < GROUND - 0.9 || fy > GROUND + 0.9) && !(x > POND.x - 0.6 && x < POND.x + POND.w + 0.6 && fy < POND.y + POND.h + 0.5), 1, 80, L.horizon)}
@@ -297,7 +327,7 @@ export function paint(L, part = 'slide') {
 // sandpit with the friends standing at it, the buckets, the mould and the cakes, and the measuring stick beside it.
 export const FOCUS = { seesaw: { sandpit: [10.4, 3.0, WIDTH, 9] } };
 
-// The backdrop for a visit. part: 'slide', 'van', 'pond' or 'seesaw'.
+// The backdrop for a visit. part: 'slide', 'van', 'pond', 'seesaw' or 'train'.
 export function playgroundBackdrop(part = 'slide') {
   return { id: 'playground', layout: layout(), paint: (L) => paint(L, part), place, LAYER, views: focused(FOCUS[part] ?? {}), part };
 }

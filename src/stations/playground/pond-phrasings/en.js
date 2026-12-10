@@ -21,4 +21,17 @@ export default {
     big: ['{figure} is tired. How many hops are still missing to get home?', 'His home is the {n}. How many hops are still missing?'],
     school: ['{figure} is tired. How many hops are still missing to the {n}, his home?', 'His home is the {n}. How many hops are still missing for {figure}?'],
   },
+  // Pip's flower (up, on the pads to 10): one back, one further.
+  'N9-fewer:predict': {
+    little: ['{figure} is on the {n}. He hops one back. Where does he land?', 'One back from the {n}. Where does {figure} land?'],
+    middle: ['{figure} is on the {n}. He hops one back. Where does he land?', 'One back from the {n}. Which pad does {figure} land on?'],
+    big: ['{figure} is sitting on the {n} and hops one back. Where does he land?', 'One pad back from the {n}. Where does {figure} land?'],
+    school: ['{figure} is sitting on the {n} and hops one pad back. Which pad does he land on?', 'Think of the pad before the {n}. Where does {figure} land?'],
+  },
+  'N9-more:predict': {
+    little: ['{figure} is on the {n}. He hops one further. Where does he land?', 'One further from the {n}. Where does {figure} land?'],
+    middle: ['{figure} is on the {n}. He hops one further. Where does he land?', 'One further from the {n}. Which pad does {figure} land on?'],
+    big: ['{figure} is sitting on the {n} and hops one further. Where does he land?', 'One pad further from the {n}. Where does {figure} land?'],
+    school: ['{figure} is sitting on the {n} and hops one pad further. Which pad does he land on?', 'Think of the pad after the {n}. Where does {figure} land?'],
+  },
 };

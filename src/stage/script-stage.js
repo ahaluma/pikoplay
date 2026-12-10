@@ -69,8 +69,10 @@ export class ScriptStage {
     return { ...c, rx: (a.w / 2) * this.unit, ry: (a.h / 2) * this.unit };
   }
 
-  // A thing as something the child can move: its place, its picture to take along, its id.
+  // A thing as something the child can move: its place, its picture to take along, its id. A character can be
+  // moved too (into a car of the little train): its drawing goes along.
   grip(id) {
+    if (!this.things.has(id) && this.role[id]) return { ...this.spot(id), el: this.stage.character(this.role[id]), value: id };
     return { ...this.spot(id), el: this.get(id).g, value: id };
   }
 

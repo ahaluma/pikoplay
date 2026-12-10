@@ -1,6 +1,6 @@
 // The playground as the script sees it: places in script units, which here are the stage's own units (the
 // backdrop src/stage/backdrops/playground.js).
-import { layout, place, LINE, KIDS, QUEUE, RINGS, STEP_COUNTS } from '../../stage/backdrops/playground.js';
+import { layout, place, LINE, KIDS, QUEUE, RINGS, STEP_COUNTS, TRAIN } from '../../stage/backdrops/playground.js';
 import { thingPicture, cardPicture, THING_SIZE, slideBlockSize } from '../../stage/things.js';
 
 export const SCALE = 1;
@@ -83,8 +83,10 @@ export const VAN_PICTURES = {
   napkin: () => thingPicture('crumpled'),
   // A card: a cone with one scoop of the flavour, so the child chooses by colour, not by reading.
   flavourCard: (flavour) => cardPicture('cone', flavour * 10 + 1),
+  // A hand held up with k fingers, and the same as an answer card (ordering with the fingers).
+  hand: (k) => thingPicture('hand', k), handCard: (k) => cardPicture('hand', k),
 };
-export const VAN_SIZE = { ring: THING_SIZE.ring, gap: THING_SIZE['ring-gap'], hook: THING_SIZE.hook, cone: THING_SIZE.cone, scoop: THING_SIZE.scoop, napkin: THING_SIZE.crumpled };
+export const VAN_SIZE = { ring: THING_SIZE.ring, gap: THING_SIZE['ring-gap'], hook: THING_SIZE.hook, cone: THING_SIZE.cone, scoop: THING_SIZE.scoop, napkin: THING_SIZE.crumpled, hand: THING_SIZE.hand };
 
 // ---------- The frog pond
 
@@ -103,9 +105,9 @@ export const UNDER = (home) => { const p = PAD(home, home); return { x: p.x, y: 
 
 export const POND_PICTURES = {
   pad: (i) => thingPicture('lily-pad', i), frog: (open = false) => thingPicture('frog', open ? 1 : 0), mum: () => thingPicture('frog-mum'),
-  fly: () => thingPicture('fly'), leaf: () => thingPicture('leaf'),
+  fly: () => thingPicture('fly'), leaf: () => thingPicture('leaf'), flower: () => thingPicture('flower', 1),
 };
-export const POND_SIZE = { pad: THING_SIZE['lily-pad'], frog: THING_SIZE.frog, mum: THING_SIZE['frog-mum'], fly: THING_SIZE.fly, leaf: THING_SIZE.leaf };
+export const POND_SIZE = { pad: THING_SIZE['lily-pad'], frog: THING_SIZE.frog, mum: THING_SIZE['frog-mum'], fly: THING_SIZE.fly, leaf: THING_SIZE.leaf, flower: [18, 21] };
 
 // ---------- The seesaw and the sandpit
 
@@ -132,3 +134,15 @@ export const SEESAW_PICTURES = {
   tyre: () => thingPicture('tyre'), wing: (h) => thingPicture('wing-level', h),
 };
 export const SEESAW_SIZE = { seesaw: THING_SIZE.seesaw, line: THING_SIZE['stick-line'], bucket: THING_SIZE.bucket, mould: THING_SIZE.mould, cake: THING_SIZE['sand-cake'], tyre: THING_SIZE.tyre, wing: THING_SIZE['wing-level'], spot: [60, 30] };
+
+// ---------- The little train
+
+export { TRAIN };
+// The middle of car i (0 the first, right behind the locomotive), where whoever sits in it stands, the locomotive
+// and the driver in its cab.
+export const WAGON = Array.from({ length: TRAIN.cars }, (_, i) => at(`wagon:${i}`));
+export const ABOARD = Array.from({ length: TRAIN.cars }, (_, i) => at(`aboard:${i}`));
+export const LOCO = at('loco');
+export const CAB = at('cab');
+export const TRAIN_PICTURES = { loco: () => thingPicture('locomotive'), car: (i) => thingPicture('train-car', i) };
+export const TRAIN_SIZE = { loco: THING_SIZE.locomotive, car: THING_SIZE['train-car'] };

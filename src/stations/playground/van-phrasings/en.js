@@ -1,13 +1,20 @@
-// The ice-cream van's own questions, in English (flow of 10 December 2026): how many cones we need (9a) and how
-// many more scoops the guest has (9b).
+// The ice-cream van's own questions, in English: show with the fingers how many cones we want (9a, since
+// 10 December 2026), and how many of us there are.
 export default {
-  // The guest orders and asks the child (9a).
-  'N8-same:apply': {
-    little: ['Each of us gets a cone. Get one for each.', 'A cone for each of us. Get the cones.'],
-    middle: ['Each of us gets one cone. Get one for each of us.', 'One cone for each of us. Will you get the cones?'],
-    big: ['Get one cone for each of us.', 'Each of us should get exactly one cone. Will you get the cones?'],
-    school: ['Get exactly one cone for each of us.', 'Each of us should get exactly one cone at the van. Will you get the cones?'],
+  // Showing with the fingers: the seller can't hear us over the music (9a, the main task since 10 December 2026).
+  'N13:recognize': {
+    little: ['Nobody can hear us. Show with your fingers how many cones we want.', 'Which hand shows how many cones we want?'],
+    middle: ['The music is too loud. Show with your fingers how many cones we want.', 'Which hand shows how many of us want a cone?'],
+    big: ['Nobody can hear us at the window. Which hand shows how many cones we want?', 'How many fingers do you hold up for our cones?'],
+    school: ['We order without words. Which hand shows how many cones we want?', 'How many fingers do you hold up, so that everybody gets a cone?'],
   },
+  'N13:check': {
+    little: ['{who} holds up {n} fingers for our cones. Is that right?', '{who} shows {n} fingers. Is that right?'],
+    middle: ['{who} holds up {n} fingers for our cones. Is that right?', '{who} shows {n} fingers at the window. Is that right?'],
+    big: ['{who} holds up a hand with {n} fingers for our cones. Is that right?', '{who} is sure: {n} fingers. Is that right?'],
+    school: ['{who} shows {n} fingers at the window, for our cones. Is that right?', '{who} holds up {n} fingers for all of us. Is that right?'],
+  },
+
   // Counting us together, when the cones did not fit (level 2), and how many we are (level 1).
   'N4:do': {
     little: ["Shall we count us together, each one once? I'll count along.", "Count us, each one only once. I'll count along."],
@@ -21,17 +28,6 @@ export default {
     big: ['We are standing at the van. How many of us are there?', 'How many of us want an ice cream?'],
     school: ['Look at us at the van. How many of us are there?', 'How many of us would like an ice cream?'],
   },
-  'N8-same:check': {
-    little: ['The cones are enough, says {who}. Is that right?', 'That is enough, thinks {who}. Is that right?'],
-    middle: ['{who} says there are enough cones for all. Is that right?', '{who} thinks that is enough for all. Is that right?'],
-    big: ['{who} is sure there are enough cones for all. Is that right?', '{who} says that is enough for all of us. Is that right?'],
-    school: ['{who} claims there are enough cones for all of us. Is that right?', '{who} says there will be enough cones for all. Is that right?'],
-  },
-  // The guest has more scoops than the child (9b, from 6).
-  'N19:recognize': {
-    little: ['How many more {things} has {who} got than you?', 'Look at the {things}. How many more has {who} got than you?'],
-    middle: ['How many more {things} has {who} got than you?', 'Look at your {things} and at those of {who}. How many more has {who} got?'],
-    big: ['Compare your {things} with those of {who}. How many more has {who} got?', 'How many more {things} has {who} got than you have?'],
-    school: ['Compare your {things} with those of {who}. How many more has {who} got?', 'You both have {things}. How many more has {who} got than you?'],
-  },
+
+
 };

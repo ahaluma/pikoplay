@@ -14,12 +14,12 @@ export default [
       'tidy-treehouse.missing': () => 5,
     },
   }),
-  // Playing in the treehouse. World: how big the game is (5 or 10 balls at the machine, the track as long; 3 or 6
-  // pairs at memory). The balls to put back are two or three, or four on the way to ten.
+  // Playing in the treehouse. World: how big the game is (3, 5 or 10 balls at the machine, the track as long; 3 or
+  // 6 pairs at memory, so up to 3 each). The balls to put back are two or three, or four on the way to ten.
   sequence({
     activity: 'play-treehouse',
     start: ({ target }) => ({ target }),
-    samples: [{ target: 5 }, { target: 10 }],
+    samples: [{ target: 3 }, { target: 5 }, { target: 10 }],
     numberOf: (w) => w.target,
     number: {
       'play-treehouse.back': (w) => (w.target === 10 ? 5 : 3),

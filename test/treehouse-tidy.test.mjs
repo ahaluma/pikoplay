@@ -1,7 +1,8 @@
 // Putting the ball game away complete (17a) played through the visit runner with a fake stage: every event is
-// staged; visits end with a ball in every hollow, the game on the shelf, and the guest and the player's character
-// down the ladder. Every answer plays out (balls left over or hollows left empty show how it fits, as many balls as
-// the child says are fetched from under the nest), the player's character only asks, and the German is German.
+// staged; visits end with all the balls back in the game, the game on the shelf, and the guest and the player's
+// character down the ladder. Every answer plays out (balls left on the rug or hollows left empty show how it fits,
+// as many balls as the child says are fetched from under the nest), the player's character only asks, and the
+// German is German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model, checkOwnPhrasings } from '../content/model/index.js';
@@ -83,7 +84,7 @@ test('the treehouse has the hatch, the rug, the shelf, the nest and the boards, 
 });
 
 for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
-  test(`200 visits answered ${name} end with a ball in every hollow, the game away, and everybody but Piko down the ladder`, async () => {
+  test(`200 visits answered ${name} end with all the balls back, the game away, and everybody but Piko down the ladder`, async () => {
     const asked = new Set();
     for (let seed = 1; seed <= 200; seed++) {
       const r = await run(seed, { answer, lang: seed % 5 === 0 ? 'de' : 'en' });
@@ -96,36 +97,41 @@ for (const [name, answer] of [['right', undefined], ['wrong', WRONG]]) {
       assert.ok(r.stage.things.get(`fig:${r.player}`).at.y > 540, `seed ${seed}: the player climbed down`);
       // The player's character only asks or says the child's answer, never "Let's check."
       for (const l of said(r.stage).filter((x) => x.character === r.player)) {
-        assert.match(l.text, /\?$|^(I guess|Ich rate|Yes|No|Ja|Nein|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
+        assert.match(l.text, /\?$|^(I guess|Ich rate|Yes|No|Ja|Nein|Then|Dann|I don't think|Ich glaube|Da (liegt|liegen)|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Eine|Zwei|Drei|Vier|Fünf|Sechs|Sieben|Acht|Neun)\b/, `seed ${seed}: "${l.text}"`);
       }
       for (const l of said(r.stage)) assert.doesNotMatch(l.text, /\{|\}|undefined|NaN/, `seed ${seed}: "${l.text}"`);
     }
-    assert.ok(asked.has('N8-same:apply') && asked.has('N6:recognize') && asked.has('N4:do'), [...asked].join(', '));
+    assert.ok(asked.has('N7:predict') && asked.has('N7:check') && asked.has('N4:do'), [...asked].join(', '));
   });
 }
 
-test('the main task ends with every hollow full and one result said by Piko', async () => {
+test('the main task ends with all the balls back in the board and one result said by Piko', async () => {
   for (let seed = 1; seed <= 60; seed++) {
-    const r = await run(seed, { first: `N8-same-${RANGES[seed % 2]}:apply`, answer: seed % 2 ? WRONG : undefined });
-    assert.ok(r.after.hollow.length === 0, `seed ${seed}: the game went onto the shelf`);
-    const results = said(r.stage).filter((l) => /^\w+ hollows, \w+ balls?\. The game is complete\.$/.test(l.text));
+    const r = await run(seed, { first: `N7-${RANGES[seed % 2]}:predict`, answer: seed % 2 ? WRONG : undefined });
+    assert.ok(r.after.hollow.length === 0 && r.after.loose.length === 0, `seed ${seed}: the game went onto the shelf`);
+    const results = said(r.stage).filter((l) => /^Still \w+ balls?\. They were only further apart\.$/.test(l.text));
     assert.equal(results.length, 1, `seed ${seed}`);
     assert.equal(results[0].character, 'piko', `seed ${seed}`);
   }
 });
 
-test('too few balls taken out: a hollow stays empty, and the guest notices', async () => {
-  let noticed = 0;
-  const few = (spec, first) => (spec.kind === 'putOut' ? (async () => { await spec.onPut(); return 1; })() : WRONG(spec, first));
+test('a wrong number plays out: too few leave balls on the rug, too many leave hollows empty, and the guest notices', async () => {
+  let few = 0, many = 0;
   for (let seed = 1; seed <= 40; seed++) {
-    const r = await run(seed, { first: `N8-same-${RANGES[seed % 2]}:apply`, answer: few });
-    const lines = said(r.stage);
-    const i = lines.findIndex((l) => /hollows? (is|are) empty/.test(l.text));
-    if (i < 0) continue;
-    assert.notEqual(lines[i].character, 'piko', `seed ${seed}: the guest notices, not Piko`);
-    noticed += 1;
+    for (const pick of [(o) => o[0], (o) => o.at(-1)]) {
+      const answer = (spec, first) => (spec.kind === 'number' ? pick(spec.options) : WRONG(spec, first));
+      const r = await run(seed, { first: `N7-${RANGES[seed % 2]}:predict`, answer });
+      const all = said(r.stage), end = all.findIndex((l) => /^Still \w+ balls?\./.test(l.text));
+      const lines = end < 0 ? all : all.slice(0, end);
+      for (const [re, add] of [[/still (one|some) on the rug/, () => { few += 1; }], [/hollows? (is|are) empty/, () => { many += 1; }]]) {
+        const i = lines.findIndex((l) => re.test(l.text));
+        if (i < 0) continue;
+        assert.notEqual(lines[i].character, 'piko', `seed ${seed}: the guest notices, not Piko`);
+        add();
+      }
+    }
   }
-  assert.ok(noticed > 10, `noticed ${noticed}`);
+  assert.ok(few > 5 && many > 5, `few ${few}, many ${many}`);
 });
 
 test('the missing balls: as many as the child says are fetched from under the nest, and the tray ends full', async () => {

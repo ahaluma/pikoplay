@@ -56,6 +56,13 @@ export default {
   // ---------- Piko als Lehrerin (plans/playground-teacher-report.md, Abschnitt C)
   readTogether: ['Lesen wir die Zahlen zusammen? Du tippst, und ich lese vor.', 'Wir lesen die Zahlen zusammen. Du tippst, und ich lese vor.'],
   notNext: 'Das war nicht die nächste Seerose.',
+  // Pips Blümchen (einer mehr, einer weniger bis 10).
+  flowerBehind: ['Oh, {baby} hat sein Blümchen verloren. Es liegt auf dem Blatt hinter ihm.', 'Schau, sein Blümchen ist runtergefallen. Jetzt liegt es auf dem Blatt hinter ihm, und er will es wiederhaben.'],
+  flowerAhead: ['Schau, da schwimmt ein Blümchen auf das Blatt vor {baby}.', 'Ein Blümchen treibt zum Blatt vor {baby}. Das will er haben.'],
+  noFlower: ['Hier ist das Blümchen aber nicht.', 'Wo ist denn das Blümchen? Hier nicht.'],
+  gotFlower: ['{baby} hat sein Blümchen.', 'Geschafft! {baby} hält sein Blümchen.'],
+  oneBack: (a, b) => `Eins zurück von der ${NAME[a]} ist die ${NAME[b]}.`,
+  oneFurther: (a, b) => `Eins weiter von der ${NAME[a]} ist die ${NAME[b]}.`,
   isThis: (n) => `Ist das die ${NAME[n]}?`,
   foundResult: (n) => `Hier ist die ${NAME[n]}. {baby} sitzt auf der ${NAME[n]}.`,
   // Die Hilfe, wenn Pip noch nicht zu Hause ist: wie weit noch, dann Seerose für Seerose.

@@ -1,13 +1,20 @@
-// Die eigenen Fragen am Eiswagen, auf Deutsch (Ablauf vom 10. Dezember 2026): wie viele Waffeln wir brauchen
-// (9a) und wie viele Kugeln der Gast mehr hat (9b). Auf Deutsch geschrieben, nicht übersetzt.
+// Die eigenen Fragen am Eiswagen, auf Deutsch: mit den Fingern zeigen, wie viele Waffeln wir wollen (9a, seit
+// 10. Dezember 2026), und wie viele wir sind. Auf Deutsch geschrieben, nicht übersetzt.
 export default {
-  // Der Gast bestellt und fragt das Kind (9a).
-  'N8-same:apply': {
-    little: ['Jeder kriegt eine Waffel. Hol für jeden eine.', 'Für jeden eine Waffel. Hol die Waffeln.'],
-    middle: ['Jeder von uns kriegt eine Waffel. Hol für jeden eine.', 'Für jeden von uns eine Waffel. Holst du die Waffeln?'],
-    big: ['Hol für jeden von uns eine Waffel.', 'Jeder von uns soll genau eine Waffel bekommen. Holst du die Waffeln?'],
-    school: ['Hol für jeden von uns genau eine Waffel.', 'Jeder von uns soll genau eine Waffel mit Eis bekommen. Holst du die Waffeln?'],
+  // Mit den Fingern zeigen: Am Fenster hört man uns wegen der Musik nicht (9a, die Hauptaufgabe seit 10. Dezember 2026).
+  'N13:recognize': {
+    little: ['Die Musik ist so laut. Zeig mit den Fingern, wie viele Waffeln wir wollen.', 'Welche Hand zeigt, wie viele Waffeln wir wollen?'],
+    middle: ['Die Musik ist zu laut. Zeig mit den Fingern, wie viele Waffeln wir wollen.', 'Welche Hand zeigt, wie viele von uns eine Waffel wollen?'],
+    big: ['Wir bestellen mit den Fingern. Welche Hand zeigt, wie viele Waffeln wir wollen?', 'Wie viele Finger hältst du für unsere Waffeln hoch?'],
+    school: ['Wir bestellen ohne Worte. Welche Hand zeigt, wie viele Waffeln wir wollen?', 'Wie viele Finger hältst du hoch, damit alle eine Waffel bekommen?'],
   },
+  'N13:check': {
+    little: ['{who} hält {n} Finger für unsere Waffeln hoch. Stimmt das?', '{who} zeigt {n} Finger. Stimmt das?'],
+    middle: ['{who} hält {n} Finger für unsere Waffeln hoch. Stimmt das?', '{who} zeigt am Fenster {n} Finger. Stimmt das?'],
+    big: ['{who} hält eine Hand mit {n} Fingern für unsere Waffeln hoch. Stimmt das?', '{who} ist sich sicher: {n} Finger. Stimmt das?'],
+    school: ['{who} zeigt am Fenster {n} Finger für unsere Waffeln. Stimmt das?', '{who} hält für uns alle {n} Finger hoch. Stimmt das?'],
+  },
+
   // Uns zusammen zählen, wenn die Waffeln nicht gepasst haben (Stufe 2), und wie viele wir sind (Stufe 1).
   'N4:do': {
     little: ['Zählen wir uns zusammen, jeden einmal? Ich zähle mit.', 'Zähl uns, jeden nur einmal. Ich zähle mit.'],
@@ -21,17 +28,6 @@ export default {
     big: ['Wir stehen am Eiswagen. Wie viele sind wir?', 'Wie viele von uns wollen ein Eis?'],
     school: ['Schau uns am Eiswagen an. Wie viele sind wir?', 'Wie viele von uns möchten ein Eis?'],
   },
-  'N8-same:check': {
-    little: ['{who} sagt: Die Waffeln reichen. Stimmt das?', '{who} meint, das reicht. Stimmt das?'],
-    middle: ['{who} sagt: Die Waffeln reichen für alle. Stimmt das?', '{who} meint, das reicht für alle. Stimmt das?'],
-    big: ['{who} ist sicher, die Waffeln reichen für alle. Stimmt das?', '{who} sagt, das reicht für uns alle. Stimmt das?'],
-    school: ['{who} behauptet, die Waffeln reichen für alle. Stimmt das?', '{who} sagt, es gibt genug Waffeln für alle. Stimmt das?'],
-  },
-  // Der Gast hat mehr Kugeln als das Kind (9b, ab 6).
-  'N19:recognize': {
-    little: ['Wie viele {things} hat {who} mehr als du?', 'Schau die {things} an. Wie viele hat {who} mehr als du?'],
-    middle: ['Wie viele {things} hat {who} mehr als du?', 'Schau deine {things} und die von {who.dat} an. Wie viele hat {who} mehr?'],
-    big: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hat {who} mehr?', 'Wie viele {things} hat {who} mehr, als du hast?'],
-    school: ['Vergleiche deine {things} mit denen von {who.dat}. Wie viele hat {who} mehr?', 'Ihr habt beide {things}. Wie viele hat {who} mehr als du?'],
-  },
+
+
 };

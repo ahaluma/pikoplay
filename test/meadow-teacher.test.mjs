@@ -1,8 +1,7 @@
-// At the pasture with Piko as teacher (coming and going, and are all there? since the flow of 10 December 2026) (plans/crossroads-teacher-report.md, B, decided 9 December 2026): every
-// animal gets one piece of the apple (one berry), the child's number is how many go on the fence (by the shed for
-// the hidden ones), the animals come and eat, and Piko says the result after every answer; only the guest claims,
-// right about half the time, and names its own mistake only after the count. When the guest put out too many,
-// the child lets animals out until every piece has one.
+// At the pasture with Piko as teacher: the farmer lets more out (N16, since 10 December 2026) and puts the child's
+// number as chalk lines on the shed wall, some go back in (N17), and are all there? (the hidden ones get their
+// pieces by the shed). Every answer plays out, Piko says the result; only the guest claims, right about half the
+// time, and names its own mistake only after the world has shown it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -77,13 +76,13 @@ test('only the guest claims, and asks the child for help; Piko never claims', as
 });
 
 test('every answer plays out at the fence and ends with Piko\'s result, the same sentence whatever was answered', async () => {
-  const RESULT = /^(One (sheep|cow|blackbird), one (piece|berry)\.|\w+ (sheep|cows|blackbirds), \w+ (pieces|berries)\. One for each\.|\w+ here, \w+ (behind the shed|in the tree)\. \w+ (sheep|cows|blackbirds)\.|\w+ and \w+ more\. \w+ (sheep|cows|blackbirds)\.)$/;
+  const RESULT = /^((One was|\w+ were) out, \w+ (came out|flew over)\. \w+ (sheep|cows|blackbirds)\.|(One was|\w+ were) there, \w+ (went in|flew away)\. (One is|\w+ are) left\.|One (sheep|cow|blackbird), one (piece|berry)\.|\w+ (sheep|cows|blackbirds), \w+ (pieces|berries)\. One for each\.|\w+ here, \w+ (behind the shed|in the tree)\. \w+ (sheep|cows|blackbirds)\.|\w+ and \w+ more\. \w+ (sheep|cows|blackbirds)\.)$/;
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
     const { said } = await visit(seed);
     said.forEach((l, i) => {
       if (!['number', 'yesno', 'countAlong', 'putOut'].includes(l.answer) || /count along\.$/.test(said[i - 1]?.text ?? '')) return;
-      // The result follows the answer; at the feeding (a ladder, src/stations/one-each.js) it may come only after
+      // The result follows the answer; when the farmer lets more out (a ladder) it may come only after
       // the levels below, at most three more answers later.
       const rest = said.slice(i + 1);
       const at = rest.findIndex((x) => x.text && RESULT.test(x.text));
@@ -93,11 +92,11 @@ test('every answer plays out at the fence and ends with Piko\'s result, the same
       endings += 1;
     });
   }
-  assert.ok(endings > 250, `endings ${endings}`);
+  assert.ok(endings > 200, `endings ${endings}`);
 });
 
-test('hiding and bringing animals out: each has its practical problem and its visible ending', async () => {
-  const seen = { hide: 0, out: 0 };
+test('hiding, and the farmer\'s lines: each has its practical problem and its visible ending', async () => {
+  const seen = { hide: 0, lines: 0 };
   for (let seed = 1; seed <= 200; seed++) {
     const { said, stage } = await visit(seed);
     const texts = said.map((l) => l.text ?? '');
@@ -111,16 +110,20 @@ test('hiding and bringing animals out: each has its practical problem and its vi
         const result = rest.findIndex((x) => /here, \w+ (behind the shed|in the tree)\./.test(x.text ?? ''));
         assert.ok(put > 0 && count > put && result > count, `seed ${seed}: hide ending`);
       }
-      // The guest put out too many pieces: the child lets animals out.
-      if (/^Oops, I put out /.test(t)) {
-        seen.out += 1;
+      // Lines and animals do not match: the guest notices, and the farmer wipes the lines off before they are
+      // written again.
+      if (/than lines!$|more lines than|lines aren't enough|too many lines/.test(t)) {
+        seen.lines += 1;
         assert.equal(said[i].character, 'bear');
-        assert.ok(said.slice(i).some((x) => x.answer === 'putOut'), `seed ${seed}: the child lets them out`);
+        const rest = texts.slice(i);
+        const wiped = rest.findIndex((x) => /wipe it off|Off it comes/.test(x));
+        const written = rest.findIndex((x, j) => j > wiped && /^(There|Done)\.$/.test(x));
+        assert.ok(wiped > 0 && written > wiped, `seed ${seed}: ${rest.slice(0, 8).join(' | ')}`);
       }
     });
     assert.ok(!stage.log.some((l) => /Let's check/.test(l.text ?? '')));
   }
-  assert.ok(seen.hide > 5 && seen.out > 5, JSON.stringify(seen));
+  assert.ok(seen.hide > 5 && seen.lines > 5, JSON.stringify(seen));
 });
 
 test('when the child went along with a wrong claim, the world shows it and the guest names its mistake only after the count', async () => {
@@ -130,10 +133,9 @@ test('when the child went along with a wrong claim, the world shows it and the g
     said.forEach((l, i) => {
       if (!/^(Oh, I miscounted\.|Oops, I counted wrong\.|Oh, that wasn't enough after all\.|Oops, I only guessed\.)$/.test(l.text ?? '')) return;
       seen += 1;
-      // The world has shown it first: one waits, or a piece is left. Coming and going count before; at the feeding
-      // the guest names it straight away, and the levels below follow.
+      // The world has shown it first: lines and animals do not match, or a hidden one waits.
       const before = said.slice(0, i).reverse();
-      const notice = before.findIndex((x) => /yet!$|(on the fence|by the shed|under the tree)\.$/.test(x.text ?? ''));
+      const notice = before.findIndex((x) => /yet!$|(on the fence|by the shed|under the tree)\.$|than lines!$|more lines than|lines aren't enough|too many lines/.test(x.text ?? ''));
       const answer = before.findIndex((x) => x.answer === 'yesno');
       assert.ok(notice >= 0 && answer > notice, `seed ${seed}: the claim, the world shows it, then the mistake`);
     });
@@ -151,26 +153,6 @@ test('nobody agrees, says "Let\'s check." or praises, and the German is German',
       }
     }
   }
-});
-
-test('when more come out of the door for pieces left over, the count goes on with them and ends with the total', async () => {
-  let seen = 0;
-  // The child lets out only one animal, so pieces are left over.
-  const once = async (spec, first) => (spec.kind === 'putOut' ? (await spec.onPut?.(), 1) : first(spec));
-  for (let seed = 1; seed <= 300; seed++) {
-    const { said } = await visit(seed, { answer: once });
-    const texts = said.map((l) => l.text ?? '');
-    texts.forEach((t, i) => {
-      if (!/still waiting at the door\.$/.test(t)) return;
-      const r = texts.findIndex((x, j) => j > i && /^\w+ (sheep|cows?|blackbirds?), \w+ (pieces?|berry|berries)\. One for each\.$/.test(x));
-      if (r < 0) return;
-      const total = texts[r].split(' ')[0];
-      // Before the result, Piko says the total the count ended with ("Three cows."), not only the count before.
-      assert.ok(texts.slice(i, r).some((x) => new RegExp(`^${total} (sheep|cows?|blackbirds?)\\.$`).test(x)), `seed ${seed}: ${texts.slice(i - 4, r + 1).join(' | ')}`);
-      seen += 1;
-    });
-  }
-  assert.ok(seen > 3, `seen ${seen}`);
 });
 
 test('the ones going into the shed are not told goodbye in the middle of the visit', async () => {

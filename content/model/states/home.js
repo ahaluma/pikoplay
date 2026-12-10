@@ -30,11 +30,12 @@ export default [
   // script's business.
   sequence({
     activity: 'lay-table',
+    // Up to 3 only the three of us sit at the table (nobody rings); up to 5 one or two visitors come.
     start: ({ guests, table }) => {
-      const people = 2 + guests, total = Math.min(5, Math.max(table, people + 1));
+      const people = 2 + guests, total = table <= people ? people : Math.min(5, Math.max(table, people + 1));
       return { people, total, visitors: total - people };
     },
-    samples: [{ guests: 1, table: 4 }, { guests: 1, table: 5 }],
+    samples: [{ guests: 1, table: 3 }, { guests: 1, table: 4 }, { guests: 1, table: 5 }],
     numberOf: (w) => w.total,
     number: {
       'lay-table.chairs': (w) => w.total,

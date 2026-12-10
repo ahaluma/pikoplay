@@ -22,61 +22,40 @@ export default {
 
   // ---------- Somebody passing by (Eulentour kommt.*, geht.*)
   someoneComing: { little: ['{Look|Look}, somebody is coming!', 'Who is that?'], middle: ['{Look|Look}, somebody is coming.', 'Somebody is coming along the path.'], big: ['{Look|Look}, somebody is coming along the path.', 'I can see somebody coming down the path.'] },
-  joins: [
-    [['visitor', '{hello}'], ['a', '{hello} Nice to see you, {visitor}.'], ['visitor', 'May I walk with you for a bit?'], ['b?', 'Of course!']],
-    [['visitor', '{hello} Nice to see you all.'], ['p', 'Are you coming with us?'], ['visitor', 'Just for a little while.']],
-    [['a', '{hello} There is {visitor}.'], ['visitor', '{hello} May I walk with you for a bit?'], ['b?', 'Yes, come along.']],
-  ],
-  visitorToo: ['{visitor} would like a pretzel too.', '{visitor} should get a pretzel too.'],
-  // The player's character asks (a story question).
-  enoughStill: ['Are there enough pretzels?', 'Do we still have enough pretzels?'],
-  mustGo: (to) => `I have to go on now, ${to}.`,
   bye: ['{bye}'],
   byeVisitor: (name) => `{bye} See you, ${name}.`,
-  asBefore: (n) => `One came, and one went. Now there are ${word(n, 'en')} of us again, as many as before.`,
-
   weAre: (n) => (n === 1 ? 'There is one of us.' : `There are ${word(n, 'en')} of us.`),
-  areLeft: (n) => `${W(n)} ${n === 1 ? 'is' : 'are'} left.`,
   right: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
 
-  // ---------- Pretzels for the way (1a, 1b): one for each of us.
-  pretzels: ['I brought pretzels for the way. One for everybody.', "Look, pretzels for the way! There's one for each of us."],
+  // ---------- Pretzels for the way (1a): how many are left in the bag for the way home?
+  pretzels: ['I brought pretzels for the way.', 'Look, I brought pretzels for the way!'],
   // The player's character brought them: it asks, a friend answers.
   pretzelsMine: [
-    [['p', 'I brought pretzels for the way. Is there one for everybody?'], ['a', 'Yes, one for each of us.']],
-    [['p', 'I brought some pretzels. Would everybody like one?'], ['a', 'Oh yes, one for each of us.']],
+    [['p', 'I brought pretzels for the way. Are they for now or for later?'], ['a', 'Both! Some now, and some for the way home.']],
+    [['p', 'I brought some pretzels. Shall we keep them for later?'], ['a', 'Some of them. A few we can eat now.']],
   ],
-  // Piko gives the guest the job; the guest does not know how many to take out and asks the child.
-  howManyOut: ['Sure. But how many shall I take out?', 'Okay. But how many do I take out?'],
-  takeOut: (n) => (n === 1 ? "Then I'll take one out." : `Then I'll take ${word(n, 'en')} out.`),
-  // The guest counts us first, and may forget itself.
-
-  // ---------- What the guest notices, and the result (the same sentence after every answer)
-  noticeMine: ["Oh, I haven't got a pretzel!", "Oh, there's none for me!"],
-  noticeOther: (name) => `Oh, ${name} hasn't got a pretzel!`,
-  noticeSeveral: (k) => `Oh, ${word(k, 'en')} of us haven't got a pretzel!`,
-  noticeLeft: (k) => (k === 1 ? "There's a pretzel left over." : `There are ${word(k, 'en')} pretzels left over.`),
-  putBack: (k) => (k === 1 ? 'It goes back in the bag.' : 'They go back in the bag.'),
-  oneMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${word(k, 'en')} more.`),
-  result: (n, left) => `There are ${word(n, 'en')} of us, ${word(n, 'en')} pretzels. ${left === 0 ? 'The bag is empty now.' : left === 1 ? 'One stays in the bag.' : `${W(left)} stay in the bag.`}`,
-  // ---------- The ladder (plans/hauptaufgabe-stufen-konzept.md): pretzels on the bench, then everybody takes one.
-  // On the way down the guest says what it needs, out of its own need.
-  problem: ['Everybody should get a pretzel.', 'One pretzel for each of us.'],
-  askGuest: (g) => [`${g}, will you put the pretzels on the bench?`, `${g}, would you put the pretzels out on the bench?`],
-  tryFirst: ["I'll put some pretzels on the bench.", "I'll just put a few pretzels out."],
-  claimEnough: ["That's enough for all of us.", "I think that's enough for us."],
-  fits: ['Now everybody has one.', 'Yum, one for each of us.'],
-  mistake: { guessed: ["Oh, that wasn't enough after all.", 'Oops, I only guessed.'], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
-  hintHowMany: ['How many do I have to put out?', 'How many of us are there, anyway?'],
-  hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
-  hintEach: ["Who has one already, and who hasn't?", 'Who has got a pretzel already?'],
-  eachTogether: ["Come on, let's give everybody their pretzel. {@a}One for this one, {@b}one for that one.", 'Everybody gets their pretzel. One after the other.'],
-  needN: (n) => `There are ${word(n, 'en')} of us, so we need ${word(n, 'en')} pretzels.`,
-  addN: (k) => (k === 1 ? "Then I'll put one more out." : `Then I'll put ${word(k, 'en')} more out.`),
-  takeN: (k) => (k === 1 ? "Then I'll put one back in the bag." : `Then I'll put ${word(k, 'en')} back in the bag.`),
-  putOutN: (n) => (n === 1 ? "Then I'll put one out." : `Then I'll put ${word(n, 'en')} out.`),
-  fetchMore: ['Can you put more pretzels out?', 'Will you get more pretzels from the bag?'],
-  keepIt: ["We'll keep it for later.", 'That one goes back in the bag for later.'],
+  pretzelsN: (n) => (n === 0 ? 'No pretzels.' : n === 1 ? 'One pretzel.' : `${W(n)} pretzels.`),
+  forHome: ['Some now, and the rest for the way home.', 'We keep some for the way home.'],
+  intoBag: ['Into the bag with them, then they stay fresh.', "They go into the bag. Then they won't get dry."],
+  whoHungry: ['Who would like one now?', 'Who is hungry already?'],
+  takeOne: ["I'll have one.", 'One for me, please.', "Mmm, I'll take one."],
+  // The player's character asks the question of the story.
+  enoughHome: ['Will there be some left for the way home?', 'Do we still have some for later?'],
+  // The guest's claim, after shaking the bag.
+  shakeBag: ["I'll give the bag a shake.", 'Let me feel the bag.'],
+  claimLeft: (m) => (m === 0 ? "The bag is empty now." : m === 1 ? "There's one left in there." : `There are ${word(m, 'en')} left in there.`),
+  // The ending: the bag is tipped out on the bench.
+  tipOut: ["I'll tip them out on the bench.", "Let's tip out the bag."],
+  soMany: (k) => (k === 1 ? "Oh, there's one!" : `Oh, there are ${word(k, 'en')}!`),
+  onlyThere: (k) => (k === 0 ? "Oh, there aren't any." : k === 1 ? "Oh, there's only one." : `Oh, there are only ${word(k, 'en')}.`),
+  mistake: ['Oh, I only guessed.', 'Oops, I felt wrong.'],
+  // The level below: the guest puts the child's number into the bag.
+  putIn: (k) => (k === 1 ? "Then I'll put one in the bag." : `Then I'll put ${word(k, 'en')} in the bag.`),
+  stillHere: (k) => (k === 1 ? 'Oh, one is still lying here.' : `Oh, ${word(k, 'en')} are still lying here.`),
+  hintCount: ["Now I don't know how many there are.", "Now I'm all mixed up."],
+  // Piko brings it together, the same sentence whatever happened.
+  result: (n, k, left) => `${W(n)} pretzels, ${word(k, 'en')} eaten, ${left === 1 ? 'one is' : `${word(left, 'en')} are`} still in the bag.`,
+  wayHome: (left, us) => (left >= us ? 'Enough for each of us on the way home.' : left === 0 ? "We'll get more at the mill." : 'On the way home we share them.'),
 
   // ---------- The way to the mill (1c): the hiker tries the way the child showed.
   lookingFor: (to) => `{hello} I'm looking for the way ${to}.`,
@@ -91,14 +70,4 @@ export default {
   lookAtSign: ["Let's look at the signpost together.", 'Shall we look at the signpost together?'],
   seeMill: ['You can already see the mill back there.', "There's the mill, far back there."],
   thanks: ['Thank you. Now I know the way.', "Thanks! Now I won't get lost."],
-
-  // ---------- The bench (1b): still wet with dew; the guest wipes one place dry for each of us.
-  wetBench: ["The bench is still wet with dew. I'll wipe a place dry for each of us.", "Oh, the bench is all wet. I'll dry a place for each of us."],
-  wipe: (n) => (n === 1 ? "Then I'll wipe one place dry." : `Then I'll wipe ${word(n, 'en')} places dry.`),
-  sitDown: ["Let's sit down for a moment before we go.", 'A little rest, then off we go.'],
-  noticeWetMine: ['Oh, my place is still wet!', "Brr, I'm sitting in the wet!"],
-  noticeWet: (k) => (k === 1 ? 'Oh, one of us is sitting in the wet!' : `Oh, ${word(k, 'en')} of us are sitting in the wet!`),
-  noticeDryLeft: (k) => (k === 1 ? "There's a dry place left over." : `There are ${word(k, 'en')} dry places left over.`),
-  wipeMore: (k) => (k === 1 ? "I'll wipe one more." : `I'll wipe ${word(k, 'en')} more.`),
-  resultPlace: (n) => `There are ${word(n, 'en')} of us, ${word(n, 'en')} places.`,
 };

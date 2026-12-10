@@ -16,7 +16,25 @@ export default {
     [['a', "I'm hungry."], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming.'], ['b?', "Then let's lay the table."]],
     [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming soon.'], ['b?', "Then let's lay the table."]],
   ],
+  // Just the three of us (up to 3): nobody rings.
+  arriveAlone: [
+    [['a', "I'm hungry."], ['p', 'What are we having today?'], ['a', 'Soup. Just for the three of us.'], ['b?', "Then let's lay the table."]],
+    [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Soup. Today it is only us.'], ['b?', "Then let's lay the table."]],
+  ],
   hands: ['Our hands are washed. We can start.', 'Hands are clean. Off we go.'],
+  // ---------- Are there enough chairs? (the ladder): the plates are taken to the places first, without a question.
+  getPlates: ["I'll get the plates.", "I'll get the plates from the cupboard."],
+  getPlatesMine: [
+    [['p', 'Shall I get the plates?'], ['a', 'Yes, please. Everybody takes one to their place.']],
+    [['p', 'Can I get the plates?'], ['a', 'Yes. They are in the cupboard.']],
+  ],
+  sitDown: ['Everybody sit down, please.', "Let's all sit down."],
+  guessChairs: ['Let me have a look at the chairs.', "I'll look at the chairs."],
+  guessedChairs: ['Oh, I only guessed.', 'Oops, I looked too quickly.'],
+  hintCountChairs: ["Now I don't know how many chairs are missing.", "Now I'm all mixed up."],
+  rightOrNot: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
+  placesWithout: (n) => (n === 1 ? 'One place has no chair.' : `${cap(NUMBER[n])} places have no chair.`),
+  hadNoChair: (n) => (n === 1 ? 'One place had no chair.' : `${cap(NUMBER[n])} places had no chair.`),
   // ---------- The chairs (Eulentour t.fehltWas, t.ohneStuhl, t.stuehleJa, t.fehlenStuehle, t.fehltStuhl, t.holeStuehle)
   lookChairs: ['Have a look at the chairs at the table.', 'Look at the chairs at the table.'],
   chairsMissingSay: (n) => (n === 1 ? 'One chair is missing.' : `${cap(NUMBER[n])} chairs are missing.`),
@@ -25,31 +43,13 @@ export default {
     [['p', 'Shall I get the chairs from the wall?'], ['a', 'Yes, please.']],
     [['p', 'Can I get the chairs?'], ['a', 'Yes. They are by the wall.']],
   ],
-  chairLeft: ['That chair was one too many. It goes back to the wall.', 'One chair is left over. It goes back to the wall.'],
-  stillNoChair: ['This plate still has no chair.', 'One plate still has no chair.'],
+  chairLeft: (k) => (k === 1 ? ['That chair was one too many. It goes back to the wall.', 'One chair is left over. It goes back to the wall.'] : [`${cap(NUMBER[k])} chairs are left over. They go back to the wall.`, `Those were ${NUMBER[k]} chairs too many. They go back to the wall.`]),
+  takeBack: ['Then they all go back first, and we look again.', 'Back to the wall with them for now. Let\'s look at the places again.'],
+  stillNoChair: (k) => (k === 1 ? ['This plate still has no chair.', 'One plate still has no chair.'] : ['These plates still have no chair.', 'Some plates still have no chair.']),
+  moreChairs: (k) => (k === 1 ? ["I'll get one more chair.", "We need another chair. I'll get it."] : [`I'll get ${NUMBER[k]} more chairs.`, `We need ${NUMBER[k]} more chairs. I'll get them.`]),
   anotherChair: ["I'll get one more chair.", "We need another chair. I'll get it."],
 
-  // ---------- The spoons (Eulentour t.loeffelRechts, t.legstLoeffel, t.dasRechts, t.fertig, t.dieserLinks, t.jetztRechts, t.alleRechtsJa)
-  spoonRight: ['The spoon goes to the right of the plate.', 'The spoons go on the right, next to the plates.'],
-  getSpoons: ["I'll get the spoons.", "I'll get the spoons from the box."],
-  getSpoonsMine: [
-    [['p', 'Shall I get the spoons?'], ['a', 'Yes, please.']],
-    [['p', 'Can I get the spoons?'], ['a', 'Yes. They are in the box.']],
-  ],
-  spoonsOut: ['The spoons are out.', 'There. The spoons are on the table.'],
-  allRightClaim: 'All the spoons are on the right.',
-  rightSay: (yes) => (yes ? 'Yes, they are all on the right.' : 'No, not all of them.'),
-  thatsRight: ['All the spoons are on the right.', 'Every spoon is on the right.'],
-  thisLeft: 'This spoon is on the left.',
-  nowRight: 'Now they are all on the right.',
-  allRight: 'All the spoons are on the right.',
 
-  // ---------- The spoons, levels down (13b): the guest asks, Piko shows the right side, Piko moves one first
-  whereSpoon: ['Where does the spoon go again?', 'Which side does the spoon go on?'],
-  rightIsHere: ['Right is here, on this side of the plate.', 'The spoon goes to the right of the plate. Right is here.'],
-  showOne: ["Look, I'll move {@it}this one to the right.", "I'll put {@it}this one to the right of the plate."],
-  andThisOne: ['And {@it}this one?', 'And where does {@it}this one go?'],
-  spoonMistake: ['Oh, I put {@it}that one on the wrong side.', 'Oops, {@it}that one was on the left.'],
 
   // ---------- The doorbell (Eulentour t.klingelt, t.komm, t.kommt, t.nochJemand, t.jetztTeller, t.setzt)
   ring: ["The doorbell is ringing. I'll open the door.", "Ding dong! I'll open the door."],
@@ -69,36 +69,6 @@ export default {
     [['a', 'That was a lovely meal.'], ['p', 'Where are we going now?'], ['a', 'Out again, to the crossroads.']],
   ],
 
-  // ---------- A plate for everybody as a ladder (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js):
-  // the child puts plates on the dresser, then everybody takes one. Never "you did …": the guest speaks of itself.
-  platesLadder: {
-    problem: ['Everybody should sit at the table with a plate.', 'Everybody needs a plate, our visitors too.'],
-    askGuest: (g) => [`${g}, can you get the plates from the cupboard?`, `${g}, would you put the plates on the dresser?`],
-    guestUnsure: ['How many, though? I need to know how many of us there are.', "Hmm, how many are we now, with our visitors? Otherwise I don't know how many plates."],
-    tryFirst: ["I'll put some plates out.", "I'll get some plates."],
-    claimEnough: ["That's enough for everybody.", "I think that's enough."],
-    right: (yes) => (yes ? "Yes, they're enough." : "No, they're not enough."),
-    noticeMine: "I haven't got a plate!",
-    noticeOther: (n) => `${cap(String(n))} hasn't got a plate yet!`,
-    noticeSeveral: (k) => `${cap(NUMBER[k])} of us haven't got a plate yet!`,
-    noticeLeft: (k) => (k === 1 ? "There's still a plate on the dresser." : `There are still ${NUMBER[k]} plates on the dresser.`),
-    fits: ['Now everybody has a plate.', 'Every place has a plate.'],
-    mistake: { guessed: ['Oh, I forgot our visitors.', 'Oops, I only guessed.'], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
-    hintHowMany: ["I'd need to know how many of us there are first.", 'How many are we, anyway, with our visitors?'],
-    hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
-    hintEach: ["Who has a plate already, and who hasn't?", 'Who has got one already?'],
-    eachTogether: ["Come on, let's give everybody their plate. {@a}One for you, {@b}one for you.", "Let's bring each of us a plate. {@a}One for this one, {@b}one for that one."],
-    total: (n) => `We are ${NUMBER[n]}.`,
-    needN: (n) => `We are ${NUMBER[n]}, so we need ${plates(n)}.`,
-    addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),
-    takeN: (k) => (k === 1 ? "Then I'll put one back." : `Then I'll put ${NUMBER[k]} back.`),
-    putOutN: (n) => `Then I'll get ${plates(n)}.`,
-    putBack: (k) => (k === 1 ? "One is too many. I'll put it back." : `${cap(NUMBER[k])} are too many. I'll put them back.`),
-    fetchMore: 'Can you get more plates from the cupboard?',
-    getMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${NUMBER[k]} more.`),
-    keepIt: 'They go back into the cupboard.',
-    result: (n) => `We are ${NUMBER[n]}, ${plates(n)}. Everybody has one.`,
-  },
-  // How many chairs were missing (from 6): what was at the table, and what came.
+  // Piko brings it together: what was at the table, and how many were missing.
   chairsResult: (n, m, k) => `${cap(plates(n))}, ${NUMBER[m]} chairs were there. ${k === 1 ? 'One was' : `${cap(NUMBER[k])} were`} missing. Now everybody sits.`,
 };

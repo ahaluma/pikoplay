@@ -78,7 +78,8 @@ async function compareCards(ctx, result) {
     }
   }
   await cards.result(ctx);
-  if (g.claimed && more !== 'guest') await ctx.say('guest', ctx.pick(L().claimOops));
+  // The guest said it has more: with fewer it looked wrong, with the same as many it says so.
+  if (g.claimed && more !== 'guest') await ctx.say('guest', ctx.pick(more ? L().claimOops : L().claimSame));
   await cards.finish(ctx);
 }
 // Hiding beads: Piko covers the string and hides some in her bag. How many did she hide (N15 recognize)? Afterwards
@@ -261,8 +262,9 @@ events['play-treehouse.back'] = {
     g.hollows = [];
     for (let j = 0; j < g.target; j++) { await ctx.stage.add(hollow(j), '', HOLLOW(j, g.target, true), { size: [14, 14], layer: 'front' }); g.hollows.push(hollow(j)); }
     g.track = [];
-    // Two or three of the child's balls, or four on the way to ten; never more than the child has.
-    const n = Math.min(g.target === 10 ? 4 : 2 + Math.floor(ctx.random() * 2), g.me.length);
+    // Two or three of the child's balls, or four on the way to ten; never more than the child has, and at least one
+    // place stays empty (two in a track of three).
+    const n = Math.min(g.target === 10 ? 4 : 2 + Math.floor(ctx.random() * 2), g.target - 1, g.me.length);
     // What the guest puts in, if it helps (N5:check): right about half the time.
     const put = n >= 1 ? claimed(ctx, n, Math.min(g.me.length, g.target - 1)) : 0;
     return { n, put, vars: { n, things: L().things.balls } };

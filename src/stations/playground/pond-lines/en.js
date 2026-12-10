@@ -59,6 +59,13 @@ export default {
   // ---------- Piko as teacher (plans/playground-teacher-report.md, section C)
   readTogether: ["Shall we read the numbers together? You tap, and I'll read them.", "Let's read the numbers together. You tap, and I'll read them."],
   notNext: "That wasn't the next pad.",
+  // Pip's little flower (one more, one fewer up to 10).
+  flowerBehind: ['Oh, {baby} has lost his little flower. It is lying on the pad behind him.', 'Look, his flower fell off. Now it is on the pad behind him, and he wants it back.'],
+  flowerAhead: ['Look, a little flower is floating onto the pad in front of {baby}.', 'A flower drifts over to the pad in front of {baby}. He wants it.'],
+  noFlower: ["The flower isn't here.", "Where's the flower? Not here."],
+  gotFlower: ['{baby} has his flower.', 'Got it! {baby} holds his flower.'],
+  oneBack: (a, b) => `One back from ${the(a)} is ${the(b)}.`,
+  oneFurther: (a, b) => `One further from ${the(a)} is ${the(b)}.`,
   isThis: (n) => `Is this ${the(n)}?`,
   foundResult: (n) => `Here is ${the(n)}. {baby} sits on ${the(n)}.`,
   // The help when Pip is not home yet: how far still, then pad by pad.

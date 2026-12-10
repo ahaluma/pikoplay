@@ -7,5 +7,5 @@ import de from './pond-phrasings/de.js';
 export default { en, de };
 
 // Questions whose wording here uses other terms than the shared wording: how many hops are still missing to get
-// home.
-export const TERMS = { 'N15:apply': ['how many', 'missing'] };
+// home; one back or one further on the pads asks where Pip lands, not how many.
+export const TERMS = { 'N15:apply': ['how many', 'missing'], 'N9-fewer:predict': [], 'N9-more:predict': [] };

@@ -150,7 +150,11 @@ export async function finish(ctx) {
   const top = Math.max(...order.map((w) => g[w].length));
   const tops = order.filter((w) => g[w].length === top);
   g.winner = tops.includes('me') && tops.includes('piko') ? 'both' : tops.includes('me') ? 'me' : tops.includes('piko') ? 'piko' : 'guest';
-  if (g.winner === 'guest') { await piko(ctx, L().guestMost, { who: ctx.name('guest') }); return; }
+  if (g.winner === 'guest') {
+    const who = String(ctx.name('guest'));
+    await piko(ctx, L().guestMost, { who: who.charAt(0).toUpperCase() + who.slice(1) });
+    return;
+  }
   await piko(ctx, L().cardsWon[g.winner]);
 }
 

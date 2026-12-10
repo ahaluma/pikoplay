@@ -205,6 +205,12 @@ export default {
     big: ['Es sind {n} {things} da, und es gibt {m} Stücke. Wie viele Stücke fehlen?', 'Für {n} {things} gibt es nur {m} Stücke. Wie viele fehlen?'],
     school: ['{n} {things} warten, aber es sind nur {m} Stücke da. Wie viele fehlen?', 'Für {n} {things} liegen {m} Stücke bereit. Wie viele Stücke fehlen?'],
   },
+  'N19:check': {
+    little: ['Es sind {n} {things} und {m} Stücke. {who} sagt, {k} fehlen. Stimmt das?', '{who} sagt, es fehlen {k} Stücke. Stimmt das?'],
+    middle: ['Es sind {n} {things}, aber nur {m} Stücke. {who} sagt: {k} fehlen. Stimmt das?', '{who} rechnet: {n} {things}, {m} Stücke, dann fehlen {k}. Stimmt das?'],
+    big: ['Für {n} {things} gibt es {m} Stücke. {who} sagt: {k} fehlen. Stimmt das?', '{who} rechnet laut: {n} und {m}, dann fehlen {k}. Stimmt das?'],
+    school: ['{n} {things} warten, und {m} Stücke sind da. {who} sagt: {k} fehlen. Stimmt das?', '{who} behauptet: {n} {things}, {m} Stücke, dann fehlen {k}. Stimmt das?'],
+  },
   'N19:recognize': {
     little: ['Wie viele {things} hast du mehr als {who}?', 'Wie viele hast du mehr als {who}?'],
     middle: ['Wie viele {things} hast du mehr als {who}?', 'Schau deine und die von {who.dat} an. Wie viele {things} hast du mehr?'],
@@ -629,6 +635,12 @@ export default {
     middle: ['Schau auf die Reihen. Wie viele {things} sind das?', 'Wie viele {things} siehst du in den Reihen?'],
     big: ['Schau dir die Reihen genau an. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind das?'],
     school: ['Schau auf die Reihen, ohne zu zählen. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind es zusammen?'],
+  },
+  'N13:check': {
+    little: ['{who} sagt, es sind {n}. Stimmt das?', '{who} meint, es sind {n}. Stimmt das?'],
+    middle: ['{who} schaut auf die Reihen und sagt: {n}. Stimmt das?', '{who} sagt, es sind {n} {things}. Stimmt das?'],
+    big: ['{who} schaut kurz auf die Reihen und sagt: {n}. Stimmt das?', '{who} ist sich sicher: Es sind {n} {things}. Stimmt das?'],
+    school: ['{who} sieht die Reihen nur kurz und sagt: {n}. Stimmt das?', '{who} behauptet, es sind genau {n} {things}. Stimmt das?'],
   },
   'N14:do': {
     little: ['Teilst du die {n} anders auf?', 'Leg die {n} anders in zwei Gruppen.'],

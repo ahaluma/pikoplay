@@ -27,11 +27,15 @@ export const ON_FENCE = { x: 5.3 * 60, y: at('rail:0').y };
 // Where the friends stand when they go over to the signpost at the left end of the path, in front of it.
 export const BY_SIGNPOST = { piko: at('post:piko'), player: at('post:player'), guest: at('post:guest') };
 
+// The farmer's chalk lines on the shed wall, left of the door.
+export const TALLY = { x: (SHED.left + 0.95) * 60, y: (SHED.ground - 1.35) * 60 };
+
 export const PICTURES = {
+  tally: (n) => thingPicture('tally', n),
   animal: (kind, opts) => animalPicture(kind, opts),
   gift: (kind) => thingPicture(kind === 'blackbirds' ? 'berries' : 'whole-apple'),
 };
-export const SIZE = { animal: (kind) => ANIMAL_SIZE[kind], gift: (kind) => THING_SIZE[kind === 'blackbirds' ? 'berries' : 'whole-apple'] };
+export const SIZE = { tally: THING_SIZE.tally, animal: (kind) => ANIMAL_SIZE[kind], gift: (kind) => THING_SIZE[kind === 'blackbirds' ? 'berries' : 'whole-apple'] };
 
 // ---------- Feeding at the fence (plans/crossroads-teacher-report.md, B)
 //

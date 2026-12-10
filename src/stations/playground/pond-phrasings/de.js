@@ -21,4 +21,17 @@ export default {
     big: ['{figure} ist müde. Wie viele Sprünge fehlen ihm noch bis nach Hause?', 'Sein Zuhause ist die {n}. Wie viele Sprünge fehlen noch?'],
     school: ['{figure} ist müde. Wie viele Sprünge fehlen ihm noch bis zur {n}, seinem Zuhause?', 'Sein Zuhause ist die {n}. Wie viele Sprünge fehlen {figure} noch?'],
   },
+  // Pips Blümchen (Stufe nach oben, Seerosen bis 10): eins zurück, eins weiter.
+  'N9-fewer:predict': {
+    little: ['{figure} sitzt auf der {n}. Er hüpft eins zurück. Wo landet er?', 'Eins zurück von der {n}. Wo landet {figure}?'],
+    middle: ['{figure} sitzt auf der {n}. Er hüpft eins zurück. Wo landet er?', 'Eins zurück von der {n}. Auf welchem Blatt landet {figure}?'],
+    big: ['{figure} sitzt auf der {n} und hüpft eins zurück. Wo landet er?', 'Ein Blatt zurück von der {n}. Wo landet {figure}?'],
+    school: ['{figure} sitzt auf der {n} und hüpft ein Blatt zurück. Auf welchem Blatt landet er?', 'Denk an das Blatt vor der {n}. Wo landet {figure}?'],
+  },
+  'N9-more:predict': {
+    little: ['{figure} sitzt auf der {n}. Er hüpft eins weiter. Wo landet er?', 'Eins weiter von der {n}. Wo landet {figure}?'],
+    middle: ['{figure} sitzt auf der {n}. Er hüpft eins weiter. Wo landet er?', 'Eins weiter von der {n}. Auf welchem Blatt landet {figure}?'],
+    big: ['{figure} sitzt auf der {n} und hüpft eins weiter. Wo landet er?', 'Ein Blatt weiter von der {n}. Wo landet {figure}?'],
+    school: ['{figure} sitzt auf der {n} und hüpft ein Blatt weiter. Auf welchem Blatt landet er?', 'Denk an das Blatt nach der {n}. Wo landet {figure}?'],
+  },
 };
