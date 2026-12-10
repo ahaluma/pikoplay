@@ -214,6 +214,11 @@ export const activities = {
     why: 'Drei Schafe sind draußen, zwei kommen noch: Wie viele sind es dann? Ihr Kind rechnet dazu, bevor es das Ergebnis sieht, und die Kreidestriche des Bauern zeigen, ob es passt. Später gehen ein paar wieder hinein, und Ihr Kind nimmt weg.',
     tip: 'Wenn noch Gäste an den Tisch kommen, fragen Sie vorher: Wie viele sind wir dann? Und dann zählen Sie gemeinsam nach.',
   },
+  race: {
+    name: 'Wettrennen bis zum Baum',
+    why: 'Eins, zwei, drei, vier, fünf: Die Zahlen in der richtigen Reihe sagen, ohne eine auszulassen oder doppelt zu sagen, ist die Grundlage für jedes Zählen.',
+    tip: 'Zählen Sie vor einem Wettrennen oder beim Versteckspiel gemeinsam. Halten Sie ab und zu an und fragen Sie: Wie geht es weiter?',
+  },
   'all-there': {
     name: 'Sind alle da?',
     why: 'Ihr Kind kennt das Ganze und sieht einen Teil, und findet heraus, wie viele versteckt sind: der erste Schritt zum Zerlegen von Zahlen.',

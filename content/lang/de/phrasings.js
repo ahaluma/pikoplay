@@ -722,6 +722,13 @@ export default {
     big: ['{who} ist sich bei den Teilen sicher. Stimmt das?', 'Schau dir die Form an. Hat {who} recht?'],
     school: ['{who} ist sich sicher, wie die Teile passen. Stimmt das?', 'Schau dir die Form genau an. Hat {who} recht?'],
   },
+  // G4 rückwärts zählen: jemand zählt rückwärts und hält an.
+  'G4:do': {
+    little: ['Zehn, neun, acht … Wie geht es weiter?', 'Wir zählen rückwärts. Wie geht es weiter?'],
+    middle: ['Wir zählen rückwärts. Wie geht es weiter?', 'Rückwärts: zehn, neun, acht … Und dann?'],
+    big: ['Wir zählen rückwärts von {n}. Wie geht es weiter?', 'Rückwärts gezählt: Was kommt danach?'],
+    school: ['Wir zählen rückwärts von {n}. Welche Zahl kommt jetzt?', 'Rückwärts gezählt: Welche Zahl kommt jetzt?'],
+  },
   'G8:predict': {
     little: ['Rollt er hinunter?', 'Rollt der Block?'],
     middle: ['Rollt dieser Block die Schräge hinunter?', 'Schau dir den Block an. Rollt er?'],

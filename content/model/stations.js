@@ -44,7 +44,7 @@ export default [
         { id: 'animals', what: 'animals on the meadow', from: 2, to: 8, learning: true },
         { id: 'kind', what: 'which animals are on the meadow', values: ['sheep', 'cows', 'blackbirds'] },
       ],
-      activities: ['meadow', 'all-there'],
+      activities: ['meadow', 'all-there', 'race'],
     },
   },
   {

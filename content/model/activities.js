@@ -148,6 +148,35 @@ export default [
     ],
   },
   {
+    // The race to the tree (new, plans/fehlende-faehigkeiten-bericht.md, N3 the number word sequence): somebody
+    // counts, and at the last stone it is "go!". The farmer lays one stone for each number at the start line; every
+    // number word lights up a stone. The guest counts and gets stuck: what comes next (N3:do)? Or the guest counts
+    // the whole row and asks (N3:check): a number left out leaves a stone dark at "go", one said twice runs out of
+    // stones. Below it only: Piko counts slowly and the child taps along. Up, from 6½: the second race starts like a
+    // rocket, from ten down (G4).
+    id: 'race',
+    name: 'The race to the tree',
+    station: 'pasture',
+    setting: 'race',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5, 10],
+    occasions: ['Shall we race? To the tree!', 'The path is long and empty: a race to the tree.'],
+    orders: [['race.count', 'race.rocket']],
+    parents: {
+      why: 'One, two, three, four, five: saying the numbers in the right order, without leaving one out or saying one twice, is the ground for all counting.',
+      tip: 'Before a race or a game of hide and seek, count together. Stop now and then and ask: What comes next?',
+    },
+    open: [{ id: 'race.run', what: 'Everybody runs to the tree, and the farmer waves.' }],
+    end: 'everybody ran to the tree and back',
+    events: [
+      { id: 'race.count', what: 'One stone for each number lies at the start line; at the last stone it is go. The guest counts and gets stuck: what comes next? The guest goes on from the child\'s number; the stones show whether it fits (go too early, two run off and the farmer calls them back; or the stones run out before the last number). Or the guest counts the whole row and asks (a number left out, or one said twice). Below it: Piko counts slowly, the child taps along. Then everybody runs.',
+        questions: [...ranged('N3:do', [3, 5, 10]), ...ranged('N3:check', [3, 5, 10])], layout: 'row', required: true },
+      { id: 'race.rocket', what: 'Up, from 6½ (up to 10): the race back starts like a rocket, from ten down. The guest stops: what comes next?',
+        questions: ['G4:do'], layout: 'row' },
+    ],
+  },
+  {
     // Are all there (station 5b)? The farmer comes by and says how many sheep (or cows) he has. Some are behind the
     // shed: how many are hidden (N15, from about 5½, which the controller decides)? They get their pieces by the
     // shed, come out to eat, and Piko says: "Three here, two behind the shed. Five. They are all here."

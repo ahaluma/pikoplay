@@ -722,6 +722,13 @@ export default {
     big: ['{who} is sure about the pieces. Is that right?', 'Look at the shape. Is {who} right?'],
     school: ['{who} is sure about how the pieces fit. Is that right?', 'Look at the shape closely. Is {who} right?'],
   },
+  // G4 counting backwards: somebody counts down and stops.
+  'G4:do': {
+    little: ['Ten, nine, eight … What comes next?', 'We count backwards. What comes next?'],
+    middle: ['We count backwards. What comes next?', 'Backwards: ten, nine, eight … And then?'],
+    big: ['We count backwards from {n}. What comes next?', 'Counting backwards, what comes after that?'],
+    school: ['We count backwards from {n}. Which number comes next?', 'Counting backwards: which number comes next?'],
+  },
   'G8:predict': {
     little: ['Will it roll down?', 'Does it roll?'],
     middle: ['Will this block roll down the slope?', 'Look at the block. Will it roll?'],

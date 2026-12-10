@@ -33,7 +33,8 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
   try {
     const random = seeded(seed);
     const sm = stateModels.find((s) => s.activity === id), script = SCRIPTS[id];
-    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['pasture'], random });
+    // The number word sequence is probed already, so the pasture's plan is not the race.
+    const p = plan(model, { age, anchors: { 'number-words': { low: 2, high: 3 } }, knowledge: {} }, { stations: ['pasture'], random });
     const all = model.activity[id].events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     Object.assign(p, {
       activity: id, group: GROUP(age), most: 3, anchorQuestions: [], setup: { ...p.setup, guests, animals, kind },

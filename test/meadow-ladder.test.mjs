@@ -29,7 +29,9 @@ function secure(top) {
 // One visit as the frame plays it: the controller's plan for this child, made at the pasture's feeding.
 async function visit(seed, state, { answer } = {}) {
   const random = seeded(seed);
-  const child = { age: state.profile.age, anchors: {}, knowledge: state.knowledge ?? {}, tasks: state.tasks ?? {} };
+  // The number word sequence is probed already, so the pasture's plan is not the race (which comes first while the
+  // anchor ladder of the number words is still open).
+  const child = { age: state.profile.age, anchors: { 'number-words': { low: 2, high: 3 } }, knowledge: state.knowledge ?? {}, tasks: state.tasks ?? {} };
   let p = null;
   for (let s = seed; !p || p.activity !== 'meadow'; s += 1000) p = plan(model, child, { random: seeded(s), stations: ['pasture'] });
   p.setup = { ...p.setup, guests: 1, kind: KINDS[seed % 3] };

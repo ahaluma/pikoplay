@@ -60,3 +60,20 @@ const HIDE_STEP = (kind) => (kind === 'blackbirds' ? -(GAP.blackbirds) : (GAP[ki
 export const HIDE_PLACES = 5;
 export const BY_HIDEOUT = (kind, i) => ({ x: (HIDE_FIRST[kind] + i * HIDE_STEP(kind)) * 60, y: (SHED.ground + 0.2) * 60 });
 export const AT_HIDEOUT = (kind, i) => { const p = BY_HIDEOUT(kind, i); return { x: p.x + (kind === 'blackbirds' ? 14 : 26), y: p.y - 6 }; };
+
+// ---------- The race to the tree (plans/fehlende-faehigkeiten-bericht.md, N3)
+//
+// The start line on the path at the left: the runners stand side by side. The finish is on the path level with the
+// tree. The stones lie in a row on the front edge of the path,
+// right of the start line, one for each number; the farmer stands right of them with his flag.
+const PATH_Y = at('stand:player').y;
+export const RACE = {
+  start: (i) => ({ x: (2.4 + i * 1.35) * 60, y: PATH_Y }),
+  finish: (i) => ({ x: (15.0 + i * 1.35) * 60, y: PATH_Y }),
+  half: (i) => ({ x: (8.4 + i * 1.35) * 60, y: PATH_Y }),
+  stone: (k, n) => ({ x: (6.0 + k * (n > 5 ? 0.6 : 0.9)) * 60, y: PATH_Y + 26 }),
+  farmer: { x: 12.9 * 60, y: PATH_Y },
+  flag: { x: 12.9 * 60 + 40, y: PATH_Y - 40 },
+};
+export const RACE_PICTURES = { pebble: (lit) => thingPicture('pebble', lit ? 1 : 0), flag: () => thingPicture('flag') };
+export const RACE_SIZE = { pebble: THING_SIZE.pebble, flag: THING_SIZE.flag };

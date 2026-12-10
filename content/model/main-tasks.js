@@ -89,6 +89,26 @@ export default [
     played: true,
   },
   {
+    // The race to the tree (new, plans/fehlende-faehigkeiten-bericht.md): at the last stone it is "go". The guest
+    // counts and gets stuck, what comes next (N3)? The number word sequence has no easier skill below it, so the
+    // only level down is Piko counting slowly while the child taps along. Above it, from 6½: like a rocket, from ten
+    // down (G4, the later event).
+    activity: 'race',
+    type: 'sequence',
+    main: { apply: 'N3:do', check: 'N3:check' },
+    down: [
+      { question: null, hint: 'Piko counts slowly, and the child taps along.', always: true },
+    ],
+    entry: [[0, 0]],
+    ranges: [3, 5, 10],
+    start: [[0, 3], [4, 5], [5, 10]],
+    top: [[0, 3], [4, 5], [5, 10]],
+    up: [
+      { event: 'race.rocket', age: 6.5, after: 10 },
+    ],
+    played: true,
+  },
+  {
     // Are they still all the balls (17a, the amount stays the same since 10 December 2026,
     // plans/hauptaufgaben-vielfalt-bericht.md)? The balls rolled far apart over the rug: back in the board, how many
     // will there be (N7)? Above it, from about 5 and a half: the tray has too few balls in the basket, how many are
