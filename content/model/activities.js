@@ -76,26 +76,26 @@ export default [
     ],
   },
   {
-    // Pretzels for the way (station 1a, plans/grober-verlauf-stationen.md): whoever brings the bag wants everybody
-    // to get one. How many are we? Or did the guest count each of us once? The guest takes that many out and
-    // hands them out. Everybody present is counted: the player's character, Piko and the guest.
+    // Pretzels for the way (station 1a): whoever brings the bag lays the pretzels on the bench and Piko counts them;
+    // some of us take one now, and the rest is for the way home. How many are left in the bag (agreed 10 December
+    // 2026: taking away; "one for each" is the pond's)?
     id: 'pretzels',
     name: 'Pretzels for the way',
     station: 'crossroads',
     setting: 'pretzels',
     twins: [],
     guests: [1, 1],
-    ranges: [3],
-    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody brought pretzels for the way, one for each of us.'],
+    ranges: [3, 5],
+    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody brought pretzels for the way, and some are kept for the way home.'],
     parents: {
-      why: 'One pretzel for each of us: your child gets them ready before anybody takes one, so it has to find out how many we are and put out just as many.',
-      tip: 'When you hand out snacks, let your child get them ready first: one for each of us.',
+      why: 'Some pretzels are eaten, the rest goes into the bag: your child works out how many are left without seeing them. That is taking away, the first step to subtraction.',
+      tip: 'When something is eaten from a box, ask before you look: how many are left in there now?',
     },
-    open: [{ id: 'pretzels.eat', what: 'Everybody holds their pretzel for the way.' }],
+    open: [{ id: 'pretzels.eat', what: 'Whoever is hungry eats a pretzel.' }],
     end: 'setting off',
     events: [
-      { id: 'pretzels.share', what: 'Everybody should get a pretzel. The child puts pretzels on the bench for each of us (or the guest does and asks if it is enough), then everybody takes one. If somebody has none or one is left: how many are we; then we count us together; at last each of us gets theirs one by one.',
-        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3]), ...ranged('N6:recognize', [3]), ...ranged('N4:do', [3])], layout: 'row', required: true },
+      { id: 'pretzels.share', what: 'The pretzels lie on the bench and are counted; some of us take one. How many are left in the bag (or is the guest right)? The bag is tipped out. Levels down: they stay on the bench, how many are left there; count them together; Piko counts them.',
+        questions: [...ranged('N17:predict', [3, 5]), ...ranged('N17:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
     ],
   },
   {
@@ -121,37 +121,30 @@ export default [
     ],
   },
   {
-    // Feeding at the pasture (station 5a of the flow of 10 December 2026; the ladder of
-    // plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js): sheep, cows or blackbirds, one kind per
-    // visit, and every animal gets a piece of the apple (a berry for blackbirds). The main task: the child puts the
-    // pieces on the fence. When it does not fit: say how many animals, count them together, bring each its piece.
-    // Above it, once the main task is secure: several come out of the shed or go in (N16 add to, N17 take away).
+    // The farmer lets more out (station 5a, the addition since 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md).
     id: 'meadow',
-    name: 'Feeding at the pasture',
+    name: 'The farmer lets more out',
     station: 'pasture',
     setting: 'meadow',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5, 10],
-    occasions: ['Sheep, cows or blackbirds are on the pasture today.', 'Somebody brought an apple for the animals: one piece for each.'],
+    ranges: [3, 5],
+    occasions: ['Tonight the farmer takes the animals back in, and he lets some more out first.', 'The farmer needs to know how many animals are out.'],
     orders: [
-      // Feeding first. Then, as levels up, several come and several go, in either order.
-      ['meadow.feed', 'meadow.several-come', 'meadow.several-go'],
-      ['meadow.feed', 'meadow.several-go', 'meadow.several-come'],
+      // The farmer lets more out first. Then, as a level up, some go back in.
+      ['meadow.let-out', 'meadow.several-go'],
     ],
     parents: {
-      why: 'One piece of apple for each animal: your child finds out how many animals there are and puts out just as many pieces. Later, when several come or go, your child sees how the number changes, and adds or takes away without writing a sum.',
-      tip: 'When you feed animals or hand things out, let your child get them ready first: one for each. And when two more come, how many do we need now?',
+      why: 'Three sheep are out, two more come: how many then? Your child adds before seeing the result, and the farmer\'s chalk lines show whether it fits. Later some go back in, and your child takes away.',
+      tip: 'When more people join at the table or more cars park, ask first: how many will there be then? Then count together.',
     },
     open: [{ id: 'meadow.watch', what: 'The friends watch the animals graze and the blackbirds hop about.' }],
-    end: 'the animals graze on, and the friends go on',
+    end: 'the farmer knows how many are out, and the friends go on',
     events: [
-      { id: 'meadow.feed', what: 'Every animal on the meadow should get one piece of apple (one berry). The child puts the pieces on the fence (or the guest does and asks if it is enough), then the animals come and eat. If one waits or a piece is left: how many animals are there; if that does not fit either, they are counted together; at last each gets its piece one by one.',
-        questions: [...ranged('N8-same:apply'), ...ranged('N8-same:check'), ...ranged('N6:recognize'), ...ranged('N4:do')], layout: 'spread', required: true },
-      { id: 'meadow.several-come', what: 'Several animals come out of the shed. How many are on the meadow now, or will there be? One piece for each.',
-        questions: [...ranged('N16:apply'), ...ranged('N16:predict'), ...ranged('N16:check'), ...ranged('N16:do', [3, 5])], layout: 'spread', arriving: true },
-      { id: 'meadow.several-go', what: 'Several animals go into the shed or fly away. How many are left on the meadow, or will be? One piece for each.',
-        questions: [...ranged('N17:apply'), ...ranged('N17:predict'), ...ranged('N17:check')], layout: 'spread', arriving: true },
+      { id: 'meadow.let-out', what: 'Tonight the farmer takes them all back into the shed and must know how many are out. Some graze, more wait in the door (or fly over, for the bird count): how many will there be then (or the guest says how many and asks)? The farmer puts the number as chalk lines on the shed wall, then they come out. Lines and animals do not match: the guest notices, the farmer wipes the lines off. Levels down: they come out and the child says how many there are now; they are counted together; Piko counts.',
+        questions: [...ranged('N16:predict', [3, 5]), ...ranged('N16:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'spread', required: true },
+      { id: 'meadow.several-go', what: 'From 5: some go back into the shed or fly away. How many are left out? The farmer changes his lines; when they do not match, the animals are counted together.',
+        questions: [...ranged('N17:apply', [3, 5]), ...ranged('N17:predict', [3, 5]), ...ranged('N17:check', [3, 5])], layout: 'spread', arriving: true },
     ],
   },
   {
@@ -354,6 +347,33 @@ export default [
     ],
   },
   {
+    // The little train (new on 10 December 2026, plans/bahn-station-bericht.md): a locomotive with three cars (five
+    // from 5), one in each. The driver shows that counting starts at the locomotive. The main task: the guest would
+    // like to sit in the third car, and the child puts it in (or the guest gets in and says which car it is). The
+    // place in a row (ordinal numbers) comes here, not at the slide, where pushing into the queue felt unfair.
+    id: 'little-train',
+    name: 'The little train',
+    station: 'playground',
+    setting: 'little-train',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5],
+    occasions: ['A little train stands on the playground. There is room for one in each car.', 'The little train is about to leave. Who sits where?'],
+    orders: [['little-train.seats', 'little-train.between']],
+    parents: {
+      why: 'First, second, third: an ordinal number says where something is in a row, and counting starts at the front. That is something else than how many.',
+      tip: 'On a staircase or in a queue, ask: Which is the third step? Where do we start counting?',
+    },
+    open: [{ id: 'little-train.ride', what: 'The train drives a round; everybody waves from their car.' }],
+    end: 'everybody rode a round',
+    events: [
+      { id: 'little-train.seats', what: 'The guest would like to sit in the third car (of three: the second or third; of five: the third, fourth or fifth): the child puts it in, by drag or tap. Or the guest gets in by itself and says which car it is, right about half the time (it counted the locomotive too, or from the back). If it is not the wished car, the guest wonders. Levels down: count the cars from the locomotive up to the wished one; at last Piko counts. Then we get in too.',
+        questions: ['N11:do', 'N11:check', ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
+      { id: 'little-train.between', what: 'Up, from 5: a child of the playground comes running and would like to sit between two of us. Which car is it?',
+        questions: ['S2:do'], layout: 'row' },
+    ],
+  },
+  {
     // A mat for everybody in the line (station 8c; the ladder of plans/hauptaufgabe-stufen-konzept.md,
     // content/model/main-tasks.js): the child puts the mats out by the box, one for each child in the line. When it
     // does not fit: say how many children, count them together, bring each a mat. Above it, once the main task is
@@ -392,17 +412,17 @@ export default [
     setting: 'ice-cream-van',
     twins: [],
     guests: [1, 1],
-    ranges: [3],
-    occasions: ['It is hot, and the ice-cream van is here. Everybody gets a cone.', 'The ice-cream van has come. We would like an ice cream.'],
+    ranges: [3, 5],
+    occasions: ['It is hot, and the ice-cream van is here. Its music is so loud!', 'The ice-cream van has come. We order with our fingers.'],
     parents: {
-      why: 'One cone for each of us: your child matches one to one and finds out how many are needed.',
-      tip: 'When you buy something for the family, ask first: How many do we need, so that everybody gets one?',
+      why: 'Three fingers for three cones: your child sees a finger picture as a number at a glance, without counting, and links it to how many we are.',
+      tip: 'Show a number with your fingers and ask: How many is that? Or ask your child to show you three with their fingers.',
     },
     open: [{ id: 'ice-cream-van.eat', what: 'Everybody picks a flavour and eats on the bench.' }],
     end: 'everybody ate their ice cream',
     events: [
-      { id: 'ice-cream-van.cones', what: 'Everybody gets a cone with ice cream. The child gets a cone into the holder for each of us (or the guest orders and asks if it is enough), then everybody takes one. If one has none or a cone is left: how many are we; if that does not fit either, we count us together; at last each gets a cone one by one.',
-        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3]), ...ranged('N6:recognize', [3]), ...ranged('N4:do', [3])], layout: 'row', required: true },
+      { id: 'ice-cream-van.cones', what: 'The music is too loud, so we order with our fingers: which hand shows how many cones we want (or the guest holds up a hand and asks)? From 5 the children behind us ask us to order for them too. The seller puts that many cones in, everybody takes one. If one has none or a cone is left: how many are we; we count us together; at last Piko holds up her hand and counts us.',
+        questions: ['N13:recognize', 'N13:check', ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
     ],
   },
   {
@@ -538,10 +558,11 @@ export default [
     ]
   },
   {
-    // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js):
-    // the visitors ring first and stand in the room, then everybody should sit at the table with a plate. The child
-    // puts plates out on the dresser, one for each of us. When it does not fit: say how many we are, count us
-    // together, bring each a plate. Above it, from 6: chairs are short, how many are missing? We are three and the visitors one or two: four or five at the table.
+    // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js,
+    // since 10 December 2026 the difference, plans/hauptaufgaben-vielfalt-bericht.md): the visitors ring, everybody
+    // gets a plate at their place, but some places have no chair. How many chairs are missing? When it does not fit:
+    // look at the places without a chair, count them together, fetch one chair after the other. We are three and the
+    // visitors one or two: four or five at the table.
     id: 'lay-table',
     name: 'Eating at home',
     station: 'home',
@@ -551,19 +572,17 @@ export default [
     ranges: [5],
     occasions: ['There is soup for dinner, and visitors are coming.', 'The doorbell rings: our visitors. Everybody needs a plate.'],
     orders: [
-      ['lay-table.plates', 'lay-table.chairs'],
+      ['lay-table.chairs'],
     ],
     parents: {
-      why: 'Laying the table is matching: one plate for each person. Your child finds out how many we are and puts out just as many plates.',
-      tip: 'Let your child lay the table: one plate for everybody who eats. How many do we need?',
+      why: 'Five plates, but only three chairs: how many are missing? Your child compares two numbers and finds the difference, the gap between them.',
+      tip: 'When you lay the table, put out fewer chairs than plates and ask: how many chairs are missing?',
     },
     open: [{ id: 'lay-table.next-to', what: 'Who sits next to whom?' }],
     end: 'everybody has eaten, and the visitors go home',
     events: [
-      { id: 'lay-table.plates', what: 'The visitors are here. Everybody should sit at the table with a plate. The child puts plates out on the dresser (or the guest does and asks if it is enough), then everybody takes one to their place. If one has none or a plate is left: how many are we; if that does not fit either, we count us together; at last each gets a plate one by one.',
-        questions: [...ranged('N8-same:apply', [5]), ...ranged('N8-same:check', [5]), ...ranged('N6:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
-      { id: 'lay-table.chairs', what: 'From 6: some places have no chair. How many chairs are missing? That many are fetched from the wall.',
-        questions: ranged('N19:apply', [5]), layout: 'row' },
+      { id: 'lay-table.chairs', what: 'The visitors are here and everybody has a plate at their place, but some places have no chair. How many chairs are missing (or the guest says how many and asks)? That many are fetched from the wall. When it does not fit: look at the places without a chair; count them together; at last one chair after the other.',
+        questions: [...ranged('N19:apply', [5]), ...ranged('N19:check', [5]), ...ranged('N15:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
     ],
   },
   {
@@ -737,21 +756,21 @@ export default [
     twins: [],
     guests: [1, 1],
     ranges: [3, 5],
-    occasions: ['The ball game from yesterday still lies on the rug. We put it away, and complete.', 'The balls of the game are still in the basket, not in the game.'],
+    occasions: ['The ball game from yesterday still lies on the rug. We put it away, and complete.', 'Oops, the balls of the game rolled all over the rug.'],
     orders: [
-      // The main task (17a): a ball in every hollow of the game. Above it, from about 5 and a half: the tray of the
-      // game has too few balls in the basket; how many are missing?
+      // The main task (17a): are they still all the balls, after they rolled far apart? Above it, from about 5 and a
+      // half: the tray of the game has too few balls in the basket; how many are missing?
       ['tidy-treehouse.balls', 'tidy-treehouse.missing'],
     ],
     parents: {
-      why: 'A ball for every hollow is matching one to one: as many balls as hollows. How many are missing is the step to taking away.',
-      tip: 'When you put a game away, ask: Is everything there? How many are missing?',
+      why: 'Five balls lie far apart and look like more. Are there still five? Your child learns that a number stays the same however things lie. How many are missing is the step to taking away.',
+      tip: 'Lay a few spoons close together, then far apart, and ask: Are there more now, or still the same?',
     },
     open: [],
-    end: 'every hollow of the game has its ball, the game is on the shelf, and a game was played',
+    end: 'all the balls are back in the game, the game is on the shelf, and a game was played',
     events: [
-      { id: 'tidy-treehouse.balls', what: 'In every hollow of the game goes one ball: the child takes as many balls from the basket as there are hollows, and the guest puts them in.',
-        questions: [...ranged('N8-same:apply', [3, 5]), ...ranged('N8-same:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'track', required: true },
+      { id: 'tidy-treehouse.balls', what: 'The balls lie in the board; the guest bumps it and they roll far apart over the rug. Back in the board, how many will there be (or the guest says there are more now, some are not ours)? The guest puts that many back: balls left on the rug, or hollows left empty after the strange ones went into the basket. Levels down: how many balls are on the rug; count them together; Piko counts and puts them back.',
+        questions: [...ranged('N7:predict', [3, 5]), ...ranged('N7:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'track', required: true },
       { id: 'tidy-treehouse.missing', what: 'The tray of the game has five hollows, but only three balls are left in the basket. How many are missing? The missing ones lie under the nest.',
         questions: ranged('N15:apply', [5]), layout: 'track' },
     ],

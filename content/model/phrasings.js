@@ -204,6 +204,12 @@ export default {
     big: ['{n} {things} are here, and there are {m} pieces. How many pieces are missing?', 'For {n} {things} there are only {m} pieces. How many are missing?'],
     school: ['{n} {things} are waiting, but only {m} pieces are here. How many are missing?', 'There are {m} pieces ready for {n} {things}. How many pieces are missing?'],
   },
+  'N19:check': {
+    little: ['There are {n} {things} and {m} pieces. {who} says {k} are missing. Is that right?', '{who} says {k} pieces are missing. Is that right?'],
+    middle: ['There are {n} {things}, but only {m} pieces. {who} says {k} are missing. Is that right?', '{who} works it out: {n} {things}, {m} pieces, so {k} are missing. Is that right?'],
+    big: ['For {n} {things} there are {m} pieces. {who} says {k} are missing. Is that right?', '{who} thinks aloud: {n} and {m}, so {k} are missing. Is that right?'],
+    school: ['{n} {things} are waiting, and {m} pieces are here. {who} says {k} are missing. Is that right?', '{who} claims: {n} {things}, {m} pieces, so {k} are missing. Is that right?'],
+  },
   'N19:recognize': {
     little: ['How many more {things} do you have than {who}?', 'How many more do you have than {who}?'],
     middle: ['How many more {things} do you have than {who}?', "Look at yours and at {who}'s. How many more do you have?"],
@@ -629,6 +635,12 @@ export default {
     middle: ['Look at the rows. How many {things} are there?', 'How many {things} can you see in the rows?'],
     big: ['Look at the rows closely. How many {things} are there?', 'The {things} stand in rows. How many are there?'],
     school: ['Look at the rows without counting. How many {things} are there?', 'The {things} stand in rows. How many are there altogether?'],
+  },
+  'N13:check': {
+    little: ['{who} says there are {n}. Is that right?', '{who} thinks it is {n}. Is that right?'],
+    middle: ['{who} looks at the rows and says: {n}. Is that right?', '{who} says there are {n} {things}. Is that right?'],
+    big: ['{who} looks at the rows quickly and says: {n}. Is that right?', '{who} is sure there are {n} {things}. Is that right?'],
+    school: ['{who} sees the rows only for a moment and says: {n}. Is that right?', '{who} claims there are exactly {n} {things}. Is that right?'],
   },
   'N14:do': {
     little: ['Can you split the {n} another way?', 'Put the {n} into two groups another way.'],

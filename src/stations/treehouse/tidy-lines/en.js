@@ -7,7 +7,7 @@ const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const balls = (n) => (n === 1 ? 'one ball' : `${NUMBER[n]} balls`);
 
 export default {
-  words: { things: 'hollows', place: 'in the game', singular: { hollows: '1 hollow', balls: '1 ball' } },
+  words: { things: 'balls', place: 'in the game', singular: { hollows: '1 hollow', balls: '1 ball' } },
   things: { hollows: 'hollows', balls: 'balls' },
 
   // ---------- Climbing up (Eulentour an.*)
@@ -16,39 +16,31 @@ export default {
     [['p', 'Is this your treehouse?'], ['a', 'Yes. This is my favourite place.'], ['a', 'Up here nobody can see us.']],
   ],
 
-  // ---------- Putting the game away complete (17a), as a ladder (src/stations/one-each.js)
+  // ---------- Are they still all the balls? (17a, the amount stays the same since 10 December 2026, N7)
   gameOut: {
     little: ["Yesterday's ball game is still here."],
-    middle: ["Yesterday's ball game is still on the rug. The balls are in the basket."],
-    big: ["Yesterday's ball game is still on the rug, and all the balls are in the basket."],
-    school: ["Yesterday's ball game is still on the rug. We just threw the balls into the basket."],
+    middle: ["Yesterday's ball game is still on the rug. The balls are in the board."],
+    big: ["Yesterday's ball game is still on the rug, with all its balls in the board."],
+    school: ["Yesterday's ball game is still on the rug. Every ball is still in its hollow."],
   },
-  ballsLadder: {
-    problem: ['Each hollow gets one ball. Then the game is complete.', 'The game is only complete when there is a ball in each hollow.'],
-    askGuest: (g) => [`${g}, will you put the balls into the game?`, `${g}, can you get the balls from the basket?`],
-    guestUnsure: ['How many balls, though? I need to know how many hollows there are.', "Hmm, how many hollows does the game have? Otherwise I don't know how many balls."],
-    tryFirst: ["I'll take some balls out of the basket.", "I'll get some balls."],
-    claimEnough: ["That's enough for all the hollows.", "I think that's enough."],
-    right: (yes) => (yes ? "Yes, they're enough." : "No, they're not enough."),
-    noticeWaiting: (k) => (k === 1 ? 'One hollow is empty.' : 'Some hollows are empty.'),
-    noticeLeft: (k) => (k === 1 ? "There's still a ball here." : `There are still ${NUMBER[k]} balls here.`),
-    fits: ['Now there is a ball in each hollow.', 'No hollow is empty now.'],
-    mistake: { guessed: ['Oops, I only guessed.', "Oh, I didn't count the hollows at all."], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
-    hintHowMany: ["I'd need to know how many hollows there are first.", 'How many hollows does the game have, anyway?'],
-    hintCount: ["Now I don't know how many hollows there are.", "Now I'm all mixed up. How many hollows are there?"],
-    hintEach: ['Where is there a ball already, and where not?', 'Which hollow has one already?'],
-    eachTogether: ["Come on, let's put a ball in each hollow. {@a}One here, {@b}one here.", "Let's put the balls in one at a time, one in each hollow."],
-    total: (n) => `${cap(NUMBER[n])} hollows.`,
-    needN: (n) => `${cap(NUMBER[n])} hollows, so we need ${balls(n)}.`,
-    addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),
-    takeN: (k) => (k === 1 ? "Then I'll put one back." : `Then I'll put ${NUMBER[k]} back.`),
-    putOutN: (n) => `Then I'll get ${balls(n)}.`,
-    putBack: (k) => (k === 1 ? 'One is too many. It goes back into the basket.' : `${cap(NUMBER[k])} are too many. They go back into the basket.`),
-    fetchMore: 'Can you get more balls from the basket?',
-    getMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${NUMBER[k]} more.`),
-    keepIt: 'What is left goes back into the basket.',
-    result: (n) => `${cap(NUMBER[n])} hollows, ${balls(n)}. The game is complete.`,
-  },
+  inBoard: (n) => `${cap(balls(n))} in the board.`,
+  bump: ['Oops! I bumped the board.', 'Oh no, I knocked against it!'],
+  rolledAll: ['Now they are all over the rug.', 'They rolled everywhere.'],
+  backIn: ['They go back into the board. Then the game is complete.', 'We put them back, and the game goes into its box.'],
+  claimBalls: (c, n) => (c > n ? `Now there are lots more! ${cap(NUMBER[c])}. Some aren't ours.` : c < n ? `Now there are only ${NUMBER[c]}.` : `I think there are still ${NUMBER[c]}.`),
+  thenN: (n) => (n === 1 ? 'Then there is one.' : `Then there are ${NUMBER[n]}.`),
+  onRugN: (n) => (n === 1 ? 'One ball is lying there.' : `${cap(balls(n))} are lying there.`),
+  rightSay: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
+  putBack: ["I'll put them back.", "I'll put them back into the board."],
+  notOurs: (k) => (k === 1 ? "Then one isn't ours. It goes into the basket." : `Then ${NUMBER[k]} aren't ours. They go into the basket.`),
+  stillOnRug: (k) => (k === 1 ? "There's still one on the rug!" : 'There are still some on the rug!'),
+  hollowEmpty: (k) => (k === 1 ? 'Oh, a hollow is empty. It belongs to the game after all.' : 'Oh, some hollows are empty. They belong to the game after all.'),
+  outOfBasket: (k) => (k === 1 ? ["I'll get it out of the basket again.", 'Back out of the basket with it.'] : ["I'll get them out of the basket again.", 'Back out of the basket with them.']),
+  mistake: ['Oh, I miscounted.', 'Oops, they only looked like more.'],
+  hintHowMany: ['How many are lying there, anyway?', 'How many balls are on the rug?'],
+  hintCount: ["Now I don't know how many there are.", "Now I'm all mixed up. How many are there?"],
+  ballsN: (n) => `${cap(balls(n))}.`,
+  stillN: (n) => `Still ${balls(n)}. They were only further apart.`,
   toShelf: ['Then the game goes on the shelf.', "I'll put the game on the shelf."],
 
   // ---------- Too few balls in the basket (from 5 and a half; Eulentour k.*)

@@ -74,11 +74,6 @@ export default {
     cows: [[['p', 'Soll ich ihnen meinen Apfel geben?'], ['a', 'Ja, leg ihn auf den Zaun.']], [['p', 'Mögen Kühe Äpfel?'], ['a', 'Sehr gern. Gut, dass du einen dabeihast.']]],
     blackbirds: [[['p', 'Mögen Amseln meine Heidelbeeren?'], ['a', 'Und wie! Amseln naschen gern Beeren.']], [['p', 'Kommen die Amseln zu meinen Beeren?'], ['a', 'Bestimmt. Beeren mögen sie sehr.']]],
   },
-  oneComing: {
-    sheep: ['{Schau|Schaut}, da steht noch ein Schaf in der Tür.', 'Da kommt noch eins aus dem Stall.'],
-    cows: ['{Schau|Schaut}, da steht noch eine Kuh in der Tür.', 'Da kommt noch eine aus dem Stall.'],
-    blackbirds: ['{Hör|Hört} mal, da kommt noch eine Amsel.', 'Da kommt noch eine angeflogen.'],
-  },
   severalComing: {
     sheep: ['{Schau|Schaut}, da stehen noch mehr Schafe in der Tür!', 'Da wollen noch ein paar raus.'],
     cows: ['{Schau|Schaut}, da stehen noch mehr Kühe in der Tür!', 'Da wollen noch ein paar raus.'],
@@ -129,19 +124,35 @@ export default {
     cows: [[['a', 'Tschüss, Kühe!'], ['p', 'Kommen wir morgen wieder?'], ['b?', 'Klar.']], [['a', 'Jetzt gehen wir los.'], ['b?', 'Tschüss, Kühe!']]],
     blackbirds: [[['a', 'Tschüss, Amseln!'], ['p', 'Kommen wir morgen wieder?'], ['b?', 'Klar.']], [['a', 'Jetzt gehen wir los.'], ['b?', 'Tschüss, Amseln!']]],
   },
-  // ---------- Füttern am Zaun (plans/crossroads-teacher-report.md, B): für jedes Tier ein Stück, eine Beere.
-  // Den Apfel herrichten, bevor das Kind die Stücke auf den Zaun legt (die Frage selbst sagt, wofür).
-  cutUp: {
-    sheep: ['Ich schneide den Apfel in Stücke.', 'So, der Apfel ist in Stücke geschnitten.'],
-    cows: ['Ich schneide den Apfel in Stücke.', 'So, der Apfel ist in Stücke geschnitten.'],
-    blackbirds: ['Ich mache die Dose mit den Beeren auf.', 'So, die Beeren sind ausgepackt.'],
+  // ---------- Der Bauer lässt noch welche heraus (die Hauptaufgabe seit 10. Dezember 2026, N16): Heute Abend holt
+  // der Bauer alle wieder in den Stall und muss wissen, wie viele draußen sind. Kreidestriche an der Stallwand.
+  farmerEvening: {
+    sheep: ['{hello} Heute Abend hole ich alle Schafe wieder in den Stall. Da muss ich wissen, wie viele draußen sind.', '{hello} Am Abend kommen alle wieder rein. Darum muss ich wissen, wie viele draußen sind.'],
+    cows: ['{hello} Heute Abend hole ich alle Kühe wieder in den Stall. Da muss ich wissen, wie viele draußen sind.', '{hello} Am Abend kommen alle wieder rein. Darum muss ich wissen, wie viele draußen sind.'],
+    blackbirds: ['{hello} Heute ist Vogelzählung. Ich schreibe auf, wie viele Amseln auf meiner Wiese sind.', '{hello} Ich zähle heute die Vögel, für die Vogelzählung.'],
   },
-  // Für die Fragen: ein Stück Apfel, die Apfelstücke; bei Amseln Beeren.
-  foodWords: { sheep: { one: 'ein Stück Apfel', many: 'Apfelstücke' }, cows: { one: 'ein Stück Apfel', many: 'Apfelstücke' }, blackbirds: { one: 'eine Beere', many: 'Beeren' } },
-  newOnesToo: { sheep: 'Die Neuen wollen auch ein Stück.', cows: 'Die Neuen wollen auch ein Stück.', blackbirds: 'Die Neuen wollen auch eine Beere.' },
-  stayersGet: { sheep: 'Die, die bleiben, bekommen ein Stück.', cows: 'Die, die bleiben, bekommen ein Stück.', blackbirds: 'Die, die bleiben, bekommen eine Beere.' },
+  letsOut: (k, kind) => (kind === 'blackbirds'
+    ? (k === 1 ? 'Da kommt noch eine Amsel angeflogen.' : `Da kommen noch ${w(k)} Amseln angeflogen.`)
+    : (k === 1 ? `Der Bauer lässt noch ${ONE[kind]} heraus.` : `Der Bauer lässt noch ${w(k)} ${MANY[kind]} heraus.`)),
+  chalkIt: ['Ich mache für jedes einen Kreidestrich an den Stall.', 'Ich schreibe es mit Kreide an die Stallwand.'],
+  chalked: ['So.', 'Fertig.'],
+  claimThen: (n, kind) => (n === 1 ? `Dann ist es ${EINS[kind] === 'eins' ? 'eins' : 'eine'}.` : `Dann sind es ${w(n)}.`),
+  noticeMore: (kind) => [`Da sind ja mehr ${MANY[kind]} als Striche!`, `Die Striche reichen nicht für alle ${MANY[kind]}.`],
+  noticeFewer: (kind) => [`Da sind ja mehr Striche als ${MANY[kind]}!`, `Da sind zu viele Striche für die ${MANY[kind]}.`],
+  wipe: ['Ich wische es weg und schreibe es neu.', 'Weg damit. Ich schreibe es noch mal.'],
+  hintPicture: ['Das kann ich mir nicht vorstellen.', 'Das krieg ich im Kopf nicht hin.'],
+  letOutResult: (m, k, kind) => `${m === 1 ? `${cap(ONE[kind])} war` : `${W(m)} waren`} draußen, ${k === 1 ? EINS[kind] : w(k)} ${k === 1 ? 'ist' : 'sind'} ${kind === 'blackbirds' ? 'dazugeflogen' : 'dazugekommen'}. ${W(m + k)} ${MANY[kind]}.`,
+  leftResult: (n, k, kind) => `${n === 1 ? `${cap(ONE[kind])} war` : `${W(n)} waren`} da, ${k === 1 ? EINS[kind] : w(k)} ${k === 1 ? 'ist' : 'sind'} ${kind === 'blackbirds' ? 'weggeflogen' : 'hineingegangen'}. ${n - k === 1 ? `${Eins(kind)} ist` : `${W(n - k)} sind`} übrig.`,
+  appleFor: {
+    sheep: ['Und der Apfel ist für die Schafe.', 'Die Schafe kriegen unseren Apfel.'],
+    cows: ['Und der Apfel ist für die Kühe.', 'Die Kühe kriegen unseren Apfel.'],
+    blackbirds: ['Und die Beeren sind für die Amseln.', 'Die Amseln kriegen unsere Beeren.'],
+  },
+  changeLines: ['Dann muss ich meine Striche ändern.', 'Jetzt stimmen meine Kreidestriche nicht mehr.'],
+  farmerThanks: ['Danke! Jetzt weiß ich es.', 'Danke, das hilft mir sehr.'],
+
+  // ---------- Futter für die Versteckten (Sind alle da?, 5b): für jedes Tier ein Stück, eine Beere.
   putOut: (n, kind) => `Dann lege ich ${food(n, kind)} hin.`,
-  soFood: (n, kind) => `Also ${food(n, kind)}.`,
   comeEat: {
     sheep: ['Kommt, Schafe, es gibt Apfel!', 'Hier, Schafe, für euch!'],
     cows: ['Kommt, Kühe, es gibt Apfel!', 'Hier, Kühe, für euch!'],
@@ -157,8 +168,6 @@ export default {
   result: (n, kind) => (n === 1
     ? { sheep: 'Ein Schaf, ein Stück.', cows: 'Eine Kuh, ein Stück.', blackbirds: 'Eine Amsel, eine Beere.' }[kind]
     : `${W(n)} ${MANY[kind]}, ${food(n, kind)}. Für ${kind === 'sheep' ? 'jedes' : 'jede'} ${kind === 'blackbirds' ? 'eine' : 'eins'}.`),
-  // Tiere rausholen (B3): Der Gast hat zu viel hingelegt.
-  tooMuchFood: (k, m, kind) => `Huch, ich habe ${food(k, kind)} hingelegt. Aber es ${m === 1 ? `ist nur ${ONE[kind]}` : `sind nur ${w(m)} ${MANY[kind]}`}.`,
   // Die Versteckten bekommen ihres am Stall oder unter dem Baum (B5).
   hiddenGet: {
     sheep: ['Die hinter dem Stall bekommen auch ein Stück.', 'Die hinter dem Stall sollen nicht leer ausgehen.'],
@@ -167,45 +176,10 @@ export default {
   },
   putThere: (n, kind) => `Dann lege ich ${food(n, kind)} ${kind === 'blackbirds' ? 'unter den Baum' : 'an den Stall'}.`,
   hideResult: (m, h, kind) => `${Alone(m, kind)} hier, ${alone(h, kind)} ${PLACE[kind]}. ${m + h === 1 ? cap(ONE[kind]) : `${W(m + h)} ${MANY[kind]}`}.`,
-  // Die, die gekommen sind, während wir weggeschaut haben (B6): Stroh auf dem Rücken, bei der Amsel ein Blatt.
   // ---------- Sind alle da (5b): Der Bauer kommt vorbei.
   farmerAsks: (n, kind) => `{hello} Ich habe ${w(n)} ${MANY[kind]}. Sind alle da?`,
   notAllInSight: ['Ich sehe nicht alle.', 'Ein paar sind wohl hinter dem Stall.'],
   allHere: ['Alle sind da.', 'Es sind alle da.'],
   farmerGlad: ['Alle da. Danke euch!', 'Wunderbar, alle sind da.'],
-  // ---------- Die Leiter (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js): was der Gast aus eigener
-  // Not sagt, wenn es eine Stufe hinuntergeht, und was Piko dann vorschlägt. Nie „du hast …“: der Gast spricht von sich.
-  problem: {
-    sheep: ['Jedes Schaf soll ein Stück Apfel bekommen.', 'Für jedes Schaf ein Stück, dann gibt es keinen Streit.'],
-    cows: ['Jede Kuh soll ein Stück Apfel bekommen.', 'Für jede Kuh ein Stück, dann gibt es keinen Streit.'],
-    blackbirds: ['Jede Amsel soll eine Beere bekommen.', 'Für jede Amsel eine Beere, dann gibt es keinen Streit.'],
-  },
-  askGuest: (g, kind) => (kind === 'blackbirds'
-    ? [`${g}, legst du die Beeren auf den Zaun?`, `${g}, magst du die Beeren auf den Zaun legen?`]
-    : [`${g}, legst du die Apfelstücke auf den Zaun?`, `${g}, magst du die Stücke auf den Zaun legen?`]),
-  guestUnsure: (kind) => [`Wie viele denn? Dafür muss ich wissen, wie viele ${MANY[kind]} da sind.`, `Hm, wie viele ${MANY[kind]} sind das eigentlich? Sonst weiß ich nicht, wie viele ${kind === 'blackbirds' ? 'Beeren' : 'Stücke'}.`],
-  tryFirst: (kind) => (kind === 'blackbirds' ? ['Ich lege mal ein paar Beeren hin.', 'Ich lege Beeren auf den Zaun.'] : ['Ich lege mal ein paar Stücke hin.', 'Ich lege Apfelstücke auf den Zaun.']),
-  claimEnough: ['Ich glaube, das reicht.', 'Das reicht bestimmt für alle.'],
-  fits: {
-    sheep: ['Hör mal, wie sie schmatzen.', 'Mmh, das schmeckt ihnen.'],
-    cows: ['Hör mal, wie sie schmatzen.', 'Mmh, das schmeckt ihnen.'],
-    blackbirds: ['Die picken aber schnell!', 'Mmh, das schmeckt ihnen.'],
-  },
-  hintHowMany: (kind) => [`Ich müsste erst wissen, wie viele ${MANY[kind]} es sind.`, `Wie viele ${MANY[kind]} sind das eigentlich?`],
   hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind es denn?'],
-  hintEach: {
-    sheep: ['Wer hat denn schon was, und wer nicht?', 'Welches Schaf hat schon was?'],
-    cows: ['Wer hat denn schon was, und wer nicht?', 'Welche Kuh hat schon was?'],
-    blackbirds: ['Wer hat denn schon eine Beere, und wer nicht?', 'Welche Amsel hat schon eine?'],
-  },
-  eachTogether: {
-    sheep: ['Komm, wir bringen jedem Schaf sein Stück. {@a}Eins für das hier, {@b}eins für das da.', 'Wir geben jedem Schaf sein Stück. {@a}Eins für das, {@b}eins für das.'],
-    cows: ['Komm, wir bringen jeder Kuh ihr Stück. {@a}Eins für die hier, {@b}eins für die da.', 'Wir geben jeder Kuh ihr Stück. {@a}Eins für die, {@b}eins für die.'],
-    blackbirds: ['Komm, wir bringen jeder Amsel ihre Beere. {@a}Eine für die hier, {@b}eine für die da.', 'Wir geben jeder Amsel ihre Beere. {@a}Eine für die, {@b}eine für die.'],
-  },
-  needN: (n, kind) => (n === 1 ? `${cap(ONE[kind])}, dann brauchen wir ${food(1, kind)}.` : `${W(n)} ${MANY[kind]}, dann brauchen wir ${food(n, kind)}.`),
-  addN: (k, kind) => `Dann lege ich noch ${food(k, kind)} dazu.`,
-  takeN: (k, kind) => `Dann nehme ich ${food(k, kind)} weg.`,
-  putBack: (k, kind) => `${cap(food(k, kind))} ${k === 1 ? 'ist' : 'sind'} zu viel. ${k === 1 ? 'Das' : 'Die'} nehme ich wieder.`,
-  fetchMore: (kind) => (kind === 'blackbirds' ? 'Legst du noch Beeren dazu?' : 'Legst du noch Stücke dazu?'),
 };

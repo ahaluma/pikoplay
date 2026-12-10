@@ -48,56 +48,60 @@ export default [
     played: true,
   },
   {
-    // Pretzels for the way (1a): one for each of us, always three. Somebody walking along (1b) comes above it.
+    // Pretzels for the way (1a): how many are left in the bag for the way home? (taking away; agreed 10 December
+    // 2026, each main question comes once). Up to 3: three in the bag, one or two eaten; up to 5: four or five.
     activity: 'pretzels',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'take-away',
+    main: { apply: 'N17:predict', check: 'N17:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many do I have to take out?' },
-      { question: 'N4:do', hint: 'Now I do not know how many we are.' },
-      { question: null, hint: 'Who has one already, and who not?', always: true },
+      { question: 'N6:recognize', hint: 'I cannot see into the bag.' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Piko counts them.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [3],
-    start: [[0, 3]],
-    top: [[0, 3]],
+    entry: [[0, 2], [4, 1], [5, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5]],
     up: [],
     played: true,
   },
   {
-    // Feeding at the pasture (5a): one piece of apple for each animal, as at the pond. Above it: several come or go
-    // (the later events of the visit), and some are behind the shed (5b, from 5½).
+    // The farmer lets more out (5a, the addition since 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md):
+    // some graze, more come out of the shed; how many will there be then (N16)? Below it: they come out and the
+    // child says how many there are now (N6), counting them together (N4), at last Piko counts. Above it: some go
+    // back in (the later event of the visit, N17), and some are behind the shed (5b, from 5½).
     activity: 'meadow',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'add-to',
+    main: { apply: 'N16:predict', check: 'N16:check' },
     down: [
-      { question: 'N6:recognize', hint: 'I would need to know how many animals there are first.' },
+      { question: 'N6:recognize', hint: 'I cannot picture that.' },
       { question: 'N4:do', hint: 'Now I do not know how many there are.' },
-      { question: null, hint: 'Who has a piece already, and who not?', always: true },
+      { question: null, hint: 'Piko counts them.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [3, 5, 10],
+    entry: [[0, 2], [4, 1], [4.5, 0]],
+    ranges: [3, 5],
     start: [[0, 3], [5, 5]],
-    top: [[0, 5], [5, 10]],
+    top: [[0, 3], [5, 5]],
     up: [
-      { event: 'meadow.several-come', age: 4, after: 3 },
-      { event: 'meadow.several-go', age: 4, after: 3 },
+      { event: 'meadow.several-go', age: 5, after: 3 },
       { activity: 'all-there', age: 5.5, after: 5 },
     ],
     played: true,
   },
   {
-    // The ball game put away complete (17a): a ball in every hollow. Above it, from about 5 and a half: the tray has
-    // too few balls in the basket, how many are missing (the later event of the visit).
+    // Are they still all the balls (17a, the amount stays the same since 10 December 2026,
+    // plans/hauptaufgaben-vielfalt-bericht.md)? The balls rolled far apart over the rug: back in the board, how many
+    // will there be (N7)? Above it, from about 5 and a half: the tray has too few balls in the basket, how many are
+    // missing (the later event of the visit).
     activity: 'tidy-treehouse',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'same-amount',
+    main: { apply: 'N7:predict', check: 'N7:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many hollows are there?' },
-      { question: 'N4:do', hint: 'Now I do not know how many hollows there are.' },
-      { question: null, hint: 'Which hollow has a ball already, and which not?', always: true },
+      { question: 'N6:recognize', hint: 'How many are lying there, anyway?' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Piko counts them and puts them back.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
+    entry: [[0, 2], [4, 1], [4.5, 0]],
     ranges: [3, 5],
     start: [[0, 3], [5, 5]],
     top: [[0, 5]],
@@ -129,6 +133,26 @@ export default [
     played: true,
   },
   {
+    // The little train (new on 10 December 2026, plans/bahn-station-bericht.md): the guest would like to sit in the
+    // third car; put it in (N11). Below it: count the cars from the locomotive up to it (N4), at last Piko counts.
+    // Above it, from 5: a child of the playground would like to sit between two of us (S2, the later event).
+    activity: 'little-train',
+    type: 'ordinal',
+    main: { apply: 'N11:do', check: 'N11:check' },
+    down: [
+      { question: 'N4:do', hint: 'Where do you start counting?' },
+      { question: null, hint: 'Piko counts from the locomotive.', always: true },
+    ],
+    entry: [[0, 1], [5, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5]],
+    up: [
+      { event: 'little-train.between', age: 5, after: 5 },
+    ],
+    played: true,
+  },
+  {
     // A mat for everybody in the line (8c): up to five children wait. Above it: one goes home, one comes (the later
     // events of the visit).
     activity: 'slide-mats',
@@ -150,38 +174,42 @@ export default [
     played: true,
   },
   {
-    // At the ice-cream van (9a): a cone for each of us, always three. More scoops (9b) comes above it, from 6.
+    // At the ice-cream van (9a): the music is too loud, so we order with our fingers (structured amounts, N13, since
+    // 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md): which hand shows how many cones we want? Three of
+    // us, from 5 with the children behind us four or five. Below it: how many are we (N6), counting us together
+    // (N4), at last Piko holds up her hand and counts us.
     activity: 'ice-cream-van',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'fingers',
+    main: { apply: 'N13:recognize', check: 'N13:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many cones do I have to order?' },
+      { question: 'N6:recognize', hint: 'I would need to know how many of us there are.' },
       { question: 'N4:do', hint: 'Now I do not know how many we are.' },
-      { question: null, hint: 'Who has a cone already, and who not?', always: true },
+      { question: null, hint: 'Piko holds up her hand and counts us.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [3],
-    start: [[0, 3]],
-    top: [[0, 3]],
+    entry: [[0, 2], [4, 1], [5, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5]],
     up: [],
     played: true,
   },
   {
-    // Eating at home (13a): a plate for each of us, the visitors included, four or five. Above it, from 6: how many
-    // chairs are missing (the later event of the visit).
+    // Eating at home (13a): are there enough chairs? Everybody has a plate at their place, but some places have no
+    // chair: how many chairs are missing (the difference, N19)? Below it: the places without a chair are seen (N15),
+    // they are counted together (N4), and at last one chair after the other is fetched.
     activity: 'lay-table',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'difference',
+    main: { apply: 'N19:apply', check: 'N19:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many plates do I have to get?' },
-      { question: 'N4:do', hint: 'Now I do not know how many we are.' },
-      { question: null, hint: 'Who has a plate already, and who not?', always: true },
+      { question: 'N15:recognize', hint: 'Which places have no chair yet?' },
+      { question: 'N4:do', hint: 'Now I do not know how many are missing.' },
+      { question: null, hint: 'Which place still has no chair?', always: true },
     ],
     entry: [[0, 2], [4, 1], [6, 0]],
     ranges: [5],
     start: [[0, 5]],
     top: [[0, 5]],
-    up: [{ event: 'lay-table.chairs', age: 6, after: 5 }],
+    up: [],
     played: true,
   },
 ];

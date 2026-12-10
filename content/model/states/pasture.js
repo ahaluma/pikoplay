@@ -14,33 +14,25 @@ const several = (w, sign) => [2, 3, 4].filter((k) => {
   const to = w.animals + sign * k;
   return to >= 1 && to <= w.most && k <= SEVERAL[w.range] && inRange(w, Math.max(w.animals, to));
 });
-// A bigger herd than cows can be is sheep instead.
-const startWith = ({ animals, kind = 'sheep' }) => {
-  const k = kind === 'cows' && animals >= MOST_ANIMALS.cows ? 'sheep' : kind;
-  const most = MOST_ANIMALS[k] ?? 8, n = Math.min(animals, most - 1);
-  return { kind: k, most, animals: n, range: rangeOf(n) };
-};
-
 export default [
-  // Coming and going (5a). World: which animals, how many stand on the meadow, the most that fit, and the visit's
-  // number range. The number a question is about is the larger of before and after ("two came, now there are
-  // five" is up to 5), and it stays in the visit's range.
+  // The farmer lets more out (5a). World: which animals, and how many are out once the farmer let the others out:
+  // three up to 3, four or five up to 5 (the script picks how many graze already). Some going back in
+  // afterwards stays in the visit's range.
   sequence({
     activity: 'meadow',
-    start: startWith,
-    samples: [{ animals: 2, kind: 'blackbirds', guests: 1 }, { animals: 3, kind: 'sheep', guests: 1 }, { animals: 5, kind: 'cows', guests: 1 }, { animals: 7, kind: 'blackbirds', guests: 1 }],
+    start: ({ kind = 'sheep', range = 3, animals = 5 }) => {
+      const most = MOST_ANIMALS[kind] ?? 8;
+      animals = range >= 5 ? (animals >= 5 ? 5 : 4) : 3;
+      return { kind, most, animals, range: rangeOf(animals) };
+    },
+    samples: [{ kind: 'blackbirds', range: 3, guests: 1 }, { kind: 'sheep', range: 5, guests: 1 }, { kind: 'cows', range: 5, guests: 1 }],
     numberOf: (w) => w.animals,
     situation: (w) => `${w.kind}, ${w.animals}`,
     when: {
-      'meadow.several-come': (w) => several(w, 1).length > 0,
       'meadow.several-go': (w) => several(w, -1).length > 0,
     },
     then: {
-      'meadow.several-come': (w) => several(w, 1).map((k) => withChange(w, { animals: w.animals + k })),
       'meadow.several-go': (w) => several(w, -1).map((k) => withChange(w, { animals: w.animals - k })),
-    },
-    number: {
-      'meadow.several-come': (w) => Math.max(...several(w, 1).map((k) => w.animals + k), w.animals + 2),
     },
   }),
   // Are all there (5b)? The farmer's sheep or cows, some behind the shed: at least three, so that some are in

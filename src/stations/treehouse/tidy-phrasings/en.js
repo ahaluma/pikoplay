@@ -1,29 +1,30 @@
-// Putting the game away's own wording of its questions, in English: a ball in each hollow (the ladder of
-// src/stations/one-each.js), and how many balls are missing (Eulentour k.fehlen).
+// Tidying the treehouse's own wording of its questions, in English: are they still all the balls (the amount
+// stays the same, N7), and how many are missing (the level up).
 export default {
-  'N8-same:apply': {
-    little: ['Each hollow gets one ball. Get one for each hollow from the basket.', 'A ball for each hollow. Get them from the basket.'],
-    middle: ['Each hollow gets one ball. Get one for each hollow from the basket.', 'Each hollow gets one ball. Can you get the balls from the basket?'],
-    big: ['Get balls from the basket, one for each hollow.', 'Each hollow gets exactly one ball. Can you get the balls for the hollows from the basket?'],
-    school: ['Get the balls from the basket: each hollow should get exactly one.', 'The game is complete when each hollow has exactly one ball. Can you get the balls from the basket?'],
+  'N7:predict': {
+    little: ['{n} balls were in the board. When they are back in, how many will there be?', 'They rolled all over. Back in the board, how many will there be?'],
+    middle: ['{n} balls were in the board. Now they lie all over the rug. Back in the board, how many will there be?', 'When the balls are back in the board, how many will there be?'],
+    big: ['There were {n} balls in the board, now they are spread over the rug. Once they are back in, how many will there be?', 'Think ahead: when all the balls are back in the board, how many will there be?'],
+    school: ['{n} balls were in the board, and now they lie far apart. Once they are back in, how many will there be?', 'Imagine them all back in the board. How many balls will there be then?'],
   },
-  'N8-same:check': {
-    little: ['{who} says the balls are enough. Is that true?', '{who} thinks the balls are enough for the hollows. Is that true?'],
-    middle: ['{who} says the balls are enough for all the hollows. Is that true?', '{who} thinks those are enough balls. Is that true?'],
-    big: ['{who} looks at the balls and says they are enough. Is that true?', '{who} is sure the balls are enough for all the hollows. Is that true?'],
-    school: ['{who} claims the balls on the rug are enough for all the hollows. Is that true?', '{who} says there are enough balls for all the hollows. Is that true?'],
+  'N7:check': {
+    little: ['{who} says now there are {n}. Is that right?', '{who} thinks there are {n} now. Is that right?'],
+    middle: ['{who} says now there are {n} balls. Is that right?', '{who} thinks there are {n} balls now. Is that right?'],
+    big: ['{who} looks at the rug and says: now there are {n} balls. Is that right?', '{who} is sure there are {n} balls now. Is that right?'],
+    school: ['{who} claims there are {n} balls now. Is that right?', '{who} says that now there are {n} balls in all. Is that right?'],
+  },
+  // A level down: the balls on the rug, looked at.
+  'N6:recognize': {
+    little: ['How many balls are there?', 'How many balls do you see?'],
+    middle: ['How many balls are on the rug?', 'Look closely. How many balls are there?'],
+    big: ['The balls are all over the rug. How many are there?', 'Look across the rug. How many balls are there?'],
+    school: ['Look across the whole rug. How many balls are there?', 'Some are near, some far away. How many balls are on the rug?'],
   },
   'N4:do': {
-    little: ["Shall we count the hollows together, each one once? I'll count along.", "Count the hollows, each one only once. I'll count along."],
-    middle: ["Shall we count the hollows together, each one once? I'll count along.", "Count the hollows, each one only once. I'll count along."],
-    big: ["Shall we count the hollows together, each one once? You count, I'll count along.", "Count the hollows of the game, each one only once. I'll count along."],
-    school: ["Count the hollows in turn, each one exactly once. I'll count along.", "Shall we count the hollows together? Each one exactly once, I'll count along."],
-  },
-  'N6:recognize': {
-    little: ['How many hollows does the game have?', 'How many hollows do you see?'],
-    middle: ['How many hollows does the game have?', 'Look carefully. How many hollows are there?'],
-    big: ['Look at the game. How many hollows does it have?', 'How many hollows does the game have? Look carefully.'],
-    school: ['Look at the whole game. How many hollows does it have?', 'Look along the game, from one end to the other. How many hollows does it have?'],
+    little: ["Shall we count the balls together, each one once? I'll count along.", "Count the balls, each one only once. I'll count along."],
+    middle: ["Shall we count the balls together, each one once? I'll count along.", "Count the balls, each one only once. I'll count along."],
+    big: ["Shall we count the balls together, each one once? You count, I'll count along.", "Count the balls on the rug, each one only once, and I'll count along."],
+    school: ["Count the balls one after the other, each exactly once. I'll count along.", "Shall we count the balls together? Each exactly once, I'll count along."],
   },
   'N15:apply': {
     little: ['{n} hollows, {m} balls. How many are missing?', 'The tray has {n} hollows. We have {m} balls. How many are missing?'],

@@ -6,8 +6,9 @@
 // crossroads sentences where it has one (js/stationen/kreuzung/saetze.js: zaehlen.frage, kommt.frage,
 // geht.frage, weg.frage), not translated from the English.
 //
-// The values each question gets come from the scripts (vars): S3:apply {place} left or right (way-to-mill.js). N8-same:apply, N8-same:check, N6:recognize and N4:do come
-// from pretzels.js (the ladder, src/stations/one-each.js).
+// The values each question gets come from the scripts (vars): S3:apply {place} left or right (way-to-mill.js);
+// N17:predict, N17:check and N6:recognize {n} pretzels at first, {k} taken, {m} the guest's claim; N4:do (the
+// ladder in pretzels.js).
 //
 // One file per language in phrasings/, one line here.
 import en from './phrasings/en.js';
@@ -16,4 +17,4 @@ import de from './phrasings/de.js';
 export default { en, de };
 
 // Questions whose wording here uses other terms than the shared wording (checked by checkOwnPhrasings). None.
-export const TERMS = { 'N8-same:apply': ['each'] };
+export const TERMS = { 'N6:recognize': ['how many', 'left over'], 'N4:do': ['how many', 'left over'] };
