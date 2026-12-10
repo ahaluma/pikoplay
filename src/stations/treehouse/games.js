@@ -79,9 +79,12 @@ export async function putBack(ctx, game, things, { say = true } = {}) {
 
 // ---------- Which game
 
+// The games open today: guessing the colour only from about 6 and a half (17c), that is when the plan asks
+// "can it come out" (G13), or when the game is set.
+export const openGames = (ctx) => BUILT.filter((g) => g !== 'colours' || ctx.plan.game === 'colours' || (ctx.plan.questions ?? []).includes('G13:predict'));
 // The game whose turn it is when nobody chooses: not the one played last time (Eulentour naechstesSpiel).
 export function nextGame(ctx) {
-  const open = BUILT.filter((g) => g !== ctx.plan.lastGame);
+  const open = openGames(ctx).filter((g) => g !== ctx.plan.lastGame);
   return open[Math.floor(ctx.random() * open.length)] ?? BUILT[0];
 }
 // "Which game shall we play?" The child taps a box on the shelf; the choice is open and not scored. The player's
@@ -102,10 +105,11 @@ export async function chooseGame(ctx) {
   await ctx.stage.look('piko', 'player');
   if (chooser === 'me') await piko(ctx, L().youChoose);
   await piko(ctx, L().which);
-  const boxes = [...new Set(BUILT.map((g) => BOX_OF[g]))];
+  const games = openGames(ctx);
+  const boxes = [...new Set(games.map((g) => BOX_OF[g]))];
   const tap = await ctx.stage.answer({ kind: 'pick', ids: boxes.map(boxId), wait: TURN_MS * 2 });
   const j = typeof tap === 'string' ? Number(tap.split('-')[1]) : null;
-  const inBox = BUILT.filter((g) => BOX_OF[g] === j);
+  const inBox = games.filter((g) => BOX_OF[g] === j);
   if (inBox.length === 1) {
     await ctx.say('player', L().take[inBox[0]]);
     await piko(ctx, L().then);

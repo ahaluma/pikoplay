@@ -225,7 +225,8 @@ function stringPicture(n = 5) {
     <circle cx="${-w / 2}" cy="0" r="6" fill="#6e4429"/><circle cx="${w / 2}" cy="0" r="6" fill="#6e4429"/>`;
 }
 function bagPicture(side = 'me') {
-  const ribbon = side === 'me' ? BALL_COLOURS[0] : BALL_COLOURS[1];
+  // The child's bag blue, Piko's red; the bag of guessing the colour ('colours') green.
+  const ribbon = side === 'me' ? BALL_COLOURS[0] : side === 'piko' ? BALL_COLOURS[1] : '#3fb08a';
   return `<ellipse cy="27" rx="26" ry="5" fill="#3b241633"/><path d="M-12 -18 Q-30 4 -24 20 Q0 32 24 20 Q30 4 12 -18Z" fill="#c9955c" stroke="#8a6248" stroke-width="3" stroke-linejoin="round"/>
     <path d="M-12 -18 L-18 -28 M-4 -19 L-4 -30 M4 -19 L5 -30 M12 -18 L18 -28" stroke="#8a6248" stroke-width="3" stroke-linecap="round"/>
     <path d="M-14 -16 Q0 -10 14 -16" fill="none" stroke="${ribbon}" stroke-width="6" stroke-linecap="round"/>`;

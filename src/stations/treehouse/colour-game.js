@@ -1,21 +1,28 @@
-// Guessing the colour at the ball machine in Piko's treehouse (an idea of the user's, 9 December 2026; not in
-// Eulentour). Always seven rounds. The child and Piko take turns guessing which colour comes out next; the balls in
-// the machine can be seen before each guess. The right colour: the guesser keeps the ball. The wrong colour: nobody
-// keeps it. After every guess Piko fills the machine with a new mix. A draw is allowed: then both get a star.
-// Who starts changes from one game to the next (ctx.plan.colourGames counts them).
+// Guessing the colour in Piko's treehouse (an idea of the user's, 9 December 2026; not in Eulentour), from about
+// 6 and a half (17c): balls are drawn from a bag. Always seven rounds. The child and Piko take turns guessing which
+// colour comes out next; before each guess Piko puts a new mix into the bag, and the balls can be seen going in.
+// The right colour: the guesser keeps the ball. The wrong colour: nobody keeps it. A draw is allowed: then both get
+// a star. Who starts changes from one game to the next (ctx.plan.colourGames counts them). The guest watches.
+// A single draw cannot show what was possible, so to see it the bag is emptied (emptyBag): then everybody sees
+// what was inside (plans/grober-verlauf-stationen.md, 17c).
 //
 // The guess is free and not scored: chance decides. Piko guesses the colour there is most of and says why, and
 // sometimes loses anyway. The child taps a colour button; the player's character says the guess. A tap anywhere
-// turns the knob, and without a tap Piko turns it for the child.
+// draws a ball, and without a tap Piko draws it for the child.
 //
 // ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
 import { L, piko, TURN_MS, fetchBox, putBack, star } from './games.js';
-import { MACHINE, MACHINE_OUT, TRAY, IN_TRAY, BOX, GUESS, PAIR, PICTURES as P, SIZE } from './scene.js';
+import { MACHINE, MACHINE_OUT, TRAY, IN_TRAY, BOX, GUESS, PICTURES as P, SIZE } from './scene.js';
 
 export const ROUNDS = 7;
 export const COLOURS = ['blue', 'red', 'yellow'];
 const buttonId = (c) => `guess-${c}`;
 const ballId = (k) => `cball-${k}`;
+const mixId = (k) => `cmix-${k}`;
+// Where ball k of n lies when the balls go into the bag or come out of it: a row in front of the bag.
+const mixAt = (k, n) => ({ x: MACHINE.x + (k - (n - 1) / 2) * 26, y: MACHINE.y + 52 });
+// The balls of a mix, colour by colour.
+const listOf = (mix) => COLOURS.flatMap((c) => Array(mix[c] ?? 0).fill(c));
 
 // The colour there is most of, or null when two share the most.
 export function most(mix) {
@@ -23,7 +30,7 @@ export function most(mix) {
   const all = COLOURS.filter((c) => (mix[c] ?? 0) === top);
   return all.length === 1 ? all[0] : null;
 }
-// A new mix for the machine: four to six balls (up to ten on the way to ten); two colours for the youngest,
+// A new mix for the bag: four to six balls (up to ten on the way to ten); two colours for the youngest,
 // otherwise three. Mostly one colour is clearly the most; sometimes a colour is missing, or there is only one
 // colour. missing: a colour must be missing (three colours only).
 export function newMix(random, { target = 5, colours = 3, missing = false } = {}) {
@@ -52,13 +59,13 @@ export function draw(mix, random) {
   return COLOURS[0];
 }
 
-// Piko takes the ball box; the machine comes out with the trays (to keep the balls) and the colour buttons.
+// Piko takes the ball box; the bag comes out with the trays (to keep the balls) and the colour buttons.
 export async function setUp(ctx, target) {
   const { stage } = ctx;
   await fetchBox(ctx, 'colours');
   const colours = ctx.plan.group === 'little' ? 2 : 3;
-  await stage.add('machine', P.machine(0, { blue: 0, red: 0, yellow: 0 }), BOX[0], { size: SIZE.machine, layer: 'front' });
-  await stage.move('machine', MACHINE, 500);
+  await stage.add('colour-bag', P.bag('colours'), BOX[0], { size: SIZE.bag, layer: 'front' });
+  await stage.move('colour-bag', MACHINE, 500);
   for (const side of ['me', 'piko']) await stage.add(`tray-${side}`, P.tray(5, side), TRAY[side], { size: SIZE.tray(5), layer: 'front' });
   for (const [i, c] of COLOURS.slice(0, colours).entries()) await stage.add(buttonId(c), P.button(i), GUESS[colours === 2 ? i * 2 : i], { size: SIZE.button, layer: 'front' });
   const games = ctx.plan.colourGames ?? 0;
@@ -72,13 +79,32 @@ export async function setUp(ctx, target) {
 const g0 = (ctx) => ctx.v.game;
 export const whoseTurn = (g) => ((g.round % 2 === 0) === (g.first === 'me') ? 'me' : 'piko');
 
-// Piko fills the machine with a new mix, which can be seen through the glass.
+// The balls of a mix lie in a row in front of the bag (to go in, or emptied out of it).
+async function layOut(ctx, mix) {
+  const list = listOf(mix);
+  for (const [k, c] of list.entries()) await ctx.stage.add(mixId(k), P.ball(COLOURS.indexOf(c)), mixAt(k, list.length), { size: SIZE.ball, layer: 'front' });
+  return list;
+}
+async function intoBag(ctx, n) {
+  for (let k = 0; k < n; k++) { await ctx.stage.move(mixId(k), MACHINE, 120); ctx.stage.remove(mixId(k)); }
+}
+// Piko puts a new mix into the bag: the balls lie in front of it, and then go in one by one.
 export async function fill(ctx, opts = {}) {
   const g = ctx.v.game;
   g.mix = newMix(ctx.random, { target: g.target, colours: g.colours, ...opts });
-  ctx.stage.change('machine', P.machine(g.turns, g.mix));
-  ctx.stage.point?.('machine');
+  const list = await layOut(ctx, g.mix);
+  ctx.stage.point?.('colour-bag');
   if (g.round < 2 || ctx.random() < 0.3) await piko(ctx, g.round === 0 ? L().fillFirst : L().fillAgain);
+  await ctx.stage.wait(600);
+  await intoBag(ctx, list.length);
+}
+// The bag is emptied: what is inside lies in a row, colour by colour. Returns the ids of each colour's balls;
+// back() puts them into the bag again.
+export async function emptyBag(ctx) {
+  const g = ctx.v.game, list = await layOut(ctx, g.mix);
+  ctx.stage.point?.('colour-bag');
+  const ids = Object.fromEntries(COLOURS.map((c) => [c, list.map((x, k) => (x === c ? mixId(k) : null)).filter(Boolean)]));
+  return { ids, back: () => intoBag(ctx, list.length) };
 }
 
 // The guess of whose turn it is. The child taps a colour button (without a tap Piko guesses for the child); Piko
@@ -111,7 +137,6 @@ export async function round(ctx, chosen = null) {
   g.turns += 1;
   const out = draw(g.mix, ctx.random);
   g.mix = { ...g.mix, [out]: g.mix[out] - 1 };
-  stage.change('machine', P.machine(g.turns, g.mix));
   const id = ballId(g.balls);
   g.balls += 1;
   await stage.add(id, P.ball(COLOURS.indexOf(out)), MACHINE_OUT, { size: SIZE.ball, layer: 'front' });
@@ -147,19 +172,10 @@ export async function finish(ctx) {
   await star(ctx, 'colours', g.winner);
 }
 
-// Afterwards the balls each kept lie in two rows, Piko's above and the child's below.
-export async function rows(ctx) {
-  const g = ctx.v.game;
-  for (const id of ['tray-me', 'tray-piko', ...COLOURS.map(buttonId)]) ctx.stage.remove(id);
-  await piko(ctx, L().ballRows);
-  for (const side of ['piko', 'me']) for (const [j, id] of g[side].entries()) await ctx.stage.move(id, PAIR(side, j), 220);
-  g.rows = true;
-}
-
 export async function putAway(ctx, { say = true } = {}) {
   const g = ctx.v.game;
   if (!g?.out) return;
-  for (const id of ['machine', 'tray-me', 'tray-piko', ...COLOURS.map(buttonId)]) ctx.stage.remove(id);
+  for (const id of ['colour-bag', 'tray-me', 'tray-piko', ...COLOURS.map(buttonId)]) ctx.stage.remove(id);
   await putBack(ctx, 'colours', [...g.me, ...g.piko], { say });
   Object.assign(g, { me: [], piko: [], out: false });
 }
