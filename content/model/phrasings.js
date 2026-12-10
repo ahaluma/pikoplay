@@ -204,6 +204,12 @@ export default {
     big: ['{n} {things} are here, and there are {m} pieces. How many pieces are missing?', 'For {n} {things} there are only {m} pieces. How many are missing?'],
     school: ['{n} {things} are waiting, but only {m} pieces are here. How many are missing?', 'There are {m} pieces ready for {n} {things}. How many pieces are missing?'],
   },
+  'N19:check': {
+    little: ['There are {n} {things} and {m} pieces. {who} says {k} are missing. Is that right?', '{who} says {k} pieces are missing. Is that right?'],
+    middle: ['There are {n} {things}, but only {m} pieces. {who} says {k} are missing. Is that right?', '{who} works it out: {n} {things}, {m} pieces, so {k} are missing. Is that right?'],
+    big: ['For {n} {things} there are {m} pieces. {who} says {k} are missing. Is that right?', '{who} thinks aloud: {n} and {m}, so {k} are missing. Is that right?'],
+    school: ['{n} {things} are waiting, and {m} pieces are here. {who} says {k} are missing. Is that right?', '{who} claims: {n} {things}, {m} pieces, so {k} are missing. Is that right?'],
+  },
   'N19:recognize': {
     little: ['How many more {things} do you have than {who}?', 'How many more do you have than {who}?'],
     middle: ['How many more {things} do you have than {who}?', "Look at yours and at {who}'s. How many more do you have?"],

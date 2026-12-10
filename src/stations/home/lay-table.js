@@ -1,23 +1,19 @@
-// Eating at home (station 13a of the flow of 10 December 2026, plans/hauptaufgabe-stufen-konzept.md): there is
-// soup for dinner, and visitors come. The doorbell rings first, and the visitors stand in the room; then we get the
-// plates: everybody should sit at the table with a plate, the ladder of "one for each" (src/stations/one-each.js).
-// The main task: the child puts plates from the dresser on its top, one for each of us, and then everybody takes
-// one to their place (or the guest gets them first and asks whether it is enough). When it does not fit: how many
-// are we, then counting us together, then each a plate, one by one. Above it, from 6 once that is secure: chairs
-// are short, how many are missing (N19)? The spoon on the right (13b) was struck on 10 December 2026; its
-// scene below is no longer played and goes with the rebuild of this station. Then everybody sits down, eats the soup, and the visitors go home.
+// Eating at home (station 13a of the flow of 10 December 2026): there is soup for dinner, and visitors come. The
+// doorbell rings first, and the visitors stand in the room; then everybody takes a plate to their place (no question:
+// "one for each" is the pond's main task). But some places have no chair. The main task, agreed 10 December 2026 (each
+// main question comes once in the whole game): are there enough chairs, how many are missing (N19, the difference)?
+// The ladder is below (events['lay-table.chairs']). Then everybody sits down, eats the soup, and the visitors go home.
 //
-// Nobody judges an answer. Every answer plays out in the room: as many plates as the child puts out lie on the
-// dresser until everybody takes one; as many chairs as the child says are fetched from the wall; a spoon laid on
-// the left stays there until somebody checks place by place (docs/concept.md, "Every answer counts").
+// Nobody judges an answer. Every answer plays out in the room: as many chairs as the child says are fetched from the
+// wall; a place still without a chair, or a chair carried back, shows how it fits (docs/concept.md, "Every answer
+// counts").
 //
 // Right and left are the child's: the table is drawn as the child sees it (Eulentour: "Die Szene ist aus Sicht des
 // Kindes gezeichnet").
 import { PICKABLE } from '../../../content/characters.js';
 import { pickSpeaker } from '../../core/cast.js';
-import { plannedTask } from '../../play/visit.js';
+import { Word } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
-import { oneEachScene } from '../one-each.js';
 import { goOut } from './go-out.js';
 import { LINES } from './table-lines.js';
 import PHRASINGS from './table-phrasings.js';
@@ -73,6 +69,18 @@ async function bringChair(ctx, seat) {
   v.chair.set(seat, `spare-${k}`);
   return true;
 }
+// The chairs at these places go back to the wall.
+async function takeBack(ctx, seats) {
+  const v = ctx.v;
+  if (!seats.length) return;
+  await tell(ctx, 'takeBack', pikoRole(ctx));
+  for (const seat of seats) {
+    const id = v.chair.get(seat), k = Number(id.split('-')[1]);
+    await ctx.stage.move(id, SPARE[k], 500);
+    v.chair.delete(seat);
+    v.spare.push(k);
+  }
+}
 // k chairs from the wall, onto the places without one; any more go back to the wall.
 async function fetchChairs(ctx, k, who) {
   const v = ctx.v;
@@ -114,30 +122,7 @@ async function laySpoon(ctx, id, seat, side, ms = 350) {
   v.spoon[seat] = { id, side };
   await ctx.stage.move(id, SPOON[seat][side], ms);
 }
-const spotId = (seat, side) => `spot-${side}-${seat}`;
 const spoonless = (ctx) => laidSeats(ctx).filter((s) => !ctx.v.spoon[s]);
-const leftSpoons = (ctx) => laidSeats(ctx).filter((s) => ctx.v.spoon[s]?.side === 'l');
-// Places for the spoons, as things the child can put a spoon on.
-const spoonSpots = (ctx) => spoonSpotsAt(ctx, laidSeats(ctx));
-async function spoonSpotsAt(ctx, seats) {
-  for (const seat of seats) {
-    for (const side of ['r', 'l']) {
-      const id = spotId(seat, side);
-      if (!ctx.v.spots.includes(id)) { await ctx.stage.add(id, '', SPOON[seat][side], { size: SIZE.spoon, layer: 'front' }); ctx.v.spots.push(id); }
-    }
-  }
-}
-const clearSpots = (ctx) => { for (const id of ctx.v.spots) ctx.stage.remove(id); ctx.v.spots = []; };
-// Somebody goes round the table: a spoon on the left moves to the right.
-async function spoonsRight(ctx, who) {
-  const wrong = leftSpoons(ctx);
-  for (const seat of wrong) {
-    await ctx.say(who, L().thisLeft, { at: ctx.v.spoon[seat].id });
-    await laySpoon(ctx, ctx.v.spoon[seat].id, seat, 'r');
-  }
-  await ctx.say(who, wrong.length ? L().nowRight : L().allRight);
-}
-
 
 // ---------- The visitors
 
@@ -237,210 +222,124 @@ async function takePlateFor(ctx, role, id = null) {
   await Promise.all([ctx.stage.move(dishId(seat), DISH[seat], 450), walkTo(ctx, role, SEAT[seat], 900)]);
   return true;
 }
-const roleOf = (ctx, c) => ctx.roles.find((r) => ctx.character(r) === c) ?? null;
-const callGuest = (ctx) => { const n = ctx.name('guest'); return n.name ?? String(n).replace(/^the /, '').replace(/^./, (x) => x.toUpperCase()); };
 const guestRole = (ctx) => (ctx.roles.includes('guest') ? 'guest' : hostFriend(ctx));
 const pikoRole = (ctx) => (ctx.roles.includes('piko') ? 'piko' : hostFriend(ctx));
 
-// The lines of the ladder, by the names src/stations/one-each.js uses.
-function platesLine(ctx, key, ...args) {
-  if (key === 'noticeWaiting') {
-    const w = withoutPlate(ctx);
-    return w.length > 1 ? L().platesLadder.noticeSeveral(w.length) : w[0] === 'guest' ? L().platesLadder.noticeMine : L().platesLadder.noticeOther(ctx.name(w[0]));
-  }
-  const v = L().platesLadder[key];
-  return typeof v === 'function' ? v(...args) : v;
-}
-
 const events = {};
 
-events['lay-table.plates'] = oneEachScene({
-  async setUp(ctx) {
-    ctx.stage.point?.('dishes');
-    if (!ctx.stage.where?.('dresser-top')) await ctx.stage.add('dresser-top', '', READY_AT(1), { size: [70, 30], layer: 'front' });
-    return ctx.v.total;
-  },
-  ready: (ctx) => ctx.v.ready.length,
-  received: (ctx) => ctx.v.plates,
-  waiting: (ctx) => withoutPlate(ctx).map((r) => ctx.character(r)),
-  recipients: (ctx) => ctx.roles.map((r) => ctx.character(r)),
-  setReady: readyPlates,
-  // A plate from the stack onto the top of the dresser, one per tap (or drag).
-  putOut: (ctx) => ({ kind: 'putOut', from: 'dishes', to: 'dresser-top', picture: P.dish(), max: PLACES + 1, onPut: () => readyPlates(ctx, ctx.v.ready.length + 1) }),
-  // Everybody who has none takes one to their place: the visitors first, the guest last.
-  async handOut(ctx) {
-    for (const r of withoutPlate(ctx)) if (!(await takePlateFor(ctx, r))) break;
-  },
-  // Each who has none gets a plate, one by one; the child hands them out, and the friends help.
-  async oneEach(ctx, count) {
-    const v = ctx.v;
-    await readyPlates(ctx, withoutPlate(ctx).length);
-    await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...v.ready], targets: () => withoutPlate(ctx).map((r) => ctx.character(r)), onFeed: async (id, c) => { if (await takePlateFor(ctx, roleOf(ctx, c), id)) await count(); }, until: () => !v.ready.length || !withoutPlate(ctx).length });
-    for (const r of withoutPlate(ctx)) { if (!v.ready.length) await readyPlates(ctx, 1); if (await takePlateFor(ctx, r)) await count(); }
-  },
-  piko: pikoRole,
-  guest: guestRole,
-  say: (ctx, who, v, o = {}) => ctx.say(who, Array.isArray(v) ? ctx.pick(v) : v, { keep: true, ...o }),
-  line: platesLine,
-  callGuest,
-  numberSay: (n) => L().platesLadder.total(n),
-  cards: (ctx, f) => numberCards(f.n, f.shift, { min: 1, max: PLACES }),
-  vars: () => ({ things: L().things.plates }),
-});
+// ---------- Are there enough chairs? (the ladder, type 'difference')
+//
+// Everybody has taken a plate to their place, but some places have no chair. How many chairs are missing
+// (N19:apply), or the guest says how many and asks (N19:check)? As many as said are fetched from the wall: a
+// place still without a chair, or a chair carried back, shows how it fits; then we count the places that had no
+// chair. Levels down: the places with a chair and those without are seen, how many have none (N15:recognize);
+// counting the places without a chair (N4:do); a chair for each place without one, one by one (not scored).
+const say = (ctx, who, v, o = {}) => ctx.say(who, Array.isArray(v) ? ctx.pick(v) : v, { keep: true, ...o });
+const pikoSays = (ctx, v, o) => say(ctx, pikoRole(ctx), v, o);
+const guestSays = (ctx, v, o) => say(ctx, guestRole(ctx), v, o);
+const chairCards = (ctx) => numberCards(ctx.facts.missing, ctx.facts.shift ?? 1, { min: 1, max: SPARE.length });
 
-// Chairs are short (from 6, a level up of the plates): how many are missing (N19 apply)? As many as the child says
-// are fetched from the wall; one still without a chair, or one carried back, shows how it fits. (Eulentour
-// t.fehltWas, t.stuehle, t.ohneStuhl, t.wieVieleStuehle, t.fehlenStuehle, t.fehltStuhl, t.holeStuehle)
-events['lay-table.chairs'] = {
-  async show(ctx) {
-    await tell(ctx, 'lookChairs');
-    const n = ctx.v.plates, m = n - withoutChair(ctx).length;
-    return { missing: n - m, shift: Math.floor(ctx.random() * 3), vars: { n, m, things: L().things.chairs } };
-  },
-  questions: {
-    'N19:apply': (ctx) => (ctx.facts.missing > 0 ? {
-      answer: { kind: 'number', options: numberCards(ctx.facts.missing, ctx.facts.shift ?? 1, { min: 1, max: PLACES }) },
-      correct: ctx.facts.missing, say: (n) => L().chairsMissingSay(n),
-    } : null),
-  },
-  async reveal(ctx, result) {
-    // As many as the child said are fetched; otherwise as many as are missing.
-    const said = typeof result?.value === 'number' ? result.value : null;
-    const who = await whoFetches(ctx, 'chairs', 'getChairs');
-    const extra = await fetchChairs(ctx, said ?? withoutChair(ctx).length, who);
-    if (extra > 0) await tell(ctx, 'chairLeft');
-    if (withoutChair(ctx).length) {
-      // Still a plate without a chair: the guest notices, we count the chairs that were missing, and one more comes.
-      await tell(ctx, 'stillNoChair', guestRole(ctx), {}, withoutChair(ctx).map(dishId));
-      await fetchChairs(ctx, withoutChair(ctx).length, who);
-    }
-    await ctx.say(pikoRole(ctx), L().chairsResult(ctx.v.plates, ctx.v.plates - ctx.facts.missing, ctx.facts.missing));
-  },
-};
-
-// The spoon goes to the right of the plate (13b, struck on 10 December 2026, no longer played): put them down
-// (S3 do, the main task), or the guest lays them and says all are on the right (S3 check). When a spoon lies on the
-// left, the levels down are help within the visit: first the guest asks where the spoon goes and Piko shows which
-// side is right, and the child moves its spoons once more; if one is still on the left, Piko moves one as an example
-// and the child does the next. At the end everybody goes round the table and every spoon lies on the right.
-// (Eulentour t.loeffelRechts, t.legstLoeffel, t.dasRechts, t.fertig, t.alleRechts, t.dieserLinks, t.jetztRechts,
-// t.alleRechtsJa)
-export const spoonsScene = {
-  async show(ctx) {
-    const v = ctx.v;
-    await ensureLaidPlates(ctx);
-    await tell(ctx, 'spoonRight');
-    // Spoons already lying (laid quietly) go back into the box, so they can be laid now.
-    for (const seat of laidSeats(ctx)) if (v.spoon[seat]) { ctx.stage.remove(v.spoon[seat].id); delete v.spoon[seat]; v.box += 1; }
-    ctx.stage.change('spoons', P.spoons(v.box));
-    return { vars: { things: L().things.spoons } };
-  },
-  async prepare(ctx, type) {
-    const v = ctx.v;
-    if (type === 'S3:check' || !type) {
-      // The guest lays the spoons, and maybe one ends up on the left; without a guest a friend lays them right
-      // (only the guest makes mistakes).
-      const guest = ctx.roles.includes('guest');
-      ctx.facts.layer = guest ? 'guest' : hostFriend(ctx);
-      await tell(ctx, 'getSpoons', ctx.facts.layer);
-      const seats = laidSeats(ctx);
-      const wrong = guest && ctx.random() < 0.5 ? seats[Math.floor(ctx.random() * seats.length)] : null;
-      await spoonsOut(ctx, seats.length);
-      for (const seat of seats) await laySpoon(ctx, v.heap[0], seat, seat === wrong ? 'l' : 'r');
-      ctx.facts.wrong = wrong;
-      await tell(ctx, 'spoonsOut', ctx.other(ctx.facts.layer));
-    } else {
-      const who = await whoFetches(ctx, 'spoons', 'getSpoons');
-      await walkTo(ctx, who, BY_DRESSER);
-      await spoonsOut(ctx, v.plates);
-      await walkBack(ctx, who);
-      await spoonSpots(ctx);
-    }
-  },
-  questions: {
-    'S3:do': (ctx) => ({
-      answer: {
-        kind: 'feed', things: () => [...ctx.v.heap],
-        targets: () => spoonless(ctx).flatMap((s) => [spotId(s, 'r'), spotId(s, 'l')]),
-        until: () => !spoonless(ctx).length || !ctx.v.heap.length,
-        onFeed: async (id, target) => {
-          const [, side, seat] = target.split('-');
-          await laySpoon(ctx, id, Number(seat), side, 200);
-        },
-      },
-      check: () => !leftSpoons(ctx).length && !spoonless(ctx).length,
-    }),
-    'S3:check': (ctx) => (ctx.roles.includes('guest') ? {
-      who: ctx.facts.layer, claim: L().allRightClaim, answer: { kind: 'yesno' }, correct: ctx.facts.wrong === null, say: (yes) => L().rightSay(yes),
-    } : null),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v;
-    clearSpots(ctx);
-    // Not asked, or the child did nothing: the spoons lie as they were laid, and the rest are laid on the right.
-    for (const seat of spoonless(ctx)) { if (!v.heap.length) await spoonsOut(ctx, 1); await laySpoon(ctx, v.heap[0], seat, 'r'); }
-    const byHand = result?.mine && result.type === 'S3:do';
-    if (byHand && !leftSpoons(ctx).length) { await tell(ctx, 'thatsRight'); return; }
-    if (result && ctx.agreed && !leftSpoons(ctx).length) return;
-    const piko = pikoRole(ctx);
-    if (byHand) {
-      // Level 1: the guest sees a spoon on the left and asks; Piko shows which side is right; the child moves its
-      // spoons once more (not scored).
-      await spoonSpotsAt(ctx, leftSpoons(ctx));
-      await tell(ctx, 'whereSpoon', guestRole(ctx), {}, v.spoon[leftSpoons(ctx)[0]].id);
-      await tell(ctx, 'rightIsHere', piko, {}, spotId(leftSpoons(ctx)[0], 'r'));
-      await moveAgain(ctx, leftSpoons(ctx));
-      // Level 2: still one on the left: Piko moves one as an example, and the child does the next.
-      if (leftSpoons(ctx).length) {
-        await ctx.lookTogether();
-        const [first, next] = leftSpoons(ctx);
-        await tell(ctx, 'showOne', piko, {}, v.spoon[first].id);
-        await laySpoon(ctx, v.spoon[first].id, first, 'r');
-        if (next !== undefined) {
-          await tell(ctx, 'andThisOne', piko, {}, v.spoon[next].id);
-          await moveAgain(ctx, [next]);
-        }
-      }
-    }
-    const wasLeft = leftSpoons(ctx).length > 0, leftOne = wasLeft ? v.spoon[leftSpoons(ctx)[0]].id : null;
-    await spoonsRight(ctx, byHand ? piko : ctx.shower(ctx.facts.layer ?? null));
-    // The guest laid one on the left and said all were right: once it is seen, the guest names it lightly.
-    if (!byHand && wasLeft && ctx.facts.layer === 'guest' && result?.type === 'S3:check') await tell(ctx, 'spoonMistake', 'guest', {}, { it: leftOne });
-  },
-};
-// The child moves the spoons of these places once more, each at most once (onto the right or the left of its plate).
-async function moveAgain(ctx, seats) {
-  const v = ctx.v, moved = new Set();
-  await spoonSpotsAt(ctx, seats);
-  const open = () => seats.filter((s) => !moved.has(s) && v.spoon[s]);
-  await ctx.stage.answer({
-    kind: 'feed', wait: 15000, things: () => open().map((s) => v.spoon[s].id),
-    targets: () => open().flatMap((s) => [spotId(s, 'r'), spotId(s, 'l')]),
-    until: () => !open().length,
-    onFeed: async (id, target) => {
-      const [, side, seat] = target.split('-');
-      const from = seats.find((s) => v.spoon[s]?.id === id);
-      if (from === undefined || Number(seat) !== from) return;
-      moved.add(from);
-      await laySpoon(ctx, id, from, side, 200);
-    },
-  });
-  clearSpots(ctx);
-}
-// The spoons need plates to lie beside: those are there before.
-async function ensureLaidPlates(ctx) {
+// Plates for everybody, without a question: whoever's turn it is gets them, and everybody takes one to their place.
+async function platesForAll(ctx) {
+  await whoFetches(ctx, 'plates', 'getPlates');
   for (const r of withoutPlate(ctx)) { if (!ctx.v.ready.length) await readyPlates(ctx, 1); await takePlateFor(ctx, r); }
   await readyPlates(ctx, 0);
 }
 
+// The chairs fetched for the child's number (or the guest's): onto the places without one; one more goes back.
+// true when it fits: every place has a chair and nothing went back.
+async function tryChairs(ctx, k) {
+  const who = ctx.facts.fetcher ?? (ctx.facts.fetcher = await whoFetches(ctx, 'chairs', 'getChairs'));
+  const before = new Set(ctx.v.chair.keys());
+  const extra = await fetchChairs(ctx, k, who);
+  if (extra > 0) {
+    // Too many: the spare ones went back, and so do the ones just put at the table, so the empty places can be counted.
+    await guestSays(ctx, L().chairLeft(extra));
+    await takeBack(ctx, [...ctx.v.chair.keys()].filter((s) => !before.has(s)));
+    return false;
+  }
+  if (withoutChair(ctx).length) { await guestSays(ctx, L().stillNoChair(withoutChair(ctx).length), { at: withoutChair(ctx).map(dishId) }); return false; }
+  return true;
+}
 
-// The levels up of the plates (content/model/main-tasks.js, up by event): chairs short only from 6, once a plate
-// for everybody is secure. A plan made by hand (tests, a thorough run) gets them whenever it asks.
-// The spoon on the right (13b) plays in the same room: there every chair is at the table.
-const chairsNow = (ctx) => {
-  if (ctx.plan?.activity && ctx.plan.activity !== 'lay-table') return false;
-  const t = plannedTask(ctx.plan, 'lay-table');
-  return !t || (t.up ?? []).includes('lay-table.chairs');
+events['lay-table.chairs'] = {
+  ladder: true,
+  async show(ctx) {
+    await platesForAll(ctx);
+    await tell(ctx, 'sitDown', pikoRole(ctx));
+    // Those with a chair sit down; the others stand at their place.
+    for (const r of ctx.roles) if (ctx.v.chair.has(ctx.v.seatOf[r])) { ctx.v.seated.add(r); await walkTo(ctx, r, SEAT[ctx.v.seatOf[r]], 700); }
+    await tell(ctx, 'lookChairs');
+    const empty = withoutChair(ctx), n = ctx.v.plates, missing = empty.length;
+    const right = ctx.guestRight();
+    // A wrong claim is one off; never more than the spare chairs by the wall, so that trying it out shows it.
+    const claim = right ? missing : missing === 1 || (missing < SPARE.length && ctx.random() < 0.5) ? missing + 1 : missing - 1;
+    return { n, m: n - missing, missing, empty, right, claim, doubted: false, shown: false, shift: Math.floor(ctx.random() * 3), vars: { n, m: n - missing, things: L().things.chairs } };
+  },
+
+  async level(ctx, level, { first }) {
+    const f = ctx.facts;
+    if (level === 0 && ctx.task.view === 'check') await guestSays(ctx, L().guessChairs);
+    if (first || f.shown || f.doubted) return;
+    if (level === 2) await guestSays(ctx, L().hintCountChairs);
+  },
+
+  questions: {
+    'N19:apply': (ctx, f = ctx.facts) => ({ vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: chairCards(ctx) }, correct: f.missing, say: (n) => L().chairsMissingSay(n) }),
+    'N19:check': (ctx, f = ctx.facts) => ({ vars: { n: f.n, m: f.m, k: f.claim }, claim: L().chairsMissingSay(f.claim), answer: { kind: 'yesno' }, correct: f.claim === f.missing, say: (v) => L().rightOrNot(v) }),
+    'N15:recognize': (ctx, f = ctx.facts) => ({ vars: { n: f.n, m: f.m }, answer: { kind: 'number', options: chairCards(ctx) }, correct: f.missing, say: (n) => L().placesWithout(n), pointAt: () => f.empty.map(dishId) }),
+    // Counting together: every tap anywhere is the next place, Piko counts along.
+    'N4:do': (ctx, f = ctx.facts) => ({ answer: { kind: 'countAlong', ids: f.empty.map(dishId), countAloud: true }, check: (v) => v?.counted === f.missing }),
+  },
+
+  async reveal(ctx, result) {
+    const f = ctx.facts, level = ctx.level, v = result && !result.none ? result.value : null;
+    if (level === 0 && result?.type === 'N19:check') {
+      if (v === false) { f.doubted = true; return 2; }
+      if (await tryChairs(ctx, f.claim)) return true;
+      await guestSays(ctx, L().guessedChairs);
+      f.shown = true;
+      await ctx.lookTogether();
+      return 2;
+    }
+    if (level <= 1) {
+      if (await tryChairs(ctx, typeof v === 'number' ? v : f.missing)) return true;
+      f.shown = true;
+      await ctx.lookTogether();
+      return 2;
+    }
+    if (level === 2) {
+      const counted = result?.value?.counted === f.missing;
+      if (!counted) return false;
+      await pikoSays(ctx, L().hadNoChair(f.missing), { at: f.empty.map(dishId) });
+      if (withoutChair(ctx).length) {
+        // Not the player's character: it only asks, or says the child's answer.
+        const who = f.fetcher && f.fetcher !== 'player' ? f.fetcher : hostFriend(ctx);
+        await say(ctx, who, L().moreChairs(withoutChair(ctx).length));
+        await fetchChairs(ctx, withoutChair(ctx).length, who);
+      }
+      return true;
+    }
+    // The lowest level: a chair for each place without one, one by one, while Piko counts along.
+    const who = f.fetcher ?? hostFriend(ctx);
+    let k = 0;
+    for (const seat of [...withoutChair(ctx)]) {
+      await fetchChairs(ctx, 1, who);
+      k += 1;
+      await ctx.say(pikoRole(ctx), `${Word(k)}.`, { keep: true, at: dishId(seat) });
+    }
+    return true;
+  },
+
+  // A doubt about the guest's wrong claim is the main task solved; the count afterwards only shows it.
+  solvedOn: (ctx, level) => (ctx.facts.doubted && !ctx.facts.right ? 0 : level),
+
+  // Piko brings it together, the same sentence whatever happened; then everybody sits.
+  async solved(ctx) {
+    const f = ctx.facts;
+    if (withoutChair(ctx).length) await fetchChairs(ctx, withoutChair(ctx).length, f.fetcher ?? hostFriend(ctx));
+    await pikoSays(ctx, L().chairsResult(f.n, f.m, f.missing));
+  },
 };
 
 export default {
@@ -448,13 +347,12 @@ export default {
   words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.words])),
   phrasings: PHRASINGS,
   unstaged: {},
-  leaveOut: (ctx, event) => event === 'lay-table.chairs' && !chairsNow(ctx),
   async begin(ctx) {
     const { stage } = ctx;
     const w = ctx.world;
     const people = ctx.roles.length, total = w.total;
-    // Chairs for everybody, unless the chairs may be a question: then one or two short.
-    const missing = !chairsNow(ctx) ? 0 : total >= 4 && ctx.random() < 0.5 ? 2 : 1;
+    // Some places have no chair: one or two, at a table for five up to three (never more than the chairs by the wall).
+    const missing = 1 + Math.floor(ctx.random() * (total >= 5 ? 3 : 2));
     ctx.v = {
       people, total, n: total, plates: 0, stack: 8, box: 7, heap: [], spots: [], ready: [], plateOf: {},
       chair: new Map(), spare: [0, 1, 2], spoon: {}, visitors: [], seated: new Set(),

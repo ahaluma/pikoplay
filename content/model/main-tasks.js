@@ -168,21 +168,22 @@ export default [
     played: true,
   },
   {
-    // Eating at home (13a): a plate for each of us, the visitors included, four or five. Above it, from 6: how many
-    // chairs are missing (the later event of the visit).
+    // Eating at home (13a): are there enough chairs? Everybody has a plate at their place, but some places have no
+    // chair: how many chairs are missing (the difference, N19)? Below it: the places without a chair are seen (N15),
+    // they are counted together (N4), and at last one chair after the other is fetched.
     activity: 'lay-table',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'difference',
+    main: { apply: 'N19:apply', check: 'N19:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many plates do I have to get?' },
-      { question: 'N4:do', hint: 'Now I do not know how many we are.' },
-      { question: null, hint: 'Who has a plate already, and who not?', always: true },
+      { question: 'N15:recognize', hint: 'Which places have no chair yet?' },
+      { question: 'N4:do', hint: 'Now I do not know how many are missing.' },
+      { question: null, hint: 'Which place still has no chair?', always: true },
     ],
     entry: [[0, 2], [4, 1], [6, 0]],
     ranges: [5],
     start: [[0, 5]],
     top: [[0, 5]],
-    up: [{ event: 'lay-table.chairs', age: 6, after: 5 }],
+    up: [],
     played: true,
   },
 ];

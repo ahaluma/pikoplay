@@ -205,6 +205,12 @@ export default {
     big: ['Es sind {n} {things} da, und es gibt {m} Stücke. Wie viele Stücke fehlen?', 'Für {n} {things} gibt es nur {m} Stücke. Wie viele fehlen?'],
     school: ['{n} {things} warten, aber es sind nur {m} Stücke da. Wie viele fehlen?', 'Für {n} {things} liegen {m} Stücke bereit. Wie viele Stücke fehlen?'],
   },
+  'N19:check': {
+    little: ['Es sind {n} {things} und {m} Stücke. {who} sagt, {k} fehlen. Stimmt das?', '{who} sagt, es fehlen {k} Stücke. Stimmt das?'],
+    middle: ['Es sind {n} {things}, aber nur {m} Stücke. {who} sagt: {k} fehlen. Stimmt das?', '{who} rechnet: {n} {things}, {m} Stücke, dann fehlen {k}. Stimmt das?'],
+    big: ['Für {n} {things} gibt es {m} Stücke. {who} sagt: {k} fehlen. Stimmt das?', '{who} rechnet laut: {n} und {m}, dann fehlen {k}. Stimmt das?'],
+    school: ['{n} {things} warten, und {m} Stücke sind da. {who} sagt: {k} fehlen. Stimmt das?', '{who} behauptet: {n} {things}, {m} Stücke, dann fehlen {k}. Stimmt das?'],
+  },
   'N19:recognize': {
     little: ['Wie viele {things} hast du mehr als {who}?', 'Wie viele hast du mehr als {who}?'],
     middle: ['Wie viele {things} hast du mehr als {who}?', 'Schau deine und die von {who.dat} an. Wie viele {things} hast du mehr?'],

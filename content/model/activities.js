@@ -540,10 +540,11 @@ export default [
     ]
   },
   {
-    // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js):
-    // the visitors ring first and stand in the room, then everybody should sit at the table with a plate. The child
-    // puts plates out on the dresser, one for each of us. When it does not fit: say how many we are, count us
-    // together, bring each a plate. Above it, from 6: chairs are short, how many are missing? We are three and the visitors one or two: four or five at the table.
+    // Eating at home (station 13a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js,
+    // since 10 December 2026 the difference, plans/hauptaufgaben-vielfalt-bericht.md): the visitors ring, everybody
+    // gets a plate at their place, but some places have no chair. How many chairs are missing? When it does not fit:
+    // look at the places without a chair, count them together, fetch one chair after the other. We are three and the
+    // visitors one or two: four or five at the table.
     id: 'lay-table',
     name: 'Eating at home',
     station: 'home',
@@ -553,19 +554,17 @@ export default [
     ranges: [5],
     occasions: ['There is soup for dinner, and visitors are coming.', 'The doorbell rings: our visitors. Everybody needs a plate.'],
     orders: [
-      ['lay-table.plates', 'lay-table.chairs'],
+      ['lay-table.chairs'],
     ],
     parents: {
-      why: 'Laying the table is matching: one plate for each person. Your child finds out how many we are and puts out just as many plates.',
-      tip: 'Let your child lay the table: one plate for everybody who eats. How many do we need?',
+      why: 'Five plates, but only three chairs: how many are missing? Your child compares two numbers and finds the difference, the gap between them.',
+      tip: 'When you lay the table, put out fewer chairs than plates and ask: how many chairs are missing?',
     },
     open: [{ id: 'lay-table.next-to', what: 'Who sits next to whom?' }],
     end: 'everybody has eaten, and the visitors go home',
     events: [
-      { id: 'lay-table.plates', what: 'The visitors are here. Everybody should sit at the table with a plate. The child puts plates out on the dresser (or the guest does and asks if it is enough), then everybody takes one to their place. If one has none or a plate is left: how many are we; if that does not fit either, we count us together; at last each gets a plate one by one.',
-        questions: [...ranged('N8-same:apply', [5]), ...ranged('N8-same:check', [5]), ...ranged('N6:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
-      { id: 'lay-table.chairs', what: 'From 6: some places have no chair. How many chairs are missing? That many are fetched from the wall.',
-        questions: ranged('N19:apply', [5]), layout: 'row' },
+      { id: 'lay-table.chairs', what: 'The visitors are here and everybody has a plate at their place, but some places have no chair. How many chairs are missing (or the guest says how many and asks)? That many are fetched from the wall. When it does not fit: look at the places without a chair; count them together; at last one chair after the other.',
+        questions: [...ranged('N19:apply', [5]), ...ranged('N19:check', [5]), ...ranged('N15:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
     ],
   },
   {
