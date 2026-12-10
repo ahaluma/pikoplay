@@ -25,7 +25,7 @@ async function visit(seed, { event = null, id = event ? event.split('.')[0] : SL
   setLanguage(lang);
   const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = SLIDE_SCRIPTS[id];
   try {
-    const random = seeded(seed * 7919);
+    const random = seeded(seed);
     const age = 3 + (seed % 4);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['playground'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);

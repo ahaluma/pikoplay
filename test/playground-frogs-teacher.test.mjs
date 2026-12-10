@@ -32,7 +32,7 @@ const GUESS = (() => {
 async function visit(seed, { first = null, wrong = seed % 2 === 0, lang = 'en', age = 3 + (seed % 4), range = seed % 2 ? 10 : 5, frog = null } = {}) {
   setLanguage(lang);
   try {
-    const random = seeded(seed);
+    const random = seeded(seed * 104729 + 7);
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['playground'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     const firsts = first ? all.filter((q) => model.question[q].type === first) : [];
