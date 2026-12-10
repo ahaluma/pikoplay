@@ -4,7 +4,7 @@
 // test/helpers/fake-stage.mjs offers exactly the same methods without a DOM.
 import { svg, place, positionOf, hop } from './tools.js';
 
-export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'nod', 'gesture', 'look', 'think',
+export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'pointWith', 'unpointWith', 'nod', 'gesture', 'look', 'think',
   'addCharacter', 'walk', 'put', 'turn', 'wear', 'takeOut', 'putIn', 'say', 'wait', 'now', 'answer', 'view'];
 
 // The script's layers on the stage's layers: on the ground, on the water (behind the reeds and under the
@@ -116,6 +116,19 @@ export class ScriptStage {
   point(id) {
     if (this.things.has(id)) this.stage.showTap(this.spot(id), 600);
     else if (this.role[id]) this.stage.showTap(this.stage.place(this.role[id]), 600);
+  }
+
+  // The character c points at a thing, a character or a place, in its own colour, while it talks about it
+  // (docs/stage.md#the-pointer). Never golden: that stays the tap help. unpointWith(c) takes it away again;
+  // without c, everybody's pointer goes.
+  pointWith(c, at) {
+    const known = this.things.has(at) || this.role[at];
+    const goal = known ? this.spot(at) : { rx: 30 * this.unit, ry: 30 * this.unit, ...this.toStage(at) };
+    return this.stage.pointAt(this.key(c), goal, { el: this.things.has(at) ? this.get(at).g : null });
+  }
+
+  unpointWith(c = null) {
+    this.stage.unpoint(c == null ? null : this.key(c));
   }
 
   // ---------- Characters

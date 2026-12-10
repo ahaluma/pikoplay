@@ -14,6 +14,7 @@ How PikoPlay shows a station: one scene that fills the screen, with the characte
 | `src/stage/input.js` | cards, picture cards, thumbs, next, tap, drag, and the tap help | `js/quer/eingabe.js` |
 | `src/stage/stage.js` | the stage: layers, seats, places, movement, gaze, speech, bubbles | `js/quer/buehne.js`, `blasen.js`, `tiere.js` |
 | `src/stage/script-stage.js` | the narrow API station scripts use, mapped onto the stage | new |
+| `src/stage/pointer.js` | the pointer: a colour per character, the arc and the ring | new |
 | `src/stage/tools.js` | SVG, the beat, movement, address switches, seeded chance | `js/quer/werkzeug.js` |
 | `src/stage/backdrops/` | the grid and the pond | `js/quer/kulissen/` |
 | `css/stage.css` | the look of scene, bar, cards, buttons, rings and characters | `css/quer.css` |
@@ -62,6 +63,15 @@ Handling is shown, never said. What the child may tap or move glows: a thing pul
 **Moving things** (`drag`) always allows both ways from the concept: tap the thing and then the destination, or drag it there with a finger. Destinations are magnetic (`MAGNET_PX`, 110 screen pixels beyond a target's edge, `magnet()`): while dragging, the nearest destination in reach pulls the thing toward its middle with a small jump and its ring lights up (`pulled()`); a free area (`free: true`, like a bay) only keeps the thing inside its edge. Letting go in reach lands the thing; a tap in reach, once a thing is chosen, counts as a tap on the destination.
 
 Every input can also return `{ figure: key }` when the child taps a character, and `{ miss: true }` for a tap or a drop beside the goal.
+
+## The pointer
+
+Decided 10 December 2026 (the user): every character has a pointer, so the child sees what "this one" and "that one" mean, and who says it. Many lines only make sense with it ("This one is long, and this one is short.").
+
+- **The look** (`src/stage/pointer.js`): a dotted arc from the speaker's head to the thing, a small tip just above it, and a ring with a light fill around the thing; the thing hops once. Each character points in its own colour (`POINTER_COLOUR`), with a white seam so it shows on grass, water and wood. The Smiley points in black like its sunglasses, because yellow would look like the tap help.
+- **Never golden, never a hand.** Gold (glow, ring) and the pointing hand stay the sign for "you may tap or move this"; the pointer only says "I mean this". Tested: no pointer colour comes close to the tap help's gold, and any two characters point in clearly different colours.
+- **The stage:** `pointAt(key, goal)` draws the pointer of a character and turns its head there; each character has one pointer, so pointing again moves it. `unpoint(key)` takes it away, `unpoint()` everybody's; `hush()` takes all pointers away. Station scripts use `pointWith(c, at)` and `unpointWith(c)` on the script stage, with a thing's id, a character or a place. The older `point(id)` still flashes a golden ring; it goes when the stations move to the pointer.
+- **Still to come**, step by step: lines mark where they point, and the speaker speaks them piece by piece so the pointer moves with each "this one" (word boundaries are unreliable on iPhone and iPad); in a question every option is shown the same way, in a random order, and no pointer stands while the child answers; the guest points at what it claims, the player's character at what the child chose; when counting, the pointer of whoever says the number words hops from thing to thing. The brook comes first, then the other stations.
 
 ## The camera
 

@@ -12,6 +12,7 @@ import { Speaker } from './speech.js';
 import { language, SOURCE } from '../core/languages.js';
 import { PACKS } from '../../content/lang/index.js';
 import { packFront, packBack, opening, hasPouch } from './packs.js';
+import { POINTER_COLOUR, pointerShape } from './pointer.js';
 
 // From back to front.
 export const LAYERS = ['world', 'ground', 'water', 'figures', 'front', 'things', 'bubbles', 'hints', 'rings'];
@@ -23,7 +24,7 @@ export const INTERFACE = [
   'showStation', 'addCharacter', 'clearAnswers',
   'walkTo', 'flyTo', 'look', 'gesture', 'turnAround', 'wearPack', 'packOpening', 'pause',
   'bring', 'take', 'carry', 'put', 'pack', 'change', 'slide', 'slideBack', 'glow',
-  'view', 'say', 'thinks', 'hush',
+  'view', 'say', 'thinks', 'hush', 'pointAt', 'unpoint',
   'showTap', 'cards', 'thumbs', 'next', 'tap', 'drag',
 ];
 
@@ -90,7 +91,7 @@ export class Stage {
   }
 
   reset() {
-    Object.assign(this, { backdrop: null, L: null, figure: {}, el: {}, carries: {}, answerBubble: null, viewName: null, vb: null });
+    Object.assign(this, { backdrop: null, L: null, figure: {}, el: {}, carries: {}, answerBubble: null, viewName: null, vb: null, pointers: {} });
   }
 
   // ---------- Places
@@ -475,8 +476,36 @@ export class Stage {
     f.classList.remove('thinks');
   }
 
-  // Nobody speaks any more: the bubbles go.
+  // The character points at what it talks about: a dotted arc in its own colour from its head to the goal, a
+  // ring around the goal, and the goal hops once (src/stage/pointer.js). It looks there too. Each character has
+  // one pointer: pointing again moves it. It stays until unpoint() or hush().
+  // el: the thing's element, when goal is only its place (the script stage passes both).
+  async pointAt(key, goal, { el = goal?.dataset ? goal : null } = {}) {
+    this.unpoint(key);
+    const p = this.place(goal), head = this.place(key);
+    const g = svg('g', { class: 'pointer', 'data-who': key }, pointerShape(head, p, POINTER_COLOUR[this.figure[key]] ?? '#555'));
+    this.layer.hints.append(g);
+    this.pointers[key] = g;
+    const thing = el?.firstElementChild ?? null;
+    if (thing) {
+      thing.classList.remove('pointed');
+      thing.getBoundingClientRect?.();
+      thing.classList.add('pointed');
+    }
+    await this.look(key, p);
+  }
+
+  // The pointer goes: of one character, or (without key) of everybody.
+  unpoint(key = null) {
+    for (const k of key == null ? Object.keys(this.pointers) : [key]) {
+      this.pointers[k]?.remove();
+      delete this.pointers[k];
+    }
+  }
+
+  // Nobody speaks any more: the bubbles and the pointers go.
   hush() {
+    this.unpoint();
     this.caption?.classList.remove('on');
     this.answerBubble?.remove();
     this.answerBubble = null;
