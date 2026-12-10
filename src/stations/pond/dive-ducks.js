@@ -16,7 +16,7 @@ events['dive-ducks.wait'] = {
     // The guest's claim, right about half the time; wrong, it forgets the ones under the water.
     const claim = ctx.guestRight() ? n : m;
     // The rule, before any question: the bread comes when they are all up.
-    await pikoSays(ctx, text(ctx, 'waitForAll'));
+    await pikoSays(ctx, text(ctx, 'waitForAll'), { under: p.ducks.slice(0, k) });
     return { n, k, m, ids: p.ducks.slice(0, k), claim };
   },
   questions: {

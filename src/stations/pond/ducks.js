@@ -34,7 +34,9 @@ export function text(ctx, key) {
 export const listeners = (ctx, t) => t.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (_, one, more) => (ctx.roles.length > 2 ? more : one));
 
 // Somebody (the least talkative friend, or `who`) says a story line.
-export const tell = (ctx, key, who = null) => (who ? ctx.say(who, text(ctx, key)) : ctx.anyone(text(ctx, key)));
+// at: what the speaker points at (src/play/visit.js, ctx.say): a thing, a list of things, or { name: id } for
+// the marks of the line.
+export const tell = (ctx, key, who = null, at = null) => (who ? ctx.say(who, text(ctx, key), { at }) : ctx.anyone(text(ctx, key), undefined, { at }));
 
 // The friend who speaks for the bread: the one who brought it, or (when the player's character brought it,
 // which only asks) the friend who talked about it on arrival.
@@ -111,8 +113,8 @@ export const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.frien
 // One of several wordings (a list is picked), for one listener or several.
 export const one = (ctx, v) => listeners(ctx, Array.isArray(v) ? ctx.pick(v) : v);
 // The guest notices something or speaks of itself: the sentence stays with the guest.
-export const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
-export const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+export const guestSays = (ctx, v, at = null) => ctx.say(guest(ctx), one(ctx, v), { keep: true, at });
+export const pikoSays = (ctx, v, at = null) => ctx.say(piko(ctx), one(ctx, v), { keep: true, at });
 
 // The child counts, Piko counts along (every tap anywhere is the next one), and Piko says the total next.
 export async function countTogether(ctx, ids) {
@@ -201,8 +203,7 @@ export async function handOut(ctx) {
     if (p.mistake) await guestSays(ctx, L().mistake[p.mistake]);
   };
   if (hungry(ctx).length) {
-    for (const d of hungry(ctx)) ctx.stage.point?.(d);
-    await guestSays(ctx, L().noticeWaiting(hungry(ctx).length));
+    await guestSays(ctx, L().noticeWaiting(hungry(ctx).length), hungry(ctx).length === 1 ? hungry(ctx)[0] : hungry(ctx));
     await countDucks();
     if (p.mistake) {
       // The guest's own mistake: the guest fetches what is missing.
@@ -212,8 +213,7 @@ export async function handOut(ctx) {
     }
     // The child fetches more from the bag and feeds them; the guest helps when nothing happens for a while.
     for (let round = 0; round < 3 && hungry(ctx).length; round++) {
-      for (const d of hungry(ctx)) ctx.stage.point?.(d);
-      await guestSays(ctx, L().fetchMore);
+      await guestSays(ctx, L().fetchMore, 'bag');
       await ctx.stage.answer({ kind: 'putOut', from: 'bag', to: 'board', picture: PICTURES.bread(p.shape), max: 10, wait: 15000, onPut: (at) => breadOnBoard(ctx, p.board.length + 1, at ?? BAG) });
       if (!p.board.length) {
         await guestSays(ctx, L().getMore(hungry(ctx).length));
@@ -236,7 +236,8 @@ export async function handOut(ctx) {
     await guestSays(ctx, L().keepIt);
     await breadOnBoard(ctx, 0);
   } else {
-    if (!counted) await tell(ctx, 'eaten', guest(ctx));
+    // Only the wordings that speak of one duck point at it ("That one gobbled it right up.").
+    if (!counted) await tell(ctx, 'eaten', guest(ctx), { it: ctx.pick(p.ducks) });
     await pikoSays(ctx, L().result(n, p.food));
   }
   p.mistake = null;

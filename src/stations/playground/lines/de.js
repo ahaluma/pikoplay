@@ -109,7 +109,7 @@ export default {
     hintHowMany: ['Ich müsste erst wissen, wie viele Kinder es sind.', 'Wie viele Kinder stehen da eigentlich?'],
     hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind es denn?'],
     hintEach: ['Wer hat denn schon eine Matte, und wer nicht?', 'Welches Kind hat schon eine?'],
-    eachTogether: ['Komm, wir bringen jedem Kind seine Matte. Eine für das hier, eine für das da.', 'Wir geben jedem Kind seine Matte. Eine für das, eine für das.'],
+    eachTogether: ['Komm, wir bringen jedem Kind seine Matte. {@a}Eine für das hier, {@b}eine für das da.', 'Wir geben jedem Kind seine Matte. {@a}Eine für das, {@b}eine für das.'],
     total: (n) => (n === 1 ? 'Ein Kind.' : `${cap(ZAHL[n])} Kinder.`),
     needN: (n) => (n === 1 ? 'Ein Kind, dann brauchen wir eine Matte.' : `${cap(ZAHL[n])} Kinder, dann brauchen wir ${ZAHL[n]} Matten.`),
     addN: (k) => (k === 1 ? 'Dann lege ich noch eine dazu.' : `Dann lege ich noch ${ZAHL[k]} dazu.`),

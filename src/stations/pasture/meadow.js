@@ -424,7 +424,7 @@ events['meadow.feed'] = oneEachScene({
   },
   piko,
   guest,
-  say: (ctx, who, v) => ctx.say(who, words(ctx, v), { keep: true }),
+  say: (ctx, who, v, o = {}) => ctx.say(who, words(ctx, v), { keep: true, ...o }),
   line: ladderLine,
   callGuest,
   numberSay: (n, ctx) => L().are(n, ctx.v.kind),

@@ -69,7 +69,7 @@ export default {
   hintHowMany: ['Wie viele muss ich denn hinlegen?', 'Wie viele sind wir eigentlich?'],
   hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele wir sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind wir denn?'],
   hintEach: ['Wer hat denn schon eine, und wer nicht?', 'Wer hat schon eine Brezel?'],
-  eachTogether: ['Komm, wir geben jedem seine Brezel. Eine für den, eine für den.', 'Jeder bekommt seine Brezel. Eine nach der anderen.'],
+  eachTogether: ['Komm, wir geben jedem seine Brezel. {@a}Eine für den, {@b}eine für den.', 'Jeder bekommt seine Brezel. Eine nach der anderen.'],
   needN: (n) => `${W(n)} sind wir, dann brauchen wir ${w(n)} Brezeln.`,
   addN: (k) => (k === 1 ? 'Dann lege ich noch eine dazu.' : `Dann lege ich noch ${w(k)} dazu.`),
   takeN: (k) => (k === 1 ? 'Dann tue ich eine zurück in die Tüte.' : `Dann tue ich ${w(k)} zurück in die Tüte.`),

@@ -199,9 +199,9 @@ export default {
     blackbirds: ['Wer hat denn schon eine Beere, und wer nicht?', 'Welche Amsel hat schon eine?'],
   },
   eachTogether: {
-    sheep: ['Komm, wir bringen jedem Schaf sein Stück. Eins für das hier, eins für das da.', 'Wir geben jedem Schaf sein Stück. Eins für das, eins für das.'],
-    cows: ['Komm, wir bringen jeder Kuh ihr Stück. Eins für die hier, eins für die da.', 'Wir geben jeder Kuh ihr Stück. Eins für die, eins für die.'],
-    blackbirds: ['Komm, wir bringen jeder Amsel ihre Beere. Eine für die hier, eine für die da.', 'Wir geben jeder Amsel ihre Beere. Eine für die, eine für die.'],
+    sheep: ['Komm, wir bringen jedem Schaf sein Stück. {@a}Eins für das hier, {@b}eins für das da.', 'Wir geben jedem Schaf sein Stück. {@a}Eins für das, {@b}eins für das.'],
+    cows: ['Komm, wir bringen jeder Kuh ihr Stück. {@a}Eins für die hier, {@b}eins für die da.', 'Wir geben jeder Kuh ihr Stück. {@a}Eins für die, {@b}eins für die.'],
+    blackbirds: ['Komm, wir bringen jeder Amsel ihre Beere. {@a}Eine für die hier, {@b}eine für die da.', 'Wir geben jeder Amsel ihre Beere. {@a}Eine für die, {@b}eine für die.'],
   },
   needN: (n, kind) => (n === 1 ? `${cap(ONE[kind])}, dann brauchen wir ${food(1, kind)}.` : `${W(n)} ${MANY[kind]}, dann brauchen wir ${food(n, kind)}.`),
   addN: (k, kind) => `Dann lege ich noch ${food(k, kind)} dazu.`,

@@ -41,6 +41,8 @@ const pickOne = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
 
 export function oneEachScene(A) {
   const say = (ctx, who, key, ...args) => A.say(ctx, who, A.line(ctx, key, ...args));
+  // The same, pointing (src/play/visit.js, ctx.say): at a thing, a list of things, or { name: id }.
+  const sayAt = (ctx, who, at, key, ...args) => A.say(ctx, who, A.line(ctx, key, ...args), { at });
   const piko = (ctx, key, ...args) => say(ctx, A.piko(ctx), key, ...args);
   const guest = (ctx, key, ...args) => say(ctx, A.guest(ctx), key, ...args);
 
@@ -50,8 +52,8 @@ export function oneEachScene(A) {
     await A.handOut(ctx);
     const waiting = A.waiting(ctx).length, left = A.ready(ctx);
     if (waiting) {
-      for (const id of A.waiting(ctx)) ctx.stage.point?.(id);
-      await guest(ctx, 'noticeWaiting', waiting);
+      const w = A.waiting(ctx);
+      await sayAt(ctx, A.guest(ctx), w.length === 1 ? w[0] : w, 'noticeWaiting', waiting);
     } else if (left) await guest(ctx, 'noticeLeft', left);
     else await guest(ctx, 'fits');
     return !waiting && !left;
@@ -96,7 +98,9 @@ export function oneEachScene(A) {
       // The lowest level: only when somebody still waits; something too many is simply kept (reveal).
       if (!A.waiting(ctx).length) return;
       await guest(ctx, 'hintEach');
-      await piko(ctx, 'eachTogether');
+      // "One for this one, one for that one": the first two that wait.
+      const w = A.waiting(ctx);
+      await sayAt(ctx, A.piko(ctx), { a: w[0], b: w[1] }, 'eachTogether');
     },
 
     questions: {

@@ -280,7 +280,7 @@ events['lay-table.plates'] = oneEachScene({
   },
   piko: pikoRole,
   guest: guestRole,
-  say: (ctx, who, v) => ctx.say(who, Array.isArray(v) ? ctx.pick(v) : v, { keep: true }),
+  say: (ctx, who, v, o = {}) => ctx.say(who, Array.isArray(v) ? ctx.pick(v) : v, { keep: true, ...o }),
   line: platesLine,
   callGuest,
   numberSay: (n) => L().platesLadder.total(n),

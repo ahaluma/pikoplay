@@ -37,7 +37,7 @@ export default {
     hintHowMany: ['Ich müsste erst wissen, wie viele Mulden es sind.', 'Wie viele Mulden hat das Spiel eigentlich?'],
     hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele Mulden es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele Mulden sind es denn?'],
     hintEach: ['Wo liegt schon eine Kugel, und wo nicht?', 'Welche Mulde hat schon eine?'],
-    eachTogether: ['Komm, wir legen in jede Mulde eine Kugel. Eine hier, eine hier.', 'Wir legen die Kugeln einzeln hinein, in jede Mulde eine.'],
+    eachTogether: ['Komm, wir legen in jede Mulde eine Kugel. {@a}Eine hier, {@b}eine hier.', 'Wir legen die Kugeln einzeln hinein, in jede Mulde eine.'],
     total: (n) => `${gross(ZAHL[n])} Mulden.`,
     needN: (n) => `${gross(ZAHL[n])} Mulden, dann brauchen wir ${kugeln(n)}.`,
     addN: (k) => (k === 1 ? 'Dann hole ich noch eine.' : `Dann hole ich noch ${ZAHL[k]}.`),

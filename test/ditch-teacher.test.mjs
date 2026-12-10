@@ -10,12 +10,13 @@ import { playVisit } from '../src/play/visit.js';
 import ditchScript from '../src/stations/pond/cross-ditch.js';
 import flowersScript from '../src/stations/pond/pick-flowers.js';
 import { LINES } from '../src/stations/pond/ditch-lines.js';
+import { heard } from './helpers/heard.mjs';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
 const SCRIPTS = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript };
 const IDS = ['cross-ditch', 'pick-flowers', 'cross-meadow'];
-const EN = LINES.en;
+const EN = heard(LINES.en);
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const GUEST = 'penguin';
 const lines = (v) => (Array.isArray(v) ? v : [v]);

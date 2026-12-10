@@ -122,6 +122,15 @@ export class ScriptStage {
   // (docs/stage.md#the-pointer). Never golden: that stays the tap help. unpointWith(c) takes it away again;
   // without c, everybody's pointer goes.
   pointWith(c, at) {
+    // Several things: one ring around all of them (the ducks that wait).
+    if (Array.isArray(at)) {
+      const spots = at.filter((id) => this.things.has(id) || this.role[id]).map((id) => this.spot(id));
+      if (!spots.length) return this.stage.unpoint(this.key(c));
+      if (spots.length === 1) return this.pointWith(c, at.find((id) => this.things.has(id) || this.role[id]));
+      const x0 = Math.min(...spots.map((s) => s.x - s.rx)), x1 = Math.max(...spots.map((s) => s.x + s.rx));
+      const y0 = Math.min(...spots.map((s) => s.y - s.ry)), y1 = Math.max(...spots.map((s) => s.y + s.ry));
+      return this.stage.pointAt(this.key(c), { x: (x0 + x1) / 2, y: (y0 + y1) / 2, rx: (x1 - x0) / 2, ry: (y1 - y0) / 2 });
+    }
     const known = this.things.has(at) || this.role[at];
     // A name that is no longer in the scene (a slat taken out): nobody points.
     if (!known && (at == null || typeof at !== 'object')) return this.stage.unpoint(this.key(c));

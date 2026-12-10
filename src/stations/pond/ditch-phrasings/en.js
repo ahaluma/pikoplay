@@ -17,9 +17,9 @@ export default {
   },
   // Across the meadow: the way goes across one of the two meadows, and we tread on as few flowers as we can.
   'N1-fewer:recognize': {
-    little: ['We want to squash as few flowers as we can. Where are fewer {things}?', 'Which meadow has fewer {things}? We walk across that one.'],
+    little: ['We want to squash as few flowers as we can. Where are fewer {things}?', 'Which meadow has fewer {things}? We walk across the one with fewer.'],
     middle: ['We want to tread on as few flowers as we can. Where are fewer {things}?', 'To squash as few as possible: which meadow has fewer {things}?'],
-    big: ['We cross where we tread on as few flowers as we can. Which meadow has fewer {things}?', 'Which meadow by the path has fewer {things}? We walk across that one.'],
+    big: ['We cross where we tread on as few flowers as we can. Which meadow has fewer {things}?', 'Which meadow by the path has fewer {things}? We walk across the one with fewer.'],
     school: ['Compare the two meadows: where are fewer {things}? That is where we cross.', 'To tread on as few flowers as possible, which meadow has fewer {things}?'],
   },
   // Somebody points at one meadow and says there are fewer: the wording names no side, the pointing shows it.
@@ -36,7 +36,7 @@ export default {
     school: ['Push both boards up to the stick, so we can see which is longer.', 'Line the boards up at the stick, then we can tell which is longer.'],
   },
   'M1:recognize': {
-    little: ['We need the longer board. Which one shall we take?', 'Which board is longer? That one we take.'],
+    little: ['We need the longer board. Which one shall we take?', 'Which board is longer? We take the longer one.'],
     middle: ['We need the longer board for the ditch. Which one shall we take?', 'For the ditch we need the longer board. Which one is it?'],
     big: ['We need the longer board for the ditch. Look closely: which one shall we take?', 'The boards lie side by side. We need the longer one. Which is it?'],
     school: ['Only the longer board might reach across. Which one shall we take?', 'Both boards start at the stick. We need the longer one: which shall we take?'],

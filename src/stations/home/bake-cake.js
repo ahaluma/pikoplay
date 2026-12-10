@@ -243,7 +243,7 @@ events['bake-cake.eggs'] = oneEachScene({
   },
   piko: pikoRole,
   guest: guestRole,
-  say: (ctx, who, v) => ctx.say(who, Array.isArray(v) ? ctx.pick(v) : v, { keep: true }),
+  say: (ctx, who, v, o = {}) => ctx.say(who, Array.isArray(v) ? ctx.pick(v) : v, { keep: true, ...o }),
   line: ladderLine,
   callGuest,
   numberSay: (n) => L().eggsLadder.total(n),

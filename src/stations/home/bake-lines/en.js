@@ -52,7 +52,7 @@ export default {
     hintHowMany: ["I'd need to know how many dots there are first.", 'How many dots are those, anyway?'],
     hintCount: ["Now I don't know how many dots there are.", "Now I'm all mixed up. How many dots are there?"],
     hintEach: ['Which dot has an egg already, and which not?', 'Where is an egg still missing?'],
-    eachTogether: ["Come on, let's take an egg for each dot. One for this one, one for that one.", "Let's do it one at a time: an egg for each dot."],
+    eachTogether: ["Come on, let's take an egg for each dot. {@a}One for this one, {@b}one for that one.", "Let's do it one at a time: an egg for each dot."],
     total: (n) => `${cap(NUMBER[n])} dots.`,
     needN: (n) => `${cap(NUMBER[n])} dots, so we need ${eggs(n)}.`,
     addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),

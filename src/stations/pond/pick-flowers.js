@@ -26,8 +26,9 @@ const tell = (ctx, key, who = null) => { const t = storyText(ctx, LINES, key); r
 const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
 const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
 const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
-const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
-const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const guestSays = (ctx, v, at = null) => ctx.say(guest(ctx), one(ctx, v), { keep: true, at });
+const pikoSays = (ctx, v, at = null) => ctx.say(piko(ctx), one(ctx, v), { keep: true, at });
 const walk = (ctx, who, at, ms = 800) => ctx.stage.walk(ctx.character(who), at, ms);
 
 
@@ -67,7 +68,7 @@ events['pick-flowers.where'] = {
     }),
     'N1-more:check': (ctx) => ({
       who: guest(ctx), claim: one(ctx, L().claimMore),
-      before: async () => { ctx.stage.point?.(`meadow-${ctx.facts.side}`); },
+      claimAt: `meadow-${ctx.facts.side}`,
       answer: { kind: 'yesno' }, correct: ctx.facts.side === ctx.v.more, say: (yes) => L().rightSay(yes),
     }),
   },
@@ -85,14 +86,13 @@ events['pick-flowers.where'] = {
       await goTo(ctx, side);
       await guestSays(ctx, L().onlyFew);
       const again = await ctx.stage.answer({ kind: 'pick', ids: SIDES.map((s) => `meadow-${s}`), wait: 15000 });
-      if (again) { await ctx.say('player', L().sideSay[String(again).split('-')[1]]); await pikoSays(ctx, takeUp(ctx, again)); }
+      if (again) { await ctx.say('player', L().sideSay[String(again).split('-')[1]], { at: again }); await pikoSays(ctx, takeUp(ctx, again)); }
       if (!again || String(again).split('-')[1] !== v.more) {
         // Level 2: the flowers stand in two rows side by side, one next to the other; the longer row has more.
         await ctx.lookTogether();
         await pikoSays(ctx, storyText(ctx, LINES, 'twoRows'));
         await twoRows(ctx);
-        ctx.stage.point?.(`meadow-${v.more}`);
-        await pikoSays(ctx, storyText(ctx, LINES, 'lotsThere'));
+        await pikoSays(ctx, storyText(ctx, LINES, 'lotsThere'), `meadow-${v.more}`);
       }
       await tell(ctx, 'goOver');
     } else if (side !== v.more) {
@@ -100,10 +100,8 @@ events['pick-flowers.where'] = {
       // The hands stay nearly empty: the guest notices, and Piko shows both meadows.
       await guestSays(ctx, L().tinyBunch);
       if (result?.type === 'N1-more:check' && side === f.side) await guestSays(ctx, L().thoughtMore);
-      ctx.stage.point?.(`meadow-${side}`);
-      await pikoSays(ctx, L().fewHere(v.count[side]));
-      ctx.stage.point?.(`meadow-${v.more}`);
-      await pikoSays(ctx, storyText(ctx, LINES, 'lotsThere'));
+      await pikoSays(ctx, L().fewHere(v.count[side]), `meadow-${side}`);
+      await pikoSays(ctx, storyText(ctx, LINES, 'lotsThere'), `meadow-${v.more}`);
       await tell(ctx, 'goOver');
     }
     await pick(ctx, v.more);

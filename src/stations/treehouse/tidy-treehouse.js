@@ -127,7 +127,7 @@ events['tidy-treehouse.balls'] = oneEachScene({
   },
   piko: () => 'piko',
   guest: guestRole,
-  say: (ctx, who, v) => ctx.say(who, byGroup(ctx, v), { keep: true }),
+  say: (ctx, who, v, o = {}) => ctx.say(who, byGroup(ctx, v), { keep: true, ...o }),
   line: ladderLine,
   callGuest,
   numberSay: (n) => L().ballsLadder.total(n),

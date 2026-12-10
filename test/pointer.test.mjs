@@ -79,3 +79,14 @@ test('the script stage points at the thing each piece means, and the pointer goe
   await s.say('piko', '{@a}This one is long, and {@b}this one is short.', { at: { a: { x: 10, y: 0 }, b: { x: 20, y: 0 } } });
   assert.deepEqual(calls, [['point', 'piko', 10], ['speak', 'This one is long, and'], ['point', 'piko', 20], ['speak', 'this one is short.'], ['unpoint', 'piko']]);
 });
+
+test('pointing at several things puts one ring around all of them', async () => {
+  const calls = [];
+  const inner = { async pointAt(key, goal) { calls.push(goal); }, unpoint() {}, async slide() {} };
+  const s = new ScriptStage(inner, { backdrop: null, toStage: (p) => ({ x: p.x, y: p.y }) });
+  s.role.piko = 'piko';
+  for (const [id, x] of [['d1', 100], ['d2', 300]]) s.things.set(id, { g: { getAttribute: () => `translate(${x} 200) scale(1)`, dataset: {} }, at: { x, y: 200 }, size: [20, 10], scale: 1 });
+  s.spot = (id) => ({ x: id === 'd1' ? 100 : 300, y: 200, rx: 20, ry: 10 });
+  await s.pointWith('piko', ['d1', 'd2']);
+  assert.deepEqual(calls[0], { x: 200, y: 200, rx: 120, ry: 10 });
+});

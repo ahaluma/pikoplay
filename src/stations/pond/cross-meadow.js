@@ -19,8 +19,9 @@ const tell = (ctx, key, who = null) => { const t = storyText(ctx, LINES, key); r
 const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
 const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
 const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
-const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
-const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const guestSays = (ctx, v, at = null) => ctx.say(guest(ctx), one(ctx, v), { keep: true, at });
+const pikoSays = (ctx, v, at = null) => ctx.say(piko(ctx), one(ctx, v), { keep: true, at });
 
 // Where each friend steps on a meadow, side by side across its middle.
 const spot = (side, i) => ({ x: MEADOW[side].x - 60 + i * 60, y: MEADOW[side].y + 10 });
@@ -49,7 +50,7 @@ export const crossScene = {
     }),
     'N1-fewer:check': (ctx) => ({
       who: guest(ctx), claim: one(ctx, L().claimFewer),
-      before: async () => { ctx.stage.point?.(`meadow-${ctx.facts.side}`); },
+      claimAt: `meadow-${ctx.facts.side}`,
       answer: { kind: 'yesno' }, correct: ctx.facts.side === ctx.v.fewer, say: (yes) => L().rightSay(yes),
     }),
   },
@@ -68,14 +69,11 @@ export const crossScene = {
       await Promise.all(ctx.roles.map((r) => ctx.stage.walk(ctx.character(r), HERE[r] ?? HERE.piko, 600)));
       for (const id of flat) { const [, s, i] = id.split('-'); ctx.stage.change(id, flowerPicture(s, Number(i))); }
       await guestSays(ctx, L().standUp);
-      ctx.stage.point?.(`meadow-${v.more}`);
-      await pikoSays(ctx, L().manyHere);
-      ctx.stage.point?.(`meadow-${v.fewer}`);
-      await pikoSays(ctx, L().fewThere(v.count[v.fewer]));
+      await pikoSays(ctx, L().manyHere, `meadow-${v.more}`);
+      await pikoSays(ctx, L().fewThere(v.count[v.fewer]), `meadow-${v.fewer}`);
       await tell(ctx, 'crossThere');
     }
     await stepOn(ctx, v.fewer);
-    ctx.stage.point?.(`meadow-${v.fewer}`);
-    await pikoSays(ctx, L().fewerResult);
+    await pikoSays(ctx, L().fewerResult, `meadow-${v.fewer}`);
   },
 };

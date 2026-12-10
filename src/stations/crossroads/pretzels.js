@@ -76,7 +76,7 @@ const scene = oneEachScene({
   },
   piko,
   guest,
-  say: (ctx, who, v) => ctx.say(who, one(ctx, v), { keep: true }),
+  say: (ctx, who, v, o = {}) => ctx.say(who, one(ctx, v), { keep: true, ...o }),
   line,
   callGuest: (ctx) => callName(ctx, 'guest'),
   numberSay: weAre,
