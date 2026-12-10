@@ -46,7 +46,8 @@
 //   childOnly  only the child is asked, never the group: "you" in the question is the child (the picnic's
 //            "How many are on your plate?")
 import { situation, successors } from '../core/state-tree.js';
-import { chooseQuestion, phrase, recordAnswer } from '../core/controller.js';
+import { chooseQuestion, phrase, recordAnswer, recordTaskVisit } from '../core/controller.js';
+import { rangeOf, levelQuestion, always, startLevel } from '../core/main-task.js';
 import { claimFits, groupQuestion, heardClaim, said, whoBrings, TEACHER, PARTNER } from '../core/cast.js';
 import { phrasingsFor } from '../../content/model/index.js';
 import { CHARACTERS } from '../../content/characters.js';
@@ -320,7 +321,7 @@ export function takeUp(ctx, got, { doubt = false } = {}) {
 }
 
 // Asks one question in the current scene. q: the model question id for the child, or null for the group.
-async function ask(ctx, scene, { q, types, day, state }) {
+async function ask(ctx, scene, { q, types, day, state, level = null }) {
   const { model, plan, stage, random } = ctx;
   const w = ctx.words();
   const vars = { things: w.things, figure: w.figure, ...ctx.facts.vars };
@@ -373,7 +374,7 @@ async function ask(ctx, scene, { q, types, day, state }) {
     }
     const correct = spec.check ? spec.check(got) : got === spec.correct;
     ctx.answers.push({ ...entry, correct, slow: ms > SLOW_MS });
-    const next = recordAnswer(model, state, { question: q, correct, day, slow: ms > SLOW_MS });
+    const next = recordAnswer(model, state, { question: q, correct, day, slow: ms > SLOW_MS, level });
     await react(ctx, spec, got);
     return { state: next, result: { mine: true, value: got, correct, question: q, type, spec } };
   }
@@ -415,6 +416,72 @@ async function ask(ctx, scene, { q, types, day, state }) {
   if (at) stage.point?.(at);
   await ctx.say(answers, spec.say(spec.correct));
   return { state, result: { mine: false, value: spec.correct, correct: true, type, spec } };
+}
+
+// The ladder of the visit (content/model/main-tasks.js): the controller's plan (p.task), or, for a plan made by
+// hand (tests, a thorough run), the same ladder starting on the highest level whose question is still wanted.
+export function ladderOf(model, sm, plan, state) {
+  const mt = model.mainTask?.[sm.activity];
+  if (!mt) return null;
+  // The controller lists the ladder's questions first; a plan whose questions were changed by hand starts where they say.
+  if (plan.task?.activity === sm.activity && (plan.questions ?? [])[0] === plan.task.levels[0]?.question) return plan.task;
+  const age = state?.profile?.age ?? null;
+  const range = mt.ranges.includes(plan.range) ? plan.range : rangeOf(model, mt, state?.tasks?.[mt.type], { age, knowledge: state?.knowledge ?? {} });
+  const wanted = [...(plan.anchorQuestions ?? []), ...(plan.questions ?? [])];
+  const at = (q) => { const i = wanted.indexOf(q); return i < 0 ? Infinity : i; };
+  const apply = levelQuestion(model, mt, 0, range, 'apply'), check = levelQuestion(model, mt, 0, range, 'check');
+  const view = mt.main.check && at(check) < at(apply) ? 'check' : 'apply';
+  const all = [];
+  for (let l = 0; l <= mt.down.length; l++) all.push({ level: l, question: levelQuestion(model, mt, l, range, view), always: always(mt, l) });
+  const hits = wanted.map((q) => all.findIndex((x) => x.question === q)).filter((i) => i >= 0);
+  const start = hits.length ? hits[0] : startLevel(mt, {}, age);
+  return { type: mt.type, activity: mt.activity, range, ranges: mt.ranges, start, view: start === 0 ? view : 'apply', levels: all.slice(start), up: [] };
+}
+
+// Plays a ladder in one scene: starts on the plan's level and goes down, as help, while the solution does not fit.
+// The scene stages each level (scene.level: the guest's hint when going down, the problem, the setup), asks its
+// question, and plays the answer out (scene.reveal: true when the problem is solved, false for the next level
+// down, or the number of the level to go on with). The lowest level always ends solved. Then scene.solved says
+// the result, and the ladder is recorded for the task type.
+async function playLadder(ctx, scene, task, { day, state }) {
+  const { model } = ctx;
+  let solvedAt = task.levels.at(-1).level, jump = null;
+  ctx.task = task;
+  for (let i = 0; i < task.levels.length; i++) {
+    const lv = task.levels[i];
+    if (jump != null && lv.level < jump) continue;
+    jump = null;
+    ctx.level = lv.level;
+    ctx.childTurn = false;
+    ctx.checking = false;
+    ctx.checker = null;
+    ctx.checkSaidBy = null;
+    ctx.claimant = null;
+    ctx.byHand = false;
+    ctx.countAlongSaid = false;
+    ctx.invited = false;
+    ctx.claimFits = undefined;
+    const type = lv.question ? model.question[lv.question].type : null;
+    await scene.level(ctx, lv.level, { type, first: i === 0 });
+    let result = null;
+    if (lv.question && scene.questions[type]?.(ctx)) {
+      ctx.keepSpeaker = true;
+      try {
+        ({ state, result } = await ask(ctx, scene, { q: lv.question, types: [type], day, state, level: lv.level }));
+      } finally {
+        ctx.keepSpeaker = false;
+      }
+    }
+    const out = await scene.reveal(ctx, result);
+    if (out === true || lv.always) { solvedAt = lv.level; break; }
+    if (typeof out === 'number') jump = out;
+  }
+  // The scene may say on which level it really was solved (a rightly doubted claim of the guest is the main task
+  // solved, even though the ducks were counted afterwards).
+  solvedAt = scene.solvedOn?.(ctx, solvedAt) ?? solvedAt;
+  await scene.solved?.(ctx, solvedAt);
+  ctx.solvedAt = solvedAt;
+  return recordTaskVisit(state, task, solvedAt);
 }
 
 // Plays the visit. Returns { state, asked, answers, events, talk, brought, claims }.
@@ -469,6 +536,14 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
       const types = [...new Set(eventQuestions.map((id) => model.question[id].type))].filter((t) => scene.questions?.[t]?.(ctx));
       const allowed = situation(model, sm, s).questions.filter((id) => eventQuestions.includes(id) && types.includes(model.question[id].type));
       const q = chooseQuestion(plan, { questions: allowed }, { asked: ctx.asked });
+      // A ladder (content/model/main-tasks.js): the scene plays its levels from the plan's start down.
+      const task = scene.ladder ? ladderOf(model, sm, plan, state) : null;
+      if (task) {
+        state = await playLadder(ctx, scene, task, { day, state });
+        if (scene.next) chosen = scene.next(ctx, options.filter((o) => o.event === event)) ?? chosen;
+        s = chosen.state;
+        continue;
+      }
       let result = null;
       await scene.prepare?.(ctx, q ? model.question[q].type : null);
       // Who claims, asks, answers and takes up the answer is chosen by role, so those sentences stay with
@@ -490,5 +565,5 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
   // A thorough run reads the answers from the state the station returns, so every station passes them on
   // without knowing about it.
   if (plan.thorough) state = { ...state, answers: [...(state.answers ?? []), ...ctx.answers], events: [...(state.events ?? []), ...events] };
-  return { state, asked: ctx.asked, answers: ctx.answers, events, talk: ctx.talk, brought: ctx.brought, claims: ctx.claims };
+  return { state, asked: ctx.asked, answers: ctx.answers, events, talk: ctx.talk, brought: ctx.brought, claims: ctx.claims, solvedAt: ctx.solvedAt ?? null };
 }

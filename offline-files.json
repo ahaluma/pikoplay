@@ -179,6 +179,7 @@
  "src/stations/home/tidy-phrasings/en.js",
  "src/stations/home/tidy-room.js",
  "src/stations/index.js",
+ "src/stations/one-each.js",
  "src/stations/pasture/index.js",
  "src/stations/pasture/meadow-lines.js",
  "src/stations/pasture/meadow-lines/de.js",

@@ -8,26 +8,18 @@ export default {
     big: ['Wie viele Enten warten auf Brot?', 'Wie viele Enten schwimmen auf dem Teich?'],
     school: ['Wie viele Enten warten auf dem Teich auf Brot?', 'Wie viele Enten sind es? Dann wissen wir, wie viel Brot wir holen.'],
   },
-  // Eulentour brot.jede: "Jede Ente soll ein Brotstück bekommen." (gross: "…, sonst gibt es Streit.",
-  // schule: "Ein Stück pro Ente, das ist die Regel.")
-  'N5:apply': {
-    little: ['Jede Ente soll ein Brotstück bekommen. Leg das Brot hin.', 'Da sind {n} Enten. Leg für jede ein Stück Brot hin.'],
-    middle: ['Jede Ente soll ein Brotstück bekommen. Leg für jede eins hin.', 'Da sind {n} Enten. Leg für jede Ente ein Brotstück hin.'],
-    big: ['Jede Ente soll ein Brotstück bekommen, sonst gibt es Streit. Leg das Brot hin.', '{n} Enten warten schon. Leg für jede genau ein Brotstück hin.'],
-    school: ['Jede Ente soll ein Brotstück bekommen. Ein Stück pro Ente, das ist die Regel. Leg das Brot hin.', '{n} Enten haben Hunger. Leg für jede genau ein Brotstück hin.'],
-  },
-  // Eulentour brot.genau: "Liegen da {n} Brotstücke?"
-  'N5:check': {
-    little: ['{who} sagt: Da liegen {n} {things}. Stimmt das?', '{who} hat {n} {things} hingelegt. Stimmt das?'],
-    middle: ['{who} sagt: Für {figure.acc} liegen {n} {things} da. Stimmt das?', '{who} hat {n} {things} hingelegt. Stimmt das?'],
-    big: ['{who} hat Brot hingelegt und sagt: Das sind {n} {things}. Stimmt das?', '{who} meint, für {figure.acc} liegen jetzt {n} {things} da. Stimmt das?'],
-    school: ['{who} hat das Brot hingelegt und sagt: Genau {n} {things}. Stimmt das?', '{who} behauptet, für {figure.acc} liegen genau {n} {things} bereit. Stimmt das?'],
-  },
   'N8-same:apply': {
-    little: ['Jede Ente bekommt ein Stück. Wie viele Stücke brauchen wir?', 'Jede Ente kriegt ein Stück. Wie viele Stücke sind das?'],
-    middle: ['Jede Ente soll genau ein Stück bekommen. Wie viele brauchen wir?', 'Für jede Ente ein Brotstück. Wie viele Stücke sind das?'],
-    big: ['Jede Ente soll ein Brotstück bekommen. Wie viele Brotstücke brauchen wir?', 'Ein Stück Brot für jede Ente. Wie viele Stücke sind das?'],
-    school: ['Jede Ente soll genau ein Brotstück bekommen. Wie viele Brotstücke brauchen wir?', 'Genau ein Stück für jede Ente auf dem Teich. Wie viele sind das?'],
+    little: ['Jede Ente soll ein Brotstück bekommen. Leg für jede eins hin.', 'Für jede Ente ein Stück Brot. Leg das Brot aufs Brett.'],
+    middle: ['Jede Ente soll ein Brotstück bekommen. Leg für jede eins hin.', 'Wir füttern die Enten, jede kriegt ein Stück. Legst du schon mal das Brot aufs Brett?'],
+    big: ['Leg für jede Ente ein Stück aufs Brett.', 'Wir füttern die Enten, jede kriegt genau ein Stück. Legst du das Brot aufs Brett?'],
+    school: ['Leg für jede Ente genau ein Brotstück aufs Brett.', 'Jede Ente soll genau ein Brotstück bekommen, sonst gibt es Streit. Legst du das Brot aufs Brett?'],
+  },
+  // Die Enten zusammen zählen, wenn das Brot nicht gepasst hat (Stufe 2).
+  'N4:do': {
+    little: ['Zählen wir die Enten zusammen, jede einmal? Ich zähle mit.', 'Zähl die Enten, jede nur einmal. Ich zähle mit.'],
+    middle: ['Zählen wir die Enten zusammen, jede einmal? Ich zähle mit.', 'Zähl die Enten, jede nur einmal. Ich zähle mit.'],
+    big: ['Zählen wir die Enten zusammen, jede einmal? Du zählst, ich zähle mit.', 'Zähl die Enten, jede nur einmal. Ich zähle dabei mit.'],
+    school: ['Zähl die Enten der Reihe nach, jede genau einmal. Ich zähle mit.', 'Zählen wir die Enten zusammen? Jede genau einmal, ich zähle mit.'],
   },
   // Somebody put bread out and says it is enough.
   'N8-same:check': {

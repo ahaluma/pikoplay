@@ -74,10 +74,20 @@ test('only the guest claims, and asks the child for help; Piko never claims', as
   assert.ok(n > 40, `claims ${n}`);
 });
 
-test('every hand-out of bread or crumbs ends with the result, the same sentence whatever was answered', async () => {
+test('feeding the ducks always ends with every duck fed and Piko\'s result, the same sentence whatever happened', async () => {
+  for (let seed = 1; seed <= 150; seed++) {
+    const { said, stage } = await visit(seed, { activity: 'feed-ducks' });
+    const last = said.filter((l) => /^\w+ ducks?, \w+ pieces?\. One for each\.$/.test(l.text ?? ''));
+    assert.equal(last.length, 1, `seed ${seed}: ${last.length} results`);
+    assert.equal(last[0].character, 'piko', `seed ${seed}`);
+    assert.ok(![...stage.things.keys()].some((id) => /^bread-/.test(id)), `seed ${seed}: bread left over at the end`);
+  }
+});
+
+test('every hand-out of bread for the diving ducks ends with the result, the same sentence whatever was answered', async () => {
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
-    const { said, stage } = await visit(seed, { activity: seed % 2 ? 'feed-ducks' : 'dive-ducks' });
+    const { said, stage } = await visit(seed, { activity: 'dive-ducks' });
     said.forEach((l, i) => {
       if (l.answer !== 'feed' || said[i - 1]?.answer === 'feed' || said[i - 1]?.answer === 'putOut') return;
       // The first feeding of a hand-out: its result follows before the next question.
@@ -91,7 +101,7 @@ test('every hand-out of bread or crumbs ends with the result, the same sentence 
     });
     assert.ok(![...stage.things.keys()].some((id) => /^bread-/.test(id)), `seed ${seed}: bread left over at the end`);
   }
-  assert.ok(endings > 140, `endings ${endings}`);
+  assert.ok(endings > 70, `endings ${endings}`);
 });
 
 test('the guest notices what does not fit, the child counts with Piko, and the guest names its own mistake only afterwards', async () => {
@@ -109,9 +119,10 @@ test('the guest notices what does not fit, the child counts with Piko, and the g
       if (named.has(l.text)) {
         mistakes += 1;
         assert.equal(l.character, 'penguin', `seed ${seed}`);
-        // Only after the world showed it: the ducks or the divers were counted just before.
+        // Only after the world showed it: the guest noticed a waiting duck or a piece left over, or the ducks or the
+        // divers were counted just before.
         const before = said.slice(Math.max(0, i - 3), i).map((x) => x.text ?? '');
-        assert.ok(before.some((t) => /^\w+ (ducks?|dived)\.$|^\w+ pieces?\.$|ducks?\.$/.test(t)), `seed ${seed}: "${l.text}" before anything was counted: ${before.join(' | ')}`);
+        assert.ok(before.some((t) => notice.has(t) || /^\w+ (ducks?|dived)\.$|^\w+ pieces?\.$|ducks?\.$/.test(t)), `seed ${seed}: "${l.text}" before the world showed it: ${before.join(' | ')}`);
       }
     });
   }

@@ -7,25 +7,18 @@ export default {
     big: ['How many ducks are waiting for bread?', 'How many ducks are there on the pond?'],
     school: ['How many ducks are waiting for bread on the pond?', 'How many ducks are there? Then we know how much bread to get.'],
   },
-  // Bread for the ducks on the water (not friends who are coming).
-  'N5:apply': {
-    little: ['There are {n} ducks. Put out a piece for each one.', 'Every duck wants a piece of bread. Put out enough for them.'],
-    middle: ['There are {n} ducks. Put out one piece of bread for each.', 'Every duck should get one piece. Put out the bread for them.'],
-    big: ['{n} ducks are waiting, and each wants one piece. Put out the bread.', 'Every duck on the pond should get one piece. Put out just enough.'],
-    school: ['{n} ducks are hungry. Put out exactly one piece of bread for each.', 'Every duck should get exactly one piece. Put out just enough bread.'],
-  },
-  // The bread lies on the board; nobody has given it to the ducks yet.
-  'N5:check': {
-    little: ['{who} says there are {n} {things}. Is that right?', '{who} put out {n} {things}. Is that right?'],
-    middle: ['{who} says there are {n} {things} for {figure}. Is that right?', '{who} has put out {n} {things}. Is that right?'],
-    big: ['{who} has put out some bread and says: {n} {things}. Is that right?', '{who} thinks there are {n} {things} for {figure} now. Is that right?'],
-    school: ['{who} put the bread out and says: exactly {n} {things}. Is that right?', '{who} claims there are exactly {n} {things} for {figure}. Is that right?'],
-  },
   'N8-same:apply': {
-    little: ['Each duck gets one piece. How many pieces do we need?', 'Every duck gets a piece. How many pieces is that?'],
-    middle: ['Each duck gets exactly one piece. How many pieces do we need?', 'One piece for every duck. How many pieces is that?'],
-    big: ['Each duck on the pond should get one piece. How many pieces do we need?', 'One piece of bread for every duck. How many pieces is that?'],
-    school: ['Every duck should get exactly one piece of bread. How many pieces do we need?', 'Exactly one piece for each duck on the pond. How many pieces is that?'],
+    little: ['Every duck should get one piece of bread. Put one out for each.', 'One piece for every duck. Put the bread on the board.'],
+    middle: ['Every duck should get one piece of bread. Put one out for each.', "We're feeding the ducks, one piece each. Will you put the bread on the board?"],
+    big: ['Put enough pieces on the board for every duck to get one.', "We're feeding the ducks, exactly one piece each. Will you put the bread on the board?"],
+    school: ['Put just enough pieces on the board for every duck to get exactly one.', 'Every duck should get exactly one piece, or they start fighting. Will you put the bread on the board?'],
+  },
+  // Counting the ducks together, when the bread did not fit (level 2).
+  'N4:do': {
+    little: ["Shall we count the ducks together, each one once? I'll count along.", "Count the ducks, each one only once. I'll count along."],
+    middle: ["Shall we count the ducks together, each one once? I'll count along.", "Count the ducks, each one only once. I'll count along."],
+    big: ["Shall we count the ducks together, each one once? I'll count along.", "Count the ducks, each one only once, and I'll count along."],
+    school: ["Count the ducks one after the other, each exactly once. I'll count along.", "Shall we count the ducks together? Each exactly once, I'll count along."],
   },
   // Somebody put bread out and says it is enough.
   'N8-same:check': {

@@ -31,8 +31,9 @@ const ranged = (type, ranges = [3, 5, 10]) => {
 
 export default [
   {
-    // Feeding the ducks (station 2a of the flow of 10 December 2026, plans/grober-verlauf-stationen.md): every
-    // duck should get one piece of bread. One of the two sub-tasks per visit: how many ducks, or how many pieces.
+    // Feeding the ducks (station 2a; the ladder of plans/hauptaufgabe-stufen-konzept.md, content/model/main-tasks.js):
+    // every duck should get one piece of bread. The main task: the child puts the bread out itself. When it does
+    // not fit, the visit goes down as help: say how many ducks, count them together, bring each duck its piece.
     id: 'feed-ducks',
     name: 'Feeding the ducks',
     station: 'pond',
@@ -41,18 +42,15 @@ export default [
     guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'Somebody brought bread for the ducks.'],
-    orders: [['feed-ducks.how-many', 'feed-ducks.bread']],
     parents: {
-      why: 'One piece of bread for each duck: your child matches one to one and counts to find out how much is needed.',
-      tip: 'Whether you feed ducks or hand things out at home, ask first: How many do we need, so that everybody gets one?',
+      why: 'One piece of bread for each duck: your child has to find out how many ducks there are and put out just as many pieces. That needs counting, knowing that the last number tells how many, and matching one to one, all together.',
+      tip: 'Whether you feed ducks or hand things out at home, let your child get them ready first: so that everybody gets one.',
     },
-    open: [{ id: 'feed-ducks.feed', what: 'The child feeds the ducks and fetches more bread from the bag.' }],
+    open: [{ id: 'feed-ducks.feed-more', what: 'The child feeds the ducks and fetches more bread from the bag.' }],
     end: 'the ducks are fed',
     events: [
-      { id: 'feed-ducks.how-many', what: 'Piko asks the guest to put out one piece of bread for each duck. The guest needs to know how many ducks there are and asks: the number that is said goes on the board. The ducks are counted only when the feeding shows it does not fit.',
-        questions: [...ranged('N6:recognize')], layout: 'spread', required: true },
-      { id: 'feed-ducks.bread', what: 'Each duck gets one piece of bread. How many pieces do we need? Is it enough? The child puts the bread out, feeds the ducks and fetches more if some are still waiting.',
-        questions: [...ranged('N8-same:apply'), ...ranged('N5:apply'), ...ranged('N5:check'), ...ranged('N8-same:check')], layout: 'spread', required: true },
+      { id: 'feed-ducks.feed', what: 'Every duck should get one piece of bread. The child puts the bread on the board (or the guest does and asks if it fits), then the ducks are fed. If a duck waits or a piece is left: how many ducks are there; if that does not fit either, the ducks are counted together; at last each duck gets its piece one by one.',
+        questions: [...ranged('N8-same:apply'), ...ranged('N8-same:check'), ...ranged('N6:recognize'), ...ranged('N4:do')], layout: 'spread', required: true },
     ],
   },
   {

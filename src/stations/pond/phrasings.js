@@ -7,8 +7,8 @@
 // sentences where it has one (js/stationen/teich/saetze.js: brot.jede, brot.genau, brot.frage,
 // tauchen.kruemel), not translated from the English.
 //
-// The values each question gets come from feed-ducks.js (vars): N5:apply and N8-same:apply {n} ducks;
-// N5:check {who} who put the bread out, {n} {things} pieces of bread, {figure}; N8-same:check {who};
+// The values each question gets come from feed-ducks.js (vars): N8-same:apply {n} ducks; N8-same:check {who};
+// N6:recognize {place}; N4:do {things};
 // N7:check {who}, {n} the claim (dive-ducks.js); N12:check {who} (share-crumbs.js).
 //
 // One file per language in phrasings/, one line here.
@@ -18,4 +18,4 @@ import de from './phrasings/de.js';
 export default { en, de };
 
 // Questions whose pond wording uses other terms than the shared wording (checked by checkOwnPhrasings).
-export const TERMS = {};
+export const TERMS = { 'N8-same:apply': ['each'] };

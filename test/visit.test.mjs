@@ -88,17 +88,20 @@ test('the player\'s character only asks or says the child\'s answer, never "Let\
   assert.ok(asked > 0 && answered > 0, `asked ${asked}, answered ${answered}`);
 });
 
-test('feeding the ducks asks one of its two sub-tasks per visit: how many ducks, or how many pieces', async () => {
-  const DUCKS = /^(N6-\d+:(recognize|apply)|N4-\d+:do)$/, BREAD = /^(N8-same|N5)-\d+:(apply|check)$/;
-  let both = 0, one = 0;
+test('feeding the ducks is a ladder: it starts on one level and goes down, as help, only while the bread does not fit', async () => {
+  const levelOf = (q) => (/^N8-same-\d+:(apply|check)$/.test(q) ? 0 : /^N6-\d+:recognize$/.test(q) ? 1 : /^N4-\d+:do$/.test(q) ? 2 : -1);
+  let down = 0, once = 0;
   for (let seed = 1; seed <= 120; seed++) {
     const r = await run(seed, { activity: 'feed-ducks', open: true, guest: 'penguin' });
-    const ducks = r.asked.some((q) => DUCKS.test(q)), bread = r.asked.some((q) => BREAD.test(q));
-    if (ducks && bread) both += 1;
-    if (ducks !== bread) one += 1;
+    const levels = r.asked.map(levelOf);
+    assert.ok(levels.every((l) => l >= 0), `seed ${seed}: ${r.asked}`);
+    for (let i = 1; i < levels.length; i++) assert.ok(levels[i] > levels[i - 1], `seed ${seed}: ${r.asked}`);
+    // A solution that fits ends the ladder: whatever was asked last was answered, and nothing came after.
+    if (levels.length > 1) down += 1;
+    if (levels.length === 1) once += 1;
+    assert.ok(r.solvedAt >= levels[0], `seed ${seed}: solved on ${r.solvedAt}`);
   }
-  assert.equal(both, 0);
-  assert.ok(one > 100, `one ${one}`);
+  assert.ok(down > 20 && once > 20, `down ${down}, once ${once}`);
 });
 
 test('no fixed number of questions to the child, and never one question straight after another', async () => {
