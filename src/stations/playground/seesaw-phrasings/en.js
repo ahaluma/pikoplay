@@ -13,18 +13,6 @@ export default {
     big: ['Look at both sides of the seesaw closely. Who is heavier?', 'One side of the seesaw is down. Which of the two is heavier?'],
     school: ['Look at how the two sides of the seesaw hang. Who is heavier?', 'One side of the seesaw is down, one is up. Who is heavier?'],
   },
-  'N12:do': {
-    little: ['Share out the {things}. We should all get the same number.', 'Share out the {things} so we all have the same number.'],
-    middle: ['Share out the {things}, the same number for us all.', 'Can you share out the {things}? We all get the same number.'],
-    big: ['Share out the {things} so we all get the same number.', 'Can you share out the {things}? Everybody should get the same number.'],
-    school: ['Share out the {things} fairly, so that everybody gets the same number.', 'Can you share the {things} out so we all get the same number?'],
-  },
-  'M1:recognize': {
-    little: ['Does the head reach the line?', 'Does the head reach it?'],
-    middle: ['Does the head reach up to the line?', 'Look at the red line. Does the head reach it?'],
-    big: ['Look at the red line closely. Does the head reach it?', 'Does the head reach all the way up to the line?'],
-    school: ['Look closely at the head and the red line. Does it reach?', 'Does the head reach all the way up to the red line?'],
-  },
   'M5:predict': {
     little: ['Which bucket fills the mould faster?', 'The mould has to be full. Which bucket fills it faster?'],
     middle: ['Which bucket fills the mould faster?', 'Look at both buckets. Which one fills the mould faster?'],

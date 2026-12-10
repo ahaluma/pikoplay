@@ -13,18 +13,6 @@ export default {
     big: ['Schau dir beide Seiten der Wippe genau an. Wer ist schwerer?', 'Eine Seite der Wippe ist unten. Wer von beiden ist schwerer?'],
     school: ['Schau, wie die beiden Seiten der Wippe hängen. Wer ist schwerer?', 'Eine Seite der Wippe ist unten, eine oben. Wer ist schwerer?'],
   },
-  'N12:do': {
-    little: ['Verteil die {things}. Alle gleich viele.', 'Alle sollen gleich viele {things} haben.'],
-    middle: ['Verteilst du die {things}? Alle sollen gleich viele bekommen.', 'Teil die {things} aus, alle bekommen gleich viele.'],
-    big: ['Verteilst du die {things}? Wir sollen alle gleich viele bekommen.', 'Teil die {things} so aus, dass alle gleich viele haben.'],
-    school: ['Verteil die {things} gerecht, sodass alle gleich viele bekommen.', 'Teilst du die {things} so aus, dass wir alle gleich viele haben?'],
-  },
-  'M1:recognize': {
-    little: ['Reicht der Kopf zum Strich?', 'Geht der Kopf bis dahin?'],
-    middle: ['Reicht der Kopf bis an den Strich?', 'Schau auf den roten Strich. Reicht der Kopf bis dahin?'],
-    big: ['Schau dir den roten Strich genau an. Reicht der Kopf bis dahin?', 'Reicht der Kopf ganz bis an den Strich?'],
-    school: ['Schau genau auf den Kopf und den roten Strich. Reicht er bis dahin?', 'Reicht der Kopf ganz bis an den roten Strich?'],
-  },
   'M5:predict': {
     little: ['Welcher Eimer füllt die Form schneller?', 'Die Form soll voll werden. Welcher Eimer ist schneller?'],
     middle: ['Mit welchem Eimer ist die Form schneller voll?', 'Schau beide Eimer an. Welcher füllt die Form schneller?'],

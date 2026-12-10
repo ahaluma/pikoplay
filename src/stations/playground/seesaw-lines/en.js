@@ -9,7 +9,7 @@ const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${NUMBER[n]} times
 export default {
   // The words the shared questions fill in (src/play/visit.js, fill); each scene names its own things.
   words: { things: 'sand cakes', figure: 'us', place: 'in the sandpit', singular: { 'sand cakes': '1 sand cake', buckets: '1 bucket' } },
-  things: { sides: 'sides', buckets: 'buckets', cakes: 'sand cakes' },
+  things: { sides: 'sides', buckets: 'buckets' },
   numberSay: (n) => `${cap(NUMBER[n])}.`,
   right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 
@@ -17,6 +17,10 @@ export default {
   arrive: [
     [['a', 'The seesaw is free.'], ['p', 'Can we seesaw?'], ['a', 'Yes. Two can sit on it.']],
     [['a', '{Look|Look}, a seesaw.'], ['b?', 'Nobody is on it.'], ['p', 'Shall we seesaw?'], ['a', 'Yes. One on each side.']],
+  ],
+  arriveSand: [
+    [['a', 'The sandpit is free.'], ['p', 'Shall we play in the sand?'], ['a', "Yes. Let's bake something."]],
+    [['a', '{Look|Look}, a sandpit.'], ['b?', 'There are buckets and a mould.'], ['p', 'Can we play in the sand?'], ['a', 'Yes, sure.']],
   ],
   canIJoin: 'Can I seesaw with you?',
   yesJoin: 'Yes, of course. Come and sit on it.',
@@ -32,12 +36,7 @@ export default {
   iJoin: ["I'll sit with you.", "Wait, I'll help."],
   nowItGoes: ['Now it seesaws!', 'Up and down, up and down!'],
 
-  // ---------- The measuring stick (Eulentour w.gross, w.reicht, w.reichtNicht)
-  bigEnough: 'Am I big enough for the big slide?',
-  reachSay: (yes) => (yes ? 'Yes, it reaches.' : 'No, not yet.'),
-  hooray: ['Hooray! Then I can go on the big slide.', 'Yes! The big slide, here I come.'],
-  together: ["Then I'll go down with Piko. Two together is allowed.", "Then I'll slide with Piko, together."],
-  comeTogether: ["Come on, we'll go down together.", "Sit in front of me. Off we go!"],
+  // The child of the playground says goodbye.
   byeKid: 'Thank you. Bye!',
 
   // ---------- In the sand (Eulentour w.backen, w.voll, w.mal, w.einTeil, w.noch, w.einKleiner, w.grossVoll,
@@ -60,10 +59,6 @@ export default {
   smallInBig: (n) => `${cap(NUMBER[n])} small buckets. The big one is full.`,
   oneBigFull: 'One big bucket. The mould is full.',
 
-  // ---------- The sand cakes (Eulentour w.jederGleich, w.schiebe, w.fuerDich)
-  turnOut: ['Turn it over, lift it off. One sand cake after the other!', 'Upside down, and lift. Again and again.'],
-  oneForYou: 'One for you, one for me.',
-
   // ---------- Piko as teacher (plans/playground-teacher-report.md, section D)
   hardGround: "The ground is hard here. I'll put the old tyre under the side that goes down. Then it doesn't bump.",
   bump: 'Bump! It went down over here.',
@@ -73,18 +68,14 @@ export default {
   heavierThanYou: "I'm heavier than you. Then Piko sits with you.",
   youHeavierThanMe: "You're heavier than me. Then Piko sits with me.",
   iSitWith: (n) => (n ? `I'll sit with ${n}.` : "I'll sit with you."),
+  // The help when it does not fit: whose side stays down, Piko sits on the other side; is the mould full yet?
+  alwaysDown: (mine) => (mine ? 'My side always stays down.' : 'Your side always stays down.'),
+  otherSide: ["I'll sit on the other side.", "I'll try the other side."],
+  fullYet: ['Is it full yet?', 'Is the mould full yet?'],
   stuckMore: "Now it's stuck even more.",
   thoughtIWas: 'Oh, I thought I was heavier.',
   thoughtYouWere: 'Oh, I thought you were heavier.',
   rideResult: (h, l) => `${h ? `${cap(h)} is` : 'You are'} heavier. I'm sitting with ${l ?? 'you'}, and now it goes up and down.`,
-  slideRule: 'Whoever reaches the line on the stick may go up the big slide alone. The others go with me.',
-  thenAlone: "Then I'll go up alone.",
-  thenWithMe: "Then I'll come with you.",
-  wingOn: "I'll lay my wing flat on your head, across to the stick.",
-  itDoesReach: 'Oh, I do reach it!',
-  aGap: "Oh, there's a gap up to the line.",
-  reachResult: (n) => `The head reaches the line. ${cap(n)} may go alone.`,
-  missingResult: (n) => `A little bit is still missing up to the line. I'll slide with ${n}.`,
   iTakeBig: "I'll take the big bucket.",
   iTakeSmall: "I'll take the small bucket.",
   secondMould: "We'll need two cakes anyway. I'll fill a second mould with the other bucket.",
@@ -94,12 +85,6 @@ export default {
   alreadyFull: "It's already full!",
   bigAlreadyFull: 'The big one is already full!',
   countPartsTogether: "Shall we count the parts together? You tap, and I'll count.",
-  gaveMeMore: "You've given me more.",
-  notSame: "Hey, we haven't all got the same.",
-  countPiles: "Shall we count every pile? You tap, and I'll say how many it has.",
-  moveOne: 'Will you move a cake over?',
-  iHelp: ["I'll help.", "I'll help you."],
-  everyHas: (n) => `Now everybody has ${NUMBER[n]}.`,
 
   // ---------- Going on (Eulentour w.weiter.*)
   moveOn: [
@@ -110,9 +95,5 @@ export default {
   moveOnSand: [
     [['a', 'I have sand in my shoes.'], ['p', 'Shall we go back?'], ['a', "Yes. Shake it out, then let's go back to the bridge."]],
     [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', 'Back over the bridge.']],
-  ],
-  moveOnCakes: [
-    [['a', 'The cakes stay here.'], ['b?', 'Maybe somebody will be happy to find them.'], ['p', 'Shall we go back?'], ['a', 'Yes. Back to the bridge.']],
-    [['a', 'I have sand in my shoes.'], ['p', 'Shall we go back?'], ['a', "Yes. Shake it out, then let's go back to the bridge."]],
   ],
 };

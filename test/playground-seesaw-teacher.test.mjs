@@ -10,19 +10,20 @@ import stateModels from '../content/model/states/index.js';
 import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
-import script from '../src/stations/playground/seesaw-sandpit.js';
+import { SEESAW_SCRIPTS } from '../src/stations/playground/seesaw-sandpit.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { takenUp } from './helpers/reaction.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'seesaw-sandpit');
-const activity = model.activity['seesaw-sandpit'];
+const IDS = ['seesaw', 'sandpit'];
+const idOf = (t) => (t && /^M5/.test(t) ? 'sandpit' : 'seesaw');
 const PLAYERS = ['fox', 'mouse', 'bear', 'cat'];
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 // A wrong answer where there is one: the other side, no, the last number card.
 const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids[1] : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
 
-async function visit(seed, { first = null, wrong = seed % 2 === 0, lang = 'en', age = 3 + (seed % 4), answer = null } = {}) {
+async function visit(seed, { first = null, wrong = seed % 2 === 0, lang = 'en', age = 3 + (seed % 4), answer = null, id = first ? idOf(first) : IDS[seed % 2] } = {}) {
+  const sm = stateModels.find((s) => s.activity === id), activity = model.activity[id], script = SEESAW_SCRIPTS[id];
   setLanguage(lang);
   try {
     const random = seeded(seed);
@@ -31,7 +32,7 @@ async function visit(seed, { first = null, wrong = seed % 2 === 0, lang = 'en', 
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     const firsts = first ? all.filter((q) => model.question[q].type === first) : [];
     Object.assign(p, {
-      activity: 'seesaw-sandpit', group: GROUP(age), most: 5, anchorQuestions: [],
+      activity: id, group: GROUP(age), most: 5, anchorQuestions: [],
       setup: { ...p.setup, guests: 1, range: 3 },
       questions: [...firsts, ...all.filter((q) => !firsts.includes(q))],
     });
@@ -49,11 +50,9 @@ const RESULT = {
   'M3:predict': /^([\w ]+ is down\. [\w ]+ is heavier|You are down\. You are heavier)\.$/,
   'M3:recognize': / heavier\. I'm sitting with [\w ]+, and now it goes up and down\.$/,
   'M3:check': / heavier\. I'm sitting with [\w ]+, and now it goes up and down\.$/,
-  'M1:recognize': /^(The head reaches the line\. [\w ]+ may go alone|A little bit is still missing up to the line\. I'll slide with [\w ]+)\.$/,
   'M5:predict': /^\w+ small buckets, or [\w ]+\. The big bucket is faster\.$/,
   'M5:apply': /^(One more bucket|\w+ more buckets)\. The mould is full\.$/,
   'M5:recognize': /^\w+ small buckets\. The big one is full\.$/,
-  'N12:do': /^Now everybody has \w+\.$/,
 };
 
 test('nobody gives a verdict, and every spoken answer is taken up', async () => {
@@ -98,10 +97,8 @@ test('what does not fit is noticed by the guest', async () => {
   const LINES = {
     'M3:predict': /^Bump! It went down over here\.$/,
     'M3:recognize': /^Now it's stuck even more\.$/,
-    'M1:recognize': /^(Oh, I do reach it!|Oh, there's a gap up to the line\.)$/,
     'M5:apply': /^(A part is still empty\.|It's already full!)$/,
     'M5:recognize': /^(The big one isn't full yet\.|The big one is already full!)$/,
-    'N12:do': /^(You've given me more\.|Hey, we haven't all got the same\.)$/,
   };
   for (const [type, re] of Object.entries(LINES)) {
     let noticed = 0;
@@ -117,9 +114,28 @@ test('what does not fit is noticed by the guest', async () => {
 
 test('in German the new lines are German, with no placeholder left', async () => {
   for (let seed = 1; seed <= 40; seed++) {
-    for (const first of [null, 'M3:check', 'M1:recognize', 'M5:apply', 'N12:do']) {
+    for (const first of [null, 'M3:check', 'M5:apply']) {
       const { said } = await visit(seed, { lang: 'de', first, wrong: true, age: first && OLDER.includes(first) ? 6 : 3 + (seed % 4) });
-      for (const l of said) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|heavier|bucket|mould|cakes?|line|tyre)\b/, `seed ${seed}: "${l.text}"`);
+      for (const l of said) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|heavier|bucket|mould|line|tyre)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
+});
+
+test('the seesaw: when Piko sits on the heavy side, the guest says whose side stays down, then Piko sits on the other side too', async () => {
+  let first = 0, second = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    // Always the same character: the heavier one half the time.
+    const answer = (spec, f) => (spec.kind === 'pick' && spec.ids.length === 2 ? spec.ids[seed % 2] : f(spec));
+    const { said, answers, guest } = await visit(seed, { first: 'M3:recognize', answer });
+    const a = answers.find((x) => typeOf(x) === 'M3:recognize');
+    if (!a || a.correct) continue;
+    const text = said.map((l) => l.text);
+    const down = text.findIndex((t) => /^(My|Your) side always stays down\.$/.test(t));
+    assert.ok(down > 0, `seed ${seed}: ${text.join(' | ')}`);
+    assert.equal(said[down].character, guest);
+    first += 1;
+    if (text.some((t) => /^I'll (sit on|try) the other side\.$/.test(t))) second += 1;
+    assert.ok(text.some((t) => RESULT['M3:recognize'].test(t)), `seed ${seed}: no result`);
+  }
+  assert.ok(first > 5 && second > 0, `first ${first}, second ${second}`);
 });
