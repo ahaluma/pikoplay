@@ -33,28 +33,28 @@ export const SIDE = Object.fromEntries(Object.entries(SIGNS).map(([id, s]) => [i
 const area = (m) => ({ x: m.at.x - m.size[0] - 40, y: m.at.y - m.size[1] - 40, w: 2 * m.size[0] + 80, h: 2 * m.size[1] + 80 });
 export const WAYS = { left: area(MARKS['way:left']), right: area(MARKS['way:right']) };
 
-// ---------- Things for the morning (plans/crossroads-teacher-report.md, A)
+// ---------- Things for the morning (plans/grober-verlauf-stationen.md, 1a to 1c)
 //
-// A pretzel for the way, one for each of us; a sheet of sun stickers from the guest, one for each of us; and the
-// bench, still wet with dew, where the guest wipes one place dry for each of us before we set off.
+// A pretzel for the way, one for each of us, from a paper bag; the bench, still wet with dew, where the guest
+// wipes one place dry for each of us before we set off; and the mill, small on the horizon far to the left.
 const PRETZEL = '<g stroke="#8a4f1d" stroke-width="2.4" stroke-linejoin="round" fill="none"><path d="M0 12 C-20 12 -22 -12 -9 -12 C0 -12 4 0 0 6 C-4 0 0 -12 9 -12 C22 -12 20 12 0 12Z" stroke="#a8622a" stroke-width="7"/><path d="M0 12 C-20 12 -22 -12 -9 -12 C0 -12 4 0 0 6 C-4 0 0 -12 9 -12 C22 -12 20 12 0 12Z" stroke="#c98a45" stroke-width="4"/></g><g fill="#fffaf0"><circle cx="-12" cy="-5" r="1.3"/><circle cx="11" cy="-4" r="1.3"/><circle cx="-4" cy="9" r="1.3"/><circle cx="6" cy="8" r="1.3"/></g>';
-const SUN = (r) => `<g stroke="#f2a20c" stroke-width="${r / 5}" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M0 ${-r * 1.15} V${-r * 1.6}" transform="rotate(${a})"/>`).join('')}</g><circle r="${r}" fill="#ffd23f" stroke="#f2a20c" stroke-width="${r / 6}"/><circle cx="${-r / 3}" cy="${-r / 6}" r="${r / 9}" fill="#5a3a22"/><circle cx="${r / 3}" cy="${-r / 6}" r="${r / 9}" fill="#5a3a22"/><path d="M${-r / 3} ${r / 4} Q0 ${r / 2} ${r / 3} ${r / 4}" fill="none" stroke="#5a3a22" stroke-width="${r / 10}" stroke-linecap="round"/>`;
-const STICKER = `<circle r="17" fill="#fff" stroke="#e7d6b8" stroke-width="2"/>${SUN(9)}`;
-const SHEET = `<rect x="-26" y="-20" width="52" height="40" rx="5" fill="#fffaf0" stroke="#d9cbb3" stroke-width="2.5"/><g transform="translate(-12 -8) scale(.55)">${SUN(9)}</g><g transform="translate(12 -8) scale(.55)">${SUN(9)}</g><g transform="translate(-12 9) scale(.55)">${SUN(9)}</g><g transform="translate(12 9) scale(.55)">${SUN(9)}</g>`;
 const BAG = '<ellipse cx="0" cy="2" rx="22" ry="5" fill="#0002"/><path d="M-18 0 L-16 -44 L-8 -50 L0 -44 L8 -50 L16 -44 L18 0Z" fill="#e8d6b0" stroke="#a9743c" stroke-width="3" stroke-linejoin="round"/><g transform="translate(0 -22) scale(.55)"><path d="M0 12 C-20 12 -22 -12 -9 -12 C0 -12 4 0 0 6 C-4 0 0 -12 9 -12 C22 -12 20 12 0 12Z" fill="none" stroke="#a8622a" stroke-width="6"/></g>';
 // A place on the bench: wet with dew (dark, with drops) or wiped dry (light).
 const WET = '<ellipse rx="30" ry="7" fill="#6f9ec4" opacity=".55"/><g fill="#9fd0ff" stroke="#5d8db4" stroke-width="1.2"><path d="M-14 -3 q3 -6 3 -2 a3 3 0 0 1 -6 0 q0 -4 3 2Z"/><path d="M8 -1 q3 -6 3 -2 a3 3 0 0 1 -6 0 q0 -4 3 2Z"/><path d="M-2 4 q3 -6 3 -2 a3 3 0 0 1 -6 0 q0 -4 3 2Z"/></g>';
 const DRY = '<ellipse rx="30" ry="7" fill="#e3b77e" opacity=".9"/><ellipse rx="22" ry="4" fill="#f1cf9c" opacity=".9"/>';
 // Drops falling from somebody who sat down on a wet place.
 const DRIPS = '<g fill="#9fd0ff" stroke="#5d8db4" stroke-width="1.4"><path d="M-12 0 q4 -9 4 -3 a4 4 0 0 1 -8 0 q0 -6 4 3Z"/><path d="M10 6 q4 -9 4 -3 a4 4 0 0 1 -8 0 q0 -6 4 3Z"/><path d="M0 -10 q4 -9 4 -3 a4 4 0 0 1 -8 0 q0 -6 4 3Z"/></g>';
-export const MORNING = { pretzel: PRETZEL, sticker: STICKER, sheet: SHEET, bag: BAG, wet: WET, dry: DRY, drips: DRIPS };
-export const MORNING_SIZE = { pretzel: [22, 14], sticker: [17, 17], sheet: [26, 20], bag: [22, 28], place: [30, 8], drips: [16, 14] };
+export const MORNING = { pretzel: PRETZEL, bag: BAG, wet: WET, dry: DRY, drips: DRIPS };
+export const MORNING_SIZE = { pretzel: [22, 14], bag: [22, 28], place: [30, 8], drips: [16, 14] };
+// The mill: a white tower with a red cap and four sails, standing on the horizon (its foot at the origin).
+export const MILL = '<path d="M-14 0 L-9 -46 H9 L14 0Z" fill="#f4efe6" stroke="#9a8f80" stroke-width="2"/><path d="M-11 -46 Q0 -60 11 -46Z" fill="#c4553f" stroke="#8f3c2c" stroke-width="2"/><rect x="-4" y="-14" width="8" height="14" rx="3" fill="#8a6248"/><g transform="translate(0 -44)" stroke="#7a6a58" stroke-width="2.4" stroke-linecap="round"><path d="M0 0 L-26 -26 M0 0 L26 -26 M0 0 L26 26 M0 0 L-26 26"/><g fill="#fffaf0" stroke-width="1.4"><path d="M-8 -8 L-24 -24 L-28 -18 L-12 -2Z"/><path d="M8 -8 L24 -24 L18 -28 L2 -12Z"/><path d="M8 8 L24 24 L28 18 L12 2Z"/><path d="M-8 8 L-24 24 L-18 28 L-2 12Z"/></g></g><circle cy="-44" r="3" fill="#7a6a58"/>';
+export const MILL_AT = fromStage({ x: 0.9 * Q, y: L.horizon + 4 });
+export const MILL_SIZE = [28, 72];
 
-// The heights of the characters in script units, for where a pretzel is held and a sticker is stuck.
+// The heights of the characters in script units, for where a pretzel is held.
 const heightOf = (c) => (CHARACTERS[c]?.height ?? 200) / SCALE;
 // In the hand of whoever stands at `at`; a second thing in the hand sits a little higher.
 export const HAND = (at, c, k = 0) => ({ x: at.x + 42, y: at.y - 0.24 * heightOf(c) - k * 26 });
-export const CHEST = (at, c) => ({ x: at.x - 4, y: at.y - 0.34 * heightOf(c) });
 // The places on the bench (four fit), from left to right.
 export const BENCH_PLACES = [-1.5, -0.5, 0.5, 1.5].map((i) => fromStage({ x: L.bench.x + i * 66, y: L.bench.y - 26 }));
 // While the places are wiped and taken, everybody steps aside so the whole bench can be seen; each one's face

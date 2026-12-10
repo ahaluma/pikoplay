@@ -1,7 +1,7 @@
-// Who comes along? with Piko as teacher (plans/crossroads-teacher-report.md, A, decided 9 December 2026): every
-// question is tried out in the world (pretzels, stickers, the dewy bench, the way) and ends with the result said
-// aloud; only the guest claims, right about half the time; the one passing by is counted but never claims,
-// counts or answers.
+// The morning at the signpost with Piko as teacher (plans/crossroads-teacher-report.md, A; the small stations
+// 1a to 1c of plans/grober-verlauf-stationen.md): every question is tried out in the world (pretzels, the dewy
+// bench, the way to the mill) and ends with the result said aloud; only the guest claims, right about half the
+// time; the one passing by never claims, counts or answers.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
@@ -9,22 +9,23 @@ import stateModels from '../content/model/states/index.js';
 import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
-import script from '../src/stations/crossroads/who-comes-along.js';
+import { SCRIPTS } from '../src/stations/crossroads/index.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const sm = stateModels.find((s) => s.activity === 'who-comes-along');
-const only = { ...model, activities: model.activities.filter((a) => a.id === 'who-comes-along') };
-const ALL = model.activity['who-comes-along'].events.flatMap((e) => e.questions);
+const MORNING = ['pretzels', 'who-comes-along', 'way-to-mill'];
 
-// A child for whom every question is open, in an order of its own; answers by chance.
-async function visit(seed, { claims = [], lang = 'en', answer = null } = {}) {
+// A child for whom every question is open, in an order of its own; answers by chance. One of the three morning
+// stations by the seed, or the one asked for.
+async function visit(seed, { claims = [], lang = 'en', answer = null, id = MORNING[seed % 3] } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed), r0 = seeded(seed * 13 + 1);
     const age = 3 + (seed % 4);
+    const sm = stateModels.find((s) => s.activity === id), script = SCRIPTS[id];
+    const only = { ...model, activities: model.activities.filter((a) => a.id === id) };
     const p = plan(only, { age, anchors: {}, knowledge: {} }, { stations: ['crossroads'], random });
-    Object.assign(p, { questions: [...ALL].sort(() => r0() - 0.5), anchorQuestions: [], most: 6 });
+    Object.assign(p, { activity: id, questions: model.activity[id].events.flatMap((e) => e.questions).sort(() => r0() - 0.5), anchorQuestions: [], most: 6 });
     const stage = fakeStage({ answer: answer ?? ((spec, first) => (spec.kind === 'yesno' ? r0() < 0.5 : spec.kind === 'number' ? spec.options[Math.floor(r0() * spec.options.length)] : spec.kind === 'side' ? (r0() < 0.5 ? 'left' : 'right') : first(spec))) });
     const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest: 'bear' }, state: { profile: { age } }, day: '2027-01-01', random, claims });
     return { ...r, stage, said: stage.log.filter((l) => l.text || l.answer) };
@@ -46,7 +47,7 @@ test('the guest\'s count of us is right about half the time over the visits, nev
   let claims = [];
   const heard = [];
   for (let seed = 1; seed <= 300; seed++) {
-    const r = await visit(seed, { claims });
+    const r = await visit(seed, { claims, id: 'pretzels' });
     heard.push(...newOnes(claims, r.claims));
     claims = r.claims;
   }
@@ -59,7 +60,7 @@ test('the guest\'s count of us is right about half the time over the visits, nev
 test('only the guest claims, and asks the child for help; Piko and the one passing by never claim', async () => {
   let n = 0;
   for (let seed = 1; seed <= 150; seed++) {
-    const { said } = await visit(seed);
+    const { said } = await visit(seed, { id: 'pretzels' });
     said.forEach((l, i) => {
       if (l.answer !== 'yesno') return;
       n += 1;
@@ -77,12 +78,12 @@ test('the one passing by never counts, claims or says how many we are', async ()
     for (const l of stage.log.filter((x) => x.text && visitors.has(x.character))) {
       assert.doesNotMatch(l.text, /^(One|Two|Three|Four|Five|Six|Eins|Zwei|Drei|Vier|Fünf|Sechs)\.$|of us|sind wir|\b(left|right|links|rechts)\b/, `seed ${seed}: ${l.character} said "${l.text}"`);
     }
-    assert.ok(events.includes('who-comes-along.arrives'));
+    if (seed % 3 === 1) assert.ok(events.includes('who-comes-along.arrives'));
   }
 });
 
 test('every answer plays out and ends with the result, the same sentence whatever was answered', async () => {
-  const RESULT = /^(There (are|is) \w+ of us, \w+ (pretzels|stickers|places)\.|The way .* goes (left|right)\.)$/;
+  const RESULT = /^(There (are|is) \w+ of us, \w+ (pretzels\. .*|places\.)|The way .* goes (left|right)\.)$/;
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
     const { said } = await visit(seed);
@@ -98,7 +99,7 @@ test('every answer plays out and ends with the result, the same sentence whateve
       endings += 1;
     });
   }
-  assert.ok(endings > 300, `endings ${endings}`);
+  assert.ok(endings > 150, `endings ${endings}`);
 });
 
 test('nobody agrees, nobody says "Let\'s check.", and nobody praises the child', async () => {
@@ -112,14 +113,14 @@ test('nobody agrees, nobody says "Let\'s check.", and nobody praises the child',
   }
 });
 
-test('when the guest forgot itself and the child went along, the guest has no sticker, notices, and says so after the count', async () => {
+test('when the guest forgot itself and the child went along, the guest has no pretzel, notices, and says so after the count', async () => {
   let seen = 0;
   for (let seed = 1; seed <= 300 && seen < 5; seed++) {
-    const { said } = await visit(seed, { answer: (spec, first) => (spec.kind === 'yesno' ? true : spec.kind === 'number' ? spec.options[1] : spec.kind === 'side' ? 'left' : first(spec)) });
-    const i = said.findIndex((l) => /^There are (\w+) of us\. So \w+ stickers\.$/.test(l.text ?? ''));
+    const { said } = await visit(seed, { id: 'pretzels', answer: (spec, first) => (spec.kind === 'yesno' ? true : spec.kind === 'number' ? spec.options[1] : spec.kind === 'side' ? 'left' : first(spec)) });
+    const i = said.findIndex((l) => /^There are (\w+) of us\. So \w+ pretzels\.$/.test(l.text ?? ''));
     if (i < 0) continue;
     const claim = /^There are (\w+) of us/.exec(said[i].text)[1];
-    const notice = said.slice(i).findIndex((l) => /haven't got a sticker|none for me/.test(l.text ?? ''));
+    const notice = said.slice(i).findIndex((l) => /haven't got a pretzel|none for me/.test(l.text ?? ''));
     const counted = said.slice(i).find((l) => /^There are (\w+) of us\.$/.test(l.text ?? ''));
     if (notice < 0) continue;
     seen += 1;

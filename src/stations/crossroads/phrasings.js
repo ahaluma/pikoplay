@@ -6,10 +6,10 @@
 // crossroads sentences where it has one (js/stationen/kreuzung/saetze.js: zaehlen.frage, kommt.frage,
 // geht.frage, weg.frage), not translated from the English.
 //
-// The values each question gets come from who-comes-along.js (vars): N9-more:recognize and N9-fewer:recognize
-// {n} how many we were; N9-fewer:predict {n} how many we are (one will go: only one passes by, so adding and
+// The values each question gets come from the scripts (vars): N9-more:recognize and N9-fewer:recognize
+// {n} how many we were (who-comes-along.js); N9-fewer:predict {n} how many we are (one will go: only one passes by, so adding and
 // taking away more than one do not come here, decided 9 December 2026); N4:check {who} who counted;
-// S3:apply {place} left or right.
+// S3:apply {place} left or right (way-to-mill.js). N6:recognize and N4:check come from pretzels.js.
 //
 // One file per language in phrasings/, one line here.
 import en from './phrasings/en.js';

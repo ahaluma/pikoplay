@@ -100,25 +100,40 @@ export default [
     ],
   },
   {
-    // The morning at the signpost (Eulentour K1 "Wer kommt mit?"), kept simple: how many we are, one more when
-    // somebody passing by joins us, one fewer when they go on, and (from five) which way is left or right.
-    // Everybody present is counted: the player's character, Piko and the guest, two to four in all.
+    // Pretzels for the way (station 1a, plans/grober-verlauf-stationen.md): whoever brings the bag wants everybody
+    // to get one. How many are we? Or did the guest count each of us once? The guest takes that many out and
+    // hands them out. Everybody present is counted: the player's character, Piko and the guest.
+    id: 'pretzels',
+    name: 'Pretzels for the way',
+    station: 'crossroads',
+    setting: 'pretzels',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3],
+    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody brought pretzels for the way, one for each of us.'],
+    parents: {
+      why: 'One pretzel for each of us: your child counts who is there, and sees that the number tells how many are needed.',
+      tip: 'When you hand out snacks, ask first: How many are we? Then take out that many.',
+    },
+    open: [{ id: 'pretzels.eat', what: 'Everybody holds their pretzel for the way.' }],
+    end: 'setting off',
+    events: [
+      { id: 'pretzels.how-many', what: 'Everybody should get a pretzel. How many are we? Or the guest counts us, and may forget itself: did it count each of us once? The guest takes that many out of the bag; somebody without one, or one left over, shows it.',
+        questions: [...ranged('N6:recognize', [3]), ...ranged('N4:check', [3])], layout: 'row', required: true },
+    ],
+  },
+  {
+    // Someone walks along (station 1b): everybody already has a pretzel when somebody passing by walks with us for a
+    // bit. Is there still one for them? How many are we now? Before we set off they go on: how many are we then?
     id: 'who-comes-along',
-    name: 'Who comes along?',
+    name: 'Someone walks along',
     station: 'crossroads',
     setting: 'who-comes-along',
     twins: [],
     guests: [1, 1],
     ranges: [3, 5],
-    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody is already waiting on the bench.'],
-    orders: [
-      // We count ourselves first. Somebody passes by, asks the way and goes on the way the signpost shows:
-      // they come before they ask, and they leave after. Somebody counting us fits before they come or while
-      // they are with us.
-      // The guest on the bench greets first: once the greetings follow a pattern, how will they greet today?
-      ['who-comes-along.greet', 'who-comes-along.how-many', 'who-comes-along.arrives', 'who-comes-along.miscount', 'who-comes-along.way', 'who-comes-along.leaves'],
-      ['who-comes-along.greet', 'who-comes-along.how-many', 'who-comes-along.miscount', 'who-comes-along.arrives', 'who-comes-along.way', 'who-comes-along.leaves'],
-    ],
+    occasions: ['Good morning! Our outing starts at the signpost.', 'Somebody is coming along the path.'],
+    orders: [['who-comes-along.arrives', 'who-comes-along.leaves']],
     parents: {
       why: 'When friends meet, your child counts who is there, and sees that one more or one fewer changes the number.',
       tip: 'When you set off together, ask: How many are we today? And how many when somebody joins us?',
@@ -126,19 +141,33 @@ export default [
     open: [{ id: 'who-comes-along.wave', what: 'The friends greet whoever comes by and wave goodbye.' }],
     end: 'setting off',
     events: [
-      { id: 'who-comes-along.greet', what: 'The guest on the bench greets us, with words borrowed from others in a pattern of their own (src/core/greeting-pattern.js). Once the pattern is suspected: how will the guest say hello today?',
-        questions: ['P3:predict', 'P5:predict'], layout: 'row', required: true },
-      { id: 'who-comes-along.how-many', what: 'How many are we today?',
-        questions: ranged('N6:recognize', [3]), layout: 'row', required: true },
-      { id: 'who-comes-along.arrives', what: 'Somebody passing by joins us. How many are we now?',
+      { id: 'who-comes-along.arrives', what: 'Somebody passing by joins us and should get a pretzel too. How many are we now? The guest hands out that many in all.',
         // With a guest always there we are three before somebody joins, so one more up to 3 cannot come up here.
         questions: ranged('N9-more:recognize', [5]), layout: 'row', required: true, arriving: true },
-      { id: 'who-comes-along.miscount', what: 'Somebody counts us and may forget themselves. Is that right?',
-        questions: ranged('N4:check', [3, 5]), layout: 'row' },
-      { id: 'who-comes-along.way', what: 'The one passing by asks the way. The signpost shows the side; which way is it?',
-        questions: ['S3:apply'], layout: 'row' },
-      { id: 'who-comes-along.leaves', what: 'The one passing by goes on. How many will we be then, and how many are we now?',
+      { id: 'who-comes-along.leaves', what: 'Before we set off we sit on the bench, wet with dew, and the one passing by goes on. How many will we be then, and how many are we now? The guest wipes that many places dry.',
         questions: [...ranged('N9-fewer:predict', [3]), ...ranged('N9-fewer:recognize', [3])], layout: 'row', required: true, arriving: true },
+    ],
+  },
+  {
+    // The way to the mill (station 1c): a hiker asks the way to the mill. The signpost shows it lies to the left.
+    // Everybody turns round and looks the way the child looks; which way is left? The hiker walks it.
+    id: 'way-to-mill',
+    name: 'The way to the mill',
+    station: 'crossroads',
+    setting: 'way-to-mill',
+    twins: [],
+    guests: [1, 1],
+    ranges: [],
+    occasions: ['Good morning! A hiker is looking for the way.', 'Somebody wants to go to the mill.'],
+    parents: {
+      why: 'Left and right depend on where you look. With everybody facing the same way, your child finds the side that is named.',
+      tip: 'On a walk, stop at a fork and ask: Which way is left? Then walk that way together.',
+    },
+    open: [{ id: 'way-to-mill.wave', what: 'The friends wave to the hiker.' }],
+    end: 'the hiker is on the way',
+    events: [
+      { id: 'way-to-mill.way', what: 'The hiker asks the way to the mill; the signpost shows it goes left. Everybody faces the way the child looks. Which way is left? The hiker walks the way the child showed; the other way shows other places.',
+        questions: ['S3:apply'], layout: 'row', required: true },
     ],
   },
   {

@@ -15,22 +15,22 @@ const several = (w, sign) => [2, 3, 4].filter((k) => {
 });
 
 export default [
-  // Who comes along? World: how many friends are here (the player's character, Piko and the guest), and
-  // whether somebody passing by is with us right now.
+  // Pretzels for the way: how many friends are here (the player's character, Piko and the guest).
+  sequence({
+    activity: 'pretzels',
+    start: ({ guests }) => ({ friends: 2 + guests }),
+    samples: [{ guests: 1 }],
+    numberOf: (w) => w.friends,
+  }),
+  // Someone walks along. World: how many friends are here, and whether somebody passing by is with us right now.
   sequence({
     activity: 'who-comes-along',
-    most: 6,
     start: ({ guests }) => ({ friends: 2 + guests, visitor: false }),
     samples: [{ guests: 1 }, { guests: 1 }],
     numberOf: (w) => w.friends,
     situation: (w) => `${w.friends}${w.visitor ? ', visitor' : ''}`,
     when: {
-      // Somebody who counts us can only forget themselves when there are at least three.
-      'who-comes-along.miscount': (w) => w.friends >= 3,
-      // Only a guest greets: Piko always says the same, and the player's character does not greet by itself.
-      'who-comes-along.greet': (w) => w.friends >= 3,
       'who-comes-along.arrives': (w) => !w.visitor,
-      'who-comes-along.way': (w) => w.visitor,
       'who-comes-along.leaves': (w) => w.visitor,
     },
     then: {
@@ -41,10 +41,10 @@ export default [
     number: {
       'who-comes-along.arrives': (w) => w.friends + 1,
       'who-comes-along.leaves': (w) => w.friends - 1,
-      'who-comes-along.way': () => null,
-      'who-comes-along.greet': () => null,
     },
   }),
+  // The way to the mill: no number range.
+  sequence({ activity: 'way-to-mill', start: () => ({}), samples: [{}] }),
   // On the meadow. World: which animals, how many stand on the meadow, the most that fit, and the visit's number
   // range. Animals come and go in two steps: one (N9), then several (N16, N17). The number a question is about is
   // the larger of before and after ("one came, now there are four" is up to 5), and it stays in the visit's range.
