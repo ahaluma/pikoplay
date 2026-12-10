@@ -71,7 +71,7 @@ export default {
 
   // ---------- Weitergehen
   moveOn: [
-    [['a', 'Das war ein toller Sprung.'], ['p', 'Gehen wir noch einmal raus?'], ['a', 'Ja. Auf zur Kreuzung.']],
+    [['a', 'Hui, das ging aber tief runter.'], ['p', 'Gehen wir noch einmal raus?'], ['a', 'Ja. Auf zur Kreuzung.']],
     [['a', 'Das hat Spaß gemacht.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Wir gehen zur Kreuzung.']],
   ],
 };

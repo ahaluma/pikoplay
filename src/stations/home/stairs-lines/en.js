@@ -73,7 +73,7 @@ export default {
 
   // ---------- Going on
   moveOn: [
-    [['a', 'That was a great jump.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Back to the crossroads.']],
+    [['a', 'Whee, that was a long way down.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Back to the crossroads.']],
     [['a', 'That was fun.'], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };

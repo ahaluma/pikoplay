@@ -115,7 +115,7 @@ export default {
   yourCards: ["Now it's your turn.", "It's your turn again."],
   score: (me, piko) => `You have ${pairs(me)}. I have ${pairs(piko)}.`,
   cardsWon: {
-    me: { little: ['You have more pairs.'], middle: ['You found more pairs.', 'You remembered more cards.'], big: ['You found more pairs. You have a strong memory.', 'You remembered more cards than me.'], school: ['You found more pairs. Your memory works like a camera.', 'You remembered more cards than me.'] },
+    me: { little: ['You have more pairs.'], middle: ['You found more pairs.', 'You remembered more cards.'], big: ['You found more pairs.', 'You remembered more cards than me.'], school: ['You found more pairs.', 'You remembered more cards than me.'] },
     piko: { little: ['I have more pairs.'], middle: ['This time I was lucky.', 'This time I found more.'], big: ['This time I was lucky turning them over.', 'This time I found more. That can change quickly.'], school: ['This time I was lucky turning them over.', 'This time I found more. In this game, that can change quickly.'] },
     both: ['We have the same number of pairs.'],
   },

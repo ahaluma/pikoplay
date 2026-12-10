@@ -116,7 +116,7 @@ export default {
   yourCards: ['Jetzt bist du dran.', 'Du bist wieder dran.'],
   score: (me, piko) => `Du hast ${pairs(me)}. Ich habe ${pairs(piko)}.`,
   cardsWon: {
-    me: { little: ['Du hast mehr Paare.'], middle: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt.'], big: ['Du hast mehr Paare gefunden. Dein Gedächtnis ist stark.', 'Du hast dir mehr Karten gemerkt als ich.'], school: ['Du hast mehr Paare gefunden. Dein Gedächtnis arbeitet wie ein Fotoapparat.', 'Du hast dir mehr Karten gemerkt als ich.'] },
+    me: { little: ['Du hast mehr Paare.'], middle: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt.'], big: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt als ich.'], school: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt als ich.'] },
     piko: { little: ['Ich habe mehr Paare.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gefunden.'], big: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Bei diesem Spiel kann sich das schnell ändern.'] },
     both: ['Wir haben gleich viele Paare.'],
   },

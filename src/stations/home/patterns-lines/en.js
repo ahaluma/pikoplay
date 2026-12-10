@@ -43,7 +43,7 @@ export default {
 
   // ---------- Going on
   moveOn: [
-    [['a', 'Those were great snakes.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
+    [['a', 'Look at all the colourful snakes.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Off to the crossroads.']],
     [['a', "Phew, I'm all out of breath."], ['p', 'Where are we going now?'], ['a', "Let's go to the crossroads."]],
   ],
 };
