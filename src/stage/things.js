@@ -326,6 +326,14 @@ Object.assign(PICTURE, {
     for (let k = 1; k < parts; k++) lines += `<path d="M${-w} ${h / 2 - (h * k) / parts} h10 M${w} ${h / 2 - (h * k) / parts} h-10" stroke="#e0524a" stroke-width="2.5"/>`;
     return `<rect x="${-w}" y="${-h / 2}" width="${2 * w}" height="${h}" rx="5" fill="#ffe4a8" fill-opacity=".5" stroke="#d6668a" stroke-width="3"/>${sandIn(-w + 2, w - 2, h / 2 - 2, ((h - 4) * n) / parts)}${lines}`;
   },
+  // The old tyre under the seesaw, so that the side that goes down does not bump on the hard ground.
+  tyre: () => '<ellipse rx="17" ry="6" fill="#3b3b3b"/><ellipse rx="9" ry="2.6" fill="#7a6a55"/>',
+  // Piko's wing laid flat on a head at the measuring stick, across to the stick: at a height in character units,
+  // drawn from the foot of the stick like the stick's line (the backdrop scale 0.62 applied here).
+  'wing-level': (i = 177) => {
+    const y = -i * 0.62;
+    return `<path d="M-46 ${y} Q-20 ${y - 7} 6 ${y - 2} L4 ${y + 3} Q-20 ${y + 4} -46 ${y + 3}Z" fill="#a8825a" stroke="#6e5236" stroke-width="2"/><path d="M-30 ${y - 3} l4 6 M-16 ${y - 4} l4 7 M-2 ${y - 3} l3 6" stroke="#6e5236" stroke-width="1.5"/>`;
+  },
   'sand-cake': () => '<path d="M-18 10 L-14 -8 H14 L18 10Z" fill="#dcbf7a" stroke="#b08e4a" stroke-width="2.5"/><path d="M-14 -2 H14" stroke="#b08e4a" stroke-width="2" opacity=".6"/>',
 });
 
@@ -583,7 +591,7 @@ export const THING_SIZE = {
   cup: [32, 56], 'cup-wide': [52, 44], bottle: [36, 92], basket: [60, 40],
   slat: [26, 50], 'slat-small': [22, 28], 'board-new': [54, 56], 'slat-grey': [14, 28], 'bridge-box': [130, 30], 'bridge-box-open': [130, 70], mat: [40, 30], mark: [14, 12], 'slat-gap': [26, 50], 'slat-part': [50, 36], board: [28, 30], 'board-short': [28, 16], 'deck-hole': [30, 28],
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
-  seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12],
+  seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   'whole-apple': [16, 18], berries: [18, 14],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],

@@ -100,35 +100,36 @@ test('200 visits end with everybody off the seesaw and every question asked some
   assert.deepEqual([...asked].sort(), ['M1:recognize', 'M3:check', 'M3:predict', 'M3:recognize', 'M5:apply', 'M5:predict', 'M5:recognize', 'N12:do']);
 });
 
-test('the bucket the child picks fills the mould, and a friend counts each pour', async () => {
+test('the bucket the child picks fills the mould, and the other bucket fills a second one', async () => {
   let shown = 0;
   for (let seed = 1; seed <= 80; seed++) {
     const { stage, asked } = await run(seed, { answer: WRONG, first: 'M5:predict', age: 4 });
     if (!asked.includes('M5:predict')) continue;
     const text = said(stage);
-    if (text.includes('Four buckets. The mould is full.') && text.includes('With the big bucket, it only takes two.')) shown += 1;
+    if (text.includes("I'll take the small bucket.") && text.includes('Four small buckets, or two big ones. The big bucket is faster.')) shown += 1;
   }
   assert.ok(shown > 0, 'the small bucket never filled the mould');
 });
 
-test('the small bucket pours as often as the child says, then once more if a part is still empty', async () => {
+test('the small bucket pours as often as the child says; a part still empty is noticed, and we pour on together', async () => {
   let more = 0;
   for (let seed = 1; seed <= 80; seed++) {
     const answer = (spec, first) => (spec.kind === 'number' ? spec.options[0] : first(spec));
     const { stage, asked } = await run(seed, { answer, first: 'M5:apply', age: 6 });
     if (!asked.includes('M5:apply')) continue;
     const text = said(stage);
-    if (text.includes('One part is still empty. We pour again.')) more += 1;
+    if (text.includes('A part is still empty.') && text.some((t) => t.startsWith('Shall we pour on and count together?'))) more += 1;
   }
   assert.ok(more > 0, 'never poured again');
 });
 
-test('cakes the child puts on one pile are pushed across until all have the same', async () => {
+test('cakes the child puts on one pile are counted, moved, and in the end all have the same', async () => {
   let pushed = 0;
   for (let seed = 1; seed <= 60; seed++) {
-    const { stage, asked } = await run(seed, { first: 'N12:do', age: 5 });
+    const { stage, asked, after } = await run(seed, { first: 'N12:do', age: 5 });
     if (!asked.includes('N12:do')) continue;
-    if (said(stage).includes("This one has more. I'll push one across.")) pushed += 1;
+    assert.ok(after.piles.every((n) => n === after.piles[0]), `seed ${seed}: ${after.piles}`);
+    if (said(stage).some((t) => t.startsWith('Shall we count every pile?'))) pushed += 1;
   }
   assert.ok(pushed > 0, 'nobody pushed a cake across');
 });
