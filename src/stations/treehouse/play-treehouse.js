@@ -22,7 +22,8 @@ import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
 import * as colours from './colour-game.js';
-import { STAND, BELOW, HATCH, SLOT, NEST, TRACK_HIGH, HOLLOW, BOX, IN_TRAY, ROW, PAIR, PICTURES as P, SIZE } from './scene.js';
+import * as dice from './dice-game.js';
+import { STAND, BELOW, HATCH, SLOT, NEST, TRACK_HIGH, HOLLOW, BOX, IN_TRAY, ROW, DIE, PICTURES as P, SIZE } from './scene.js';
 
 // Arriving and the goodbye are the same as when tidying (tidy-lines/).
 const talk = (ctx, key) => storyTalk(ctx, HOUSE, key, { a: 'piko' });
@@ -95,9 +96,52 @@ async function playColours(ctx, target) {
   await colours.play(ctx, () => g.round >= at);
   return { vars: {} };
 }
+// The dice game (17d): the first rolls are played, and the game stops at one of the child's rolls, before the
+// piece moves: how many dots does the die show (N2 recognize)?
+async function playDice(ctx, target) {
+  await dice.setUp(ctx, target);
+  const g = ctx.v.game, at = 1 + Math.floor(ctx.random() * 2);
+  let mine = 0;
+  await dice.play(ctx, () => { mine += 1; return mine >= at; });
+  return { dots: g.rolled, from: g.at.me, vars: {} };
+}
+// Dots on the die, to count one by one (they are drawn on it).
+async function addDots(ctx, n) {
+  const at = ctx.stage.where?.('die') ?? DIE;
+  const ids = Array.from({ length: n }, (_, k) => `ddot-${k}`);
+  for (const [k, id] of ids.entries()) await ctx.stage.add(id, '', { x: at.x - 8 + (k % 3) * 8, y: at.y - 6 + Math.floor(k / 3) * 12 }, { size: [4, 4], layer: 'front' });
+  return ids;
+}
+// After the child's answer: the piece moves as many fields as the child said. When that is not what the die shows,
+// the guest wonders; 1. we count the dots together; 2. the piece goes back and moves field by field, counted.
+// Every time the result: "Three dots, three fields."
+async function revealDots(ctx, result) {
+  const g = ctx.v.game, { dots, from } = ctx.facts;
+  if (!dots) return;
+  // Not asked: the piece simply moves.
+  if (!result) { await dice.move(ctx, 'me', dots); return; }
+  const said = result?.mine && typeof result.value === 'number' ? result.value : null;
+  if (said !== null) await dice.move(ctx, 'me', said);
+  if (said !== dots) {
+    if (said !== null) await ctx.say(ctx.roles.includes('guest') ? 'guest' : 'piko', ctx.pick(L().guestWonders));
+    await ctx.lookTogether();
+    await piko(ctx, L().countDots);
+    const ids = await addDots(ctx, dots);
+    await dice.countAlong(ctx, ids, (i) => L().countWord(i + 1));
+    for (const id of ids) ctx.stage.remove(id);
+    await ctx.say('piko', L().dots(dots));
+    if (g.at.me !== from) { await piko(ctx, L().fieldByField); await dice.jump(ctx, 'me', from); }
+    g.winner = g.winner === 'me' ? null : g.winner;
+    const steps = Array.from({ length: Math.min(dots, g.fields - from) }, (_, k) => dice.fieldId(from + 1 + k));
+    await dice.countAlong(ctx, steps, (i) => L().countWord(i + 1), (i) => dice.hop(ctx, 'me', from + 1 + i));
+    if (g.at.me >= g.fields && !g.winner) g.winner = 'me';
+  }
+  await ctx.say('piko', L().dotsFields(dots));
+}
 events['play-treehouse.game'] = {
   async show(ctx) {
     const target = ctx.world?.target ?? 5, game = ctx.v.choice;
+    if (game === 'dice') return playDice(ctx, target);
     if (game === 'colours') return playColours(ctx, target);
     return game === 'cards' ? playCards(ctx, target) : game === 'beads' ? playBeads(ctx, target) : playBalls(ctx, target);
   },
@@ -105,6 +149,11 @@ events['play-treehouse.game'] = {
     ctx.facts.shift = Math.floor(ctx.random() * 3);
   },
   questions: {
+    'N2:recognize': (ctx) => (ctx.v.choice === 'dice' && ctx.facts.dots ? {
+      childOnly: true,
+      answer: { kind: 'number', options: numberCards(ctx.facts.dots, ctx.facts.shift ?? 1, { min: 1, max: ctx.v.game.faces }) },
+      correct: ctx.facts.dots, say: (n) => L().dotsSay(n), pointAt: () => 'die',
+    } : null),
     'N15:apply': (ctx) => (ctx.v.choice === 'balls' && ctx.facts.need ? {
       answer: { kind: 'number', options: numberCards(ctx.facts.need, ctx.facts.shift ?? 1, { min: 1, max: ctx.v.game.target }) },
       correct: ctx.facts.need, say: (n) => L().needSay(n), pointAt: () => 'tray-me',
@@ -122,6 +171,7 @@ events['play-treehouse.game'] = {
   },
   async reveal(ctx, result) {
     if (ctx.v.choice === 'colours') return;
+    if (ctx.v.choice === 'dice') return revealDots(ctx, result);
     if (ctx.v.choice === 'beads') {
       // Piko puts the beads back and counts them; without an answer to the question she asks it herself.
       await beads.pikoShows(ctx, result ? result.value : await beads.askHidden(ctx));
@@ -137,6 +187,46 @@ events['play-treehouse.game'] = {
     }
     await balls.play(ctx);
     await balls.finish(ctx);
+  },
+};
+
+// The dice game, from about 5 and a half (N18 apply): the game goes on to one of the child's rolls with the piece
+// a few fields on. "You are on the four. You rolled two. Where do you land?" The child taps a field, and the piece
+// goes there. When it is not the field: the guest wonders, the piece goes back, and we count on from the field it
+// stood on, field by field. Every time the result: "Four and two, six."
+events['play-treehouse.on'] = {
+  async show(ctx) {
+    const g = ctx.v.game;
+    await dice.play(ctx, () => g.at.me >= 2 && g.at.me + g.die < g.fields);
+    if (g.rolled == null || g.winner) return { vars: {} };
+    const from = g.at.me, m = g.rolled;
+    return { from, m, to: from + m, vars: { k: from, m } };
+  },
+  questions: {
+    'N18:apply': (ctx) => (ctx.v.choice === 'dice' && ctx.facts.to ? {
+      childOnly: true,
+      answer: { kind: 'pick', ids: [ctx.facts.to - 1, ctx.facts.to, ctx.facts.to + 1].filter((i) => i > ctx.facts.from && i <= ctx.v.game.fields).map(dice.fieldId) },
+      correct: dice.fieldId(ctx.facts.to), say: (id) => L().landSay(Number(id.split('-')[1])), pointAt: (id) => id,
+    } : null),
+  },
+  async reveal(ctx, result) {
+    const g = ctx.v.game, { from, m, to } = ctx.facts;
+    if (!to) return;
+    if (!result) { await dice.move(ctx, 'me', m); return; }
+    const tapped = result?.mine && typeof result.value === 'string' ? Number(result.value.split('-')[1]) : null;
+    if (tapped !== null) await dice.jump(ctx, 'me', tapped);
+    if (tapped !== to) {
+      if (tapped !== null) {
+        await ctx.say(ctx.roles.includes('guest') ? 'guest' : 'piko', ctx.pick(L().guestWondersOn));
+        await ctx.lookTogether();
+        await dice.jump(ctx, 'me', from);
+      }
+      await ctx.say('piko', L().countOnFrom(from));
+      const steps = Array.from({ length: m }, (_, k) => dice.fieldId(from + 1 + k));
+      await dice.countAlong(ctx, steps, (i) => L().countWord(from + 1 + i), (i) => dice.hop(ctx, 'me', from + 1 + i));
+    }
+    ctx.stage.point?.(dice.fieldId(to));
+    await ctx.say('piko', L().countOn(from, m, to));
   },
 };
 
@@ -345,6 +435,7 @@ export default {
     if (event === 'play-treehouse.left') return ctx.v.choice !== 'balls' || !ctx.v.game?.track?.length;
     if (event === 'play-treehouse.colour') return ctx.v.choice !== 'colours' || ctx.v.game?.winner || !ctx.v.game?.mix;
     if (event === 'play-treehouse.kept') return ctx.v.choice !== 'colours';
+    if (event === 'play-treehouse.on') return ctx.v.choice !== 'dice' || Boolean(ctx.v.game?.winner);
     if (event === 'play-treehouse.more') return ctx.v.choice === 'cards' ? !ctx.v.game?.more : !(ctx.v.choice === 'colours' && ctx.v.game?.rows) || ctx.v.game?.winner === 'both';
     return false;
   },
@@ -364,8 +455,9 @@ export default {
   },
   async end(ctx) {
     const { stage } = ctx;
-    const game = { cards, beads, colours }[ctx.v.choice] ?? balls;
-    if (ctx.v.game && !ctx.v.game.winner) { await game.play(ctx); await game.finish(ctx); }
+    const game = { cards, beads, colours, dice }[ctx.v.choice] ?? balls;
+    if (ctx.v.choice === 'dice' && ctx.v.game) await dice.finish(ctx);
+    else if (ctx.v.game && !ctx.v.game.winner) { await game.play(ctx); await game.finish(ctx); }
     for (const side of ['piko', 'me', 'guest']) stage.remove(`row-${side}`);
     await game.putAway(ctx);
     await talk(ctx, 'bye');

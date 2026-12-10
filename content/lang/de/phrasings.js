@@ -566,6 +566,12 @@ export default {
     big: ['Schau beide an. Wie oft passt der kleine in den großen?', 'Wie oft geht der kleine in den großen?'],
     school: ['Vergleiche beide. Wie oft passt der kleine in den großen?', 'Wie oft muss der kleine schütten, bis der große voll ist?'],
   },
+  'N18:apply': {
+    little: ['Die Figur steht auf Feld {k}. Sie geht {m} weiter. Wo landet sie?', 'Von Feld {k} aus {m} Felder weiter. Wo ist das?'],
+    middle: ['Die Figur steht auf Feld {k}. Sie geht {m} weiter. Wo landet sie?', 'Von Feld {k} aus {m} Felder weiter. Wo ist das?'],
+    big: ['Die Figur steht auf Feld {k} und geht {m} Felder weiter. Wo landet sie?', 'Zähl von Feld {k} aus weiter: {m} Felder. Wo ist das?'],
+    school: ['Die Figur steht auf Feld {k} und geht {m} Felder weiter. Wo landet sie?', 'Fang bei Feld {k} an und zähl {m} weiter. Welches Feld ist das?'],
+  },
   'N18:predict': {
     little: ['{n} sind da, und {k} kommen. Wie viele sind es dann?', 'Es sind schon {n}. Dann kommen {k}. Wie viele sind es dann?'],
     middle: ['{n} sind schon da. {k} kommen. Wie viele sind es dann?', 'Es sind {n}, und {k} kommen. Wie viele sind es dann?'],

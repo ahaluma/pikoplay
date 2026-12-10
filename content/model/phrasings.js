@@ -567,6 +567,12 @@ export default {
     big: ['Look at both. How often does the small one fit into the big one?', 'How often does the small one go into the big one?'],
     school: ['Compare both. How often does the small one fit into the big one?', 'How often does the small one have to pour until the big one is full?'],
   },
+  'N18:apply': {
+    little: ['The piece is on field {k}. It goes {m} on. Where does it land?', 'From field {k}, {m} fields on. Where is that?'],
+    middle: ['The piece is on field {k}. It goes {m} on. Where does it land?', 'From field {k}, {m} fields on. Where is that?'],
+    big: ['The piece is on field {k} and goes {m} fields on. Where does it land?', 'Count on from field {k}: {m} fields. Where is that?'],
+    school: ['The piece is on field {k} and goes {m} fields on. Where does it land?', 'Start at field {k} and count on {m}. Which field is that?'],
+  },
   'N18:predict': {
     little: ['{n} are there, and {k} come. How many are there then?', 'There are already {n}. Then {k} come. How many is that?'],
     middle: ['{n} are there already. {k} come. How many are there then?', 'There are {n}, and {k} come. How many are there then?'],

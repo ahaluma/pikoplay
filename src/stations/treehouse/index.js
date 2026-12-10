@@ -1,12 +1,13 @@
 // Piko's treehouse as the frame plays it: one visit of the planned activity, on the stage, through the visit
 // runner. The same contract as home (src/stations/home/index.js). It is a secret place (src/stations/index.js):
 // never on the signpost; Piko invites the child at the end of a day it ended itself (src/stations/home/go-out.js).
-// When the game is put away the guest is there too (17a); playing against Piko, only Piko and the player's character.
+// The guest of the day comes up too, when the game is put away (17a) and when we play (memory and the dice game
+// are for three).
 //
 //   play({ root, child, model, plan, speed, mute }) resolves to { state, brought, claims, treehouse }
 //   treehouse: what the treehouse remembers over the days, { stars, last } (the stars on the chalkboards, the game
 //   played last, so that nobody chooses the same one twice in a row, and how many colour games were played, so
-//   that who starts changes); the frame
+//   that who starts changes, and who won the dice game, who chooses the next game); the frame
 //   keeps it in child.memory.treehouse.
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
@@ -38,11 +39,11 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const scripted = new ScriptStage(stage, { backdrop: treehouseBackdrop(), toStage, scale: SCALE });
   const stars = JSON.parse(JSON.stringify(child.memory?.treehouse?.stars ?? {}));
   const last = child.memory?.treehouse?.last ?? null;
-  const visit = { ...plan, boards: stars, lastGame: last, colourGames: child.memory?.treehouse?.colourGames ?? 0 };
+  const visit = { ...plan, boards: stars, lastGame: last, colourGames: child.memory?.treehouse?.colourGames ?? 0, chooser: child.memory?.treehouse?.chooser ?? null };
   const result = await playVisit({
     model, sm, plan: visit, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
   });
   stage.hush();
-  return { state: result.state, brought: result.brought, claims: result.claims, treehouse: { ...(child.memory?.treehouse ?? {}), stars, last: visit.played ?? last, colourGames: visit.colourGames } };
+  return { state: result.state, brought: result.brought, claims: result.claims, treehouse: { ...(child.memory?.treehouse ?? {}), stars, last: visit.played ?? last, colourGames: visit.colourGames, chooser: visit.chooser ?? null } };
 }

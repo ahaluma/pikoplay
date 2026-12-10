@@ -45,6 +45,11 @@ const CHOICE = { x: [5.3, 7.9], y: 5.9 };
 // on the right, and the stars of the game lie in a row beside each bag.
 export const STRING = { x: 6.6, y: 5.7, gap: 0.55 };
 export const BAG = { me: { x: 3.2, y: 6.65 }, piko: { x: 10.0, y: 6.65 } };
+// The dice game (17d): a board with a start field (0) and n fields after it across the rug, the last the goal; the
+// die lies above it. Each one's piece stands on its field, a little apart from the others.
+export const DICE = { x: 6.6, y: 6.35, die: { x: 6.6, y: 5.25 } };
+const diceGap = (n) => (n > 8 ? 0.66 : 0.92);
+const PIECE = { me: [0, 0.24], guest: [-0.18, -0.2], piko: [0.18, -0.2] };
 
 export function layout() {
   const y = FLOOR * Q;
@@ -67,7 +72,8 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'pile:me', 'pile:piko', 'pile:guest'   the pairs found at memory      'row:me', 'row:piko', 'row:guest'   the rows afterwards
 //   'guess:0' to 'guess:2'         the colour buttons                     'choice:0', 'choice:1'   race or guess the colour
 //   'string'                       the string of beads                    'bag:me', 'bag:piko'   the bags to hide beads in
-export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'guess', 'choice', 'basket', 'ready', 'left', 'right'];
+//   'dice:board', 'dice:die'       the board and the die of the dice game (where its fields lie: fieldAt)
+export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'guess', 'choice', 'basket', 'ready', 'dice', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
@@ -96,6 +102,7 @@ export function place(name, L) {
   if (a === 'bag') return BAG[b] ? field(BAG[b].x, BAG[b].y, 0.6, 0.55) : null;
   if (a === 'guess') return index(3) ? field(GUESS.x + (i - 1) * GUESS.gap, GUESS.y, 0.4, 0.4) : null;
   if (a === 'choice') return index(2) ? field(CHOICE.x[i], CHOICE.y, 0.9, 0.7) : null;
+  if (a === 'dice') return b === 'board' ? field(DICE.x, DICE.y, 4.2, 0.45) : b === 'die' ? field(DICE.die.x, DICE.die.y, 0.4, 0.4) : null;
   if (a === 'basket' && b === undefined) return field(BASKET.x, BASKET.y, 0.8, 0.5);
   if (a === 'ready' && b === undefined) return field(READY.x, READY.y, 2.6, 0.35);
   if (a === 'board') return index(4) ? field(BOARDS[i], 1.45, 0.7, 0.55) : null;
@@ -230,28 +237,53 @@ function clothPicture(n = 5) {
 }
 // A colour button: a big ball of colour c in a light ring.
 const buttonPicture = (c = 0) => `<circle r="20" fill="#fffdf8" stroke="#8a6248" stroke-width="3"/><circle r="14" fill="${BALL_COLOURS[c % 3]}"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity=".6"/>`;
-// The two games at the machine to choose from: the race (two trays filling up) and guessing the colour (three balls
-// and a question mark).
+// The two games in a box to choose from: at the machine the race (two trays filling up) and guessing the colour
+// (three balls and a question mark); in the box of cards memory (two cards face up) and the dice game (a die and a
+// piece).
 function choicePicture(kind = 'race') {
   const card = '<rect x="-46" y="-36" width="92" height="72" rx="12" fill="#fffdf8" stroke="#8a6248" stroke-width="4"/>';
+  if (kind === 'cards') return `${card}<g transform="translate(-16 0) scale(.9)">${cardPicture(2)}</g><g transform="translate(16 0) scale(.9)">${cardPicture(2)}</g>`;
+  if (kind === 'dice') return `${card}<g transform="translate(-14 4)">${diePicture(3)}</g><g transform="translate(22 6) scale(1.1)">${piecePicture('me')}</g>`;
   if (kind === 'race') {
     const tray = (y, c, n) => `<rect x="-36" y="${y - 10}" width="72" height="20" rx="9" fill="#c9955c" stroke="${BALL_COLOURS[c]}" stroke-width="3"/>${Array.from({ length: n }, (_, j) => `<circle cx="${-26 + j * 13}" cy="${y}" r="6" fill="${BALL_COLOURS[c]}"/>`).join('')}`;
     return card + tray(-12, 0, 4) + tray(14, 1, 3);
   }
   return `${card}${[0, 1, 2].map((c) => `<circle cx="${-24 + c * 24}" cy="14" r="10" fill="${BALL_COLOURS[c]}"/>`).join('')}<text x="0" y="-6" font-size="30" font-weight="bold" text-anchor="middle" fill="#8a6248" font-family="sans-serif">?</text>`;
 }
+// The dice game: a die showing d dots (1 to 6), the board with n fields after the start (numbered, the goal with a
+// flag), and a piece in its owner's colour (the child blue, Piko red, the guest yellow).
+const diePicture = (d = 1) => `<rect x="-15" y="-15" width="30" height="30" rx="6" fill="#fffdf8" stroke="#8a6248" stroke-width="3"/>${(DOTS[d] ?? []).map(([x, y]) => `<circle cx="${(x * 0.8).toFixed(1)}" cy="${(y * 0.8).toFixed(1)}" r="3" fill="#3a3a3a"/>`).join('')}`;
+function diceBoardPicture(n = 8) {
+  const g = diceGap(n) * Q, w = n * g + g, s = g * 0.84;
+  let fields = '';
+  for (let i = 0; i <= n; i += 1) {
+    const x = -w / 2 + g / 2 + i * g;
+    const fill = i === 0 ? '#9fd8b8' : i === n ? '#ffe066' : '#fffdf8';
+    fields += `<rect x="${(x - s / 2).toFixed(1)}" y="${(-s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="6" fill="${fill}" stroke="#8a6248" stroke-width="2.5"/>`;
+    if (i > 0 && i < n) fields += `<text x="${x.toFixed(1)}" y="7" font-size="18" text-anchor="middle" fill="#8a6248" font-family="sans-serif">${i}</text>`;
+  }
+  const flag = `<g transform="translate(${(w / 2 - g / 2).toFixed(1)} 0)"><path d="M-4 14 V-16" stroke="#6e4429" stroke-width="3"/><path d="M-4 -16 L12 -10 L-4 -4Z" fill="#e0524a"/></g>`;
+  return `<rect x="${-w / 2 - 6}" y="${-s / 2 - 8}" width="${w + 12}" height="${s + 16}" rx="12" fill="#c9955c" stroke="#8a6248" stroke-width="4"/>${fields}${flag}`;
+}
+const PIECE_COLOURS = { me: BALL_COLOURS[0], piko: BALL_COLOURS[1], guest: BALL_COLOURS[2] };
+const piecePicture = (side = 'me') => `<ellipse cy="13" rx="10" ry="3" fill="#3b241633"/><path d="M-8 12 Q-8 2 -4 -2 Q-8 -8 0 -13 Q8 -8 4 -2 Q8 2 8 12Z" fill="${PIECE_COLOURS[side] ?? PIECE_COLOURS.me}" stroke="#00000033" stroke-width="2"/>`;
 const starPicture = () => '<path transform="scale(1.1)" d="M0 -10 L3 -3 L10 -3 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -3 L-3 -3Z" fill="#ffe066" stroke="#c99a12" stroke-width="1.5" stroke-linejoin="round"/>';
 
 export const TREEHOUSE_PICTURES = {
   ball: ballPicture, card: cardPicture, bead: beadPicture, box: boxPicture, track: trackPicture, machine: machinePicture, tray: trayPicture, stars: starsPicture,
   string: stringPicture, bag: bagPicture, cloth: clothPicture, star: starPicture, button: buttonPicture, choice: choicePicture,
+  die: diePicture, diceBoard: diceBoardPicture, piece: piecePicture,
 };
 export const TREEHOUSE_SIZE = {
   ball: [16, 16], card: [19, 25], bead: [13, 13], box: [40, 28], track: (n) => [((n - 1) * TRACK.gap * Q + 44) / 2, 22],
   machine: [46, 62], tray: (n) => [5 * TRACK.gap * Q / 2 + 12, (n > 5 ? 2 : 1) * 15 + 7], stars: [37, 27],
   string: (n) => [stringWidth(n) / 2, 8], bag: [28, 30], cloth: (n) => [(stringWidth(n) + 30) / 2, 24], star: [12, 12],
   button: [22, 22], choice: [48, 38],
+  die: [16, 16], diceBoard: (n) => [((n + 1) * diceGap(n) * Q + 12) / 2, (diceGap(n) * Q * 0.84 + 16) / 2], piece: [10, 14],
 };
+// The dice game: where field i of a board of n lies, and where the piece of a side stands on it.
+export const fieldAt = (i, n) => ({ x: (DICE.x + (i - n / 2) * diceGap(n)) * Q, y: DICE.y * Q });
+export const pieceAt = (side, i, n) => { const f = fieldAt(i, n), [dx, dy] = PIECE[side] ?? PIECE.me; return { x: f.x + dx * Q, y: f.y + dy * Q }; };
 // Where hollow j of a track of n lies (high: the track where the machine stood).
 // Where ball k lies ready in front of the track (17a), up to eight in a row.
 export const readyAt = (k) => ({ x: (READY.x + (k - 3.5) * READY.gap) * Q, y: READY.y * Q });

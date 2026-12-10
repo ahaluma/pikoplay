@@ -926,7 +926,9 @@ export default [
       // The game; after the ball machine the balls go back into the track (and how many are still missing), after
       // memory for three the pairs of the child and the guest lie in two rows (17b: who has more, how many more).
       // Guessing the colour: before a guess (colour), afterwards the balls kept in two rows (kept, more).
-      ['play-treehouse.game', 'play-treehouse.colour', 'play-treehouse.kept', 'play-treehouse.back', 'play-treehouse.left', 'play-treehouse.more'],
+      // The dice game (17d): how many dots at a roll of the child (game), from about 5 and a half where the piece
+      // lands, counting on (on).
+      ['play-treehouse.game', 'play-treehouse.on', 'play-treehouse.colour', 'play-treehouse.kept', 'play-treehouse.back', 'play-treehouse.left', 'play-treehouse.more'],
     ],
     parents: {
       why: 'A game against each other, and a short talk afterwards: who has more, how many more, how many are missing?',
@@ -935,8 +937,10 @@ export default [
     open: [],
     end: 'a game was played, the game is back in its box on the shelf, and the player has climbed down',
     events: [
-      { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory for three (the child, the guest and Piko; a pair found gives another go): afterwards the pairs of the child and the guest lie in two rows, one wide apart, and the guest says it has more; who has more pairs? Every pick is played out: Piko lays the pairs one to one; after a pick that does not fit we look together first and the child picks again; Piko says the result and the guest names its mistake. Hiding beads: Piko hid some under a cloth; how many did she hide?',
-        questions: [...ranged('N15:apply', [5, 10]), ...ranged('N8-more:recognize', [5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
+      { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory for three (the child, the guest and Piko; a pair found gives another go): afterwards the pairs of the child and the guest lie in two rows, one wide apart, and the guest says it has more; who has more pairs? Every pick is played out: Piko lays the pairs one to one; after a pick that does not fit we look together first and the child picks again; Piko says the result and the guest names its mistake. Hiding beads: Piko hid some under a cloth; how many did she hide? The dice game (17d; the child, the guest and Piko, whoever reaches the goal first chooses the game next time): at a roll of the child, how many dots does the die show? The piece moves as many fields as the child says; when that is not the dots, the guest wonders, we count the dots together, then the piece goes back and moves field by field, counted.',
+        questions: ['N2:recognize', ...ranged('N15:apply', [5, 10]), ...ranged('N8-more:recognize', [5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
+      { id: 'play-treehouse.on', what: 'The dice game, from about 5 and a half: your piece is on the four and you rolled two; where do you land? The child taps a field and the piece goes there; when it is not the field, the guest wonders, the piece goes back and we count on from the four, field by field.',
+        questions: ['N18:apply'], layout: 'track' },
       { id: 'play-treehouse.back', what: 'After the ball machine: the balls go back into the ball track. Put this many in.',
         questions: ranged('N5:do', [3, 5]), layout: 'track' },
       { id: 'play-treehouse.left', what: 'Only after the balls went back: Piko adds hers, and places stay empty. How many balls are still missing?',

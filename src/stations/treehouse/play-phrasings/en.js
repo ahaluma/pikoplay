@@ -2,6 +2,12 @@
 // baumhaus/saetze.en.js: ku.noch, d.legst, d.fehlen) where they fit the rules. Two questions have the same type
 // (how many are missing): at the machine (game) and afterwards in the track (left).
 export const machine = {
+  'N2:recognize': {
+    little: ['How many dots does the die show?', 'How many dots are on the die?'],
+    middle: ['How many dots does the die show?', 'Look at the die. How many dots?'],
+    big: ['How many dots did you roll?', 'Look at the die. How many dots does it show?'],
+    school: ['How many dots did you roll?', 'One look at the die: how many dots?'],
+  },
   'N15:recognize': {
     little: ['How many beads did I hide?', 'How many beads in my bag?'],
     middle: ['How many beads did I hide?', 'Look at the string. How many beads did I hide?'],
@@ -64,5 +70,13 @@ export const kept = {
     middle: ['Who kept more balls?', 'Look at the rows. Who has more balls?'],
     big: ['Look at both rows. Who kept more balls?', 'Who has more balls, you or me?'],
     school: ['Compare the two rows. Who kept more balls?', 'Who kept more balls, you or me?'],
+  },
+};
+export const on = {
+  'N18:apply': {
+    little: ['You are on field {k}. You rolled {m}. Where do you land?', 'The die shows {m}. Where does your piece go?'],
+    middle: ['You are on field {k}. You rolled {m}. Where do you land?', 'The die shows {m}. Where does your piece go?'],
+    big: ['You are on field {k}. You rolled {m}. Where do you land?', 'Your piece is on field {k}, and the die shows {m}. Which field does it go to?'],
+    school: ['You are on field {k} and rolled {m}. Where do you land?', 'Your piece is on field {k}, and the die shows {m}. Which field does it reach?'],
   },
 };

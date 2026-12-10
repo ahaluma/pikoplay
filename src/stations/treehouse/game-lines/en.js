@@ -2,11 +2,12 @@
 // treehouse (js/stationen/baumhaus/saetze.en.js: heute.*, ku.*, ta.*, d.*, me.*, w.*, pe.*) where there is a line; the owl is
 // Piko here. The same keys as game-lines/de.js. Only Piko and the player's character are in the treehouse; the
 // player's character only says what the child answers.
+import { word, Word } from '../../../play/visit.js';
 export default {
   words: { things: 'balls', singular: { balls: 'ball', beads: 'bead' } },
   things: { balls: 'balls', pairs: 'pairs', beads: 'beads' },
   // ---------- A game (Eulentour heute.*)
-  today: { balls: "Today we'll use the balls.", cards: "Today we'll use the cards.", beads: "Today we'll use the beads.", colours: "Today we'll guess colours." },
+  today: { balls: "Today we'll use the balls.", cards: "Today we'll use the cards.", beads: "Today we'll use the beads.", colours: "Today we'll guess colours.", dice: "Today we'll play the dice game." },
   // ---------- The ball machine (Eulentour ku.*)
   rules: {
     little: ['Blue for you. Red for me.'],
@@ -74,7 +75,7 @@ export default {
   },
   // ---------- Which game (Eulentour w.*)
   which: ['Which game shall we play?'],
-  take: { balls: "I'll take the balls.", cards: "I'll take the cards.", beads: "I'll take the beads.", colours: 'I want to guess colours.' },
+  take: { balls: "I'll take the balls.", cards: "I'll take the cards.", beads: "I'll take the beads.", colours: 'I want to guess colours.', dice: "I'll take the dice game." },
   then: ["Then we'll play that."],
   starBoth: ['We both get a star.', 'A star goes on the board for each of us.'],
   // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
@@ -126,6 +127,32 @@ export default {
     : `You have ${pairsN(me)}, I have ${pairsN(other)}. ${kind === 'me' ? 'You have more.' : kind === 'other' ? 'I have more.' : 'We both have the same.'}`),
   myPairs: (n) => `I have ${pairsN(n)}.`,
   guestMost: ['{who} found the most pairs.'],
+  // ---------- The dice game (17d)
+  takeBox: { 0: "I'll take the balls.", 1: "I'll take the box with the cards." },
+  cardsOrDice: ['Shall we play memory or the dice game?', 'There are two games in the box. Memory or the dice game?'],
+  iChoose: ['I won the dice game, so I get to choose.', 'I may choose today.'],
+  youChoose: ['You won the dice game. You get to choose.', 'Today you choose.'],
+  diceRule: {
+    little: ['We roll the die and move that many fields.'],
+    middle: ['We roll the die and move that many fields.'],
+    big: ['We roll the die. As many dots, as many fields the piece moves on.'],
+    school: ['We roll the die. As many dots as it shows, that many fields the piece moves on.'],
+  },
+  diceWin: ['Whoever reaches the goal first chooses the game next time.'],
+  youRoll: ['Your turn to roll.', 'Tap, and the die rolls.'],
+  iRoll: ['My turn to roll.', "I'll roll."],
+  diceWon: { me: ['You are at the goal first. Next time you choose the game.'], piko: ['I am at the goal first. Next time I choose the game.'], guest: ['I am at the goal first! Next time I choose.'] },
+  dotsSay: (n) => (n === 1 ? 'One dot.' : `${Word(n)} dots.`),
+  dots: (n) => (n === 1 ? 'One dot.' : `${Word(n)} dots.`),
+  dotsFields: (n) => (n === 1 ? 'One dot, one field.' : `${Word(n)} dots, ${word(n)} fields.`),
+  landSay: (i) => `On field ${word(i)}.`,
+  countOn: (k, m, to) => `${Word(k)} and ${word(m)}, ${word(to)}.`,
+  guestWonders: ['Hm, does the die show that many dots?', 'Were there that many dots?'],
+  guestWondersOn: ['Hm, was that the right number of fields?', 'Did it go that many fields?'],
+  countDots: ["Shall we count the dots together?", "Let's count the dots together."],
+  fieldByField: ['Back again, and now field by field.', 'The piece goes back. Now we move field by field.'],
+  countOnFrom: (k) => `You are on field ${word(k)}. We count on from there.`,
+  countWord: (n) => `${Word(n)}.`,
   // ---------- Hiding beads (Eulentour pe.*)
   beadsOn: (n) => `There are ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? n} beads on the string.`,
   cover: {
@@ -160,7 +187,7 @@ export default {
   },
   // ---------- Guess the colour (new, the user's idea of 9 December 2026; not from Eulentour)
   raceOrColours: ['Shall we play the race or guess colours?', 'There are two games in the box. Shall we play the race or guess colours?'],
-  takeMachine: { balls: 'I want to play the race.', colours: 'I want to guess colours.' },
+  takeMachine: { balls: 'I want to play the race.', colours: 'I want to guess colours.', cards: 'I want to play memory.', dice: 'I want to play the dice game.' },
   colourRule: {
     little: ['We guess the colour. If you guess right, you keep the ball.'],
     middle: ['We guess which colour comes out. Whoever guesses right keeps the ball.'],
