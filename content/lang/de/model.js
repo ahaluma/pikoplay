@@ -146,8 +146,8 @@ export const activities = {
   },
   'frog-pond': {
     name: 'Dem kleinen Frosch nach Hause helfen',
-    why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, die nächste liegt eins weiter, und eine größere Zahl liegt weiter vorne. Vor- und Zurückhüpfen ist Dazutun und Wegnehmen, noch ganz ohne Plus und Minus.',
-    tip: 'Hüpfen Sie über Pflastersteine oder Treppenstufen und zählen Sie mit: Wo bist du nach zwei weiteren? Wie viele fehlen noch bis oben?',
+    why: 'Seerosen mit Zahlen sind ein Zahlenstrahl: Jede Zahl hat ihren Platz, und die nächste liegt eins weiter. Wie viele Sprünge noch fehlen, heißt: bis zum Ziel weiterzählen.',
+    tip: 'Hüpfen Sie über Pflastersteine oder Treppenstufen und zählen Sie mit: Wie viele fehlen noch bis oben?',
   },
   'seesaw-sandpit': {
     name: 'An der Wippe und im Sandkasten',

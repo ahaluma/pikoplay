@@ -53,12 +53,8 @@ export default [
     samples: [{ range: 3 }, { range: 5 }, { range: 10 }],
     numberOf: (w) => w.home,
     number: {
-      'frog-pond.name': () => null,
       'frog-pond.further': () => null,
       'frog-pond.find': () => null,
-      'frog-pond.read': () => null,
-      'frog-pond.leaf': () => null,
-      'frog-pond.bigger': () => null,
     },
   }),
   // At the seesaw and the sandpit. Comparing weight and length and measuring with buckets have no number range,

@@ -487,45 +487,23 @@ export default [
     ranges: [5, 10],
     occasions: ['Somebody is croaking at the pond. A little frog cannot find home.', 'A very small frog sits on a lily pad and looks sad.'],
     orders: [
-      // Pip hops along the lily pads, a number track, from 0 to his home: counting along first, then reading and
-      // finding numbers, then hopping forward and back, and at last how many hops are still missing to get home.
-      // His name comes first: Piko names him, and once the pattern is suspected, is today's name right?
-      ['frog-pond.name', 'frog-pond.count', 'frog-pond.further', 'frog-pond.find', 'frog-pond.read', 'frog-pond.leaf', 'frog-pond.bigger',
-        'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
-      // For the hopping (Eulentour's first-grade level): finding a number first, then forward, the fly, back and
-      // home, so a visit of five scenes reaches them.
-      ['frog-pond.name', 'frog-pond.find', 'frog-pond.forward', 'frog-pond.fly', 'frog-pond.back', 'frog-pond.tired'],
+      // Pip hops along the lily pads, a number track, from 0 to his home: one pad further each time, the numbers
+      // (up, from 5), and the main task last: how many hops are still missing to get home?
+      ['frog-pond.further', 'frog-pond.find', 'frog-pond.tired'],
     ],
     parents: {
-      why: 'Lily pads with numbers are a number track: each number has its place, the next one is one further, and a bigger number lies further along. Hopping forward and back is adding and taking away before any plus or minus sign.',
-      tip: 'Hop along paving stones or stairs and count the steps: Where will you be after two more? How many are still missing to the top?',
+      why: 'Lily pads with numbers are a number track: each number has its place, and the next one is one further. How many hops are still missing is counting on to a goal.',
+      tip: 'Hop along paving stones or stairs and count the steps: How many are still missing to the top?',
     },
     open: [{ id: 'frog-pond.home', what: 'Pip hops home; he and his mum dive into the water.' }],
     end: 'Pip is home and dived with his mum',
     events: [
-      { id: 'frog-pond.name', what: 'Piko calls the baby frog by a name, a different one on each visit, in a pattern. Once the pattern is suspected, the guest says his name for today. Is that right?',
-        questions: ['P3:check', 'P5:check'], layout: 'row', required: true },
-      { id: 'frog-pond.count', what: 'The guest counts the pads while Pip hops and calls the number to his mum, and sometimes skips one. Did they count right? His mum looks where it was called.',
-        questions: ranged('N3:check', [5, 10]), layout: 'row' },
       { id: 'frog-pond.further', what: 'Pip hops one pad further each time; we count along. Where does he hop now?',
         questions: ['N10:predict'], layout: 'row' },
-      { id: 'frog-pond.find', what: 'Pip does not know where to go. Where is the lily pad with the four?',
+      { id: 'frog-pond.find', what: 'Up, from 5: Pip does not know where to go. Where is the lily pad with the four?',
         questions: ['N20:do'], layout: 'row' },
-      { id: 'frog-pond.read', what: 'A fly lures Pip a little further. Which pad is he on now?',
-        questions: ['N20:recognize'], layout: 'row' },
-      { id: 'frog-pond.leaf', what: 'The wind blows a leaf onto a pad. Which number is under the leaf?',
-        questions: ['N10:recognize'], layout: 'row', hidden: true },
-      { id: 'frog-pond.bigger', what: 'Flies buzz up ahead. Where is a number bigger than the one Pip is on?',
-        questions: ['N10:do'], layout: 'row' },
-      // One pad first (one more, one fewer), later more (adding, taking away): decided 9 December 2026.
-      { id: 'frog-pond.forward', what: 'Somebody calls: hop two pads forward! Where will Pip land?',
-        questions: [...ranged('N9-more:predict', [5, 10]), ...ranged('N16:predict', [5, 10])], layout: 'row' },
-      { id: 'frog-pond.fly', what: 'A fly sits further along. How many hops does Pip need to the fly?',
-        questions: ranged('N15:recognize', [5, 10]), layout: 'row' },
-      { id: 'frog-pond.back', what: 'A fly buzzes behind Pip. Hop two pads back! Where will he land?',
-        questions: [...ranged('N9-fewer:predict', [5, 10]), ...ranged('N17:predict', [5, 10])], layout: 'row' },
-      { id: 'frog-pond.tired', what: 'Pip is tired. How many hops are still missing to get home? Then he hops home.',
-        questions: ranged('N15:apply', [5, 10]), layout: 'row' },
+      { id: 'frog-pond.tired', what: 'Pip is tired. How many hops are still missing to get home? He hops that many; then how far is it still, then pad by pad.',
+        questions: ranged('N15:apply', [5, 10]), layout: 'row', required: true },
     ],
   },
   {
