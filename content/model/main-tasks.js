@@ -275,7 +275,9 @@ export default [
     ranges: [3, 5],
     start: [[0, 3], [5, 5]],
     top: [[0, 3], [5, 5]],
-    up: [],
+    up: [
+      { event: 'ice-cream-van.pay', age: 6, after: 5 },
+    ],
     played: true,
   },
   {

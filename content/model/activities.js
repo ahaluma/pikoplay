@@ -526,6 +526,8 @@ export default [
     events: [
       { id: 'ice-cream-van.cones', what: 'The music is too loud, so we order with our fingers: which hand shows how many cones we want (or the guest holds up a hand and asks)? From 5 the children behind us ask us to order for them too. The seller puts that many cones in, everybody takes one. If one has none or a cone is left: how many are we; we count us together; at last Piko holds up her hand and counts us.',
         questions: ['N13:recognize', 'N13:check', ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
+      { id: 'ice-cream-van.pay', what: 'From 6: every ice cream costs two euros, and today the child pays. Piko lays three little heaps of her money on the counter, one exactly right and the others one euro more or less: which money do we give, or how much money is this heap? Piko counts the heap aloud as it goes to the seller: too little and the seller waits, too much and a euro comes back; then the right heap. "Three ice creams, six euros."',
+        questions: ['G10:predict', 'G10:recognize'], layout: 'row' },
     ],
   },
   {

@@ -797,6 +797,19 @@ export default {
     big: ['{n} {things}, two in each group. How many are left over?', 'Two in each group. How many {things} are left over?'],
     school: ['There are {n} {things}, two in each group. How many are left over?', 'Two in each group. How many of the {n} {things} are left over?'],
   },
+  // G10 money: little heaps of coins up to ten.
+  'G10:predict': {
+    little: ['We need {n} euros. Which money is right?', 'Which money is {n} euros?'],
+    middle: ['We need {n} euros. Which money is right?', 'Which heap is exactly {n} euros?'],
+    big: ['It costs {n} euros. Which heap is exactly right?', 'Which money is exactly {n} euros?'],
+    school: ['It costs {n} euros. Which heap is exactly {n} euros?', 'Which money do we give for {n} euros?'],
+  },
+  'G10:recognize': {
+    little: ['How much money is this?', 'How much money is here?'],
+    middle: ['How much money is this?', 'Look at these coins. How much money is it?'],
+    big: ['Look at these coins. How much money is it?', 'How much money is in this heap?'],
+    school: ['Look at the coins and notes. How much money is it?', 'How much money is in this heap?'],
+  },
   'G8:predict': {
     little: ['Will it roll down?', 'Does it roll?'],
     middle: ['Will this block roll down the slope?', 'Look at the block. Will it roll?'],

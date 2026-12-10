@@ -85,7 +85,7 @@ test('200 visits end with a cone for each of us, the same scoops for all, on the
     assert.ok(r.after.seller && !r.after.ours.includes(r.after.seller), `seed ${seed}: the seller is one of us`);
     assert.ok(r.after.kids <= KIDS, `seed ${seed}`);
   }
-  assert.deepEqual([...asked].sort(), ['N13:check', 'N13:recognize', 'N4:do', 'N6:recognize']);
+  assert.deepEqual([...asked].sort(), ['G10:predict', 'G10:recognize', 'N13:check', 'N13:recognize', 'N4:do', 'N6:recognize']);
 });
 
 // Choosing a flavour is no maths: the seller answers it, not Piko.
@@ -168,4 +168,22 @@ test('the seller: the polar bear, else the bear, else the kangaroo, else any fre
   assert.equal(sellerFor(ctx, ['polarbear', 'piko', 'bear']), 'kangaroo');
   const any = sellerFor(ctx, ['polarbear', 'piko', 'bear', 'kangaroo']);
   assert.ok(any && !['polarbear', 'piko', 'bear', 'kangaroo', 'smiley'].includes(any), any);
+});
+
+test('paying (G10, up from 6): the heap goes to the seller, too little or too much shows, and Piko says the result once', async () => {
+  let paid = 0, little = 0, much = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const r = await run(seed, { age: 6, answer: (spec, first) => (spec.kind === 'pick' && spec.ids[0] === 'heap-0' ? spec.ids[seed % 3] : spec.kind === 'number' ? spec.options[seed % 3] : first(spec)) });
+    if (!r.events.includes('ice-cream-van.pay')) continue;
+    paid += 1;
+    const t = r.said.filter((l) => l.text).map((l) => l.text);
+    assert.equal(t.filter((x) => /^Three ice creams, six euros\.$/.test(x)).length, 1, `seed ${seed}: ${t.slice(-12).join(' | ')}`);
+    if (t.some((x) => /not quite enough|A little more/.test(x))) little += 1;
+    if (t.some((x) => /one back|euro back/.test(x))) much += 1;
+    // Piko does not pay a second time.
+    assert.ok(!t.includes("I'll pay.") && !t.includes("And I'll pay."), `seed ${seed}`);
+  }
+  assert.ok(paid > 15 && little > 2 && much > 2, `paid ${paid}, too little ${little}, too much ${much}`);
+  // Not for the younger ones without a plan that asks for it.
+  for (let seed = 1; seed <= 10; seed++) assert.ok(!(await run(seed, { age: 5 })).events.includes('ice-cream-van.pay'));
 });

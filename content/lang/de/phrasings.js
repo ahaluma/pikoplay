@@ -797,6 +797,19 @@ export default {
     big: ['{n} {things}, zwei in jede Gruppe. Wie viele bleiben übrig?', 'Zwei in jede Gruppe. Wie viele {things} bleiben übrig?'],
     school: ['Es sind {n} {things}, zwei in jede Gruppe. Wie viele bleiben übrig?', 'Zwei in jede Gruppe. Wie viele der {n} {things} bleiben übrig?'],
   },
+  // G10 Geld: kleine Häufchen Münzen bis zehn.
+  'G10:predict': {
+    little: ['Wir brauchen {n} Euro. Welches Geld passt?', 'Welches Geld sind {n} Euro?'],
+    middle: ['Wir brauchen {n} Euro. Welches Geld passt?', 'Welches Häufchen sind genau {n} Euro?'],
+    big: ['Es kostet {n} Euro. Welches Häufchen passt genau?', 'Welches Geld sind genau {n} Euro?'],
+    school: ['Es kostet {n} Euro. Welches Häufchen sind genau {n} Euro?', 'Welches Geld geben wir für {n} Euro?'],
+  },
+  'G10:recognize': {
+    little: ['Wie viel Geld ist das?', 'Wie viel Geld liegt hier?'],
+    middle: ['Wie viel Geld ist das?', 'Schau dir die Münzen an. Wie viel Geld ist es?'],
+    big: ['Schau dir die Münzen an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
+    school: ['Schau dir Münzen und Scheine an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
+  },
   'G8:predict': {
     little: ['Rollt er hinunter?', 'Rollt der Block?'],
     middle: ['Rollt dieser Block die Schräge hinunter?', 'Schau dir den Block an. Rollt er?'],
