@@ -117,6 +117,8 @@ export const STICK_FOOT = (() => { const p = at('stick'); return { x: p.x + 0.55
 export const SAND = [at('sand:0'), at('sand:1'), at('sand:2')];
 export const HEAP = at('heap');
 export const MOULD = at('mould');
+export const MOULD2 = at('mould2');
+export const TYRE = [at('tyre:0'), at('tyre:1')];
 export const BUCKET = [at('bucket:0'), at('bucket:1')];
 export const OVER = { mould: at('over:mould'), bucket: at('over:bucket') };
 export const CAKE = Array.from({ length: 6 }, (_, i) => at(`cake:${i}`));
@@ -125,5 +127,6 @@ export const SHARE = (r, j) => at(`share:${r}:${j}`);
 export const SEESAW_PICTURES = {
   seesaw: (down = null) => thingPicture('seesaw', down === null ? 0 : down + 1), line: (h) => thingPicture('stick-line', h),
   bucket: (cap, n) => thingPicture('bucket', cap * 10 + n), mould: (parts, n) => thingPicture('mould', parts * 10 + n), cake: () => thingPicture('sand-cake'),
+  tyre: () => thingPicture('tyre'), wing: (h) => thingPicture('wing-level', h),
 };
-export const SEESAW_SIZE = { seesaw: THING_SIZE.seesaw, line: THING_SIZE['stick-line'], bucket: THING_SIZE.bucket, mould: THING_SIZE.mould, cake: THING_SIZE['sand-cake'], spot: [60, 30] };
+export const SEESAW_SIZE = { seesaw: THING_SIZE.seesaw, line: THING_SIZE['stick-line'], bucket: THING_SIZE.bucket, mould: THING_SIZE.mould, cake: THING_SIZE['sand-cake'], tyre: THING_SIZE.tyre, wing: THING_SIZE['wing-level'], spot: [60, 30] };

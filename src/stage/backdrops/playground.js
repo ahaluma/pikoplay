@@ -73,6 +73,8 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'bin'       the bin by the bench                    'served:1'  whoever was served, in front of the van
 //   'pad:4'     the lily pad with the 4 (of 0 to 10)       'pad5:4'   the same when the pads go from 0 to 5
 //   'buzz'      where a fly comes from (top right)          'wind:0', 'wind:1'  where a leaf blows from, and to
+//   'tyre:0', 'tyre:1'  the old tyre under the left or right end of the seesaw
+//   'mould2'    a second mould, in front of the first
 //   'seesaw'    the seesaw's pivot                          'ride:0:down'  whoever sits on side 0 (left) when it is
 //               down ('up', 'level'); 'ride:1:in:up' a second rider on side 1, nearer the middle
 //   'by:0', 'by:1'  beside the seesaw, before sitting down    'stick'   at the measuring stick
@@ -86,7 +88,7 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //               the 5 steps; 'onpile:5:3' standing on top of that tower when it has 3 blocks
 //   'box'       the box at the foot of the ladder with the mats and the spare blocks
 //   'left', 'right'   outside the picture
-export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'served', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
+export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'served', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'tyre', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'mould2', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
 export const RINGS = 7;
 const RIDE_Y = { level: 0, down: 1, up: -1 };
 function ride(parts) {
@@ -148,6 +150,8 @@ export function place(name, L) {
   if (a === 'buzz' && b === undefined) return field(21.5, 0.8, 0.3, 0.3);
   if (a === 'wind' && one(2)) return i ? field(23, 1.5, 0.4, 0.4) : field(-2, 1.0, 0.4, 0.4);
   if (a === 'seesaw' && b === undefined) return field(SEESAW.x, SEESAW.y, 0.4, 0.3);
+  if (a === 'tyre' && one(2)) return field(SEESAW.x + (i ? 1 : -1) * SEESAW.arm * 0.9, GROUND + 0.1, 0.35, 0.15);
+  if (a === 'mould2' && b === undefined) return field(SANDPIT.to - 1.4, SANDPIT.y + 0.45, 0.4, 0.4);
   if (a === 'by' && one(2)) return field(SEESAW.x + (i ? 1 : -1) * (SEESAW.arm + 0.9), GROUND, 0.5, 0.3);
   if (a === 'stick' && b === undefined) return field(STICK.x - 0.55, GROUND, 0.5, 0.3);
   if (a === 'sand' && one(3)) return field(SANDPIT.from + 1.0 + i * 1.9, GROUND - 0.15, 0.5, 0.3);
