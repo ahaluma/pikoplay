@@ -266,7 +266,8 @@ test('hiding beads: a short string, Piko hides a few and guesses right about eve
     if (lines.some((t) => t === 'The star is for you.')) stars += 1;
   }
   assert.ok(checked > 5, `checked ${checked}`);
-  assert.ok(stars > 20, `the child got a star at ${stars} of 60 visits`);
+  // With the guest the child answers about Piko's beads in the first round only; the guest guesses in the second.
+  assert.ok(stars > 12, `the child got a star at ${stars} of 60 visits`);
 });
 
 test('guess the colour: a bag, seven rounds, a new mix each time, Piko guesses the most, and who starts changes', async () => {

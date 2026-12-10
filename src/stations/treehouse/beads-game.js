@@ -131,7 +131,8 @@ export async function pikoShows(ctx, value) {
 // The second round with the guest (exactly one guest, the treehouse included): the guest guesses first how many
 // Piko hid, right about half the time, and asks the child. Piko puts the beads back and they are counted, by hand
 // when the guess or the doubt says so; Piko says how many were in the bag, and the guest names its mistake. A guess
-// of the guest gets no star; the child gets one when what it said fits.
+// of the guest gets no star, and what the child says about it gets none either: no outcome comes only after a
+// right answer.
 export async function guestGuesses(ctx) {
   const g = ctx.v.game, guess = claimed(ctx, g.hidden, g.n - 1);
   ctx.stage.point?.('bag-piko');
@@ -141,8 +142,6 @@ export async function guestGuesses(ctx) {
   const n = await backOut(ctx, 'piko', { byHand: guess !== g.hidden || yes === false });
   await piko(ctx, L().wereIn(n));
   if (guess !== g.hidden) await guest(ctx, L().guessOops);
-  // The child said whether the guess fits, and the beads showed it: then the star is the child's.
-  if (yes === (guess === g.hidden)) await starFor(ctx, 'me');
   g.step = 'child';
 }
 
