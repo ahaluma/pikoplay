@@ -160,3 +160,16 @@ test('runs are kept apart from the children, at most five, and survive a reload'
   assert.deepEqual(cleanData(JSON.parse(JSON.stringify(d))).runs.map((r) => r.id), d.runs.map((r) => r.id));
   assert.deepEqual(cleanData({ version: 1, children: [] }).runs, []);
 });
+
+test('a run starts each ladder on its main task, so the problem comes before the help below it', async () => {
+  // A plan made by hand starts on the highest level whose question it lists. It started on the first one listed,
+  // the help ("Count the ducks."), so the main task with 5 and 10 came only after six visits of help alone.
+  for (const seed of [1, 2, 3]) {
+    const { run } = await playRun(6, seed, ['pond']);
+    const ducks = run.answers.filter((a) => a.activity === 'feed-ducks');
+    for (const range of [3, 5, 10]) {
+      const first = ducks.find((a) => new RegExp(`-${range}:`).test(a.question));
+      assert.match(first?.question ?? '', /^N8-same-/, `seed ${seed}, range ${range}: the first question was ${first?.question}`);
+    }
+  }
+});
