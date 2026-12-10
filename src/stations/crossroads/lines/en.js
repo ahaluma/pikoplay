@@ -47,13 +47,9 @@ export default {
     [['p', 'I brought some pretzels. Would everybody like one?'], ['a', 'Oh yes, one for each of us.']],
   ],
   // Piko gives the guest the job; the guest does not know how many to take out and asks the child.
-  handOutAsk: ['{guest}, will you give everybody one?', '{guest}, can you hand out the pretzels? One each.'],
   howManyOut: ['Sure. But how many shall I take out?', 'Okay. But how many do I take out?'],
   takeOut: (n) => (n === 1 ? "Then I'll take one out." : `Then I'll take ${word(n, 'en')} out.`),
   // The guest counts us first, and may forget itself.
-  countFirst: ["I'll count us. Then I know how many to take out.", "I'll count us first."],
-  claimUs: (n) => `There are ${word(n, 'en')} of us. So ${word(n, 'en')} pretzels.`,
-  forgotMe: ['Oh, I forgot to count myself.', 'Oh no, I left myself out!'],
 
   // ---------- What the guest notices, and the result (the same sentence after every answer)
   noticeMine: ["Oh, I haven't got a pretzel!", "Oh, there's none for me!"],
@@ -63,6 +59,24 @@ export default {
   putBack: (k) => (k === 1 ? 'It goes back in the bag.' : 'They go back in the bag.'),
   oneMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${word(k, 'en')} more.`),
   result: (n, left) => `There are ${word(n, 'en')} of us, ${word(n, 'en')} pretzels. ${left === 0 ? 'The bag is empty now.' : left === 1 ? 'One stays in the bag.' : `${W(left)} stay in the bag.`}`,
+  // ---------- The ladder (plans/hauptaufgabe-stufen-konzept.md): pretzels on the bench, then everybody takes one.
+  // On the way down the guest says what it needs, out of its own need.
+  problem: ['Everybody should get a pretzel.', 'One pretzel for each of us.'],
+  askGuest: (g) => [`${g}, will you put the pretzels on the bench?`, `${g}, would you put the pretzels out on the bench?`],
+  tryFirst: ["I'll put some pretzels on the bench.", "I'll just put a few pretzels out."],
+  claimEnough: ["That's enough for all of us.", "I think that's enough for us."],
+  fits: ['Now everybody has one.', 'Yum, one for each of us.'],
+  mistake: { guessed: ["Oh, that wasn't enough after all.", 'Oops, I only guessed.'], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
+  hintHowMany: ['How many do I have to put out?', 'How many of us are there, anyway?'],
+  hintCount: ["Now I don't know how many of us there are.", "Now I'm all mixed up. How many of us are there?"],
+  hintEach: ["Who has one already, and who hasn't?", 'Who has got a pretzel already?'],
+  eachTogether: ["Come on, let's give everybody their pretzel. One for this one, one for that one.", 'Everybody gets their pretzel. One after the other.'],
+  needN: (n) => `There are ${word(n, 'en')} of us, so we need ${word(n, 'en')} pretzels.`,
+  addN: (k) => (k === 1 ? "Then I'll put one more out." : `Then I'll put ${word(k, 'en')} more out.`),
+  takeN: (k) => (k === 1 ? "Then I'll put one back in the bag." : `Then I'll put ${word(k, 'en')} back in the bag.`),
+  putOutN: (n) => (n === 1 ? "Then I'll put one out." : `Then I'll put ${word(n, 'en')} out.`),
+  fetchMore: ['Can you put more pretzels out?', 'Will you get more pretzels from the bag?'],
+  keepIt: ["We'll keep it for later.", 'That one goes back in the bag for later.'],
 
   // ---------- The way to the mill (1c): the hiker tries the way the child showed.
   lookingFor: (to) => `{hello} I'm looking for the way ${to}.`,

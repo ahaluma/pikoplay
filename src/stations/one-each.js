@@ -36,6 +36,8 @@
 import { numberCards } from './story.js';
 import { Word } from '../play/visit.js';
 
+const pickOne = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
+
 export function oneEachScene(A) {
   const say = (ctx, who, key, ...args) => A.say(ctx, who, A.line(ctx, key, ...args));
   const piko = (ctx, key, ...args) => say(ctx, A.piko(ctx), key, ...args);
@@ -99,7 +101,7 @@ export function oneEachScene(A) {
     questions: {
       'N8-same:apply': (ctx) => ({ vars: { n: ctx.facts.n, ...A.vars?.(ctx) }, answer: A.putOut(ctx), check: () => A.ready(ctx) === ctx.facts.n }),
       // The guest claims and asks the child for help (src/play/visit.js).
-      'N8-same:check': (ctx, f = ctx.facts) => ({ vars: A.vars?.(ctx), claim: A.line(ctx, 'claimEnough'), answer: { kind: 'yesno' }, correct: f.ready === f.n, say: (v) => A.line(ctx, 'right', v) }),
+      'N8-same:check': (ctx, f = ctx.facts) => ({ vars: A.vars?.(ctx), claim: pickOne(ctx, A.line(ctx, 'claimEnough')), answer: { kind: 'yesno' }, correct: f.ready === f.n, say: (v) => A.line(ctx, 'right', v) }),
       // The guest needs the number; it asks (spec.who: not Piko).
       'N6:recognize': (ctx, f = ctx.facts) => ({ who: A.piko(ctx), vars: A.vars?.(ctx), answer: { kind: 'number', options: A.cards?.(ctx, f) ?? numberCards(f.n, f.shift, { min: 1 }) }, correct: f.n, say: A.numberSay }),
       // Counting together: every tap anywhere is the next one, Piko counts along, the count ends with the total.

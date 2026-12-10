@@ -345,8 +345,9 @@ export function plan(m, child = {}, { stations = null, memory = {}, now = 0, ran
   const ups = new Set((m.mainTasks ?? []).flatMap((t) => (t.played ? (t.up ?? []).map((u) => u.activity) : [])));
   const upNow = new Set((m.mainTasks ?? []).flatMap((t) => upOf(m, t, child)));
   let first = null;
-  for (const a of rankActivities(m, g, { stations, memory, random })) {
-    if (ups.has(a.id) && !upNow.has(a.id)) continue;
+  const ranked = rankActivities(m, g, { stations, memory, random });
+  const allowed = ranked.filter((a) => !ups.has(a.id) || upNow.has(a.id));
+  for (const a of allowed.length ? allowed : ranked) {
     // An activity with a main task: its ladder decides the level the visit starts on, and, once its station
     // plays the ladder (mt.played), the range too.
     const mt = m.mainTask?.[a.id];

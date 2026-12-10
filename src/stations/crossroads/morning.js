@@ -68,7 +68,7 @@ export async function countTogether(ctx) {
 // whoever goes without is the guest, or the one who just joined us.
 
 export const newId = (ctx) => `pretzel-${(ctx.cross.made += 1)}`;
-const handOf = (ctx, role) => HAND(STAND[role], ctx.character(role));
+export const handOf = (ctx, role) => HAND(STAND[role], ctx.character(role));
 export const order = (ctx) => [...rowRoles(ctx).filter((r) => r !== PARTNER && r !== 'visitor'), ...rowRoles(ctx).filter((r) => r === 'visitor'), ...rowRoles(ctx).filter((r) => r === PARTNER)];
 export const without = (ctx) => order(ctx).filter((r) => !ctx.cross.has[r]);
 export const handed = (ctx) => Object.keys(ctx.cross.has).filter((r) => ctx.roles.includes(r)).length;
@@ -205,7 +205,7 @@ export async function leave(ctx) {
 // comes over and says one line.
 export async function arrive(ctx) {
   const { stage } = ctx;
-  ctx.cross = { visitor: null, dest: null, left: false, aside: false, made: 0, bag: 0, has: {}, spare: [], bench: false, dry: new Set(), seated: [] };
+  ctx.cross = { visitor: null, dest: null, left: false, aside: false, made: 0, bag: 0, has: {}, spare: [], ready: [], bench: false, dry: new Set(), seated: [] };
   stage.backdrop();
   for (const [id, m] of Object.entries(MARKS)) await stage.add(id, '', m.at, { size: m.size, layer: 'front' });
   const hasGuest = ctx.roles.includes(PARTNER);
@@ -219,8 +219,9 @@ export async function arrive(ctx) {
 // Setting off: one closing line; the pretzels are put away for the way, and everybody stays at the signpost.
 export async function setOff(ctx) {
   await tell(ctx, 'closing', piko(ctx));
-  for (const id of [...Object.values(ctx.cross.has), ...ctx.cross.spare]) ctx.stage.remove(id);
+  for (const id of [...Object.values(ctx.cross.has), ...ctx.cross.spare, ...ctx.cross.ready]) ctx.stage.remove(id);
   ctx.cross.has = {};
   ctx.cross.spare = [];
+  ctx.cross.ready = [];
   ctx.stage.remove('pretzel-bag');
 }
