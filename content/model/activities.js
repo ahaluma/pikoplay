@@ -93,7 +93,7 @@ export default [
     open: [{ id: 'share-crumbs.watch', what: 'The two ducks eat their crumbs side by side.' }],
     end: 'both ducks have eaten',
     events: [
-      { id: 'share-crumbs.share', what: 'The crumbs lie on the board. Share them so both ducks get the same, or is the guest\'s sharing fair? Heaps that differ are counted and made fair; one left over goes back into the bag.',
+      { id: 'share-crumbs.share', what: 'The crumbs lie on the board. Share them so both ducks get the same, or is the guest\'s sharing fair? The child\'s heaps differ: the guest notices and the child shares again, then taking turns, then Piko gives the first round. Heaps that still differ are counted and made fair; one left over goes back into the bag. An odd number only from about 5½.',
         questions: ['N12:do', 'N12:check'], layout: 'side-by-side', required: true },
     ],
   },
