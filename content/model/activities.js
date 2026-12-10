@@ -169,9 +169,10 @@ export default [
     ranges: [3, 5, 10, 20],
     occasions: ['I am hungry. Let us have a picnic.', 'I brought a snack for all of us.'],
     orders: [
-      // The snack is on the tray before anybody shares it; somebody gets one more after the sharing, and only
-      // then do we compare. Spreading out one's own pieces comes before or after.
-      ['share-snack.tray', 'share-snack.share', 'share-snack.one-more', 'share-snack.compare', 'share-snack.spread'],
+      // The snack is on the tray before anybody shares it; somebody gets one more after the sharing. Comparing
+      // comes last, because we eat right after it (plans/picnic-teacher-report.md, A4). Spreading out one's own
+      // pieces comes before or after one more.
+      ['share-snack.tray', 'share-snack.share', 'share-snack.one-more', 'share-snack.spread', 'share-snack.compare'],
       ['share-snack.tray', 'share-snack.share', 'share-snack.spread', 'share-snack.one-more', 'share-snack.compare'],
     ],
     parents: {
@@ -190,9 +191,9 @@ export default [
         questions: ['N12:do', 'N12:apply'], layout: 'side-by-side', required: true },
       { id: 'share-snack.one-more', what: 'Somebody gives the child one more. How many will you have then?',
         questions: ranged('N9-more:predict', [3, 5]), layout: 'side-by-side' },
-      { id: 'share-snack.compare', what: 'Who has more, you or a friend? Do we all have the same number? How many are on your plate?',
-        questions: [...ranged('N6:recognize', [3]), ...ranged('N8-more:recognize', [3, 5]), ...ranged('N8-same:check', [3, 5])], layout: 'side-by-side' },
-      { id: 'share-snack.spread', what: 'A friend spreads out their pieces and thinks they have more now.',
+      { id: 'share-snack.compare', what: 'Who has more, you or the guest (whoever has more gives the sparrow a piece)? Do we all have the same number (then we eat)?',
+        questions: [...ranged('N8-more:recognize', [3, 5]), ...ranged('N8-same:check', [3, 5])], layout: 'side-by-side' },
+      { id: 'share-snack.spread', what: 'The guest spreads out its pieces and may think it has more now.',
         questions: ranged('N7:check', [3]), layout: 'side-by-side' },
     ],
   },

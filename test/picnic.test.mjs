@@ -263,3 +263,116 @@ test('after a number that does not fit, the child counts by hand and a friend sa
   }
   assert.ok(byHand > 0);
 });
+
+// One more, comparing and spreading out (plans/picnic-teacher-report.md, A3 to A5).
+const ASKED = activity.events.flatMap((e) => e.questions);
+async function teacherVisit(seed, { claims = [], lang = 'en', answer = null } = {}) {
+  setLanguage(lang);
+  try {
+    const random = seeded(seed), r0 = seeded(seed * 17 + 3);
+    const age = 3 + (seed % 4);
+    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['picnic'], random });
+    Object.assign(p, { most: 6, anchorQuestions: [], questions: [...ASKED].sort(() => r0() - 0.5), setup: { ...p.setup, guests: 1, snacks: 3 + (seed % 7) } });
+    const stage = fakeStage({ answer: answer ?? ((spec, first) => (spec.kind === 'yesno' ? r0() < 0.5 : spec.kind === 'number' ? spec.options[Math.floor(r0() * spec.options.length)] : spec.kind === 'pick' ? spec.ids[Math.floor(r0() * spec.ids.length)] : first(spec))) });
+    const r = await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest: 'bear' }, state: { profile: { age } }, day: '2027-01-01', random, claims });
+    return { ...r, stage, said: stage.log.filter((l) => l.text).map((l) => l.text), log: stage.log };
+  } finally {
+    setLanguage('en');
+  }
+}
+
+// The claims heard in a visit: what the memory entry gained (it keeps the last ten).
+function newOnes(before, after) {
+  for (let k = Math.min(before.length, after.length); k >= 0; k--) {
+    const tail = before.slice(before.length - k);
+    if (after.slice(0, k).every((x, i) => x === tail[i])) return after.slice(k);
+  }
+  return after;
+}
+
+test('the guest\'s claims at the picnic are right about half the time, and only the guest claims', async () => {
+  let claims = [];
+  const heard = [];
+  for (let seed = 1; seed <= 300; seed++) {
+    const r = await teacherVisit(seed, { claims });
+    heard.push(...newOnes(claims, r.claims));
+    claims = r.claims;
+    // A claim ("Now we all have the same.", "Still two.", "Now I've got three") is never Piko's.
+    for (const l of r.log) if (l.text && /^(Now we all have the same|Now everybody has the same|Look! )/.test(l.text)) assert.equal(l.character, 'bear', `seed ${seed}: ${l.text}`);
+  }
+  assert.ok(heard.length > 60, `only ${heard.length} claims`);
+  const share = heard.filter(Boolean).length / heard.length;
+  assert.ok(share > 0.4 && share < 0.6, `right ${share}`);
+});
+
+test('one more: the guest takes as many as the child says, the plates show it, and the result comes after every answer', async () => {
+  let asked = 0, off = 0;
+  for (let seed = 1; seed <= 150; seed++) {
+    const r = await teacherVisit(seed);
+    if (!r.events.includes('share-snack.one-more')) continue;
+    const i = r.said.findIndex((t) => /^Then the bear and I will have|^Then Piko and I will have/.test(t));
+    assert.ok(i >= 0, `seed ${seed}: ${r.said.join(' | ')}`);
+    const end = r.said.findIndex((t, j) => j > i && /^\w+ and one more\. \w+ each\.$/.test(t));
+    assert.ok(end > i, `seed ${seed}: no result`);
+    if (r.asked.some((q) => q.startsWith('N9-more'))) asked += 1;
+    if (r.said.slice(i, end).some((t) => /fewer than/.test(t))) { off += 1; assert.ok(r.said.slice(i, end).includes('One.'), `seed ${seed}: not counted`); }
+  }
+  assert.ok(asked > 0 && off > 0, `${asked} ${off}`);
+});
+
+test('comparing comes last: the sparrow gets a piece from whoever was picked, and in the end the plates are the same', async () => {
+  let sparrow = 0, grew = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    const r = await teacherVisit(seed);
+    if (r.events.includes('share-snack.compare')) assert.equal(r.events.at(-1), 'share-snack.compare', `seed ${seed}: ${r.events}`);
+    if (!r.said.some((t) => /sparrow!$/.test(t))) continue;
+    sparrow += 1;
+    const i = r.said.findIndex((t) => /sparrow!$/.test(t));
+    const end = r.said.findIndex((t, j) => j > i && /^\w+ and \w+\. The same\.$/.test(t));
+    assert.ok(end > i, `seed ${seed}: ${r.said.slice(i).join(' | ')}`);
+    if (r.said.slice(i, end).some((t) => /even fewer/.test(t))) { grew += 1; assert.ok(r.said.slice(i, end).includes('One.'), `seed ${seed}: not counted`); }
+    assert.ok(!r.stage.things.has('sparrow'), `seed ${seed}: the sparrow stayed`);
+  }
+  assert.ok(sparrow > 0 && grew > 0, `${sparrow} ${grew}`);
+});
+
+test('"we all have the same": we eat together, a forgotten plate is empty first, the guest names its mistake, and the result is said', async () => {
+  let forgot = 0, same = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    const r = await teacherVisit(seed);
+    const i = r.said.findIndex((t) => /^There are (a few more|some left) in the box\. .*one more!?$/.test(t) || /One more for everybody!$/.test(t));
+    if (i < 0) continue;
+    same += 1;
+    const end = r.said.findIndex((t, j) => j > i && /^Everybody had \w+\.$/.test(t));
+    assert.ok(end > i, `seed ${seed}: ${r.said.slice(i).join(' | ')}`);
+    if (r.said.slice(i, end).some((t) => /^Oh, I forgot /.test(t))) {
+      forgot += 1;
+      assert.ok(r.said.slice(i, end).includes('One.'), `seed ${seed}: not counted`);
+    }
+    // Nothing is left on a plate: we ate it all.
+    assert.deepEqual([...r.stage.things.keys()].filter((id) => id.startsWith('snack-')), [], `seed ${seed}`);
+  }
+  assert.ok(same > 0 && forgot > 0, `${same} ${forgot}`);
+});
+
+test('spreading out: after every answer "Still two." and the guest\'s pieces are counted when the child doubts or goes along with a wrong claim', async () => {
+  let spread = 0;
+  for (let seed = 1; seed <= 150; seed++) {
+    const r = await teacherVisit(seed);
+    const i = r.said.findIndex((t) => t === "I'll spread mine out.");
+    if (i < 0) continue;
+    spread += 1;
+    const end = r.said.findIndex((t, j) => j > i && /^Still \w+\. They're just spread out more\.$/.test(t));
+    assert.ok(end > i, `seed ${seed}: ${r.said.slice(i).join(' | ')}`);
+    const part = r.said.slice(i, end);
+    if (part.includes("I don't think so.") || part.includes('Hm, now mine looks so empty.')) assert.ok(part.includes('One.'), `seed ${seed}: not counted`);
+  }
+  assert.ok(spread > 0);
+});
+
+test('German: the new picnic lines are German, with no placeholder left', async () => {
+  for (let seed = 1; seed <= 80; seed++) {
+    const r = await teacherVisit(seed, { lang: 'de' });
+    for (const t of r.said) assert.doesNotMatch(t, /\{|\}|undefined|\[object|\b(the|is|sparrow|more|Everybody)\b/, `seed ${seed}: "${t}"`);
+  }
+});
