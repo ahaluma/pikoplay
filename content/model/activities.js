@@ -270,9 +270,9 @@ export default [
     ranges: [3],
     occasions: ['I am thirsty. Let us have a picnic.', 'I brought juice for all of us.'],
     orders: [
-      // The cups come out before anybody pours.
-      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.pour-over', 'pour-juice.tall-wide'],
-      ['pour-juice.cups', 'pour-juice.which-more', 'pour-juice.tall-wide', 'pour-juice.pour-over'],
+      // Which has more comes first, before anybody pours over.
+      ['pour-juice.which-more', 'pour-juice.pour-over', 'pour-juice.tall-wide'],
+      ['pour-juice.which-more', 'pour-juice.tall-wide', 'pour-juice.pour-over'],
     ],
     parents: {
       why: 'Which cup holds more is not only how high the juice stands: in a wide cup the same juice stands lower.',
@@ -283,10 +283,8 @@ export default [
     ],
     end: 'drunk and tidied up',
     events: [
-      { id: 'pour-juice.cups', what: 'One cup for each of us. How many cups do we need? As many cups come out as the child says.',
-        questions: ranged('N8-same:apply', [3]), layout: 'side-by-side', required: true },
       { id: 'pour-juice.which-more', what: 'A friend pours, and one cup gets more. In which cup is more juice? Then it is poured fair.',
-        questions: ['M4:recognize'], layout: 'side-by-side' },
+        questions: ['M4:recognize'], layout: 'side-by-side', required: true },
       { id: 'pour-juice.pour-over', what: 'A friend pours their juice from the tall cup into the wide one. How high will it be?',
         questions: ['M4:predict'], layout: 'side-by-side' },
       { id: 'pour-juice.tall-wide', what: 'The same juice in a tall and a wide cup. A friend says: higher is more. Is that right?',

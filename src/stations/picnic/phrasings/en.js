@@ -21,12 +21,6 @@ export default {
     school: ['Share out the {things} fairly, so that everybody gets the same number.', 'Can you share the {things} out so we all get the same number?'],
   },
   // The juice (pour-juice.js): cups, the wide cup and the bottle.
-  'N8-same:apply': {
-    little: ['Each of us gets one cup. How many cups do we need?', 'Each of us gets a cup. How many cups is that?'],
-    middle: ['One cup for each of us. How many cups do we need?', 'Each of us gets one cup. How many cups is that?'],
-    big: ['Each of us gets a cup of juice. How many cups do we need?', 'We want one cup for each of us. How many cups is that?'],
-    school: ['Each of us should get exactly one cup. How many cups do we need?', 'Exactly one cup for each of us. How many cups is that?'],
-  },
   'M4:recognize': {
     little: ['Which cup has more juice?', 'In which cup is there more juice?'],
     middle: ['In which cup is more juice?', 'Look at both cups. Where is more juice?'],
