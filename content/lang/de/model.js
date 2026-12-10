@@ -147,8 +147,13 @@ export const activities = {
   },
   'ice-cream-van': {
     name: 'Am Eiswagen',
-    why: 'Ein Muster geht immer gleich weiter: Wer sieht, wie es geht, weiß den nächsten Ring und findet den falschen. Gerecht teilen heißt: Jeder bekommt gleich viele.',
-    tip: 'Legen Sie zusammen eine Kette aus bunten Dingen (Wäscheklammern, Perlen), lassen Sie eines weg und fragen Sie: Welches fehlt?',
+    why: 'Für jeden eine Waffel: Ihr Kind ordnet eins zu eins zu und findet heraus, wie viele man braucht.',
+    tip: 'Fragen Sie beim Einkaufen für die Familie zuerst: Wie viele brauchen wir, damit jeder eins bekommt?',
+  },
+  'ice-cream-scoops': {
+    name: 'Mehr Kugeln',
+    why: 'Zwei Mengen nebeneinander: Wie viele hat einer mehr? Ihr Kind sieht den Unterschied und macht beide gleich.',
+    tip: 'Legen Sie zwei Reihen Knöpfe nebeneinander und fragen Sie: Wie viele sind hier mehr? Was fehlt, damit beide gleich viele haben?',
   },
   'frog-pond': {
     name: 'Dem kleinen Frosch nach Hause helfen',
