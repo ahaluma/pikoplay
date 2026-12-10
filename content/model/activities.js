@@ -387,17 +387,17 @@ export default [
     setting: 'ice-cream-van',
     twins: [],
     guests: [1, 1],
-    ranges: [3],
-    occasions: ['It is hot, and the ice-cream van is here. Everybody gets a cone.', 'The ice-cream van has come. We would like an ice cream.'],
+    ranges: [3, 5],
+    occasions: ['It is hot, and the ice-cream van is here. Its music is so loud!', 'The ice-cream van has come. We order with our fingers.'],
     parents: {
-      why: 'One cone for each of us: your child matches one to one and finds out how many are needed.',
-      tip: 'When you buy something for the family, ask first: How many do we need, so that everybody gets one?',
+      why: 'Three fingers for three cones: your child sees a finger picture as a number at a glance, without counting, and links it to how many we are.',
+      tip: 'Show a number with your fingers and ask: How many is that? Or ask your child to show you three with their fingers.',
     },
     open: [{ id: 'ice-cream-van.eat', what: 'Everybody picks a flavour and eats on the bench.' }],
     end: 'everybody ate their ice cream',
     events: [
-      { id: 'ice-cream-van.cones', what: 'Everybody gets a cone with ice cream. The child gets a cone into the holder for each of us (or the guest orders and asks if it is enough), then everybody takes one. If one has none or a cone is left: how many are we; if that does not fit either, we count us together; at last each gets a cone one by one.',
-        questions: [...ranged('N8-same:apply', [3]), ...ranged('N8-same:check', [3]), ...ranged('N6:recognize', [3]), ...ranged('N4:do', [3])], layout: 'row', required: true },
+      { id: 'ice-cream-van.cones', what: 'The music is too loud, so we order with our fingers: which hand shows how many cones we want (or the guest holds up a hand and asks)? From 5 the children behind us ask us to order for them too. The seller puts that many cones in, everybody takes one. If one has none or a cone is left: how many are we; we count us together; at last Piko holds up her hand and counts us.',
+        questions: ['N13:recognize', 'N13:check', ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
     ],
   },
   {

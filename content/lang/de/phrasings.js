@@ -636,6 +636,12 @@ export default {
     big: ['Schau dir die Reihen genau an. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind das?'],
     school: ['Schau auf die Reihen, ohne zu zählen. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind es zusammen?'],
   },
+  'N13:check': {
+    little: ['{who} sagt, es sind {n}. Stimmt das?', '{who} meint, es sind {n}. Stimmt das?'],
+    middle: ['{who} schaut auf die Reihen und sagt: {n}. Stimmt das?', '{who} sagt, es sind {n} {things}. Stimmt das?'],
+    big: ['{who} schaut kurz auf die Reihen und sagt: {n}. Stimmt das?', '{who} ist sich sicher: Es sind {n} {things}. Stimmt das?'],
+    school: ['{who} sieht die Reihen nur kurz und sagt: {n}. Stimmt das?', '{who} behauptet, es sind genau {n} {things}. Stimmt das?'],
+  },
   'N14:do': {
     little: ['Teilst du die {n} anders auf?', 'Leg die {n} anders in zwei Gruppen.'],
     middle: ['Teilst du die {n} {things} anders auf?', 'Leg die {n} {things} anders in zwei Gruppen.'],

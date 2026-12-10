@@ -636,6 +636,12 @@ export default {
     big: ['Look at the rows closely. How many {things} are there?', 'The {things} stand in rows. How many are there?'],
     school: ['Look at the rows without counting. How many {things} are there?', 'The {things} stand in rows. How many are there altogether?'],
   },
+  'N13:check': {
+    little: ['{who} says there are {n}. Is that right?', '{who} thinks it is {n}. Is that right?'],
+    middle: ['{who} looks at the rows and says: {n}. Is that right?', '{who} says there are {n} {things}. Is that right?'],
+    big: ['{who} looks at the rows quickly and says: {n}. Is that right?', '{who} is sure there are {n} {things}. Is that right?'],
+    school: ['{who} sees the rows only for a moment and says: {n}. Is that right?', '{who} claims there are exactly {n} {things}. Is that right?'],
+  },
   'N14:do': {
     little: ['Can you split the {n} another way?', 'Put the {n} into two groups another way.'],
     middle: ['Can you split the {n} {things} another way?', 'Put the {n} {things} in two groups, another way.'],

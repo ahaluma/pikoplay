@@ -83,8 +83,10 @@ export const VAN_PICTURES = {
   napkin: () => thingPicture('crumpled'),
   // A card: a cone with one scoop of the flavour, so the child chooses by colour, not by reading.
   flavourCard: (flavour) => cardPicture('cone', flavour * 10 + 1),
+  // A hand held up with k fingers, and the same as an answer card (ordering with the fingers).
+  hand: (k) => thingPicture('hand', k), handCard: (k) => cardPicture('hand', k),
 };
-export const VAN_SIZE = { ring: THING_SIZE.ring, gap: THING_SIZE['ring-gap'], hook: THING_SIZE.hook, cone: THING_SIZE.cone, scoop: THING_SIZE.scoop, napkin: THING_SIZE.crumpled };
+export const VAN_SIZE = { ring: THING_SIZE.ring, gap: THING_SIZE['ring-gap'], hook: THING_SIZE.hook, cone: THING_SIZE.cone, scoop: THING_SIZE.scoop, napkin: THING_SIZE.crumpled, hand: THING_SIZE.hand };
 
 // ---------- The frog pond
 

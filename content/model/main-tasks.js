@@ -154,19 +154,22 @@ export default [
     played: true,
   },
   {
-    // At the ice-cream van (9a): a cone for each of us, always three. More scoops (9b) comes above it, from 6.
+    // At the ice-cream van (9a): the music is too loud, so we order with our fingers (structured amounts, N13, since
+    // 10 December 2026, plans/hauptaufgaben-vielfalt-bericht.md): which hand shows how many cones we want? Three of
+    // us, from 5 with the children behind us four or five. Below it: how many are we (N6), counting us together
+    // (N4), at last Piko holds up her hand and counts us.
     activity: 'ice-cream-van',
-    type: 'one-each',
-    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    type: 'fingers',
+    main: { apply: 'N13:recognize', check: 'N13:check' },
     down: [
-      { question: 'N6:recognize', hint: 'How many cones do I have to order?' },
+      { question: 'N6:recognize', hint: 'I would need to know how many of us there are.' },
       { question: 'N4:do', hint: 'Now I do not know how many we are.' },
-      { question: null, hint: 'Who has a cone already, and who not?', always: true },
+      { question: null, hint: 'Piko holds up her hand and counts us.', always: true },
     ],
-    entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [3],
-    start: [[0, 3]],
-    top: [[0, 3]],
+    entry: [[0, 2], [4, 1], [5, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5]],
     up: [],
     played: true,
   },

@@ -136,8 +136,8 @@ export const activities = {
   },
   'ice-cream-van': {
     name: 'Am Eiswagen',
-    why: 'Für jeden eine Waffel: Ihr Kind ordnet eins zu eins zu und findet heraus, wie viele man braucht.',
-    tip: 'Fragen Sie beim Einkaufen für die Familie zuerst: Wie viele brauchen wir, damit jeder eins bekommt?',
+    why: 'Drei Finger für drei Waffeln: Ihr Kind erkennt ein Fingerbild als Zahl auf einen Blick, ohne zu zählen, und verbindet es damit, wie viele wir sind.',
+    tip: 'Zeigen Sie eine Zahl mit den Fingern und fragen Sie: Wie viele sind das? Oder bitten Sie Ihr Kind, Ihnen drei mit den Fingern zu zeigen.',
   },
   'frog-pond': {
     name: 'Dem kleinen Frosch nach Hause helfen',
