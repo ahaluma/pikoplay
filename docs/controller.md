@@ -33,11 +33,23 @@ The bold part is new in PikoPlay. The review found that in Eulentour three corre
 4. **chooseSetup**: the target range comes from the first goal the activity can ask. Learning knobs take values inside that range, and the state tree decides which values make most goals possible. Memory knobs keep their value for a week.
 5. **chooseQuestion** and **phrase**: in each situation, an anchor question first, then the goals in order, none twice. There is no fixed number per visit (decided 9 December 2026): every scene asks one question at most, and the situation changes before the next. `phrase` picks a phrasing of the child's age group (not the one said last), who asks (Piko, or the guest when the question is about what Piko did) and who claims (the guest; nobody without a guest).
 
-`plan` runs steps 1 to 4 and returns `{ station, activity, setup, range, anchorQuestions, questions, most, group }`. `rememberVisit` updates the memory afterwards.
+`plan` runs steps 1 to 4 and returns `{ station, activity, setup, range, anchorQuestions, questions, most, group }`, plus `task` for an activity with a main task. `rememberVisit` updates the memory afterwards.
+
+## Main tasks
+
+For an activity with a main task (`content/model/main-tasks.js`), `src/core/main-task.js` plans the ladder and `plan` returns it as `p.task`: `{ type, range, start, view, levels, up }`.
+
+- **Start level:** in the first visit the entry level of the age (3: counting together; 4 and 5: saying the number; from 6: the main task). After that, one level above the level the latest visit was solved on, at most the main task. Solving once without help is enough to climb; "secure" is still computed in the background.
+- **Going down** happens only within a visit, as help: `below(task, level)` gives the next level after a solution did not fit. The lowest level always ends solved.
+- **View:** about every second visit that starts on the main task, the guest tries it first and the child checks (`view: 'check'`).
+- **Range:** the stored range, or the start range of the age; one step up for every range in which the main task is secure, up to the top of the age. Two visits in a row solved on level 2 or lower take it one step back.
+- **Levels up:** variants such as the diving ducks, from an age and once the main task is secure up to a range.
+
+After the visit, `recordTaskVisit(state, p.task, solvedAt)` stores the ladder per task type, so the next activity of the same type (pasture, mats, cones …) starts where this one left off.
 
 ## Recording answers
 
-Stations report the model question they asked: `recordAnswer(model, state, { question, correct, day, slow, fixed, rushed })`. It updates `knowledge` and, for anchor questions, `anchors`. There are no old keys and nothing is guessed from the spoken sentence, so a "fewer" answer can never count for "more".
+Stations report the model question they asked: `recordAnswer(model, state, { question, correct, day, slow, fixed, rushed, level })`. It updates `knowledge` and, for anchor questions, `anchors`. On a ladder, `level` is stored with the answer (`lv`); an answer after going down is recorded for the question of its level, so it never counts for the main task. There are no old keys and nothing is guessed from the spoken sentence, so a "fewer" answer can never count for "more".
 
 ## The cast
 

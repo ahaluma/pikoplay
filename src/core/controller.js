@@ -19,6 +19,7 @@ import { newProbe, done, middleStep, recordStep } from './anchor-probe.js';
 import { ageGroup } from './age-group.js';
 import { RANGES } from './ranges.js';
 import { whoAsks, whoClaims } from './cast.js';
+import { taskPlan, recordTask } from './main-task.js';
 
 // Core skills this many years below the child's age count as known without asking.
 export const AGE_GAP = 2;
@@ -125,7 +126,8 @@ export function status(m, knowledge = {}, skill) {
 
 // Records an answer in the knowledge state (every scored question, anchor questions too). Returns a new state.
 //   how  { slow, fixed, rushed }: how the answer came (see the marks above)
-export function recordKnowledge(m, knowledge, questionId, correct, day, { slow = false, fixed = false, rushed = false } = {}) {
+//   level  on a ladder (main-task.js): 0 the main task, 1 … the level below it the answer was given on
+export function recordKnowledge(m, knowledge, questionId, correct, day, { slow = false, fixed = false, rushed = false, level = null } = {}) {
   const q = m.question[questionId];
   if (!q) throw new Error(`Unknown question ${questionId}`);
   const entry = { ok: correct ? 1 : 0, p: q.perspective, day };
@@ -133,6 +135,7 @@ export function recordKnowledge(m, knowledge, questionId, correct, day, { slow =
   if (correct && slow) entry.slow = 1;
   if (!correct && fixed) entry.fixed = 1;
   if (!correct && rushed) entry.rushed = 1;
+  if (typeof level === 'number') entry.lv = level;
   return { ...knowledge, [q.skill]: [...(knowledge[q.skill] ?? []), entry].slice(-REMEMBER) };
 }
 
@@ -146,17 +149,26 @@ export function recordAnchor(m, anchors, questionId, correct) {
 
 // Records a scored answer of the running game in the child's stored state (state.knowledge, state.anchors).
 // Stations always report the model question they asked; there is nothing to translate or guess.
-export function recordAnswer(m, state, { question, correct, day, slow = false, fixed = false, rushed = false }) {
+export function recordAnswer(m, state, { question, correct, day, slow = false, fixed = false, rushed = false, level = null }) {
   return {
     ...state,
-    knowledge: recordKnowledge(m, state.knowledge ?? {}, question, correct, day, { slow, fixed, rushed }),
+    knowledge: recordKnowledge(m, state.knowledge ?? {}, question, correct, day, { slow, fixed, rushed, level }),
     anchors: recordAnchor(m, state.anchors ?? {}, question, correct),
   };
+}
+
+// Records how a visit on a ladder ended (p.task from plan): solved on level `solvedAt`. The state is kept per task
+// type (state.tasks), so the next activity of the same type starts where this one left off.
+export function recordTaskVisit(state, task, solvedAt) {
+  if (!task) return state;
+  const tasks = state.tasks ?? {};
+  return { ...state, tasks: { ...tasks, [task.type]: recordTask(tasks[task.type], task, solvedAt) } };
 }
 
 // The child as the controller sees it, from the stored state of the game.
 export const childOf = (state) => ({
   age: state?.profile?.age ?? null, anchors: state?.anchors ?? {}, knowledge: state?.knowledge ?? {}, countsTo: state?.profile?.countsTo ?? null,
+  tasks: state?.tasks ?? {},
 });
 
 // What the child knows (a set of skill ids). Three sources, each later one stronger than the earlier:
@@ -291,9 +303,10 @@ export function possibleQuestions(m, a, values) {
 //   guests             inside the range of station and activity
 //   all others         chance inside the range
 // Returns { values, range, possible }; possible are the questions this setup allows.
-export function chooseSetup(m, a, g, { memory = {}, now = 0, random = Math.random } = {}) {
+// range: a fixed target range (the ladder of a main task decides it) instead of the one the goals suggest.
+export function chooseSetup(m, a, g, { memory = {}, now = 0, random = Math.random, range: wantedRange = null } = {}) {
   const station = m.station[a.station];
-  const range = targetRange(m, a, g);
+  const range = wantedRange ?? targetRange(m, a, g);
   const keep = memory.knobs ?? {};
   const fixed = {}, free = [];
   for (const k of station.setup.knobs) {
@@ -330,7 +343,11 @@ export function plan(m, child = {}, { stations = null, memory = {}, now = 0, ran
   const g = goals(m, child);
   let first = null;
   for (const a of rankActivities(m, g, { stations, memory, random })) {
-    const setup = chooseSetup(m, a, g, { memory, now, random });
+    // An activity with a main task: its ladder decides the level the visit starts on, and, once its station
+    // plays the ladder (mt.played), the range too.
+    const mt = m.mainTask?.[a.id];
+    const task = mt ? taskPlan(m, mt, child.tasks?.[mt.type], child) : null;
+    const setup = chooseSetup(m, a, g, { memory, now, random, range: mt?.played ? task.range : null });
     const p = {
       station: a.station, activity: a.id, setup: setup.values, range: setup.range,
       anchorQuestions: g.anchorQuestions.filter((q) => setup.possible.has(q)),
@@ -340,6 +357,7 @@ export function plan(m, child = {}, { stations = null, memory = {}, now = 0, ran
       most: Infinity,
       group: ageGroup(child.age),
     };
+    if (task) p.task = task;
     first ??= p;
     if (p.anchorQuestions.length || p.questions.length) return p;
   }

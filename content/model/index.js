@@ -14,6 +14,7 @@ import stations from './stations.js';
 import activities from './activities.js';
 import memory from './memory.js';
 import anchors from './anchors.js';
+import mainTasks from './main-tasks.js';
 import phrasingsByType from './phrasings.js';
 import terms, { termsIn } from './terms.js';
 import { BY_PERSPECTIVE, CHARACTERS } from './figures.js';
@@ -61,6 +62,7 @@ export function buildModel(data) {
   m.station = byId(data.stations);
   m.activity = byId(data.activities);
   m.anchor = byId(data.anchors);
+  m.mainTask = Object.fromEntries((data.mainTasks ?? []).map((t) => [t.activity, t]));
   m.memoryEntry = byId(data.memory);
   m.answerForm = byId(data.answers);
   // skill → its questions; family → its skills; question → events that allow it
@@ -308,13 +310,73 @@ export function validateModel(m) {
       if (i > 0 && s.age < m.skill[l.steps[i - 1]]?.age) errors.push(`Anchor ${l.id}: ${id} is easier than the step before.`);
     });
   }
+  for (const e of checkMainTasks(m)) errors.push(e);
   return { errors, notes };
+}
+
+// Main tasks (main-tasks.js): every level down lies below the main task in the net of requirements, only the lowest
+// cannot go wrong, nobody starts on it, and the age tables run from young to old.
+export function checkMainTasks(m) {
+  const errors = [];
+  const ascending = (t) => Array.isArray(t) && t.length > 0 && t.every(([a], i) => typeof a === 'number' && (i === 0 || a > t[i - 1][0]));
+  const resolve = (type, r) => {
+    if (!type) return null;
+    const [family, perspective] = type.split(':');
+    return m.question[`${family}-${r}:${perspective}`] ? `${family}-${r}:${perspective}` : (m.question[type] ? type : undefined);
+  };
+  const seen = new Set();
+  for (const t of m.mainTasks ?? []) {
+    const name = `Main task ${t.activity}`;
+    const a = m.activity[t.activity];
+    if (!a) { errors.push(`${name}: unknown activity.`); continue; }
+    if (seen.has(t.activity)) errors.push(`${name}: twice.`);
+    seen.add(t.activity);
+    if (!t.type) errors.push(`${name}: type missing.`);
+    if (!t.main?.apply) errors.push(`${name}: main.apply missing.`);
+    if (!t.ranges?.length) errors.push(`${name}: ranges missing.`);
+    for (const r of t.ranges ?? []) if (!(a.ranges ?? []).includes(r)) errors.push(`${name}: range ${r} is not a range of the activity.`);
+    const inside = new Set(a.events.flatMap((e) => e.questions));
+    for (const r of t.ranges ?? []) {
+      for (const view of ['apply', 'check']) {
+        if (!t.main?.[view]) continue;
+        const q = resolve(t.main[view], r);
+        if (!q) errors.push(`${name}: no question ${t.main[view]} in range ${r}.`);
+        else if (!inside.has(q)) errors.push(`${name}: the activity never asks ${q}.`);
+      }
+      const main = m.question[resolve(t.main?.apply, r)]?.skill;
+      if (!main) continue;
+      const req = allRequired(m, main);
+      (t.down ?? []).forEach((d, i) => {
+        if (d.question === null) return;
+        const q = resolve(d.question, r);
+        if (!q) errors.push(`${name}: level ${i + 1} has no question ${d.question} in range ${r}.`);
+        else if (!req.has(m.question[q].skill)) errors.push(`${name}: level ${i + 1} (${q}) is not below ${main} in the net of requirements.`);
+      });
+    }
+    const down = t.down ?? [];
+    if (!down.length) errors.push(`${name}: needs levels down.`);
+    else if (!down.at(-1).always) errors.push(`${name}: the lowest level must always end solved (always).`);
+    down.slice(0, -1).forEach((d, i) => { if (d.always) errors.push(`${name}: only the lowest level ends solved whatever happens (level ${i + 1}).`); });
+    down.forEach((d, i) => { if (d.question === null && !d.always) errors.push(`${name}: level ${i + 1} without a question must always end solved.`); });
+    for (const k of ['entry', 'start', 'top']) if (!ascending(t[k])) errors.push(`${name}: ${k} must be [[from age, value], …], young first.`);
+    for (const [, l] of t.entry ?? []) {
+      if (!(Number.isInteger(l) && l >= 0 && l <= down.length)) errors.push(`${name}: entry level ${l} does not exist.`);
+      else if (l > 0 && down[l - 1]?.always) errors.push(`${name}: nobody starts on the lowest level ${l}; it is only help.`);
+    }
+    for (const k of ['start', 'top']) for (const [, r] of t[k] ?? []) if (!(t.ranges ?? []).includes(r)) errors.push(`${name}: ${k} range ${r} is not in ranges.`);
+    for (const u of t.up ?? []) {
+      if (!m.activity[u.activity]) errors.push(`${name}: unknown activity up ${u.activity}.`);
+      if (typeof u.age !== 'number') errors.push(`${name}: up ${u.activity} needs an age.`);
+      if (!(t.ranges ?? []).includes(u.after)) errors.push(`${name}: up ${u.activity} after range ${u.after} is not in ranges.`);
+    }
+  }
+  return errors;
 }
 
 export const model = buildModel({
   skills, families, questionTypes,
   questions: buildQuestions(skills, questionTypes, { phrasings: phrasingsByType, termList: terms }),
-  phrasingsByType, terms, perspectives, answers: ANSWERS, stations, activities, memory, anchors,
+  phrasingsByType, terms, perspectives, answers: ANSWERS, stations, activities, memory, anchors, mainTasks,
 });
 
 export default model;
