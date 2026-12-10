@@ -60,18 +60,22 @@ export default {
 
   // ---------- Das Tablett
   onTray: ['Ich lege sie auf das Tablett.', 'Ab aufs Tablett.'],
-  whyCount: {
-    little: ['Jeder will welche.', 'Die sind für uns alle.'],
-    middle: ['Jeder soll welche bekommen.', 'Wir wollen sie teilen.'],
-    big: ['Jeder soll welche bekommen. Mal sehen, wie viele es sind.', 'Wir wollen sie gerecht teilen.'],
-  },
+  // Die Papierförmchen (plans/picnic-teacher-report.md, A1): der Gast hat sie dabei, für jedes Stück eins.
+  casesBrought: ['Ich habe Papierförmchen dabei. Für jedes Stück eins.', 'Ich habe kleine Förmchen mitgebracht. In jedes kommt ein Stück.'],
+  packsBrought: ['Ich habe drei Packungen Förmchen. Welche mache ich auf?', 'Schau, drei Packungen Förmchen. Welche nehme ich?'],
+  casesOn: (k) => (k === 1 ? 'Ich nehme ein Förmchen.' : `Ich nehme ${word(k, 'de')} Förmchen.`),
+  openPack: (k) => `Ich mache die Packung mit ungefähr ${word(k, 'de')} auf.`,
+  noCase: (k) => (k === 1 ? 'Da ist ja {einer} ohne Förmchen!' : 'Da sind ja noch welche ohne Förmchen!'),
+  emptyCase: (k) => (k === 1 ? 'Ein Förmchen ist noch leer.' : `${W(k)} Förmchen sind noch leer.`),
+  moreCases: (k) => (k === 1 ? 'Ich nehme noch eins.' : `Ich nehme noch ${word(k, 'de')}.`),
+  casesBack: (k, pack = false) => `${k === 1 ? 'Das kommt' : 'Die kommen'} zurück ${pack ? 'in die Packung' : 'auf den Stapel'}.`,
+  casesResult: (n, kind) => `${cap(of(n, kind))}, ${n === 1 ? 'ein Förmchen' : `${word(n, 'de')} Förmchen`}.`,
   // Eulentour frage.passtG
   soMany: ['So viele {snacks}!', 'Das sind aber viele {snacks}.'],
   keepForLater: { little: ['Die anderen bleiben in der Dose.', 'Ein paar kommen zurück in die Dose.'], middle: ['Das sind zu viele für jetzt. Die anderen kommen zurück in die Dose.', 'Ein paar heben wir für später auf.'] },
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
   about: (n) => `Ungefähr ${word(n, 'de')}.`,
   aboutIs: (n, near) => `${W(n)}. Das sind ungefähr ${word(near, 'de')}.`,
-  countedAll: (n) => `${W(n)}. Wir haben alle gezählt.`,
 
   // ---------- Verteilen (Eulentour verteilen.*, 6a bis 6f, einigen.*)
   hungry: ['Mir läuft schon das Wasser im Mund zusammen.', 'Ich habe so einen Hunger.', 'Die sehen so lecker aus.'],
@@ -94,6 +98,18 @@ export default {
   forName: (name) => `{Der} ist für ${name.acc ?? name}.`,
   putBack: ['{Den} legen wir zurück. Dann hat jeder {k}.', '{Der} kommt zurück auf das Tablett. So hat jeder {k}.'],
   putBackMany: ['Die legen wir zurück. Dann hat jeder {k}.', 'Die kommen zurück auf das Tablett. So hat jeder {k}.'],
+  // Wenn die Teller nicht gleich sind, merkt es der Gast (A2). Eulentour 6d.A1 „Du hast mehr als ich.“
+  moreThanMe: (name) => (name ? `${cap(name.nom ?? name)} hat ja mehr als ich!` : 'Du hast ja mehr als ich!'),
+  fewerThan: (name) => (name ? `${cap(name.nom ?? name)} hat ja weniger!` : 'Du hast ja weniger!'),
+  hasN: (name, n) => `${cap(name.nom ?? name)} hat ${word(n, 'de')}.`,
+  hasNone: (name) => (name === 'me' ? 'Ich habe keine.' : name ? `${cap(name.nom ?? name)} hat keine.` : 'Du hast keine.'),
+  evenOut: ['Machst du es gerecht?', 'Kannst du sie so hinlegen, dass alle gleich viele haben?'],
+  // Was übrig ist, kommt zurück in die Dose (A2, N12:apply). Eulentour einigen.D1, 6f.C2
+  restToBox: ['Was übrig ist, kommt für später zurück in die Dose.', 'Der Rest kommt zurück in die Dose.'],
+  besideBox: (k) => (k === 0 ? 'Dann kommt nichts zurück in die Dose.' : k === 1 ? 'Ich lege {einen} neben die Dose.' : `Ich lege ${word(k, 'de')} neben die Dose.`),
+  stillOnTray: (k) => (k === 1 ? 'Auf dem Tablett liegt ja noch {einer}.' : `Auf dem Tablett liegen ja noch ${word(k, 'de')}.`),
+  noMore: 'Oh, da liegt ja nichts mehr.',
+  intoBox: ['Ab in die Dose.', 'Zurück in die Dose.'],
   // Eulentour 6f.uebrig
   leftOver: (n) => (n === 0 ? 'Nichts ist übrig.' : n === 1 ? '{Einer} ist übrig.' : `${W(n)} sind übrig.`),
 
