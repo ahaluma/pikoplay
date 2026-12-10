@@ -183,8 +183,6 @@ export default {
   howMany: ['Wie viele Perlen habe ich versteckt?', 'Wie viele sind im Beutel verschwunden?'],
   hiddenSay: (n) => (n === 1 ? 'Eine Perle.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun'][n] ?? n} Perlen.`),
   wereIn: (n) => (n === 1 ? 'Eine Perle war im Beutel.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun'][n] ?? n} Perlen waren im Beutel.`),
-  starForYou: ['Der Stern ist für dich.'],
-  starForMe: ['Der Stern ist für mich.'],
   turnAround: {
     little: ['Jetzt drehe ich mich um.'],
     middle: ['Jetzt drehe ich mich um und schaue nicht hin.'],
@@ -197,12 +195,8 @@ export default {
   no: 'Nein.',
   allThere: ['Alle Perlen sind noch da.', 'Du hast keine versteckt. Alle sind noch da.'],
   itWas: (n) => (n === 1 ? 'Es war eine Perle.' : `Es waren ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'][n] ?? n} Perlen.`),
-  beadScore: (me, piko) => `Du hast ${stars(me)}. Ich habe ${stars(piko)}.`,
-  beadsWon: {
-    me: { little: ['Du hast mehr Sterne.'], middle: ['Du hast mehr Sterne gesammelt.', 'Du hast genauer hingeschaut.'], big: ['Du hast mehr Sterne gesammelt. Du hast genau hingeschaut.', 'Du hast genauer hingeschaut als ich.'], school: ['Du hast mehr Sterne gesammelt. Du hast genau hingeschaut und nachgedacht.', 'Du hast genauer hingeschaut als ich.'] },
-    piko: { little: ['Ich habe mehr Sterne.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gesammelt.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Dieses Mal habe ich mehr gesammelt. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Raten.', 'Dieses Mal habe ich mehr gesammelt. Beim nächsten Mal sieht es vielleicht anders aus.'] },
-    both: ['Wir haben gleich viele Sterne.'],
-  },
+  beadsEnd: ['Zwei Runden, das war das Perlenspiel.', 'So, beide Runden sind gespielt.'],
+
   // ---------- Rate die Farbe (neu, die Idee des Nutzers vom 9. Dezember 2026; nicht aus Eulentour)
   raceOrColours: ['Spielen wir Wettrennen oder Farben raten?', 'In der Kiste sind zwei Spiele. Spielen wir Wettrennen oder Farben raten?'],
   takeMachine: { balls: 'Ich möchte Wettrennen spielen.', colours: 'Ich möchte Farben raten.', cards: 'Ich möchte Memory spielen.', dice: 'Ich möchte das Würfelspiel spielen.' },
@@ -248,7 +242,6 @@ export default {
 };
 
 const pairs = (n) => (n === 0 ? 'noch kein Paar' : n === 1 ? 'ein Paar' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] ?? n} Paare`);
-const stars = (n) => (n === 0 ? 'noch keinen Stern' : n === 1 ? 'einen Stern' : `${['', '', 'zwei'][n] ?? n} Sterne`);
 const balls = (n) => (n === 0 ? 'keine Kugel' : n === 1 ? 'eine Kugel' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben'][n] ?? n} Kugeln`);
 const pairsN = (n) => (n === 0 ? 'kein Paar' : n === 1 ? 'ein Paar' : `${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] ?? n} Paare`);
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
