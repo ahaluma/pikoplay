@@ -34,6 +34,13 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   (counting, flying past, one or several coming and going); the hidden ones get theirs by the shed, the ones that
   came while we looked away have straw on their backs, and when the guest put out too many pieces, the child lets
   animals out until every piece has one.
+- **Sharing the snack with Piko as teacher, first part** (step 6, plans/picnic-teacher-report.md): every piece
+  on the tray goes into a paper case the guest brought, so the child's number (or count, or estimate: a pack of
+  about five, ten or twenty) is how many cases the guest takes, and the tray shows how it fits ("Five
+  strawberries, five cases."); when the child's sharing does not come out the same, the guest notices, every
+  plate is counted together and the child evens it out by hand; what is left over goes next to the box as the
+  child says, is counted when it does not fit, and goes into the box. One more, comparing and spreading out
+  follow.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
@@ -44,7 +51,7 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 ## Next
 
 1. **Piko as teacher** ([concept](concept.md#who-says-what-piko-the-guest-and-the-player)), in small PRs:
-   the list of every question and the shared reaction logic are done; the pond (feeding the ducks, over the ditch) and Who comes along? are done; next the meadow, then station by station,
+   the list of every question and the shared reaction logic are done; the pond (feeding the ducks, over the ditch), the crossroads with the meadow and the picnic's tray and sharing are done; next the rest of the picnic, then station by station,
    each with a report first (crossroads with meadow, picnic, brook, playground, home): every question as a practical
    problem with a visible ending, the guest noticing and naming its mistake, Piko's remaining claims moved to the
    guest, and the scripts' `ctx.agreed` checks removed; then the treehouse with the guest; then docs, tests and

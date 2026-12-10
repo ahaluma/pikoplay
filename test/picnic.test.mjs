@@ -96,7 +96,8 @@ test('counting to twenty and estimating come with a full tray, and the questions
     for (const q of asked) if (/^N2[12]/.test(q)) large.add(q);
     if (asked.some((q) => /^N2[12]/.test(q))) assert.ok(p.setup.snacks >= 10, `seed ${seed}: ${asked} with ${p.setup.snacks}`);
     for (const l of stage.log) {
-      const m = /(?:Everybody has|You have|Then I will have) (\w+)\./.exec(l.text ?? '');
+      // How many each gets stays small (what the child itself piles onto one plate is counted as it is).
+      const m = /(?:Everybody has|Then I will have) (\w+)\./.exec(l.text ?? '');
       if (m) assert.ok(['one', 'two', 'three', 'four', '1', '2', '3', '4'].includes(m[1]), `seed ${seed}: ${l.text}`);
     }
   }
@@ -104,15 +105,90 @@ test('counting to twenty and estimating come with a full tray, and the questions
   assert.deepEqual([...large].sort(), ['N21:do', 'N22:recognize']);
 });
 
-test('the child\'s sharing is never wrong: the friends sort it out, and in the end everybody has the same', async () => {
+test('the child\'s sharing is never wrong: the guest notices, the plates are counted, the child evens out, and in the end everybody has the same', async () => {
+  let unfair = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const { stage, events } = await run(seed, { every: true });
     const said = stage.log.filter((l) => l.text).map((l) => l.text);
-    // The fake child puts everything on its own plate; the friends sort it out and say how it came out.
-    assert.ok(said.some((t) => /^(Now )?[Ee]verybody has \d\.$/.test(t)), `seed ${seed}: ${said.join(' | ')}`);
+    // The fake child puts everything on its own plate; the guest notices, everybody's plate is counted, the child
+    // evens it out, and Piko says how it came out.
+    assert.ok(said.some((t) => /^(Now )?[Ee]verybody has \d\.( .* left over\.)?$/.test(t)), `seed ${seed}: ${said.join(' | ')}`);
     assert.ok(!said.some((t) => /\b(wrong|not fair)\b/i.test(t)), `seed ${seed}`);
+    const i = said.findIndex((t) => /more than me!|has fewer!|got fewer!/.test(t));
+    if (i >= 0) {
+      unfair += 1;
+      assert.ok(said.slice(i).some((t) => /^You have \w+\.$/.test(t)), `seed ${seed}: the child's plate was not counted`);
+      assert.ok(said.slice(i).some((t) => /^Can you (make it fair|move them)/.test(t)), `seed ${seed}: the child was not asked to even out`);
+    }
     assert.ok(events.includes('share-snack.share'));
   }
+  assert.ok(unfair > 0);
+});
+
+// The tray, one paper case for every piece (plans/picnic-teacher-report.md, A1): the child's number is how many
+// cases the guest takes; whatever was answered, every piece ends in a case and Piko says the result.
+test('on the tray the child\'s number becomes paper cases, and every answer ends with every piece in a case', async () => {
+  const counts = { fits: 0, few: 0, many: 0 };
+  for (let seed = 1; seed <= 90; seed++) {
+    const pick = seed % 3;
+    const answer = (spec, first) => (spec.kind === 'number' ? spec.options[pick] : first(spec));
+    const { stage, asked } = await run(seed, { answer, every: true, setup: { snacks: 3 + (seed % 6) } });
+    if (!asked.some((q) => q.startsWith('N6-') && q.endsWith(':recognize'))) continue;
+    const said = stage.log.filter((l) => l.text).map((l) => l.text);
+    const at = said.findIndex((t) => /^I'll take \w+ cases?\.$/.test(t));
+    assert.ok(at > 0, `seed ${seed}: ${said.join(' | ')}`);
+    const end = said.findIndex((t, i) => i > at && /^[A-Z][\w ]+, (one case|\w+ cases)\.$/.test(t));
+    assert.ok(end > at, `seed ${seed}: no result after the cases`);
+    const between = said.slice(at, end);
+    if (between.some((t) => /haven't got a case|hasn't got a case/.test(t))) counts.few += 1;
+    else if (between.some((t) => /empty case/.test(t))) counts.many += 1;
+    else counts.fits += 1;
+    // When it did not fit, we counted together before the result.
+    if (between.length > 1) assert.ok(between.includes('One.'), `seed ${seed}: not counted`);
+    for (const id of stage.things.keys()) assert.ok(!/^case-\d/.test(id), `seed ${seed}: ${id} left`);
+  }
+  assert.ok(counts.fits > 0 && counts.few > 0 && counts.many > 0, JSON.stringify(counts));
+});
+
+test('estimating opens a pack of about five, ten or twenty cases, and always ends with the count', async () => {
+  const knowledge = Object.fromEntries(['N6-3', 'N6-5', 'N6-10', 'N4-10', 'N3-10', 'N5-10', 'N1-more'].map((s) => [s, [
+    { ok: true, p: 'recognize', day: '2026-12-01' }, { ok: true, p: 'apply', day: '2026-12-02' }, { ok: true, p: 'do', day: '2026-12-03' }, { ok: true, p: 'check', day: '2026-12-04' },
+  ]]));
+  let estimated = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const answer = (spec, first) => (spec.kind === 'number' ? spec.options[seed % 3] : first(spec));
+    const { stage, asked } = await run(seed, { age: 6, knowledge, answer, every: true, setup: { range: 20, snacks: 11 + (seed % 10) } });
+    if (!asked.includes('N22:recognize')) continue;
+    estimated += 1;
+    const said = stage.log.filter((l) => l.text).map((l) => l.text);
+    const open = said.findIndex((t) => /^I'll open the pack with about (five|ten|twenty)\.$/.test(t));
+    assert.ok(open > 0, `seed ${seed}: ${said.join(' | ')}`);
+    const about = said.findIndex((t, i) => i > open && /^\w+\. That's about (five|ten|twenty)\.$/.test(t));
+    assert.ok(about > open && said.slice(open, about).includes('One.'), `seed ${seed}: not counted`);
+    assert.ok(said.slice(about).some((t) => /, \w+ cases\.$/.test(t)), `seed ${seed}: no result`);
+    for (const id of stage.things.keys()) assert.ok(!/^case-\d/.test(id), `seed ${seed}: ${id} left`);
+  }
+  assert.ok(estimated > 0);
+});
+
+test('what is left over goes next to the box as the child says, is counted when it does not fit, and goes into the box', async () => {
+  let asked12 = 0, counted = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const answer = (spec, first) => (spec.kind === 'number' ? spec.options[seed % 3] : first(spec));
+    const r = await run(seed, { answer, every: true, setup: { snacks: 4 + (seed % 6) } });
+    if (!r.asked.some((q) => q.startsWith('N12') && q.endsWith(':apply'))) continue;
+    asked12 += 1;
+    const said = r.stage.log.filter((l) => l.text).map((l) => l.text);
+    const q = said.findIndex((t) => /How many .*left over\?$/.test(t));
+    const put = said.findIndex((t, i) => i > q && /^(I'll put \w+ by the box|Then none go back in the box)\.$/.test(t));
+    assert.ok(put > q, `seed ${seed}: ${said.join(' | ')}`);
+    const end = said.findIndex((t, i) => i > put && /^(Now )?[Ee]verybody has \d\./.test(t));
+    assert.ok(end > put, `seed ${seed}: no result`);
+    if (said.slice(put, end).some((t) => /still \w+ on the tray|aren't any more/.test(t))) counted += 1;
+    const left = [...r.stage.things.keys()].filter((id) => id.startsWith('snack-'));
+    assert.deepEqual(left, [], `seed ${seed}`);
+  }
+  assert.ok(asked12 > 0 && counted > 0, `${asked12} ${counted}`);
 });
 
 test('the snack is never the same as on the two visits before', async () => {

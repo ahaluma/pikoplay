@@ -54,17 +54,21 @@ export default {
 
   // ---------- The tray
   onTray: ["I'll put them on the tray.", 'They go on the tray.'],
-  whyCount: {
-    little: ['Everybody wants some.', 'They are for all of us.'],
-    middle: ['Everybody should get some.', 'We want to share them.'],
-    big: ["Everybody should get some. Let's see how many there are.", 'We want to share them fairly.'],
-  },
+  // The paper cases (plans/picnic-teacher-report.md, A1): the guest brought them, one for every piece.
+  casesBrought: ['I brought paper cases. One for each piece.', "I've got little paper cases. Every piece goes in one."],
+  packsBrought: ["I've got three packs of paper cases. Which one shall I open?", 'Look, three packs of paper cases. Which one do I open?'],
+  casesOn: (k) => (k === 1 ? "I'll take one case." : `I'll take ${word(k, 'en')} cases.`),
+  openPack: (k) => `I'll open the pack with about ${word(k, 'en')}.`,
+  noCase: (k) => (k === 1 ? "That one hasn't got a case!" : "Those haven't got a case!"),
+  emptyCase: (k) => (k === 1 ? "There's an empty case." : `There are ${word(k, 'en')} empty cases.`),
+  moreCases: (k) => (k === 1 ? "I'll take one more." : `I'll take ${word(k, 'en')} more.`),
+  casesBack: (k, pack = false) => (k === 1 ? `That one goes back ${pack ? 'in the pack' : 'on the stack'}.` : `Those go back ${pack ? 'in the pack' : 'on the stack'}.`),
+  casesResult: (n, kind) => `${cap(of(n, kind))}, ${n === 1 ? 'one case' : `${word(n, 'en')} cases`}.`,
   soMany: ["That's a lot of {snacks}.", 'So many {snacks}!'],
   keepForLater: { little: ['The others stay in the box.', 'Some go back in the box.'], middle: ["That's too many for now. The others go back in the box.", 'We keep some for later.'] },
   pieces: (n, kind) => `${cap(of(n, kind))}.`,
   about: (n) => `About ${word(n, 'en')}.`,
   aboutIs: (n, near) => `${W(n)}. That's about ${word(near, 'en')}.`,
-  countedAll: (n) => `${W(n)}. We counted them all.`,
 
   // ---------- Sharing (Eulentour verteilen.*, 6a to 6f, einigen.*)
   hungry: ['My mouth is watering.', "I'm so hungry.", 'They look so good.'],
@@ -83,6 +87,18 @@ export default {
   forName: (name) => `This one is for ${name}.`,
   putBack: ["Let's put this one back. Then everybody has {k}.", 'This one goes back on the tray, so everybody has {k}.'],
   putBackMany: ["Let's put these back. Then everybody has {k}.", 'These go back on the tray, so everybody has {k}.'],
+  // When the plates are not the same, the guest notices (A2).
+  moreThanMe: (name) => (name ? `${cap(name)} has more than me!` : "You've got more than me!"),
+  fewerThan: (name) => (name ? `${cap(name)} has fewer!` : "You've got fewer!"),
+  hasN: (name, n) => `${cap(name)} has ${word(n, 'en')}.`,
+  hasNone: (name) => (name === 'me' ? 'I have none.' : name ? `${cap(name)} has none.` : 'You have none.'),
+  evenOut: ['Can you make it fair?', 'Can you move them so we all have the same?'],
+  // What is left over goes back into the box (A2, N12:apply).
+  restToBox: ["What's left goes back in the box for later.", 'The rest goes back in the box.'],
+  besideBox: (k) => (k === 0 ? 'Then none go back in the box.' : `I'll put ${word(k, 'en')} by the box.`),
+  stillOnTray: (k) => (k === 1 ? "There's still one on the tray." : `There are still ${word(k, 'en')} on the tray.`),
+  noMore: "Oh, there aren't any more.",
+  intoBox: ['In they go.', 'Back in the box.'],
   leftOver: (n) => (n === 0 ? 'None are left over.' : `${W(n)} ${n === 1 ? 'is' : 'are'} left over.`),
 
   // ---------- One more, comparing, spreading out

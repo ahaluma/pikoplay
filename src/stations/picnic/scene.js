@@ -3,7 +3,7 @@
 // of a stage unit, as at the crossroads. The pictures come from src/stage/things.js.
 import { layout, plateAt, BLANKET as B, TRAY_AT, BIN_AT } from '../../stage/backdrops/picnic.js';
 import { Q } from '../../stage/backdrops/grid.js';
-import { thingPicture, juiceCard, THING_SIZE, SNACK_PLACE, SNACKS, JUICE } from '../../stage/things.js';
+import { thingPicture, juiceCard, casedSnack, THING_SIZE, SNACK_PLACE, SNACKS, JUICE } from '../../stage/things.js';
 
 export const SCALE = 0.75;
 export const toStage = (p) => ({ x: p.x * SCALE, y: p.y * SCALE });
@@ -22,6 +22,13 @@ export const BOX = { x: TRAY.x + 192, y: TRAY.y - 60 };
 // Each friend's plate lies in front of them; the napkin lies below the plate.
 export const PLATE = Object.fromEntries(['piko', 'guest', 'player'].map((r) => [r, fromStage(plateAt(r))]));
 export const NAPKIN = Object.fromEntries(Object.entries(PLATE).map(([r, p]) => [r, { x: p.x + 170, y: p.y + 100 }]));
+
+// The guest's paper cases (plans/picnic-teacher-report.md, A1): the stack lies between the guest's plate and
+// the tray; for estimating, three packs (about five, ten and twenty) lie below the guest's plate.
+export const CASES = { x: TRAY.x - 204, y: TRAY.y + 84 };
+export const PACKS = [0, 1, 2].map((i) => ({ x: PLATE.guest.x - 24 + i * 84, y: PLATE.guest.y + 136 }));
+// What is left over goes next to the box first, where it is counted, and then into it.
+export const besideBox = (i) => ({ x: BOX.x, y: BOX.y + 70 + i * SNACK_PLACE });
 
 // A place on the tray (five by four, 0 to 19) and on a plate (five by two, 0 to 9), in script units. The
 // pictures are scaled with the stage, so a place is SNACK_PLACE wide.
@@ -44,11 +51,16 @@ export { SNACKS, JUICE };
 const KIND = { tray: 'tray', plate: 'plate', box: 'box', boxOpen: 'box-open', napkin: 'napkin', crumpled: 'crumpled', bin: 'bin', blanket: 'blanket', basket: 'basket' };
 export const PICTURES = {
   ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
-  snack: (kind) => thingPicture(kind),
+  // A snack, or a snack in its paper case (i: the colour of the case).
+  snack: (kind, cased = false, i = 0) => (cased ? casedSnack(kind, i) : thingPicture(kind)),
+  paperCase: (i) => thingPicture('paper-case', i),
+  caseStack: () => thingPicture('case-stack'),
+  casePack: (n) => thingPicture('case-pack', n),
   cup: (wide, sips) => thingPicture(wide ? 'cup-wide' : 'cup', sips),
   bottle: (sips) => thingPicture('bottle', sips),
   // A card: the wide cup with juice, and a dashed line where it stands in the tall cup now.
   juiceCard: (wideSips, tallSips) => juiceCard(wideSips, tallSips),
 };
 export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])), snack: THING_SIZE.grape,
+  paperCase: THING_SIZE['paper-case'], caseStack: THING_SIZE['case-stack'], casePack: THING_SIZE['case-pack'],
   cup: (wide) => THING_SIZE[wide ? 'cup-wide' : 'cup'], bottle: THING_SIZE.bottle };
