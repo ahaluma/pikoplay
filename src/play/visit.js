@@ -33,7 +33,7 @@
 // { event, state }); none preferred means all stay (the ducks: one lands for a child who practises one more).
 //
 // A question spec:
-//   vars     values for the placeholders: { n, m, k, place, hideout, things, figure }
+//   vars     values for the placeholders: { n, m, k, place, hideout, things, figure, food, foods }
 //   answer   what the child does: { kind: 'number' | 'picture' | 'yesno' | 'side' | 'pick' | 'countAlong' | 'tapEach' | 'putOut' | 'split', ... }
 //   correct  the right value, or check(value) => bool
 //   claim    check questions: the claimed value, shown by the claimant
@@ -420,11 +420,15 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
 
 // The ladder of the visit (content/model/main-tasks.js): the controller's plan (p.task), or, for a plan made by
 // hand (tests, a thorough run), the same ladder starting on the highest level whose question is still wanted.
+// The controller's ladder plan, if this plan still follows it: the controller lists the ladder's questions first,
+// and a plan whose questions were changed by hand starts where they say.
+export const plannedTask = (plan, activity) => (plan.task?.activity === activity && (plan.questions ?? [])[0] === plan.task.levels[0]?.question ? plan.task : null);
+
 export function ladderOf(model, sm, plan, state) {
   const mt = model.mainTask?.[sm.activity];
   if (!mt) return null;
-  // The controller lists the ladder's questions first; a plan whose questions were changed by hand starts where they say.
-  if (plan.task?.activity === sm.activity && (plan.questions ?? [])[0] === plan.task.levels[0]?.question) return plan.task;
+  const planned = plannedTask(plan, sm.activity);
+  if (planned) return planned;
   const age = state?.profile?.age ?? null;
   const range = mt.ranges.includes(plan.range) ? plan.range : rangeOf(model, mt, state?.tasks?.[mt.type], { age, knowledge: state?.knowledge ?? {} });
   const wanted = [...(plan.anchorQuestions ?? []), ...(plan.questions ?? [])];

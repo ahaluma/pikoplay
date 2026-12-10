@@ -97,7 +97,8 @@ export function allRequired(m, id, seen = new Set()) {
 // 2026): a short sentence is still better than a long one when it says the same, but clarity comes first.
 // A question may consist of a lead-in, the request and "Is that right?", hence one sentence more than talk.
 export const LIMITS = { little: { sentences: 3 }, middle: { sentences: 3 }, big: { sentences: 4 }, school: { sentences: 4 } };
-export const PLACEHOLDERS = ['things', 'figure', 'who', 'n', 'm', 'k', 'place', 'hideout'];
+// food and foods: what each one gets, in one and in many (a piece of apple, pieces of apple; at the pasture).
+export const PLACEHOLDERS = ['things', 'figure', 'who', 'n', 'm', 'k', 'place', 'hideout', 'food', 'foods'];
 // A placeholder may name a case where the language has cases: {figure.dat}, {who.acc} (src/play/visit.js, fill).
 export const CASES = ['nom', 'acc', 'dat'];
 const placeholderBase = (p) => {
@@ -365,9 +366,15 @@ export function checkMainTasks(m) {
     }
     for (const k of ['start', 'top']) for (const [, r] of t[k] ?? []) if (!(t.ranges ?? []).includes(r)) errors.push(`${name}: ${k} range ${r} is not in ranges.`);
     for (const u of t.up ?? []) {
-      if (!m.activity[u.activity]) errors.push(`${name}: unknown activity up ${u.activity}.`);
-      if (typeof u.age !== 'number') errors.push(`${name}: up ${u.activity} needs an age.`);
-      if (!(t.ranges ?? []).includes(u.after)) errors.push(`${name}: up ${u.activity} after range ${u.after} is not in ranges.`);
+      const id = u.activity ?? u.event;
+      if (u.event) {
+        // A later event of the same activity, which the station leaves out until the child may have it.
+        const e = a.events.find((x) => x.id === u.event);
+        if (!e) errors.push(`${name}: unknown event up ${u.event}.`);
+        else if (e.required) errors.push(`${name}: event up ${u.event} must not be required.`);
+      } else if (!m.activity[u.activity]) errors.push(`${name}: unknown activity up ${u.activity}.`);
+      if (typeof u.age !== 'number') errors.push(`${name}: up ${id} needs an age.`);
+      if (!(t.ranges ?? []).includes(u.after)) errors.push(`${name}: up ${id} after range ${u.after} is not in ranges.`);
     }
   }
   return errors;

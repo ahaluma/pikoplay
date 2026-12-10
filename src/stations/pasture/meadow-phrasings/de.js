@@ -4,17 +4,32 @@
 // Bei einem Tier steht {k} {things} für „ein Schaf“, „eine Kuh“, „eine Amsel“ (k ist dann 1). Nach einer Zahl
 // steht das Tier nie im Dativ („von 4 Schafen“), weil {things} nur den Nominativ kennt.
 export default {
+  // Für jedes Tier eins (die Hauptaufgabe der Weide): Das Kind legt die Stücke auf den Zaun. Nach dem Teich
+  // („Jede Ente soll ein Brotstück bekommen. Leg für jede eins hin.“), auf Deutsch für die Wiese geschrieben.
+  'N8-same:apply': {
+    little: ['Jedes Tier soll {food} bekommen. Leg für jedes eins hin.', 'Für jedes Tier eins. Leg die {foods} auf den Zaun.'],
+    middle: ['Jedes Tier soll {food} bekommen. Leg für jedes eins hin.', 'Wir füttern die {things}, jedes Tier kriegt eins. Legst du die {foods} auf den Zaun?'],
+    big: ['Leg {foods} auf den Zaun, für jedes Tier eins.', 'Wir füttern die {things}, jedes Tier kriegt genau eins. Legst du die {foods} auf den Zaun?'],
+    school: ['Leg die {foods} auf den Zaun: Jedes Tier soll genau eins bekommen.', 'Jedes Tier soll genau eins bekommen, sonst wird gedrängelt. Legst du die {foods} auf den Zaun?'],
+  },
+  'N8-same:check': {
+    little: ['{who} sagt: Das reicht. Stimmt das?', '{who} meint, das reicht für die {things}. Stimmt das?'],
+    middle: ['{who} sagt: Das reicht für alle {things}. Stimmt das?', '{who} meint, das reicht für alle. Stimmt das?'],
+    big: ['{who} schaut auf den Zaun und sagt: Das reicht. Stimmt das?', '{who} ist sicher, das reicht für alle {things}. Stimmt das?'],
+    school: ['{who} behauptet, was auf dem Zaun liegt, reicht für alle {things}. Stimmt das?', '{who} sagt, auf dem Zaun liegt genug für alle {things}. Stimmt das?'],
+  },
+  // Die Tiere zusammen zählen, wenn die Stücke nicht gepasst haben (Stufe 2).
+  'N4:do': {
+    little: ['Zählen wir die {things} zusammen, jedes Tier einmal? Ich zähle mit.', 'Zähl die {things}, jedes Tier nur einmal. Ich zähle mit.'],
+    middle: ['Zählen wir die {things} zusammen, jedes Tier einmal? Ich zähle mit.', 'Zähl die {things}, jedes Tier nur einmal. Ich zähle mit.'],
+    big: ['Zählen wir die {things} zusammen, jedes Tier einmal? Du zählst, ich zähle mit.', 'Zähl die {things}, jedes Tier nur einmal. Ich zähle dabei mit.'],
+    school: ['Zähl die {things} der Reihe nach, jedes Tier genau einmal. Ich zähle mit.', 'Zählen wir die {things} zusammen? Jedes Tier genau einmal, ich zähle mit.'],
+  },
   'N6:recognize': {
     little: ['Wie viele {things} sind da?', 'Wie viele {things} siehst du?'],
     middle: ['Wie viele {things} sind auf der Wiese?', 'Schau genau hin. Wie viele {things} sind da?'],
     big: ['Die {things} sind draußen auf der Wiese. Wie viele sind es?', 'Schau über die Wiese. Wie viele {things} sind da?'],
     school: ['Schau über die ganze Wiese. Wie viele {things} sind da?', 'Manche sind nah, manche weit weg. Wie viele {things} sind auf der Wiese?'],
-  },
-  'N6:check': {
-    little: ['{who} hat {n} {things} gezählt. Stimmt das?', '{who} sagt: {n} {things}. Stimmt das?'],
-    middle: ['{who} hat {n} {things} gezählt. Stimmt das?', '{who} sagt: Das sind {n} {things}. Stimmt das?'],
-    big: ['{who} hat die {things} gezählt und sagt: {n}. Stimmt das?', '{who} ist fertig mit Zählen: {n} {things}. Stimmt das?'],
-    school: ['{who} hat die {things} auf der Wiese gezählt und kommt auf {n}. Stimmt das?', '{who} hat beim Zählen auf die Tiere gezeigt und sagt: {n}. Stimmt das?'],
   },
   'N16:apply': {
     little: ['Es waren {m} {things}. {k} kamen dazu. Wie viele sind es jetzt?', 'Da kommen noch {k} {things} dazu! Wie viele sind es jetzt?'],

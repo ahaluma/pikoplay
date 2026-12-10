@@ -132,7 +132,7 @@ test('300 visits end with as many animals on the meadow as the story says, every
     assert.equal(r.after.on, r.after.world, `seed ${seed}: ${r.after.on} animals, the story says ${r.after.world}`);
     assert.equal(r.after.visible, r.after.on, `seed ${seed}: an animal is still hidden`);
     if (r.after.kind === 'cows') assert.ok(r.after.on <= 5);
-    assert.equal(r.events[0], 'meadow.how-many');
+    assert.equal(r.events[0], 'meadow.feed');
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
   const types = [...new Set(activity.events.flatMap((e) => e.questions).map((q) => model.question[q].type))].sort();

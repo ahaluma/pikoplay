@@ -10,7 +10,7 @@
 // The values each question gets come from meadow.js (vars), always with {things} for the animals of the day:
 //   N16 apply and predict: {m} before, {k} how many come; N16:check also {n} the claim; N16:do {m} now, {n} the goal.
 //   N17 apply and predict: {n} before, {k} how many go; N17:check also {m} the claim.
-//   N6:check {who}, {n} what was counted; N15:predict {n} all, {m} in sight, {hideout} where the others are.
+//   N8-same {food} one piece (a berry), {foods} the pieces (berries); N15:predict {n} all, {m} in sight, {hideout} where the others are.
 //
 // One file per language in meadow-phrasings/, one line here.
 import en from './meadow-phrasings/en.js';
@@ -20,4 +20,4 @@ export default { en, de };
 
 // Other terms than the shared wording (checked by checkOwnPhrasings): none since the blackbirds flying past are
 // gone (the flow of 10 December 2026).
-export const TERMS = {};
+export const TERMS = { 'N8-same:apply': ['each'] };

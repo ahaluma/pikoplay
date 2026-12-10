@@ -28,7 +28,8 @@
 //   played     true once the station's script plays the ladder; until then the controller only plans it (p.task)
 //              and the range still comes from the goals
 //   up         variants above the main task: { activity, age, after }: from this age, once the main task is
-//              secure up to `after`
+//              secure up to `after`. { event, … } instead names a later event of the same activity (the animals
+//              coming and going at the pasture), which the station leaves out until then.
 export default [
   {
     activity: 'feed-ducks',
@@ -61,6 +62,28 @@ export default [
     start: [[0, 3]],
     top: [[0, 3]],
     up: [{ activity: 'who-comes-along', age: 4, after: 3 }],
+    played: true,
+  },
+  {
+    // Feeding at the pasture (5a): one piece of apple for each animal, as at the pond. Above it: several come or go
+    // (the later events of the visit), and some are behind the shed (5b, from 5½).
+    activity: 'meadow',
+    type: 'one-each',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'I would need to know how many animals there are first.' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Who has a piece already, and who not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [3, 5, 10],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 5], [5, 10]],
+    up: [
+      { event: 'meadow.several-come', age: 4, after: 3 },
+      { event: 'meadow.several-go', age: 4, after: 3 },
+      { activity: 'all-there', age: 5.5, after: 5 },
+    ],
     played: true,
   },
 ];

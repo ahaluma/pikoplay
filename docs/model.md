@@ -128,7 +128,7 @@ Decided on 10 December 2026 (`plans/hauptaufgabe-stufen-konzept.md`). An activit
 | `main` | `apply` (the child does it) and `check` (the guest does it first, about every second visit) |
 | `down` | levels 1, 2, 3 … with their question type (or `null`), the guest's hint, and `always` for the lowest |
 | `entry`, `start`, `top` | by age: the first level, the first range, the highest range |
-| `up` | variants from an age, once the main task is secure up to a range |
+| `up` | variants from an age, once the main task is secure up to a range: another activity (`activity`, the diving ducks), or a later event of the same activity (`event`, the animals coming and going at the pasture), which the station's `leaveOut` drops until then |
 | `played` | the station's script plays the ladder; until then the controller only plans it |
 
 `npm run check` makes sure that every level down lies below the main task in the net of requirements, that only the lowest always ends solved, and that nobody starts on it.

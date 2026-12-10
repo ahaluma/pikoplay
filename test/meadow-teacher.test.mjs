@@ -83,12 +83,13 @@ test('every answer plays out at the fence and ends with Piko\'s result, the same
     const { said } = await visit(seed);
     said.forEach((l, i) => {
       if (!['number', 'yesno', 'countAlong', 'putOut'].includes(l.answer) || /count along\.$/.test(said[i - 1]?.text ?? '')) return;
+      // The result follows the answer; at the feeding (a ladder, src/stations/one-each.js) it may come only after
+      // the levels below, at most three more answers later.
       const rest = said.slice(i + 1);
-      const next = rest.findIndex((x) => ['number', 'yesno', 'putOut'].includes(x.answer) || (x.answer === 'countAlong' && !/count along\.$/.test(rest[rest.indexOf(x) - 1]?.text ?? '')));
-      const until = next < 0 ? rest : rest.slice(0, next);
-      const result = until.find((x) => x.text && RESULT.test(x.text));
-      assert.ok(result, `seed ${seed}: no result after "${said[i - 1]?.text}"`);
-      assert.equal(result.character, 'piko', `seed ${seed}: "${result.text}"`);
+      const at = rest.findIndex((x) => x.text && RESULT.test(x.text));
+      assert.ok(at >= 0, `seed ${seed}: no result after "${said[i - 1]?.text}"`);
+      assert.ok(rest.slice(0, at).filter((x) => x.answer && x.answer !== 'feed').length <= 3, `seed ${seed}: the result comes late after "${said[i - 1]?.text}"`);
+      assert.equal(rest[at].character, 'piko', `seed ${seed}: "${rest[at].text}"`);
       endings += 1;
     });
   }
@@ -127,12 +128,14 @@ test('when the child went along with a wrong claim, the world shows it and the g
   for (let seed = 1; seed <= 300; seed++) {
     const { said } = await visit(seed, { answer: (spec, first) => (spec.kind === 'yesno' ? true : spec.kind === 'number' ? spec.options[1] : first(spec)) });
     said.forEach((l, i) => {
-      if (!/^(Oh, I (miscounted|left one out|skipped one|counted one twice)\.|Oops, I counted (wrong|one two times)\.)$/.test(l.text ?? '')) return;
+      if (!/^(Oh, I miscounted\.|Oops, I counted wrong\.|Oh, that wasn't enough after all\.|Oops, I only guessed\.)$/.test(l.text ?? '')) return;
       seen += 1;
+      // The world has shown it first: one waits, or a piece is left. Coming and going count before; at the feeding
+      // the guest names it straight away, and the levels below follow.
       const before = said.slice(0, i).reverse();
-      const count = before.findIndex((x) => x.answer === 'countAlong');
       const notice = before.findIndex((x) => /yet!$|(on the fence|by the shed|under the tree)\.$/.test(x.text ?? ''));
-      assert.ok(count >= 0 && notice > count, `seed ${seed}: noticed, counted, then the mistake`);
+      const answer = before.findIndex((x) => x.answer === 'yesno');
+      assert.ok(notice >= 0 && answer > notice, `seed ${seed}: the claim, the world shows it, then the mistake`);
     });
   }
   assert.ok(seen > 10, `${seen}`);

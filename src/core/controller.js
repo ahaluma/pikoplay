@@ -342,7 +342,7 @@ export function chooseSetup(m, a, g, { memory = {}, now = 0, random = Math.rando
 export function plan(m, child = {}, { stations = null, memory = {}, now = 0, random = Math.random } = {}) {
   const g = goals(m, child);
   // Levels up of a main task (the ducks diving) come only from their age and once the main task below is secure.
-  const ups = new Set((m.mainTasks ?? []).flatMap((t) => (t.played ? (t.up ?? []).map((u) => u.activity) : [])));
+  const ups = new Set((m.mainTasks ?? []).flatMap((t) => (t.played ? (t.up ?? []).filter((u) => u.activity).map((u) => u.activity) : [])));
   const upNow = new Set((m.mainTasks ?? []).flatMap((t) => upOf(m, t, child)));
   let first = null;
   const ranked = rankActivities(m, g, { stations, memory, random });

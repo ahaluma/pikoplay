@@ -44,6 +44,8 @@ const FIRST = 6.4;
 export const FEED_PLACES = (kind) => Math.floor((18.6 - FIRST) / (GAP[kind] ?? 1.35)) + 1;
 export const ON_RAIL = (kind, i) => ({ x: (FIRST + i * (GAP[kind] ?? 1.35)) * 60, y: RAIL_Y + 2 });
 export const AT_FENCE = (kind, i) => ({ x: (FIRST + i * (GAP[kind] ?? 1.35)) * 60, y: RAIL_Y + (kind === 'blackbirds' ? 44 : 58) });
+// Where the child puts the pieces: the whole top rail, as one place with a generous pull (an invisible thing).
+export const RAIL = { at: { x: ((FIRST + 18.6) / 2) * 60, y: RAIL_Y }, size: [((18.6 - FIRST) / 2) * 60 + 40, 34] };
 export const FOOD = (kind) => thingPicture(kind === 'blackbirds' ? 'blueberry' : 'apple');
 export const FOOD_SIZE = [16, 16];
 
