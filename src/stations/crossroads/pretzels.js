@@ -11,7 +11,7 @@
 import { PARTNER } from '../../core/cast.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { L, cards, weAre, countUs, guestSays, said, countTogether, giveOut, ending, pretzelBag, arrive, setOff } from './morning.js';
+import { L, cards, weAre, countUs, guestSays, pikoSays, said, countTogether, giveOut, ending, pretzelBag, arrive, setOff } from './morning.js';
 
 const events = {};
 
@@ -21,8 +21,15 @@ events['pretzels.how-many'] = {
     const n = ctx.roles.length, claims = ctx.roles.includes(PARTNER), right = claims ? ctx.guestRight() : true;
     return { n, claims, forgets: !right, said: right ? n : n - 1, shift: Math.floor(ctx.random() * 3) };
   },
+  // Piko gives the guest the job; the guest needs to know how many to take out and asks the child (the user's
+  // duck example of 10 December 2026). The guest's own count (N4:check) brings its own lead-in.
+  async prepare(ctx, type) {
+    if (type !== 'N6:recognize' || !ctx.facts.claims) return;
+    await pikoSays(ctx, L().handOutAsk);
+    await guestSays(ctx, L().howManyOut);
+  },
   questions: {
-    'N6:recognize': (ctx) => ({ answer: { kind: 'number', options: cards(ctx, ctx.facts.n) }, correct: ctx.facts.n, say: weAre }),
+    'N6:recognize': (ctx) => ({ who: ctx.facts.claims ? 'piko' : undefined, answer: { kind: 'number', options: cards(ctx, ctx.facts.n) }, correct: ctx.facts.n, say: weAre }),
     // The guest counts us to know how many to take out; did it count each of us once?
     'N4:check': (ctx) => {
       const f = ctx.facts;

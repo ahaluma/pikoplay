@@ -46,6 +46,9 @@ export default {
     [['p', 'I brought pretzels for the way. Is there one for everybody?'], ['a', 'Yes, one for each of us.']],
     [['p', 'I brought some pretzels. Would everybody like one?'], ['a', 'Oh yes, one for each of us.']],
   ],
+  // Piko gives the guest the job; the guest does not know how many to take out and asks the child.
+  handOutAsk: ['{guest}, will you give everybody one?', '{guest}, can you hand out the pretzels? One each.'],
+  howManyOut: ['Sure. But how many shall I take out?', 'Okay. But how many do I take out?'],
   takeOut: (n) => (n === 1 ? "Then I'll take one out." : `Then I'll take ${word(n, 'en')} out.`),
   // The guest counts us first, and may forget itself.
   countFirst: ["I'll count us. Then I know how many to take out.", "I'll count us first."],

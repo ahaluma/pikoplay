@@ -45,6 +45,9 @@ export default {
     [['p', 'Ich habe Brezeln für unterwegs dabei. Reichen die für jeden?'], ['a', 'Für jeden eine, das wollen wir.']],
     [['p', 'Ich habe Brezeln mitgebracht. Wer will eine?'], ['a', 'Oh ja, jeder von uns kriegt eine.']],
   ],
+  // Piko gibt dem Gast die Aufgabe; der Gast weiß nicht, wie viele er rausholen soll, und fragt das Kind.
+  handOutAsk: ['{guest}, gibst du jedem eine?', '{guest}, verteilst du die Brezeln? Jeder kriegt eine.'],
+  howManyOut: ['Gern. Aber wie viele muss ich rausholen?', 'Mach ich. Aber wie viele hole ich raus?'],
   takeOut: (n) => (n === 1 ? 'Dann hole ich eine raus.' : `Dann hole ich ${w(n)} raus.`),
   // Der Gast zählt uns erst und vergisst sich manchmal selbst (Eulentour zaehlen.ich, verzaehlt.mich).
   countFirst: ['Ich zähle uns. Dann weiß ich, wie viele ich raushole.', 'Ich zähle uns erst mal.'],
