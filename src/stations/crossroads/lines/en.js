@@ -62,7 +62,7 @@ export default {
   wayGoes: (to, side) => `The way ${to} goes ${side}.`,
   toSide: (side) => `That way, to the ${side}.`,
   goThatWay: ["I'll go that way, then.", 'This way?'],
-  signTo: { home: 'home', pond: 'to the pond', picnic: 'to the picnic meadow', playground: 'to the playground' },
+  signTo: { home: 'home', pond: 'to the pond', meadow: 'to the meadow', playground: 'to the playground' },
   otherWay: (to) => `That way goes ${to}!`,
   signPoints: ['The sign is pointing somewhere, though.', 'Look, the sign points one way.'],
   sameWay: ['Look at the arrow. Which way goes the same way?', 'The arrow points one way. Which path goes the same way?'],

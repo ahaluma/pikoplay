@@ -140,7 +140,7 @@ test('the day begins at the crossroads, then only places', () => {
 test('the crossroads backdrop has a seat for everybody, every place resolves, and unbuilt places are grey', () => {
   const b = crossroadsBackdrop(['pond']);
   for (const k of ['piko', 'player', 'guest', 'visitor']) assert.ok(seatOf(b.layout, k));
-  for (const p of ['sign:home', 'sign:pond', 'sign:picnic', 'sign:playground', 'way:left', 'way:right', 'bench', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['sign:home', 'sign:pond', 'sign:meadow', 'sign:playground', 'way:left', 'way:right', 'bench', 'left', 'right']) assert.ok(b.place(p, b.layout), p);
   assert.equal(b.place('sign:castle', b.layout), null);
   assert.deepEqual(b.grey, Object.keys(SIGNS).filter((id) => id !== 'pond'));
   assert.ok(PLACES.includes('sign'));
