@@ -62,3 +62,26 @@ export const COUNT = {
     school: ['Für die ganze Reihe müssen Matten bereitliegen. Wie viele Kinder warten?', 'Alle zusammen: Wie viele Kinder stehen in der Reihe?'],
   },
 };
+
+// Matten für die Reihe als Leiter (8c): das Kind legt die Matten neben die Kiste; der Gast fragt, ob es reicht;
+// die Kinder zusammen zählen, wenn es nicht gepasst hat.
+export const MATS = {
+  'N8-same:apply': {
+    little: ['Jedes Kind in der Reihe braucht eine Matte. Leg für jedes eine hin.', 'Für jedes Kind eine Matte. Leg die Matten neben die Kiste.'],
+    middle: ['Jedes Kind in der Reihe braucht eine Matte. Leg für jedes eine hin.', 'Alle rutschen auf einer Matte, jedes Kind auf einer. Legst du die Matten neben die Kiste?'],
+    big: ['Leg Matten neben die Kiste, für jedes Kind in der Reihe eine.', 'Jedes Kind in der Reihe bekommt genau eine Matte. Legst du die Matten neben die Kiste?'],
+    school: ['Leg die Matten neben die Kiste: Jedes Kind in der Reihe soll genau eine bekommen.', 'Jedes Kind soll genau eine Matte haben, sonst gibt es Streit. Legst du die Matten neben die Kiste?'],
+  },
+  'N8-same:check': {
+    little: ['{who} sagt: Das reicht. Stimmt das?', '{who} meint, die Matten reichen. Stimmt das?'],
+    middle: ['{who} sagt: Die Matten reichen für die ganze Reihe. Stimmt das?', '{who} meint, das reicht für alle. Stimmt das?'],
+    big: ['{who} schaut die Matten an und sagt: Das reicht. Stimmt das?', '{who} ist sicher, die Matten reichen für alle Kinder. Stimmt das?'],
+    school: ['{who} behauptet, die Matten neben der Kiste reichen für die ganze Reihe. Stimmt das?', '{who} sagt, es liegen genug Matten für alle Kinder da. Stimmt das?'],
+  },
+  'N4:do': {
+    little: ['Zählen wir die Kinder zusammen, jedes einmal? Ich zähle mit.', 'Zähl die Kinder, jedes nur einmal. Ich zähle mit.'],
+    middle: ['Zählen wir die Kinder zusammen, jedes einmal? Ich zähle mit.', 'Zähl die Kinder, jedes nur einmal. Ich zähle mit.'],
+    big: ['Zählen wir die Kinder zusammen, jedes einmal? Du zählst, ich zähle mit.', 'Zähl die Kinder, jedes nur einmal. Ich zähle dabei mit.'],
+    school: ['Zähl die Kinder der Reihe nach, jedes genau einmal. Ich zähle mit.', 'Zählen wir die Kinder zusammen? Jedes genau einmal, ich zähle mit.'],
+  },
+};

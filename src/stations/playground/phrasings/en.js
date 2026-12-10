@@ -65,3 +65,26 @@ export const COUNT = {
     school: ['The mats have to be ready for the whole line. How many children are waiting?', 'All together: how many children are in the line?'],
   },
 };
+
+// Mats for the line as a ladder (8c): the child puts the mats by the box; the guest asks if it is enough; the
+// children are counted together when it did not fit.
+export const MATS = {
+  'N8-same:apply': {
+    little: ['Every child in the line needs a mat. Put one out for each.', 'One mat for every child. Put the mats by the box.'],
+    middle: ['Every child in the line needs a mat. Put one out for each.', 'Everybody slides on a mat, one each. Will you put the mats by the box?'],
+    big: ['Put enough mats by the box for every child in the line to get one.', 'Every child in the line gets exactly one mat. Will you put the mats by the box?'],
+    school: ['Put just enough mats by the box for every child in the line to get exactly one.', 'Every child should get exactly one mat, or they start squabbling. Will you put the mats by the box?'],
+  },
+  'N8-same:check': {
+    little: ['{who} says: that is enough. Is that right?', '{who} thinks the mats are enough. Is that right?'],
+    middle: ['{who} says the mats are enough for the whole line. Is that right?', '{who} thinks that is enough for all. Is that right?'],
+    big: ['{who} looks at the mats and says: that is enough. Is that right?', '{who} is sure the mats are enough for all the children. Is that right?'],
+    school: ['{who} claims the mats by the box are enough for the whole line. Is that right?', '{who} says there are enough mats for all the children. Is that right?'],
+  },
+  'N4:do': {
+    little: ["Shall we count the children together, each one once? I'll count along.", "Count the children, each one only once. I'll count along."],
+    middle: ["Shall we count the children together, each one once? I'll count along.", "Count the children, each one only once. I'll count along."],
+    big: ["Shall we count the children together, each one once? I'll count along.", "Count the children, each one only once, and I'll count along."],
+    school: ["Count the children one after the other, each exactly once. I'll count along.", "Shall we count the children together? Each exactly once, I'll count along."],
+  },
+};
