@@ -797,6 +797,32 @@ export default {
     big: ['{n} {things}, zwei in jede Gruppe. Wie viele bleiben übrig?', 'Zwei in jede Gruppe. Wie viele {things} bleiben übrig?'],
     school: ['Es sind {n} {things}, zwei in jede Gruppe. Wie viele bleiben übrig?', 'Zwei in jede Gruppe. Wie viele der {n} {things} bleiben übrig?'],
   },
+  // G10 Geld: kleine Häufchen Münzen bis zehn.
+  'G10:predict': {
+    little: ['Wir brauchen {n} Euro. Welches Geld passt?', 'Welches Geld sind {n} Euro?'],
+    middle: ['Wir brauchen {n} Euro. Welches Geld passt?', 'Welches Häufchen sind genau {n} Euro?'],
+    big: ['Es kostet {n} Euro. Welches Häufchen passt genau?', 'Welches Geld sind genau {n} Euro?'],
+    school: ['Es kostet {n} Euro. Welches Häufchen sind genau {n} Euro?', 'Welches Geld geben wir für {n} Euro?'],
+  },
+  'G10:recognize': {
+    little: ['Wie viel Geld ist das?', 'Wie viel Geld liegt hier?'],
+    middle: ['Wie viel Geld ist das?', 'Schau dir die Münzen an. Wie viel Geld ist es?'],
+    big: ['Schau dir die Münzen an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
+    school: ['Schau dir Münzen und Scheine an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
+  },
+  // G12 Strichliste: Striche in Fünferbündeln.
+  'G12:recognize': {
+    little: ['Schau dir die Striche an. Wie viele sind das?', 'Wie viele Striche sind das?'],
+    middle: ['Schau dir die Striche an. Wie viele sind das?', 'Wie viele Striche stehen da?'],
+    big: ['Lies die Striche. Wie viele {things} sind das?', 'Wie viele Striche sind das?'],
+    school: ['Lies die Striche in Fünferbündeln. Wie viele {things} sind das?', 'Wie viele Striche stehen da?'],
+  },
+  'G12:check': {
+    little: ['{who} liest die Striche. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    middle: ['{who} liest die Striche. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    big: ['{who} hat die Striche gelesen. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    school: ['{who} hat die Strichliste gelesen. Stimmt das?', 'Hat {who} die Fünferbündel richtig gelesen?'],
+  },
   'G8:predict': {
     little: ['Rollt er hinunter?', 'Rollt der Block?'],
     middle: ['Rollt dieser Block die Schräge hinunter?', 'Schau dir den Block an. Rollt er?'],

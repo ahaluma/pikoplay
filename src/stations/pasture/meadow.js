@@ -443,13 +443,75 @@ async function farmerGoes(ctx) {
   ctx.v.farmer = null;
 }
 
-// The level up (content/model/main-tasks.js, up by event): some go back in only once the main task is secure. A
-// plan made by hand (tests, a thorough run) gets it whenever it asks for it.
-const UP_EVENTS = ['meadow.several-go'];
+// The levels up (content/model/main-tasks.js, up by event): some go back in only once the main task is secure,
+// reading the farmer's lines from 6. A plan made by hand (tests, a thorough run) gets them whenever it asks for them;
+// reading the lines only from the school group on.
+const UP_EVENTS = ['meadow.several-go', 'meadow.tally'];
 function leaveOut(ctx, event) {
   const t = plannedTask(ctx.plan, 'meadow');
+  if (event === 'meadow.tally' && !t && ctx.plan.group !== 'school') return true;
   return UP_EVENTS.includes(event) && Boolean(t) && !(t.up ?? []).includes(event);
 }
+
+// ---------- Reading the farmer's lines (G12 tally chart, a level up from 6; plans/fehlende-faehigkeiten-bericht.md)
+//
+// Evening: the farmer takes the animals back into the shed. His chalk lines say how many are out; every fifth line
+// goes across the four before. How many must go in (G12:recognize)? Or the guest reads the lines and asks, right
+// about half the time; its mistake is a child's: the lines across are not counted. The farmer closes the door
+// after that many: one still outside, or the door open and nobody else coming, shows how it fits. Piko counts the
+// lines in fives ("Five, six, seven. Seven lines."), and the rest go in. "Seven lines, seven sheep. All are in."
+const fivesSay = (n) => `${Word(Math.min(5, n))}${[...Array(Math.max(0, n - 5)).keys()].map((i) => `, ${Word(i + 6).toLowerCase()}`).join('')}.`;
+async function countLines(ctx, n) {
+  ctx.stage.point?.('tally');
+  await ctx.say(piko(ctx), fivesSay(n), { keep: true, at: 'tally' });
+  await pikoSays(ctx, L().linesSay(n));
+}
+events['meadow.tally'] = {
+  async show(ctx) {
+    const v = ctx.v, n = v.on.length;
+    await farmerComes(ctx);
+    // The lines on the wall are one for each animal out.
+    if (v.tally !== n) { if (!ctx.stage.where?.('tally')) await ctx.stage.add('tally', P.tally(0), TALLY, { size: SIZE.tally, layer: 'things' }); v.tally = n; ctx.stage.change('tally', P.tally(n)); }
+    const right = ctx.roles.includes(PARTNER) && ctx.guestRight();
+    // The guest's mistake: the lines across are not counted.
+    const claim = !ctx.roles.includes(PARTNER) ? null : right ? n : n - Math.max(1, Math.floor(n / 5));
+    await ctx.say('visitor', lineOf(ctx, 'evening'));
+    ctx.stage.point?.('tally');
+    await ctx.say('visitor', lineOf(ctx, 'myLines'));
+    return { n, claim, right, shift: Math.floor(ctx.random() * 3), vars: { things: things(ctx), n } };
+  },
+  questions: {
+    'G12:recognize': (ctx, f = ctx.facts) => ({
+      askAt: 'tally', answer: { kind: 'number', options: numberCards(f.n, f.shift ?? 0, { min: 3, max: 12 }) }, correct: f.n, say: (k) => L().linesSay(k),
+    }),
+    'G12:check': (ctx, f = ctx.facts) => (f.claim == null ? null : {
+      who: guest(ctx), claim: lineOf(ctx, 'claimLines', { k: Word(f.claim) }), claimAt: 'tally',
+      answer: { kind: 'yesno' }, correct: f.claim === f.n, say: (yes) => L().rightLines(yes),
+    }),
+  },
+  async reveal(ctx, result) {
+    const f = ctx.facts, v = ctx.v, val = result && !result.none ? result.value : null;
+    const check = result?.type === 'G12:check';
+    // A doubt: Piko counts the lines first, and the farmer closes the door after that many.
+    let k = check ? (val === false ? null : f.claim) : typeof val === 'number' ? val : f.n;
+    if (k == null) { await countLines(ctx, f.n); k = f.n; f.counted = true; }
+    await ctx.say('visitor', lineOf(ctx, 'closeAfter', { k: Word(k).toLowerCase() }));
+    const ids = row(ctx);
+    for (const id of ids.slice(0, k)) await goAway(ctx, [id]);
+    if (k !== f.n) {
+      if (k < f.n) { for (const id of v.on) ctx.stage.point?.(id); await guestSays(ctx, L().stillOutside(f.n - k)); }
+      else await guestSays(ctx, L().nobodyElse);
+      if (check) await guestSays(ctx, L().oopsAcross);
+      await ctx.lookTogether();
+    }
+    if (!f.counted) await countLines(ctx, f.n);
+    if (v.on.length) { await ctx.say('visitor', lineOf(ctx, 'openAgain')); await goAway(ctx, [...v.on]); }
+    await pikoSays(ctx, L().tallyResult(f.n, v.kind));
+    await ctx.say('visitor', lineOf(ctx, 'wipeAll'));
+    v.tally = 0;
+    ctx.stage.change('tally', P.tally(0));
+  },
+};
 
 // The step of one or several going: they get ready (turn to the shed, flap their wings), and go before the
 // question, or after it when the question asks how many will be left (predict).

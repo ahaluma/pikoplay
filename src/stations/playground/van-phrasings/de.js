@@ -30,4 +30,16 @@ export default {
   },
 
 
+  'G10:predict': {
+    little: ['Wir brauchen {n} Euro. Welches Geld geben wir?', 'Welches Geld sind {n} Euro?'],
+    middle: ['Wir brauchen {n} Euro. Welches Geld geben wir?', 'Welches Häufchen sind genau {n} Euro?'],
+    big: ['Das Eis kostet {n} Euro. Welches Häufchen passt genau?', 'Welches Geld sind genau {n} Euro?'],
+    school: ['Zusammen kostet es {n} Euro. Welches Häufchen sind genau {n} Euro?', 'Welches Geld geben wir für {n} Euro?'],
+  },
+  'G10:recognize': {
+    little: ['Wie viel Geld ist das?', 'Wie viel Geld liegt hier?'],
+    middle: ['Wie viel Geld ist das?', 'Schau dir das Häufchen an. Wie viel Geld ist es?'],
+    big: ['Schau dir das Häufchen an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
+    school: ['Schau dir die Münzen in diesem Häufchen an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
+  },
 };

@@ -642,6 +642,14 @@ Object.assign(PICTURE, {
   'pedal-boat': () => '<ellipse cx="0" cy="24" rx="62" ry="6" fill="#2a6f9e" opacity=".35"/><path d="M-62 -4 H62 Q60 22 36 24 H-40 Q-62 20 -62 -4 Z" fill="#fdfdfd" stroke="#9fb3c4" stroke-width="2.4"/><path d="M-60 6 H60" stroke="#3d9be9" stroke-width="5"/><path d="M-40 -4 V-18 Q-40 -22 -36 -22 H-14 Q-10 -22 -10 -18 V-4 M10 -4 V-18 Q10 -22 14 -22 H36 Q40 -22 40 -18 V-4" fill="#f2a33a" stroke="#c9822b" stroke-width="2"/><circle cx="0" cy="12" r="7" fill="#f25f5c" stroke="#c23b38" stroke-width="2"/>',
 });
 
+// Money for the ice-cream van: a coin (i: 1 for one euro, 2 for two euros) and a five-euro note.
+Object.assign(PICTURE, {
+  coin: (i = 1) => (i === 2
+    ? '<circle cx="0" cy="1" r="10" fill="#0002"/><circle cx="0" cy="0" r="10" fill="#d9dde2" stroke="#9aa2ab" stroke-width="1.6"/><circle cx="0" cy="0" r="6.5" fill="#f2c84a" stroke="#c9a31c" stroke-width="1.4"/><text x="0" y="3.6" text-anchor="middle" font-size="9" font-weight="700" font-family="sans-serif" fill="#7a5a10">2</text>'
+    : '<circle cx="0" cy="1" r="9" fill="#0002"/><circle cx="0" cy="0" r="9" fill="#f2c84a" stroke="#c9a31c" stroke-width="1.6"/><circle cx="0" cy="0" r="5.8" fill="#d9dde2" stroke="#9aa2ab" stroke-width="1.4"/><text x="0" y="3.3" text-anchor="middle" font-size="8" font-weight="700" font-family="sans-serif" fill="#555">1</text>'),
+  note: () => '<rect x="-20" y="-11" width="40" height="22" rx="2.5" fill="#c9d6c2" stroke="#7f9a78" stroke-width="1.6"/><rect x="-16" y="-7" width="32" height="14" rx="2" fill="none" stroke="#9fb59a" stroke-width="1.2"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" font-family="sans-serif" fill="#4f6a49">5</text>',
+});
+
 export function thingPicture(kind, i = 0) {
   if (!PICTURE[kind]) throw new Error(`Unknown thing: ${kind}`);
   return PICTURE[kind](i);
@@ -661,7 +669,7 @@ export const THING_SIZE = {
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18], hand: [30, 44], locomotive: [62, 46], 'train-car': [44, 30], pebble: [24, 16], flag: [30, 66],
-  egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22], squirrel: [60, 70], nut: [16, 16], 'nut-bag': [40, 40], nest: [100, 34], hen: [64, 66], 'keep-ring': [20, 20], kid: [18, 36], 'pedal-boat': [64, 28],
+  egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22], squirrel: [60, 70], nut: [16, 16], 'nut-bag': [40, 40], nest: [100, 34], hen: [64, 66], 'keep-ring': [20, 20], kid: [18, 36], 'pedal-boat': [64, 28], coin: [10, 10], note: [20, 11],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
   plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'sun-hat': [24, 14], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };

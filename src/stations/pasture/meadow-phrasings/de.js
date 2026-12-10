@@ -56,4 +56,16 @@ export default {
     big: ['Es sind {n} {things}, aber du siehst nur {m}. Wie viele sind {hideout}?', 'Der Bauer hat {n} {things}. Du siehst {m}. Wie viele sind {hideout}?'],
     school: ['Insgesamt sind es {n} {things}, aber du siehst nur {m}. Wie viele sind {hideout}?', 'Es sind {n} {things}, und {m} siehst du. Wie viele sind gerade {hideout}?'],
   },
+  'G12:recognize': {
+    little: ['Schau dir die Striche an. Wie viele {things} sind draußen?', 'Wie viele Striche sind das?'],
+    middle: ['Schau dir die Striche an. Wie viele {things} sind draußen?', 'Wie viele Striche hat der Bauer gemacht?'],
+    big: ['Lies die Striche vom Bauern. Wie viele {things} sind draußen?', 'Wie viele Striche sind an der Wand?'],
+    school: ['Lies die Striche in Fünferbündeln. Wie viele {things} sind draußen?', 'Wie viele Striche sind an der Stallwand?'],
+  },
+  'G12:check': {
+    little: ['{who} liest die Striche. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    middle: ['{who} liest die Striche vom Bauern. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    big: ['{who} hat die Striche an der Wand gelesen. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    school: ['{who} hat die Striche vom Bauern gelesen. Stimmt das?', 'Hat {who} die Fünferbündel richtig gelesen?'],
+  },
 };

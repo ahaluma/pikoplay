@@ -42,6 +42,7 @@ export default [
     numberOf: (w) => w.people,
     number: {
       'ice-cream-van.cones': (w) => w.people,
+      'ice-cream-van.pay': () => null,
     },
   })),
   // The little train. World: how many cars it has (three, five from 5). Who sits where is the script's business.

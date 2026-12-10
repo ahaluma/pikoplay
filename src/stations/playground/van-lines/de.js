@@ -30,6 +30,18 @@ export default {
   // ---------- Der kurze Rahmen und die Waffeln (Ablauf vom 10. Dezember 2026, 9a)
   arriveVan: ['Es ist so heiß. Da kommt der Eiswagen!', 'Puh, ist das heiß. {Schau|Schaut}, der Eiswagen!'],
   iPay: ['Ich bezahle.', 'Und ich bezahle.'],
+  price: ['Jedes Eis kostet zwei Euro.', 'Zwei Euro pro Eis, bitte.'],
+  costTogether: (n, t) => `${['', 'Ein Eis kostet', 'Zwei Eis kosten', 'Drei Eis kosten', 'Vier Eis kosten', 'Fünf Eis kosten'][n] ?? `${n} Eis kosten`} ${['null', 'einen', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][t] ?? t} Euro.`,
+  youPay: ['Heute bezahlst du. Hier ist mein Geld.', 'Magst du bezahlen? Ich hab mein Geld hingelegt.'],
+  thisMoney: ['Das Geld hier.', 'Das da.'],
+  euroSay: (k) => (k === 1 ? 'Ein Euro.' : `${['Null', 'Ein', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf'][k] ?? k} Euro.`),
+  moreMoney: ['Ein bisschen mehr, bitte.', 'Hm, das reicht noch nicht ganz.'],
+  stillWaiting: ['Oh, die Hand ist ja immer noch offen.', 'Da wird noch gewartet.'],
+  tooMuch: ['Das ist zu viel. Hier, einer zurück.', 'Du bekommst einen Euro zurück.'],
+  gotBack: ['Oh, wir haben einen zurückbekommen.', 'Oh, das war einer zu viel.'],
+  thisOne: (t) => `Hier sind ${['null', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][t] ?? t} Euro.`,
+  thanksMoney: ['Danke schön!', 'Danke, das passt.'],
+  paidResult: (n, t) => `${['', 'Ein Eis', 'Zwei Eis', 'Drei Eis', 'Vier Eis', 'Fünf Eis'][n] ?? `${n} Eis`}, ${['null', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][t] ?? t} Euro.`,
   yummy: ['Lecker. Kalt und süß.', 'Mmh, lecker.'],
   // ---------- Bestellen (Eulentour e.gutenTag, e.ichNehme, e.gern)
   hello: ['Guten Tag!', 'Hallo, ihr!'],

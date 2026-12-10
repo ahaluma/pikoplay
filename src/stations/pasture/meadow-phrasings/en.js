@@ -54,4 +54,17 @@ export default {
     big: ['There are {n} {things}, but you only see {m}. How many are {hideout}?', 'The farmer has {n} {things}. You can see {m}. How many are {hideout}?'],
     school: ['There are {n} {things} in all, and you can see {m}. How many are {hideout}?', 'Of the {n} {things} you can see {m}. How many are {hideout} right now?'],
   },
+  // Reading the farmer's lines (G12, a level up from 6).
+  'G12:recognize': {
+    little: ['Look at the lines. How many {things} are out?', 'How many lines are there?'],
+    middle: ['Look at the lines. How many {things} are out?', 'How many lines has the farmer made?'],
+    big: ['Read the farmer\'s lines. How many {things} are out?', 'How many lines are on the wall?'],
+    school: ['Read the lines in fives. How many {things} are out?', 'How many lines are on the shed wall?'],
+  },
+  'G12:check': {
+    little: ['{who} reads the lines. Is that right?', 'Is {who} right about the lines?'],
+    middle: ['{who} reads the farmer\'s lines. Is that right?', 'Is {who} right about the lines?'],
+    big: ['{who} has read the lines on the wall. Is that right?', 'Did {who} read the lines right?'],
+    school: ['{who} has read the farmer\'s lines. Is that right?', 'Did {who} read the lines in fives right?'],
+  },
 };

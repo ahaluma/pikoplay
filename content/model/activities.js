@@ -145,6 +145,8 @@ export default [
         questions: [...ranged('N16:predict', [3, 5, 10]), ...ranged('N16:check', [3, 5, 10]), ...ranged('N6:recognize', [3, 5, 10]), ...ranged('N4:do', [3, 5, 10])], layout: 'spread', required: true },
       { id: 'meadow.several-go', what: 'From 5: some go back into the shed or fly away. How many are left out? The farmer changes his lines; when they do not match, the animals are counted together.',
         questions: [...ranged('N17:apply', [3, 5, 10]), ...ranged('N17:predict', [3, 5, 10]), ...ranged('N17:check', [3, 5, 10])], layout: 'spread', arriving: true },
+      { id: 'meadow.tally', what: 'From 6, sheep or cows, six or more: evening, the farmer takes them back into the shed. His chalk lines say how many are out, every fifth across the four before. How many must go in (or the guest reads the lines and asks)? The farmer closes the door after that many: one still outside, or the door open and nobody coming, shows it. Piko counts the lines in fives, and the rest go in.',
+        questions: ['G12:recognize', 'G12:check'], layout: 'row' },
     ],
   },
   {
@@ -526,6 +528,8 @@ export default [
     events: [
       { id: 'ice-cream-van.cones', what: 'The music is too loud, so we order with our fingers: which hand shows how many cones we want (or the guest holds up a hand and asks)? From 5 the children behind us ask us to order for them too. The seller puts that many cones in, everybody takes one. If one has none or a cone is left: how many are we; we count us together; at last Piko holds up her hand and counts us.',
         questions: ['N13:recognize', 'N13:check', ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
+      { id: 'ice-cream-van.pay', what: 'From 6: every ice cream costs two euros, and today the child pays. Piko lays three little heaps of her money on the counter, one exactly right and the others one euro more or less: which money do we give, or how much money is this heap? Piko counts the heap aloud as it goes to the seller: too little and the seller waits, too much and a euro comes back; then the right heap. "Three ice creams, six euros."',
+        questions: ['G10:predict', 'G10:recognize'], layout: 'row' },
     ],
   },
   {

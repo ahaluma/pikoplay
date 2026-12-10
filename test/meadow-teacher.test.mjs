@@ -77,7 +77,7 @@ test('only the guest claims, and asks the child for help; Piko never claims', as
 });
 
 test('every answer plays out at the fence and ends with Piko\'s result, the same sentence whatever was answered', async () => {
-  const RESULT = /^((One was|\w+ were) out, \w+ (came out|flew over)\. \w+ (sheep|cows|blackbirds)\.|(One was|\w+ were) there, \w+ (went in|flew away)\. (One is|\w+ are) left\.|One (sheep|cow|blackbird), one (piece|berry)\.|\w+ (sheep|cows|blackbirds), \w+ (pieces|berries)\. One for each\.|\w+ here, \w+ (behind the shed|in the tree)\. \w+ (sheep|cows|blackbirds)\.|\w+ and \w+ more\. \w+ (sheep|cows|blackbirds)\.)$/;
+  const RESULT = /^((One was|\w+ were) out, \w+ (came out|flew over)\. \w+ (sheep|cows|blackbirds)\.|(One was|\w+ were) there, \w+ (went in|flew away)\. (One is|\w+ are) left\.|One (sheep|cow|blackbird), one (piece|berry)\.|\w+ (sheep|cows|blackbirds), \w+ (pieces|berries)\. One for each\.|\w+ here, \w+ (behind the shed|in the tree)\. \w+ (sheep|cows|blackbirds)\.|\w+ and \w+ more\. \w+ (sheep|cows|blackbirds)\.|\w+ lines, \w+ (sheep|cows)\. All are in\.)$/;
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
     const { said } = await visit(seed);

@@ -30,4 +30,16 @@ export default {
   },
 
 
+  'G10:predict': {
+    little: ['We need {n} euros. Which money do we give?', 'Which money is {n} euros?'],
+    middle: ['We need {n} euros. Which money do we give?', 'Which heap is exactly {n} euros?'],
+    big: ['The ice cream costs {n} euros. Which heap is exactly right?', 'Which money is exactly {n} euros?'],
+    school: ['Together it costs {n} euros. Which heap is exactly {n} euros?', 'Which money do we give for {n} euros?'],
+  },
+  'G10:recognize': {
+    little: ['How much money is this?', 'How much money is here?'],
+    middle: ['How much money is this?', 'Look at this heap. How much money is it?'],
+    big: ['Look at this heap. How much money is it?', 'How much money is in this heap?'],
+    school: ['Look at the coins in this heap. How much money is it?', 'How much money is in this heap?'],
+  },
 };

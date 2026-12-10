@@ -31,6 +31,19 @@ export default {
   // ---------- The short frame and the cones (flow of 10 December 2026, 9a)
   arriveVan: ["It's so hot. Here comes the ice cream van!", "Phew, it's hot. {Look|Look}, the ice cream van!"],
   iPay: ["I'll pay.", "And I'll pay."],
+  // Paying (G10, a level up from 6)
+  price: ['Each ice cream is two euros.', 'Two euros for each ice cream, please.'],
+  costTogether: (n, t) => `${['', 'One ice cream', 'Two ice creams', 'Three ice creams', 'Four ice creams', 'Five ice creams'][n] ?? `${n} ice creams`} cost ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][t] ?? t} euros.`,
+  youPay: ['Today you pay. Here is my money.', 'Would you like to pay? I have put out my money.'],
+  thisMoney: ['This money.', 'That one.'],
+  euroSay: (k) => (k === 1 ? 'One euro.' : `${['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][k] ?? k} euros.`),
+  moreMoney: ['A little more, please.', 'Hm, that is not quite enough.'],
+  stillWaiting: ['Oh, the seller is still holding out a hand.', 'The seller is still waiting.'],
+  tooMuch: ['That is too much. Here, one back.', 'You get one euro back.'],
+  gotBack: ['Oh, we got one back.', 'Oh, that was one too many.'],
+  thisOne: (t) => `Here are ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][t] ?? t} euros.`,
+  thanksMoney: ['Thank you!', 'Thanks, that is right.'],
+  paidResult: (n, t) => `${['', 'One ice cream', 'Two ice creams', 'Three ice creams', 'Four ice creams', 'Five ice creams'][n] ?? `${n} ice creams`}, ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][t] ?? t} euros.`,
   yummy: ['Yummy. Cold and sweet.', 'Mmm, yummy.'],
   // ---------- Ordering (Eulentour e.gutenTag, e.ichNehme, e.gern)
   hello: ['Hello!', 'Hello there!'],

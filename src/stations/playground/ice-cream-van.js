@@ -11,11 +11,11 @@
 // Nobody judges an answer. Every answer is tried out in the world; Piko says the result after every answer
 // (docs/concept.md). The seller sells and gives, but says no maths.
 import { PICKABLE } from '../../../content/characters.js';
-import { characterName, Word } from '../../play/visit.js';
+import { characterName, Word, plannedTask } from '../../play/visit.js';
 import { linesFor, fillLine, text as storyText, numberCards } from '../story.js';
 import { LINES } from './van-lines.js';
 import PHRASINGS from './van-phrasings.js';
-import { STAND, OFF, KIDS, QUEUE_SPOT, SELLER, HOLDER, COUNTER, BENCH_SPOT, TREAT, SERVED, VAN_PICTURES as P, VAN_SIZE as SIZE } from './scene.js';
+import { STAND, OFF, KIDS, QUEUE_SPOT, SELLER, HOLDER, COUNTER, BENCH_SPOT, TREAT, SERVED, VAN_PICTURES as P, VAN_SIZE as SIZE, MONEY, MONEY_PICTURES, MONEY_SIZE } from './scene.js';
 
 const L = () => linesFor(LINES);
 const MOVE = 320;
@@ -352,7 +352,113 @@ events['ice-cream-van.cones'] = {
     }
     await order_(ctx);
     for (const cone of v.cones) { cone.flavour = v.flavour[cone.role] ?? 0; await setCone(ctx, cone, 1); }
-    await pikoSays(ctx, L().iPay);
+  },
+};
+
+// ---------- Paying (G10 money up to ten, a level up from 6; plans/fehlende-faehigkeiten-bericht.md)
+//
+// Every ice cream costs two euros, and Piko says what ours cost together. Piko lays three little heaps of her money
+// on the counter: one is exactly right, the others one euro more or less. Which money do we give (G10:predict), or
+// how much money is this heap (G10:recognize)? The heap goes to the seller: too little and the seller waits with
+// an open hand, too much and a euro comes back. Piko counts the heap aloud ("Five, six, seven. Seven euros."), and
+// pays with the right one. "Three ice creams, six euros."
+
+const PRICE = 2;
+const UP_EVENTS = ['ice-cream-van.pay'];
+// The levels up only once the main task is secure (content/model/main-tasks.js, up by event). A plan made by hand
+// (tests, a thorough run) gets them whenever it asks for them, from the school group on.
+function leaveOut(ctx, event) {
+  if (!UP_EVENTS.includes(event)) return false;
+  const t = plannedTask(ctx.plan, 'ice-cream-van');
+  if (!t) return ctx.plan.group !== 'school';
+  return !(t.up ?? []).includes(event);
+}
+
+// The coins and notes of a heap of a euros: sometimes a five-euro note first, then twos, and a one if it is odd.
+function coinsFor(ctx, a) {
+  const out = [];
+  let left = a;
+  if (left >= 5 && ctx.random() < 0.5) { out.push(5); left -= 5; }
+  while (left >= 2) { out.push(2); left -= 2; }
+  if (left) out.push(1);
+  return out;
+}
+const heapId = (h) => `heap-${h}`;
+async function layHeaps(ctx, amounts) {
+  const v = ctx.v;
+  v.heaps = [];
+  for (const [h, a] of amounts.entries()) {
+    await ctx.stage.add(heapId(h), '', MONEY(h, 1), { size: [24, 26], layer: 'front' });
+    const ids = [];
+    for (const [k, c] of coinsFor(ctx, a).entries()) {
+      const id = `money-${h}-${k}`;
+      await ctx.stage.add(id, c === 5 ? MONEY_PICTURES.note() : MONEY_PICTURES.coin(c), MONEY(h, k), { size: c === 5 ? MONEY_SIZE.note : MONEY_SIZE.coin, layer: 'front' });
+      ids.push({ id, c });
+    }
+    v.heaps.push({ amount: a, coins: ids });
+  }
+}
+// Piko counts a heap aloud, pointing at each coin: the sum so far, and the total.
+async function countMoney(ctx, h) {
+  let sum = 0;
+  for (const { id, c } of ctx.v.heaps[h].coins) { sum += c; await ctx.say(piko(ctx), `${Word(sum)}.`, { keep: true, at: id }); }
+  await pikoSays(ctx, L().euroSay(sum));
+}
+// A heap goes to the seller's window: when it was exactly right the seller keeps it.
+async function hand(ctx, h) {
+  const at = { x: SELLER.x - 30, y: SELLER.y - 120 };
+  await Promise.all(ctx.v.heaps[h].coins.map(({ id }, k) => ctx.stage.move(id, { x: at.x + k * 6, y: at.y }, 420)));
+}
+async function giveBack(ctx, h) {
+  await Promise.all(ctx.v.heaps[h].coins.map(({ id }, k) => ctx.stage.move(id, MONEY(h, k), 380)));
+}
+function clearMoney(ctx) {
+  for (const [h, heap] of (ctx.v.heaps ?? []).entries()) { ctx.stage.remove(heapId(h)); for (const { id } of heap.coins) ctx.stage.remove(id); }
+  ctx.v.heaps = [];
+}
+
+events['ice-cream-van.pay'] = {
+  async show(ctx) {
+    const v = ctx.v, n = Math.max(1, v.cones.length || ours(ctx).length), total = n * PRICE;
+    const amounts = [total - 1, total, total + 1];
+    for (let i = amounts.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); [amounts[i], amounts[j]] = [amounts[j], amounts[i]]; }
+    await sell(ctx, L().price);
+    await pikoSays(ctx, L().costTogether(n, total));
+    await pikoSays(ctx, L().youPay);
+    await layHeaps(ctx, amounts);
+    const asked = Math.floor(ctx.random() * 3);
+    return { n, total, amounts, asked, right: amounts.indexOf(total), shift: Math.floor(ctx.random() * 3), vars: { n: total } };
+  },
+  questions: {
+    'G10:predict': (ctx, f = ctx.facts) => ({
+      vars: { n: f.total }, answer: { kind: 'pick', ids: [0, 1, 2].map(heapId) }, correct: heapId(f.right), say: (v) => L().thisMoney[v === heapId(0) ? 0 : 1], pointAt: (v) => v,
+    }),
+    'G10:recognize': (ctx, f = ctx.facts) => ({
+      askAt: heapId(f.asked), answer: { kind: 'number', options: numberCards(f.amounts?.[f.asked] ?? 5, f.shift ?? 0, { min: 1, max: 12 }) },
+      correct: f.amounts?.[f.asked], say: (k) => L().euroSay(k),
+    }),
+  },
+  async reveal(ctx, result) {
+    const f = ctx.facts, v = ctx.v;
+    let h = f.right;
+    if (result?.type === 'G10:recognize') h = f.asked;
+    else if (typeof result?.value === 'string' && result.value.startsWith('heap-')) h = Number(result.value.slice(5));
+    // Piko counts the heap aloud as it goes to the seller; the seller shows whether it fits.
+    await countMoney(ctx, h);
+    await hand(ctx, h);
+    if (v.heaps[h].amount !== f.total) {
+      if (v.heaps[h].amount < f.total) { await sell(ctx, L().moreMoney); await guestSays(ctx, L().stillWaiting); }
+      else { await sell(ctx, L().tooMuch); await guestSays(ctx, L().gotBack); }
+      await giveBack(ctx, h);
+      await ctx.lookTogether();
+      await pikoSays(ctx, L().thisOne(f.total));
+      await countMoney(ctx, f.right);
+      await hand(ctx, f.right);
+    }
+    await sell(ctx, L().thanksMoney);
+    clearMoney(ctx);
+    v.paid = true;
+    await pikoSays(ctx, L().paidResult(f.n, f.total));
   },
 };
 
@@ -395,6 +501,8 @@ function vanScript(activity) {
       await ourTurn(ctx);
       await order_(ctx);
       await conesForAll(ctx, 1);
+      // Piko pays, unless the child paid already (the level up from 6).
+      if (!v.paid) await pikoSays(ctx, L().iPay);
       await sell(ctx, L().enjoy);
       await toBench(ctx);
       await tell(ctx, 'yummy', ctx.friend());
@@ -402,6 +510,7 @@ function vanScript(activity) {
       await sell(ctx, L().bye);
       await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y }, 2600)));
     },
+    leaveOut,
     events: Object.fromEntries(Object.entries(events).filter(([id]) => id.startsWith(`${activity}.`))),
   };
 }

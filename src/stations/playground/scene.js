@@ -86,6 +86,10 @@ export const VAN_PICTURES = {
   // A hand held up with k fingers, and the same as an answer card (ordering with the fingers).
   hand: (k) => thingPicture('hand', k), handCard: (k) => cardPicture('hand', k),
 };
+// Paying (G10, a level up from 6): three little heaps of money on the counter, coins one above the other.
+export const MONEY = (h, k) => ({ x: HOLDER[2 * h].x + ((k % 3) - 1) * 13, y: HOLDER[2 * h].y - 10 - Math.floor(k / 3) * 16 });
+export const MONEY_PICTURES = { coin: (v) => thingPicture('coin', v), note: () => thingPicture('note') };
+export const MONEY_SIZE = { coin: THING_SIZE.coin, note: THING_SIZE.note };
 export const VAN_SIZE = { ring: THING_SIZE.ring, gap: THING_SIZE['ring-gap'], hook: THING_SIZE.hook, cone: THING_SIZE.cone, scoop: THING_SIZE.scoop, napkin: THING_SIZE.crumpled, hand: THING_SIZE.hand };
 
 // ---------- The frog pond
