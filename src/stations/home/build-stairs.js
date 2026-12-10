@@ -8,6 +8,7 @@
 // climbs up and finds a step that is too high ("This one is smaller. It goes further forward."); as many blocks
 // as the child says are put on the top step until somebody counts it against the step before and takes some off
 // or fetches more (docs/concept.md, "Every answer counts").
+import { takeUp } from '../../play/visit.js';
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { goOut, asks } from './go-out.js';
 import { LINES } from './stairs-lines.js';
@@ -248,6 +249,7 @@ events['build-stairs.order'] = {
       const picked = await ctx.stage.answer({ kind: 'pick', ids: v.row.slice(i).map(stepId), wait: 15000 });
       if (picked) {
         await ctx.say('player', L().colourSay[v.steps[kOf(picked) - 1].colour]);
+        await ctx.say(piko, takeUp(ctx, picked));
         await forward(ctx, v.row.indexOf(kOf(picked)), i);
       }
       // Level 2: still not in order: two steps side by side, counted; the smaller one goes forward.

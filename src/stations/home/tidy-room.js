@@ -8,6 +8,7 @@
 // notices ("That has wheels. It goes with the cars.") and moves it; a block put to a hole it does not fit stays
 // on top; the ball and the teddy stay where the child put them until somebody moves them; the friends look where
 // the child points, and find nobody there (docs/concept.md, "Every answer counts").
+import { takeUp } from '../../play/visit.js';
 import { TOY_KINDS, BLOCK_SHAPES } from '../../stage/things.js';
 import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
 import { goOut } from './go-out.js';
@@ -179,7 +180,7 @@ async function askBox(ctx, toy, who, key) {
   await tell(ctx, key, who);
   const picked = await ctx.stage.answer({ kind: 'pick', ids: ctx.v.kinds.map((_, j) => boxId(j)), wait: 15000 });
   const j = picked ? Number(String(picked).split('-')[1]) : boxOf(ctx, toy);
-  if (picked) await ctx.say('player', L().toBox[kindName(ctx, j)]);
+  if (picked) { await ctx.say('player', L().toBox[kindName(ctx, j)]); await ctx.say(pikoRole(ctx), takeUp(ctx, picked)); }
   await intoBox(ctx, toy, j);
 }
 
@@ -246,7 +247,7 @@ events['shape-box.shapes'] = {
         await ctx.stage.move(blockId(tried), BLOCK_AT[tried], 400);
         const again = await ctx.stage.answer({ kind: 'pick', ids: blocksLeft(ctx).filter((x) => x !== tried).map(blockId), wait: 15000 });
         tried = again ? Number(String(again).split('-')[1]) : f.hole;
-        if (again) await ctx.say('player', L().blockSay[BLOCK_SHAPES[tried]]);
+        if (again) { await ctx.say('player', L().blockSay[BLOCK_SHAPES[tried]]); await ctx.say(piko, takeUp(ctx, again)); }
         if (tried !== f.hole) {
           // Level 2: Piko says what the hole looks like, and the right block goes in.
           await tryAt(ctx, tried, f.hole);
@@ -490,7 +491,7 @@ events['hide-seek.hide'] = {
       await ctx.say(asker, L().twoPlaces(ctx.name(v.hider), two[0], two[1]));
       const picked = await ctx.stage.answer({ kind: 'pick', ids: two.map((x) => `hide-${x}`), wait: 15000 });
       const second = picked ? String(picked).split('-')[1] : null;
-      if (second) await ctx.say('player', L().hideSay[second]);
+      if (second) { await ctx.say('player', L().hideSay[second]); await ctx.say(asker === 'player' ? ctx.friend() : asker, takeUp(ctx, second)); }
       if (second && second !== f.spot) await lookIn(second);
     }
     await ctx.stage.walk(ctx.character(seeker), BY_HIDE[f.spot], 900);

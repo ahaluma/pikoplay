@@ -13,7 +13,7 @@
 // answer counts"). Only the guest makes wrong claims.
 import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { oneEachScene } from '../one-each.js';
-import { plannedTask } from '../../play/visit.js';
+import { plannedTask, takeUp } from '../../play/visit.js';
 import { cartonPlace } from '../../stage/things.js';
 import { goOut } from './go-out.js';
 import { LINES } from './bake-lines.js';
@@ -191,7 +191,7 @@ export const orderScene = {
       await say(piko, L().order[0]);
       await say(piko, L().whatNext);
       const next = await ctx.stage.answer({ kind: 'pick', ids: ['bowl', 'oven-spot'], wait: 15000 });
-      if (next) await ctx.say('player', L().nextSay[step(next)]);
+      if (next) { await ctx.say('player', L().nextSay[step(next)]); await say(piko, takeUp(ctx, next)); }
       if (next === 'oven-spot') { ctx.stage.point?.('tin'); await say(g, L().ovenHint); }
     }
     // The order, said by Piko. A swapped claim of the guest: once it is seen, the guest names its mistake.
