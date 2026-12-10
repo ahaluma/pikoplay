@@ -887,31 +887,29 @@ export default [
   },
   {
     id: 'tidy-treehouse',
-    name: 'Tidying the treehouse',
+    name: 'Putting the ball game away complete',
     station: 'treehouse',
     setting: 'tidy-treehouse',
     twins: [],
-    guests: [0, 0],
-    ranges: [3, 5, 10],
-    occasions: ['The floor of the treehouse is covered in toys. We cannot play like this.', 'Balls, cards and beads lie all over the rug.'],
+    guests: [1, 1],
+    ranges: [3, 5],
+    occasions: ['The ball game from yesterday still lies on the rug. We put it away, and complete.', 'The balls of the game are still in the basket, not in the game.'],
     orders: [
-      // Into the boxes, the boxes onto the shelf, a ball is missing from the track.
-      ['tidy-treehouse.boxes', 'tidy-treehouse.shelf', 'tidy-treehouse.missing'],
-      ['tidy-treehouse.boxes', 'tidy-treehouse.missing', 'tidy-treehouse.shelf'],
+      // The main task (17a): a ball in every hollow of the game. Above it, from about 5 and a half: the tray of the
+      // game has too few balls in the basket; how many are missing?
+      ['tidy-treehouse.balls', 'tidy-treehouse.missing'],
     ],
     parents: {
-      why: 'Sorting by kind is the first step to patterns, and under, on and between are words for where things are.',
-      tip: 'Tidy up with your child: the cars in one box, the blocks in another. Ask: Where does this one go?',
+      why: 'A ball for every hollow is matching one to one: as many balls as hollows. How many are missing is the step to taking away.',
+      tip: 'When you put a game away, ask: Is everything there? How many are missing?',
     },
     open: [],
-    end: 'everything is in its box, the boxes are on the shelf, and the floor is free for a game',
+    end: 'every hollow of the game has its ball, the game is on the shelf, and a game was played',
     events: [
-      { id: 'tidy-treehouse.boxes', what: 'Balls, cards and beads go into their boxes. What goes in this box? Which box does this go into?',
-        questions: ['P1:do', 'P1:recognize', 'P1:apply'], layout: 'spread', required: true },
-      { id: 'tidy-treehouse.shelf', what: 'The boxes go onto the shelf. Push one under the nest, or put it between the other two.',
-        questions: ['S1:do', 'S2:do'], layout: 'spread' },
-      { id: 'tidy-treehouse.missing', what: 'The balls go into the ball track to see if they are all there. The track is not full. How many are missing?',
-        questions: ranged('N15:recognize'), layout: 'track' },
+      { id: 'tidy-treehouse.balls', what: 'In every hollow of the game goes one ball: the child takes as many balls from the basket as there are hollows, and the guest puts them in.',
+        questions: [...ranged('N8-same:apply', [3, 5]), ...ranged('N8-same:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'track', required: true },
+      { id: 'tidy-treehouse.missing', what: 'The tray of the game has five hollows, but only three balls are left in the basket. How many are missing? The missing ones lie under the nest.',
+        questions: ranged('N15:apply', [5]), layout: 'track' },
     ],
   },
   {

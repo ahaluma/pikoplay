@@ -87,6 +87,26 @@ export default [
     played: true,
   },
   {
+    // The ball game put away complete (17a): a ball in every hollow. Above it, from about 5 and a half: the tray has
+    // too few balls in the basket, how many are missing (the later event of the visit).
+    activity: 'tidy-treehouse',
+    type: 'one-each',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'How many hollows are there?' },
+      { question: 'N4:do', hint: 'Now I do not know how many hollows there are.' },
+      { question: null, hint: 'Which hollow has a ball already, and which not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 5]],
+    up: [
+      { event: 'tidy-treehouse.missing', age: 5.5, after: 5 },
+    ],
+    played: true,
+  },
+  {
     // A mat for everybody in the line (8c): up to five children wait. Above it: one goes home, one comes (the later
     // events of the visit).
     activity: 'slide-mats',

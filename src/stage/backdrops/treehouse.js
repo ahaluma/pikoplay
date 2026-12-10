@@ -8,8 +8,8 @@
 import { Q, WIDTH, views } from './grid.js';
 
 const FLOOR = 4.6, SCALE = 0.7;
-// Where Piko and the player's character stand, in fields.
-const ROW = { piko: 11.4, player: 13.4 };
+// Where Piko, the player's character and the guest stand, in fields (the guest only when the game is put away).
+const ROW = { piko: 11.4, player: 13.4, guest: 15.4 };
 export const SHELF = { from: 5.4, to: 9.6, top: 1.35, board: 2.55, low: 3.65 };
 const SLOTS = [6.1, 7.5, 8.9];
 export const NEST = { x: 17.3, top: 3.15, stand: 3.75 };
@@ -20,6 +20,10 @@ const SPOTS = [[3.4, 5.55], [5.0, 5.85], [6.6, 5.45], [8.2, 5.8], [9.8, 5.55], [
 const BOXES = [12.0, 13.9, 15.8];
 const BOX_Y = 6.9;
 export const TRACK = { x: 6.6, y: 6.1, gap: 0.5 };
+// Putting the game away (17a): the basket of balls left of the rug, and the row in front of the track where the
+// balls taken out lie ready.
+const BASKET = { x: 2.6, y: 6.5 };
+const READY = { x: 6.6, y: 6.85, gap: 0.45 };
 // The ball machine on the rug, where its balls come out, and the two trays: the child's (blue) on the left,
 // Piko's (red) on the right. While the machine is out, the track lies higher up, where the machine stood.
 export const MACHINE = { x: 6.6, y: 5.0, out: { x: 7.45, y: 5.75 } };
@@ -55,12 +59,13 @@ const field = (x, y, rx = 0.4, ry = 0.3) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'slot:0' to 'slot:2'           a place on the shelf    'shelf:front', 'shelf:beside'   in front of it, beside it
 //   'nest:under', 'nest:on', 'nest:next'   at the nest     'track'      the ball track on the rug
 //   'board:0' to 'board:2'         a chalkboard            'left', 'right'   outside the picture
+//   'basket'                       the basket of balls     'ready'      the row in front of the track (17a)
 //   'machine', 'machine:out'       the ball machine, where a ball comes out
 //   'tray:me', 'tray:piko'         the trays of the ball machine          'track:high'   the track where the machine stood
 //   'pile:me', 'pile:piko'         the pairs found at memory              'row:me', 'row:piko'   the rows of pairs afterwards
 //   'guess:0' to 'guess:2'         the colour buttons                     'choice:0', 'choice:1'   race or guess the colour
 //   'string'                       the string of beads                    'bag:me', 'bag:piko'   the bags to hide beads in
-export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'guess', 'choice', 'left', 'right'];
+export const PLACES = ['stand', 'hatch', 'below', 'spot', 'box', 'slot', 'shelf', 'nest', 'track', 'board', 'machine', 'tray', 'pile', 'row', 'string', 'bag', 'guess', 'choice', 'basket', 'ready', 'left', 'right'];
 export function place(name, L) {
   const parts = String(name).split(':'), [a, b] = parts, i = Number(b);
   if (parts.length > 2) return null;
@@ -89,6 +94,8 @@ export function place(name, L) {
   if (a === 'bag') return BAG[b] ? field(BAG[b].x, BAG[b].y, 0.6, 0.55) : null;
   if (a === 'guess') return index(3) ? field(GUESS.x + (i - 1) * GUESS.gap, GUESS.y, 0.4, 0.4) : null;
   if (a === 'choice') return index(2) ? field(CHOICE.x[i], CHOICE.y, 0.9, 0.7) : null;
+  if (a === 'basket' && b === undefined) return field(BASKET.x, BASKET.y, 0.8, 0.5);
+  if (a === 'ready' && b === undefined) return field(READY.x, READY.y, 2.6, 0.35);
   if (a === 'board') return index(4) ? field(BOARDS[i], 1.45, 0.7, 0.55) : null;
   if (a === 'left' && b === undefined) return { x: L.offLeft, y: FLOOR * Q, rx: 40, ry: 20 };
   if (a === 'right' && b === undefined) return { x: L.offRight, y: FLOOR * Q, rx: 40, ry: 20 };
@@ -244,6 +251,8 @@ export const TREEHOUSE_SIZE = {
   button: [22, 22], choice: [48, 38],
 };
 // Where hollow j of a track of n lies (high: the track where the machine stood).
+// Where ball k lies ready in front of the track (17a), up to eight in a row.
+export const readyAt = (k) => ({ x: (READY.x + (k - 3.5) * READY.gap) * Q, y: READY.y * Q });
 export const hollowAt = (j, n, high = false) => ({ x: TRACK.x * Q - ((n - 1) * TRACK.gap * Q) / 2 + j * TRACK.gap * Q, y: (high ? TRACK_HIGH : TRACK.y) * Q });
 // Where hollow j of the tray of side ('me', 'piko') with n hollows lies.
 export const trayAt = (side, j, n) => { const c = trayCup(j, n); return { x: TRAY[side].x * Q + c.x, y: TRAY[side].y * Q + c.y }; };

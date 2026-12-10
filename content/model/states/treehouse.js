@@ -2,16 +2,16 @@
 import { sequence } from './sequence.js';
 
 export default [
-  // Tidying the treehouse. World: how many places the ball track has (the missing balls are counted in that
-  // range). Sorting and the shelf have no number.
+  // Putting the ball game away complete (17a). World: how many hollows the game has (as many balls are needed), by
+  // the number range; the tray of the game, a level up, always has five.
   sequence({
     activity: 'tidy-treehouse',
-    start: ({ track }) => ({ track }),
-    samples: [{ track: 3 }, { track: 5 }, { track: 10 }],
-    numberOf: (w) => w.track,
+    start: ({ range = 3 }) => ({ hollows: range >= 5 ? 5 : 3 }),
+    samples: [{ range: 3 }, { range: 5 }],
+    numberOf: (w) => w.hollows,
     number: {
-      'tidy-treehouse.boxes': () => null,
-      'tidy-treehouse.shelf': () => null,
+      'tidy-treehouse.balls': (w) => w.hollows,
+      'tidy-treehouse.missing': () => 5,
     },
   }),
   // Playing in the treehouse. World: how big the game is (5 or 10 balls at the machine, the track as long; 3 or 6

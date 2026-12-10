@@ -8,13 +8,14 @@ import { setLanguage } from '../src/core/languages.js';
 import { atSignpost, tiredAtSignpost } from '../src/stations/crossroads/signpost.js';
 import { LINES } from '../src/stations/crossroads/signpost-lines.js';
 import { mayBeGuest, outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, MIN_PLACES, invites, INVITE_AGAIN } from '../src/frame/day.js';
-import { STATION_IDS, DAY_START } from '../src/stations/index.js';
+import { PLACE_IDS, DAY_START } from '../src/stations/index.js';
 import { SIGNS } from '../src/stage/backdrops/crossroads.js';
 import { chooseGuest } from '../src/stations/pond/index.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const PLACES = STATION_IDS.filter((s) => s !== DAY_START);
+// The places the day goes to, as the frame passes them (src/frame/game.js): never the secret treehouse.
+const PLACES = PLACE_IDS.filter((s) => s !== DAY_START);
 const SIGN_LIST = [...new Set(PLACES.map(signOf))];
 const ALL = ['little', 'middle', 'big', 'school'];
 
@@ -176,8 +177,8 @@ test('the guest of the day comes along to every place, and somebody always comes
   const old = plan(model, { age: 4 }, { stations: ['pond'], memory: { knobs: guestKnobs(model, {}, null, now) }, now, random: seeded(2) });
   assert.equal(old.setup.guests, 1);
   assert.ok(chooseGuest(old, 'fox', seeded(1)));
-  // Every place has a guest; only the treehouse is Piko and the child on their own.
-  for (const a of model.activities) assert.deepEqual(a.guests, a.station === 'treehouse' ? [0, 0] : [1, 1], a.id);
+  // Every place has a guest; only playing against Piko in the treehouse is Piko and the child on their own.
+  for (const a of model.activities) assert.deepEqual(a.guests, a.id === 'play-treehouse' ? [0, 0] : [1, 1], a.id);
 });
 
 test('the friend wishes for a place where the child\'s goals can come up, not one visited today', () => {

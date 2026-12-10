@@ -1,6 +1,6 @@
 // The treehouse as the script sees it: places in script units, which here are the stage's own units (the backdrop
 // src/stage/backdrops/treehouse.js).
-import { layout, place, hollowAt, trayAt, cardAt, pairAt, beadAt, starAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
+import { layout, place, readyAt, hollowAt, trayAt, cardAt, pairAt, beadAt, starAt, TREEHOUSE_PICTURES, TREEHOUSE_SIZE } from '../../stage/backdrops/treehouse.js';
 
 export const SCALE = 1;
 export const toStage = (p) => ({ x: p.x, y: p.y });
@@ -24,6 +24,10 @@ export const NEST = { on: at('nest:on'), under: at('nest:under'), next: at('nest
 export const TRACK = at('track');
 export const HOLLOW = (j, n, high = false) => hollowAt(j, n, high);
 export const TRACK_HIGH = at('track:high');
+// Putting the game away (17a): the basket, the row in front of the track, and ball k lying ready there.
+export const BASKET = at('basket');
+export const READY = at('ready');
+export const READY_AT = (k) => readyAt(k);
 export const BOARD = [0, 1, 2, 3].map((j) => at(`board:${j}`));
 // The ball machine, where a ball comes out, and the trays (the child's and Piko's) with their hollows.
 export const MACHINE = at('machine');

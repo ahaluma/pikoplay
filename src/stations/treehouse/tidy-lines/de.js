@@ -1,109 +1,85 @@
-// Was Piko beim Aufräumen im Baumhaus sagt, auf Deutsch (docs/languages.md). Aus Eulentours Baumhaus
-// (js/stationen/baumhaus/saetze.js und saetze-alter.js: an.*, r.*, k.*, ab.*), wo es einen Satz gibt; die Eule
-// heißt hier Piko. Dieselben Schlüssel wie tidy-lines/en.js. Gespräche sind Listen von Zügen [wer, Satz]: 'a' Piko,
-// 'p' die Figur des Spielers (sie fragt nur). Im Baumhaus sind nur Piko und die Figur des Spielers.
+// Was im Baumhaus beim Wegräumen gesagt wird, auf Deutsch (docs/languages.md). Aus Eulentours Baumhaus
+// (js/stationen/baumhaus/saetze.js und saetze-alter.js: an.*, k.*, ab.*), wo es einen Satz gibt; die Eule heißt hier
+// Piko. Neue Sätze sind auf Deutsch geschrieben. Dieselben Schlüssel wie tidy-lines/en.js. Gespräche sind Listen von
+// Zügen [wer, Satz]: 'a' Piko, 'p' die Figur des Spielers (sie fragt nur). Beim Wegräumen ist der Gast dabei.
+const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
+const gross = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+const kugeln = (n) => (n === 1 ? 'eine Kugel' : `${ZAHL[n]} Kugeln`);
+
 export default {
-  words: { things: 'Sachen', place: 'unter das Nest', singular: {} },
-  things: { things: 'Sachen', balls: 'Kugeln', box: 'Kiste' },
+  words: { things: 'Mulden', place: 'im Spiel', singular: { Mulden: '1 Mulde', Kugeln: '1 Kugel' } },
+  things: { hollows: 'Mulden', balls: 'Kugeln' },
 
   // ---------- Hinaufklettern (Eulentour an.*)
-  arrive: [
+    arrive: [
     [['p', 'Wohnst du hier oben?'], ['a', 'Ja. Hier wohne ich.'], ['a', 'Hier oben sieht uns keiner.']],
     [['p', 'Ist das dein Baumhaus?'], ['a', 'Ja. Hier bin ich am liebsten.'], ['a', 'Hier oben sieht uns keiner.']],
   ],
 
-  // ---------- In die Kisten (Eulentour r.voll, r.erst, r.jedes, r.falsch.*, r.hinein.*, r.zu.*, r.ohne*, r.rest)
-  full: {
-    little: ['Hier liegt alles am Boden.'],
-    middle: ['Der ganze Boden liegt voller Sachen. So können wir hier nicht spielen.'],
-    big: ['Der ganze Boden liegt voller Sachen. Hier sieht es aus wie nach einem Sturm.'],
-    school: ['Der ganze Boden liegt voller Sachen. Selbst ein Detektiv würde hier nichts mehr finden.'],
+  // ---------- Das Spiel vollständig wegräumen (17a), als Leiter (src/stations/one-each.js)
+  gameOut: {
+    little: ['Hier liegt noch das Kugelspiel von gestern.'],
+    middle: ['Das Kugelspiel von gestern liegt noch auf dem Teppich. Die Kugeln sind im Korb.'],
+    big: ['Das Kugelspiel von gestern liegt noch auf dem Teppich, und die Kugeln sind alle im Korb.'],
+    school: ['Das Kugelspiel von gestern liegt noch auf dem Teppich. Die Kugeln haben wir einfach in den Korb geworfen.'],
   },
-  first: {
-    little: ['Zuerst räumen wir auf.'],
-    middle: ['Also räumen wir zuerst auf.'],
-    big: ['Bevor wir spielen, räumen wir auf. Sonst finden wir nichts wieder.'],
-    school: ['Bevor wir spielen, räumen wir auf. Wenn alles an seinem Platz ist, müssen wir nicht so viel suchen.'],
+  ballsLadder: {
+    problem: ['In jede Mulde gehört eine Kugel. Dann ist das Spiel vollständig.', 'Das Spiel ist erst vollständig, wenn in jeder Mulde eine Kugel liegt.'],
+    askGuest: (g) => [`${g}, legst du die Kugeln ins Spiel?`, `${g}, holst du die Kugeln aus dem Korb?`],
+    guestUnsure: ['Wie viele Kugeln denn? Dafür muss ich wissen, wie viele Mulden es sind.', 'Hm, wie viele Mulden hat das Spiel? Sonst weiß ich nicht, wie viele Kugeln.'],
+    tryFirst: ['Ich nehme mal Kugeln aus dem Korb.', 'Ich hole ein paar Kugeln.'],
+    claimEnough: ['Das reicht für alle Mulden.', 'Ich glaube, das reicht.'],
+    right: (ja) => (ja ? 'Ja, die reichen.' : 'Nein, die reichen nicht.'),
+    noticeWaiting: (k) => (k === 1 ? 'Da ist eine Mulde leer.' : 'Da sind Mulden leer.'),
+    noticeLeft: (k) => (k === 1 ? 'Da liegt ja noch eine Kugel.' : `Da liegen ja noch ${ZAHL[k]} Kugeln.`),
+    fits: ['Jetzt liegt in jeder Mulde eine Kugel.', 'Keine Mulde ist mehr leer.'],
+    mistake: { guessed: ['Oh, ich habe nur geraten.', 'Ach, die Mulden habe ich gar nicht gezählt.'], miscounted: ['Ach, da habe ich mich verzählt.', 'Oh, falsch gezählt.'] },
+    hintHowMany: ['Ich müsste erst wissen, wie viele Mulden es sind.', 'Wie viele Mulden hat das Spiel eigentlich?'],
+    hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele Mulden es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele Mulden sind es denn?'],
+    hintEach: ['Wo liegt schon eine Kugel, und wo nicht?', 'Welche Mulde hat schon eine?'],
+    eachTogether: ['Komm, wir legen in jede Mulde eine Kugel. Eine hier, eine hier.', 'Wir legen die Kugeln einzeln hinein, in jede Mulde eine.'],
+    total: (n) => `${gross(ZAHL[n])} Mulden.`,
+    needN: (n) => `${gross(ZAHL[n])} Mulden, dann brauchen wir ${kugeln(n)}.`,
+    addN: (k) => (k === 1 ? 'Dann hole ich noch eine.' : `Dann hole ich noch ${ZAHL[k]}.`),
+    takeN: (k) => (k === 1 ? 'Dann lege ich eine zurück.' : `Dann lege ich ${ZAHL[k]} zurück.`),
+    putOutN: (n) => `Dann hole ich ${kugeln(n)}.`,
+    putBack: (k) => (k === 1 ? 'Eine ist zu viel. Die kommt zurück in den Korb.' : `${gross(ZAHL[k])} sind zu viel. Die kommen zurück in den Korb.`),
+    fetchMore: 'Holst du noch Kugeln aus dem Korb?',
+    getMore: (k) => (k === 1 ? 'Ich hole noch eine.' : `Ich hole noch ${ZAHL[k]}.`),
+    keepIt: 'Was übrig ist, kommt zurück in den Korb.',
+    result: (n) => `${gross(ZAHL[n])} Mulden, ${kugeln(n)}. Das Spiel ist vollständig.`,
   },
-  eachBox: {
-    little: ['Jedes Ding hat eine Kiste.'],
-    middle: ['Jedes Ding hat seine Kiste.'],
-    big: ['Jede Sorte bekommt ihre eigene Kiste. Das nennt man sortieren.'],
-    school: ['Jede Sorte bekommt ihre eigene Kiste. Forscher nennen das: nach Merkmalen sortieren.'],
-  },
-  // Piko schaut, was das Ding ausmacht, und sagt, wohin es kommt.
-  belongs: {
-    ball: { little: ['Die Kugel kommt zu den Kugeln.'], middle: ['Die ist rund. Die kommt zu den Kugeln.', 'Das ist eine Kugel. Die kommt zu den Kugeln.'], big: ['Die rollt. Also kommt sie zu den Kugeln.'], school: ['Die rollt. Also ist sie eine Kugel und kommt zu den Kugeln.'] },
-    card: { little: ['Die Karte kommt zu den Karten.'], middle: ['Die ist flach. Die kommt zu den Karten.', 'Das ist eine Karte. Die kommt zu den Karten.'], big: ['Die ist ganz flach. Also kommt sie zu den Karten.'], school: ['Die ist dünn und flach. Also kommt sie zu den Karten.'] },
-    bead: { little: ['Die Perle kommt zu den Perlen.'], middle: ['Die hat ein Loch. Die kommt zu den Perlen.', 'Das ist eine Perle. Die kommt zu den Perlen.'], big: ['Die hat ein Loch. Also kommt sie zu den Perlen.'], school: ['Die hat ein Loch für die Schnur. Also kommt sie zu den Perlen.'] },
-  },
-  goesIn: { ball: 'In diese Kiste kommen die Kugeln.', card: 'In diese Kiste kommen die Karten.', bead: 'In diese Kiste kommen die Perlen.' },
-  goesWith: { ball: 'Die Kugel kommt zu den Kugeln.', card: 'Die Karte kommt zu den Karten.', bead: 'Die Perle kommt zu den Perlen.' },
-  // Was die Figur des Spielers sagt, wenn das Kind etwas antippt.
-  kindSay: { ball: 'Die Kugeln.', card: 'Die Karten.', bead: 'Die Perlen.' },
-  boxSay: { ball: 'Zu den Kugeln.', card: 'Zu den Karten.', bead: 'Zu den Perlen.' },
-  together: { ball: 'Die Kugeln zu den Kugeln.', card: 'Die Karten zu den Karten.', bead: 'Die Perlen zu den Perlen.' },
-  whatHere: ['Und diese Kiste?', 'Schau mal, diese Kiste.'],
-  holdUp: ['Hier ist noch was.', 'Und das hier?'],
-  rest: {
-    little: ['Den Rest räumen wir zusammen ein.'],
-    middle: ['Den Rest räumen wir zusammen ein.'],
-    big: ['Den Rest räumen wir zusammen ein. Zu zweit geht es schneller.'],
-    school: ['Den Rest räumen wir zusammen ein. Vier Hände sind doppelt so schnell wie zwei.'],
-  },
+  toShelf: ['Dann kommt das Spiel ins Regal.', 'Ich stelle das Spiel ins Regal.'],
 
-  // ---------- Die Kisten an ihren Platz (Eulentour r.regal, r.unterIst, r.zwischenIst)
-  shelf: {
-    little: ['Die Kisten kommen an ihren Platz.'],
-    middle: ['Die Kisten kommen an ihren Platz.'],
-    big: ['Die Kisten kommen an ihren Platz. Dann ist der Boden endlich frei.'],
-    school: ['Die Kisten kommen an ihren Platz. Jede Kiste hat ihren eigenen Platz, und der Boden bleibt frei.'],
+  // ---------- Zu wenig Kugeln im Korb (ab 5½; Eulentour k.*)
+  trayToo: {
+    little: ['Das Tablett gehört auch zum Spiel.'],
+    middle: ['Das Tablett gehört auch zum Spiel. In jede Mulde kommt eine Kugel.'],
+    big: ['Zum Spiel gehört auch noch das Tablett. Auch da kommt in jede Mulde eine Kugel.'],
+    school: ['Zum Spiel gehört auch noch das Tablett. Erst wenn auch da jede Mulde eine Kugel hat, ist das Spiel vollständig.'],
   },
-  boxPlace: { under: 'unter das Nest', between: 'zwischen die beiden' },
-  boxIs: {
-    under: 'Jetzt steht die Kiste unter dem Nest.', on: 'Jetzt steht die Kiste auf dem Nest.', next: 'Jetzt steht die Kiste neben dem Nest.',
-    between: 'Jetzt steht die Kiste zwischen den beiden anderen.', front: 'Jetzt steht die Kiste vor dem Regal.', beside: 'Jetzt steht die Kiste neben dem Regal.',
-  },
-  boxBelongs: { under: 'Sie gehört unter das Nest.', between: 'Sie gehört zwischen die beiden.' },
-  boxPut: ['Die letzte Kiste stelle ich {place}.', 'Die Kiste kommt {place}.'],
-
-  // ---------- Eine Kugel fehlt (Eulentour k.*)
-  check: {
-    little: ['Sind alle Kugeln da?'],
-    middle: ['Wir schauen nach, ob alle Kugeln da sind.'],
-    big: ['Wir schauen nach, ob alle Kugeln da sind. Jeder Platz braucht eine Kugel.'],
-    school: ['Wir schauen nach, ob alle Kugeln da sind. Jeder Platz in der Bahn braucht genau eine Kugel.'],
-  },
-  notFull: ['Die Bahn ist noch nicht voll.', 'Da ist noch Platz in der Bahn.'],
-  empty: (n) => (n === 1 ? 'Ein Platz ist leer.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf'][n] ?? n} Plätze sind leer.`),
-  missingSay: (n) => (n === 1 ? 'Eine Kugel fehlt.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf'][n] ?? n} Kugeln fehlen.`),
-  underNest: {
+  fewLeft: (m) => `Im Korb sind nur noch ${ZAHL[m]} Kugeln.`,
+    missingSay: (n) => (n === 1 ? 'Eine Kugel fehlt.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf'][n] ?? n} Kugeln fehlen.`),
+    underNest: {
     little: ['Unter dem Nest liegt etwas.'],
     middle: ['Da liegt noch etwas unter dem Nest.'],
     big: ['Unter dem Nest liegt noch etwas. Dahin rollen gern Kugeln.'],
     school: ['Unter dem Nest liegt noch etwas. Der Boden ist dort etwas schief, darum rollen die Kugeln gern dorthin.'],
   },
-  full2: {
-    little: ['Jetzt ist die Bahn voll.'],
-    middle: ['Jetzt ist die Bahn voll.'],
-    big: ['Jetzt ist die Bahn voll. Kein Platz ist mehr leer.'],
-    school: ['Jetzt ist die Bahn voll. Kein einziger Platz ist mehr leer.'],
-  },
-  allHere: {
-    little: ['Jetzt sind alle Kugeln da.'],
-    middle: ['Jetzt sind alle Kugeln da.'],
-    big: ['Jetzt sind alle Kugeln da. Keine ist weggerollt.'],
-    school: ['Jetzt sind alle Kugeln da. Keine einzige fehlt.'],
-  },
+  onlyThese: (k) => (k === 1 ? 'Da liegt nur eine.' : `Da liegen nur ${ZAHL[k]}.`),
+  fetchN: (k) => (k === 1 ? 'Ich hole eine.' : `Ich hole ${ZAHL[k]}.`),
+  stillEmpty: (k) => (k === 1 ? 'Da ist noch eine Mulde leer.' : 'Da sind noch Mulden leer.'),
+  emptyNow: (k) => (k === 1 ? 'Eine Mulde ist leer.' : `${gross(ZAHL[k])} Mulden sind leer.`),
+  missingResult: (m, k, n) => `${gross(ZAHL[m])} da, ${k === 1 ? 'eine' : ZAHL[k]} hier. ${gross(ZAHL[n])}. Das Spiel ist vollständig.`,
 
   // ---------- Platz, und der Abschied (Eulentour r.platz, ab.*)
-  room: {
+    room: {
     little: ['Jetzt ist Platz.'],
     middle: ['Jetzt ist Platz.'],
     big: ['Jetzt haben wir genug Platz. Aufräumen lohnt sich eben.'],
     school: ['Jetzt haben wir genug Platz. Aufräumen ist langweilig, aber es lohnt sich.'],
   },
-  bye: [
+    bye: [
     [['a', 'Das war schön. Jetzt bin ich müde.'], ['p', 'Darf ich wiederkommen?'], ['a', 'Gern. Schlaf gut. Bis morgen.']],
     [['a', 'Es wird schon dunkel.'], ['p', 'Schlafen wir jetzt?'], ['a', 'Ja. Dann schlafen wir jetzt. Bis morgen.']],
   ],
