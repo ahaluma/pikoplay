@@ -1,0 +1,48 @@
+// Main tasks (plans/hauptaufgabe-stufen-konzept.md): each activity that has one is a ladder. On top is the main task,
+// the whole practical problem that needs several skills together (feeding the ducks: put out enough bread for every
+// duck). Below it are the levels down, each one skill on its own, ending in a level that cannot go wrong. Above it are
+// the levels up: a larger number range, or a variant that only comes once the main task is known (the ducks diving).
+//
+// Every child climbs from below. The first visit starts on the entry level of its age; a visit solved on a level
+// without help starts the next visit one level higher, at most on the main task. Within a visit, going down is only
+// help: when a solution does not fit, the world shows it, the guest says what it needs, and Piko asks one level lower
+// (src/core/main-task.js).
+//
+// "Known" holds for the task type across all places: whoever feeds every duck one piece up to 5 starts the pasture
+// up to 5 too. So the state of a ladder is stored per type, not per activity.
+//
+//   activity   the activity the ladder belongs to
+//   type       the task type; activities of the same type share the child's state
+//   main       the main task: apply (the child does it) and check (the guest does it first and asks, about every
+//              second visit). Question types without the number range; the range of the visit is added.
+//   down       the levels below the main task, top first (level 1, 2, 3 …):
+//                question  the question type asked on this level, or null for a level that is not scored
+//                hint      what the guest says out of its own need before Piko asks (for humans; the words are the
+//                          station's own)
+//                always    the level ends solved whatever the child does (only the lowest)
+//   entry      [[from age, level], …]: the level a child of this age starts on in its first visit (0 = main task)
+//   ranges     the number ranges of the main task, small first
+//   start      [[from age, range], …]: the range the first visit is played in
+//   top        [[from age, range], …]: the highest range for this age; the ladder is mastered when the main task
+//              is secure there
+//   played     true once the station's script plays the ladder; until then the controller only plans it (p.task)
+//              and the range still comes from the goals
+//   up         variants above the main task: { activity, age, after }: from this age, once the main task is
+//              secure up to `after`
+export default [
+  {
+    activity: 'feed-ducks',
+    type: 'one-each',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'I would need to know how many ducks there are first.' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Who has something already, and who not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [3, 5, 10],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 5], [5, 10]],
+    up: [{ activity: 'dive-ducks', age: 5, after: 5 }],
+  },
+];

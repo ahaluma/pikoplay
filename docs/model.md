@@ -37,6 +37,7 @@ child's knowledge ──► depth of growth
 | `states/` | state models of the activities |
 | `memory.js` | what the world remembers and when it forgets |
 | `anchors.js` | anchor ladders for placement |
+| `main-tasks.js` | the ladder of each main task: levels down, entry by age, ranges, levels up |
 | `index.js` | `buildModel`, `validateModel`, `phrasingsFor`, `allRequired`, `checkSentence` |
 
 ## Skills
@@ -116,6 +117,21 @@ A few entries, each with a purpose (`direction`, `believable`, `pattern`, `varie
 | `number-words` | number words up to 3, 5, 10; count to 20 |
 
 `src/core/anchor-probe.js` keeps for each ladder only `{ low, high }`: the highest known and the lowest unknown step. The controller starts near the child's age and moves one step up or down; with three or four steps, at most three questions are needed.
+
+## Main tasks
+
+Decided on 10 December 2026 (`plans/hauptaufgabe-stufen-konzept.md`). An activity with a main task is a ladder. On top is the whole practical problem, which needs several skills together (feeding the ducks: put out enough bread for every duck). Below it are the levels down, each one skill on its own. The lowest level is not scored and always ends solved, so every visit ends with the problem solved. Above the main task are larger ranges and variants such as the diving ducks.
+
+| Field | Meaning |
+| --- | --- |
+| `type` | the task type; the child's state is kept per type (`state.tasks[type]`), so "known" holds across places |
+| `main` | `apply` (the child does it) and `check` (the guest does it first, about every second visit) |
+| `down` | levels 1, 2, 3 … with their question type (or `null`), the guest's hint, and `always` for the lowest |
+| `entry`, `start`, `top` | by age: the first level, the first range, the highest range |
+| `up` | variants from an age, once the main task is secure up to a range |
+| `played` | the station's script plays the ladder; until then the controller only plans it |
+
+`npm run check` makes sure that every level down lies below the main task in the net of requirements, that only the lowest always ends solved, and that nobody starts on it.
 
 ## From Eulentour to PikoPlay
 
