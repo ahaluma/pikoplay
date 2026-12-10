@@ -13,15 +13,15 @@ export const TERMS = {};
 const both = (key) => ({ en: EN[key], de: DE[key] });
 export const EVENT_PHRASINGS = {
   'slide-turn.move-up': both('MOVE_UP'),
-  // A mat for everybody in the line (station 8c).
-  'slide-mats.count': both('COUNT'),
+  // A mat for everybody in the line (station 8c): the ladder of "one for each".
+  'slide-mats.mats': { en: { ...EN.COUNT, ...EN.MATS }, de: { ...DE.COUNT, ...DE.MATS } },
   // One comes or goes.
   'slide-mats.come': { en: { ...en, ...EN.COME_ONE }, de: { ...de, ...DE.COME_ONE } },
   'slide-mats.go': { en: { ...en, ...EN.GO_ONE }, de: { ...de, ...DE.GO_ONE } },
 };
 export const EVENT_TERMS = {
   'slide-turn.move-up': { 'N11:recognize': [] },
-  'slide-mats.count': { 'N6:recognize': ['how many'] },
+  'slide-mats.mats': { 'N6:recognize': ['how many'], 'N8-same:apply': ['each'] },
   'slide-mats.come': { ...TERMS, 'N9-more:recognize': ['how many', 'more'] },
   'slide-mats.go': { ...TERMS, 'N9-fewer:recognize': ['how many'] },
 };

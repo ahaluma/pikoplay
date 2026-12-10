@@ -98,4 +98,32 @@ export default {
   // ---------- Der kurze Rahmen (der Ablauf vom 10. Dezember 2026)
   arriveSlide: ['Da ist die Rutsche.', '{Schau|Schaut}, da ist die Rutsche.'],
   goOn: ['Lass uns gehen.', 'Komm, wir gehen weiter.'],
+
+  // ---------- Matten für die Reihe als Leiter (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js): Das
+  // Kind legt die Matten neben die Kiste, dann nimmt sich jedes Kind eine. Nie „du hast …“: der Gast spricht von sich.
+  matsLadder: {
+    problem: ['Jedes Kind in der Reihe braucht eine Matte.', 'Alle in der Reihe sollen eine Matte haben, jedes Kind eine.'],
+    askGuest: (g) => [`${g}, holst du die Matten aus der Kiste?`, `${g}, legst du die Matten neben die Kiste?`],
+    guestUnsure: ['Wie viele denn? Dafür muss ich wissen, wie viele Kinder in der Reihe stehen.', 'Hm, wie viele Kinder sind das eigentlich? Sonst weiß ich nicht, wie viele Matten.'],
+    tryFirst: ['Ich lege mal ein paar Matten hin.', 'Ich hole Matten aus der Kiste.'],
+    claimEnough: ['Ich glaube, das reicht.', 'Das reicht bestimmt für alle.'],
+    right: (ja) => (ja ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
+    noticeSeveral: (k) => `${cap(ZAHL[k])} haben noch keine Matte.`,
+    noticeLeft: (k) => (k === 1 ? 'Da liegt ja noch eine Matte.' : `Da liegen ja noch ${ZAHL[k]} Matten.`),
+    fits: ['Jetzt hat jedes Kind eine Matte.', 'Alle halten ihre Matte fest.'],
+    mistake: { guessed: ['Oh, das hat doch nicht gereicht.', 'Ach, ich habe nur geraten.'], miscounted: ['Ach, da habe ich mich verzählt.', 'Oh, falsch gezählt.'] },
+    hintHowMany: ['Ich müsste erst wissen, wie viele Kinder es sind.', 'Wie viele Kinder stehen da eigentlich?'],
+    hintCount: ['Jetzt weiß ich gar nicht mehr, wie viele es sind.', 'Jetzt bin ich ganz durcheinander. Wie viele sind es denn?'],
+    hintEach: ['Wer hat denn schon eine Matte, und wer nicht?', 'Welches Kind hat schon eine?'],
+    eachTogether: ['Komm, wir bringen jedem Kind seine Matte. Eine für das hier, eine für das da.', 'Wir geben jedem Kind seine Matte. Eine für das, eine für das.'],
+    total: (n) => (n === 1 ? 'Ein Kind.' : `${cap(ZAHL[n])} Kinder.`),
+    needN: (n) => (n === 1 ? 'Ein Kind, dann brauchen wir eine Matte.' : `${cap(ZAHL[n])} Kinder, dann brauchen wir ${ZAHL[n]} Matten.`),
+    addN: (k) => (k === 1 ? 'Dann lege ich noch eine dazu.' : `Dann lege ich noch ${ZAHL[k]} dazu.`),
+    takeN: (k) => (k === 1 ? 'Dann bringe ich eine zurück.' : `Dann bringe ich ${ZAHL[k]} zurück.`),
+    putOutN: (n) => (n === 1 ? 'Dann hole ich eine.' : `Dann hole ich ${ZAHL[n]}.`),
+    putBack: (k) => (k === 1 ? 'Eine ist zu viel. Die bringe ich zurück.' : `${cap(ZAHL[k])} sind zu viel. Die bringe ich zurück.`),
+    fetchMore: 'Holst du noch Matten aus der Kiste?',
+    getMore: (k) => (k === 1 ? 'Ich hole noch eine.' : `Ich hole noch ${ZAHL[k]}.`),
+    keepIt: 'Die heben wir für später auf.',
+  },
 };

@@ -24,7 +24,7 @@ export default [
       'slide-mats.go': (w) => withChange(w, { waiting: w.waiting - GO(w.waiting) }),
     },
     number: {
-      'slide-mats.count': (w) => w.waiting,
+      'slide-mats.mats': (w) => w.waiting,
       'slide-mats.come': (w) => w.waiting + COME(w.waiting),
       'slide-mats.go': (w) => w.waiting,
       'slide-turn.front': () => null,

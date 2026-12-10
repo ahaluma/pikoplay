@@ -96,4 +96,32 @@ export default {
   // ---------- The short frame (the flow of 10 December 2026)
   arriveSlide: ["There's the slide.", 'Look, there is the slide.'],
   goOn: ["Let's go.", "Come on, let's go."],
+
+  // ---------- Mats for the line as a ladder (plans/hauptaufgabe-stufen-konzept.md, src/stations/one-each.js): the
+  // child puts the mats by the box, then each child takes one. Never "you did …": the guest speaks of itself.
+  matsLadder: {
+    problem: ['Every child in the line needs a mat.', 'Everybody in the line should have a mat, one each.'],
+    askGuest: (g) => [`${g}, can you get the mats out of the box?`, `${g}, would you put the mats out by the box?`],
+    guestUnsure: ['How many, though? I need to know how many children are in the line.', "Hmm, how many children are there? Otherwise I don't know how many mats."],
+    tryFirst: ["I'll put some mats out.", "I'll get some mats out of the box."],
+    claimEnough: ["I think that's enough.", 'That should be enough for all of them.'],
+    right: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
+    noticeSeveral: (k) => `${cap(NUMBER[k])} have no mat yet.`,
+    noticeLeft: (k) => (k === 1 ? "Oh, there's still a mat lying there." : `Oh, there are still ${NUMBER[k]} mats lying there.`),
+    fits: ['Now every child has a mat.', 'Everybody is holding a mat.'],
+    mistake: { guessed: ["Oh, that wasn't enough after all.", 'Oops, I only guessed.'], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
+    hintHowMany: ["I'd need to know how many children there are first.", 'How many children are there, anyway?'],
+    hintCount: ["Now I don't know how many there are.", "Now I'm all mixed up. How many are there?"],
+    hintEach: ["Who has a mat already, and who hasn't?", 'Which child has got one already?'],
+    eachTogether: ["Come on, let's take each child a mat. One for this one, one for that one.", "Let's give each child a mat. One for this one, one for that one."],
+    total: (n) => (n === 1 ? 'One child.' : `${cap(NUMBER[n])} children.`),
+    needN: (n) => (n === 1 ? 'One child, so we need one mat.' : `${cap(NUMBER[n])} children, so we need ${NUMBER[n]} mats.`),
+    addN: (k) => (k === 1 ? "Then I'll put one more out." : `Then I'll put ${NUMBER[k]} more out.`),
+    takeN: (k) => (k === 1 ? "Then I'll take one back." : `Then I'll take ${NUMBER[k]} back.`),
+    putOutN: (n) => (n === 1 ? "Then I'll get one." : `Then I'll get ${NUMBER[n]}.`),
+    putBack: (k) => (k === 1 ? "One is too many. I'll take it back." : `${cap(NUMBER[k])} are too many. I'll take them back.`),
+    fetchMore: 'Can you get more mats out of the box?',
+    getMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${NUMBER[k]} more.`),
+    keepIt: "We'll keep it for later.",
+  },
 };

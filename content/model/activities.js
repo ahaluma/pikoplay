@@ -454,9 +454,10 @@ export default [
     ],
   },
   {
-    // A mat for everybody in the line (station 8c): how many mats must be ready? How many are in the line; one
-    // slides, how many now; one comes, how many now? "Five in the line, five mats. One slides, four. One comes,
-    // five again."
+    // A mat for everybody in the line (station 8c; the ladder of plans/hauptaufgabe-stufen-konzept.md,
+    // content/model/main-tasks.js): the child puts the mats out by the box, one for each child in the line. When it
+    // does not fit: say how many children, count them together, bring each a mat. Above it, once the main task is
+    // secure: one goes home, one comes (N9).
     id: 'slide-mats',
     name: 'A mat for everybody',
     station: 'playground',
@@ -466,18 +467,18 @@ export default [
     ranges: [3, 5],
     occasions: ['Everybody slides on a mat today. How many do we need?', 'Some are waiting at the slide already. Each needs a mat.'],
     orders: [
-      ['slide-mats.count', 'slide-mats.go', 'slide-mats.come'],
-      ['slide-mats.count', 'slide-mats.come', 'slide-mats.go'],
+      ['slide-mats.mats', 'slide-mats.go', 'slide-mats.come'],
+      ['slide-mats.mats', 'slide-mats.come', 'slide-mats.go'],
     ],
     parents: {
-      why: 'One more and one fewer: whoever knows how many there are can say how many there will be when one comes or goes.',
-      tip: 'When somebody joins you at the table, ask: How many are we now? And when somebody leaves?',
+      why: 'One mat for each child: your child finds out how many are waiting and gets just as many mats ready. Later, one more and one fewer: whoever knows how many there are can say how many there will be when one comes or goes.',
+      tip: 'Let your child get things ready for everybody, one each. And when somebody joins you at the table, ask: How many are we now?',
     },
     open: [{ id: 'slide-mats.slide', what: 'Everybody slides down on a mat, the player\'s character too.' }],
     end: 'everybody slid',
     events: [
-      { id: 'slide-mats.count', what: 'Everybody in the line needs a mat. How many are in the line? The guest brings that many.',
-        questions: ranged('N6:recognize', [3, 5]), layout: 'row', required: true },
+      { id: 'slide-mats.mats', what: 'Every child in the line needs a mat. The child puts mats out by the box (or the guest does and asks if it is enough), then each child takes one. If one has none or a mat is left: how many children are there; if that does not fit either, they are counted together; at last each gets a mat one by one.',
+        questions: [...ranged('N8-same:apply', [3, 5]), ...ranged('N8-same:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
       { id: 'slide-mats.go', what: 'One child goes home. How many are still waiting? The mats show it.',
         questions: ranged('N9-fewer:recognize', [3, 5]), layout: 'row', arriving: true },
       { id: 'slide-mats.come', what: 'One more child comes and joins the line. How many are waiting now? One mat for each.',

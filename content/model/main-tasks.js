@@ -86,4 +86,25 @@ export default [
     ],
     played: true,
   },
+  {
+    // A mat for everybody in the line (8c): up to five children wait. Above it: one goes home, one comes (the later
+    // events of the visit).
+    activity: 'slide-mats',
+    type: 'one-each',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'I would need to know how many children there are first.' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Who has a mat already, and who not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [3, 5],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 5]],
+    up: [
+      { event: 'slide-mats.go', age: 4, after: 3 },
+      { event: 'slide-mats.come', age: 4, after: 3 },
+    ],
+    played: true,
+  },
 ];
