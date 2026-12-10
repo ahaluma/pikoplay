@@ -30,7 +30,7 @@ export default [
         { id: 'animals', what: 'animals on the meadow', from: 2, to: 8, learning: true },
         { id: 'kind', what: 'which animals are on the meadow', values: ['sheep', 'cows', 'blackbirds'] },
       ],
-      activities: ['who-comes-along', 'meadow'],
+      activities: ['pretzels', 'who-comes-along', 'way-to-mill', 'meadow'],
     },
   },
   {
@@ -44,7 +44,7 @@ export default [
         { id: 'ducks', what: 'ducks on the pond', from: 2, to: 20, learning: true, memory: true },
         { id: 'bread', what: 'pieces of bread', from: 1, to: 10, learning: true },
       ],
-      activities: ['feed-ducks', 'dive-ducks', 'share-crumbs', 'pick-flowers', 'cross-ditch'],
+      activities: ['feed-ducks', 'dive-ducks', 'share-crumbs', 'pick-flowers', 'cross-meadow', 'cross-ditch'],
     },
   },
   {

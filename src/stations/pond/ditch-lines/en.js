@@ -49,6 +49,17 @@ export default {
   lotsThere: ['Over there are many more.', 'Look, there are lots over there.'],
   goOver: ["Let's pick over there.", 'Come on, over there.'],
   bigBunch: ['Here are many more. That makes a big bunch.', 'Lots more here. That makes a big bunch.'],
+  // ---------- Across the meadow (cross-meadow.js): the way to the pond goes across a meadow.
+  meadowArrive: ['The way to the pond goes across a meadow. We want to tread on as few flowers as we can.', "We'll cross a meadow to get to the pond. Let's squash as few flowers as possible."],
+  meadowClosing: ["Everybody's across, and the flowers are fine. On to the pond.", "We're across. Come on, to the pond."],
+  claimFewer: ["There are fewer flowers here. Let's walk here.", "Fewer here. I'll go this way."],
+  trodden: ['Oh no, we are treading on lots of flowers here!', 'Oops, we are squashing flowers!'],
+  thoughtFewer: ['Oh, I thought there were fewer here.', 'Oops, I only had a quick look.'],
+  standUp: ['Phew, they are standing up again.', 'Good, the flowers are getting up again.'],
+  manyHere: ['There are lots of flowers here.', 'Here are many flowers.'],
+  fewThere: (h) => `Over there are only ${NUMBER[h]}.`,
+  crossThere: ["Then let's walk over there.", 'Come on, that way.'],
+  fewerResult: ['There are fewer flowers here. We can walk between them.', 'Fewer flowers here. We step carefully between them.'],
   // ---------- The board (cross-ditch.js): Piko brings it together.
   reachResult: ['The long board lies here and there. It holds.', 'The long board lies on both sides. It holds.'],
 };

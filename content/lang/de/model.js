@@ -140,10 +140,20 @@ export const activities = {
     why: 'Eine Wippe ist eine Waage: Die schwerere Seite geht hinunter. Mit Eimern messen heißt zählen, wie oft eine kleine Einheit hineinpasst; mit einer größeren braucht man weniger.',
     tip: 'Füllen Sie gemeinsam einen großen Krug mit einem Becher und zählen Sie mit: Wie viele Becher passen hinein? Und mit einem größeren Becher?',
   },
+  pretzels: {
+    name: 'Brezeln für unterwegs',
+    why: 'Für jeden eine Brezel: Ihr Kind zählt, wer da ist, und merkt, dass die Zahl sagt, wie viele man braucht.',
+    tip: 'Fragen Sie beim Austeilen zuerst: „Wie viele sind wir?“ Und dann nehmen Sie so viele heraus.',
+  },
   'who-comes-along': {
-    name: 'Wer kommt mit?',
-    why: 'Beim Begrüßen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',
+    name: 'Einer geht mit',
+    why: 'Beim Treffen zählt Ihr Kind, wer heute dabei ist, und erlebt, wie einer mehr oder einer weniger die Zahl verändert.',
     tip: 'Fragen Sie beim Losgehen: „Wie viele sind wir heute?“ Und wenn jemand dazukommt: „Wie viele sind wir jetzt?“',
+  },
+  'way-to-mill': {
+    name: 'Der Weg zur Mühle',
+    why: 'Links und rechts hängen davon ab, wohin man schaut. Wenn alle in dieselbe Richtung schauen, findet Ihr Kind die genannte Seite.',
+    tip: 'Bleiben Sie beim Spazierengehen an einer Abzweigung stehen und fragen Sie: „Wo geht es nach links?“ Dann gehen Sie gemeinsam dorthin.',
   },
   'bake-cake': {
     name: 'Eier für den Kuchen',
@@ -204,6 +214,11 @@ export const activities = {
     name: 'Enten tauchen',
     why: 'Enten unter Wasser sind trotzdem da: Ihr Kind lernt, dass eine Menge gleich bleibt, auch wenn man einen Teil nicht sieht.',
     tip: 'Legen Sie ein Tuch über ein paar Spielsachen und fragen Sie: Wie viele sind es insgesamt?',
+  },
+  'cross-meadow': {
+    name: 'Über die Wiese',
+    why: 'Wo sind weniger? Zwei Mengen auf einen Blick vergleichen, diesmal von der anderen Seite: „weniger“ ist ein genauso wichtiges Wort wie „mehr“.',
+    tip: 'Fragen Sie beim Spaziergang: Wo sind weniger Pfützen, hier oder dort? Dann gehen Sie dort, wo weniger sind.',
   },
   'pick-flowers': {
     name: 'Blumen am Weg',

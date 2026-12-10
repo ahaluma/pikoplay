@@ -15,6 +15,20 @@ export default {
     big: ['{who} points at one side and says there are more there. Is that right?', '{who} is sure which side has more. Is that right?'],
     school: ['{who} claims that side has more flowers. Is that right?', '{who} points at one side: more flowers are there. Is that right?'],
   },
+  // Across the meadow: the way goes across one of the two meadows, and we tread on as few flowers as we can.
+  'N1-fewer:recognize': {
+    little: ['We want to squash as few flowers as we can. Where are fewer {things}?', 'Which meadow has fewer {things}? We walk across that one.'],
+    middle: ['We want to tread on as few flowers as we can. Where are fewer {things}?', 'To squash as few as possible: which meadow has fewer {things}?'],
+    big: ['We cross where we tread on as few flowers as we can. Which meadow has fewer {things}?', 'Which meadow by the path has fewer {things}? We walk across that one.'],
+    school: ['Compare the two meadows: where are fewer {things}? That is where we cross.', 'To tread on as few flowers as possible, which meadow has fewer {things}?'],
+  },
+  // Somebody points at one meadow and says there are fewer: the wording names no side, the pointing shows it.
+  'N1-fewer:check': {
+    little: ['{who} says where fewer flowers are. Is that right?', '{who} points and says there are fewer flowers there. Is that right?'],
+    middle: ['{who} says where there are fewer flowers. Is that right?', '{who} points at one meadow and says fewer flowers are there. Is that right?'],
+    big: ['{who} points at one meadow and says there are fewer there. Is that right?', '{who} is sure which meadow has fewer. Is that right?'],
+    school: ['{who} claims that meadow has fewer flowers. Is that right?', '{who} points at one meadow: fewer flowers are there. Is that right?'],
+  },
   'M1:do': {
     little: ['Push the boards to the stick.', 'Push both boards to the stick, please.'],
     middle: ['Can you push the boards to the stick? Then we can see which one is longer.', 'Push both boards to the stick. Then we can see which is longer.'],

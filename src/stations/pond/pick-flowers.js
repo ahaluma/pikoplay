@@ -12,7 +12,8 @@ import { TEACHER, PARTNER } from '../../core/cast.js';
 import { linesFor, text as storyText } from '../story.js';
 import { LINES } from './ditch-lines.js';
 import PHRASINGS from './ditch-phrasings.js';
-import { OFF, HERE, PICTURES as P, SIZE } from './ditch-scene.js';
+import { OFF, HERE } from './ditch-scene.js';
+import { MEADOW, SIDES, plantMeadows } from './meadows.js';
 
 const L = () => linesFor(LINES);
 const tell = (ctx, key, who = null) => { const t = storyText(ctx, LINES, key); return who ? ctx.say(who, t) : ctx.anyone(t); };
@@ -23,10 +24,6 @@ const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
 const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
 const walk = (ctx, who, at, ms = 800) => ctx.stage.walk(ctx.character(who), at, ms);
 
-// The two meadows by the path, on our side of the ditch: left and right in front of the path.
-const MEADOW = { left: { x: 150, y: 385, rx: 105, ry: 55 }, right: { x: 400, y: 385, rx: 95, ry: 55 } };
-const SIDES = ['left', 'right'];
-const flowerId = (side, i) => `flower-${side}-${i}`;
 
 // Everybody walks to a meadow and picks: every friend takes flowers in turn until there are none left or each
 // has three. Returns how many each got at most.
@@ -98,22 +95,8 @@ export default {
   unstaged: {},
   async begin(ctx) {
     const { stage } = ctx;
-    // A few on one side (two or three), many on the other (at least twice as many, six to eight).
-    const few = 2 + Math.floor(ctx.random() * 2), many = Math.max(2 * few, 6 + Math.floor(ctx.random() * 3));
-    const more = ctx.random() < 0.5 ? 'left' : 'right';
-    const count = { [more]: many, [more === 'left' ? 'right' : 'left']: few };
-    ctx.v = { more, count, left: { left: [], right: [] } };
     stage.backdrop();
-    for (const side of SIDES) {
-      const m = MEADOW[side], n = count[side], cols = Math.min(4, n);
-      for (let i = 0; i < n; i++) {
-        const col = i % cols, row = Math.floor(i / cols);
-        const at = { x: m.x - m.rx + 24 + (cols > 1 ? (col * (2 * m.rx - 48)) / (cols - 1) : m.rx - 24) + (row % 2) * 18, y: m.y - m.ry + 22 + row * 34 };
-        await stage.add(flowerId(side, i), P.flower(i + (side === 'left' ? 0 : 3)), at, { size: SIZE.flower, layer: 'things' });
-        ctx.v.left[side].push(flowerId(side, i));
-      }
-      await stage.add(`meadow-${side}`, '', m, { size: [m.rx, m.ry], layer: 'front' });
-    }
+    ctx.v = await plantMeadows(ctx);
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), HERE[r], 1400 + i * 250)));
     await tell(ctx, 'flowersArrive');

@@ -9,18 +9,20 @@ import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import ditchScript from '../src/stations/pond/cross-ditch.js';
 import flowersScript from '../src/stations/pond/pick-flowers.js';
+import meadowScript from '../src/stations/pond/cross-meadow.js';
 import { LINES } from '../src/stations/pond/ditch-lines.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript };
+const SCRIPTS = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript, 'cross-meadow': meadowScript };
+const IDS = ['cross-ditch', 'pick-flowers', 'cross-meadow'];
 const EN = LINES.en;
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const GUEST = 'penguin';
 const lines = (v) => (Array.isArray(v) ? v : [v]);
 
 // A child for whom every question is open, in an order of its own; answers by chance.
-async function visit(seed, { claims = [], first = null, id = seed % 2 ? 'cross-ditch' : 'pick-flowers' } = {}) {
+async function visit(seed, { claims = [], first = null, id = IDS[seed % 3] } = {}) {
   const random = seeded(seed);
   const script = SCRIPTS[id], sm = stateModels.find((s) => s.activity === id);
   const ALL = model.activity[id].events.flatMap((e) => e.questions);
@@ -77,6 +79,7 @@ test('only the guest claims, and asks the child for help; Piko never claims', as
 // The result each question ends with, whatever was answered.
 const RESULT = {
   'N1-more:recognize': lines(EN.bigBunch), 'N1-more:check': lines(EN.bigBunch),
+  'N1-fewer:recognize': lines(EN.fewerResult), 'N1-fewer:check': lines(EN.fewerResult),
   'M1:do': [EN.thisLonger], 'M1:recognize': lines(EN.reachResult), 'M1:check': lines(EN.reachResult),
 };
 
@@ -92,7 +95,7 @@ test('every question ends with its result, the same sentence whatever was answer
       seen.add(type);
     });
   }
-  assert.equal(seen.size, 5, [...seen].join(', '));
+  assert.equal(seen.size, 7, [...seen].join(', '));
 });
 
 test('flowers picked where there are fewer: the guest notices the tiny bunch, Piko shows both meadows, and we go over', async () => {
@@ -112,6 +115,23 @@ test('flowers picked where there are fewer: the guest notices the tiny bunch, Pi
   assert.ok(fewer > 20, `fewer ${fewer}`);
 });
 
-test('the footprints, the row and the side with fewer flowers are gone', () => {
+test('the meadow with many flowers is tried whatever the child says: flowers trodden flat, the guest notices, they stand up again, and we cross where there are fewer', async () => {
+  let many = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const { said } = await visit(seed, { id: 'cross-meadow' });
+    const text = said.map((l) => l.text);
+    const trodden = text.findIndex((t) => EN.trodden.includes(t));
+    if (trodden < 0) continue;
+    many += 1;
+    assert.equal(said[trodden].character, GUEST);
+    const up = text.findIndex((t) => EN.standUp.includes(t));
+    const fewer = text.findIndex((t) => EN.fewerResult.includes(t));
+    assert.ok(trodden < up && up < fewer, `seed ${seed}`);
+    assert.equal(said[fewer].character, 'piko');
+  }
+  assert.ok(many > 20, `many ${many}`);
+});
+
+test('the footprints and the row are gone', () => {
   for (const l of Object.values(LINES)) for (const k of ['smallSteps', 'bigSteps', 'printsSteps', 'notYet', 'rowFits', 'mistakeRow', 'fewerHere', 'leaveHere']) assert.equal(l[k], undefined, k);
 });

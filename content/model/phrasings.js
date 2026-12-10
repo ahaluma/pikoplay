@@ -761,6 +761,13 @@ export default {
     big: ['{who} looks at both and says: this one is longer. Is that right?', '{who} is sure this one is longer. Is that right?'],
     school: ['{who} compares both and says: this one is longer. Is that right?', '{who} claims this one is the longer one. Is that right?'],
   },
+  // Across the meadow (N1 fewer check).
+  'N1-fewer:check': {
+    little: ['{who} says there are fewer here. Is that right?', '{who} thinks there are fewer here. Is that right?'],
+    middle: ['{who} says there are fewer here. Is that right?', '{who} points here and says there are fewer here. Is that right?'],
+    big: ['{who} points at one side and says there are fewer here. Is that right?', '{who} is sure there are fewer here. Is that right?'],
+    school: ['{who} claims there are fewer on this side. Is that right?', '{who} points at one side and says there are fewer. Is that right?'],
+  },
   // Over the ditch (N1 more check, M1 do, M2 check, N6 check).
   'N1-more:check': {
     little: ['{who} says there are more here. Is that right?', '{who} thinks there are more here. Is that right?'],

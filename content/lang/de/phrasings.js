@@ -760,6 +760,13 @@ export default {
     big: ['{who} schaut beide an und sagt: Der ist länger. Stimmt das?', '{who} ist sich sicher: Der ist länger. Stimmt das?'],
     school: ['{who} vergleicht beide und sagt: Der ist länger. Stimmt das?', '{who} behauptet: Der hier ist länger. Stimmt das?'],
   },
+  // Über die Wiese (N1 weniger prüfen).
+  'N1-fewer:check': {
+    little: ['{who} sagt: Hier sind weniger. Stimmt das?', '{who} meint: Hier sind weniger. Stimmt das?'],
+    middle: ['{who} sagt: Hier sind weniger. Stimmt das?', '{who} zeigt hierhin und sagt: Hier sind weniger. Stimmt das?'],
+    big: ['{who} zeigt auf eine Seite und sagt: Hier sind weniger. Stimmt das?', '{who} ist sich sicher: Hier sind weniger. Stimmt das?'],
+    school: ['{who} behauptet: Auf dieser Seite sind weniger. Stimmt das?', '{who} zeigt auf eine Seite und sagt, dort sind weniger. Stimmt das?'],
+  },
   // Über den Graben (N1 mehr prüfen, M1 machen, M2 prüfen, N6 prüfen). Nach Eulentour Z1-mehr·Pr, G1·Ma, G2·Pr, Z6·Pr.
   'N1-more:check': {
     little: ['{who} sagt: Hier sind mehr. Stimmt das?', '{who} meint: Hier sind mehr. Stimmt das?'],
