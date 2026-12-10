@@ -14,8 +14,9 @@ import { meadowBackdrop } from '../../stage/backdrops/meadow.js';
 import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './meadow-scene.js';
 import meadow, { allThere } from './meadow.js';
+import race from './race.js';
 
-export const SCRIPTS = { meadow, 'all-there': allThere };
+export const SCRIPTS = { meadow, 'all-there': allThere, race };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

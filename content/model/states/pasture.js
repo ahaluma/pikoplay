@@ -48,4 +48,14 @@ export default [
     samples: [{ animals: 3, kind: 'sheep', guests: 1 }, { animals: 5, kind: 'cows', guests: 1 }],
     numberOf: (w) => w.animals,
   }),
+  // The race to the tree. World: how many stones lie at the start line, one for each number (the count goes to
+  // the last one): three, five or ten. The rocket counts down from ten.
+  sequence({
+    activity: 'race',
+    start: ({ range = 3 }) => ({ stones: range >= 10 ? 10 : range >= 5 ? 5 : 3 }),
+    samples: [{ range: 3, guests: 1 }, { range: 5, guests: 1 }, { range: 10, guests: 1 }],
+    numberOf: (w) => w.stones,
+    number: { 'race.rocket': () => null },
+    when: { 'race.rocket': (w) => w.stones >= 10 },
+  }),
 ];

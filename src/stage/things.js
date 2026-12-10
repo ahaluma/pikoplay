@@ -589,6 +589,15 @@ Object.assign(PICTURE, {
 export const SIDEWAYS = new Set(['duck', 'mother-duck', 'duckling', 'duck-flying', 'duck-under']);
 
 // A thing, origin in its middle (the bag: at the bottom). i chooses a variant where a thing has some.
+// The race at the pasture: a stone at the start line (lit: 1, when its number word was said), and the farmer's
+// little flag on a stick.
+Object.assign(PICTURE, {
+  pebble: (lit = 0) => (lit
+    ? '<ellipse cx="0" cy="7" rx="13" ry="3.5" fill="#0002"/><ellipse cx="0" cy="0" rx="16" ry="11" fill="#ffe27a" opacity=".55"/><ellipse cx="0" cy="1" rx="11" ry="7" fill="#ffd23f" stroke="#c9a31c" stroke-width="2"/><ellipse cx="-3" cy="-1.5" rx="3.5" ry="1.8" fill="#fff" opacity=".6"/>'
+    : '<ellipse cx="0" cy="7" rx="13" ry="3.5" fill="#0002"/><ellipse cx="0" cy="1" rx="11" ry="7" fill="#b9b4aa" stroke="#8a857c" stroke-width="2"/><ellipse cx="-3" cy="-1.5" rx="3.5" ry="1.8" fill="#fff" opacity=".35"/>'),
+  flag: () => '<path d="M-6 34 V-30" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-4 -30 L22 -21 L-4 -12 Z" fill="#f25f5c" stroke="#c23b38" stroke-width="2" stroke-linejoin="round"/>',
+});
+
 export function thingPicture(kind, i = 0) {
   if (!PICTURE[kind]) throw new Error(`Unknown thing: ${kind}`);
   return PICTURE[kind](i);
@@ -607,7 +616,7 @@ export const THING_SIZE = {
   ring: [18, 18], 'ring-gap': [18, 18], hook: [8, 14], cone: [16, 30], scoop: [15, 15],
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
-  'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18], hand: [30, 44], locomotive: [62, 46], 'train-car': [44, 30],
+  'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18], hand: [30, 44], locomotive: [62, 46], 'train-car': [44, 30], pebble: [24, 16], flag: [30, 66],
   egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
   plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'sun-hat': [24, 14], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],

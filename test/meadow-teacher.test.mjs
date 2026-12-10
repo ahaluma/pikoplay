@@ -23,7 +23,8 @@ async function visit(seed, { claims = [], lang = 'en', answer = null, id = seed 
     const age = 3 + (seed % 4);
     const sm = stateModels.find((s) => s.activity === id), script = SCRIPTS[id];
     const ASKED = model.activity[id].events.flatMap((e) => e.questions);
-    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['pasture'], random });
+    // The number word sequence is probed already, so the pasture's plan is not the race.
+    const p = plan(model, { age, anchors: { 'number-words': { low: 2, high: 3 } }, knowledge: {} }, { stations: ['pasture'], random });
     Object.assign(p, {
       activity: id, most: 6, anchorQuestions: [], questions: [...ASKED].sort(() => r0() - 0.5),
       setup: { ...p.setup, guests: 1, animals: 2 + (seed % 7), kind: KINDS[seed % 3] },
