@@ -20,7 +20,7 @@ const activity = model.activity['frog-pond'];
 const GUEST = 'bear';
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
 const WRONG = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'pick' ? spec.ids.at(-1) : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
-async function visit(seed, { first = null, wrong = seed % 2 === 0, lang = 'en', age = 3 + (seed % 4), range = seed % 2 ? 10 : 5 } = {}) {
+async function visit(seed, { answer = null, first = null, wrong = seed % 2 === 0, lang = 'en', age = 3 + (seed % 4), range = seed % 2 ? 10 : 5 } = {}) {
   setLanguage(lang);
   try {
     const random = seeded(seed * 104729 + 7);
@@ -32,7 +32,7 @@ async function visit(seed, { first = null, wrong = seed % 2 === 0, lang = 'en', 
       setup: { ...p.setup, guests: 1, range },
       questions: [...firsts, ...all.filter((q) => !firsts.includes(q))],
     });
-    const stage = fakeStage({ answer: wrong ? WRONG : undefined });
+    const stage = fakeStage({ answer: answer ?? (wrong ? WRONG : undefined) });
     let after = null;
     const watched = { ...script, end: async (ctx) => { await script.end(ctx); after = { ...ctx.v }; } };
     const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player: 'fox', guest: GUEST }, state: { profile: { age } }, day: '2027-01-01', random });
@@ -97,4 +97,21 @@ test('in German the new lines are German, with no placeholder left', async () =>
       for (const l of said) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|NaN|\b(the|is|hop|pads?|fly|leaf|sits)\b/, `seed ${seed}: "${l.text}"`);
     }
   }
+});
+
+test('when Pip stops short twice, the count pad by pad goes on from his hops, and ends with all the hops home', async () => {
+  // It started at one again: "One." and then "Three more hops. Pip is home." (10 December 2026).
+  const SHORT = (spec, first) => (spec.kind === 'number' ? spec.options[0] : first(spec));
+  let seen = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const { said } = await visit(seed, { answer: SHORT, first: 'N15:apply' });
+    const texts = said.map((l) => l.text);
+    const r = texts.findIndex((t) => RESULT['N15:apply'].test(t));
+    if (r < 0 || !texts.slice(0, r).some((t) => /pad by pad/.test(t))) continue;
+    const total = texts[r].split(' ')[0];
+    const lastCount = texts.slice(0, r).reverse().find((t) => /^[A-Z][a-z]+\.$/.test(t));
+    assert.equal(lastCount, `${total === 'One' ? 'One' : total}.`, `seed ${seed}: ${texts.slice(r - 6, r + 1).join(' | ')}`);
+    seen += 1;
+  }
+  assert.ok(seen > 3, `seen ${seen}`);
 });
