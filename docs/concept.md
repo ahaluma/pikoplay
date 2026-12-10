@@ -73,7 +73,7 @@ The friends talk like real friends on an outing, as in Eulentour ("Oh, die Enten
 
 ### One structure, a different skill at every station
 
-**A rule for every station** (the user, 10 December 2026). Every station has the same structure: one main question, the whole practical problem, with sub-tasks below it (the ladder in `content/model/main-tasks.js`). Only the structure is the same, never the content. What the main question trains is different at every station: "Five ducks, five pieces" (one for each) is the main task once, at the pond, and not again at every place with other animals or things. A new station needs a skill for its main task that no other station has as its main task. A sub-task, the lowest level of a ladder included, may still be one for each where it fits, because that is a skill of the youngest.
+**A rule for every station** (the user, 10 December 2026). Every station has the same structure: one main question, the whole practical problem, with sub-tasks below it (the ladder in `content/model/main-tasks.js`). Only the structure is the same, never the content. What the main question trains is different at every station: "Five ducks, five pieces" (one for each) is the main task once, at the pond, and not again at every place with other animals or things. **Each main question comes once in the whole game** (the user, 10 December 2026: "eine Hauptfrage einmal. Das ist Regel"): a new station needs a skill for its main task that no other station has as its main task, and where two stations share one, one of them gets another skill or goes. A sub-task, the lowest level of a ladder included, may still be one for each where it fits, because that is a skill of the youngest.
 
 ### Every answer counts: mistakes are allowed
 
