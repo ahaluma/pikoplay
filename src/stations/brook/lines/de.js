@@ -51,7 +51,7 @@ export default {
   noticeTwo: ['Jetzt passen ja zwei nicht!', 'Oh, jetzt passen zwei nicht!'],
   sayTogether: ['Sagen wir die Farben zusammen, von links? Du tippst, und ich sage mit.', 'Wir sagen die Farben zusammen, von links. Du tippst, und ich sage mit.'],
   outThis: '{@it}Die hier kommt heraus.',
-  outThese: 'Die hier kommen heraus.',
+  outThese: '{@it}Die hier kommen heraus.',
   // Die Hilfe, wenn eine Latte nicht passt: wie war das, die Farben zusammen sagen, Piko setzt die erste ein.
   howWasIt: ['Wie war das noch mal?', 'Hm, wie war das noch mal?'],
   iPutFirst: ['Ich setze die erste Latte ein.', 'Ich fange an, mit der ersten Latte.'],

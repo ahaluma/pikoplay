@@ -122,7 +122,7 @@ events['tidy-room.toys'] = {
       check: () => ctx.v.toys.every((t) => t.box === boxOf(ctx, t)),
     }),
     'P1:recognize': (ctx) => ({
-      who: ctx.facts.holder,
+      who: ctx.facts.holder, askAt: toyId(ctx.facts.toy.i),
       answer: { kind: 'pick', ids: ctx.v.kinds.map((_, j) => boxId(j)) },
       correct: boxId(boxOf(ctx, ctx.facts.toy)),
       say: (id) => L().toBox[kindName(ctx, Number(id.split('-')[1]))], pointAt: (id) => id,

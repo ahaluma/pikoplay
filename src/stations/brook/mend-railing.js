@@ -214,7 +214,7 @@ async function mendTogether(ctx, { two = false, mistake = false } = {}) {
     // Piko takes out what does not fit; for the last help also the slat next to it, so Piko can put in the first
     // and the child the next.
     const out = help === 'pikoFirst' && wrong.length === 1 ? [wrong[0] > 0 ? wrong[0] - 1 : wrong[0] + 1, wrong[0]].sort((x, y) => x - y) : wrong;
-    await pikoSays(ctx, out.length === 1 ? L().outThis : L().outThese, out.length === 1 ? b.have[out[0]] : null);
+    await pikoSays(ctx, out.length === 1 ? L().outThis : L().outThese, out.length === 1 ? b.have[out[0]] : out.map((i) => b.have[i]));
     for (const i of out) {
       await gone(ctx, b.have[i]);
       b.have[i] = null;

@@ -448,7 +448,7 @@ export default {
     little: ['{who} sagt, was als Nächstes kommt. Stimmt das?', '{who} meint, die kommt jetzt. Stimmt das?'],
     middle: ['{who} sagt, welche als Nächste kommt. Stimmt das?', '{who} meint, die kommt als Nächste. Stimmt das?'],
     big: ['{who} schaut auf die Reihe und sagt, was kommt. Stimmt das?', '{who} ist sicher, welche als Nächste kommt. Stimmt das?'],
-    school: ['{who} behauptet zu wissen, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit der da weiter. Stimmt das?'],
+    school: ['{who} behauptet zu wissen, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit {@it}der da weiter. Stimmt das?'],
   },
   'P4:do': {
     little: ['Da ist eine Lücke. Welche kommt hinein?', 'Was kommt in die Lücke?'],
@@ -463,10 +463,10 @@ export default {
     school: ['Eine der {things} ist am falschen Platz. Welche tauschen wir aus?', 'Schau, wie die Reihe geht. Welche ist falsch?'],
   },
   'P4:check': {
-    little: ['{who} sagt, die da ist falsch. Stimmt das?', '{who} meint, die da ist falsch. Stimmt das?'],
-    middle: ['{who} sagt, die da ist falsch. Stimmt das?', '{who} meint, die da ist am falschen Platz. Stimmt das?'],
-    big: ['{who} zeigt auf eine und sagt: die ist falsch. Stimmt das?', '{who} ist sicher, die da ist am falschen Platz. Stimmt das?'],
-    school: ['{who} behauptet, die da sitzt an der falschen Stelle. Stimmt das?', '{who} sagt, die da ist am falschen Platz. Stimmt das?'],
+    little: ['{who} sagt, {@it}die da ist falsch. Stimmt das?', '{who} meint, {@it}die da ist falsch. Stimmt das?'],
+    middle: ['{who} sagt, {@it}die da ist falsch. Stimmt das?', '{who} meint, {@it}die da ist am falschen Platz. Stimmt das?'],
+    big: ['{who} zeigt auf eine und sagt: die ist falsch. Stimmt das?', '{who} ist sicher, {@it}die da ist am falschen Platz. Stimmt das?'],
+    school: ['{who} behauptet, {@it}die da sitzt an der falschen Stelle. Stimmt das?', '{who} sagt, {@it}die da ist am falschen Platz. Stimmt das?'],
   },
   'P5:do': {
     little: ['Wie geht es weiter?', 'Was kommt jetzt?'],
@@ -490,7 +490,7 @@ export default {
     little: ['{who} sagt, was als Nächstes kommt. Stimmt das?', '{who} meint, die kommt jetzt. Stimmt das?'],
     middle: ['{who} sagt, welche als Nächste kommt. Stimmt das?', '{who} meint, die kommt als Nächste. Stimmt das?'],
     big: ['{who} schaut auf die Reihe und sagt, was kommt. Stimmt das?', '{who} ist sicher, welche als Nächste kommt. Stimmt das?'],
-    school: ['{who} behauptet zu wissen, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit der da weiter. Stimmt das?'],
+    school: ['{who} behauptet zu wissen, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit {@it}der da weiter. Stimmt das?'],
   },
   'P6:do': {
     little: ['Jetzt nehmen wir andere Farben. Machst du es genauso?', 'Machst du es genauso?'],
@@ -731,15 +731,15 @@ export default {
   // Kinderzimmer aufräumen (P1 erkennen, S1 machen und erkennen, S6 vorhersagen).
   'P1:recognize': {
     little: ['Wohin gehört das?', 'Wozu gehört das?'],
-    middle: ['Wohin gehört das hier?', 'Zu welchen {things} gehört das?'],
-    big: ['Schau genau hin. Zu welchen {things} gehört das?', 'Was meinst du, wohin gehört das hier?'],
-    school: ['Schau, was es ist. Zu welchen {things} gehört es?', 'Zu welchen {things} gehört das hier?'],
+    middle: ['Wohin gehört {@it}das hier?', 'Zu welchen {things} gehört das?'],
+    big: ['Schau genau hin. Zu welchen {things} gehört das?', 'Was meinst du, wohin gehört {@it}das hier?'],
+    school: ['Schau, was es ist. Zu welchen {things} gehört es?', 'Zu welchen {things} gehört {@it}das hier?'],
   },
   'P1:apply': {
     little: ['In welche Kiste kommt das?', 'Wohin kommt das?'],
     middle: ['In welche Kiste gehört das?', 'Hier ist noch eins. In welche Kiste kommt es?'],
-    big: ['Schau, was es ist. In welche Kiste gehört es?', 'In welche Kiste gehört das hier?'],
-    school: ['Schau, was es ist. In welche von den Kisten gehört es?', 'Was meinst du, in welche Kiste gehört das hier?'],
+    big: ['Schau, was es ist. In welche Kiste gehört es?', 'In welche Kiste gehört {@it}das hier?'],
+    school: ['Schau, was es ist. In welche von den Kisten gehört es?', 'Was meinst du, in welche Kiste gehört {@it}das hier?'],
   },
   'S1:do': {
     little: ['Leg es {place}.', 'Legst du es {place}?'],
@@ -776,7 +776,7 @@ export default {
     little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
     middle: ['{who} sagt: Der ist länger. Stimmt das?', 'Hat {who} recht, welcher länger ist?'],
     big: ['{who} schaut beide an und sagt: Der ist länger. Stimmt das?', '{who} ist sich sicher: Der ist länger. Stimmt das?'],
-    school: ['{who} vergleicht beide und sagt: Der ist länger. Stimmt das?', '{who} behauptet: Der hier ist länger. Stimmt das?'],
+    school: ['{who} vergleicht beide und sagt: Der ist länger. Stimmt das?', '{who} behauptet: {@it}Der hier ist länger. Stimmt das?'],
   },
   // Über die Wiese (N1 weniger prüfen).
   'N1-fewer:check': {
