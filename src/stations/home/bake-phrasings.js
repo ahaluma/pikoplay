@@ -6,6 +6,6 @@ import de from './bake-phrasings/de.js';
 
 export default { en, de };
 
-// Questions whose wording here uses other terms than the shared wording: what comes after getting the eggs
-// first; how many eggs are missing; how many are still lying there (not "left over").
-export const TERMS = { 'M6:predict': ['first'], 'N15:apply': ['how many', 'missing'], 'N17:apply': ['how many'], 'N9-fewer:recognize': ['how many'] };
+// Questions whose wording here uses other terms than the shared wording: an egg for each dot; what comes after
+// getting the eggs first; how many eggs are missing.
+export const TERMS = { 'N8-same:apply': ['each'], 'M6:predict': ['first'], 'N15:apply': ['how many', 'missing'] };

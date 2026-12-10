@@ -10,7 +10,7 @@ const eggs = (n) => (n === 1 ? 'one egg' : `${NUMBER[n]} eggs`);
 export default {
   // The words the shared questions fill in (src/play/visit.js, fill); each scene names its own things.
   words: { things: 'eggs', figure: 'us', place: 'in the carton', singular: { eggs: '1 egg' } },
-  things: { eggs: 'eggs', steps: 'things', carry: 'things' },
+  things: { eggs: 'eggs', steps: 'things', dots: 'dots' },
   right: (yes) => (yes ? "Yes, that's right." : "I don't think so."),
 
   // ---------- Arriving (Eulentour b.an.*, b.angefangen, b.nurEier, z.haende)
@@ -34,56 +34,53 @@ export default {
   // ---------- The recipe (Eulentour b.rezept, b.brauchen, b.ichHole, b.zuWenig, b.zuViel)
   recipeShows: ['The recipe shows how many eggs we need.', 'Look at the recipe. It shows the eggs.'],
   needSay: (n) => `We need ${eggs(n)}.`,
-  getEggs: ["I'll get them.", "I'll get the eggs."],
-  getEggsMine: [
-    [['p', 'Shall I get the eggs?'], ['a', 'Yes, please.']],
-    [['p', 'Can I get the eggs?'], ['a', "Yes. It's your turn."]],
-  ],
-  justRight: ['Just as many as the recipe says.', "That's exactly right for the recipe."],
-  recipeSays: (n) => `The recipe says ${eggs(n)}.`,
-  tooMany: "That's too many. I'll put some back.",
-  tooFew: "Some are still missing. I'll get them.",
-  nowRight: (n) => `Now there are ${eggs(n)}. Just like the recipe.`,
-
+  // An egg for each dot on the recipe, as a ladder (src/stations/one-each.js). The dots are the eggs drawn on it.
+  eggsLadder: {
+    problem: ['For the cake we need exactly as many eggs as the recipe shows.', 'Each dot on the recipe means one egg in the dough.'],
+    askGuest: (g) => [`${g}, can you get the eggs from the carton?`, `${g}, will you crack the eggs?`],
+    guestUnsure: ['How many eggs, though? I need to know how many dots there are on the recipe.', "Hmm, how many dots are those? Otherwise I don't know how many eggs."],
+    tryFirst: ["I'll take some eggs out of the carton.", "I'll get some eggs."],
+    claimEnough: ["That's enough for the recipe.", 'I think those are enough.'],
+    right: (yes) => (yes ? "Yes, they're enough." : "No, they're not enough."),
+    noticeWaiting: (k) => (k === 1 ? "There's still a dot without an egg." : 'Some dots have no egg yet.'),
+    noticeLeft: (k) => (k === 1 ? "There's still an egg here." : `There are still ${NUMBER[k]} eggs here.`),
+    fits: ['Each dot has its egg.', 'There is an egg in the bowl for each dot.'],
+    mistake: { guessed: ['Oops, I only guessed.', "Oh, I didn't count the dots at all."], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
+    hintHowMany: ["I'd need to know how many dots there are first.", 'How many dots are those, anyway?'],
+    hintCount: ["Now I don't know how many dots there are.", "Now I'm all mixed up. How many dots are there?"],
+    hintEach: ['Which dot has an egg already, and which not?', 'Where is an egg still missing?'],
+    eachTogether: ["Come on, let's take an egg for each dot. One for this one, one for that one.", "Let's do it one at a time: an egg for each dot."],
+    total: (n) => `${cap(NUMBER[n])} dots.`,
+    needN: (n) => `${cap(NUMBER[n])} dots, so we need ${eggs(n)}.`,
+    addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),
+    takeN: (k) => (k === 1 ? "Then I'll put one back." : `Then I'll put ${NUMBER[k]} back.`),
+    putOutN: (n) => `Then I'll get ${eggs(n)}.`,
+    putBack: (k) => (k === 1 ? 'One is too many. It goes back into the carton.' : `${cap(NUMBER[k])} are too many. They go back into the carton.`),
+    fetchMore: 'Can you get more eggs from the carton?',
+    getMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${NUMBER[k]} more.`),
+    keepIt: 'What is left goes back into the carton.',
+    result: (n) => `${cap(NUMBER[n])} dots, ${eggs(n)}. Just like the recipe.`,
+  },
   // ---------- The carton (Eulentour b.nichtVoll, b.reiheUnd, b.imKarton, b.imKarton1)
-  notFull: ["The carton isn't full any more.", 'Look, the carton has gaps now.'],
-  inCarton: 'in the carton',
   stillIn: (n) => (n === 0 ? 'There are no eggs in the carton any more.' : n === 1 ? "There's still one egg in the carton." : `There are still ${NUMBER[n]} eggs in the carton.`),
-  rowAnd: (row, rest) => (rest === 0 ? `One full row. That is ${NUMBER[row]}.` : `One full row and ${NUMBER[rest]} more. That makes ${NUMBER[row + rest]}.`),
-
-  // ---------- Not enough (Eulentour b.braucht, b.reichen, b.reichenNein, b.fehlenSind, b.fehlt1)
-  nearlyEmpty: ['Oh, the carton is nearly empty.', 'Look, there are only a few eggs left in the carton.'],
+  // ---------- Muffins for tomorrow, from 5 and a half (Eulentour b.braucht, b.reichen, b.fehlenSind, b.fehlt1)
+  backSide: ['Look, there is another recipe on the back. Muffins for tomorrow.', 'On the back of the recipe there are muffins. We will bake them tomorrow.'],
+  numeralSays: (n) => `It says ${NUMBER[n]}. ${cap(eggs(n))}.`,
+  readWrong: (n) => `Oh, I thought ${NUMBER[n]}.`,
+  lookInCarton: ['How many are still in the carton?', "I'll look in the carton."],
+  notEnoughAfterAll: "Oh, they're not enough after all.",
+  onList: (k) => (k === 1 ? "Then I'll write one egg on the shopping list." : `Then I'll write ${NUMBER[k]} eggs on the shopping list.`),
+  thenWeHave: (n) => `Then we would have ${eggs(n)}.`,
+  listFixed: (k) => (k === 1 ? "Then I'll write down one egg." : `Then I'll write down ${NUMBER[k]}.`),
+  muffinsResult: (m, k, n) => `${cap(NUMBER[m])} in the carton and ${NUMBER[k]} from the shop. ${cap(NUMBER[n])}, enough for the muffins.`,
   enoughSay: (yes) => (yes ? 'Yes, there are enough.' : "No, there aren't enough."),
-  needHave: (n, m) => `The recipe needs ${NUMBER[n]}. We have ${NUMBER[m]}.`,
-  notEnough: "There aren't enough eggs yet.",
   missingSay: (n) => (n === 1 ? 'One is missing.' : `${cap(NUMBER[n])} are missing.`),
   countOn: (m, n) => {
     const on = Array.from({ length: n - m }, (_, i) => NUMBER[m + 1 + i]).join(', ');
     return `${cap(eggs(m))}. Then ${on}. ${n - m === 1 ? 'One is missing.' : `${cap(NUMBER[n - m])} are missing.`}`;
   },
 
-  // ---------- A new carton (Eulentour b.neuerKarton, b.zusammenSind, b.genug)
-  fridge: ["There's another carton in the fridge.", 'I think there are more eggs in the fridge.'],
-  getCarton: ["I'll get it.", "I'll fetch the carton."],
-  getCartonMine: [
-    [['p', 'Shall I get the carton?'], ['a', 'Yes, please.']],
-    [['p', 'Can I fetch it?'], ['a', "Yes. It's your turn."]],
-  ],
-  togetherSay: (n) => `Together that is ${NUMBER[n]}.`,
-  enoughNow: ['Now we have enough.', 'Now there are enough eggs for the cake.'],
-
-  // ---------- Two cartons (Eulentour ze.nehme, ze.und, ze.sind)
-  iTook: (a, b) => `${cap(NUMBER[a])} came from this carton and ${NUMBER[b]} from the new one.`,
-  sameAsMine: (a, b) => `That's just how I did it. ${cap(NUMBER[a])} and ${NUMBER[b]}.`,
-  makeSum: (a, b, n) => `${cap(NUMBER[a])} and ${NUMBER[b]} make ${NUMBER[n]} too.`,
-
   // ---------- Cracking and stirring (Eulentour b.wer, b.ich, b.liegen, b.liegt1, b.alleDrin, b.ruehren*)
-  whoCracks: [
-    [['p', 'Who will crack the eggs?'], ['a', "I'll crack them."]],
-    [['p', 'Who cracks them?'], ['a', "Me! I'll crack them."]],
-  ],
-  iCrack: ["I'll crack the eggs.", "I'll crack them into the bowl."],
-  lyingSay: (n) => (n === 0 ? 'There are none there any more.' : n === 1 ? "There's still one there." : `There are still ${NUMBER[n]} there.`),
   allIn: ['All the eggs are in.', 'Now all the eggs are in the bowl.'],
   stir: [
     [['p', 'May I stir?'], ['a', 'Yes. Stir it well.']],
@@ -91,13 +88,6 @@ export default {
   ],
   smooth: ['The batter is nice and smooth.', "Look how smooth it is now."],
   inOven: ['The cake has to bake now. That takes a while.', 'Into the oven. Now we wait.'],
-
-  // ---------- Clearing up (Eulentour b.ofen2, b.schwerTragen, b.kartonSchwer, b.ichTrage)
-  tidyUp: ["We'll tidy up while we wait.", 'While it bakes, we clear the table.'],
-  cartonHeavier: 'The egg carton.',
-  recipeHeavier: 'The recipe.',
-  eggsInIt: 'The egg carton is heavier. There are eggs in it.',
-  bothHands: "I'll carry the carton with both hands.",
 
   // ---------- The cake (Eulentour b.ofen3, b.ofen4, b.heissWarten, b.fuerJeden, b.gutGeworden)
   smells: ['It already smells good.', 'Mmm, smell that!'],
@@ -109,9 +99,5 @@ export default {
   moveOn: [
     [['a', 'That was a good cake.'], ['p', 'Shall we go out again?'], ['a', "Yes. Let's go back to the crossroads."]],
     [['a', "I'm full."], ['p', 'Where are we going now?'], ['a', 'Out again, to the crossroads.']],
-  ],
-  moveOnShort: [
-    [['a', 'Good thing there were more eggs in the fridge.'], ['p', 'Shall we go out again?'], ['a', 'Yes. Back to the crossroads.']],
-    [['a', 'That was a good cake.'], ['p', 'Shall we go out again?'], ['a', "Yes. Let's go back to the crossroads."]],
   ],
 };

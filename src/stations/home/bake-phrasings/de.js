@@ -2,6 +2,30 @@
 // b.fehlen, b.zusammen, b.liegenNoch, ze.anders, b.wasSchwerer; vorschule-saetze.js: vs.h3.erster,
 // vs.naechstes), wo sie zu den Regeln passen; sonst auf Deutsch geschrieben.
 export default {
+  'N8-same:apply': {
+    little: ['Für jeden Punkt im Rezept ein Ei. Hol die Eier aus dem Karton.', 'Jeder Punkt im Rezept ist ein Ei. Hol sie aus dem Karton.'],
+    middle: ['Für jeden Punkt im Rezept ein Ei. Hol die Eier aus dem Karton.', 'Jeder Punkt im Rezept ist ein Ei. Holst du die Eier aus dem Karton?'],
+    big: ['Hol Eier aus dem Karton, für jeden Punkt im Rezept eins.', 'Für jeden Punkt im Rezept kommt genau ein Ei in den Teig. Holst du die Eier?'],
+    school: ['Hol die Eier aus dem Karton: Für jeden Punkt im Rezept genau eins.', 'Der Kuchen wird nur, wenn für jeden Punkt genau ein Ei drin ist. Holst du die Eier aus dem Karton?'],
+  },
+  'N8-same:check': {
+    little: ['{who} sagt: Die Eier reichen. Stimmt das?', '{who} meint, das sind genug Eier. Stimmt das?'],
+    middle: ['{who} sagt: Die Eier reichen für das Rezept. Stimmt das?', '{who} meint, das sind genug Eier. Stimmt das?'],
+    big: ['{who} schaut aufs Rezept und sagt: Die Eier reichen. Stimmt das?', '{who} ist sicher, die Eier reichen für das Rezept. Stimmt das?'],
+    school: ['{who} behauptet, die Eier auf dem Tisch reichen genau für das Rezept. Stimmt das?', '{who} sagt, da liegen genug Eier für das Rezept. Stimmt das?'],
+  },
+  'N4:do': {
+    little: ['Zählen wir die Punkte zusammen, jeden einmal? Ich zähle mit.', 'Zähl die Punkte im Rezept, jeden nur einmal. Ich zähle mit.'],
+    middle: ['Zählen wir die Punkte zusammen, jeden einmal? Ich zähle mit.', 'Zähl die Punkte im Rezept, jeden nur einmal. Ich zähle mit.'],
+    big: ['Zählen wir die Punkte zusammen, jeden einmal? Du zählst, ich zähle mit.', 'Zähl die Punkte im Rezept, jeden nur einmal. Ich zähle dabei mit.'],
+    school: ['Zähl die Punkte im Rezept der Reihe nach, jeden genau einmal. Ich zähle mit.', 'Zählen wir die Punkte zusammen? Jeden genau einmal, ich zähle mit.'],
+  },
+  'N6:recognize': {
+    little: ['Wie viele Punkte sind im Rezept?', 'Wie viele Punkte siehst du?'],
+    middle: ['Wie viele Punkte sind im Rezept?', 'Schau aufs Rezept. Wie viele Punkte sind da?'],
+    big: ['Schau dir das Rezept genau an. Wie viele Punkte sind da?', 'Wie viele Punkte hat das Rezept?'],
+    school: ['Schau dir das Rezept genau an. Wie viele Punkte sind aufgemalt?', 'Im Rezept sind die Eier als Punkte gemalt. Wie viele Punkte sind es?'],
+  },
   'M6:check': {
     little: ['{who} sagt die Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge von {who}?'],
     middle: ['{who} sagt diese Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge, die {who} sagt?'],
@@ -14,29 +38,11 @@ export default {
     big: ['Schau dir die Zahl genau an. Wie viele {things} brauchen wir?', 'Da steht eine Zahl drauf. Wie viele {things} sind das?'],
     school: ['Schau dir die Zahl darauf genau an. Wie viele {things} brauchen wir?', 'Die Zahl sagt uns etwas. Wie viele {things} brauchen wir?'],
   },
-  'N13:recognize': {
-    little: ['Wie viele {things} sind das?', 'Schau schnell. Wie viele {things} siehst du?'],
-    middle: ['Schau auf die Reihen. Wie viele {things} sind das?', 'Wie viele {things} siehst du in den Reihen?'],
-    big: ['Schau dir die Reihen genau an. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind das?'],
-    school: ['Schau auf die Reihen, ohne zu zählen. Wie viele {things} sind das?', 'Die {things} stehen in Reihen. Wie viele sind es zusammen?'],
-  },
   'M6:predict': {
     little: ['Die Eier kommen zuerst. Was kommt dann?', 'Zuerst holen wir die Eier. Und was dann?'],
     middle: ['Die Eier holen wir zuerst. Was kommt als Nächstes?', 'Zuerst die Eier. Was machen wir als Nächstes?'],
     big: ['Die Eier holen wir zuerst. Was machen wir als Nächstes?', 'Zuerst kommen die Eier. Welcher Schritt kommt dann?'],
     school: ['Zuerst holen wir die Eier. Welcher Schritt kommt danach?', 'Die Eier holen wir zuerst. Was machen wir als Nächstes?'],
-  },
-  'N5:do': {
-    little: ['Holst du {n} {things} raus?', 'Hol bitte {n} {things} raus.'],
-    middle: ['Holst du {n} {things} aus dem Karton?', 'Wir brauchen {n} {things}. Holst du sie raus?'],
-    big: ['Das Rezept braucht {n} {things}. Holst du sie aus dem Karton?', 'Holst du für uns {n} {things} aus dem Karton?'],
-    school: ['Das Rezept braucht {n} {things}. Holst du sie heraus?', 'Holst du genau {n} {things} aus dem Karton?'],
-  },
-  'N6:recognize': {
-    little: ['Wie viele {things} sind noch drin?', 'Wie viele {things} sind noch da?'],
-    middle: ['Wie viele {things} sind noch im Karton?', 'Schau in den Karton. Wie viele {things} sind noch drin?'],
-    big: ['Schau dir den Karton genau an. Wie viele {things} sind noch drin?', 'Wie viele {things} sind jetzt noch im Karton?'],
-    school: ['Schau genau in den Karton. Wie viele {things} sind noch drin?', 'Ein paar {things} sind weg. Wie viele sind noch im Karton?'],
   },
   'N8-same:recognize': {
     little: ['Wir brauchen {n} {things}. Reichen die, die wir haben?', 'Reichen die {things}?'],
@@ -50,41 +56,5 @@ export default {
     big: ['Wir haben {m}, und das Rezept braucht {n}. Wie viele fehlen?', 'Das Rezept braucht {n} {things}. Wie viele fehlen noch?'],
     school: ['Wir haben {m} {things}, und das Rezept braucht {n}. Wie viele fehlen?', 'Das Rezept braucht {n} {things}, wir haben {m}. Wie viele fehlen noch?'],
   },
-  'N16:apply': {
-    little: ['Wir haben {m} {things}, und {k} kommen dazu. Wie viele sind es zusammen?', 'Da kommen {k} {things} dazu. Wie viele sind es jetzt?'],
-    middle: ['{m} {things} und {k} dazu. Wie viele sind es zusammen?', 'Wir hatten {m}, und {k} kommen dazu. Wie viele sind es jetzt?'],
-    big: ['Wir hatten {m} {things}, und {k} kommen aus dem Kühlschrank dazu. Wie viele sind es jetzt?', 'Hier sind {m} {things} und {k} dazu. Wie viele sind es zusammen?'],
-    school: ['Wir hatten {m} {things}, dann kamen {k} dazu. Wie viele sind es zusammen?', 'Aus dem neuen Karton kommen {k} {things} dazu. Wie viele sind es jetzt zusammen?'],
-  },
-  'N17:apply': {
-    little: ['{k} {things} sind in der Schüssel. Wie viele liegen noch da?', '{k} sind aufgeschlagen. Wie viele {things} liegen noch da?'],
-    middle: ['{k} sind in der Schüssel. Wie viele {things} liegen noch da?', '{n} {things} waren da. {k} sind in der Schüssel. Wie viele liegen noch da?'],
-    big: ['Es waren {n} {things}, und {k} sind in der Schüssel. Wie viele liegen noch da?', '{who} hat {k} von den {n} {things} aufgeschlagen. Wie viele liegen noch da?'],
-    school: ['Von den {n} {things} sind schon {k} in der Schüssel. Wie viele liegen noch da?', 'Es waren {n} {things}. {k} sind aufgeschlagen. Wie viele liegen noch auf dem Tisch?'],
-  },
-  'N14:do': {
-    little: ['Hol die {n} {things} auf eine andere Art heraus.', 'Wir brauchen {n} {things} aus zwei Kartons. Geht es auch anders?'],
-    middle: ['Holst du {n} {things} anders aus den Kartons?', 'Nimm die {n} {things} anders aus den zwei Kartons.'],
-    big: ['Holst du die {n} {things} anders aus den zwei Kartons?', 'Finde eine andere Art, {n} {things} aus den zwei Kartons zu holen.'],
-    school: ['Holst du die {n} {things} auf eine andere Art aus den zwei Kartons?', 'Finde eine andere Art, {n} {things} aus den beiden Kartons zu holen.'],
-  },
-  'M3:recognize': {
-    little: ['Was ist schwerer, der Karton oder das Rezept?', 'Eierkarton oder Rezept? Was ist schwerer zu tragen?'],
-    middle: ['Was ist schwerer zu tragen, der Karton oder das Rezept?', 'Schau Karton und Rezept an. Was ist schwerer zu tragen?'],
-    big: ['Der Eierkarton oder das Rezept: Was ist schwerer zu tragen?', 'Schau dir Karton und Rezept an. Was ist schwerer zu tragen?'],
-    school: ['Denk an den Eierkarton und das Rezept. Was ist schwerer zu tragen?', 'Was von beiden ist schwerer zu tragen, der Eierkarton oder das Rezept?'],
-  },
   // Ein Ei mehr aus dem neuen Karton, ein Ei aufgeschlagen: erst eins, später mehr (N16, N17 oben).
-  'N9-more:recognize': {
-    little: ['Wir haben {m} {things}, und eins kommt dazu. Wie viele sind es zusammen?', 'Da kommt noch ein Ei dazu. Wie viele sind es jetzt?'],
-    middle: ['{m} {things} und eins dazu. Wie viele sind es zusammen?', 'Wir hatten {m}, und eins kommt dazu. Wie viele sind es jetzt?'],
-    big: ['Wir hatten {m} {things}, und eins kommt aus dem Kühlschrank dazu. Wie viele sind es jetzt?', 'Hier sind {m} {things} und eins dazu. Wie viele sind es zusammen?'],
-    school: ['Wir hatten {m} {things}, dann kam eins dazu. Wie viele sind es zusammen?', 'Aus dem neuen Karton kommt ein Ei dazu. Wie viele sind es jetzt zusammen?'],
-  },
-  'N9-fewer:recognize': {
-    little: ['Ein Ei ist in der Schüssel. Wie viele {things} liegen noch da?', 'Ein Ei ist aufgeschlagen. Wie viele {things} liegen noch da?'],
-    middle: ['Eins ist in der Schüssel. Wie viele {things} liegen noch da?', '{n} {things} waren da. Eins ist in der Schüssel. Wie viele liegen noch da?'],
-    big: ['Es waren {n} {things}, und eins ist in der Schüssel. Wie viele liegen noch da?', '{who} hat eins von den {n} {things} aufgeschlagen. Wie viele liegen noch da?'],
-    school: ['Von den {n} {things} ist schon eins in der Schüssel. Wie viele liegen noch da?', 'Es waren {n} {things}. Eins ist aufgeschlagen. Wie viele liegen noch auf dem Tisch?'],
-  },
 };
