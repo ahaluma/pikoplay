@@ -1,6 +1,8 @@
 // Was die Freunde beim Aufräumen im Kinderzimmer sagen, auf Deutsch (docs/languages.md). Aus Eulentours
 // Kinderzimmer übernommen (js/stationen/zuhause/saetze.js: a.*, v.*, z.*), wo es einen Satz gibt; neue Sätze sind
 // auf Deutsch geschrieben. Dieselben Schlüssel wie tidy-lines/en.js.
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
 export default {
   words: { things: 'Spielsachen', figure: 'Piko', place: 'unter das Bett', singular: {} },
   things: { toys: 'Spielsachen', blocks: 'Klötze', ball: 'Ball', teddy: 'Teddy' },
@@ -11,9 +13,19 @@ export default {
     [['a', 'Dein Zimmer ist ganz schön unordentlich.'], ['p', '{Hilfst du|Helft ihr} mir beim Aufräumen?'], ['a', 'Wir helfen dir.'], ['b?', 'Dann fangen wir an.']],
   ],
 
+  arrivePlay: [
+    [['a', 'Der Ball und der Teddy liegen ja auf dem Boden.'], ['p', 'Was spielen wir?'], ['b', 'Erst räumen wir die zwei weg. Dann spielen wir Verstecken.']],
+    [['a', 'Hier ist ja fast alles aufgeräumt.'], ['a', 'Nur der Ball und der Teddy liegen noch herum.'], ['p', 'Spielen wir dann Verstecken?'], ['b?', 'Au ja.']],
+  ],
+  arriveBlocks: [
+    [['a', 'Da liegen ja die Klötze von der Formenbox.'], ['p', '{Hilfst du|Helft ihr} mir, sie einzuräumen?'], ['b', 'Klar.']],
+    [['a', 'Die Klötze sind aus der Formenbox gefallen.'], ['p', 'Wohin kommen die?'], ['a', 'Jeder in sein Loch.']],
+  ],
   // ---------- Die Spielsachen (Eulentour a.jedes, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
   eachBox: ['Jedes Ding hat seine Kiste.', 'Schau, auf jeder Kiste ist ein Bild.'],
   whereTo: ['Wohin kommt das?', 'Und das hier?'],
+  guestWhere: ['Wo gehört das hin?', 'Hm. Wohin kommt das denn?'],
+  andThis: ['Und das?', 'Und wohin kommt das?'],
   toBox: { car: 'In die Kiste mit den Autos.', doll: 'In die Kiste mit den Puppen.', dino: 'In die Kiste mit den Dinos.', plane: 'In die Kiste mit den Flugzeugen.', top: 'In die Kiste mit den Kreiseln.' },
   belongs: {
     car: ['Das hat Räder. Das kommt zu den Autos.', 'Das ist ein Auto. Das kommt zu den Autos.'],
@@ -54,8 +66,9 @@ export default {
   // ---------- Verstecken (Eulentour a.frei, a.spielen, v.spielen, v.zaehlen, v.niemand, v.gefunden, v.ichWar, v.glaube, v.sehe)
   floorFree: ['Jetzt ist der Boden frei. Jetzt können wir spielen.', 'Der Boden ist frei. Jetzt wird gespielt!'],
   iHide: ['Wir spielen Verstecken. Ich verstecke mich.', 'Verstecken! Ich verstecke mich.'],
-  lookAway: ['Wir zählen bis drei. Nicht gucken!', 'Nicht gucken! Wir zählen bis drei.'],
-  countThree: ['Eins.', 'Zwei.', 'Drei.'],
+  lookAway: ['Wir zählen zusammen bis zehn. Nicht gucken!', 'Nicht gucken! Wir zählen zusammen bis zehn.'],
+  countTen: ['Eins.', 'Zwei.', 'Drei.', 'Vier.', 'Fünf.', 'Sechs.', 'Sieben.', 'Acht.', 'Neun.', 'Zehn. Ich komme!'],
+  twoPlaces: (name, a, b) => { const at = { curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' }; return `Wo kann ${name} noch sein? ${cap(at[a])} oder ${at[b]}?`; },
   hearSomething: ['Da wackelt etwas.', 'Da hat sich etwas bewegt.'],
   hidePlace: { curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' },
   hideSay: { curtain: 'Hinter dem Vorhang.', chest: 'In der Kiste.', tent: 'Hinter dem Zelt.', bed: 'Unter dem Hochbett.' },

@@ -201,9 +201,19 @@ export const activities = {
     tip: 'Sagen Sie beim Tischdecken, wo etwas hinkommt: der Löffel rechts neben den Teller.',
   },
   'tidy-room': {
-    name: 'Kinderzimmer aufräumen',
-    why: 'Aufräumen ist Sortieren: Jedes Ding hat seine Kiste. Wörter wie unter, zwischen und hinter sagen, wo etwas ist.',
-    tip: 'Räumen Sie gemeinsam auf und fragen Sie: In welche Kiste gehört das? Wohin gehört der Ball?',
+    name: 'Boden frei zum Spielen',
+    why: 'Aufräumen ist Sortieren: Jedes Ding hat seine Kiste. Ihr Kind sucht, was Spielsachen gemeinsam haben.',
+    tip: 'Räumen Sie zusammen auf und fragen Sie: In welche Kiste gehört das?',
+  },
+  'hide-seek': {
+    name: 'Verstecken',
+    why: 'Wörter wie unter, zwischen und hinter sagen, wo etwas ist. Beim Verstecken braucht Ihr Kind sie, um zu sagen, wo jemand steckt.',
+    tip: 'Spielen Sie zu Hause Verstecken und fragen Sie: Wo ist sie? Unter dem Tisch, hinter dem Vorhang?',
+  },
+  'shape-box': {
+    name: 'Die Formenbox',
+    why: 'Einen Klotz in sein Loch stecken heißt, auf Formen zu schauen und ihn manchmal erst im Kopf zu drehen.',
+    tip: 'Spielen Sie zusammen mit einer Steckbox und fragen Sie: Welcher passt hier? Passt er, wenn wir ihn drehen?',
   },
   'build-stairs': {
     name: 'Die Treppe im Hüpfzimmer',

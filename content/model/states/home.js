@@ -51,10 +51,21 @@ export default [
     numberOf: () => null,
     number: { 'lay-spoons.right': () => null },
   }),
-  // Tidying up the bedroom: the toys come first; how many toys and kinds there are is the script's business (by
+  // The floor free to play (14a): the toys; how many toys and kinds there are is the script's business (by
   // age group), and nothing in it is about a number range.
   sequence({
     activity: 'tidy-room',
+    start: () => ({}),
+    samples: [{ guests: 1 }, { guests: 1 }],
+  }),
+  // Hide and seek and the shape box (14b, 14c) play in the same room; nothing in them is about a number range.
+  sequence({
+    activity: 'hide-seek',
+    start: () => ({}),
+    samples: [{ guests: 1 }, { guests: 1 }],
+  }),
+  sequence({
+    activity: 'shape-box',
     start: () => ({}),
     samples: [{ guests: 1 }, { guests: 1 }],
   }),
