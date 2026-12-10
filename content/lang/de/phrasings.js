@@ -105,7 +105,7 @@ export default {
     little: ['Reichen die {things} für alle?', 'Reichen die {things} für uns?'],
     middle: ['Reichen die {things} für alle?', 'Schau die {things} an. Reichen sie für uns alle?'],
     big: ['Schau dir die {things} genau an. Reichen sie für alle?', 'Reichen die {things} für uns alle?'],
-    school: ['Vergleiche die {things} mit uns allen. Reichen sie für alle?', 'Reichen die {things} für uns alle, für alle eine?'],
+    school: ['Schau dir die {things} an und dann uns. Reichen sie für alle?', 'Reichen die {things}, damit wir alle eins haben?'],
   },
   // N11 ordinal numbers
   'N11:recognize': {
@@ -128,9 +128,9 @@ export default {
     school: ['{who} behauptet, die {things} sind so verteilt, dass alle gleich viele haben. Stimmt das?', '{who} sagt, auf allen Häufchen liegen gleich viele {things}. Stimmt das?'],
   },
   'N12:apply': {
-    little: ['Zwei Freunde wollen gerecht teilen. Welcher Haufen geht?', 'Welchen Haufen können zwei gerecht teilen?'],
+    little: ['Zwei Freunde wollen gerecht teilen. Welcher Haufen passt?', 'Welchen Haufen können zwei gerecht teilen?'],
     middle: ['Zwei Freunde wollen gerecht teilen. Welchen Haufen können sie teilen?', 'Welchen Haufen können zwei Freunde gerecht teilen?'],
-    big: ['Zwei Freunde möchten gerecht teilen. Welcher Haufen geht gerecht auf?', 'Welchen Haufen können sich zwei Freunde gerecht teilen?'],
+    big: ['Zwei Freunde möchten gerecht teilen. Bei welchem Haufen klappt das?', 'Welchen Haufen können sich zwei Freunde gerecht teilen?'],
     school: ['Zwei Freunde wollen gerecht teilen. Bei welchem Haufen geht das genau auf?', 'Welchen Haufen können sich zwei Freunde gerecht teilen, ohne Rest?'],
   },
   // N14 split into parts
@@ -175,7 +175,7 @@ export default {
   'N16:predict': {
     little: ['{m} sind versteckt. {k} kommen dazu. Wie viele sind es jetzt?', 'Da drin sind {m}. {k} kommen noch dazu. Wie viele sind es jetzt?'],
     middle: ['{m} sind {hideout} versteckt. {k} kommen dazu. Wie viele sind es jetzt?', 'Versteckt sind {m}. {k} kommen dazu. Wie viele sind es jetzt?'],
-    big: ['{m} sind {hideout}, und {k} kommen dazu. Wie viele sind es jetzt?', 'Du siehst sie gerade kaum: {m} und {k} dazu. Wie viele sind es jetzt?'],
+    big: ['{m} sind {hideout}, und {k} kommen dazu. Wie viele sind es jetzt?', 'Man sieht sie gerade kaum. Es sind {m}, und {k} kommen dazu. Wie viele sind es jetzt?'],
     school: ['{m} sind {hideout}. {k} kommen noch dazu. Wie viele sind es jetzt dort?', 'Ohne nachzuschauen: {m} {things} und {k} dazu. Wie viele sind es jetzt?'],
   },
   // Eulentour Z16·Ma.
@@ -189,7 +189,7 @@ export default {
     little: ['{m} sind da, und {k} kommen dazu. {who} sagt: {n}. Stimmt das?', '{k} kommen dazu. {who} sagt: {n}. Stimmt das?'],
     middle: ['{m} sind da, und {k} kommen dazu. {who} sagt: {n}. Stimmt das?', '{who} rechnet: {m} und {k} dazu sind {n}. Stimmt das?'],
     big: ['Es waren {m}, und {k} kamen dazu. {who} sagt: {n}. Stimmt das?', '{who} rechnet laut: {m} und {k} dazu sind {n}. Stimmt das?'],
-    school: ['Zu {m} {things} kommen {k} dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} behauptet: {m} und {k} dazu ergeben {n}. Stimmt das?'],
+    school: ['Zu {m} {things} kommen {k} dazu. {who} sagt: Jetzt sind es {n}. Stimmt das?', '{who} sagt: {m} und {k} dazu sind zusammen {n}. Stimmt das?'],
   },
   'N16:apply': {
     little: ['{m} sind da. {k} kommen dazu. Wie viele sind es jetzt?', 'Es sind {m}, und {k} kommen dazu. Wie viele sind es jetzt?'],
@@ -315,7 +315,7 @@ export default {
     little: ['Wo sind weniger {things}?', 'Wo gibt es weniger {things}?'],
     middle: ['Wo sind weniger {things}, hier oder dort?', 'Schau dir beide an. Wo sind weniger {things}?'],
     big: ['Schau dir beide genau an. Wo sind weniger {things}?', 'Hier und dort sind {things}. Wo sind weniger?'],
-    school: ['Vergleiche beide Mengen. Wo sind weniger {things}?', 'Du kannst auch zählen. Wo sind weniger {things}?'],
+    school: ['Vergleich beide Seiten. Wo sind weniger {things}?', 'Du kannst auch zählen. Wo sind weniger {things}?'],
   },
   'N8-fewer:check': {
     little: ['{who} sagt, wo weniger sind. Stimmt das?', 'Dort weniger? Hat {who} recht?'],
@@ -327,7 +327,7 @@ export default {
     little: ['Wo sind mehr {things}?', 'Wo gibt es mehr {things}?'],
     middle: ['Wo sind mehr {things}, hier oder dort?', 'Schau dir beide an. Wo sind mehr {things}?'],
     big: ['Schau dir beide genau an. Wo sind mehr {things}?', 'Hier und dort sind {things}. Wo sind mehr?'],
-    school: ['Vergleiche beide Mengen. Wo sind mehr {things}?', 'Du kannst auch zählen. Wo sind mehr {things}?'],
+    school: ['Vergleich beide Seiten. Wo sind mehr {things}?', 'Du kannst auch zählen. Wo sind mehr {things}?'],
   },
   'N2:check': {
     little: ['{who} sagt: {n}. Stimmt das?', '{who} meint, es waren {n}. Stimmt das?'],
@@ -376,9 +376,9 @@ export default {
   },
   'N9-more:do': {
     little: ['Hier sind {n}. Mach einen mehr.', 'Mach einen mehr.'],
-    middle: ['Hier sind {n} {things}. Mach, dass es einer mehr ist.', 'Hier sind {n} {things}. Leg so hin, dass es einer mehr ist.'],
-    big: ['Hier liegen {n} {things}. Mach, dass es genau einer mehr ist.', 'Es sind {n} {things}. Es soll einer mehr sein. Mach das.'],
-    school: ['Hier liegen {n} {things}. Sorg dafür, dass es genau einer mehr ist.', 'Aus {n} {things} soll einer mehr werden. Mach das.'],
+    middle: ['Hier sind {n} {things}. Es soll einer mehr sein.', 'Hier sind {n} {things}. Leg so hin, dass es einer mehr ist.'],
+    big: ['Hier liegen {n} {things}. Leg sie so hin, dass es genau einer mehr ist.', 'Es sind {n} {things}. Legst du einen mehr hin?'],
+    school: ['Hier liegen {n} {things}. Leg sie so hin, dass es genau einer mehr ist.', 'Aus {n} {things} soll einer mehr werden. Wie machst du das?'],
   },
   'N9-fewer:predict': {
     little: ['Es sind {n} {things}. Gleich geht einer weg. Wie viele sind es dann?', 'Gleich geht einer weg. Was meinst du, wie viele sind es dann?'],
@@ -402,7 +402,7 @@ export default {
     little: ['Wo ist {place}?', 'Welcher Weg führt nach {place}?'],
     middle: ['Hier teilt sich der Weg. Wo ist {place}?', 'Der Weg teilt sich. Welcher Weg führt nach {place}?'],
     big: ['Hier teilt sich der Weg. Wo ist {place}, wenn wir weitergehen?', 'Der Weg teilt sich hier in zwei. Wo ist {place}?'],
-    school: ['Hier teilt sich der Weg. In Laufrichtung gesehen: Wo ist {place}?', 'Der Weg teilt sich hier in zwei. Welcher Weg führt nach {place}?'],
+    school: ['Hier teilt sich der Weg. Schau in die Richtung, in die wir gehen. Wo ist {place}?', 'Der Weg teilt sich hier in zwei. Welcher Weg führt nach {place}?'],
   },
   // M4 Fassungsvermögen vergleichen: zwei Gefäße, in die man hineinsehen kann (das Picknick hat eigene Sätze
   // für Becher und Flasche). Höher heißt nicht immer mehr.
@@ -426,9 +426,9 @@ export default {
   },
   'M4:apply': {
     little: ['Wir brauchen viel für später. Welches nehmen wir?', 'Welches nehmen wir für später?'],
-    middle: ['Wir brauchen viel für später. Welches nehmen wir?', 'Welches nehmen wir, damit wir reichlich haben?'],
-    big: ['Wir wollen reichlich für später. Welches nehmen wir mit?', 'Welches sollen wir füllen, damit es später reicht?'],
-    school: ['Wir wollen reichlich für später. Welches von beiden nehmen wir mit?', 'Denk an später: Mit welchem haben wir reichlich dabei?'],
+    middle: ['Wir brauchen viel für später. Welches nehmen wir?', 'Welches nehmen wir, damit wir viel haben?'],
+    big: ['Wir wollen viel für später. Welches nehmen wir mit?', 'Welches sollen wir füllen, damit es später reicht?'],
+    school: ['Wir wollen viel für später. Welches von beiden nehmen wir mit?', 'Denk an später: Mit welchem haben wir viel dabei?'],
   },
   // P1 bis P7 Muster (zuerst die Brücke am Bach, später die Kette am Eiswagen): {things} ist, woraus das Muster
   // besteht (Latten, Ringe). Aus Eulentour (bach/saetze.js) wo es den Satz gibt.
@@ -478,7 +478,7 @@ export default {
     little: ['{who} sagt, was als Nächstes kommt. Stimmt das?', '{who} meint, die kommt jetzt. Stimmt das?'],
     middle: ['{who} sagt, welche als Nächste kommt. Stimmt das?', '{who} meint, die kommt als Nächste. Stimmt das?'],
     big: ['{who} schaut auf die Reihe und sagt, was kommt. Stimmt das?', '{who} ist sicher, welche als Nächste kommt. Stimmt das?'],
-    school: ['{who} behauptet zu wissen, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit {@it}der da weiter. Stimmt das?'],
+    school: ['{who} sagt, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit {@it}der da weiter. Stimmt das?'],
   },
   'P4:do': {
     little: ['Da ist eine Lücke. Welche kommt hinein?', 'Was kommt in die Lücke?'],
@@ -520,7 +520,7 @@ export default {
     little: ['{who} sagt, was als Nächstes kommt. Stimmt das?', '{who} meint, die kommt jetzt. Stimmt das?'],
     middle: ['{who} sagt, welche als Nächste kommt. Stimmt das?', '{who} meint, die kommt als Nächste. Stimmt das?'],
     big: ['{who} schaut auf die Reihe und sagt, was kommt. Stimmt das?', '{who} ist sicher, welche als Nächste kommt. Stimmt das?'],
-    school: ['{who} behauptet zu wissen, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit {@it}der da weiter. Stimmt das?'],
+    school: ['{who} sagt, welche als Nächste kommt. Stimmt das?', '{who} sagt, die Reihe geht mit {@it}der da weiter. Stimmt das?'],
   },
   'P6:do': {
     little: ['Jetzt nehmen wir andere Farben. Machst du es genauso?', 'Machst du es genauso?'],
@@ -538,20 +538,20 @@ export default {
     little: ['Was kommt immer wieder?', 'Welches Stück kommt wieder?'],
     middle: ['Welches Stück kommt immer wieder?', 'Schau dir die Reihe an. Was kommt immer wieder?'],
     big: ['Schau dir die ganze Reihe an. Welches Stück kommt immer wieder?', 'Welches Stück der Reihe kommt immer wieder?'],
-    school: ['Schau dir die ganze Reihe an. Welches Stück wiederholt sich?', 'Die Reihe besteht immer wieder aus einem Stück. Aus welchem?'],
+    school: ['Schau dir die ganze Reihe an. Welches Stück wiederholt sich?', 'Ein Stück kommt in der Reihe immer wieder. Welches?'],
   },
   'P7:check': {
     little: ['{who} sagt, das Stück kommt wieder. Stimmt das?', '{who} meint, das Stück kommt immer wieder. Stimmt das?'],
     middle: ['{who} sagt, das Stück kommt immer wieder. Stimmt das?', '{who} meint, das Stück wiederholt sich. Stimmt das?'],
     big: ['{who} zeigt auf ein Stück und sagt: das kommt immer wieder. Stimmt das?', '{who} ist sicher, das Stück wiederholt sich. Stimmt das?'],
-    school: ['{who} behauptet, die Reihe besteht immer wieder aus dem Stück. Stimmt das?', '{who} sagt, das Stück kommt immer wieder. Stimmt das?'],
+    school: ['{who} sagt, das Stück kommt in der Reihe immer wieder. Stimmt das?', '{who} sagt, das Stück kommt immer wieder. Stimmt das?'],
   },
   // Der Boden der Brücke: M1 Längen vergleichen, M5 messen, N18 weiterzählen, N11 Ordnungszahlen.
   'M1:predict': {
     little: ['Welches ist lang genug?', 'Welches reicht hinüber?'],
     middle: ['Welches ist lang genug, dass es hinüberreicht?', 'Schau beide an. Welches reicht hinüber?'],
     big: ['Schau dir beide genau an. Welches reicht ganz hinüber?', 'Welches von beiden ist lang genug?'],
-    school: ['Bevor wir es probieren: Welches von beiden reicht ganz hinüber?', 'Vergleich die beiden. Welches ist lang genug?'],
+    school: ['Bevor wir es hinlegen: Welches von beiden reicht ganz hinüber?', 'Vergleich die beiden. Welches ist lang genug?'],
   },
   'M5:predict': {
     little: ['Wie viele passen hinein?', 'Wie viele passen da rein?'],
@@ -573,10 +573,10 @@ export default {
     school: ['Schau, wie die beiden Seiten hängen. Wer ist schwerer?', 'Eine Seite ist unten, eine oben. Wer ist schwerer?'],
   },
   'M3:check': {
-    little: ['{who} sagt: Ich bin schwerer. Stimmt das?', '{who} fühlt sich schwerer. Stimmt das?'],
-    middle: ['{who} meint: Ich bin schwerer. Stimmt das?', '{who} glaubt, schwerer zu sein. Stimmt das?'],
-    big: ['{who} schaut beide Seiten an und sagt: Ich bin schwerer. Stimmt das?', '{who} ist sicher, schwerer zu sein. Stimmt das?'],
-    school: ['{who} behauptet, von beiden schwerer zu sein. Stimmt das?', '{who} sagt: Ich bin schwerer als du. Stimmt das?'],
+    little: ['{who} sagt: Ich bin schwerer. Stimmt das?', '{who} meint: Ich bin schwerer. Stimmt das?'],
+    middle: ['{who} meint: Ich bin schwerer. Stimmt das?', '{who} glaubt: Ich bin schwerer. Stimmt das?'],
+    big: ['{who} schaut beide Seiten an und sagt: Ich bin schwerer. Stimmt das?', '{who} ist sicher: Ich bin schwerer. Stimmt das?'],
+    school: ['{who} sagt: Von uns beiden bin ich schwerer. Stimmt das?', '{who} sagt: Ich bin schwerer als du. Stimmt das?'],
   },
   'M1:recognize': {
     little: ['Reicht es bis an den Strich?', 'Geht es bis zum Strich?'],
@@ -624,8 +624,8 @@ export default {
   'N11:check': {
     little: ['{who} sagt, welche Stelle es ist. Stimmt das?', '{who} hat die Stelle gezählt. Stimmt das?'],
     middle: ['{who} sagt, welche Stelle das ist. Stimmt das?', '{who} hat die Stelle in der Reihe gezählt. Stimmt das?'],
-    big: ['{who} hat von vorne gezählt und nennt die Stelle. Stimmt das?', '{who} ist sich bei der Stelle in der Reihe sicher. Stimmt das?'],
-    school: ['{who} hat von vorne gezählt. Stimmt die Stelle?', '{who} behauptet, die Stelle in der Reihe zu kennen. Stimmt das?'],
+    big: ['{who} hat von vorne gezählt und sagt die Stelle. Stimmt das?', '{who} ist sich bei der Stelle in der Reihe sicher. Stimmt das?'],
+    school: ['{who} hat von vorne gezählt. Stimmt die Stelle?', '{who} sagt, an welcher Stelle es ist. Stimmt das?'],
   },
   // S2 vor, hinter, zwischen (Eulentour r.zwischen, r.vor, r.werVor, r.stehtVor)
   'S2:do': {
@@ -644,7 +644,7 @@ export default {
     little: ['{who} sagt, wer da steht. Stimmt das?', '{who} weiß, wer da steht. Stimmt das?'],
     middle: ['{who} sagt, wer da steht. Stimmt das?', '{who} hat gesagt, wer da steht. Stimmt das?'],
     big: ['{who} hat sich die Reihe angeschaut und gesagt, wer da steht. Stimmt das?', '{who} ist sich sicher, wer da steht. Stimmt das?'],
-    school: ['{who} behauptet zu wissen, wer da steht. Stimmt das?', '{who} hat die Reihe entlanggeschaut und es gesagt. Stimmt das?'],
+    school: ['{who} sagt, wer da steht. Stimmt das?', '{who} hat die Reihe angeschaut und sagt, wer da steht. Stimmt das?'],
   },
   // Dazugekommen mit dem Zuhause, Backen (docs/station-plans.md): N5 do, N13 recognize, N14 do, N20 apply, M6.
   // M6 aus Eulentour (inhalt/modell/formulierungen/groessen.js, G6), die anderen auf Deutsch geschrieben.
@@ -676,7 +676,7 @@ export default {
     little: ['Schau auf die Zahl. Wie viele sind das?', 'Wie viele brauchen wir?'],
     middle: ['Schau auf die Zahl. Wie viele {things} sind das?', 'Da steht eine Zahl. Wie viele {things} brauchen wir?'],
     big: ['Schau dir die Zahl genau an. Wie viele {things} brauchen wir?', 'Da steht eine Zahl drauf. Wie viele {things} sind das?'],
-    school: ['Schau dir die Zahl darauf genau an. Wie viele {things} brauchen wir?', 'Die Zahl sagt uns etwas. Wie viele {things} brauchen wir?'],
+    school: ['Schau dir die Zahl darauf genau an. Wie viele {things} brauchen wir?', 'Die Zahl zeigt es uns. Wie viele {things} brauchen wir?'],
   },
   'M6:recognize': {
     little: ['Was machen wir zuerst?', 'Was kommt zuerst?'],
@@ -693,8 +693,8 @@ export default {
   'M6:check': {
     little: ['{who} sagt das. Stimmt das?', 'Hat {who} recht?'],
     middle: ['{who} sagt, das ist die richtige Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge, die {who} sagt?'],
-    big: ['{who} ist sich bei der Reihenfolge sicher. Stimmt das?', '{who} erklärt die Reihenfolge so. Stimmt das?'],
-    school: ['{who} erklärt die Reihenfolge genau so. Stimmt das?', 'Stimmt die Reihenfolge so, wie {who} sie sagt?'],
+    big: ['{who} ist sich bei der Reihenfolge sicher. Stimmt das?', '{who} hat die Reihenfolge gesagt. Stimmt das?'],
+    school: ['{who} hat die Reihenfolge genau gesagt. Stimmt das?', 'Stimmt die Reihenfolge so, wie {who} sie sagt?'],
   },
   // Tischdecken zu Hause (N6 vorhersagen, N9 anwenden, S3 machen und prüfen, S4 erkennen).
   'N6:predict': {
@@ -764,13 +764,13 @@ export default {
   'G15:predict': {
     little: ['{n} {things}, zwei in jede Gruppe. Wie viele Gruppen?', 'Zwei in jede Gruppe. Wie viele Gruppen sind das?'],
     middle: ['{n} {things}, zwei in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei kommen in jede Gruppe. Wie viele Gruppen für {n} {things}?'],
-    big: ['Es sind {n} {things}, zwei in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei in jede Gruppe. Wie viele Gruppen ergeben {n} {things}?'],
-    school: ['Es sind {n} {things}, und genau zwei kommen in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei in jede Gruppe. Wie viele Gruppen ergeben {n} {things}?'],
+    big: ['Es sind {n} {things}, zwei in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei in jede Gruppe. Wie viele Gruppen sind es bei {n} {things}?'],
+    school: ['Es sind {n} {things}, und genau zwei kommen in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei in jede Gruppe. Wie viele Gruppen sind es bei {n} {things}?'],
   },
   'G15:check': {
     little: ['{who} sagt, wie viele Gruppen, zwei in jede. Stimmt das?', 'Zwei in jede Gruppe. Wie viele Gruppen? Hat {who} recht?'],
     middle: ['{who} sagt, wie viele Gruppen es sind, zwei in jede. Stimmt das?', 'Zwei in jede Gruppe. Hat {who} recht, wie viele Gruppen es sind?'],
-    big: ['Zwei kommen in jede Gruppe. Hat {who} recht, wie viele Gruppen es sind?', '{who} sagt, wie viele Gruppen {n} {things} ergeben, zwei in jede. Stimmt das?'],
+    big: ['Zwei kommen in jede Gruppe. Hat {who} recht, wie viele Gruppen es sind?', '{who} sagt, wie viele Gruppen es bei {n} {things} sind, zwei in jede. Stimmt das?'],
     school: ['Genau zwei kommen in jede Gruppe. Hat {who} recht, wie viele Gruppen es sind?', '{who} sagt, wie viele Gruppen es sind, zwei in jede. Stimmt das?'],
   },
   'G14:recognize': {
@@ -909,7 +909,7 @@ export default {
     little: ['Schieb sie an ein Ende.', 'Schieb sie so, dass sie an einem Ende gleich anfangen.'],
     middle: ['Schieb sie an ein Ende. Dann sieht man den Unterschied.', 'Leg sie so hin, dass sie an einem Ende gleich anfangen.'],
     big: ['Schieb die {things} an ein Ende, damit man den Unterschied sieht.', 'Leg die {things} an einem Ende gleich. Dann sieht man den Unterschied.'],
-    school: ['Schieb die {things} an einem Ende bündig, damit man den Unterschied sieht.', 'Leg die {things} an einer Seite bündig. Dann sieht man den Unterschied.'],
+    school: ['Schieb die {things} an einem Ende genau gleich hin, damit man den Unterschied sieht.', 'Leg die {things} an einer Seite genau gleich hin. Dann sieht man den Unterschied.'],
   },
   'M2:check': {
     little: ['{who} hat die Reihe geordnet. Passt das?', '{who} ist fertig. Passt die Reihe?'],
@@ -926,7 +926,7 @@ export default {
   'G13:predict': {
     little: ['Können {things} herauskommen?', 'Können vielleicht {things} herauskommen?'],
     middle: ['Schau hinein. Können {things} herauskommen?', 'Können jetzt {things} herauskommen?'],
-    big: ['Schau, was drin ist. Können {things} herauskommen?', 'Ist es möglich, dass {things} herauskommen?'],
-    school: ['Schau dir alles an, was drin ist. Ist es möglich, dass {things} herauskommen?', 'Können überhaupt {things} herauskommen?'],
+    big: ['Schau, was drin ist. Können {things} herauskommen?', 'Kann es sein, dass {things} herauskommen?'],
+    school: ['Schau dir alles an, was drin ist. Kann es sein, dass {things} herauskommen?', 'Können überhaupt {things} herauskommen?'],
   },
 };

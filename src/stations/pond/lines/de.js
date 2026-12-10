@@ -21,7 +21,7 @@ export default {
     little: ['Jede Ente kriegt ein Stück.', 'Ein Stück für jede Ente.'],
     middle: ['Jede Ente soll ein Brotstück bekommen.', 'Für jede Ente ein Stück, das ist gerecht.'],
     big: ['Jede Ente soll ein Brotstück bekommen, sonst gibt es Streit.', 'Für jede ein Stück. Sonst schnappen die Schnellen alles weg.'],
-    school: ['Jede Ente soll ein Brotstück bekommen. Ein Stück pro Ente, das ist die Regel.', 'Für jede Ente genau ein Stück. Sonst fressen die schnellsten alles allein.'],
+    school: ['Jede Ente soll genau ein Brotstück bekommen.', 'Für jede Ente genau ein Stück. Sonst fressen die schnellsten alles allein.'],
   },
   breadTime: ['Jetzt gibt es Brot!', 'So, jetzt kommt das Brot.', 'Ich mache die Tüte auf.'],
   eaten: {
@@ -35,7 +35,7 @@ export default {
   // Ergebnis aus. Neu auf Deutsch geschrieben, wo Eulentour keinen Satz hat.
   // Piko sagt das Problem und bittet den Gast, das Brot hinzulegen. Der Gast weiß nicht, wie viele Stücke.
   askGuest: (g) => [`${g}, legst du das Brot aufs Brett?`, `${g}, magst du das Brot aufs Brett legen?`],
-  guestUnsure: ['Wie viele Stücke denn? Dafür muss ich wissen, wie viele Enten da sind.', 'Hm, wie viele Enten sind das eigentlich? Sonst weiß ich nicht, wie viel Brot.'],
+  guestUnsure: ['Wie viele Stücke denn? Dafür muss ich wissen, wie viele Enten da sind.', 'Wie viele Enten sind das denn? Sonst weiß ich nicht, wie viel Brot ich brauche.'],
   tryFirst: ['Ich lege Brot hin.', 'Ich lege mal ein bisschen Brot hin.'],
   // Eulentour fuettern.*: „Die Ente hier hat noch nichts.“, „Ein Brotstück ist noch da.“
   noticeWaiting: (k) => (k === 1 ? ['{@it}Die Ente hier hat noch nichts.', 'Oh, {@it}die da geht leer aus!'] : ['{@it}Die Enten hier haben noch nichts.', 'Oh, {@it}die da gehen leer aus!']),
@@ -56,7 +56,7 @@ export default {
   putOutN: (n) => (n === 1 ? 'Ich lege ein Brotstück hin.' : `Ich lege ${word(n, 'de')} Brotstücke hin.`),
   // Was der Gast behauptet, mit eigenen Worten gesagt, bevor er das Kind um Hilfe fragt. Eulentour: brot.glaube
   // (mit KLEIN, GROSS und SCHULE), tauchen.sind.
-  claimEnough: { little: ['Das reicht, glaube ich.', 'Das reicht.'], middle: ['Ich glaube, das reicht.', 'Das reicht bestimmt für alle.'], big: ['Ich glaube, das reicht. Ganz sicher bin ich mir aber nicht.', 'Das reicht bestimmt für alle.'], school: ['Ich glaube, das reicht. Geschätzt ist aber nicht gezählt.', 'Das reicht bestimmt für alle.'] },
+  claimEnough: { little: ['Das reicht, glaube ich.', 'Das reicht.'], middle: ['Ich glaube, das reicht.', 'Das reicht bestimmt für alle.'], big: ['Ich glaube, das reicht. Ganz sicher bin ich mir aber nicht.', 'Das reicht bestimmt für alle.'], school: ['Ich glaube, das reicht. Gezählt habe ich aber nicht.', 'Das reicht bestimmt für alle.'] },
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
   breadAndDucks: (b, n) => `${De(b, 'ein Brotstück', 'Brotstücke')} und ${de(n, 'eine Ente', 'Enten')}.`,
   feedNow: '{Schau|Schaut}, sie kommen ans Ufer. Jetzt füttern wir sie.',

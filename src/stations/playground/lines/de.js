@@ -91,7 +91,7 @@ export default {
 
   // ---------- Der kurze Rahmen (der Ablauf vom 10. Dezember 2026)
   arriveSlide: ['Da ist die Rutsche.', '{Schau|Schaut}, da ist die Rutsche.'],
-  goOn: ['Lass uns gehen.', 'Komm, wir gehen weiter.'],
+  goOn: ['Wir gehen weiter.', 'Komm, wir gehen weiter.'],
 
   // ---------- Noch ein Kind kommt (8c, die Hauptaufgabe seit 10. Dezember 2026): Wie viele Matten dann? Nie „du
   // hast …“: Der Gast spricht von sich.

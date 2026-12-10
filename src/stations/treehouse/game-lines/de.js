@@ -18,7 +18,7 @@ export default {
   first: {
     little: ['Wer hat zuerst {n} Kugeln?'],
     middle: ['Wer zuerst {n} Kugeln in der Dose hat, gewinnt.'],
-    school: ['Wer zuerst {n} Kugeln in der Dose hat, gewinnt. Der Automat entscheidet, nicht wir.'],
+    school: ['Wer zuerst {n} Kugeln in der Dose hat, gewinnt. Das ist nur Glück.'],
   },
   turn: ['Drehst du am Knopf?'],
   yourTurn: ['Jetzt bist du dran.', 'Du bist wieder dran.'],
@@ -41,20 +41,20 @@ export default {
       little: ['Deine Dose ist voll.', 'Deine Dose ist zuerst voll.'],
       middle: ['Deine Dose ist zuerst voll geworden.', 'Deine Dose ist voll. Du warst schneller da.'],
       big: ['Deine Dose ist zuerst voll geworden.', 'Deine Dose ist voll. Du warst schneller als ich.'],
-      school: ['Deine Dose ist zuerst voll geworden.', 'Deine Dose ist voll. Der Automat war heute auf deiner Seite.'],
+      school: ['Deine Dose ist zuerst voll geworden.', 'Deine Dose ist voll. Heute hattest du Glück.'],
     },
     piko: {
       little: ['Meine Dose ist voll.', 'Meine Dose ist voll. Glück gehabt.'],
-      middle: ['Meine Dose ist voll. Das war Zufall.', 'Meine Dose ist voll. Ich hatte Glück.', 'Dieses Mal war ich schneller als du.'],
-      big: ['Meine Dose ist voll. Das war reiner Zufall.', 'Meine Dose ist voll. Beim Drehen hatte ich Glück.', 'Dieses Mal war ich schneller. Nächstes Mal bist es vielleicht du.'],
-      school: ['Meine Dose ist voll. Das war reines Glück. Das hat nichts damit zu tun, wer besser spielt.', 'Meine Dose ist voll. Beim Drehen kann jeder Glück haben. Heute war ich es.', 'Dieses Mal war ich schneller. Beim nächsten Mal kann es genau andersherum sein.'],
+      middle: ['Meine Dose ist voll. Das war Glück.', 'Meine Dose ist voll. Ich hatte Glück.', 'Dieses Mal war ich schneller als du.'],
+      big: ['Meine Dose ist voll. Das war nur Glück.', 'Meine Dose ist voll. Beim Drehen hatte ich Glück.', 'Dieses Mal war ich schneller. Nächstes Mal bist es vielleicht du.'],
+      school: ['Meine Dose ist voll. Das war nur Glück. Keiner von uns spielt besser.', 'Meine Dose ist voll. Beim Drehen kann jeder Glück haben. Heute war ich es.', 'Dieses Mal war ich schneller. Nächstes Mal gewinnst vielleicht du.'],
     },
   },
   close: {
     little: ['Das war knapp.'],
     middle: ['Das war knapp.'],
-    big: ['Das war knapp. Fast hätte es andersherum ausgehen können.'],
-    school: ['Das war knapp. Mit einer Kugel mehr wäre es andersherum ausgegangen.'],
+    big: ['Das war knapp. Fast hätte der andere gewonnen.'],
+    school: ['Das war knapp. Noch eine Kugel, und der andere hätte gewonnen.'],
   },
   // Der Gast am Kugelautomaten: Die gelben Kugeln gehören ihm (neu, 10. Dezember 2026). Auf Deutsch geschrieben.
   rulesGuest: ['Und Gelb ist für mich!', 'Dann ist Gelb meins!'],
@@ -85,7 +85,7 @@ export default {
     little: ['Alles ist aufgeräumt.'],
     middle: ['Alles ist wieder an seinem Platz.'],
     big: ['Alles ist wieder an seinem Platz. So mag ich mein Baumhaus.'],
-    school: ['Alles ist wieder an seinem Platz. Das Baumhaus sieht aus, als hätten wir gar nicht gespielt.'],
+    school: ['Alles ist wieder an seinem Platz. Jetzt ist es wieder ordentlich.'],
   },
   // ---------- Welches Spiel (Eulentour w.*)
   which: ['Welches Spiel spielen wir?'],
@@ -112,14 +112,14 @@ export default {
   score: (me, piko) => `Du hast ${pairs(me)}. Ich habe ${pairs(piko)}.`,
   cardsWon: {
     me: { little: ['Du hast mehr Paare.'], middle: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt.'], big: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt als ich.'], school: ['Du hast mehr Paare gefunden.', 'Du hast dir mehr Karten gemerkt als ich.'] },
-    piko: { little: ['Ich habe mehr Paare.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gefunden.'], big: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Bei diesem Spiel kann sich das schnell ändern.'] },
+    piko: { little: ['Ich habe mehr Paare.'], middle: ['Dieses Mal hatte ich Glück.', 'Dieses Mal habe ich mehr gefunden.'], big: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Das kann sich schnell ändern.'], school: ['Dieses Mal hatte ich Glück beim Aufdecken.', 'Dieses Mal habe ich mehr gefunden. Nächstes Mal findest du vielleicht mehr.'] },
     both: ['Wir haben gleich viele Paare.'],
   },
   rows: {
     little: ['Oben liegen meine Paare. Unten liegen deine.'],
     middle: ['Oben liegen meine Paare. Unten liegen deine.'],
     big: ['Oben liegen meine Paare, unten deine. So kann man gut vergleichen.'],
-    school: ['Oben liegen meine Paare, unten deine. Nebeneinander sieht man sofort, welche Reihe länger ist.'],
+    school: ['Oben liegen meine Paare, unten deine. So sieht man gleich, welche Reihe länger ist.'],
   },
   // Was Piko über die Reihen sagt (aus ihrer Sicht), und was die Figur des Spielers sagt (aus der Sicht des Kindes).
   longer: { me: 'Deine Reihe ist länger.', piko: 'Meine Reihe ist länger.' },
@@ -153,7 +153,7 @@ export default {
     school: ['Wir würfeln. So viele Punkte der Würfel zeigt, so viele Felder zieht die Figur weiter.'],
   },
   diceWin: ['Wer zuerst am Ziel ist, darf beim nächsten Mal das Spiel aussuchen.'],
-  youRoll: ['Du würfelst.', 'Tipp, dann rollt der Würfel.'],
+  youRoll: ['Du würfelst.', 'Jetzt würfelst du.'],
   iRoll: ['Jetzt würfle ich.', 'Ich bin mit Würfeln dran.'],
   diceWon: { me: ['Du bist zuerst am Ziel. Beim nächsten Mal suchst du das Spiel aus.'], piko: ['Ich bin zuerst am Ziel. Beim nächsten Mal suche ich das Spiel aus.'], guest: ['Ich bin zuerst am Ziel! Beim nächsten Mal suche ich aus.'] },
   dotsSay: (n) => (n === 1 ? 'Ein Punkt.' : `${Word(n)} Punkte.`),
@@ -163,8 +163,8 @@ export default {
   countOn: (k, m, to) => `${Word(k)} und ${word(m)}, ${word(to)}.`,
   guestWonders: ['Hm, zeigt der Würfel so viele Punkte?', 'Waren das so viele Punkte?'],
   guestWondersOn: ['Hm, waren das so viele Felder?', 'Ist die Figur so weit gegangen?'],
-  countDots: ['Zählen wir die Punkte zusammen?', 'Wir zählen die Punkte zusammen.'],
-  fieldByField: ['Zurück, und jetzt Feld für Feld.', 'Die Figur geht zurück. Jetzt ziehen wir Feld für Feld.'],
+  countDots: ['Zählen wir die Punkte zusammen?', 'Komm, wir zählen die Punkte zusammen.'],
+  fieldByField: ['Wir gehen zurück. Jetzt Feld für Feld.', 'Die Figur geht zurück. Jetzt ziehen wir Feld für Feld.'],
   countOnFrom: (k) => `Du stehst auf Feld ${word(k)}. Von da zählen wir weiter.`,
   countWord: (n) => `${Word(n)}.`,
   // ---------- Perlen verstecken (Eulentour pe.*)
@@ -183,7 +183,7 @@ export default {
     little: ['Jetzt drehe ich mich um.'],
     middle: ['Jetzt drehe ich mich um und schaue nicht hin.'],
     big: ['Jetzt drehe ich mich um und schaue nicht hin. Ehrenwort.'],
-    school: ['Jetzt drehe ich mich um. Ich könnte über die Schulter schauen, aber das mache ich nicht.'],
+    school: ['Jetzt drehe ich mich um. Ich schaue bestimmt nicht hin.'],
   },
   youHide: ['Versteckst du welche?', 'Jetzt versteckst du welche in deinem Beutel.'],
   guess: (n) => (n === 1 ? 'Hast du eine Perle versteckt?' : `Hast du ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'][n] ?? n} Perlen versteckt?`),
@@ -191,7 +191,7 @@ export default {
   no: 'Nein.',
   allThere: ['Alle Perlen sind noch da.', 'Du hast keine versteckt. Alle sind noch da.'],
   itWas: (n) => (n === 1 ? 'Es war eine Perle.' : `Es waren ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'][n] ?? n} Perlen.`),
-  beadsEnd: ['Zwei Runden, das war das Perlenspiel.', 'So, beide Runden sind gespielt.'],
+  beadsEnd: ['Zwei Runden sind gespielt. Das Perlenspiel ist aus.', 'So, beide Runden sind gespielt.'],
 
   // ---------- Rate die Farbe (neu, die Idee des Nutzers vom 9. Dezember 2026; nicht aus Eulentour)
   raceOrColours: ['Spielen wir Wettrennen oder Farben raten?', 'In der Kiste sind zwei Spiele. Spielen wir Wettrennen oder Farben raten?'],
@@ -222,7 +222,7 @@ export default {
   kept: (me, piko) => `Du hast ${balls(me)} behalten. Ich habe ${balls(piko)}.`,
   colourWon: {
     me: { little: ['Du hast mehr Kugeln.'], middle: ['Du hast mehr Kugeln behalten.', 'Du hast öfter richtig geraten.'], big: ['Du hast öfter richtig geraten als ich.', 'Du hast mehr Kugeln behalten. Heute hattest du Glück.'] },
-    piko: { little: ['Ich habe mehr Kugeln.'], middle: ['Dieses Mal hatte ich Glück.', 'Ich habe öfter richtig geraten.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Ich habe öfter richtig geraten. Das kann beim nächsten Mal anders sein.'], school: ['Dieses Mal hatte ich Glück. Man kann klug raten, aber am Ende entscheidet das Glück.'] },
+    piko: { little: ['Ich habe mehr Kugeln.'], middle: ['Dieses Mal hatte ich Glück.', 'Ich habe öfter richtig geraten.'], big: ['Dieses Mal hatte ich Glück beim Raten.', 'Ich habe öfter richtig geraten. Das kann beim nächsten Mal anders sein.'], school: ['Dieses Mal hatte ich Glück. Beim Raten braucht man immer ein bisschen Glück.'] },
     both: ['Wir haben gleich viele Kugeln.', 'Unentschieden. Wir haben gleich viele.'],
   },
   colourName: { blue: 'Blau', red: 'Rot', yellow: 'Gelb' },

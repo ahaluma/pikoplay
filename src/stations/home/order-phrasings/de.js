@@ -4,8 +4,8 @@ export default {
   'M6:check': {
     little: ['{who} sagt die Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge von {who}?'],
     middle: ['{who} sagt diese Reihenfolge. Stimmt das?', 'Stimmt die Reihenfolge, die {who} sagt?'],
-    big: ['{who} ist sich bei der Reihenfolge sicher. Stimmt das?', '{who} erklärt die Reihenfolge so. Stimmt das?'],
-    school: ['{who} erklärt die Reihenfolge genau so. Stimmt das?', 'Stimmt die Reihenfolge so, wie {who} sie sagt?'],
+    big: ['{who} ist sich bei der Reihenfolge sicher. Stimmt das?', '{who} hat die Reihenfolge gesagt. Stimmt das?'],
+    school: ['{who} hat die Reihenfolge genau gesagt. Stimmt das?', 'Stimmt die Reihenfolge so, wie {who} sie sagt?'],
   },
   'M6:predict': {
     little: ['Die Eier kommen zuerst. Was kommt dann?', 'Zuerst holen wir die Eier. Und was dann?'],

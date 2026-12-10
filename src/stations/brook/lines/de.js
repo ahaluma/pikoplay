@@ -49,12 +49,12 @@ export default {
   noticePlan: ['Hier ist es anders als auf dem Plan.', 'Oh, hier sieht es nicht aus wie auf dem Plan.'],
   noticeRow: ['Hier stimmt etwas nicht.', 'Hm, hier stimmt etwas nicht.'],
   noticeTwo: ['Jetzt passen ja zwei nicht!', 'Oh, jetzt passen zwei nicht!'],
-  sayTogether: ['Sagen wir die Farben zusammen, von links? Du tippst, und ich sage mit.', 'Wir sagen die Farben zusammen, von links. Du tippst, und ich sage mit.'],
+  sayTogether: ['Komm, wir sagen die Farben zusammen. Wir fangen links an.', 'Wir sagen die Farben zusammen, von links.'],
   outThis: '{@it}Die hier kommt heraus.',
   outThese: '{@it}Die hier kommen heraus.',
   // Die Hilfe, wenn eine Latte nicht passt: wie war das, die Farben zusammen sagen, Piko setzt die erste ein.
   howWasIt: ['Wie war das noch mal?', 'Hm, wie war das noch mal?'],
-  iPutFirst: ['Ich setze die erste Latte ein.', 'Ich fange an, mit der ersten Latte.'],
+  iPutFirst: ['Ich setze die erste Latte ein.', 'Ich fange mit der ersten Latte an.'],
   yourNext: ['Und du die nächste.', 'Jetzt du, die nächste.'],
   fillAgain: ['Setzt du Latten in die Lücken?', 'Füllst du die Lücken?'],
   iHelp: ['Ich helfe mit.', 'Ich helfe dir.'],
@@ -85,7 +85,7 @@ export default {
   // ---------- Der Boden (Eulentour boden.*, hin.*)
   twoBoards: ['{@first}Hier sind {@second}zwei Bretter.'],
   boardSay: (long) => (long ? 'Das lange.' : 'Das kurze.'),
-  tryIt: 'Ich probiere es aus.',
+  tryIt: 'Ich lege es mal drauf.',
   takeLong: 'Ich nehme ein langes.',
   oneWide: ['Ein Brett ist so breit.', 'Schau, ein Brett ist so breit.'],
   holeSay: (k) => (k === 1 ? 'Ein Brett.' : `${cap(ZAHL[k] ?? String(k))} Bretter.`),
@@ -103,12 +103,12 @@ export default {
   // Die Hilfe, wenn das kurze Brett gewählt wurde: auf beiden Balken, nebeneinander, das andere probieren.
   bothBeams: ['Das Brett muss doch auf beiden Balken liegen.', 'Oh, es muss ja auf beiden Balken liegen.'],
   sideBySide: ['Ich lege sie nebeneinander. Dann sieht man, welches länger ist.', 'Schau, nebeneinander. Das eine ist länger.'],
-  tryOther: ['Dann probieren wir das andere.', 'Jetzt nehmen wir das andere Brett.'],
+  tryOther: ['Dann nehmen wir das andere.', 'Jetzt nehmen wir das andere Brett.'],
   reachesLong: 'Das lange reicht über beide Balken.',
   needBoards: ['Ich hole die Bretter. Wie viele brauche ich?', 'Ich hole gleich die Bretter. Wie viele brauche ich?'],
   noticeHole: ['Da ist ja noch ein Loch!', 'Oh, da ist noch Wasser!'],
   noticeLeft: (k) => (k === 1 ? ['Ein Brett ist übrig.', 'Oh, da ist ein Brett übrig.'] : [`${cap(ZAHL[k] ?? String(k))} Bretter sind übrig.`, `Oh, ${ZAHL[k] ?? k} Bretter sind übrig.`]),
-  countHole: ['Zählen wir die Plätze im Loch zusammen.', 'Zählen wir die Plätze im Loch zusammen?'],
+  countHole: ['Komm, wir zählen die Plätze im Loch.', 'Zählen wir die Plätze im Loch zusammen?'],
   placesSay: (n) => `${cap(ZAHL[n])} Plätze.`,
 
 
@@ -119,7 +119,7 @@ export default {
   floorResult: (n, long) => (long ? `Lang genug, und ${ZAHL[n]} Bretter. Das Loch ist zu.` : `${cap(ZAHL[n])} Bretter. Das Loch ist zu.`),
   holdOn: ['Jetzt können wir uns festhalten.', 'Jetzt kann man sich wieder festhalten.'],
   damageLong: ['Oh, da fehlt ein langes Stück Geländer.', 'Das Hochwasser hat ein langes Stück Geländer mitgenommen.'],
-  bundlesLong: ['Latte für Latte dauert zu lange. Wir nehmen immer gleich ein ganzes Bündel aus der Kiste.', 'Jede Latte einzeln, das dauert ewig. Wir nehmen lieber immer ein ganzes Bündel.'],
+  bundlesLong: ['Jede Latte einzeln, das dauert zu lange. Wir nehmen immer ein ganzes Bündel aus der Kiste.', 'Einzeln dauert das ewig. Wir nehmen lieber immer ein ganzes Bündel.'],
   outAgain: ['Die nehme ich wieder heraus.', 'Die kommen wieder heraus.'],
   // „Rot, blau, gelb, und noch mal, und noch mal. Das Geländer ist ganz.“
   bundleResult: (cs) => `${cap(list(cs.map((c) => F[c])))}, und noch mal, und noch mal. Das Geländer ist ganz.`,

@@ -24,7 +24,7 @@ const next = {
     little: ['{who} sagt, welche Latte als Nächste kommt. Stimmt das?', '{who} meint, diese Latte kommt jetzt. Stimmt das?'],
     middle: ['{who} sagt, welche Latte als Nächste kommt. Stimmt das?', '{who} meint, diese Latte kommt als Nächste. Stimmt das?'],
     big: ['{who} schaut auf das Geländer und sagt, welche Latte kommt. Stimmt das?', '{who} ist sicher, welche Latte als Nächste kommt. Stimmt das?'],
-    school: ['{who} behauptet zu wissen, welche Latte als Nächste kommt. Stimmt das?', '{who} sagt, das Geländer geht mit dieser Latte weiter. Stimmt das?'],
+    school: ['{who} sagt, welche Latte als Nächste kommt. Stimmt das?', '{who} sagt, das Geländer geht mit dieser Latte weiter. Stimmt das?'],
   },
 };
 
@@ -89,7 +89,7 @@ export default {
     little: ['Welches Brett ist lang genug?', 'Welches Brett reicht über das Loch?'],
     middle: ['Welches Brett ist lang genug für das Loch?', 'Schau beide an. Welches Brett reicht über das Loch?'],
     big: ['Schau dir beide Bretter genau an. Welches reicht ganz über das Loch?', 'Welches der beiden Bretter ist lang genug für das Loch?'],
-    school: ['Bevor wir es probieren: Welches der beiden Bretter reicht ganz über das Loch?', 'Vergleich die beiden Bretter. Welches ist lang genug für das Loch?'],
+    school: ['Bevor wir es hinlegen: Welches der beiden Bretter reicht ganz über das Loch?', 'Vergleich die beiden Bretter. Welches ist lang genug für das Loch?'],
   },
   'M5:predict': {
     little: ['Wie viele Bretter passen ins Loch?', 'Wie viele Bretter passen da rein?'],

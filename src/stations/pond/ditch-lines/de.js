@@ -16,21 +16,21 @@ export default {
 
   // ---------- Zwei Bretter (Eulentour ordnen.sehen, ordnen.gut)
   stickHere: ['Hier liegt ein Stock. Daran schieben wir die Bretter.', 'Mit dem Stock können wir die Bretter vergleichen.'],
-  sticksOut: 'Das Ende steht vor. So sieht man nicht, welches länger ist.',
+  sticksOut: 'Die Bretter fangen nicht gleich an. So sieht man nicht, welches länger ist.',
   nowSee: ['Jetzt sieht man es gut.', 'Jetzt sieht man, welches länger ist.'],
   boardSay: ['Das obere.', 'Das untere.'],
   thisLonger: '{@it}Das hier ist länger.',
-  tryFirst: ['{@it}Das probieren wir zuerst aus.', '{@it}Das probieren wir aus.'],
+  tryFirst: ['Wir nehmen zuerst {@it}das hier.', '{@it}Das hier legen wir zuerst hin.'],
 
 
   // ---------- Über den Graben (Eulentour brett.*)
   claimShort: ['{@it}Das reicht bestimmt.', '{@it}Das hier reicht bestimmt.'],
   claimLong: ['{@it}Das lange hier reicht hinüber.', '{@it}Das hier reicht bestimmt.'],
   reachSay: (yes) => (yes ? 'Ja, das reicht.' : 'Ich glaube, das reicht nicht.'),
-  letsTry: ['Das probieren wir aus.', 'Wir probieren es.'],
+  letsTry: ['Gut, wir legen es über den Graben.', 'Dann legen wir es hin.'],
   splash: 'Platsch!',
   thatBoard: ['{@it}Das da.', '{@it}Das hier.'],
-  bothSides: ['Das Brett muss auf beiden Seiten aufliegen.', 'Hm. Das muss hier und da drüben liegen.'],
+  bothSides: ['Das Brett muss auf beiden Seiten aufliegen.', 'Das Brett muss hier und drüben aufliegen.'],
   toStick: ['Wir schieben beide Bretter an den Stock.', 'Komm, wir legen beide an den Stock.'],
   tooShort: ['Es ist zu kurz.', 'Es reicht nicht.'],
   fishOut: ['Ich fische es raus.', 'Schnell, ich hole es aus dem Wasser.'],
@@ -54,7 +54,7 @@ export default {
   goOver: ['Dann pflücken wir dort.', '{Komm|Kommt}, wir gehen da hin.'],
   bigBunch: ['Hier sind viel mehr. Das wird ein großer Strauß.', 'Hier sind ganz viele. Das gibt einen großen Strauß.'],
   // ---------- Über die Wiese (cross-meadow.js): Der Weg zum Teich geht quer über eine Wiese.
-  meadowArrive: ['Zum Teich geht es quer über eine Wiese. Dabei wollen wir möglichst wenige Blumen zertreten.', 'Wir gehen über die Wiese zum Teich. Wir wollen so wenig Blumen wie möglich platt treten.'],
+  meadowArrive: ['Zum Teich geht es quer über eine Wiese. Wir wollen nur wenige Blumen platt treten.', 'Wir gehen über die Wiese zum Teich. Dabei passen wir auf, dass wir wenig Blumen platt treten.'],
   meadowClosing: ['Alle sind drüben, und den Blumen geht es gut. Weiter zum Teich.', 'Wir sind drüben. {Komm|Kommt}, zum Teich.'],
   claimFewer: ['Hier sind weniger Blumen. Hier gehen wir lang.', 'Hier sind weniger. Ich gehe hier lang.'],
   trodden: ['Oh nein, hier treten wir ja lauter Blumen platt!', 'Hoppla, wir treten ja Blumen platt!'],

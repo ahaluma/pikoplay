@@ -30,7 +30,7 @@ export default {
   stairsClaim: ['Fertig. Jede Stufe ist höher als die davor.', 'Fertig. Von klein nach groß.'],
   stairsSay: (yes) => (yes ? 'Ja, die Treppe passt.' : 'Nein, da stimmt etwas nicht.'),
   stairsMistake: ['Oh, die zwei hab ich vertauscht.', 'Huch, die zwei standen falsch herum.'],
-  tryIt: ['Ich probiere es aus.', 'Ich steige mal hinauf.'],
+  tryIt: ['Ich steige mal hinauf.', 'Ich klettere mal hoch.'],
   tooHigh: 'Die ist zu hoch. Da komme ich nicht hinauf.',
   smallerForward: '{@it}Die hier ist kleiner. Die kommt weiter nach vorn.',
   nowStairs: ['Jetzt ist jede Stufe einen Klotz höher.', 'Jetzt komme ich Stufe für Stufe hinauf.'],
@@ -46,7 +46,7 @@ export default {
   blocksMore: (d, mine = null) => `${mine === null ? 'Sie' : mine ? '{@it}Die hier' : '{@it}Die da'} hat ${kloetze(d)} mehr.`,
 
   // ---------- Die oberste Stufe wackelt
-  tryTop: ['Ich probiere die Treppe aus.', 'Ich klettere mal hinauf.'],
+  tryTop: ['Ich gehe mal die Treppe hoch.', 'Ich klettere mal hinauf.'],
   wobbles: ['Hoppla! Die wackelt.', 'Huch! Die fällt auseinander.'],
   rolled: (d) => (d === 1 ? 'Ein Klotz ist unter die Plattform gerollt.' : `${gross(ZAHL[d])} Klötze sind unter die Plattform gerollt.`),
   needSay: (x) => `Sie braucht ${kloetze(x)}.`,

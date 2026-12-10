@@ -48,7 +48,7 @@ export default {
     little: ['Das Tablett gehört auch zum Spiel.'],
     middle: ['Das Tablett gehört auch zum Spiel. In jede Mulde kommt eine Kugel.'],
     big: ['Zum Spiel gehört auch noch das Tablett. Auch da kommt in jede Mulde eine Kugel.'],
-    school: ['Zum Spiel gehört auch noch das Tablett. Erst wenn auch da jede Mulde eine Kugel hat, ist das Spiel vollständig.'],
+    school: ['Zum Spiel gehört auch noch das Tablett. Auch da braucht jede Mulde eine Kugel.'],
   },
   fewLeft: (m) => `Im Korb sind nur noch ${ZAHL[m]} Kugeln.`,
     missingSay: (n) => (n === 1 ? 'Eine Kugel fehlt.' : `${['', '', 'Zwei', 'Drei', 'Vier', 'Fünf'][n] ?? n} Kugeln fehlen.`),
@@ -56,7 +56,7 @@ export default {
     little: ['Unter dem Nest liegt etwas.'],
     middle: ['Da liegt noch etwas unter dem Nest.'],
     big: ['Unter dem Nest liegt noch etwas. Dahin rollen gern Kugeln.'],
-    school: ['Unter dem Nest liegt noch etwas. Der Boden ist dort etwas schief, darum rollen die Kugeln gern dorthin.'],
+    school: ['Unter dem Nest liegt noch etwas. Dahin rollen oft Kugeln.'],
   },
   onlyThese: (k) => (k === 1 ? 'Da liegt nur eine.' : `Da liegen nur ${ZAHL[k]}.`),
   fetchN: (k) => (k === 1 ? 'Ich hole eine.' : `Ich hole ${ZAHL[k]}.`),
@@ -68,8 +68,8 @@ export default {
     room: {
     little: ['Jetzt ist Platz.'],
     middle: ['Jetzt ist Platz.'],
-    big: ['Jetzt haben wir genug Platz. Aufräumen lohnt sich eben.'],
-    school: ['Jetzt haben wir genug Platz. Aufräumen ist langweilig, aber es lohnt sich.'],
+    big: ['Jetzt haben wir viel Platz.'],
+    school: ['Jetzt haben wir genug Platz zum Spielen.'],
   },
     bye: [
     [['a', 'Das war schön. Jetzt bin ich müde.'], ['p', 'Darf ich wiederkommen?'], ['a', 'Gern. Schlaf gut. Bis morgen.']],

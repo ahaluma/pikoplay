@@ -19,7 +19,7 @@ export default {
   closing: ['Dann kann es losgehen.', 'Jetzt kann unser Ausflug losgehen.', 'Auf geht’s. Wohin gehen wir heute?'],
 
   // ---------- Jemand kommt vorbei (Eulentour kommt.*, geht.*)
-  someoneComing: { little: ['{Schau|Schaut}, da kommt jemand!', 'Wer ist das?'], middle: ['{Schau|Schaut}, da kommt jemand.', 'Da kommt jemand den Weg entlang.'], big: ['{Schau|Schaut}, da kommt jemand den Weg entlang.', 'Ich sehe jemanden den Weg herunterkommen.'] },
+  someoneComing: { little: ['{Schau|Schaut}, da kommt jemand!', 'Wer ist das?'], middle: ['{Schau|Schaut}, da kommt jemand.', 'Da kommt jemand den Weg entlang.'], big: ['{Schau|Schaut}, da kommt jemand den Weg entlang.', 'Da kommt jemand den Weg herunter.'] },
   bye: ['{bye}'],
   byeVisitor: (name) => `{bye} Bis bald, ${name}.`,
   weAre: (n) => (n === 1 ? 'Einer ist da.' : `${W(n)} sind wir.`),
@@ -48,7 +48,7 @@ export default {
   tipOut: ['Ich schütte sie aufs Tuch.', 'Komm, wir schütten die Tüte aus.'],
   soMany: (k) => (k === 1 ? 'Oh, da ist eine!' : `Oh, da sind ja ${w(k)}!`),
   onlyThere: (k) => (k === 0 ? 'Oh, da ist gar keine.' : k === 1 ? 'Oh, da ist nur eine.' : `Oh, da sind nur ${w(k)}.`),
-  mistake: ['Oh, ich habe nur geraten.', 'Hoppla, da habe ich mich verfühlt.'],
+  mistake: ['Oh, ich habe nur geraten.', 'Hoppla, da habe ich mich vertan.'],
   // Die Stufe darunter: Der Gast legt die Zahl des Kindes in die Tüte.
   putIn: (k) => (k === 1 ? 'Dann lege ich eine in die Tüte.' : `Dann lege ich ${w(k)} in die Tüte.`),
   stillHere: (k) => (k === 1 ? 'Oh, da liegt noch eine.' : `Oh, da liegen noch ${w(k)}.`),
@@ -65,10 +65,10 @@ export default {
   goThatWay: ['Dann gehe ich mal da lang.', 'Hier lang?'],
   signTo: { home: 'nach Hause', pond: 'zum Teich', meadow: 'zur Wiese', playground: 'zum Spielplatz' },
   otherWay: (to) => `Da geht es ja ${to}!`,
-  signPoints: ['Das Schild zeigt doch irgendwohin.', 'Schau mal, das Schild zeigt in eine Richtung.'],
+  signPoints: ['Schau, auf dem Schild ist ein Pfeil.', 'Schau mal, das Schild zeigt in eine Richtung.'],
   sameWay: ['Schau auf den Pfeil. Welcher Weg geht in dieselbe Richtung?', 'Der Pfeil zeigt in eine Richtung. Welcher Weg geht genauso?'],
   millThere: ['Oh, da hinten ist ja die Mühle!', 'Jetzt sehe ich die Mühle!'],
-  lookAtSign: ['Schauen wir zusammen auf den Wegweiser.', 'Komm, wir schauen zusammen auf den Wegweiser.'],
+  lookAtSign: ['Wir schauen mal zusammen auf den Wegweiser.', 'Komm, wir schauen zusammen auf den Wegweiser.'],
   seeMill: ['Da hinten sieht man schon die Mühle.', 'Ganz klein da hinten steht die Mühle.'],
   thanks: ['Danke. Jetzt weiß ich es.', 'Danke! Jetzt verlaufe ich mich nicht.'],
 };

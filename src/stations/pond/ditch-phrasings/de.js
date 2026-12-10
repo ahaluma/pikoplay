@@ -17,10 +17,10 @@ export default {
   },
   // Über die Wiese: Der Weg geht über eine der zwei Wiesen, und wir wollen möglichst wenige Blumen zertreten.
   'N1-fewer:recognize': {
-    little: ['Wir wollen möglichst wenige Blumen zertreten. Wo sind weniger {things}?', 'Auf welcher Wiese sind weniger {things}? Da gehen wir drüber.'],
-    middle: ['Wir wollen so wenig Blumen wie möglich platt treten. Wo sind weniger {things}?', 'Damit wir kaum Blumen zertreten: Auf welcher Wiese sind weniger {things}?'],
+    little: ['Wir wollen nur wenige Blumen platt treten. Wo sind weniger {things}?', 'Auf welcher Wiese sind weniger {things}? Da gehen wir drüber.'],
+    middle: ['Wir wollen so wenig Blumen wie möglich platt treten. Wo sind weniger {things}?', 'Wir wollen kaum Blumen platt treten. Auf welcher Wiese sind weniger {things}?'],
     big: ['Wir gehen dort, wo wir am wenigsten Blumen zertreten. Auf welcher Wiese sind weniger {things}?', 'Auf welcher Wiese am Weg sind weniger {things}? Über die gehen wir.'],
-    school: ['Vergleich die beiden Wiesen: Wo sind weniger {things}? Da gehen wir hinüber.', 'Damit wir möglichst wenige Blumen zertreten: Auf welcher Wiese sind weniger {things}?'],
+    school: ['Vergleich die beiden Wiesen: Wo sind weniger {things}? Da gehen wir hinüber.', 'Wir wollen nur wenige Blumen platt treten. Auf welcher Wiese sind weniger {things}?'],
   },
   // Jemand zeigt auf eine Wiese und sagt, dort sind weniger: der Satz nennt keine Seite, das Zeigen zeigt sie.
   'N1-fewer:check': {

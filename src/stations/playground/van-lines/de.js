@@ -36,7 +36,7 @@ export default {
   thisMoney: ['Das Geld hier.', 'Das da.'],
   euroSay: (k) => (k === 1 ? 'Ein Euro.' : `${['Null', 'Ein', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf'][k] ?? k} Euro.`),
   moreMoney: ['Ein bisschen mehr, bitte.', 'Hm, das reicht noch nicht ganz.'],
-  stillWaiting: ['Oh, die Hand ist ja immer noch offen.', 'Da wird noch gewartet.'],
+  stillWaiting: ['Oh, die Hand ist ja immer noch offen.', 'Da fehlt noch Geld.'],
   tooMuch: ['Das ist zu viel. Hier, einer zurück.', 'Du bekommst einen Euro zurück.'],
   gotBack: ['Oh, wir haben einen zurückbekommen.', 'Oh, das war einer zu viel.'],
   thisOne: (t) => `Hier sind ${['null', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][t] ?? t} Euro.`,

@@ -4,12 +4,12 @@
 export default {
   takeUp: {
     number: ['Gut, dann {n}.', 'Okay, {n}.', 'Also {n}.'],
-    other: ['Gut, dann probieren wir es aus.', 'Okay, wir probieren es aus.', 'Dann probieren wir es aus.'],
-    doubt: ['Dann schauen wir zusammen nach.', 'Dann sehen wir mal zusammen nach.'],
+    other: ['Gut, dann machen wir das so.', 'Okay, so machen wir es.', 'Alles klar.'],
+    doubt: ['Dann schauen wir zusammen nach.', 'Gut, dann schauen wir nach.'],
   },
-  lookTogether: ['Wir schauen zusammen nach.', 'Schauen wir mal zusammen?'],
+  lookTogether: ['Komm, wir schauen zusammen.', 'Wir schauen mal zusammen hin.'],
   // Eulentour P2a.zaehl, frage.mit: das Kind zählt mit dem Finger, der Freund zählt mit.
-  countTogether: 'Wir zählen gemeinsam.',
+  countTogether: 'Komm, wir zählen zusammen.',
   countAlong: 'Zähl du, ich zähle mit.',
   askHelp: ['Stimmt das?', 'Was meinst du?', 'Hab ich recht?'],
   labels: { scene: 'Die Szene', yes: 'Ja', no: 'Nein', next: 'Weiter' },

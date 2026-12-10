@@ -48,7 +48,7 @@ export default {
   ],
   mustBeFull: ['Die Form muss voll werden.', 'Zuerst muss die Form voll Sand sein.'],
   onePart: 'Ein Eimer. Ein Teil ist voll.',
-  oneInBig: 'Ein kleiner Eimer voll ist schon im großen.',
+  oneInBig: 'Ein kleiner Eimer ist schon im großen drin.',
   theBig: 'Der große.',
   theSmall: 'Der kleine.',
   timesMore: (n) => `Noch ${mal(n)}.`,
@@ -61,7 +61,7 @@ export default {
   // ---------- Piko als Lehrerin (plans/playground-teacher-report.md, Abschnitt D)
   hardGround: 'Der Boden ist hier hart. Ich lege den alten Reifen unter die Seite, die runtergeht. Dann rumpelt es nicht.',
   bump: 'Rums! Hier ist es runtergegangen.',
-  lookWhoDown: 'Schauen wir, wer unten ist?',
+  lookWhoDown: 'Komm, wir schauen, wer unten ist.',
   downResult: (n) => (n ? `${cap(n.nom)} ist unten. ${cap(n.nom)} ist schwerer.` : 'Du bist unten. Du bist schwerer.'),
   sitWithLighter: 'Ich setze mich zu dem, der leichter ist.',
   heavierThanYou: 'Ich bin schwerer als du. Dann setzt sich Piko zu dir.',
@@ -69,7 +69,7 @@ export default {
   iSitWith: (n) => (n ? `Ich setze mich zu ${n.dat}.` : 'Ich setze mich zu dir.'),
   // Die Hilfe, wenn es nicht passt: wessen Seite unten bleibt, Piko setzt sich auf die andere Seite; ist die Form schon voll?
   alwaysDown: (mine) => (mine ? 'Meine Seite bleibt immer unten.' : 'Deine Seite bleibt immer unten.'),
-  otherSide: ['Ich setze mich mal auf die andere Seite.', 'Ich probiere die andere Seite.'],
+  otherSide: ['Ich setze mich mal auf die andere Seite.', 'Ich gehe auf die andere Seite.'],
   fullYet: ['Ist sie schon voll?', 'Ist die Form schon voll?'],
   stuckMore: 'Jetzt hängt es ja noch mehr fest.',
   thoughtIWas: 'Oh, ich dachte, ich bin schwerer.',
@@ -80,10 +80,10 @@ export default {
   secondMould: 'Zwei Kuchen brauchen wir sowieso. Ich fülle eine zweite Form mit dem anderen Eimer.',
   fasterResult: (small, big) => `${cap(ZAHL[small])} kleine Eimer, oder ${big === 1 ? 'ein großer' : `${ZAHL[big]} große`}. Mit dem großen Eimer geht es schneller.`,
   stillEmpty: 'Ein Teil ist ja noch leer.',
-  pourOnTogether: 'Schütten wir weiter und zählen zusammen? Du tippst, und ich zähle mit.',
+  pourOnTogether: 'Komm, wir schütten weiter und zählen zusammen.',
   alreadyFull: 'Die ist ja schon voll!',
   bigAlreadyFull: 'Der große ist ja schon voll!',
-  countPartsTogether: 'Zählen wir die Teile zusammen? Du tippst, und ich zähle mit.',
+  countPartsTogether: 'Komm, wir zählen die Teile zusammen.',
 
   // ---------- Weitergehen (Eulentour w.weiter.*)
   moveOn: [
