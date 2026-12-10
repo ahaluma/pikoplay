@@ -61,7 +61,7 @@ test('200 visits end, ask every question somewhere, and the floor is whole befor
     assert.ok(r.floor.hole.length >= 2 && r.floor.hole.every((i) => i >= 1 && i < 8), `seed ${seed}: ${r.floor.hole}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  assert.deepEqual([...asked].sort(), ['M1:predict', 'M5:predict', 'N11:apply', 'N18:predict']);
+  assert.deepEqual([...asked].sort(), ['M1:predict', 'M5:predict', 'N11:apply']);
 });
 
 test('as many boards come as the child says: a hole is left, or boards are left over', async () => {

@@ -22,6 +22,7 @@ import whoComesAlong from '../src/stations/crossroads/who-comes-along.js';
 import wayToMill from '../src/stations/crossroads/way-to-mill.js';
 import mendRailing from '../src/stations/brook/mend-railing.js';
 import mendFloor from '../src/stations/brook/mend-floor.js';
+import railingBundles from '../src/stations/brook/railing-bundles.js';
 import { SLIDE_SCRIPTS } from '../src/stations/playground/queue-slide.js';
 import iceCreamVan from '../src/stations/playground/ice-cream-van.js';
 import frogPond from '../src/stations/playground/frog-pond.js';
@@ -39,7 +40,7 @@ import { seeded } from '../tools/simulate.mjs';
 
 import tidyTreehouse from '../src/stations/treehouse/tidy-treehouse.js';
 import playTreehouse from '../src/stations/treehouse/play-treehouse.js';
-const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'pick-flowers': pickFlowers, 'cross-meadow': crossMeadow, 'picnic-plates': picnicPlates, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, ...SLIDE_SCRIPTS, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow, 'all-there': allThere };
+const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'share-crumbs': shareCrumbs, 'pick-flowers': pickFlowers, 'cross-meadow': crossMeadow, 'picnic-plates': picnicPlates, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'who-comes-along': whoComesAlong, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'railing-bundles': railingBundles, ...SLIDE_SCRIPTS, 'ice-cream-van': iceCreamVan, 'frog-pond': frogPond, 'seesaw-sandpit': seesawSandpit, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'build-stairs': buildStairs, 'soft-shapes': softShapes, 'soft-patterns': softPatterns, 'cross-ditch': crossDitch, meadow, 'all-there': allThere };
 
 // A player who answers by chance, as a parent trying things out might.
 const chance = (random) => (spec, first) => {

@@ -1,9 +1,11 @@
-// Mending the railing (content/model/activities.js): the bridge at the brook from Eulentour W1, the railing
-// part, kept small (docs/station-plans.md, the brook). The flood took slats out of the railing. Whoever's turn
-// it is gets the slats out of the bridge box; they are sorted by colour; then the gaps are filled after the
-// plan, or the plan stops and the row goes on, or one slat is swapped, or there are no red ones left and we
-// take other colours. Afterwards: which part comes again and again, and which slat wobbles. Then everybody
-// walks across.
+// The railing (station 7 of the flow of 10 December 2026, plans/grober-verlauf-stationen.md): the flood took
+// slats out of the railing, and it should look as it did before. Piko takes the slats that fit out of the box
+// (without a question). Then the gaps are filled after the plan, or the plan stops and the row goes on, or one
+// slat is swapped, or there are no red ones left and we take other colours. Then "Now we can hold on." and
+// everybody goes across. Sorting the slats (now in the kids' room), the loose third slat (ordinals are at the
+// slide) and which part comes again and again (now station 7c, railing-bundles.js) are struck here.
+//
+// The short frame: one line on arriving, the box stands there, the maths, one closing line, go across.
 //
 // Nobody judges an answer. Every answer plays out: a slat the child puts in stays there, a slat the child picks
 // goes in, and the railing shows whether it fits. Then somebody compares, slat by slat, and swaps what does not
@@ -16,27 +18,26 @@
 // fetches, sorts and claims; Piko never claims.
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { HAND_WAIT_MS } from '../../play/visit.js';
-import { linesFor, text as storyText, talk as storyTalk } from '../story.js';
+import { linesFor, text as storyText } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { SLATS, STAND, OFF, SLOT, PLAN, MAT, SHELF, BOX, DECK, PICTURES, SIZE, onMat, askew } from './scene.js';
+import { SLATS, STAND, OFF, SLOT, PLAN, SHELF, BOX, DECK, PICTURES, SIZE } from './scene.js';
 
-const L = () => linesFor(LINES);
-const MOVE = 360;
+export const L = () => linesFor(LINES);
+export const MOVE = 360;
 
-const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
-const talk = (ctx, key, a = ctx.friend()) => storyTalk(ctx, LINES, key, { a });
-const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
-const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
+export const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
+export const piko = (ctx) => (ctx.roles.includes(TEACHER) ? TEACHER : ctx.friend());
+export const guest = (ctx) => (ctx.roles.includes(PARTNER) ? PARTNER : ctx.friend(piko(ctx)));
 // One of several wordings (a list is picked); a sentence the speaker says of themselves stays with them.
 const one = (ctx, v) => (Array.isArray(v) ? ctx.pick(v) : v);
-const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
-const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
-const shuffle = (ctx, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const guestSays = (ctx, v) => ctx.say(guest(ctx), one(ctx, v), { keep: true });
+export const pikoSays = (ctx, v) => ctx.say(piko(ctx), one(ctx, v), { keep: true });
+export const shuffle = (ctx, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // The patterns: two colours taking turns, then three-part ones (docs/station-plans.md).
-const SHORT = [0, 1];
-const LONG = [[0, 0, 1], [0, 1, 1], [0, 1, 2]];
+export const SHORT = [0, 1];
+export const LONG = [[0, 0, 1], [0, 1, 1], [0, 1, 2]];
 
 // How the railing is broken, by the question asked; without a question to the child, by age.
 const MODE = {
@@ -51,33 +52,33 @@ const modeFor = (ctx, type) => MODE[type] ?? BY_AGE[ctx.plan.group] ?? 'copy';
 
 // ---------- Slats
 
-const colourOf = (ctx, id) => ctx.bridge.colour[id];
-async function newSlat(ctx, c, at, { small = false, from = BOX } = {}) {
+export const colourOf = (ctx, id) => ctx.bridge.colour[id];
+export async function newSlat(ctx, c, at, { small = false, from = BOX } = {}) {
   const b = ctx.bridge, id = `slat-${(b.next += 1)}`;
   b.colour[id] = c;
   await ctx.stage.add(id, small ? PICTURES.small(c) : PICTURES.slat(c), from ?? at, { size: small ? SIZE.small : SIZE.slat, layer: small ? 'front' : 'back' });
   if (from) await ctx.stage.move(id, at, MOVE);
   return id;
 }
-async function gone(ctx, id) {
+export async function gone(ctx, id) {
   await ctx.stage.move(id, BOX, MOVE);
   ctx.stage.remove(id);
   delete ctx.bridge.colour[id];
 }
 
 // A gap in the railing shows as an outline (gap:i), so the child sees where a slat goes and can drop it there.
-function markGap(ctx, i) {
+export function markGap(ctx, i) {
   if (ctx.bridge.gaps.has(i)) return null;
   ctx.bridge.gaps.add(i);
   return ctx.stage.add(`gap:${i}`, PICTURES.gap(), SLOT[i], { size: SIZE.gap, layer: 'back' });
 }
-function unmarkGap(ctx, i) {
+export function unmarkGap(ctx, i) {
   if (!ctx.bridge.gaps.delete(i)) return;
   ctx.stage.remove(`gap:${i}`);
 }
 
 // A slat into place i of the railing: from the grass, or from the box.
-async function putIn(ctx, i, id) {
+export async function putIn(ctx, i, id) {
   const b = ctx.bridge;
   b.supply = b.supply.filter((s) => s !== id);
   if (b.have[i]) await gone(ctx, b.have[i]);
@@ -86,23 +87,21 @@ async function putIn(ctx, i, id) {
   ctx.stage.change(id, PICTURES.slat(colourOf(ctx, id)));
   await ctx.stage.move(id, SLOT[i], MOVE);
 }
-const fits = (ctx, i) => ctx.bridge.have[i] && colourOf(ctx, ctx.bridge.have[i]) === ctx.bridge.want[i];
+export const fits = (ctx, i) => ctx.bridge.have[i] && colourOf(ctx, ctx.bridge.have[i]) === ctx.bridge.want[i];
 const wrongOnes = (ctx) => ctx.bridge.want.map((_, i) => i).filter((i) => ctx.bridge.have[i] && !fits(ctx, i));
 const empty = (ctx) => ctx.bridge.want.map((_, i) => i).filter((i) => !ctx.bridge.have[i]);
-const whole = (ctx) => ctx.bridge.want.every((_, i) => fits(ctx, i));
+export const whole = (ctx) => ctx.bridge.want.every((_, i) => fits(ctx, i));
 
-// The slats lying on the grass to choose from. When the slats were sorted, they come from their cloth, so the
-// sorting was good for something; otherwise out of the box.
-const sortedAt = (ctx, c) => { const m = ctx.bridge.sorting?.colours.indexOf(c) ?? -1; return m >= 0 ? MAT[m] : BOX; };
+// The slats lying on the grass to choose from: Piko takes them out of the box, without a question.
 async function lay(ctx, colours) {
-  for (const [k, c] of colours.entries()) ctx.bridge.supply.push(await newSlat(ctx, c, SHELF[k], { small: true, from: sortedAt(ctx, c) }));
+  for (const [k, c] of colours.entries()) ctx.bridge.supply.push(await newSlat(ctx, c, SHELF[k], { small: true, from: BOX }));
 }
 async function clearSupply(ctx) {
   for (const id of ctx.bridge.supply.splice(0)) await gone(ctx, id);
 }
 
 // The plan in the box lid: all of it, only the start, or none.
-async function showPlan(ctx, upto) {
+export async function showPlan(ctx, upto) {
   const b = ctx.bridge;
   for (const id of b.planIds.splice(0)) ctx.stage.remove(id);
   if (upto === 0) return;
@@ -153,7 +152,7 @@ async function build(ctx, mode) {
 
 // Somebody compares, slat by slat, and swaps what does not fit; then the gaps are filled. The first one is
 // talked about; after that it is clear what happens.
-async function sortRailing(ctx, who = ctx.shower()) {
+export async function sortRailing(ctx, who = ctx.shower()) {
   const b = ctx.bridge;
   let talked = false;
   for (const i of wrongOnes(ctx)) {
@@ -254,95 +253,6 @@ const ready = (ctx, type) => (ctx.bridge.prepared ? ctx.bridge.type === type : n
 // ---------- The events
 
 const events = {};
-
-// The slats in the box are all mixed up. Every colour goes onto its own cloth, so that we find the right slat
-// quickly when mending (Eulentour W1.sortieren). Then the guest takes the cloths to the railing, and a slat on
-// the wrong cloth shows: the guest notices it, and the child moves it.
-events['mend-railing.sort'] = {
-  async show(ctx) {
-    const b = ctx.bridge;
-    const colours = shuffle(ctx, [0, 1, 2, 3]).slice(0, ctx.plan.group === 'little' ? 2 : 3);
-    const n = colours.length === 2 ? 5 : 6;
-    const mixed = shuffle(ctx, Array.from({ length: n }, (_, k) => colours[k % colours.length]));
-    b.sorting = { colours, ids: [], on: {}, mats: colours.map((_, m) => `mat-${m}`) };
-    for (const [m, c] of colours.entries()) await ctx.stage.add(`mat-${m}`, PICTURES.mat(c), MAT[m], { size: SIZE.mat, layer: 'things' });
-    for (const [k, c] of mixed.entries()) b.sorting.ids.push(await newSlat(ctx, c, SHELF[k], { small: true }));
-    await tell(ctx, 'muddled');
-    await pikoSays(ctx, L().ownCloth);
-    return {};
-  },
-  async prepare(ctx, type) {
-    if (type === 'P1:do') return;
-    // The guest sorts; about half the time one slat ends up on the cloth next to its own (ctx.guestRight()).
-    const s = ctx.bridge.sorting, who = guest(ctx);
-    ctx.bridge.sorter = who;
-    await guestSays(ctx, L().iSort);
-    const slip = type === 'P1:check' && !ctx.guestRight() ? s.ids[0] : null;
-    ctx.bridge.sortSlip = slip;
-    for (const id of s.ids) {
-      const c = colourOf(ctx, id), m = s.colours.indexOf(c);
-      await toMat(ctx, id, id === slip ? (m + 1) % s.colours.length : m);
-    }
-  },
-  questions: {
-    'P1:do': (ctx) => ({
-      answer: {
-        kind: 'feed',
-        things: () => ctx.bridge.sorting.ids.filter((id) => !(id in ctx.bridge.sorting.on)),
-        targets: () => ctx.bridge.sorting.mats,
-        onFeed: (id, mat) => toMat(ctx, id, Number(mat.slice(4))),
-        until: () => ctx.bridge.sorting.ids.every((id) => id in ctx.bridge.sorting.on),
-      },
-      check: () => sortedRight(ctx),
-    }),
-    'P1:check': (ctx) => ({
-      who: guest(ctx), claim: ctx.pick(L().claimSorted),
-      answer: { kind: 'yesno' }, correct: sortedRight(ctx), say: (v) => L().sortedSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const s = ctx.bridge.sorting;
-    const own = (id) => s.colours.indexOf(colourOf(ctx, id));
-    // Slats still on the grass (the child stopped): the guest puts them on their cloths.
-    const loose = s.ids.filter((id) => !(id in s.on));
-    if (loose.length) {
-      await guestSays(ctx, L().iSortRest);
-      for (const id of loose) await toMat(ctx, id, own(id));
-    }
-    // The guest takes the cloths to the railing; a slat on the wrong cloth shows.
-    await guestSays(ctx, L().takeCloths);
-    const wrong = () => s.ids.filter((id) => s.on[id] !== own(id));
-    const first = wrong()[0];
-    if (first) {
-      ctx.stage.point?.(first);
-      await guestSays(ctx, L().noticeCloth(colourOf(ctx, first), s.colours[s.on[first]]));
-      await pikoSays(ctx, L().lookCloths);
-      ctx.invited = true;
-      // The child moves it onto its own cloth; after a pause, or a few tries, the guest does.
-      let tries = 0;
-      await ctx.stage.answer({
-        kind: 'feed', wait: HAND_WAIT_MS,
-        things: () => wrong(), targets: () => [...s.mats],
-        onFeed: (id, mat) => { tries += 1; return toMat(ctx, id, Number(mat.slice(4))); },
-        until: () => !wrong().length || tries >= 3,
-      });
-      if (wrong().length) {
-        await guestSays(ctx, L().toItsOwn(colourOf(ctx, wrong()[0])));
-        for (const id of wrong()) await toMat(ctx, id, own(id));
-      }
-      if (ctx.bridge.sortSlip && wrong().length === 0) await guestSays(ctx, L().mistakeMixed);
-    }
-    await pikoSays(ctx, L().sorted(s.colours));
-  },
-};
-
-async function toMat(ctx, id, m) {
-  const s = ctx.bridge.sorting;
-  s.on[id] = m;
-  const k = s.ids.filter((x) => s.on[x] === m).indexOf(id);
-  await ctx.stage.move(id, onMat(m, k), MOVE);
-}
-const sortedRight = (ctx) => ctx.bridge.sorting.ids.every((id) => ctx.bridge.sorting.on[id] === ctx.bridge.sorting.colours.indexOf(colourOf(ctx, id)));
 
 // Slats are missing in the railing. After the plan, or the plan stops, or one is swapped, or other colours.
 events['mend-railing.repair'] = {
@@ -510,131 +420,6 @@ function claimNext(ctx, type) {
   };
 }
 
-// The railing is whole again. For the next flood we keep spare slats in the box, tied in bundles: one bundle is
-// the piece that comes again and again (Eulentour W1.kern, with a practical problem, plans/brook-teacher-report.md
-// A3). The bundle the child picks, or the guest's, is laid along the railing from the left, again and again; where
-// it stops matching, the guest notices, and the right one is laid along. Then it goes into the box.
-const bundleFits = (cs, want) => want.every((c, i) => c === cs[i % cs.length]);
-// Where a bundle lies along the railing the k-th time: under its slats.
-function alongAt(k, len) {
-  const from = Math.min(k * len, SLATS - 1), to = Math.min(from + len, SLATS) - 1;
-  return { x: (SLOT[from].x + SLOT[to].x) / 2, y: SLOT[from].y + 60 };
-}
-// Lays a bundle along the railing until it stops matching (or to the end). Returns whether it matched all along.
-async function layAlong(ctx, id, cs) {
-  const want = ctx.bridge.want;
-  const bad = want.findIndex((c, i) => c !== cs[i % cs.length]);
-  const times = bad < 0 ? Math.ceil(SLATS / cs.length) : Math.floor(bad / cs.length) + 1;
-  for (let k = 0; k < times; k++) await ctx.stage.move(id, alongAt(k, cs.length), MOVE);
-  return bad < 0;
-}
-
-events['mend-railing.core'] = {
-  async show(ctx) {
-    const b = ctx.bridge;
-    if (!whole(ctx)) await sortRailing(ctx, guest(ctx));
-    const core = b.want.slice(0, b.core.length);
-    const [x, y] = [b.want[0], b.want.find((c) => c !== b.want[0])];
-    const z = b.colours.find((c) => !b.want.includes(c));
-    const key = (cs) => cs.join('');
-    const others = shuffle(ctx, [[x, y], [x, x, y], [x, y, y], [x, y, z]].filter((cs) => key(cs) !== key(core) && !bundleFits(cs, b.want))).slice(0, 2);
-    const parts = shuffle(ctx, [core, ...others]);
-    const ids = [];
-    await pikoSays(ctx, L().bundles);
-    for (const [k, cs] of parts.entries()) {
-      ids.push(`part-${k}`);
-      await ctx.stage.add(`part-${k}`, PICTURES.part(cs), SHELF[k], { size: SIZE.part, layer: 'front' });
-    }
-    // The guest's bundle for the claim: right about half the time.
-    const claim = ctx.guestRight() ? core : others[0];
-    return { core, parts, ids, claim, claimant: guest(ctx) };
-  },
-  questions: {
-    'P7:recognize': (ctx) => {
-      const f = ctx.facts;
-      return {
-        answer: { kind: 'pick', ids: [...f.ids] }, correct: f.ids[f.parts.indexOf(f.core)],
-        say: (v) => L().coreSay(f.parts[f.ids.indexOf(v)]), pointAt: (v) => v,
-      };
-    },
-    'P7:check': (ctx) => ({
-      who: ctx.facts.claimant, claim: L().claimCore(ctx.facts.claim),
-      before: () => ctx.stage.point?.(ctx.facts.ids[ctx.facts.parts.indexOf(ctx.facts.claim)]),
-      answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.core, say: (v) => L().coreClaimSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const f = ctx.facts;
-    const right = f.ids[f.parts.indexOf(f.core)];
-    // Which bundle is laid along: the child's, or the guest's after its claim (whatever the answer).
-    const tried = result?.type === 'P7:check' ? f.ids[f.parts.indexOf(f.claim)] : result?.value ?? right;
-    if (result) {
-      await guestSays(ctx, L().layAlong);
-      const ok = await layAlong(ctx, tried, f.parts[f.ids.indexOf(tried)]);
-      if (!ok) {
-        await guestSays(ctx, L().noticeBundle);
-        await ctx.stage.move(tried, SHELF[f.ids.indexOf(tried)], MOVE);
-        await pikoSays(ctx, L().layRight);
-        await layAlong(ctx, right, f.core);
-        if (result.type === 'P7:check') await guestSays(ctx, L().mistakeBundle);
-      }
-    }
-    await pikoSays(ctx, L().core(f.core));
-    // The right bundle goes into the box, for the next flood; the others are untied again.
-    for (const id of f.ids) ctx.stage.remove(id);
-  },
-};
-
-// One slat wobbles. The guest leans on the railing and feels which one: "The third from the left." Piko will
-// knock it tight, so which one is it? The child taps it, and Piko tries that slat: the loose one wobbles; another
-// one holds, the guest notices, and the child counts from the first with Piko (Eulentour W1.wackelt, asked the
-// other way round so the child answers by tapping, not reading).
-events['mend-railing.wobble'] = {
-  async show(ctx) {
-    if (!whole(ctx)) await sortRailing(ctx, guest(ctx));
-    const k = 1 + Math.floor(ctx.random() * 4);
-    const feeler = guest(ctx);
-    await ctx.say(feeler, L().feelsLoose(k), { keep: true });
-    await pikoSays(ctx, L().knockTight);
-    return { k, feeler, vars: { place: L().ordinal(k) } };
-  },
-  questions: {
-    'N11:recognize': (ctx) => {
-      const { k } = ctx.facts, b = ctx.bridge;
-      return {
-        answer: { kind: 'pick', ids: [...b.have] },
-        correct: b.have[k], say: () => L().thisOne, pointAt: (v) => v,
-      };
-    },
-  },
-  async reveal(ctx, result) {
-    const { k } = ctx.facts, b = ctx.bridge, loose = b.have[k];
-    // The slat the child chose is tried first. Another one holds.
-    const tried = result?.value;
-    if (tried && tried !== loose) {
-      ctx.stage.point?.(tried);
-      await guestSays(ctx, L().thisHolds);
-      // Counted together from the first slat: the child taps, Piko says first, second, third.
-      const who = piko(ctx);
-      ctx.byHand = true;
-      await pikoSays(ctx, L().countFromLeft);
-      const ids = b.have.slice(0, k + 1);
-      const got = await ctx.stage.answer({ kind: 'countAlong', ids, wait: HAND_WAIT_MS, onCount: (i) => ctx.stage.say(ctx.character(who), L().countOrdinal(i - 1)) });
-      if (got === null) {
-        for (const [i, id] of ids.entries()) {
-          ctx.stage.point?.(id);
-          await ctx.stage.say(ctx.character(who), L().countOrdinal(i));
-        }
-      }
-    }
-    // The loose one wobbles when Piko tries it, then she knocks it tight.
-    await ctx.stage.move(loose, askew(k), 200);
-    await ctx.stage.wait?.(400);
-    await ctx.stage.move(loose, SLOT[k], 200);
-    await pikoSays(ctx, L().wasLoose(k));
-  },
-};
-
 // ---------- Arriving and going across
 
 // The way the railing is broken today: as the first repair question the controller wants for this child
@@ -658,13 +443,10 @@ export default {
     await build(ctx, plannedMode(ctx));
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-    // The flood broke the bridge (Eulentour ankommen.*, schaden.*).
-    await talk(ctx, 'arrive');
-    await tell(ctx, ctx.bridge.mode === 'swapped' ? 'damageSwapped' : 'damage');
-    // Who gets the slats out: it rotates through everybody, the player's character too (it only asks).
-    const getter = ctx.brings('slats');
-    if (getter === 'player') await talk(ctx, 'getMine');
-    else await tell(ctx, 'get', getter);
+    // The flood broke the bridge (Eulentour schaden.*): one line, and the box stands there.
+    await tell(ctx, ctx.bridge.mode === 'swapped' ? 'damageSwapped' : 'damage', ctx.friend());
+    // Who gets the slats out: it rotates through everybody, the player's character too. No talk.
+    ctx.brings('slats');
     stage.change('box', PICTURES.boxOpen());
   },
   async end(ctx) {
@@ -672,15 +454,11 @@ export default {
     if (!whole(ctx)) await sortRailing(ctx, ctx.friend());
     await clearSupply(ctx);
     for (const id of b.planIds.splice(0)) stage.remove(id);
-    for (const id of b.sorting?.ids ?? []) stage.remove(id);
-    for (const id of b.sorting?.mats ?? []) stage.remove(id);
     stage.change('box', PICTURES.box());
-    await talk(ctx, 'moveOn');
-    // Everybody tries the bridge: it holds (Eulentour hin.haelt). The playground behind it is for another
-    // outing, so they walk back the way they came, to the signpost.
+    await tell(ctx, 'holdOn', ctx.friend());
+    // Everybody goes across: it holds (Eulentour hin.haelt). The playground behind it is for another outing, so
+    // they walk back the way they came, to the signpost.
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: DECK.middle.x - i * 70, y: DECK.middle.y }, 1600 + i * 250)));
-    await tell(ctx, 'holds');
-    await talk(ctx, 'goBack');
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.left.x - i * 120, y: OFF.left.y })));
   },
   events,
