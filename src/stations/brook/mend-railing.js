@@ -378,12 +378,12 @@ events['mend-railing.repair'] = {
         else await pikoSays(ctx, L().endFirst);
       }
     } else if (kind === 'check') {
-      // A friend's work or a friend's claim. Half of the time something does not fit.
-      const who = ctx.friend();
+      // The guest's work or the guest's claim, right about half the time (ctx.guestRight()).
+      const who = guest(ctx);
       b.claimant = who;
-      b.slip = f.coin < 0.5;
+      b.slip = !ctx.guestRight();
       if (mode === 'copy' || mode === 'transfer') {
-        await ctx.say(who, L().iPutIn);
+        await guestSays(ctx, L().iPutIn);
         const slipAt = b.missing[Math.floor(f.at * b.missing.length)];
         for (const i of b.missing) {
           const c = b.slip && i === slipAt ? b.colours.find((x) => x !== b.want[i] && (mode !== 'transfer' || x !== b.planColours[i])) : b.want[i];
@@ -400,7 +400,7 @@ events['mend-railing.repair'] = {
   questions: {
     'P2:do': (ctx) => (ready(ctx, 'P2:do') === false ? null : { answer: fillSpec(ctx), check: () => whole(ctx) }),
     'P2:check': (ctx) => (ready(ctx, 'P2:check') === false ? null : !ctx.bridge.prepared ? stub('yesno') : {
-      who: ctx.bridge.claimant, claim: L().claimLikePlan, answer: { kind: 'yesno' }, correct: !ctx.bridge.slip, say: (v) => L().right(v),
+      who: ctx.bridge.claimant, claim: L().claimLikePlan, answer: { kind: 'yesno' }, correct: !ctx.bridge.slip, say: (v) => L().likePlanSay(v),
     }),
     'P3:do': (ctx) => (ready(ctx, 'P3:do') === false ? null : { answer: fillSpec(ctx), check: () => whole(ctx) }),
     'P3:recognize': (ctx) => choose(ctx, 'P3:recognize'),
@@ -423,12 +423,12 @@ events['mend-railing.repair'] = {
       if (r === null) return stub('yesno');
       return {
         who: b.claimant, claim: L().claimWrong, before: () => ctx.stage.point?.(b.have[b.claimAt]),
-        answer: { kind: 'yesno' }, correct: b.claimAt === b.swap, say: (v) => L().right(v),
+        answer: { kind: 'yesno' }, correct: b.claimAt === b.swap, say: (v) => L().wrongSay(v),
       };
     },
     'P6:do': (ctx) => (ready(ctx, 'P6:do') === false ? null : { answer: fillSpec(ctx), check: () => whole(ctx) }),
     'P6:check': (ctx) => (ready(ctx, 'P6:check') === false ? null : !ctx.bridge.prepared ? stub('yesno') : {
-      who: ctx.bridge.claimant, claim: L().claimSame(ctx.bridge.foreign), answer: { kind: 'yesno' }, correct: !ctx.bridge.slip, say: (v) => L().right(v),
+      who: ctx.bridge.claimant, claim: L().claimSame(ctx.bridge.foreign), answer: { kind: 'yesno' }, correct: !ctx.bridge.slip, say: (v) => L().samePatternSay(v),
     }),
   },
   async reveal(ctx, result) {
@@ -445,9 +445,31 @@ events['mend-railing.repair'] = {
       // The guest puts in the slat the child picked.
       const id = result.value ?? b.supply.find((x) => colourOf(ctx, x) === b.want[b.target]);
       if (id) await putIn(ctx, b.target, id);
-    } else if (kind === 'check' && b.mode.startsWith('continue')) {
-      const c = result.mine && result.value === true ? b.claimColour : b.want[b.target];
-      await putIn(ctx, b.target, await newSlat(ctx, c, SLOT[b.target]));
+    } else if (kind === 'check') {
+      // The guest's claim. After a yes it goes on with it; after a doubt the colours are looked at first.
+      const yes = result.value === true;
+      if (b.mode.startsWith('continue')) {
+        if (!yes) await sayColours(ctx, b.have.slice(0, b.target));
+        await putIn(ctx, b.target, await newSlat(ctx, yes ? b.claimColour : b.want[b.target], SLOT[b.target]));
+        if (!yes && b.slip) await guestSays(ctx, L().mistakeMixed);
+      } else if (b.mode === 'swapped') {
+        if (yes) {
+          // The guest swaps the slat it pointed at; if that was a right one, now two break the row.
+          const i = b.claimAt, now = colourOf(ctx, b.have[i]);
+          const other = i === b.swap ? b.want[i] : b.colours[b.core.find((k) => b.colours[k] !== now)];
+          ctx.stage.point?.(b.have[i]);
+          await guestSays(ctx, L().iSwap);
+          await putIn(ctx, i, await newSlat(ctx, other, SLOT[i]));
+          two = true;
+        }
+      } else {
+        // Next to the plan it shows: the guest holds it up after a yes, Piko after a doubt.
+        if (yes) await guestSays(ctx, L().holdPlan);
+        else await pikoSays(ctx, L().pikoHoldsPlan);
+      }
+      await mendTogether(ctx, { two, mistake: yes && b.slip });
+      await rowResult(ctx);
+      return;
     } else if (result.type === 'P4:recognize' && result.value) {
       // The guest swaps the slat the child picked for another colour. If it was a right one, now two break the row.
       const i = b.have.indexOf(result.value);
@@ -484,28 +506,48 @@ function claimNext(ctx, type) {
   if (r === null) return stub('yesno');
   return {
     who: b.claimant, claim: L().claimNext(b.claimColour),
-    answer: { kind: 'yesno' }, correct: b.claimColour === b.want[b.target], say: (v) => L().right(v),
+    answer: { kind: 'yesno' }, correct: b.claimColour === b.want[b.target], say: (v) => L().nextSay(v, b.claimColour),
   };
 }
 
-// The railing is whole again. Which part comes again and again? (Eulentour W1.kern)
+// The railing is whole again. For the next flood we keep spare slats in the box, tied in bundles: one bundle is
+// the piece that comes again and again (Eulentour W1.kern, with a practical problem, plans/brook-teacher-report.md
+// A3). The bundle the child picks, or the guest's, is laid along the railing from the left, again and again; where
+// it stops matching, the guest notices, and the right one is laid along. Then it goes into the box.
+const bundleFits = (cs, want) => want.every((c, i) => c === cs[i % cs.length]);
+// Where a bundle lies along the railing the k-th time: under its slats.
+function alongAt(k, len) {
+  const from = Math.min(k * len, SLATS - 1), to = Math.min(from + len, SLATS) - 1;
+  return { x: (SLOT[from].x + SLOT[to].x) / 2, y: SLOT[from].y + 60 };
+}
+// Lays a bundle along the railing until it stops matching (or to the end). Returns whether it matched all along.
+async function layAlong(ctx, id, cs) {
+  const want = ctx.bridge.want;
+  const bad = want.findIndex((c, i) => c !== cs[i % cs.length]);
+  const times = bad < 0 ? Math.ceil(SLATS / cs.length) : Math.floor(bad / cs.length) + 1;
+  for (let k = 0; k < times; k++) await ctx.stage.move(id, alongAt(k, cs.length), MOVE);
+  return bad < 0;
+}
+
 events['mend-railing.core'] = {
   async show(ctx) {
     const b = ctx.bridge;
-    if (!whole(ctx)) await sortRailing(ctx, ctx.friend());
+    if (!whole(ctx)) await sortRailing(ctx, guest(ctx));
     const core = b.want.slice(0, b.core.length);
     const [x, y] = [b.want[0], b.want.find((c) => c !== b.want[0])];
     const z = b.colours.find((c) => !b.want.includes(c));
     const key = (cs) => cs.join('');
-    const others = shuffle(ctx, [[x, y], [x, x, y], [x, y, y], [x, y, z]].filter((cs) => key(cs) !== key(core))).slice(0, 2);
+    const others = shuffle(ctx, [[x, y], [x, x, y], [x, y, y], [x, y, z]].filter((cs) => key(cs) !== key(core) && !bundleFits(cs, b.want))).slice(0, 2);
     const parts = shuffle(ctx, [core, ...others]);
     const ids = [];
+    await pikoSays(ctx, L().bundles);
     for (const [k, cs] of parts.entries()) {
       ids.push(`part-${k}`);
       await ctx.stage.add(`part-${k}`, PICTURES.part(cs), SHELF[k], { size: SIZE.part, layer: 'front' });
     }
-    const claim = ctx.random() < 0.5 ? core : others[0];
-    return { core, parts, ids, claim, claimant: ctx.friend() };
+    // The guest's bundle for the claim: right about half the time.
+    const claim = ctx.guestRight() ? core : others[0];
+    return { core, parts, ids, claim, claimant: guest(ctx) };
   },
   questions: {
     'P7:recognize': (ctx) => {
@@ -517,63 +559,79 @@ events['mend-railing.core'] = {
     },
     'P7:check': (ctx) => ({
       who: ctx.facts.claimant, claim: L().claimCore(ctx.facts.claim),
-      answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.core, say: (v) => L().right(v),
+      before: () => ctx.stage.point?.(ctx.facts.ids[ctx.facts.parts.indexOf(ctx.facts.claim)]),
+      answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.core, say: (v) => L().coreClaimSay(v),
     }),
   },
   async reveal(ctx, result) {
     const f = ctx.facts;
-    if (!ctx.agreed) {
-      // Somebody shows it along the railing: the part, then again the part (Eulentour gel.kern2, gel.kern3).
-      const who = ctx.shower();
-      for (const id of ctx.bridge.have.slice(0, 2 * f.core.length)) ctx.stage.point?.(id);
-      await ctx.say(who, L().core(f.core));
+    const right = f.ids[f.parts.indexOf(f.core)];
+    // Which bundle is laid along: the child's, or the guest's after its claim (whatever the answer).
+    const tried = result?.type === 'P7:check' ? f.ids[f.parts.indexOf(f.claim)] : result?.value ?? right;
+    if (result) {
+      await guestSays(ctx, L().layAlong);
+      const ok = await layAlong(ctx, tried, f.parts[f.ids.indexOf(tried)]);
+      if (!ok) {
+        await guestSays(ctx, L().noticeBundle);
+        await ctx.stage.move(tried, SHELF[f.ids.indexOf(tried)], MOVE);
+        await pikoSays(ctx, L().layRight);
+        await layAlong(ctx, right, f.core);
+        if (result.type === 'P7:check') await guestSays(ctx, L().mistakeBundle);
+      }
     }
+    await pikoSays(ctx, L().core(f.core));
+    // The right bundle goes into the box, for the next flood; the others are untied again.
     for (const id of f.ids) ctx.stage.remove(id);
   },
 };
 
-// One slat wobbles. A friend leans on the railing and feels which one: "The third from the left." Which slat is
-// that? The child taps it, and that slat is tried: a wrong one holds, then somebody counts from the first to the
-// loose one (Eulentour W1.wackelt, asked the other way round so the child answers by tapping, not reading).
+// One slat wobbles. The guest leans on the railing and feels which one: "The third from the left." Piko will
+// knock it tight, so which one is it? The child taps it, and Piko tries that slat: the loose one wobbles; another
+// one holds, the guest notices, and the child counts from the first with Piko (Eulentour W1.wackelt, asked the
+// other way round so the child answers by tapping, not reading).
 events['mend-railing.wobble'] = {
   async show(ctx) {
-    const b = ctx.bridge;
-    if (!whole(ctx)) await sortRailing(ctx, ctx.friend());
+    if (!whole(ctx)) await sortRailing(ctx, guest(ctx));
     const k = 1 + Math.floor(ctx.random() * 4);
-    const feeler = ctx.friend();
-    await ctx.say(feeler, L().feelsLoose(k));
+    const feeler = guest(ctx);
+    await ctx.say(feeler, L().feelsLoose(k), { keep: true });
+    await pikoSays(ctx, L().knockTight);
     return { k, feeler, vars: { place: L().ordinal(k) } };
   },
   questions: {
     'N11:recognize': (ctx) => {
-      const { k, feeler } = ctx.facts, b = ctx.bridge;
+      const { k } = ctx.facts, b = ctx.bridge;
       return {
-        who: feeler, answer: { kind: 'pick', ids: [...b.have] },
-        correct: b.have[k], say: (v) => L().thisOne, pointAt: (v) => v,
+        answer: { kind: 'pick', ids: [...b.have] },
+        correct: b.have[k], say: () => L().thisOne, pointAt: (v) => v,
       };
     },
   },
   async reveal(ctx, result) {
-    const { k, feeler } = ctx.facts, b = ctx.bridge, loose = b.have[k];
-    const who = ctx.shower(feeler);
-    // The slat the child chose is tried first. A wrong one holds.
+    const { k } = ctx.facts, b = ctx.bridge, loose = b.have[k];
+    // The slat the child chose is tried first. Another one holds.
     const tried = result?.value;
     if (tried && tried !== loose) {
       ctx.stage.point?.(tried);
-      await ctx.say(who, L().thisHolds);
-    }
-    if (!ctx.agreed && result) {
-      // Counted from the first slat: first, second, third ...
-      for (let i = 0; i <= k; i++) {
-        ctx.stage.point?.(b.have[i]);
-        await ctx.say(who, L().countOrdinal(i));
+      await guestSays(ctx, L().thisHolds);
+      // Counted together from the first slat: the child taps, Piko says first, second, third.
+      const who = piko(ctx);
+      ctx.byHand = true;
+      await pikoSays(ctx, L().countFromLeft);
+      const ids = b.have.slice(0, k + 1);
+      const got = await ctx.stage.answer({ kind: 'countAlong', ids, wait: HAND_WAIT_MS, onCount: (i) => ctx.stage.say(ctx.character(who), L().countOrdinal(i - 1)) });
+      if (got === null) {
+        for (const [i, id] of ids.entries()) {
+          ctx.stage.point?.(id);
+          await ctx.stage.say(ctx.character(who), L().countOrdinal(i));
+        }
       }
     }
-    // The loose one wobbles when somebody tries it, then it is fixed.
+    // The loose one wobbles when Piko tries it, then she knocks it tight.
     await ctx.stage.move(loose, askew(k), 200);
     await ctx.stage.wait?.(400);
     await ctx.stage.move(loose, SLOT[k], 200);
-    await ctx.say(who, L().wasLoose(k));
+    await pikoSays(ctx, L().wasLoose(k));
   },
 };
 

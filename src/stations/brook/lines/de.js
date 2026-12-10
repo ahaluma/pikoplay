@@ -51,8 +51,8 @@ export default {
   whereWas: (old, c) => `${cap(F[c])} kommt überall hin, wo ${F[old]} war.`,
   planHere: (c) => `Auf dem Plan ist hier eine ${FE[c]}.`,
   then: (c) => `Dann kommt ${F[c]}.`,
-  claimNext: (c) => `Als Nächstes kommt ${F[c]}.`,
-  claimWrong: 'Die hier ist falsch.',
+  claimNext: (c) => `Als Nächstes kommt ${F[c]}. Die setze ich ein.`,
+  claimWrong: 'Die hier ist falsch. Die tausche ich aus.',
   claimLikePlan: 'Jetzt sieht es aus wie auf dem Plan.',
   claimSame: (c) => `Es ist das gleiche Muster, nur mit ${FEN[c]}.`,
   colourSay: (c) => `${cap(F[c])}.`,
@@ -79,6 +79,23 @@ export default {
   fillAgain: ['Setzt du Latten in die Lücken?', 'Füllst du die Lücken?'],
   iHelp: ['Ich helfe mit.', 'Ich helfe dir.'],
   mistakeMixed: ['Ach, die habe ich verwechselt.', 'Hoppla, die habe ich verwechselt.'],
+  // Die Antwort des Kindes auf die Behauptungen des Gastes, von der Spielfigur gesagt.
+  likePlanSay: (yes) => (yes ? 'Ja, es sieht aus wie auf dem Plan.' : 'Ich glaube, es sieht nicht aus wie auf dem Plan.'),
+  samePatternSay: (yes) => (yes ? 'Ja, es ist das gleiche Muster.' : 'Ich glaube, es ist nicht das gleiche Muster.'),
+  nextSay: (yes, c) => (yes ? `Ja, als Nächstes kommt ${F[c]}.` : `Ich glaube, als Nächstes kommt nicht ${F[c]}.`),
+  wrongSay: (yes) => (yes ? 'Ja, die ist falsch.' : 'Ich glaube, die ist nicht falsch.'),
+  coreClaimSay: (yes) => (yes ? 'Ja, das kommt immer wieder.' : 'Ich glaube, das kommt nicht immer wieder.'),
+  holdPlan: ['Ich halte den Plan daneben. Schau!', 'Schau, ich halte den Plan neben das Geländer.'],
+  pikoHoldsPlan: 'Ich halte den Plan unter das Geländer.',
+  // Die Bündel mit Ersatzlatten für das nächste Hochwasser (P7).
+  bundles: ['Für das nächste Hochwasser legen wir Ersatzlatten in die Kiste, in Bündeln. Ein Bündel soll das Stück sein, das immer wiederkommt.', 'Wir binden Ersatzlatten zu Bündeln, für das nächste Hochwasser. Ein Bündel soll das Stück sein, das immer wiederkommt.'],
+  layAlong: ['Ich lege es am Geländer an.', 'Ich halte es ans Geländer.'],
+  noticeBundle: ['Hier passt es nicht.', 'Oh, hier passt es nicht mehr.'],
+  layRight: 'Wir legen das hier an.',
+  mistakeBundle: ['Ach, ich habe das falsche gebunden.', 'Hoppla, mein Bündel war das falsche.'],
+  // Die wackelnde Latte (N11).
+  knockTight: 'Die klopfe ich fest.',
+  countFromLeft: 'Zählen wir zusammen, von links? Du tippst, und ich zähle mit.',
   // Die Ergebnisse, nach jeder Antwort gesagt.
   rowThen: (cs, c) => `${cap(cs.map((x) => F[x]).join(', '))}. Dann kommt ${F[c]}.`,
   atEnd: (cs, c) => `${cap(cs.map((x) => F[x]).join(', '))}. Ans Ende kommt ${F[c]}.`,
@@ -87,7 +104,7 @@ export default {
 
   // ---------- Immer wieder (Eulentour gel.kern2, gel.kern3)
   coreSay: (cs) => `${cap(list(cs.map((c) => F[c])))}.`,
-  claimCore: (cs) => `${cap(list(cs.map((c) => F[c])))}, immer wieder.`,
+  claimCore: (cs) => `Ich habe schon eins gebunden. ${cap(list(cs.map((c) => F[c])))}, immer wieder.`,
   core: (cs) => (cs.length === 2
     ? `${cap(F[cs[0]])} und ${F[cs[1]]}. Dann wieder ${F[cs[0]]} und ${F[cs[1]]}.`
     : `${cap(list(cs.map((c) => F[c])))}. Dann wieder von vorn.`),
@@ -95,7 +112,7 @@ export default {
   // ---------- Die Latte wackelt (Eulentour gel.wackelt, gel.ichTe, gel.te, gel.locker)
   feelsLoose: (i) => `Da wackelt eine, wenn ich mich anlehne. Die ${TE[i]} von links wackelt.`,
   thisOne: 'Die hier.',
-  thisHolds: 'Die hier hält.',
+  thisHolds: ['Die wackelt ja gar nicht.', 'Die hier hält.'],
   countOrdinal: (i) => `Die ${TE[i]}.`,
   wasLoose: (i) => `Die ${TE[i]} war locker. Jetzt hält sie.`,
 
@@ -140,5 +157,4 @@ export default {
     [['a', 'Jetzt können alle wieder zum Spielplatz.'], ['p', 'Und wohin gehen wir?'], ['a', 'Zurück zum Wegweiser. Dann sehen wir weiter.']],
   ],
 
-  right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 };

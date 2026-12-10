@@ -143,17 +143,18 @@ test('in German everything said is German, with no placeholder left', async () =
   }
 });
 
-test('which slat wobbles: the child taps a slat; a wrong one is tried and holds, then somebody counts from the first', async () => {
+test('which slat wobbles: the child taps a slat; a wrong one is tried and holds, then the child counts from the first with Piko', async () => {
   const q = activity.events.find((e) => e.id === 'mend-railing.wobble').questions[0];
   let held = 0;
   for (let seed = 1; seed <= 60; seed++) {
     // The fake child taps the first slat, which never wobbles (the loose one is the second to the fifth).
     const r = await run(seed, { first: q });
     const texts = r.stage.log.filter((l) => l.text).map((l) => l.text);
-    const i = texts.indexOf('This one holds.');
+    const i = texts.findIndex((t) => LINES.en.thisHolds.includes(t));
     if (i < 0) continue;
     held += 1;
-    assert.equal(texts[i + 1], 'First.', `seed ${seed}: ${texts.slice(i, i + 3)}`);
+    assert.equal(texts[i + 1], LINES.en.countFromLeft, `seed ${seed}: ${texts.slice(i, i + 3)}`);
+    assert.equal(texts[i + 2], 'First.', `seed ${seed}: ${texts.slice(i, i + 3)}`);
   }
   assert.ok(held > 0);
 });

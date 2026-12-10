@@ -55,6 +55,11 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   not fit and the child puts slats in again by hand. The result is said after every answer ("Red, blue, red, blue.
   Then comes red."). The guest fetches the next slat, and the last slat goes in first because it holds the railing
   at the post.
+- **Mending the railing, second part:** the repair's claims are the guest's only, right about half the time
+  (it puts the slats in and holds the plan next to the railing, says which colour comes next and puts it in, or
+  swaps the slat it says is wrong, so a wrong claim makes two break the row); spare slats are tied in bundles for
+  the next flood, and the chosen bundle is laid along the railing; the guest feels the loose slat, Piko knocks it
+  tight, and when the child picked another one they count from the left together.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
@@ -65,7 +70,7 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 ## Next
 
 1. **Piko as teacher** ([concept](concept.md#who-says-what-piko-the-guest-and-the-player)), in small PRs:
-   the list of every question and the shared reaction logic are done; the pond, the crossroads with the meadow and the picnic are done, and the brook's railing has begun (sorting and the repair by hand and by picking); next the railing's claims, the bundles and the wobbly slat, then the floor, then station by station,
+   the list of every question and the shared reaction logic are done; the pond, the crossroads with the meadow and the picnic are done, and the brook's railing is done; next the brook's floor, then station by station,
    each with a report first (crossroads with meadow, picnic, brook, playground, home): every question as a practical
    problem with a visible ending, the guest noticing and naming its mistake, Piko's remaining claims moved to the
    guest, and the scripts' `ctx.agreed` checks removed; then the treehouse with the guest; then docs, tests and
