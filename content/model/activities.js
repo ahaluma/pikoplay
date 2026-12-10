@@ -374,9 +374,9 @@ export default [
     ],
   },
   {
-    // When is it my turn (station 8 of the flow of 10 December 2026, 8a and 8b merged)? Who slides first? Up: somebody
-    // makes room, stand in the third place or between two. Then who slides second, or which place is the
-    // guest in (so when does it slide)? After a tap that does not fit: who is right at the front, then Piko points
+    // When is it my turn (station 8 of the flow of 10 December 2026, 8a and 8b merged)? We queue up at the back
+    // first (you always join at the back; decided 10 December 2026, so making room and "stand between" are struck),
+    // then the places: who slides first? Who slides second, or which place is the guest in (so when does it slide)? After a tap that does not fit: who is right at the front, then Piko points
     // at the first and the child counts on.
     // Everybody slides in order: "First the rabbit, then the mouse, then you."
     id: 'slide-turn',
@@ -387,7 +387,7 @@ export default [
     guests: [1, 1],
     ranges: [3, 5, 10],
     occasions: ['Everybody wants to slide. When is it our turn?', 'Some are waiting at the slide already. We wait for our turn.'],
-    orders: [['slide-turn.front', 'slide-turn.join', 'slide-turn.move-up']],
+    orders: [['slide-turn.front', 'slide-turn.move-up']],
     parents: {
       why: 'A line has a front: first, second, third. Whoever knows the places knows when it is their turn.',
       tip: 'When you queue at the bakery or the slide, ask: Which place are we in? Who goes before us?',
@@ -395,11 +395,9 @@ export default [
     open: [{ id: 'slide-turn.slide', what: 'Everybody slides down in order, the player\'s character too.' }],
     end: 'everybody slid',
     events: [
-      { id: 'slide-turn.front', what: 'Children of the playground wait on the steps. Who is first, at the top? The guest calls them.',
+      { id: 'slide-turn.front', what: 'Children of the playground wait on the steps, and we queue up behind them. Who is first, at the top? The guest calls them.',
         questions: ['N11:recognize'], layout: 'row' },
-      { id: 'slide-turn.join', what: 'Up: we join the line. Somebody makes room (the third place, between two), and we go into the room.',
-        questions: ['N11:do', 'S2:do'], layout: 'row' },
-      { id: 'slide-turn.move-up', what: 'Everybody slides in order from the top. Who slides second (the red mat is for them)? Or the guest says its place, and so when it slides.',
+      { id: 'slide-turn.move-up', what: 'Everybody slides in order from the top. Who slides second (they can get ready)? Or the guest says its place, and so when it slides.',
         questions: ['N11:recognize', 'N11:check'], layout: 'row', required: true },
     ],
   },

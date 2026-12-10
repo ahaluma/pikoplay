@@ -1,9 +1,9 @@
 // The slide on the playground (stations 8a to 8c of the flow of 10 December 2026, plans/grober-verlauf-stationen.md
 // in the project files): two small visits around one line of children waiting on the steps. Everybody slides on
 // a mat from the box at the foot of the ladder, and at the end everybody slides, one after the other.
-//   8 "When is it my turn?" (slide-turn, 8a and 8b merged): who is first (the guest calls them); up (when the
-//      child is ready for it), somebody makes room and we stand in the third place or between two children; then who slides as the
-//      second (or the child's own place), or the guest's place in the line: everybody slides in order and the child
+//   8 "When is it my turn?" (slide-turn, 8a and 8b merged): we queue up at the back first (you always join at
+//      the back), then the places: who is first (the guest calls them); then who slides as the second (or the
+//      child's own place), or the guest's place in the line: everybody slides in order and the child
 //      taps along. After a tap that does not fit the help comes in levels (plans/hauptaufgabe-stufen-konzept.md):
 //      1. the guest asks who is right at the front, 2. Piko points at the first and the child counts on.
 //      The hat the wind blows off is struck.
@@ -34,10 +34,6 @@ const TALK = table('talk');
 const talkLines = () => TALK[language()] ?? TALK[SOURCE];
 // The places in the line the questions name: up to the fifth (docs/station-plans.md).
 const MOST_PLACE = 4;
-// Standing in a given place or between two children is the level up: it comes when the plan for this child holds
-// one of its questions (the controller picks them by what the child is ready for).
-const JOIN = ['N11:do', 'S2:do'];
-const joinPlanned = (ctx) => (ctx.plan.questions ?? []).some((q) => JOIN.includes(ctx.model.question[q]?.type));
 
 const tell = (ctx, key, who = null) => (who ? ctx.say(who, storyText(ctx, LINES, key)) : ctx.anyone(storyText(ctx, LINES, key)));
 const shuffle = (ctx, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -107,11 +103,11 @@ function walkWith(ctx, c, to, ms) {
   const matMs = from ? Math.max(700, Math.hypot(held.x - from.x, held.y - from.y) * 1.6) : ms;
   return Promise.all([ctx.stage.walk(c, to, ms), mat ? ctx.stage.move(mat, held, matMs) : null]);
 }
-// A new mat out of the box (the red one is colour 9). held: it is already in somebody's hands.
-async function newMat(ctx, at, colour = null, { held = false } = {}) {
+// A new mat out of the box.
+async function newMat(ctx, at) {
   const q = ctx.q, id = `mat-${(q.next += 1)}`;
-  await ctx.stage.add(id, STEP_PICTURES.mat(colour ?? q.next % 4), held ? at : BOX, { size: STEP_SIZE.mat, layer: 'front' });
-  if (!held) await ctx.stage.move(id, at, 350);
+  await ctx.stage.add(id, STEP_PICTURES.mat(q.next % 4), BOX, { size: STEP_SIZE.mat, layer: 'front' });
+  await ctx.stage.move(id, at, 350);
   return id;
 }
 // Somebody in the line gets a mat from the box (at the mats, they then climb up).
@@ -123,7 +119,7 @@ async function giveMat(ctx, c) {
 // One of us takes a mat from the box before joining the line, where they stand (nobody goes up without one).
 async function armUp(ctx, c) {
   const q = ctx.q, role = roleOf(ctx, c);
-  if (q.mats.has(c)) return;
+  if (!q.climb || q.mats.has(c)) return;
   q.mats.set(c, await newMat(ctx, HELD(STAND[role] ?? BOX)));
 }
 // Somebody leaves with their mat, or slid down on it: the mat goes too.
@@ -143,7 +139,7 @@ async function slideDown(ctx, c, { again = false } = {}) {
   await walkWith(ctx, c, TOP, 600);
   await walkWith(ctx, c, BOTTOM, 500);
   if (isKid(ctx, c) && again) {
-    // A child of the playground runs round with its mat and queues up again at the back (before we all slide
+    // A child of the playground runs round (with its mat, if it has one) and queues up again at the back (before we all slide
     // at the end).
     await stage.say(c, ctx.pick(L().again));
     q.line.push(c);
@@ -443,92 +439,6 @@ async function matsFor(ctx, result, n, count) {
   await pikoSays(ctx, L().matsResult(n));
 }
 
-// The friends join the line. Somebody makes room in it: can you stand in the third place, or between the fox and
-// the hedgehog? (plans/playground-teacher-report.md, A7; Eulentour r.komm, r.stell, r.zwischen, r.vor) The child's
-// character goes where the child tapped. A place somebody stands in: it stands beside it, the guest notices, the
-// places are counted from the top (or Piko shows who stands on each side), and the child taps the room again.
-events['slide-turn.join'] = {
-  async show(ctx) {
-    const { q } = ctx;
-    await tell(ctx, 'weJoin');
-    if (ctx.roles.includes('guest')) {
-      await armUp(ctx, ctx.character('guest'));
-      q.line.push(ctx.character('guest'));
-      await walkWith(ctx, ctx.character('guest'), q.spot[q.line.length - 1], 1400);
-    }
-    // Where somebody makes room: a place with somebody in front, up to the fifth. The youngest are asked to stand
-    // in front of somebody, at the front of the line; so is everybody when only one waits.
-    const n = q.line.length;
-    const front = ctx.plan.group === 'little' || n < 2;
-    const gap = front ? 0 : 1 + Math.floor(ctx.random() * Math.min(MOST_PLACE, n - 1));
-    return { gap, front };
-  },
-  async prepare(ctx, type) {
-    ctx.q.joinType = type;
-    await makeRoom(ctx);
-  },
-  questions: {
-    'N11:do': (ctx) => ({
-      childOnly: true, vars: { place: L().placeName(ctx.facts.gap) },
-      answer: { kind: 'pick', ids: placesToTap(ctx) },
-      correct: markId(ctx.facts.gap), say: () => L().standHere, pointAt: (v) => v,
-    }),
-    'S2:do': (ctx) => ({
-      childOnly: true, vars: { place: roomWords(ctx, L().inFrontOf, L().between) },
-      answer: { kind: 'pick', ids: placesToTap(ctx) },
-      correct: markId(ctx.facts.gap), say: () => L().standHere, pointAt: (v) => v,
-    }),
-  },
-  async reveal(ctx, result) {
-    const { q } = ctx, f = ctx.facts, type = q.joinType ?? 'N11:do';
-    const placeOf = (v) => (v ? Number(String(v).split(':')[1]) : f.gap);
-    const tapped = placeOf(result?.value);
-    // The child's character takes a mat from the box before it goes to the line.
-    await armUp(ctx, me(ctx));
-    if (tapped !== f.gap) {
-      await walkWith(ctx, me(ctx), besideSpot(q.spot[Math.min(tapped, q.spot.length - 1)]), 1300);
-      await guestSays(ctx, L().noRoom);
-      if (type === 'N11:do') await countPlaces(ctx, piko(ctx), f.gap);
-      else {
-        if (f.gap > 0) ctx.stage.point?.(q.line[f.gap - 1]);
-        ctx.stage.point?.(q.line[f.gap]);
-      }
-      ctx.stage.point?.(markId(f.gap));
-      await pikoSays(ctx, type === 'N11:do' ? L().hereIs(f.gap) : roomWords(ctx, L().roomInFront, L().roomBetween));
-      // The child taps the room again; after a while without a tap, the guest shows the way.
-      const again = await ctx.stage.answer({ kind: 'pick', ids: placesToTap(ctx), wait: HAND_WAIT_MS });
-      if (placeOf(again ?? markId(-1)) !== f.gap) await guestSays(ctx, L().comeHere);
-    }
-    q.line.splice(f.gap, 0, me(ctx));
-    await walkWith(ctx, me(ctx), q.spot[f.gap], 1300);
-    q.gapOpen = false;
-    await pikoSays(ctx, type === 'N11:do' ? L().nowInPlace(f.gap) : roomWords(ctx, L().nowInFront, L().nowBetween));
-    await joinPiko(ctx);
-  },
-};
-
-// The words for the room, by the two who stand round it: "in front of the fox", "between the fox and the hedgehog".
-function roomWords(ctx, inFront, between) {
-  const { gap, front } = ctx.facts, line = ctx.q.line;
-  const after = line[gap] === me(ctx) ? line[gap + 1] : line[gap];
-  return front || gap === 0 ? inFront(nameOf(after)) : between(nameOf(line[gap - 1]), nameOf(after));
-}
-
-// The places the child can tap when somebody made room: every place in the line and the room.
-const placesToTap = (ctx) => Array.from({ length: ctx.q.line.length + 1 }, (_, i) => markId(i));
-
-// Somebody in the line steps back and makes room at the gap; whoever is now behind it waves.
-async function makeRoom(ctx) {
-  const { q } = ctx, gap = ctx.facts.gap;
-  if (q.gapOpen) return;
-  q.gapOpen = true;
-  await Promise.all(q.line.slice(gap).map((c, i) => walkWith(ctx, c, q.spot[gap + 1 + i], 700)));
-  await addMarks(ctx, q.line.length + 1);
-  const waver = q.line[gap];
-  if (isKid(ctx, waver)) await ctx.stage.say(waver, ctx.pick(L().comeHere));
-  else await ctx.say(roleOf(ctx, waver), ctx.pick(L().comeHere));
-}
-
 // The player's character joins at the back, then Piko right behind it.
 async function joinBack(ctx) {
   const { q } = ctx;
@@ -558,14 +468,14 @@ async function joinPiko(ctx) {
   await walkWith(ctx, piko, q.spot[q.line.length - 1], 1400);
 }
 
-// The last scene: everybody slides, one after the other from the top. Whoever slides second gets the red mat:
+// The last scene: everybody slides, one after the other from the top. Whoever slides second can get ready:
 // who will slide second? Or the guest says which place it is in, and so when it slides (plans/playground-teacher-
 // report.md, A10, decided 10 December 2026; Eulentour r.wievielte, r.ichStelle). Then everybody slides in order
 // and Piko says the places as they go, the child tapping along.
 events['slide-turn.move-up'] = {
   async show(ctx) {
     const { q } = ctx;
-    // Whoever has not joined yet (no room was made) joins at the back now.
+    // Whoever has not joined yet joins at the back now.
     await joinAll(ctx);
     await tell(ctx, 'movesUp');
     // The place asked about: the child's own in half of the visits, otherwise another, second to fifth.
@@ -579,10 +489,8 @@ events['slide-turn.move-up'] = {
     return { t, g, claimed, vars: { place: L().slideAs(t) } };
   },
   async prepare(ctx, type) {
-    if (type === 'N11:recognize') {
-      await guestSays(ctx, L().redMat(ctx.facts.t));
-      ctx.q.red = await newMat(ctx, { x: BOX.x - 40, y: BOX.y - 40 }, 9);
-    }
+    // Whoever slides in the place asked about can get ready (the practical problem of the question).
+    if (type === 'N11:recognize') await pikoSays(ctx, L().getReady(ctx.facts.t));
   },
   questions: {
     'N11:recognize': (ctx) => (ctx.facts.t >= 1 ? {
@@ -619,16 +527,17 @@ events['slide-turn.move-up'] = {
       await pikoSays(ctx, L().guestSlid(nameOf(guestC), g));
       return;
     }
-    // The red mat goes to whoever the child tapped. When the second one's turn comes and somebody else holds it,
-    // the guest notices and it is passed over before they slide.
+    // Whoever the child tapped gets ready to slide (the child's own character only nods). When it is not the one
+    // in that place, the child taps again, with more help each time: 1. the guest asks who is right at the front;
+    // 2. Piko points at the first, and the child counts on from there. Then everybody slides in order.
     let tapped = result?.value && q.line.includes(result.value) ? result.value : q.line[t];
     const second = q.line[t];
-    // How the guest names somebody: itself as "I", the child's character as "you", the others by name.
-    const g0 = ctx.roles.includes('guest') ? ctx.character('guest') : null;
-    const who = (c) => (c === g0 ? 'self' : c === me(ctx) ? 'you' : nameOf(c));
-    if (q.red) await ctx.stage.move(q.red, HELD(q.spot[q.line.indexOf(tapped)]), 600);
-    // Somebody else holds the red mat: the child taps again, with more help each time. 1. The guest asks who is
-    // right at the front; 2. Piko points at the first, and the child counts on from there.
+    const getsReady = async (c) => {
+      if (c === me(ctx)) return;
+      if (isKid(ctx, c)) await ctx.stage.say(c, ctx.pick(L().imReady));
+      else await ctx.say(roleOf(ctx, c), ctx.pick(L().imReady));
+    };
+    if (result?.type === 'N11:recognize') await getsReady(tapped);
     if (result?.type === 'N11:recognize' && tapped !== second) {
       ctx.stage.point?.(q.line[0]);
       await guestSays(ctx, L().whoFront);
@@ -637,7 +546,7 @@ events['slide-turn.move-up'] = {
         tapped = again;
         await ctx.say('player', sayWho(ctx, again));
         await pikoSays(ctx, takeUp(ctx, again));
-        if (q.red) await ctx.stage.move(q.red, HELD(q.spot[q.line.indexOf(tapped)]), 600);
+        await getsReady(tapped);
       }
       if (tapped !== second) {
         await ctx.lookTogether();
@@ -646,22 +555,9 @@ events['slide-turn.move-up'] = {
         ctx.invited = true;
         await countPlaces(ctx, piko(ctx), t);
         await pikoSays(ctx, second === me(ctx) ? L().youAre(t) : L().isInPlace(nameOf(second), t));
-        tapped = second;
-        if (q.red) await ctx.stage.move(q.red, HELD(q.spot[t]), 600);
       }
     }
-    await slideInOrder(ctx, {
-      at: async (i, c) => {
-        if (i !== t || !q.red) return;
-        if (tapped !== c) {
-          await guestSays(ctx, L().redIsWith(who(c), who(tapped)));
-          await ctx.stage.move(q.red, HELD(q.spot[0]), 500);
-        }
-        if (q.mats.has(c)) { await ctx.stage.move(q.mats.get(c), BOX, 400); dropMat(ctx, c); }
-        q.mats.set(c, q.red);
-        q.red = null;
-      },
-    });
+    await slideInOrder(ctx);
     await pikoSays(ctx, second === me(ctx) ? L().youSlid(t) : L().slidAs(nameOf(second), t));
   },
 };
@@ -671,8 +567,6 @@ events['slide-turn.move-up'] = {
 // a tap Piko goes on alone. at(i, c): what happens before the one in place i slides.
 async function slideInOrder(ctx, { at = async () => {}, byHand = ctx.byHand } = {}) {
   const q = ctx.q, who = piko(ctx), all = [...q.line];
-  // Whoever has no mat yet takes one from the box.
-  for (const c of all) if (!q.mats.has(c)) await giveMat(ctx, c);
   let done = 0;
   const next = async () => {
     const c = q.line[0];
@@ -704,13 +598,12 @@ for (const [id, scene] of Object.entries(events)) {
 // The three slide stations of the flow of 10 December 2026 share the slide, the line and the frame; each plays its
 // own scenes. must: the scenes the visit keeps room for. joined: the friends are in the line from the start (at the
 // back, without a question). why: Piko says that everybody slides on a mat (the problem of station 8c). climb: the
-// children of the playground wait at the foot of the steps without a mat and climb up once they hold one; at the
-// other slide stations they already stand on the steps, each with their mat.
+// children of the playground wait at the foot of the steps without a mat and climb up once they hold one; the
+// other slide station has no mats at all.
 const STATIONS = {
-  // 8: when is it my turn? Who slides first; up, stand in the third place or between two children; then
-  // who slides as the second, or the guest's place in the line. The friends join at the back from the start when
-  // nobody will make room for them.
-  'slide-turn': { scenes: ['slide-turn.front', 'slide-turn.join', 'slide-turn.move-up'], must: ['slide-turn.move-up'], joined: (ctx) => !joinPlanned(ctx), ups: ['slide-turn.join'], upFor: joinPlanned },
+  // 8: when is it my turn? We queue up at the back first (you always join at the back), then: who slides first;
+  // who slides as the second, or the guest's place in the line.
+  'slide-turn': { scenes: ['slide-turn.front', 'slide-turn.move-up'], must: ['slide-turn.move-up'], joined: true },
   // 8c: a mat for everybody in the line. How many are in it; one slides, one comes.
   'slide-mats': { scenes: ['slide-mats.mats', 'slide-mats.go', 'slide-mats.come'], must: ['slide-mats.mats'], joined: false, why: true, climb: true, ups: ['slide-mats.go', 'slide-mats.come'] },
 };
@@ -736,7 +629,6 @@ function slideScript(activity) {
       if (!must.includes(event) && q.played.length >= (ctx.plan.most ?? 5) - must.length) return true;
       return ({
         'slide-turn.move-up': () => !q.line.includes(me(ctx)) || q.line.length < 2,
-        'slide-turn.join': () => q.line.includes(me(ctx)),
         'slide-turn.front': () => !isKid(ctx, q.line[0]),
         'slide-mats.go': () => kidsWaiting(ctx).length < 2,
         'slide-mats.come': () => kidsWaiting(ctx).length > 5,
@@ -748,8 +640,8 @@ function slideScript(activity) {
       const n = stepsFor(w.steps ?? ctx.plan.setup?.range ?? 3);
       ctx.q = {
         n, spot: lineSpots(n), foot: footSpots(n), line: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c))), marks: 0, down: [],
-        gapOpen: false, joinType: null, stacks: [], stepMarks: false,
-        mats: new Map(), pile: [], next: 0, hat: false, red: null, allSlid: false, played: [], climb: Boolean(st.climb),
+        stacks: [], stepMarks: false,
+        mats: new Map(), pile: [], next: 0, hat: false, allSlid: false, played: [], climb: Boolean(st.climb),
       };
       stage.backdrop();
       await buildSteps(ctx);
@@ -760,7 +652,6 @@ function slideScript(activity) {
       for (let i = 0; i < w.waiting; i++) {
         const c = await newKid(ctx, ctx.q.climb ? ctx.q.foot[i] : ctx.q.spot[i]);
         ctx.q.line.push(c);
-        if (!ctx.q.climb) ctx.q.mats.set(c, await newMat(ctx, HELD(ctx.q.spot[i]), null, { held: true }));
       }
       for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
       await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
@@ -771,7 +662,11 @@ function slideScript(activity) {
         ctx.stage.point?.('mat-box');
         await pikoSays(ctx, L().matsWhy[ctx.q.n % L().matsWhy.length]);
       }
-      if (typeof st.joined === 'function' ? st.joined(ctx) : st.joined) await joinAll(ctx);
+      // When is it my turn: we queue up at the back first, and only then the places are talked about.
+      if (st.joined) {
+        await tell(ctx, 'weJoin');
+        await joinAll(ctx);
+      }
     },
     async end(ctx) {
       const { stage, q } = ctx;
@@ -780,8 +675,8 @@ function slideScript(activity) {
         const c = ctx.character(r);
         if (ctx.roles.includes(r) && !q.line.includes(c) && !q.down.includes(c)) { await armUp(ctx, c); q.line.push(c); await walkWith(ctx, c, spotFor(ctx, c), 1200); }
       }
-      // Whoever has no mat yet takes one from the box (and climbs up).
-      for (const c of [...q.line]) if (!q.mats.has(c)) await giveMat(ctx, c);
+      // At the mats, whoever has no mat yet takes one from the box (and climbs up).
+      if (q.climb) for (const c of [...q.line]) if (!q.mats.has(c)) await giveMat(ctx, c);
       while (q.line.length) {
         const c = q.line[0];
         if (c === me(ctx)) await ctx.anyone(L().yourTurn);

@@ -128,21 +128,6 @@ test('the numbers stay small: at most five wait, and the places asked are up to 
   }
 });
 
-test('the child\'s character goes to the place the child taps; then somebody counts from the top', async () => {
-  let counted = 0, asked = 0;
-  for (let seed = 1; seed <= 60; seed++) {
-    // The child taps the place at the front, which is taken.
-    const answer = (spec, first) => (spec.kind === 'pick' && spec.ids[0]?.startsWith('place:') ? spec.ids[0] : first(spec));
-    const { stage, asked: q } = await run(seed, { id: 'slide-turn', answer, first: 'N11:do', age: 6 });
-    if (!q.includes('N11:do')) continue;
-    asked += 1;
-    const text = said(stage);
-    if (text.some(startsCheck) && text.includes('First.') && text.some((t) => /^Here's the (second|third|fourth|fifth) place\.$/.test(t))) counted += 1;
-  }
-  assert.ok(asked > 0, 'N11:do never asked');
-  assert.ok(counted > 0, 'nobody counted from the top');
-});
-
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
