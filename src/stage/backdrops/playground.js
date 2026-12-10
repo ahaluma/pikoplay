@@ -70,7 +70,7 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'counter:4' a scoop on the seller's tray            'chain:3'  the fourth ring of the chain (of 7)
 //   'hook:0', 'hook:1'  the chain's ends                'loose:1'  a spare ring on the counter
 //   'bench:2'   in front of the bench                   'treat:2'  the ice cream of whoever stands there
-//   'bin'       the bin by the bench
+//   'bin'       the bin by the bench                    'served:1'  whoever was served, in front of the van
 //   'pad:4'     the lily pad with the 4 (of 0 to 10)       'pad5:4'   the same when the pads go from 0 to 5
 //   'buzz'      where a fly comes from (top right)          'wind:0', 'wind:1'  where a leaf blows from, and to
 //   'seesaw'    the seesaw's pivot                          'ride:0:down'  whoever sits on side 0 (left) when it is
@@ -86,7 +86,7 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //               the 5 steps; 'onpile:5:3' standing on top of that tower when it has 3 blocks
 //   'box'       the box at the foot of the ladder with the mats and the spare blocks
 //   'left', 'right'   outside the picture
-export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
+export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'served', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
 export const RINGS = 7;
 const RIDE_Y = { level: 0, down: 1, up: -1 };
 function ride(parts) {
@@ -134,13 +134,14 @@ export function place(name, L) {
   if (a === 'box' && b === undefined) return field(SLIDE.ladder + 1.1, GROUND + 0.55, 0.6, 0.4);
   if (a === 'away' && b === undefined) return field(SLIDE.end + 2, GROUND + 1.6, 0.5, 0.3);
   if (a === 'queue' && one(QUEUE.places)) return field(QUEUE.front - i * QUEUE.step, GROUND, 0.6, 0.4);
-  if (a === 'holder' && one(4)) return field(VAN.window[0] + 0.45 + i * 0.75, VAN.window[3] - 0.25, 0.3, 0.55);
+  if (a === 'holder' && one(5)) return field(VAN.window[0] + 0.45 + i * 0.75, VAN.window[3] - 0.25, 0.3, 0.55);
   if (a === 'counter' && one(9)) return field(VAN.window[1] - 1.6 + (i % 3) * 0.55, VAN.window[3] - 0.3 - Math.floor(i / 3) * 0.48, 0.25, 0.25);
   if (a === 'chain' && one(RINGS)) return field(VAN.from + 0.95 + i * 0.62, VAN.chain, 0.3, 0.3);
   if (a === 'hook' && one(2)) return field(i ? VAN.from + 0.95 + RINGS * 0.62 : VAN.from + 0.45, VAN.chain - 0.35, 0.15, 0.25);
   if (a === 'loose' && one(3)) return field(VAN.window[0] + 0.6 + i * 0.85, VAN.window[3] - 0.3, 0.32, 0.32);
   if (a === 'bench' && one(3)) return field(BENCH.x - 1.3 + i * 1.3, GROUND, 0.6, 0.4);
   if (a === 'treat' && one(3)) return field(BENCH.x - 1.3 + i * 1.3 + 0.45, BENCH.y - 0.2, 0.3, 0.55);
+  if (a === 'served' && one(3)) return field(VAN.from + 0.6 + i * 1.5, GROUND + 1.0, 0.5, 0.3);
   if (a === 'bin' && b === undefined) return field(BENCH.x + 2.6, GROUND - 0.4, 0.4, 0.5);
   if (a === 'pad' && one(11)) { const p = padAt(i, 11); return field(p.x, p.y, 0.5, 0.32); }
   if (a === 'pad5' && one(6)) { const p = padAt(i, 6); return field(p.x, p.y, 0.5, 0.32); }
