@@ -32,7 +32,7 @@ export default {
   wrongStart: ["I'll build another snake.", "Here's another snake."],
   mixedUp: ['Oops, something got mixed up.', 'Wait, something is wrong here.'],
   gap: ['Oh, a block is missing.', "Look, there's a gap."],
-  isRight: 'That one is right.',
+  isRight: '{@it}That one is right.',
   swapped: 'Now the snake is right again.',
 
   // ---------- Building it again

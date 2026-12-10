@@ -20,9 +20,10 @@ const TOWER = ROW[4];
 
 const L = () => linesFor(LINES);
 
-const tell = (ctx, key, who = null, vars = {}) => {
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const tell = (ctx, key, who = null, vars = {}, at = null) => {
   const t = storyText(ctx, LINES, key, vars);
-  return who ? ctx.say(who, t) : ctx.anyone(t);
+  return who ? ctx.say(who, t, { at }) : ctx.anyone(t, undefined, { at });
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
@@ -49,9 +50,8 @@ async function checkBaskets(ctx, who) {
   for (const [k, b] of wrong.entries()) {
     ctx.stage.show(blockId(b.i), true);
     if (k < 2) {
-      ctx.stage.point?.(blockId(b.i));
-      if (name(b.kind) === 'sphere') await ctx.anyone(L().rollsOut);
-      await ctx.say(who, ctx.pick(L().belongs[name(b.kind)]));
+      if (name(b.kind) === 'sphere') await ctx.anyone(L().rollsOut, undefined, { at: blockId(b.i) });
+      await ctx.say(who, ctx.pick(L().belongs[name(b.kind)]), { at: blockId(b.i) });
     }
     await intoBasket(ctx, b, basketOf(ctx, b), k < 2 ? 350 : 200);
   }
@@ -90,7 +90,7 @@ events['soft-shapes.roll'] = {
     if (v.kinds.includes(CYLINDER)) choices.push({ kind: CYLINDER, lying: true, rolls: true }, { kind: CYLINDER, lying: false, rolls: false });
     if (v.kinds.includes(CUBOID)) choices.push({ kind: CUBOID, rolls: false });
     const c = ctx.pick(choices), who = ctx.friend();
-    await tell(ctx, 'onSlope', who);
+    await tell(ctx, 'onSlope', who, {}, { it: SLOPE.top });
     await takeOut(ctx, 'roller', c.kind, SLOPE.top, { lying: c.lying });
     return { c, who };
   },

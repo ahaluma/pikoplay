@@ -17,9 +17,10 @@ import { OFF, PLAY_STAND, ON_MAT, BASKET, SNAKE, PLAN, SOFT_PICTURES as P, SOFT_
 
 const L = () => linesFor(LINES);
 
-const tell = (ctx, key, who = null, vars = {}) => {
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const tell = (ctx, key, who = null, vars = {}, at = null) => {
   const t = storyText(ctx, LINES, key, vars);
-  return who ? ctx.say(who, t) : ctx.anyone(t);
+  return who ? ctx.say(who, t, { at }) : ctx.anyone(t, undefined, { at });
 };
 const talk = (ctx, key, a = ctx.friend(), vars = {}) => storyTalk(ctx, LINES, key, { a, vars });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
@@ -69,8 +70,7 @@ async function mend(ctx, s, who, unit = s.unit) {
   for (const [k, i] of wrong.entries()) {
     if (k === 0) {
       if (i > 0) await ctx.say(who, L().pattern(Array.from({ length: i }, (_, x) => name(expected(unit, x)))));
-      ctx.stage.point?.(cellId(s.row, i));
-      await ctx.say(who, L().hereGoes(name(expected(unit, i))));
+      await ctx.say(who, L().hereGoes(name(expected(unit, i))), { at: cellId(s.row, i) });
     }
     await lay(ctx, s, i, expected(unit, i), k === 0 ? 350 : 200);
   }
@@ -192,8 +192,7 @@ events['soft-patterns.wrong'] = {
     const who = ctx.shower();
     if (result?.type === 'P4:recognize' && result.mine && result.value && result.value !== cellId(SNAKE, at)) {
       // The block the child pointed at is looked at: it is right where it is.
-      ctx.stage.point?.(result.value);
-      await ctx.say(who, L().isRight);
+      await ctx.say(who, L().isRight, { at: result.value });
     }
     if (result?.type === 'P4:do' && result.mine && !result.none && wrongAt(s).length) await ctx.lookTogether();
     if (wrongAt(s).length) await mend(ctx, s, ctx.shower());
@@ -228,7 +227,7 @@ events['soft-patterns.copy'] = {
       const who = ctx.shower();
       // Compared with the plan, block by block: the first is said, the rest swapped quietly.
       for (const [k, i] of wrong.entries()) {
-        if (k === 0) { ctx.stage.point?.(cellId(PLAN, i)); await ctx.say(who, L().copyFix(name(expected(unit, i)))); }
+        if (k === 0) await ctx.say(who, L().copyFix(name(expected(unit, i))), { at: cellId(PLAN, i) });
         await lay(ctx, s, i, expected(unit, i), 250);
       }
     }

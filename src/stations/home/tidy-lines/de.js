@@ -23,7 +23,7 @@ export default {
   ],
   // ---------- Die Spielsachen (Eulentour a.jedes, a.falsch.*, a.zu.*, a.rest, a.ohne.*)
   eachBox: ['Jedes Ding hat seine Kiste.', 'Schau, auf jeder Kiste ist ein Bild.'],
-  whereTo: ['Wohin kommt das?', 'Und das hier?'],
+  whereTo: ['Wohin kommt das?', '{@it}Und das hier?'],
   guestWhere: ['Wo gehört das hin?', 'Hm. Wohin kommt das denn?'],
   andThis: ['Und das?', 'Und wohin kommt das?'],
   toBox: { car: 'In die Kiste mit den Autos.', doll: 'In die Kiste mit den Puppen.', dino: 'In die Kiste mit den Dinos.', plane: 'In die Kiste mit den Flugzeugen.', top: 'In die Kiste mit den Kreiseln.' },
@@ -77,7 +77,7 @@ export default {
   iHide: ['Wir spielen Verstecken. Ich verstecke mich.', 'Verstecken! Ich verstecke mich.'],
   lookAway: ['Wir zählen zusammen bis zehn. Nicht gucken!', 'Nicht gucken! Wir zählen zusammen bis zehn.'],
   countTen: ['Eins.', 'Zwei.', 'Drei.', 'Vier.', 'Fünf.', 'Sechs.', 'Sieben.', 'Acht.', 'Neun.', 'Zehn. Ich komme!'],
-  twoPlaces: (name, a, b) => { const at = { curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' }; return `Wo kann ${name} noch sein? ${cap(at[a])} oder ${at[b]}?`; },
+  twoPlaces: (name, a, b) => { const at = { curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' }; return `Wo kann ${name} noch sein? {@a}${cap(at[a])} oder {@b}${at[b]}?`; },
   hearSomething: ['Da wackelt etwas.', 'Da hat sich etwas bewegt.'],
   hidePlace: { curtain: 'hinter dem Vorhang', chest: 'in der Kiste', tent: 'hinter dem Zelt', bed: 'unter dem Hochbett' },
   hideSay: { curtain: 'Hinter dem Vorhang.', chest: 'In der Kiste.', tent: 'Hinter dem Zelt.', bed: 'Unter dem Hochbett.' },

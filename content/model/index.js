@@ -105,7 +105,8 @@ const placeholderBase = (p) => {
   const [base, c] = p.slice(1, -1).split('.');
   return PLACEHOLDERS.includes(base) && (c === undefined || CASES.includes(c)) ? base : null;
 };
-export const placeholdersIn = (sentence) => [...new Set((sentence.match(/\{[^}]*\}/g) ?? []).map((p) => p.slice(1, -1).split('.')[0]))];
+// {@name} is a pointing mark (src/stage/pointer.js), not a placeholder.
+export const placeholdersIn = (sentence) => [...new Set((sentence.match(/\{(?!@)[^}]*\}/g) ?? []).map((p) => p.slice(1, -1).split('.')[0]))];
 
 // What a sentence must not do, per language. German: no "oder?" at the end, no "Ist das nicht …?", no
 // sounds the speech engine spells or that judge, no words on how to operate the game.
@@ -116,7 +117,7 @@ export function checkSentence(sentence, group, code = 'en') {
   if (g && sentences.length > g.sentences) errors.push(`more than ${g.sentences} sentences.`);
   const r = PACKS[code]?.grammar?.sentence;
   if (!r) return [`no sentence rules for ${code}.`];
-  for (const p of sentence.match(/\{[^}]*\}/g) ?? []) if (!placeholderBase(p)) errors.push(`unknown placeholder ${p}.`);
+  for (const p of sentence.match(/\{(?!@)[^}]*\}/g) ?? []) if (!placeholderBase(p)) errors.push(`unknown placeholder ${p}.`);
   if (r.tag.test(sentence)) errors.push('question tag at the end.');
   if (r.negative(sentence)) errors.push('negative question.');
   if (r.verdict.test(sentence)) errors.push('interjection or verdict.');

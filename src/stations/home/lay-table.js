@@ -32,9 +32,10 @@ const L = () => linesFor(LINES);
 // things or say what happens in it.
 const hosts = (ctx) => ctx.roles.filter((r) => !r.startsWith('visitor'));
 const hostFriend = (ctx, except = null) => pickSpeaker(ctx.rested(hosts(ctx).filter((r) => r !== 'player' && r !== except), 1), ctx.talk, ctx.random) ?? 'piko';
-const tell = (ctx, key, who = null, vars = {}) => {
+// at: what the speaker points at (src/play/visit.js, ctx.say).
+const tell = (ctx, key, who = null, vars = {}, at = null) => {
   const t = storyText(ctx, LINES, key, vars);
-  return who ? ctx.say(who, t) : ctx.anyone(t, hosts(ctx));
+  return who ? ctx.say(who, t, { at }) : ctx.anyone(t, hosts(ctx), { at });
 };
 const talk = (ctx, key, a = hostFriend(ctx), vars = {}) => storyTalk(ctx, LINES, key, { a, vars, except: ctx.roles.filter((r) => r.startsWith('visitor')) });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
@@ -131,8 +132,7 @@ const clearSpots = (ctx) => { for (const id of ctx.v.spots) ctx.stage.remove(id)
 async function spoonsRight(ctx, who) {
   const wrong = leftSpoons(ctx);
   for (const seat of wrong) {
-    ctx.stage.point?.(ctx.v.spoon[seat].id);
-    await ctx.say(who, L().thisLeft);
+    await ctx.say(who, L().thisLeft, { at: ctx.v.spoon[seat].id });
     await laySpoon(ctx, ctx.v.spoon[seat].id, seat, 'r');
   }
   await ctx.say(who, wrong.length ? L().nowRight : L().allRight);
@@ -311,8 +311,7 @@ events['lay-table.chairs'] = {
     if (extra > 0) await tell(ctx, 'chairLeft');
     if (withoutChair(ctx).length) {
       // Still a plate without a chair: the guest notices, we count the chairs that were missing, and one more comes.
-      for (const seat of withoutChair(ctx)) ctx.stage.point?.(dishId(seat));
-      await tell(ctx, 'stillNoChair', guestRole(ctx));
+      await tell(ctx, 'stillNoChair', guestRole(ctx), {}, withoutChair(ctx).map(dishId));
       await fetchChairs(ctx, withoutChair(ctx).length, who);
     }
     await ctx.say(pikoRole(ctx), L().chairsResult(ctx.v.plates, ctx.v.plates - ctx.facts.missing, ctx.facts.missing));
@@ -388,29 +387,25 @@ export const spoonsScene = {
       // Level 1: the guest sees a spoon on the left and asks; Piko shows which side is right; the child moves its
       // spoons once more (not scored).
       await spoonSpotsAt(ctx, leftSpoons(ctx));
-      ctx.stage.point?.(v.spoon[leftSpoons(ctx)[0]].id);
-      await tell(ctx, 'whereSpoon', guestRole(ctx));
-      ctx.stage.point?.(spotId(leftSpoons(ctx)[0], 'r'));
-      await tell(ctx, 'rightIsHere', piko);
+      await tell(ctx, 'whereSpoon', guestRole(ctx), {}, v.spoon[leftSpoons(ctx)[0]].id);
+      await tell(ctx, 'rightIsHere', piko, {}, spotId(leftSpoons(ctx)[0], 'r'));
       await moveAgain(ctx, leftSpoons(ctx));
       // Level 2: still one on the left: Piko moves one as an example, and the child does the next.
       if (leftSpoons(ctx).length) {
         await ctx.lookTogether();
         const [first, next] = leftSpoons(ctx);
-        ctx.stage.point?.(v.spoon[first].id);
-        await tell(ctx, 'showOne', piko);
+        await tell(ctx, 'showOne', piko, {}, v.spoon[first].id);
         await laySpoon(ctx, v.spoon[first].id, first, 'r');
         if (next !== undefined) {
-          ctx.stage.point?.(v.spoon[next].id);
-          await tell(ctx, 'andThisOne', piko);
+          await tell(ctx, 'andThisOne', piko, {}, v.spoon[next].id);
           await moveAgain(ctx, [next]);
         }
       }
     }
-    const wasLeft = leftSpoons(ctx).length > 0;
+    const wasLeft = leftSpoons(ctx).length > 0, leftOne = wasLeft ? v.spoon[leftSpoons(ctx)[0]].id : null;
     await spoonsRight(ctx, byHand ? piko : ctx.shower(ctx.facts.layer ?? null));
     // The guest laid one on the left and said all were right: once it is seen, the guest names it lightly.
-    if (!byHand && wasLeft && ctx.facts.layer === 'guest' && result?.type === 'S3:check') await tell(ctx, 'spoonMistake', 'guest');
+    if (!byHand && wasLeft && ctx.facts.layer === 'guest' && result?.type === 'S3:check') await tell(ctx, 'spoonMistake', 'guest', {}, { it: leftOne });
   },
 };
 // The child moves the spoons of these places once more, each at most once (onto the right or the left of its plate).

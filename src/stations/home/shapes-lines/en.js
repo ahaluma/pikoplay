@@ -21,7 +21,7 @@ export default {
 
   // ---------- The blocks into their baskets
   eachBasket: ['Every shape has its basket.', "Look, there's a shape on every basket."],
-  whereTo: ['And this one?', 'Where does this block go?'],
+  whereTo: ['And {@it}this one?', 'Where does this block go?'],
   toBasket: { sphere: 'It goes with the spheres.', cube: 'It goes with the cubes.', cylinder: 'It goes with the cylinders.', cuboid: 'It goes with the cuboids.' },
   belongs: {
     sphere: ["That's a sphere. It goes with the spheres.", "It's round all over. It goes with the spheres."],
@@ -36,7 +36,7 @@ export default {
 
   // ---------- Which block is which?
   takeOut: ["I'll take one out of every basket.", 'Look, one of every shape.'],
-  thisOne: 'This one.',
+  thisOne: '{@it}This one.',
   claim: (k) => `That is ${A[k]}.`,
   rightSay: (yes) => (yes ? 'Yes, I think so.' : "No, I don't think that's right."),
   thatIs: (k) => `That is ${A[k]}.`,
@@ -48,7 +48,7 @@ export default {
   backIn: ['And now we put them away again.', 'Now we tidy them away again.'],
 
   // ---------- Does it roll?
-  onSlope: ["I'll put a block on top of the slope.", "Look, I'll put this one on top of the slope."],
+  onSlope: ["I'll put a block on top of the slope.", "Look, I'll put {@it}this one on top of the slope."],
   rollSay: (yes) => (yes ? 'Yes, it rolls.' : 'No, it stays put.'),
   letGo: ['Off it goes!', "I'll let go."],
   rollsAway: (k) => `The ${NAME[k]} rolls down and on and on!`,
@@ -75,7 +75,7 @@ export default {
   knockDown: ['What a tall tower! And now: knock it down!', 'The tower is done. One, two, three: knock it down!'],
   tower: ["We're building a little tower.", 'I want to build a little tower.'],
   holdUp: ['I still have a little cube. Where shall it go?', 'Where shall I put this cube?'],
-  onThis: 'On this one.',
+  onThis: 'On {@it}this one.',
   stackClaim: (k) => `We can put a block on the ${NAME[k]}.`,
   falls: (k) => `Oops! It falls off. ${k === 'sphere' ? 'The sphere is round all over.' : `The ${NAME[k]} has a point at the top.`}`,
   holds: (k) => `It stays on top. The ${NAME[k]} is flat on top.`,

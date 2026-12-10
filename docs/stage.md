@@ -78,6 +78,7 @@ Decided 10 December 2026 (the user): every character has a pointer, so the child
 - **Several things at once** ("Those ones haven't got anything yet!", the ducks under the water): `at` may be a list of ids; one ring lies around all of them.
 - **"One for this one, one for that one"** (`eachTogether` in every station that hands out one each, `src/stations/one-each.js`): `{@a}` and `{@b}` point at the first two that wait. The guest's "noticeWaiting" points at those who wait.
 - **The pond** (10 December 2026) has its marks: feeding, the ducks that wait, the two ducks sharing (who has more, who gives one to whom, who has none), the ones under the water, the boards at the ditch and the two meadows. Two question phrasings at the ditch said "that one" for the answer ("Which board is longer? That one we take."); they now say "We take the longer one.", so a pointer could not give the answer away.
+- **Home** (10 December 2026) has its marks: the stairs (the crooked step, the one too high, the smaller one, "the step before has 2, this one needs 3"), the spoons, the toys and blocks and where they go, the two hiding places. A question may point too (`askAt`): "This step has 3 blocks. The next one has one more." points at the step that is there, never at an answer.
 - **Still to come**, station by station: the marks in the other stations' lines (`npm run check -- --all` lists them), and their remaining `point(id)` calls.
 
 ## The camera
