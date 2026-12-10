@@ -10,6 +10,7 @@ import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
 import script from '../src/stations/brook/mend-floor.js';
 import { SCRIPTS } from '../src/stations/brook/index.js';
+import { LINES } from '../src/stations/brook/lines.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
@@ -73,7 +74,7 @@ test('as many boards come as the child says: a hole is left, or boards are left 
     const text = said(stage);
     const i = text.findIndex((t) => /^I'll get (one|two|three|four|five|six|seven) boards?\.$/.test(t));
     assert.ok(i >= 0, `seed ${seed}: ${text.join(' | ')}`);
-    if (text.includes("There's still a hole.")) few += 1;
+    if (text.some((t) => LINES.en.noticeHole.includes(t))) few += 1;
     if (text.some((t) => /left over\. (It goes|They go) back into the box\.$/.test(t))) many += 1;
     assert.ok(text.includes('Three boards fit in.') || text[i] === "I'll get three boards.", `seed ${seed} (${p.setup.hole})`);
   }
