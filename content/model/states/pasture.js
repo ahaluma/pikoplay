@@ -31,9 +31,12 @@ export default [
     situation: (w) => `${w.kind}, ${w.animals}`,
     when: {
       'meadow.several-go': (w) => several(w, -1).length > 0,
+      'meadow.tally': (w) => w.kind !== 'blackbirds' && w.animals >= 5,
     },
     then: {
       'meadow.several-go': (w) => several(w, -1).map((k) => withChange(w, { animals: w.animals - k })),
+      // In the evening they all go into the shed.
+      'meadow.tally': (w) => ({ ...w, animals: 0 }),
     },
   }),
   // Are all there (5b)? The farmer's sheep or cows, some behind the shed: at least three, so that some are in

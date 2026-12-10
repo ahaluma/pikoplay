@@ -810,6 +810,19 @@ export default {
     big: ['Schau dir die Münzen an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
     school: ['Schau dir Münzen und Scheine an. Wie viel Geld ist es?', 'Wie viel Geld liegt in diesem Häufchen?'],
   },
+  // G12 Strichliste: Striche in Fünferbündeln.
+  'G12:recognize': {
+    little: ['Schau dir die Striche an. Wie viele sind das?', 'Wie viele Striche sind das?'],
+    middle: ['Schau dir die Striche an. Wie viele sind das?', 'Wie viele Striche stehen da?'],
+    big: ['Lies die Striche. Wie viele {things} sind das?', 'Wie viele Striche sind das?'],
+    school: ['Lies die Striche in Fünferbündeln. Wie viele {things} sind das?', 'Wie viele Striche stehen da?'],
+  },
+  'G12:check': {
+    little: ['{who} liest die Striche. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    middle: ['{who} liest die Striche. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    big: ['{who} hat die Striche gelesen. Stimmt das?', 'Hat {who} die Striche richtig gelesen?'],
+    school: ['{who} hat die Strichliste gelesen. Stimmt das?', 'Hat {who} die Fünferbündel richtig gelesen?'],
+  },
   'G8:predict': {
     little: ['Rollt er hinunter?', 'Rollt der Block?'],
     middle: ['Rollt dieser Block die Schräge hinunter?', 'Schau dir den Block an. Rollt er?'],

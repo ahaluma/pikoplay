@@ -145,6 +145,8 @@ export default [
         questions: [...ranged('N16:predict', [3, 5, 10]), ...ranged('N16:check', [3, 5, 10]), ...ranged('N6:recognize', [3, 5, 10]), ...ranged('N4:do', [3, 5, 10])], layout: 'spread', required: true },
       { id: 'meadow.several-go', what: 'From 5: some go back into the shed or fly away. How many are left out? The farmer changes his lines; when they do not match, the animals are counted together.',
         questions: [...ranged('N17:apply', [3, 5, 10]), ...ranged('N17:predict', [3, 5, 10]), ...ranged('N17:check', [3, 5, 10])], layout: 'spread', arriving: true },
+      { id: 'meadow.tally', what: 'From 6, sheep or cows, six or more: evening, the farmer takes them back into the shed. His chalk lines say how many are out, every fifth across the four before. How many must go in (or the guest reads the lines and asks)? The farmer closes the door after that many: one still outside, or the door open and nobody coming, shows it. Piko counts the lines in fives, and the rest go in.',
+        questions: ['G12:recognize', 'G12:check'], layout: 'row' },
     ],
   },
   {

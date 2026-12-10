@@ -810,6 +810,19 @@ export default {
     big: ['Look at these coins. How much money is it?', 'How much money is in this heap?'],
     school: ['Look at the coins and notes. How much money is it?', 'How much money is in this heap?'],
   },
+  // G12 tally chart: lines bundled in fives.
+  'G12:recognize': {
+    little: ['Look at the lines. How many are there?', 'How many lines are there?'],
+    middle: ['Look at the lines. How many are there?', 'How many lines are on the chart?'],
+    big: ['Read the lines. How many {things} is that?', 'How many lines are there?'],
+    school: ['Read the lines in fives. How many {things} is that?', 'How many lines are on the chart?'],
+  },
+  'G12:check': {
+    little: ['{who} reads the lines. Is that right?', 'Is {who} right about the lines?'],
+    middle: ['{who} reads the lines. Is that right?', 'Is {who} right about the lines?'],
+    big: ['{who} has read the lines. Is that right?', 'Did {who} read the lines right?'],
+    school: ['{who} has read the tally. Is that right?', 'Did {who} read the lines in fives right?'],
+  },
   'G8:predict': {
     little: ['Will it roll down?', 'Does it roll?'],
     middle: ['Will this block roll down the slope?', 'Look at the block. Will it roll?'],

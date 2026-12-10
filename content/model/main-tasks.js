@@ -85,6 +85,7 @@ export default [
     top: [[0, 3], [5, 5], [6, 10]],
     up: [
       { event: 'meadow.several-go', age: 5, after: 3 },
+      { event: 'meadow.tally', age: 6, after: 10 },
       { activity: 'all-there', age: 5.5, after: 5 },
     ],
     played: true,

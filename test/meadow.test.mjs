@@ -137,8 +137,9 @@ test('300 visits end with as many animals on the meadow as the story says, every
     assert.equal(r.after.tally, r.after.on, `seed ${seed}: ${r.after.tally} chalk lines for ${r.after.on}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
-  const types = [...new Set(activity.events.flatMap((e) => e.questions).map((q) => model.question[q].type))].sort();
-  assert.deepEqual([...asked].sort(), types);
+  // The guest reading the tally (G12:check) comes seldom here, with few school children: test/meadow-tally.test.mjs asks it.
+  const types = [...new Set(activity.events.flatMap((e) => e.questions).map((q) => model.question[q].type))].filter((t) => t !== 'G12:check').sort();
+  assert.deepEqual([...asked].filter((t) => t !== 'G12:check').sort(), types);
 });
 
 test('lines that do not match the animals are noticed by the guest and wiped off; the lines end as many as the animals', async () => {
