@@ -25,7 +25,7 @@ import { linesFor, fillLine, text as storyText, numberCards } from '../story.js'
 import { LINES } from './lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './phrasings.js';
 import {
-  STAND, OFF, TOP, BOTTOM, AWAY, KIDS, MARK_SIZE, stepsFor, lineSpots, stepOfPlace, besideSpot, markOver, BLOCK_AT, TOWER_AT,
+  STAND, OFF, TOP, BOTTOM, AWAY, KIDS, MARK_SIZE, stepsFor, lineSpots, footSpots, stepOfPlace, besideSpot, markOver, BLOCK_AT, TOWER_AT,
   STEP_PICTURES, STEP_SIZE, BOX, HELD,
 } from './scene.js';
 
@@ -78,27 +78,53 @@ async function newKid(ctx, at) {
   return c;
 }
 
-// Everybody in the line goes to their place: on the steps, the first at the top; who does not fit waits below.
-const lineUp = (ctx, ms = 900) => Promise.all(ctx.q.line.map((c, i) => walkWith(ctx, c, ctx.q.spot[i], ms)));
+// Where somebody in the line stands: on the steps, the first at the top; who does not fit waits below. At the
+// mats (q.climb) nobody goes up without a mat: whoever holds one stands on the steps, whoever has none yet waits
+// on the path at the foot of the steps, behind them (the line keeps those with a mat in front, see settle()).
+function spotFor(ctx, c) {
+  const q = ctx.q, i = q.line.indexOf(c);
+  if (!q.climb) return q.spot[i];
+  const up = q.line.filter((x) => q.mats.has(x)).length;
+  return i < up ? q.spot[i] : q.foot[Math.max(0, up - q.n) + (i - up)];
+}
+// Everybody in the line goes to their place.
+const lineUp = (ctx, ms = 900) => Promise.all(ctx.q.line.map((c) => walkWith(ctx, c, spotFor(ctx, c), ms)));
+// At the mats: whoever just got a mat climbs up behind the others with a mat; whoever gave theirs back climbs
+// down to the foot of the steps.
+async function settle(ctx, ms = 700) {
+  const q = ctx.q;
+  if (!q.climb) return;
+  q.line = [...q.line.filter((c) => q.mats.has(c)), ...q.line.filter((c) => !q.mats.has(c))];
+  await lineUp(ctx, ms);
+}
 
 // ---------- The mats to slide on (plans/playground-teacher-report.md, A5)
 
-// Somebody walks, and the mat they hold goes along.
+// Somebody walks, and the mat they hold goes along, at the walking pace of the stage (src/stage/stage.js, move:
+// at least 700 ms, 1.6 ms per unit), so that it stays in their hands and does not run ahead.
 function walkWith(ctx, c, to, ms) {
-  const mat = ctx.q.mats.get(c);
-  return Promise.all([ctx.stage.walk(c, to, ms), mat ? ctx.stage.move(mat, HELD(to), ms) : null]);
+  const mat = ctx.q.mats.get(c), from = mat && ctx.stage.where?.(mat), held = HELD(to);
+  const matMs = from ? Math.max(700, Math.hypot(held.x - from.x, held.y - from.y) * 1.6) : ms;
+  return Promise.all([ctx.stage.walk(c, to, ms), mat ? ctx.stage.move(mat, held, matMs) : null]);
 }
-// A new mat out of the box (the red one is colour 9).
-async function newMat(ctx, at, colour = null) {
+// A new mat out of the box (the red one is colour 9). held: it is already in somebody's hands.
+async function newMat(ctx, at, colour = null, { held = false } = {}) {
   const q = ctx.q, id = `mat-${(q.next += 1)}`;
-  await ctx.stage.add(id, STEP_PICTURES.mat(colour ?? q.next % 4), BOX, { size: STEP_SIZE.mat, layer: 'front' });
-  await ctx.stage.move(id, at, 350);
+  await ctx.stage.add(id, STEP_PICTURES.mat(colour ?? q.next % 4), held ? at : BOX, { size: STEP_SIZE.mat, layer: 'front' });
+  if (!held) await ctx.stage.move(id, at, 350);
   return id;
 }
-// Somebody in the line gets a mat from the box.
+// Somebody in the line gets a mat from the box (at the mats, they then climb up).
 async function giveMat(ctx, c) {
-  const id = await newMat(ctx, HELD(ctx.q.spot[ctx.q.line.indexOf(c)]));
+  const id = await newMat(ctx, HELD(spotFor(ctx, c)));
   ctx.q.mats.set(c, id);
+  await settle(ctx);
+}
+// One of us takes a mat from the box before joining the line, where they stand (nobody goes up without one).
+async function armUp(ctx, c) {
+  const q = ctx.q, role = roleOf(ctx, c);
+  if (q.mats.has(c)) return;
+  q.mats.set(c, await newMat(ctx, HELD(STAND[role] ?? BOX)));
 }
 // Somebody leaves with their mat, or slid down on it: the mat goes too.
 function dropMat(ctx, c) {
@@ -116,14 +142,15 @@ async function slideDown(ctx, c, { again = false } = {}) {
   q.line = q.line.filter((x) => x !== c);
   await walkWith(ctx, c, TOP, 600);
   await walkWith(ctx, c, BOTTOM, 500);
-  dropMat(ctx, c);
   if (isKid(ctx, c) && again) {
-    // A child of the playground runs round and queues up again at the back (before we all slide at the end).
+    // A child of the playground runs round with its mat and queues up again at the back (before we all slide
+    // at the end).
     await stage.say(c, ctx.pick(L().again));
     q.line.push(c);
-    await stage.walk(c, q.spot[q.line.length - 1], 1600);
+    await walkWith(ctx, c, spotFor(ctx, c), 1600);
     return;
   }
+  dropMat(ctx, c);
   if (isKid(ctx, c)) await stage.walk(c, OFF.right, 1200);
   else await stage.walk(c, { x: AWAY.x - q.down.length * 70, y: AWAY.y }, 600);
   if (!isKid(ctx, c)) q.down.push(c);
@@ -265,8 +292,9 @@ async function takeMat(ctx, c, id = null) {
   if (!c || q.mats.has(c) || !q.pile.length) return false;
   const take = q.pile.includes(id) ? id : q.pile.at(-1);
   q.pile.splice(q.pile.indexOf(take), 1);
-  await ctx.stage.move(take, HELD(q.spot[q.line.indexOf(c)]), 380);
+  await ctx.stage.move(take, HELD(spotFor(ctx, c)), 380);
   q.mats.set(c, take);
+  await settle(ctx);
   return true;
 }
 // The guest's name as Piko calls it: "Pinguin", "Penguin".
@@ -324,7 +352,7 @@ events['slide-mats.come'] = {
     for (let i = 0; i < k; i++) {
       const c = await newKid(ctx, OFF.left);
       ctx.q.line.push(c);
-      await ctx.stage.walk(c, ctx.q.spot[ctx.q.line.length - 1], 1300);
+      await ctx.stage.walk(c, spotFor(ctx, c), 1300);
     }
     await guestSays(ctx, L().needsMatToo);
     return { m, k, n: m + k, shift: Math.floor(ctx.random() * 3) };
@@ -357,6 +385,8 @@ events['slide-mats.go'] = {
     await tell(ctx, k === 1 ? 'calledHomeOne' : 'calledHome');
     for (const c of going) await ctx.stage.say(c, ctx.pick(L().bye));
     ctx.q.line = ctx.q.line.filter((c) => !going.includes(c));
+    // At the mats, whoever goes home puts their mat back in the box first.
+    for (const c of going) if (ctx.q.climb && ctx.q.mats.has(c)) { await ctx.stage.move(ctx.q.mats.get(c), BOX, 400); dropMat(ctx, c); }
     await Promise.all(going.map((c, i) => walkWith(ctx, c, { x: OFF.left.x - i * 90, y: OFF.left.y }, 1500)));
     for (const c of going) dropMat(ctx, c);
     await lineUp(ctx);
@@ -395,6 +425,7 @@ async function matsFor(ctx, result, n, count) {
     // Too few for everybody: the guest takes the mats back from the back of the line.
     await guestSays(ctx, L().takeBack(have - said));
     for (const c of kids.filter((x) => q.mats.has(x)).slice(said)) { const id = q.mats.get(c); await ctx.stage.move(id, BOX, 300); dropMat(ctx, c); }
+    await settle(ctx);
   }
   const without = kids.filter((c) => !q.mats.has(c));
   if (without.length || extra.length) {
@@ -421,6 +452,7 @@ events['slide-turn.join'] = {
     const { q } = ctx;
     await tell(ctx, 'weJoin');
     if (ctx.roles.includes('guest')) {
+      await armUp(ctx, ctx.character('guest'));
       q.line.push(ctx.character('guest'));
       await walkWith(ctx, ctx.character('guest'), q.spot[q.line.length - 1], 1400);
     }
@@ -451,6 +483,8 @@ events['slide-turn.join'] = {
     const { q } = ctx, f = ctx.facts, type = q.joinType ?? 'N11:do';
     const placeOf = (v) => (v ? Number(String(v).split(':')[1]) : f.gap);
     const tapped = placeOf(result?.value);
+    // The child's character takes a mat from the box before it goes to the line.
+    await armUp(ctx, me(ctx));
     if (tapped !== f.gap) {
       await walkWith(ctx, me(ctx), besideSpot(q.spot[Math.min(tapped, q.spot.length - 1)]), 1300);
       await guestSays(ctx, L().noRoom);
@@ -499,6 +533,7 @@ async function makeRoom(ctx) {
 async function joinBack(ctx) {
   const { q } = ctx;
   if (q.line.includes(me(ctx))) return;
+  await armUp(ctx, me(ctx));
   q.line.push(me(ctx));
   await walkWith(ctx, me(ctx), q.spot[q.line.length - 1], 1400);
   await joinPiko(ctx);
@@ -508,6 +543,7 @@ async function joinBack(ctx) {
 async function joinAll(ctx) {
   const { q } = ctx;
   if (ctx.roles.includes('guest') && !q.line.includes(ctx.character('guest')) && !q.down.includes(ctx.character('guest'))) {
+    await armUp(ctx, ctx.character('guest'));
     q.line.push(ctx.character('guest'));
     await walkWith(ctx, ctx.character('guest'), q.spot[q.line.length - 1], 1400);
   }
@@ -517,6 +553,7 @@ async function joinAll(ctx) {
 async function joinPiko(ctx) {
   const { q } = ctx, piko = ctx.character('piko');
   if (q.line.includes(piko)) return;
+  await armUp(ctx, piko);
   q.line.push(piko);
   await walkWith(ctx, piko, q.spot[q.line.length - 1], 1400);
 }
@@ -620,7 +657,7 @@ events['slide-turn.move-up'] = {
           await guestSays(ctx, L().redIsWith(who(c), who(tapped)));
           await ctx.stage.move(q.red, HELD(q.spot[0]), 500);
         }
-        q.mats.has(c) && dropMat(ctx, c);
+        if (q.mats.has(c)) { await ctx.stage.move(q.mats.get(c), BOX, 400); dropMat(ctx, c); }
         q.mats.set(c, q.red);
         q.red = null;
       },
@@ -666,14 +703,16 @@ for (const [id, scene] of Object.entries(events)) {
 
 // The three slide stations of the flow of 10 December 2026 share the slide, the line and the frame; each plays its
 // own scenes. must: the scenes the visit keeps room for. joined: the friends are in the line from the start (at the
-// back, without a question). why: Piko says that everybody slides on a mat (the problem of station 8c).
+// back, without a question). why: Piko says that everybody slides on a mat (the problem of station 8c). climb: the
+// children of the playground wait at the foot of the steps without a mat and climb up once they hold one; at the
+// other slide stations they already stand on the steps, each with their mat.
 const STATIONS = {
   // 8: when is it my turn? Who slides first; up, stand in the third place or between two children; then
   // who slides as the second, or the guest's place in the line. The friends join at the back from the start when
   // nobody will make room for them.
   'slide-turn': { scenes: ['slide-turn.front', 'slide-turn.join', 'slide-turn.move-up'], must: ['slide-turn.move-up'], joined: (ctx) => !joinPlanned(ctx), ups: ['slide-turn.join'], upFor: joinPlanned },
   // 8c: a mat for everybody in the line. How many are in it; one slides, one comes.
-  'slide-mats': { scenes: ['slide-mats.mats', 'slide-mats.go', 'slide-mats.come'], must: ['slide-mats.mats'], joined: false, why: true, ups: ['slide-mats.go', 'slide-mats.come'] },
+  'slide-mats': { scenes: ['slide-mats.mats', 'slide-mats.go', 'slide-mats.come'], must: ['slide-mats.mats'], joined: false, why: true, climb: true, ups: ['slide-mats.go', 'slide-mats.come'] },
 };
 
 function slideScript(activity) {
@@ -708,16 +747,21 @@ function slideScript(activity) {
       const ours = ctx.roles.map((r) => ctx.character(r));
       const n = stepsFor(w.steps ?? ctx.plan.setup?.range ?? 3);
       ctx.q = {
-        n, spot: lineSpots(n), line: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c))), marks: 0, down: [],
+        n, spot: lineSpots(n), foot: footSpots(n), line: [], kids: [], pool: shuffle(ctx, PICKABLE.filter((c) => !ours.includes(c))), marks: 0, down: [],
         gapOpen: false, joinType: null, stacks: [], stepMarks: false,
-        mats: new Map(), pile: [], next: 0, hat: false, red: null, allSlid: false, played: [],
+        mats: new Map(), pile: [], next: 0, hat: false, red: null, allSlid: false, played: [], climb: Boolean(st.climb),
       };
       stage.backdrop();
       await buildSteps(ctx);
       // The box at the foot of the ladder, with the mats.
       await stage.add('mat-box', STEP_PICTURES.box(), BOX, { size: STEP_SIZE.box, layer: 'things' });
-      // The children of the playground already wait on the steps, the first at the top.
-      for (let i = 0; i < w.waiting; i++) ctx.q.line.push(await newKid(ctx, ctx.q.spot[i]));
+      // The children of the playground already wait on the steps, the first at the top, each with their mat. At
+      // the mats nobody has one yet: they wait at the foot of the steps.
+      for (let i = 0; i < w.waiting; i++) {
+        const c = await newKid(ctx, ctx.q.climb ? ctx.q.foot[i] : ctx.q.spot[i]);
+        ctx.q.line.push(c);
+        if (!ctx.q.climb) ctx.q.mats.set(c, await newMat(ctx, HELD(ctx.q.spot[i]), null, { held: true }));
+      }
       for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
       await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
       // The short frame: one line, and the line at the ladder is just there.
@@ -734,10 +778,10 @@ function slideScript(activity) {
       // Whoever has not joined yet joins at the back; then everybody slides, one after the other.
       for (const r of ['guest', 'player', 'piko']) {
         const c = ctx.character(r);
-        if (ctx.roles.includes(r) && !q.line.includes(c) && !q.down.includes(c)) { q.line.push(c); await stage.walk(c, q.spot[q.line.length - 1], 1200); }
+        if (ctx.roles.includes(r) && !q.line.includes(c) && !q.down.includes(c)) { await armUp(ctx, c); q.line.push(c); await walkWith(ctx, c, spotFor(ctx, c), 1200); }
       }
-      // Whoever has no mat yet takes one from the box.
-      for (const c of q.line) if (!q.mats.has(c)) await giveMat(ctx, c);
+      // Whoever has no mat yet takes one from the box (and climbs up).
+      for (const c of [...q.line]) if (!q.mats.has(c)) await giveMat(ctx, c);
       while (q.line.length) {
         const c = q.line[0];
         if (c === me(ctx)) await ctx.anyone(L().yourTurn);

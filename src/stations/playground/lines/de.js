@@ -50,7 +50,7 @@ export default {
 
   // ---------- Piko als Lehrerin, der erste Teil der Rutsche (plans/playground-teacher-report.md, A1 bis A6), direkt
   // auf Deutsch geschrieben
-  matsWhy: ['{Schau|Schaut}, in der Kiste sind Matten. Auf einer Matte rutscht man viel schneller.', 'Heute rutschen alle auf einer Matte. Die liegen in der Kiste an der Leiter.'],
+  matsWhy: ['{Schau|Schaut}, in der Kiste sind Matten. Auf einer Matte rutscht man viel schneller. Wer eine Matte hat, darf hochklettern.', 'Heute rutschen alle auf einer Matte. Die liegen in der Kiste an der Leiter. Ohne Matte geht keiner hoch.'],
   callFirst: ['Wer darf zuerst? Den rufe ich.', 'Wer ist zuerst dran? Den rufe ich.'],
   yourTurnName: (n) => `Du bist dran, ${n.name ?? n.nom}!`,
   stillAbove: (n) => `Oh, über ${n.dat} steht ja noch jemand.`,

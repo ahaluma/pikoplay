@@ -39,6 +39,8 @@ export const FALLEN_AT = (n) => at(`fallen:${n}`);
 // The places of the line with n steps, the first at the top: place p stands on step n - p; who does not fit
 // stands on the path below the steps.
 export const lineSpots = (n) => Array.from({ length: n + LINE.places }, (_, p) => (p < n ? STEP_AT(n, n - p) : at(`below:${n}:${p - n}`)));
+// At the mats: the places at the foot of the steps, where who has no mat yet waits.
+export const footSpots = (n) => Array.from({ length: LINE.places }, (_, k) => at(`foot:${n}:${k}`));
 // The step a place of the line stands on, or null below the steps.
 export const stepOfPlace = (n, p) => (p < n ? n - p : null);
 // Beside a place, not in it: on the path in front of it (the child's character after tapping a taken place).

@@ -49,7 +49,7 @@ export default {
   myTurn: 'My turn!',
 
   // ---------- Piko as teacher, the slide's first part (plans/playground-teacher-report.md, A1 to A6)
-  matsWhy: ['{Look|Look}, there are mats in the box. On a mat you slide much faster.', 'Today everybody slides on a mat. They are in the box by the ladder.'],
+  matsWhy: ['{Look|Look}, there are mats in the box. On a mat you slide much faster. Whoever has a mat can climb up.', 'Today everybody slides on a mat. They are in the box by the ladder. Nobody goes up without one.'],
   callFirst: ["Who goes first? I'll call them.", "Who's first? I'll call them."],
   yourTurnName: (n) => `Your turn, ${String(n).replace(/^the /, '')}!`,
   stillAbove: (n) => `Oh, there's still somebody above ${n}.`,
