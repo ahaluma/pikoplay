@@ -39,7 +39,6 @@ async function visit(seed, { first = null, hole = 2 + (seed % 4) } = {}) {
 const RESULT = {
   'M1:predict': (t) => t === EN.reachesLong,
   'M5:predict': (t) => /^(Two|Three|Four|Five) boards fit in\.$/.test(t),
-  'N11:apply': (t) => /^The \w+ board\. It holds\.$/.test(t),
 };
 
 test('nobody gives a verdict, and every spoken answer is taken up', async () => {
@@ -89,4 +88,34 @@ test('the visit ends with both sub-tasks brought together: "Long enough, and thr
     assert.ok(text.some((t) => (long ? /^Long enough, and \w+ boards\. The hole is closed\.$/ : /^\w+ boards\. The hole is closed\.$/).test(t)), `seed ${seed}: ${text.join(' | ')}`);
     assert.ok(text.some((t) => EN.holdsNow.includes(t)), `seed ${seed}: no closing line`);
   }
+});
+
+test('the short board: it falls in, the guest says it must lie on both beams, then side by side, then we try the other one', async () => {
+  let levels = 0, sides = 0, other = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const random = seeded(seed);
+    const age = 3 + (seed % 4);
+    const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['brook'], random });
+    Object.assign(p, { activity: 'mend-floor', group: GROUP(age), most: 5, anchorQuestions: [], setup: { ...p.setup, guests: 1, range: 3, hole: 3 }, questions: [withType('M1:predict'), withType('M5:predict')] });
+    // The short board (it comes out of the box second, so its id sorts second) again and again, for a
+    // seed-given number of picks; then the long one.
+    let picks = 0;
+    const stage = fakeStage({ answer: (spec, f) => {
+      if (spec.kind !== 'pick') return f(spec);
+      picks += 1;
+      return spec.ids[picks <= 1 + (seed % 4) ? 1 : 0];
+    } });
+    await playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest: GUEST }, state: { profile: { age } }, day: '2027-01-01', random });
+    const text = stage.log.filter((l) => l.text).map((l) => l.text);
+    const fell = text.findIndex((t) => EN.fellIn.includes(t));
+    if (fell < 0) continue;
+    const beams = text.findIndex((t, j) => j > fell && EN.bothBeams.includes(t));
+    assert.ok(beams > fell, `seed ${seed}: ${text.slice(fell).join(' | ')}`);
+    levels += 1;
+    if (text.some((t) => EN.sideBySide.includes(t))) sides += 1;
+    if (text.some((t) => EN.tryOther.includes(t))) other += 1;
+    const end = text.findIndex((t, j) => j > beams && t === EN.reachesLong);
+    assert.ok(end > beams, `seed ${seed}: no result`);
+  }
+  assert.ok(levels > 10 && sides > 0 && other > 0, `levels ${levels}, sides ${sides}, other ${other}`);
 });

@@ -97,10 +97,4 @@ export default {
     big: ['Ein Brett ist so breit. Wie viele Bretter passen in das Loch?', 'Bevor wir sie legen: Wie viele Bretter passen in das Loch?'],
     school: ['Ein Brett ist so breit. Wie viele davon passen in das Loch?', 'Überleg, bevor wir sie legen. Wie viele Bretter passen in das Loch?'],
   },
-  'N11:apply': {
-    little: ['Zähl von links und geh bitte auf {place}.', 'Zähl von links. Gehst du auf {place}?'],
-    middle: ['Zähl von links. Stellst du dich auf {place}?', 'Wo ist {place}, von links gezählt? Gehst du dorthin?'],
-    big: ['Zähl die Bretter von links. Gehst du auf {place}?', 'Findest du {place}, von links gezählt? Geh dorthin.'],
-    school: ['Von links gezählt: Stellst du dich auf {place}?', 'Such {place}, von links gezählt, und geh dorthin.'],
-  },
 };

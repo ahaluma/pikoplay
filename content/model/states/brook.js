@@ -27,7 +27,7 @@ export default [
     start: ({ guests, hole }) => ({ people: 2 + guests, hole, before: Math.max(1, Math.min(4, 8 - hole - 1)) }),
     samples: [{ guests: 1, hole: 2 }, { guests: 1, hole: 3 }, { guests: 1, hole: 5 }],
     numberOf: (w) => w.hole,
-    number: { 'mend-floor.measure': (w) => w.hole, 'mend-floor.cross': () => null, 'mend-floor.board': () => null },
+    number: { 'mend-floor.measure': (w) => w.hole, 'mend-floor.board': () => null },
   }),
 ];
 

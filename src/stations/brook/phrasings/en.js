@@ -99,10 +99,4 @@ export default {
     big: ['One board is this wide. How many boards will fit into the hole?', 'Before we lay them: how many boards will fit into the hole?'],
     school: ['One board is this wide. How many of them will fit into the hole?', 'Think before we lay them. How many boards will fit into the hole?'],
   },
-  'N11:apply': {
-    little: ['Count from the left and go to {place}.', 'Count from the left. Can you go to {place}?'],
-    middle: ['Count from the left. Can you go and stand on {place}?', 'Where is {place}, counted from the left? Can you go there?'],
-    big: ['Count the boards from the left. Can you go to {place}?', 'Can you find {place}, counted from the left, and go there?'],
-    school: ['Counting from the left, can you go and stand on {place}?', 'Find {place}, counted from the left, and go there.'],
-  },
 };
