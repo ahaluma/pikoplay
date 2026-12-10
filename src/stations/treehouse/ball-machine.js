@@ -3,15 +3,14 @@
 // four red and three yellow, so the child sees a little more blue and wins a little more often. The child and Piko
 // take turns at the knob, the child first; a tap anywhere turns it, and without a tap Piko turns for the child.
 // A ball comes out and rolls into the tray of its colour, whoever turned; a new one of any colour takes its place.
-// Whoever's tray is full first is done first, and a star goes on the game's chalkboard.
+// Whoever's tray is full first is done first. No stars (decided 10 December 2026).
 // With the guest (exactly one guest, the treehouse included), the yellow balls are the guest's: three trays lie in a
 // row, and once in the game the guest says how many it still needs, right about half the time; the child says yes
 // or no, and the empty places in the guest's tray show it (counted together when the claim or the doubt says so).
-// The chalkboard keeps Piko's and the child's stars; when the guest is first, nobody gets a star.
 //
 // Used by both treehouse activities: the game of the day after tidying, and the game in "Playing in the treehouse".
-// ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
-import { L, piko, guest, hasGuest, claimed, childSays, TURN_MS, fetchBox, putBack, star } from './games.js';
+// ctx.v.game holds the game. What the games share (boxes, lines) is in games.js.
+import { L, piko, guest, hasGuest, claimed, childSays, TURN_MS, fetchBox, putBack } from './games.js';
 import { MACHINE, MACHINE_OUT, TRAY_AT, IN_TRAY, BOX, PICTURES as P, SIZE } from './scene.js';
 
 export { L, piko, TURN_MS };
@@ -101,18 +100,16 @@ async function guestNeeds(ctx) {
   if (claim !== need) await guest(ctx, L().guestOops);
 }
 
-// Who was first: Piko says what happened (and is quietly glad when it was her), and a star goes on the board.
+// Who was first: Piko says what happened (and is quietly glad when it was her). No stars.
 export async function finish(ctx) {
   const g = ctx.v.game;
   ctx.stage.point?.(`tray-${g.winner}`);
   if (g.winner === 'guest') {
     await guest(ctx, L().wonGuest);
-    await piko(ctx, L().noStar(ctx.name('guest')));
     return;
   }
   await piko(ctx, L().won[g.winner]);
   if (Math.abs(g.me.length - g.piko.length) === 1) await piko(ctx, L().close);
-  await star(ctx, 'balls', g.winner);
 }
 
 // Everything of the game goes into its box, and the box goes back onto the shelf.

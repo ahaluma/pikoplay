@@ -1,9 +1,9 @@
 // What the three treehouse games share (Eulentour js/stationen/baumhaus/szene.js and js/baumhaus.js): the lines,
-// the stars on the chalkboards, Piko fetching a game box from the shelf and putting it back, and the choice of the
+// Piko fetching a game box from the shelf and putting it back, and the choice of the
 // game. The games themselves: ball-machine.js (balls, the race), memory-game.js (cards), beads-game.js (beads) and
 // colour-game.js (colours, guessing the colour at the machine).
 //
-// ctx.plan.boards: the stars on the three chalkboards ({ balls: { piko, me }, ... }), kept over the days;
+// No stars and no points (the user's decision of 10 December 2026): the chalkboards on the wall stay empty.
 // ctx.plan.lastGame: the game played last time; ctx.plan.played: the game played now (both for the rotation).
 import { linesFor, fillLine } from '../story.js';
 import { takeUp as takeUpLine } from '../../play/visit.js';
@@ -14,7 +14,7 @@ export const L = () => linesFor(LINES);
 const SIMPLER = { school: 'big', big: 'middle', middle: 'little' };
 // How long Piko waits for the child's turn before she takes it for the child.
 export const TURN_MS = 15000;
-// The games with a chalkboard, in order; the chalkboard of a game has its number. The boxes on the shelf: 0 balls,
+// The games in order (the chalkboard of a game has its number, as a picture on the wall). The boxes on the shelf: 0 balls,
 // 1 cards, 2 beads; both games at the machine (the race and guessing the colour) live in the ball box, memory and
 // the dice game in the box of cards. The dice game has no chalkboard: whoever wins it chooses the next game.
 export const GAMES = ['balls', 'cards', 'beads', 'colours'];
@@ -51,27 +51,6 @@ export async function childSays(ctx, wait) {
   await ctx.say('player', yes ? L().yes : L().no);
   await ctx.say('piko', takeUpLine(ctx, yes, { doubt: !yes }));
   return yes;
-}
-
-// ---------- The stars on the chalkboards
-
-export const boards = (ctx) => {
-  ctx.plan.boards ??= {};
-  for (const g of GAMES) ctx.plan.boards[g] ??= { piko: 0, me: 0 };
-  return ctx.plan.boards;
-};
-export async function addBoards(ctx) {
-  for (const [j, g] of GAMES.entries()) await ctx.stage.add(`stars-${j}`, P.stars(boards(ctx)[g].piko, boards(ctx)[g].me), BOARD[j], { size: SIZE.stars, layer: 'back' });
-}
-// A star on the game's chalkboard for whoever won ('me', 'piko', or 'both' for a draw). Piko goes and draws it.
-export async function star(ctx, game, winner) {
-  const j = GAMES.indexOf(game), b = boards(ctx)[game];
-  for (const w of winner === 'both' ? ['piko', 'me'] : [winner]) b[w] += 1;
-  await ctx.stage.walk(ctx.character('piko'), { x: BOARD[j].x, y: STAND.piko.y }, 700);
-  ctx.stage.change(`stars-${j}`, P.stars(b.piko, b.me));
-  ctx.stage.point?.(`stars-${j}`);
-  await piko(ctx, winner === 'both' ? L().starBoth : winner === 'me' ? L().starYou : L().starMe);
-  await ctx.stage.walk(ctx.character('piko'), STAND.piko, 700);
 }
 
 // ---------- The game boxes

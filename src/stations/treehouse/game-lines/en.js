@@ -63,16 +63,12 @@ export default {
   guestEmpty: (n, who) => `${n === 1 ? 'One place is' : `${Word(n, 'en')} places are`} still empty. ${up(who)} needs ${word(n, 'en')} more.`,
   guestOops: ['Oh, I counted wrong.', 'Oops, I miscounted.'],
   wonGuest: ['My tray is full first!', 'My tray is full! That was lucky.'],
-  noStar: (who) => `${up(who)} was quickest today. No star for the two of us this time.`,
   // Putting the balls back: the guest puts some in first.
   guestPuts: ["I'll help. I'll put some of your balls in.", "Let me help. Some of your balls go in."],
   guestPutClaim: (k) => `There. That's exactly ${word(k, 'en')}.`,
   // Hiding beads, the second round: the guest guesses first.
   guestGuess: (n) => (n === 1 ? 'I think Piko hid one bead.' : `I think Piko hid ${word(n, 'en')} beads.`),
   guessOops: ['Oh, I guessed wrong.', 'Oops, that was a wrong guess.'],
-  // ---------- The star on the chalkboard (Eulentour ta.*)
-  starYou: ['Your star goes on the board.', "I'll draw a star on the board for you."],
-  starMe: ['My star goes on the board.', "I'll draw a star on the board for me."],
   // ---------- Afterwards (Eulentour d.*)
   back: { little: ['The balls go into the track.'], middle: ['The balls go back into the ball track.'] },
   lie: (n) => (n === 0 ? 'The track is still empty.' : n === 1 ? "There's one ball in the track." : `There are ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? n} balls in the track.`),
@@ -94,7 +90,6 @@ export default {
   which: ['Which game shall we play?'],
   take: { balls: "I'll take the balls.", cards: "I'll take the cards.", beads: "I'll take the beads.", colours: 'I want to guess colours.', dice: "I'll take the dice game." },
   then: ["Then we'll play that."],
-  starBoth: ['We both get a star.', 'A star goes on the board for each of us.'],
   // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
   cardsRule: {
     little: ['We look for two cards that are the same.'],
