@@ -61,8 +61,8 @@ export const colour = {
   'G13:predict': {
     little: ['Welche Farbe kommt wohl heraus? Können {things} herauskommen?', 'Können {things} aus dem Beutel kommen?'],
     middle: ['Welche Farbe kommt wohl heraus? Können {things} herauskommen?', 'Denk an den Beutel. Können {things} herauskommen?'],
-    big: ['Welche Farbe kommt wohl heraus? Können überhaupt {things} herauskommen?', 'Ist es möglich, dass {things} aus dem Beutel kommen?'],
-    school: ['Denk daran, was in den Beutel kam. Ist es möglich, dass {things} herauskommen?', 'Welche Farbe kommt wohl heraus? Können überhaupt {things} herauskommen?'],
+    big: ['Welche Farbe kommt wohl heraus? Können überhaupt {things} herauskommen?', 'Kann es sein, dass {things} aus dem Beutel kommen?'],
+    school: ['Denk daran, was in den Beutel kam. Kann es sein, dass {things} herauskommen?', 'Welche Farbe kommt wohl heraus? Können überhaupt {things} herauskommen?'],
   },
 };
 export const on = {

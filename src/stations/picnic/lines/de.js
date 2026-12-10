@@ -32,9 +32,9 @@ export default {
   gender: (kind) => Object.fromEntries(Object.entries(GENDER[SNACK[kind][2]]).flatMap(([k, v]) => [[k, v], [cap(k), cap(v)]])),
 
   // ---------- Der kurze Rahmen: ankommen, der Maulwurf, auspacken
-  arrive: ['Hier ist es perfekt.', 'Hier ist es schön. Hier bleiben wir.', 'Was für eine schöne Stelle zum Picknicken.'],
+  arrive: ['Hier ist ein schöner Platz.', 'Hier ist es schön. Hier bleiben wir.', 'Was für eine schöne Stelle zum Picknicken.'],
   moleLives: ['Hier wohnt der Maulwurf. Für ihn lassen wir immer ein Stück übrig.', 'Schau, ein Maulwurfshügel. Dem Maulwurf lassen wir immer ein Stück übrig.'],
-  unpack: ['Lass uns auspacken.', 'Jetzt packen wir aus.'],
+  unpack: ['Komm, wir packen aus.', 'Jetzt packen wir aus.'],
 
   // ---------- 4b: die Schüssel und das Teilen
   keepForLater: ['Das sind zu viele für jetzt. Die anderen heben wir für später auf.', 'Ein paar kommen für später zurück in die Dose.'],
@@ -66,7 +66,7 @@ export default {
   iHave: (n) => `Ich habe ${word(n, 'de')}.`,
   hasN: (name, n) => `${cap(name.nom ?? name)} hat ${word(n, 'de')}.`,
   hasNone: (name) => (name === 'me' ? 'Ich habe keine.' : name ? `${cap(name.nom ?? name)} hat keine.` : 'Du hast keine.'),
-  evenOut: ['Machst du es gerecht?', 'Kannst du sie so hinlegen, dass alle gleich viele haben?'],
+  evenOut: ['Es soll gerecht sein. Legst du sie anders hin?', 'Kannst du sie so hinlegen, dass alle gleich viele haben?'],
 
   // ---------- Was übrig ist, kriegt der Maulwurf
   toMole: (k) => (k === 0 ? 'Dann kriegt der Maulwurf nichts.' : k === 1 ? 'Ich lege {einen} zum Maulwurfshügel.' : `Ich lege ${word(k, 'de')} zum Maulwurfshügel.`),
@@ -82,8 +82,8 @@ export default {
 
   // ---------- Essen, der Maulwurf, einpacken (Eulentour appetit.*, tuecher.*, aufraeumen.*)
   appetit: ['Guten Appetit.', 'Jetzt lassen wir es uns schmecken.', 'Jetzt wird gegessen.'],
-  packUp: ['Lass uns einpacken. Die Papiertücher kommen in den Mülleimer.', 'Jetzt packen wir ein. Zuerst die Papiertücher in den Mülleimer.'],
-  goOn: ['Lass uns gehen.', 'Komm, wir gehen weiter.'],
+  packUp: ['Komm, wir packen ein. Die Papiertücher kommen in den Mülleimer.', 'Jetzt packen wir ein. Zuerst die Papiertücher in den Mülleimer.'],
+  goOn: ['Wir gehen weiter.', 'Komm, wir gehen weiter.'],
 
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 };

@@ -5,7 +5,7 @@ export default {
   // said a number ({n}, the number word); other: a tap, a side, a yes; doubt: the child said no to a claim.
   takeUp: {
     number: ['Good, then {n}.', 'Okay, {n}.', 'All right, {n}.'],
-    other: ["Okay, let's try it.", "All right, let's try it out.", "Then let's try it out."],
+    other: ["Okay, let's do that.", "All right, let's go with that.", "Okay, we'll do that."],
     doubt: ["Then let's look together.", "Then let's see together."],
   },
   // When the world shows that something does not fit, Piko invites the child to look again together.

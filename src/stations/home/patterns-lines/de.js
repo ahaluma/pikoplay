@@ -31,7 +31,7 @@ export default {
   wrongStart: ['Ich baue noch eine Schlange.', 'Hier ist noch eine Schlange.'],
   mixedUp: ['Hoppla, da ist etwas durcheinandergeraten.', 'Moment, da stimmt etwas nicht.'],
   gap: ['Oh, da fehlt ein Block.', 'Schau, da ist eine Lücke.'],
-  isRight: 'Der ist richtig.',
+  isRight: 'Der passt hier.',
   swapped: 'Jetzt stimmt die Schlange wieder.',
 
   // ---------- Nachbauen

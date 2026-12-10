@@ -45,7 +45,7 @@ export default {
   nothingLeft: (self) => (self ? 'In meinem ist ja gar nichts mehr!' : 'In deinem ist ja gar nichts mehr!'),
   sideBySide: ['Ich stelle sie nebeneinander. Es sind gleiche Becher.', 'Jetzt stehen beide Becher nebeneinander. Sie sind gleich groß.'],
   moreHere: ['In diesem Becher ist mehr Saft.', 'Hier steht der Saft höher. Hier ist mehr.'],
-  lookCloser: 'Schauen wir zusammen hin?',
+  lookCloser: 'Komm, wir schauen genau hin.',
   pourEven: 'Ich gieße etwas rüber, dann ist es gleich.',
   bandThere: 'Da mache ich das Gummiband hin.',
   notAtBand: 'Der Saft kommt ja gar nicht bis zum Gummiband!',
@@ -59,10 +59,10 @@ export default {
 
   // ---------- Trinken und aufräumen (Eulentour aufraeumen.*, weiter.*)
   // Der kurze Rahmen
-  arrive: ['Hier ist es perfekt. Ich habe Durst.', 'Schön ist es hier. Zeit für einen Schluck Saft.', 'Hier machen wir Pause. Wer hat Durst?'],
-  unpack: ['Lass uns auspacken.', 'Jetzt packen wir aus.'],
-  packUp: ['Lass uns einpacken.', 'Jetzt packen wir ein.'],
-  goOn: ['Lass uns gehen.', 'Komm, wir gehen weiter.'],
+  arrive: ['Hier ist es schön. Ich habe Durst.', 'Schön ist es hier. Zeit für einen Schluck Saft.', 'Hier machen wir Pause. Wer hat Durst?'],
+  unpack: ['Komm, wir packen aus.', 'Jetzt packen wir aus.'],
+  packUp: ['Komm, wir packen ein.', 'Jetzt packen wir ein.'],
+  goOn: ['Wir gehen weiter.', 'Komm, wir gehen weiter.'],
   // Piko am Ende: „Drei Becher, gleich voll.“
   allSame: (n) => `${W(n)} Becher, gleich voll.`,
   cheers: ['Prost!', 'Zum Wohl!'],

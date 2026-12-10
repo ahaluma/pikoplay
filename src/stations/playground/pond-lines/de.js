@@ -54,7 +54,7 @@ export default {
   ],
 
   // ---------- Piko als Lehrerin (plans/playground-teacher-report.md, Abschnitt C)
-  readTogether: ['Lesen wir die Zahlen zusammen? Du tippst, und ich lese vor.', 'Wir lesen die Zahlen zusammen. Du tippst, und ich lese vor.'],
+  readTogether: ['Komm, wir lesen die Zahlen zusammen.', 'Wir lesen die Zahlen zusammen, eine nach der anderen.'],
   notNext: 'Das war nicht die nächste Seerose.',
   // Pips Blümchen (einer mehr, einer weniger bis 10).
   flowerBehind: ['Oh, {baby} hat sein Blümchen verloren. Es liegt auf dem Blatt hinter ihm.', 'Schau, sein Blümchen ist runtergefallen. Jetzt liegt es auf dem Blatt hinter ihm, und er will es wiederhaben.'],
@@ -67,7 +67,7 @@ export default {
   foundResult: (n) => `Hier ist die ${NAME[n]}. {baby} sitzt auf der ${NAME[n]}.`,
   // Die Hilfe, wenn Pip noch nicht zu Hause ist: wie weit noch, dann Seerose für Seerose.
   howFar: ['Wie weit ist das noch?', 'Wie weit ist es denn noch bis nach Hause?'],
-  padByPad: ['Zählen wir Seerose für Seerose? Du tippst, und ich zähle mit.', 'Komm, wir zählen Seerose für Seerose bis nach Hause.'],
+  padByPad: ['Zählen wir Seerose für Seerose?', 'Komm, wir zählen Seerose für Seerose bis nach Hause.'],
   notHomeYet: 'Er ist ja noch nicht zu Hause.',
   intoWater: 'Platsch! {baby} ist ins Wasser gehüpft. Er klettert zurück auf seine Seerose.',
   hoppedPast: 'Hoppla, er ist vorbeigehüpft.',

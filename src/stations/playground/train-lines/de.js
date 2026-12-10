@@ -18,7 +18,7 @@ export default {
   arriveTrain: ['Schaut mal, eine kleine Bahn!', 'Da drüben steht eine kleine Bahn!'],
   canWeRide: ['Dürfen wir mitfahren?', 'Können wir auch mitfahren?'],
   driverHello: ['Na klar, steigt ein! In jeden Wagen passt einer.', 'Einsteigen bitte! Einer pro Wagen.'],
-  driverRule: ['Gezählt wird von der Lok aus. Das hier ist der erste Wagen.', 'Der erste Wagen ist der direkt hinter der Lok.'],
+  driverRule: ['Wir zählen von der Lok aus. Das hier ist der erste Wagen.', 'Der erste Wagen ist der direkt hinter der Lok.'],
 
   // ---------- Die Plätze (N11): Jemand möchte in einem bestimmten Wagen sitzen
   wish: (k) => [`Ich möchte im ${DAT[k]} Wagen sitzen!`, `Oh, ich will in den ${DAT[k]} Wagen!`],

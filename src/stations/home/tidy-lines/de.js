@@ -53,7 +53,7 @@ export default {
   twoHalves: ['Unter dem Bett liegen zwei Dreiecke.', 'Schau, hier liegen zwei Dreiecke.'],
   halvesFitClaim: 'Die zwei Dreiecke passen zusammen in das Loch mit vier Ecken.',
   halvesNeverClaim: 'Dreiecke passen nie in das Loch mit vier Ecken.',
-  tryHalves: ['Wir probieren es aus.', 'Wir legen sie mal hinein.'],
+  tryHalves: ['Wir legen sie mal hinein.', 'Komm, wir legen sie ins Loch.'],
   halvesResult: ['Zwei Dreiecke zusammen sind ein Viereck.', 'Die zwei Dreiecke zusammen füllen das Loch mit vier Ecken.'],
   halvesMistake: ['Oh, sie passen ja doch zusammen.', 'Ach so. Zusammen passen sie.'],
   holeIs: { round: 'Das Loch ist rund. Der runde Klotz passt.', three: 'Das Loch hat drei Ecken. Das Dreieck passt.', four: 'Das Loch hat vier Ecken. Das Viereck passt.' },
