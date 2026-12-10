@@ -31,6 +31,8 @@ const ranged = (type, ranges = [3, 5, 10]) => {
 
 export default [
   {
+    // Feeding the ducks (station 2a of the flow of 10 December 2026, plans/grober-verlauf-stationen.md): every
+    // duck should get one piece of bread. One of the two sub-tasks per visit: how many ducks, or how many pieces.
     id: 'feed-ducks',
     name: 'Feeding the ducks',
     station: 'pond',
@@ -38,32 +40,63 @@ export default [
     twins: [],
     guests: [1, 1],
     ranges: [3, 5, 10],
-    occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'I brought bread. I bet the ducks are hungry.'],
-    orders: [
-      // The story decides the order: the ducks dive for crumbs only after the feeding, and they only fly
-      // away once they are full. More ducks may land before the feeding (is the bread still enough?) or after.
-      ['feed-ducks.how-many', 'feed-ducks.bread', 'feed-ducks.dive', 'feed-ducks.land'],
-      ['feed-ducks.how-many', 'feed-ducks.land', 'feed-ducks.bread', 'feed-ducks.dive'],
-      ['feed-ducks.how-many', 'feed-ducks.bread', 'feed-ducks.land', 'feed-ducks.dive'],
-    ],
+    occasions: ['The ducks are hungry. Each one should get a piece of bread.', 'Somebody brought bread for the ducks.'],
+    orders: [['feed-ducks.how-many', 'feed-ducks.bread']],
     parents: {
-      why: 'There is maths everywhere on a walk: how many ducks? Is there enough bread?',
-      tip: 'Count the ducks at a pond together and ask how many are still there when some fly away.',
+      why: 'One piece of bread for each duck: your child matches one to one and counts to find out how much is needed.',
+      tip: 'Whether you feed ducks or hand things out at home, ask first: How many do we need, so that everybody gets one?',
     },
     open: [{ id: 'feed-ducks.feed', what: 'The child feeds the ducks and fetches more bread from the bag.' }],
-    end: 'swimming',
-    // What the pond trains, kept simple (decided 8 December 2026): how many ducks, counting each once, and one
-    // piece of bread for each duck; while ducks are under water, how many dived and how many there are in all;
-    // from five, ducks landing or flying away.
+    end: 'the ducks are fed',
     events: [
-      { id: 'feed-ducks.how-many', what: 'How many ducks are there? The guest fetches one piece of bread for each: the child\'s number (or bag, or count) goes on the board.',
+      { id: 'feed-ducks.how-many', what: 'How many ducks are there? The guest fetches one piece of bread for each: the number that is said (or the bag, or the count) goes on the board.',
         questions: [...ranged('N6:recognize'), ...ranged('N6:apply'), ...ranged('N4:do')], layout: 'spread', required: true },
       { id: 'feed-ducks.bread', what: 'Each duck gets one piece of bread. How many pieces do we need? Is it enough? The child puts the bread out, feeds the ducks and fetches more if some are still waiting.',
         questions: [...ranged('N8-same:apply'), ...ranged('N5:apply'), ...ranged('N5:check'), ...ranged('N8-same:check')], layout: 'spread', required: true },
-      { id: 'feed-ducks.dive', what: 'Some ducks dive for crumbs, and we wait until they are all back up. Before they come up: how many dived, how many are we still waiting for, how many are there in all (each gets a crumb), and is the guest right? Then they come up one by one.',
-        questions: ['N2:recognize', 'N2:check', ...ranged('N15:predict'), ...ranged('N7:predict'), ...ranged('N7:check')], layout: 'spread', hidden: true },
-      { id: 'feed-ducks.land', what: 'Ducks land, others fly away. Every duck gets bread: the child\'s number is the pieces (before the feeding) or the crumbs (after it).',
-        questions: [...ranged('N9-more:recognize', [3, 5]), ...ranged('N9-more:apply', [3]), ...ranged('N9-fewer:recognize', [3, 5]), ...ranged('N16:apply'), ...ranged('N17:apply'), ...ranged('N16:check'), ...ranged('N17:check')], layout: 'spread', arriving: true },
+    ],
+  },
+  {
+    // Ducks diving (station 2b): some ducks are diving for water plants as we arrive, and we throw the bread only
+    // when they are all on top. How many ducks will there be then? From five (the script asks nothing younger).
+    id: 'dive-ducks',
+    name: 'Ducks diving',
+    station: 'pond',
+    setting: 'dive-ducks',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5, 10],
+    occasions: ['Some ducks are diving for water plants. We wait until they are all up.', 'We brought bread, but some ducks are under the water.'],
+    parents: {
+      why: 'Ducks under the water are still there: your child learns that an amount stays the same even when part of it is out of sight.',
+      tip: 'When some toys are hidden under a cloth, ask: How many are there in all?',
+    },
+    open: [{ id: 'dive-ducks.feed', what: 'The child feeds the ducks once they are all back up.' }],
+    end: 'the ducks are fed',
+    events: [
+      { id: 'dive-ducks.wait', what: 'Some ducks are under the water. How many ducks will there be when they are all up (each gets a piece)? Or the guest puts out bread for the ones on top only. Then they come up and are fed.',
+        questions: [...ranged('N7:predict'), ...ranged('N7:check')], layout: 'spread', hidden: true, required: true },
+    ],
+  },
+  {
+    // Two ducks share (station 2c, plans/pond-share-two-report.md): the crumbs left in the bag go fairly to the
+    // two ducks at the bank. The child shares by hand, or says whether the guest shared fairly.
+    id: 'share-crumbs',
+    name: 'Two ducks share',
+    station: 'pond',
+    setting: 'share-crumbs',
+    twins: [],
+    guests: [1, 1],
+    ranges: [],
+    occasions: ['Two ducks are waiting, and a few crumbs are left in the bag.', 'Both ducks should get the same.'],
+    parents: {
+      why: 'Sharing fairly between two is the first step towards halving: one for you, one for you, and sometimes one is left over.',
+      tip: 'Let your child share grapes or crackers between two plates: one for you, one for me.',
+    },
+    open: [{ id: 'share-crumbs.watch', what: 'The two ducks eat their crumbs side by side.' }],
+    end: 'both ducks have eaten',
+    events: [
+      { id: 'share-crumbs.share', what: 'The crumbs lie on the board. Share them so both ducks get the same, or is the guest\'s sharing fair? Heaps that differ are counted and made fair; one left over goes back into the bag.',
+        questions: ['N12:do', 'N12:check'], layout: 'side-by-side', required: true },
     ],
   },
   {

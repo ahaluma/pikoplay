@@ -3,25 +3,25 @@ import { sequence, withChange } from './sequence.js';
 import { rangeOf } from '../../../src/core/ranges.js';
 
 export default [
-  // Feeding the ducks. World: ducks on the pond, pieces of bread, and whether the ducks were fed yet.
+  // Feeding the ducks: the ducks on the pond, each gets one piece of bread.
   sequence({
     activity: 'feed-ducks',
-    start: ({ ducks, bread }) => ({ ducks, bread, fed: false }),
-    samples: [{ ducks: 2, bread: 2 }, { ducks: 3, bread: 3 }, { ducks: 4, bread: 3 }, { ducks: 5, bread: 4 }, { ducks: 8, bread: 8 }, { ducks: 9, bread: 6 }],
+    start: ({ ducks }) => ({ ducks }),
+    samples: [{ ducks: 2 }, { ducks: 3 }, { ducks: 5 }, { ducks: 8 }],
     numberOf: (w) => w.ducks,
-    // Two worlds are the same situation when the number range and "fed or not" are the same.
-    situation: (w) => `up to ${rangeOf(w.ducks)}${w.fed ? ', fed' : ''}`,
-    when: {
-      'feed-ducks.land': (w) => w.ducks >= 2 && w.ducks <= 9,
-      // Some dive for the crumbs of the feeding, and some stay on top.
-      'feed-ducks.dive': (w) => w.fed && w.ducks >= 2 && w.ducks <= 10,
-    },
-    then: {
-      'feed-ducks.bread': (w) => withChange(w, { fed: true }),
-      // Ducks land; once they are fed, some may fly away instead. At least two stay. One or two: one for one
-      // more or one fewer, two for adding and taking away (the script prefers which, src/stations/pond/feed-ducks.js).
-      'feed-ducks.land': (w) => (w.fed ? [-2, -1, 1, 2] : [1, 2]).filter((k) => w.ducks + k >= 2).map((k) => withChange(w, { ducks: w.ducks + k })),
-    },
+  }),
+  // Ducks diving: at least three ducks, so that some are on top and some under the water.
+  sequence({
+    activity: 'dive-ducks',
+    start: ({ ducks }) => ({ ducks: Math.max(3, ducks) }),
+    samples: [{ ducks: 3 }, { ducks: 5 }, { ducks: 8 }],
+    numberOf: (w) => w.ducks,
+  }),
+  // Two ducks share: always two ducks; how many crumbs comes from the age group (the script).
+  sequence({
+    activity: 'share-crumbs',
+    start: () => ({ ducks: 2 }),
+    samples: [{}],
   }),
   // Over the ditch: the footprints of the first one over the board are counted, so the number is the knob.
   sequence({

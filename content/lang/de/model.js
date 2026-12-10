@@ -197,8 +197,18 @@ export const activities = {
   },
   'feed-ducks': {
     name: 'Enten füttern',
-    why: 'Beim Spazierengehen ist überall Mathematik: Wie viele Enten? Reicht das Brot?',
-    tip: 'Zählen Sie am Teich die Enten und fragen Sie, wie viele noch da sind, wenn welche wegfliegen.',
+    why: 'Für jede Ente ein Stück Brot: Ihr Kind ordnet eins zu eins zu und zählt, um herauszufinden, wie viel es braucht.',
+    tip: 'Ob Sie Enten füttern oder zu Hause etwas austeilen, fragen Sie vorher: Wie viele brauchen wir, damit jeder eins bekommt?',
+  },
+  'dive-ducks': {
+    name: 'Enten tauchen',
+    why: 'Enten unter Wasser sind trotzdem da: Ihr Kind lernt, dass eine Menge gleich bleibt, auch wenn man einen Teil nicht sieht.',
+    tip: 'Legen Sie ein Tuch über ein paar Spielsachen und fragen Sie: Wie viele sind es insgesamt?',
+  },
+  'share-crumbs': {
+    name: 'Zwei Enten teilen',
+    why: 'Gerecht an zwei verteilen ist der erste Schritt zum Halbieren: einer für dich, einer für dich, und manchmal bleibt einer übrig.',
+    tip: 'Lassen Sie Ihr Kind Trauben oder Kekse auf zwei Teller verteilen: einer für dich, einer für mich.',
   },
 };
 

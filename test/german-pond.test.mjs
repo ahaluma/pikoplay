@@ -17,7 +17,7 @@ const sm = stateModels.find((s) => s.activity === 'feed-ducks');
 
 async function run(seed, code) {
   const random = seeded(seed), age = 3 + (seed % 4);
-  const p = plan(model, { age, anchors: {}, knowledge: {} }, { random });
+  const p = plan(model, { age, anchors: {}, knowledge: {} }, { random, stations: ['pond'] });
   const stage = fakeStage();
   await inLanguage(code, () => playVisit({ model, sm, plan: p, script, stage, cast: { player: 'fox', guest: seed % 2 ? 'penguin' : null }, state: { profile: { age } }, day: '2027-01-01', random }));
   return stage.log.filter((l) => l.text).map((l) => l.text);
@@ -54,12 +54,11 @@ test('every pond line is there in every language', () => {
   }
 });
 
-test('the story conversations have the same turns in every language, and the player\'s character only asks', () => {
-  for (const k of ['arrive', 'arriveMine', 'whatAreTheyDoing', 'goodbye', 'moveOn']) {
-    const shape = (l) => l[k].map((c) => c.map(([who]) => who).join(','));
+test('the short frame of a visit: one line on arrival and one to close, said by a friend, in every language', () => {
+  for (const k of ['arrive', 'arriveDiving', 'arriveTwo', 'closing']) {
     for (const [code, l] of Object.entries(LINES)) {
-      assert.deepEqual(shape(l), shape(LINES.en), `${code} ${k}`);
-      for (const c of l[k]) for (const [who, t] of c) if (who === 'p') assert.match(t, /\?$/, `${code} ${k}: "${t}"`);
+      assert.ok(Array.isArray(l[k]) && l[k].length >= 2, `${code} ${k}`);
+      for (const t of l[k]) assert.equal(typeof t, 'string', `${code} ${k}`);
     }
   }
 });
@@ -70,8 +69,9 @@ test('German lines say one duck and count in German', () => {
   assert.equal(de.ducks(3), 'Drei Enten.');
   assert.equal(de.pieces(1), 'Ein Brotstück.');
   assert.equal(de.putOutN(3), 'Ich lege drei Brotstücke hin.');
-  assert.equal(de.dived(1), 'Eine ist getaucht.');
-  assert.equal(de.dived(2), 'Zwei sind getaucht.');
+  assert.equal(de.crumbsN(1), 'Ein Krümel.');
+  assert.equal(de.shareResult(2, 1), 'Zwei Enten, jede hat zwei Krümel. Einer ist übrig.');
+  assert.equal(de.shareResult(1, 0), 'Zwei Enten, jede hat einen Krümel.');
   assert.equal(de.topUnderAll(1, 2, 3), 'Eine oben, zwei unter Wasser. Drei Enten.');
   assert.equal(de.result(1, 'pieces'), 'Eine Ente, ein Stück. Für jede eins.');
   assert.equal(de.result(4, 'crumbs'), 'Vier Enten, vier Krümel. Für jede eins.');
