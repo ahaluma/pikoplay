@@ -50,8 +50,12 @@ const aims = (t) => t.wanted.filter((q) => (t.missed[q] ?? 0) < MISSES)
   .map((q, i) => [q, (t.missed[q] ?? 0) * 1000 + i]).sort((x, y) => x[1] - y[1]).map(([q]) => q);
 const open = (t) => t.visits < MOST_VISITS && aims(t).length > 0;
 
-// The activity that comes next, or null when the run is through.
-export const nextActivity = (run) => run.todo.find(open) ?? null;
+// The activity that comes next, or null when the run is through. stations: only among these (the places behind
+// the sign chosen at the signpost, when the run is played as a day).
+export const nextActivity = (run, stations = null) => run.todo.find((t) => open(t) && (!stations || stations.includes(t.station))) ?? null;
+
+// The stations that still have a question to ask in the run.
+export const openStations = (run) => [...new Set(run.todo.filter(open).map((t) => t.station))];
 
 // How many questions are still open in the run (for the counter between visits).
 export const openCount = (run) => run.todo.filter(open).reduce((n, t) => n + aims(t).length, 0);
@@ -59,9 +63,9 @@ export const openCount = (run) => run.todo.filter(open).reduce((n, t) => n + aim
 // The plan for the next visit, in the controller's format (plan() in controller.js), or null when the run is
 // through. The setup is chosen so that most of the questions still wanted become possible, smallest numbers
 // first; every one of them may be asked (no limit), and the visit prefers the events that can ask them
-// (thorough: true, src/play/visit.js).
-export function thoroughPlan(m, run, { memory = {}, now = 0, random = Math.random } = {}) {
-  const t = nextActivity(run);
+// (thorough: true, src/play/visit.js). stations: only an activity of these.
+export function thoroughPlan(m, run, { memory = {}, now = 0, random = Math.random, stations = null } = {}) {
+  const t = nextActivity(run, stations);
   if (!t) return null;
   const a = m.activity[t.activity];
   const wanted = aims(t);

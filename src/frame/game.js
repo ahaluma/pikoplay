@@ -20,7 +20,8 @@ import { STATION_IDS, PLACE_IDS, TREEHOUSE, loadStation, stationsNow, DAY_START 
 import { SIGNS } from '../stage/backdrops/crossroads.js';
 import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, invites } from './day.js';
 import { load, update, runById, keepRun } from './storage.js';
-import { thoroughPlan, afterVisit, openCount, newRun } from '../core/thorough.js';
+import { thoroughPlan, afterVisit, openCount, newRun, openStations } from '../core/thorough.js';
+import { isDayRun, dayOf, nextStep, openSigns, visited, PLAYER } from './run-day.js';
 import { childById, timeLeft, addPlayTime, today, AGES } from './children.js';
 import { face } from './faces.js';
 import { enterFullscreen, KeepAwake } from './screen.js';
@@ -322,8 +323,9 @@ function notReady(child) {
 // ---------- A parent plays it themselves (docs/frame.md#playing-it-yourself)
 
 const reportLink = (run) => `parents.html#run/${encodeURIComponent(run.id)}`;
+const dayRun = (run) => isDayRun(run, PLACE_IDS);
 
-// Before the first visit and between visits: the round arrow plays on, a small line says how many questions
+// Before the first visit and between days: the round arrow plays on, a small line says how many questions
 // are still open, and the report can be opened at any time.
 function runScreen(id) {
   awake.off();
@@ -339,32 +341,77 @@ function runScreen(id) {
     : `<div class="empty">${face('piko', { label: 'Piko' })}<p>${t('run.done')}</p><a class="big" href="${reportLink(run)}">${t('run.toReport')}</a></div>`;
   keepAddressLanguage(app);
   started = false; // between two visits of a run the button may start the next one
-  app.querySelector('.again .round')?.addEventListener('click', () => startOnce(() => runVisit(id)));
+  app.querySelector('.again .round')?.addEventListener('click', () => startOnce(() => runStart(id)));
 }
 
-async function runVisit(id) {
+// A run of all places goes on with its day, a run of one place with its next visit.
+function runStart(id) {
+  const run = runById(load(), id);
+  if (!run) return home();
+  return dayRun(run) ? runDay(id) : runVisit(id);
+}
+
+// The parent plays as Smiley, in the language of this device, with a fresh state: nothing is kept but the run.
+const runChild = (run, memory) => ({ id: run.id, name: '', state: { profile: { age: run.age, character: PLAYER, countsTo: null, sex: null, language: deviceLanguage() }, knowledge: {}, anchors: {} }, memory });
+
+// The run as a day (src/frame/run-day.js): what comes next on today's day.
+async function runDay(id) {
   const run = runById(load(), id);
   if (!run) return home();
   setLanguage(deviceLanguage());
-  const p = thoroughPlan(model, run, { memory: run.memory ?? {}, now: Date.now() });
-  if (!p) return runScreen(id);
+  const day = dayOf(run);
+  if (day !== run.memory?.day) update((d) => keepRun(d, { ...runById(d, id), memory: { ...(runById(d, id)?.memory ?? {}), day } }));
+  const step = nextStep(run, day, { signs: signsHere(), places: PLACE_IDS.filter((s) => s !== DAY_START) });
+  if (step.kind === 'morning') return runVisit(id, { stations: [DAY_START] });
+  if (step.kind === 'signpost') return runSignpost(id, step.signs);
+  if (step.kind === 'treehouse') return runVisit(id, { stations: [TREEHOUSE] });
+  return runTired(id);
+}
+
+// The day of a run is kept in the run (memory.day); the station's own memory (brought, claims, treehouse) too.
+const keepDay = (id, change) => update((d) => {
+  const run = runById(d, id);
+  return run ? keepRun(d, { ...run, memory: { ...(run.memory ?? {}), day: change(run.memory?.day ?? dayOf(run)) } }) : d;
+});
+
+// One visit of a run. In a day run, stations: where the visit may be (the morning, the places behind the
+// chosen sign, the treehouse); then the day goes on by itself. Otherwise the run screen follows.
+async function runVisit(id, { stations = null } = {}) {
+  const run = runById(load(), id);
+  if (!run) return home();
+  setLanguage(deviceLanguage());
+  const asDay = dayRun(run);
+  const memory = run.memory ?? {};
+  const day = asDay ? dayOf(run) : null;
+  const now = Date.now();
+  // The guest of the day comes along to every place, as on a child's day.
+  const planMemory = day ? { ...memory, knobs: guestKnobs(model, memory.knobs, day.outing.guest, now) } : memory;
+  const p = thoroughPlan(model, run, { memory: planMemory, now, stations });
+  if (!p) return asDay ? runDay(id) : runScreen(id);
+  if (day) p.guest = day.outing.guest;
   const root = gameScreen();
   const station = await loadStation(p.station);
   if (!station) return runScreen(id);
-  // The parent plays as Smiley, in the language of this device, with a fresh state: nothing is kept but the run.
-  const profile = { age: run.age, character: 'smiley', countsTo: null, sex: null, language: deviceLanguage() };
-  const memory = run.memory ?? {};
   running = null; // no play time: going home simply leaves the visit
   clearGreetings(); // everybody greets with their own words: the run keeps nothing
-  let visit = { answers: [], events: [] }, brought = memory.brought, claims = memory.claims;
+  const elsewhere = () => openSigns(runById(load(), id) ?? run, signsHere(), PLACE_IDS.filter((s) => s !== DAY_START && s !== p.station)).length > 0;
+  let visit = { answers: [], events: [] }, brought = memory.brought, claims = memory.claims, kept = null, stay = false, toTreehouse = false;
   try {
     const result = await station.play({
-      root, child: { id: run.id, name: '', state: { profile, knowledge: {}, anchors: {} }, memory }, model, plan: p, speed, mute,
+      root, child: runChild(run, { ...memory, ...(day ? { today: day.today, outing: day.outing } : {}) }), model, plan: p, speed, mute,
       timeLeft: () => Infinity,
+      // At home, Piko asks whether we go out again while another place still has a game open; when we stay, she
+      // invites us to the treehouse while it still has one.
+      askOut: () => Boolean(day) && elsewhere(),
+      invite: Boolean(day) && openStations(runById(load(), id) ?? run).includes(TREEHOUSE),
     });
     visit = { answers: result?.state?.answers ?? [], events: result?.state?.events ?? [] };
     brought = result?.brought ?? brought;
     claims = result?.claims ?? claims;
+    if (result?.treehouse) kept = { ...kept, treehouse: result.treehouse };
+    if (result?.frogName) kept = { ...kept, frogName: result.frogName };
+    stay = Boolean(result?.stay);
+    toTreehouse = stay && Boolean(result?.toTreehouse);
   } catch (e) {
     console.error(e);
   }
@@ -372,9 +419,68 @@ async function runVisit(id) {
     const now = runById(d, id);
     if (!now) return d;
     const next = afterVisit(model, now, p, visit, Date.now());
-    return keepRun(d, { ...next, memory: { ...memory, ...(brought ? { brought } : {}), ...(claims ? { claims } : {}) } });
+    const mem = { ...(now.memory ?? {}), ...(brought ? { brought } : {}), ...(claims ? { claims } : {}), ...(kept ?? {}) };
+    if (day) mem.day = { ...visited(mem.day ?? day, p.station), ...(p.station === TREEHOUSE || (stay && !toTreehouse) ? { ended: true } : {}) };
+    return keepRun(d, { ...next, memory: mem });
   });
-  runScreen(id);
+  if (!day) return runScreen(id);
+  if (toTreehouse) return runVisit(id, { stations: [TREEHOUSE] });
+  if (p.station === TREEHOUSE || stay) return runEvening(id);
+  runDay(id);
+}
+
+// Back at the signpost on a run's day: the child and a friend choose in turn, among the signs that still lead
+// to a game; the friend wishes for one of them.
+async function runSignpost(id, signs) {
+  const run = runById(load(), id);
+  const crossroads = await loadStation(DAY_START);
+  if (!run || !crossroads?.signpost) return runVisit(id, { stations: PLACE_IDS.filter((s) => s !== DAY_START) });
+  const day = dayOf(run);
+  const { outing } = day;
+  const last = day.today.at(-1);
+  const side = last && last !== DAY_START ? sideOf(last) : null;
+  const wish = outing.turn === 'friend' ? [signs[Math.floor(Math.random() * signs.length)]] : [];
+  const root = gameScreen();
+  clearGreetings();
+  let chosen = null;
+  try {
+    chosen = await crossroads.signpost({ root, child: runChild(run, { ...(run.memory ?? {}), today: day.today, outing }), outing, from: side, signs, wish, speed, mute });
+  } catch (e) {
+    console.error(e);
+  }
+  if (!chosen) return runScreen(id);
+  keepDay(id, (d) => ({ ...d, outing: afterChoice(d.outing, chosen.who, { returned: Boolean(side) }) }));
+  runVisit(id, { stations: placesOf(chosen.sign, PLACE_IDS.filter((s) => s !== DAY_START)) });
+}
+
+// Nothing is left for today: the friends get tired at the signpost and say goodbye, then the evening pictures.
+async function runTired(id) {
+  const run = runById(load(), id);
+  if (!run) return home();
+  const day = dayOf(run);
+  const crossroads = await loadStation(DAY_START);
+  if (crossroads?.tired) {
+    const root = gameScreen();
+    awake.on();
+    clearGreetings();
+    const last = day.today.at(-1);
+    try {
+      await crossroads.tired({ root, child: runChild(run, { ...(run.memory ?? {}), today: day.today, outing: day.outing }), outing: day.outing, from: last && last !== DAY_START ? sideOf(last) : null, signs: signsHere(), speed, mute });
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  keepDay(id, (d) => ({ ...d, ended: true }));
+  runEvening(id);
+}
+
+// The evening pictures close a run's day. The house leads to the run screen: the next day, or the report.
+async function runEvening(id) {
+  awake.off();
+  app.className = 'frame game tired-screen';
+  if (!app.querySelector('.home-button')) app.innerHTML = `<button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;
+  app.querySelector('.home-button').onclick = () => location.replace(location.pathname + location.search);
+  await evening(PLAYER);
 }
 
 translatePage();
