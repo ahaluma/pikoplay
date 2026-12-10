@@ -265,11 +265,6 @@ export const activities = {
     why: 'Enten unter Wasser sind trotzdem da: Ihr Kind lernt, dass eine Menge gleich bleibt, auch wenn man einen Teil nicht sieht.',
     tip: 'Legen Sie ein Tuch über ein paar Spielsachen und fragen Sie: Wie viele sind es insgesamt?',
   },
-  'cross-meadow': {
-    name: 'Über die Wiese',
-    why: 'Wo sind weniger? Zwei Mengen auf einen Blick vergleichen, diesmal von der anderen Seite: „weniger“ ist ein genauso wichtiges Wort wie „mehr“.',
-    tip: 'Fragen Sie beim Spaziergang: Wo sind weniger Pfützen, hier oder dort? Dann gehen Sie dort, wo weniger sind.',
-  },
   'pick-flowers': {
     name: 'Blumen am Weg',
     why: 'Wo sind mehr? Zwei Mengen auf einen Blick vergleichen kommt vor dem Zählen.',

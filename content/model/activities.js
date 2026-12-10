@@ -897,6 +897,10 @@ export default [
     guests: [1, 1],
     ranges: [],
     occasions: ['Flowers bloom on both sides of the path. We want a big bunch.', 'A big bunch of flowers for the nest.'],
+    orders: [
+      // The main task (3a): where are more? Above it, from about 5½: where are fewer, across the meadow (3c).
+      ['pick-flowers.where', 'pick-flowers.cross'],
+    ],
     parents: {
       why: 'Where are more? Comparing two amounts at a glance comes before counting them.',
       tip: 'On a walk, ask: Where are more flowers, here or there? Then pick where there are many.',
@@ -904,30 +908,10 @@ export default [
     open: [{ id: 'pick-flowers.smell', what: 'The friends smell the flowers.' }],
     end: 'everybody has flowers, and the bunch is big',
     events: [
-      { id: 'pick-flowers.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are more? Or the guest points: more here. We pick where it was said; a tiny bunch shows it, and we go over to the other meadow.',
+      { id: 'pick-flowers.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are more? Or the guest points: more here. We go where it was said: the guest sees only a few and the child says again; then the flowers stand in two rows side by side; or a tiny bunch shows it, and we go over to the other meadow.',
         questions: ['N1-more:recognize', 'N1-more:check'], layout: 'side-by-side', required: true },
-    ],
-  },
-  {
-    // Across the meadow (station 3c, added 10 December 2026): the way to the pond goes across one of the two
-    // meadows by the path, and we want to tread on as few flowers as we can. Where are fewer?
-    id: 'cross-meadow',
-    name: 'Across the meadow',
-    station: 'pond',
-    setting: 'cross-meadow',
-    twins: [],
-    guests: [1, 1],
-    ranges: [],
-    occasions: ['The way to the pond goes across a meadow. We want to squash as few flowers as we can.', 'Flowers on both meadows. Which one shall we cross?'],
-    parents: {
-      why: 'Where are fewer? Comparing two amounts at a glance, from the other side: fewer is as important a word as more.',
-      tip: 'On a walk, ask: Where are fewer puddles, here or there? Then walk where there are fewer.',
-    },
-    open: [{ id: 'cross-meadow.walk', what: 'The friends walk carefully between the flowers.' }],
-    end: 'everybody is across, and the flowers are fine',
-    events: [
-      { id: 'cross-meadow.where', what: 'Two meadows by the path, a few flowers on one, many on the other. Where are fewer? Or the guest points: fewer here. We step onto the meadow that was said; flowers trodden flat show it, they stand up again, and we cross the other meadow.',
-        questions: ['N1-fewer:recognize', 'N1-fewer:check'], layout: 'side-by-side', required: true },
+      { id: 'pick-flowers.cross', what: 'From about 5½ (3c): further on, the path crosses two other meadows, and we want to squash as few flowers as we can. Where are fewer? Or the guest points: fewer here. We step onto the meadow that was said; flowers trodden flat show it, they stand up again, and we cross the other meadow.',
+        questions: ['N1-fewer:recognize', 'N1-fewer:check'], layout: 'side-by-side' },
     ],
   },
   {

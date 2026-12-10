@@ -9,12 +9,11 @@ import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import ditchScript from '../src/stations/pond/cross-ditch.js';
 import flowersScript from '../src/stations/pond/pick-flowers.js';
-import meadowScript from '../src/stations/pond/cross-meadow.js';
 import { LINES } from '../src/stations/pond/ditch-lines.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
 
-const SCRIPTS = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript, 'cross-meadow': meadowScript };
+const SCRIPTS = { 'cross-ditch': ditchScript, 'pick-flowers': flowersScript };
 const IDS = ['cross-ditch', 'pick-flowers', 'cross-meadow'];
 const EN = LINES.en;
 const GROUP = (age) => (age < 4 ? 'little' : age < 5 ? 'middle' : age < 6 ? 'big' : 'school');
@@ -23,10 +22,13 @@ const lines = (v) => (Array.isArray(v) ? v : [v]);
 
 // A child for whom every question is open, in an order of its own; answers by chance.
 async function visit(seed, { claims = [], first = null, id = IDS[seed % 3] } = {}) {
+  // The meadow where there are fewer is the level up of the flowers (from about 5½): an older child, starting there.
+  const older = id === 'cross-meadow';
+  if (older) { id = 'pick-flowers'; first = first ?? 'N1-fewer:recognize'; }
   const random = seeded(seed);
   const script = SCRIPTS[id], sm = stateModels.find((s) => s.activity === id);
   const ALL = model.activity[id].events.flatMap((e) => e.questions);
-  const age = 3 + (seed % 4);
+  const age = older ? 6 : 3 + (seed % 4);
   const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['pond'], random });
   const r0 = seeded(seed * 13 + 1);
   const all = [...ALL].sort(() => r0() - 0.5);
@@ -90,7 +92,8 @@ test('every question ends with its result, the same sentence whatever was answer
     const at = said.map((l, i) => [l, i]).filter(([l]) => ['yesno', 'pick', 'number', 'feed'].includes(l.answer)).map(([, i]) => i);
     asked.forEach((q, k) => {
       const type = model.question[q].type;
-      const rest = said.slice(at[k] + 1, type === 'M1:recognize' ? undefined : at[k + 1]).map((l) => l.text);
+      // Up to the end: a level down asks once more in between (not a question of its own).
+      const rest = said.slice(at[k] + 1).map((l) => l.text);
       assert.ok(rest.some((t) => RESULT[type].includes(t)), `seed ${seed}: ${type} ended without its result`);
       seen.add(type);
     });
@@ -113,6 +116,29 @@ test('flowers picked where there are fewer: the guest notices the tiny bunch, Pi
     assert.equal(said[big].character, 'piko');
   }
   assert.ok(fewer > 20, `fewer ${fewer}`);
+});
+
+test('the child says the meadow with fewer: we go there, the guest sees only a few, the child says again, then two rows', async () => {
+  let rows = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const random = seeded(seed);
+    const p = plan(model, { age: 4, anchors: {}, knowledge: {} }, { stations: ['pond'], random });
+    Object.assign(p, { activity: 'pick-flowers', group: 'middle', most: 5, anchorQuestions: [], setup: { ...p.setup, guests: 1 }, questions: ['N1-more:recognize'] });
+    let more = null;
+    // The child always points at the meadow with fewer flowers.
+    const stage = fakeStage({ answer: (spec, f) => (spec.kind === 'pick' ? spec.ids.find((id) => id !== `meadow-${more}`) : f(spec)) });
+    const script = { ...SCRIPTS['pick-flowers'], begin: async (ctx) => { await SCRIPTS['pick-flowers'].begin(ctx); more = ctx.v.more; } };
+    await playVisit({ model, sm: stateModels.find((x) => x.activity === 'pick-flowers'), plan: p, script, stage, cast: { player: 'fox', guest: GUEST }, state: { profile: { age: 4 } }, day: '2027-01-01', random });
+    const said = stage.log.filter((l) => l.text), text = said.map((l) => l.text);
+    const few = text.findIndex((t) => EN.onlyFew.includes(t));
+    if (few < 0) continue;
+    assert.equal(said[few].character, GUEST);
+    const two = text.findIndex((t) => /two rows/.test(t));
+    assert.ok(two > few && said[two].character === 'piko', `seed ${seed}: two rows`);
+    assert.ok(text.slice(two).some((t) => EN.bigBunch.includes(t)), `seed ${seed}: big bunch`);
+    rows += 1;
+  }
+  assert.ok(rows > 20, `rows ${rows}`);
 });
 
 test('the meadow with many flowers is tried whatever the child says: flowers trodden flat, the guest notices, they stand up again, and we cross where there are fewer', async () => {

@@ -11,6 +11,8 @@ export default {
 
   wantBunch: ["I'd like to pick a big bunch of flowers for the nest.", "Let's pick flowers for the nest. A big bunch!"],
   rightSay: (yes) => (yes ? "Yes, that's right." : "I don't think that's right."),
+  onlyFew: ['There are only a few here.', 'Hmm, there are only a couple here.'],
+  twoRows: ["Let's put the flowers in two rows, side by side.", 'Look, now they stand in two rows, flower next to flower.'],
   tinyBunch: ["That's only a tiny bunch.", 'Hmm. That would be a tiny bunch.'],
 
   // ---------- Two boards (Eulentour ordnen.sehen, ordnen.gut)

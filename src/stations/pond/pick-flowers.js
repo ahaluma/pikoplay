@@ -7,13 +7,19 @@
 // hands stay nearly empty: the guest notices, Piko shows both meadows, and we go over to the other one. Piko
 // brings it together: "Here are many more. That makes a big bunch."
 //
+// When the child says the side with fewer, the levels down help within the visit: we go there and the guest sees
+// only a few, and the child says again; then the flowers stand in two rows side by side. Above it, from about 5½:
+// across the meadow where there are fewer (3c, cross-meadow.js), on two new meadows further on.
+//
 // A short visit: arrive with one line, the meadows are just there, the maths, one closing line, leave.
 import { TEACHER, PARTNER } from '../../core/cast.js';
 import { linesFor, text as storyText } from '../story.js';
 import { LINES } from './ditch-lines.js';
 import PHRASINGS from './ditch-phrasings.js';
 import { OFF, HERE } from './ditch-scene.js';
-import { MEADOW, SIDES, plantMeadows } from './meadows.js';
+import { MEADOW, SIDES, plantMeadows, flowerId } from './meadows.js';
+import { crossScene } from './cross-meadow.js';
+import { takeUp } from '../../play/visit.js';
 
 const L = () => linesFor(LINES);
 const tell = (ctx, key, who = null) => { const t = storyText(ctx, LINES, key); return who ? ctx.say(who, t) : ctx.anyone(t); };
@@ -72,7 +78,24 @@ events['pick-flowers.where'] = {
     let side = v.more;
     if (result?.type === 'N1-more:recognize' && typeof result.value === 'string') side = result.value.split('-')[1];
     if (result?.type === 'N1-more:check' && typeof result.value === 'boolean') side = result.value ? f.side : other(f.side);
-    if (side !== v.more) {
+    const byHand = result?.mine && result.type === 'N1-more:recognize';
+    if (side !== v.more && byHand) {
+      // The levels down, help within the visit. Level 1: we go there, and the guest sees only a few; the child
+      // says again where we pick (not scored).
+      await goTo(ctx, side);
+      await guestSays(ctx, L().onlyFew);
+      const again = await ctx.stage.answer({ kind: 'pick', ids: SIDES.map((s) => `meadow-${s}`), wait: 15000 });
+      if (again) { await ctx.say('player', L().sideSay[String(again).split('-')[1]]); await pikoSays(ctx, takeUp(ctx, again)); }
+      if (!again || String(again).split('-')[1] !== v.more) {
+        // Level 2: the flowers stand in two rows side by side, one next to the other; the longer row has more.
+        await ctx.lookTogether();
+        await pikoSays(ctx, storyText(ctx, LINES, 'twoRows'));
+        await twoRows(ctx);
+        ctx.stage.point?.(`meadow-${v.more}`);
+        await pikoSays(ctx, storyText(ctx, LINES, 'lotsThere'));
+      }
+      await tell(ctx, 'goOver');
+    } else if (side !== v.more) {
       await pick(ctx, side);
       // The hands stay nearly empty: the guest notices, and Piko shows both meadows.
       await guestSays(ctx, L().tinyBunch);
@@ -88,11 +111,45 @@ events['pick-flowers.where'] = {
   },
 };
 
+// Everybody walks to a meadow, without picking yet.
+async function goTo(ctx, side) {
+  const m = MEADOW[side];
+  await Promise.all(ctx.roles.map((r, i) => walk(ctx, r, { x: m.x - 60 + i * 60, y: HERE.piko.y }, 700)));
+}
+// The flowers of both meadows stand in two rows, one under the other, flower next to flower.
+async function twoRows(ctx) {
+  const v = ctx.v;
+  for (const [k, side] of SIDES.entries()) {
+    await Promise.all(v.left[side].map((id, i) => ctx.stage.move(id, { x: 90 + i * 40, y: 330 + k * 46 }, 400)));
+  }
+}
+
+// The level up (3c, from about 5½): on the way on, the path crosses two other meadows. We want to squash as few
+// flowers as we can: where are fewer? The scene is that of across the meadow (cross-meadow.js), on new meadows.
+events['pick-flowers.cross'] = {
+  ...crossScene,
+  async show(ctx) {
+    await clearMeadows(ctx);
+    ctx.v = await plantMeadows(ctx);
+    await tell(ctx, 'meadowArrive');
+    return crossScene.show(ctx);
+  },
+};
+async function clearMeadows(ctx) {
+  for (const side of SIDES) {
+    for (let i = 0; i < 10; i++) ctx.stage.remove(flowerId(side, i));
+    ctx.stage.remove(`meadow-${side}`);
+  }
+  await Promise.all(ctx.roles.map((r) => walk(ctx, r, HERE[r] ?? HERE.piko, 600)));
+}
+
 export default {
   activity: 'pick-flowers',
   words: Object.fromEntries(Object.entries(LINES).map(([code, l]) => [code, l.flowerWords])),
   phrasings: PHRASINGS,
   unstaged: {},
+  // The level up (where are fewer) from about 5½.
+  leaveOut: (ctx, event) => event === 'pick-flowers.cross' && !['big', 'school'].includes(ctx.plan.group),
   async begin(ctx) {
     const { stage } = ctx;
     stage.backdrop();

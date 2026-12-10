@@ -129,7 +129,8 @@ test('no fixed number of questions to the child, and never one question straight
 test('after the child\'s answer Piko takes it up the same way, right or wrong: nobody agrees, nobody says "Let\'s check."', async () => {
   const lines = { right: new Set(), wrong: new Set() };
   let taken = 0, results = 0, numbers = 0;
-  for (let seed = 1; seed <= 150; seed++) {
+  // 300 visits: with fewer, a take-up line can by chance follow only one kind of answer.
+  for (let seed = 1; seed <= 300; seed++) {
     for (const wrong of [false, true]) {
       // The "child" answers the first option, or one that does not fit (a yes or a no by turns, so that a "yes"
       // can miss too).

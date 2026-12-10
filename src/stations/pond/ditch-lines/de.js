@@ -10,6 +10,8 @@ export default {
 
   wantBunch: ['Ich möchte einen großen Strauß fürs Nest pflücken.', 'Wir pflücken einen Strauß fürs Nest. Einen großen!'],
   rightSay: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
+  onlyFew: ['Hier sind aber nur wenige.', 'Hm, hier stehen ja nur ein paar.'],
+  twoRows: ['Wir stellen die Blumen in zwei Reihen nebeneinander.', '{Schau|Schaut}, so stehen sie in zwei Reihen, Blume neben Blume.'],
   tinyBunch: ['Das wird ja nur ein winziger Strauß.', 'Hm. Das gibt nur ein Sträußchen.'],
 
   // ---------- Zwei Bretter (Eulentour ordnen.sehen, ordnen.gut)
