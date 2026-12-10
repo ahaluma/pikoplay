@@ -37,16 +37,10 @@ events['pretzels.how-many'] = {
   async reveal(ctx, result) {
     const f = ctx.facts, v = said(result);
     if (result?.type === 'N4:check') {
-      if (v === false) {
-        // A doubt: Piko has gone on with it ("Then let's count."); we count us, and the guest puts it right.
-        await countTogether(ctx);
-        if (f.forgets) await guestSays(ctx, L().forgotMe);
-        await guestSays(ctx, L().takeOut(f.n));
-        await giveOut(ctx, f.n);
-        await ending(ctx);
-        return;
-      }
-      // As the guest said: its number of pretzels, to everybody else first and to itself last.
+      // Believed or doubted, the guest's number is tried out: its pretzels, to everybody else first and to itself
+      // last. Somebody without one or one left over shows it, and only then do we count us (ending). Nobody
+      // counts before trying (the user's feedback of 10 December 2026).
+      ctx.invited = false;
       await guestSays(ctx, L().takeOut(f.said));
       await giveOut(ctx, f.said);
       await ending(ctx, { mistake: f.forgets ? 'forgotMe' : null });
