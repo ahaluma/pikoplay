@@ -62,7 +62,7 @@ export const STEP_SIZE = { mat: THING_SIZE['slide-mat'], box: THING_SIZE['mat-bo
 
 export const QUEUE_SPOT = Array.from({ length: QUEUE.places }, (_, i) => at(`queue:${i}`));
 export const SELLER = STAND.seller;
-export const HOLDER = Array.from({ length: 4 }, (_, i) => at(`holder:${i}`));
+export const HOLDER = Array.from({ length: 5 }, (_, i) => at(`holder:${i}`));
 export const COUNTER = Array.from({ length: 9 }, (_, i) => at(`counter:${i}`));
 export const CHAIN = Array.from({ length: RINGS }, (_, i) => at(`chain:${i}`));
 export const HOOK = [at('hook:0'), at('hook:1')];
@@ -70,6 +70,8 @@ export const LOOSE = Array.from({ length: 3 }, (_, i) => at(`loose:${i}`));
 export const BENCH_SPOT = Array.from({ length: 3 }, (_, i) => at(`bench:${i}`));
 export const TREAT = Array.from({ length: 3 }, (_, i) => at(`treat:${i}`));
 export const BIN = at('bin');
+// Whoever was served walks off with their ice cream, past the front of the van.
+export const SERVED = Array.from({ length: 3 }, (_, i) => at(`served:${i}`));
 // A queue mark's middle, about where a standing figure's body is.
 export const queueMarkAt = (i) => ({ x: QUEUE_SPOT[i].x, y: QUEUE_SPOT[i].y - 60 });
 

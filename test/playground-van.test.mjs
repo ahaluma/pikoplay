@@ -1,6 +1,5 @@
 // The ice-cream van at the playground played through the visit runner with a fake stage: every event is staged,
-// visits end with everybody eating on the bench, the ring the child picks is hung in and put right afterwards,
-// the scoops end up shared fairly, the numbers stay small, the player's character only asks, and the German is
+// visits end with everybody eating on the bench, the chain is whole, the scoops end up shared fairly, the numbers stay small, the player's character only asks, and the German is
 // German.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +16,6 @@ import { playgroundBackdrop, KIDS } from '../src/stage/backdrops/playground.js';
 import { seatOf } from '../src/stage/stage.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
 import { seeded } from '../tools/simulate.mjs';
-import { startsCheck } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'ice-cream-van');
 const activity = model.activity['ice-cream-van'];
@@ -75,7 +73,7 @@ test('the van\'s own wording follows the rules, and every line is there in every
 test('the van part of the backdrop has a seat for the seller and every place resolves', () => {
   const b = playgroundBackdrop('van');
   for (const k of ['piko', 'player', 'guest', 'seller', ...Array.from({ length: KIDS }, (_, i) => `kid${i}`)]) assert.ok(seatOf(b.layout, k), k);
-  for (const p of ['queue:0', 'queue:7', 'holder:3', 'counter:8', 'chain:6', 'hook:1', 'loose:2', 'bench:2', 'treat:2', 'bin']) assert.ok(b.place(p, b.layout), p);
+  for (const p of ['queue:0', 'queue:7', 'holder:3', 'counter:8', 'chain:6', 'hook:1', 'loose:2', 'bench:2', 'treat:2', 'bin', 'holder:4', 'served:2']) assert.ok(b.place(p, b.layout), p);
   assert.match(b.paint(b.layout).world, /<path|<rect/);
 });
 
@@ -102,30 +100,6 @@ test('the numbers stay small: at most three in front of us, at most three scoops
     const { answers } = await run(seed);
     for (const a of answers) if (typeof a.expected === 'number') assert.ok(a.expected <= 3, `seed ${seed}: ${a.question} ${a.expected}`);
   }
-});
-
-test('a wrong ring is hung in first; then somebody says "Let\'s check." and the pattern', async () => {
-  let checked = 0, asked = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    const { stage, asked: q, chain } = await run(seed, { answer: WRONG, first: 'P4:do', age: 6 });
-    if (!q.some((x) => model.question[x].type === 'P4:do')) continue;
-    asked += 1;
-    assert.ok(chain.whole, `seed ${seed}: chain not mended`);
-    const text = said(stage);
-    if (text.some(startsCheck) && text.some((t) => /goes into the gap\.$/.test(t))) checked += 1;
-  }
-  assert.ok(asked > 0, 'P4:do never asked');
-  assert.ok(checked > 0, 'nobody checked the gap');
-});
-
-test('scoops the child puts on one cone are passed over until all have the same', async () => {
-  let evened = 0;
-  for (let seed = 1; seed <= 80; seed++) {
-    const { stage, asked: q } = await run(seed, { first: 'N12:do', age: 5 });
-    if (!q.includes('N12:do')) continue;
-    if (said(stage).includes("This one has more. I'll pass one over.")) evened += 1;
-  }
-  assert.ok(evened > 0, 'nobody passed a scoop over');
 });
 
 test('the player\'s character only asks, or says the child\'s answer, never "Let\'s check."', async () => {

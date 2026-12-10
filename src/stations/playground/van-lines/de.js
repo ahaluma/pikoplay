@@ -4,8 +4,10 @@
 const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
 const FARBE = ['Rot', 'Gelb', 'Blau'];
 const SORTE = ['Erdbeere', 'Vanille', 'Schokolade'];
+// Kugeln und Waffeln: eine, zwei, drei; keine.
+const eine = (n) => (n === 0 ? 'keine' : n === 1 ? 'eine' : ZAHL[n]);
+const muster = (l) => `${l.map((c) => FARBE[c]).join(', ')}.`;
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
-const eis = (n) => (n === 1 ? 'ein Eis' : `${ZAHL[n]} Eis`);
 
 export default {
   words: { things: 'Kugeln', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'in der Schlange', singular: { Kugeln: 'eine Kugel', Waffeln: 'eine Waffel', Ringe: 'ein Ring', Kinder: 'ein Kind' } },
@@ -18,15 +20,11 @@ export default {
     [['a', 'Der Eiswagen ist da!'], ['b?', 'Es ist so heiß heute.'], ['p', 'Holen wir uns ein Eis?'], ['a', 'Au ja, das machen wir.']],
     [['a', '{Schau|Schaut}, da kommt der Eiswagen.'], ['b?', 'Ich möchte ein Eis.'], ['p', 'Gehen wir hin?'], ['a', 'Ja. Wir gehen hin und stellen uns an.']],
   ],
-  longQueue: ['Wir sind nicht die Ersten. Wir stellen uns hinten an.', 'Andere wollen auch ein Eis. Wir stellen uns hinten an.'],
+  longQueue: ['Wir sind nicht die Ersten.', 'Andere wollen auch ein Eis.'],
   moreBehind: ['{Schau|Schaut}, hinter uns geht die Schlange weiter.', 'Jetzt sind wir nicht mehr die Letzten.'],
 
   // ---------- In der Schlange (Eulentour e.letzter, e.hintenSteht, e.vorUns, e.vorUnsSind)
   waitInQueue: ['Warten ist gar nicht so leicht.', 'Bald sind wir dran.'],
-  lastIsBack: 'Der Letzte steht ganz hinten.',
-  lastIs: (n) => `Ganz hinten steht ${n.nom}.`,
-  aheadAre: (n) => (n === 1 ? 'Vor uns steht nur einer.' : `Vor uns stehen ${ZAHL[n]}.`),
-  next: ['Der Nächste, bitte.', 'Wer ist der Nächste?'],
   thanks: 'Danke schön.',
   ourTurn: ['Jetzt sind wir dran.', 'Jetzt stehen wir ganz vorne.'],
 
@@ -34,17 +32,78 @@ export default {
   // e.inDieLuecke, e.hierhin, e.vertan, e.ganz, e.geschenkt)
   broken: 'Oje. Meine Kette ist kaputt.',
   mended: 'Ich habe meine Kette geflickt. Aber sie sieht komisch aus.',
-  offer: (n) => `Wer sie repariert, bekommt ${eis(n)}.`,
+  offer: 'Wer sie repariert, bekommt ein Eis.',
   weDoIt: 'Das machen wir. Wir reparieren sie zusammen.',
   colourSay: (c) => `${FARBE[c]}.`,
   thisOne: 'Der hier.',
-  pattern: (list) => `${list.map((c) => FARBE[c]).join(', ')}.`,
-  thenComes: (c) => `Dann kommt ${FARBE[c]}.`,
-  intoGap: (c) => `In die Lücke kommt ${FARBE[c]}.`,
-  belongsHere: (c) => `Hierhin gehört ${FARBE[c]}.`,
-  myMistake: 'Da habe ich mich vertan.',
   whole: 'Jetzt ist meine Kette wieder ganz.',
-  gift: (n) => `Danke. Ihr bekommt ${eis(n)} geschenkt.`,
+  gift: 'Danke. Ihr bekommt alle ein Eis geschenkt.',
+
+  // ---------- Anstellen und warten (plans/playground-teacher-report.md, B1)
+  joinBack: ['Wir stellen uns hinten an.', 'Wir stellen uns hinten in die Schlange.'],
+  lastResult: (n) => `${cap(n.nom)} stand ganz hinten. Jetzt stehen wir hinter ${n.dat}.`,
+  somebodyBehind: (n) => `Oh, hinter ${n.dat} steht ja noch jemand.`,
+  lookAlong: 'Schauen wir die Schlange zusammen entlang, von vorne? Du tippst, und ich sage, wer da steht.',
+  whenOurTurn: ['Wann sind wir endlich dran?', 'Wann bekommen wir endlich unser Eis?'],
+  beforeUs: ['Alle vor uns bekommen zuerst ihr Eis.', 'Wer vor uns steht, bekommt zuerst ein Eis.'],
+  iCountThem: 'Ich zähle mit, wer eins bekommt. Dann sind wir dran.',
+  stillSomebody: 'Oh, da ist ja noch jemand.',
+  stillWaiting: (n) => `Aber ich wollte doch auf ${ZAHL[n]} warten.`,
+  ourTurnAlready: '{Schau|Schaut}, wir sind schon dran.',
+  aheadResult: (n) => (n === 1 ? 'Vor uns stand einer. Jetzt sind wir dran.' : `Vor uns standen ${ZAHL[n]}. Jetzt sind wir dran.`),
+  next: ['Der Nächste, bitte.', 'Wer ist der Nächste?'],
+
+  // ---------- Die Kette gemeinsam reparieren (B2)
+  iPutIn: 'Ich hänge den Ring ein.',
+  looksDifferent: ['Das sieht anders aus als der Rest der Kette.', 'Hm, das passt nicht zum Rest der Kette.'],
+  twoDontFit: 'Jetzt passen ja zwei nicht!',
+  sayTogether: ['Sagen wir die Farben zusammen, von links? Du tippst, und ich sage mit.', 'Wir sagen die Farben zusammen, von links. Du tippst, und ich sage mit.'],
+  outThis: 'Der Ring kommt ab.',
+  outThese: 'Die Ringe kommen ab.',
+  hangAgain: 'Hängst du den richtigen hinein?',
+  hangAgainAll: 'Hängst du die richtigen hinein?',
+  iHelp: ['Ich helfe mit.', 'Ich helfe dir.'],
+  iSwap: 'Ich tausche ihn aus.',
+  nextResult: (l, c) => `${muster(l)} Dann kommt ${FARBE[c]}.`,
+  gapResult: (l, c) => `${muster(l)} In die Lücke kommt ${FARBE[c]}.`,
+  fitsNow: (l) => `${muster(l)} Jetzt passt es.`,
+
+  // ---------- Waffeln für alle (B3)
+  handOut: ['Hier sind eure Waffeln.', 'Bitte schön.'],
+  noCone: 'Ich habe ja keine Waffel!',
+  coneLeft: (k) => (k === 1 ? 'Eine Waffel bleibt übrig.' : `${cap(ZAHL[k])} Waffeln bleiben übrig.`),
+  countUsCones: 'Wir zählen zusammen: erst uns, dann die Waffeln.',
+  weAre: (n) => `Wir sind ${ZAHL[n]}.`,
+  conesAre: (n) => (n === 1 ? 'Eine Waffel.' : `${cap(ZAHL[n])} Waffeln.`),
+  takeBack: 'Die nehme ich wieder zurück.',
+  usCones: (n) => `Wir sind ${ZAHL[n]}, und es gibt ${ZAHL[n]} Waffeln.`,
+
+  // ---------- Die Kugeln teilen (B4)
+  scoopsLeft: 'Ich habe noch ein paar Kugeln übrig. Die könnt ihr haben.',
+  nScoops: (n) => `${cap(ZAHL[n])} Kugeln.`,
+  moreThanMe: 'He, die anderen haben mehr als ich.',
+  notSame: 'He, die haben nicht alle gleich viele.',
+  countCones: 'Zählen wir jede Waffel? Du tippst, und ich sage, wie viele Kugeln drauf sind.',
+  backOnCounter: 'Die übrigen lege ich wieder auf die Theke.',
+  shareAgain: 'Verteilst du sie noch mal?',
+  everyHas: (n) => `Jetzt hat jeder ${ZAHL[n]}.`,
+  iGiveOut: 'Ich verteile sie.',
+  stillSome: 'Da sind ja noch welche übrig!',
+  allGone: (n) => `Oh, schon alle weg. Keiner hat ${ZAHL[n]} bekommen.`,
+  countNew: 'Zählen wir die neuen Kugeln auf jeder Waffel? Du tippst, und ich sage, wie viele.',
+  iGiveRest: 'Ich verteile den Rest.',
+  perResult: (k, p, per) => `${cap(ZAHL[k])} Kugeln für ${ZAHL[p]}. Jeder bekommt ${ZAHL[per]}.`,
+  withFirst: (n) => `Mit den zwei von vorhin hat jetzt jeder ${ZAHL[n]}.`,
+  enjoy: ['{Lass es dir|Lasst es euch} schmecken.', 'Guten Appetit!'],
+
+  // ---------- Zusammen essen auf der Bank (B5)
+  melted: ['Oh nein, meine Kugel ist geschmolzen.', 'Oh nein, eine Kugel ist mir weggetropft.'],
+  extraFirst: 'Du hast mehr als ich. Dann isst du zuerst deine übrigen, und den Rest essen wir zusammen.',
+  nowTogether: 'Jetzt essen wir zusammen. Jeder eine Kugel.',
+  youStillHave: (n) => `Du hast ja noch ${eine(n)}.`,
+  iStillHave: (n) => `Jetzt habe ich noch ${eine(n)} und du nicht mehr.`,
+  howManyHad: 'Schauen wir, wie viele jeder hatte?',
+  hadMore: (a, n, b, d) => `Du hattest ${eine(a)}, ${n.nom} hatte ${eine(b)}. Du hattest ${eine(d)} mehr.`,
 
   // ---------- Bestellen (Eulentour e.gutenTag, e.ichNehme, e.gern)
   whatWouldYouLike: 'Guten Tag. Was darf es sein?',
@@ -55,23 +114,13 @@ export default {
   // ---------- Die Waffeln (Eulentour e.reichen, e.reichenJa, e.uebrig, e.fehlt, e.hole, e.fuerDich)
   conesOut: ['Ich stelle schon mal die Waffeln hin.', 'Zuerst die Waffeln.'],
   enoughSay: (ja) => (ja ? 'Ja, die reichen.' : 'Nein, die reichen nicht.'),
-  everyoneCone: 'Jeder hat eine Waffel.',
-  oneLeftOver: 'Eine Waffel bleibt übrig.',
-  oneMissing: 'Eine Waffel fehlt noch.',
   getOne: 'Ich hole noch eine.',
-  forYou: 'Eine für dich.',
+  forYou: 'Die ist für dich.',
 
   // ---------- Die Kugeln (Eulentour e.habe, e.jederHat, e.jederEine)
-  scoopsLeft: (n) => `Ich habe noch ${ZAHL[n]} Kugeln übrig.`,
-  thisHasMore: 'Hier sind es mehr. Ich gebe eine ab.',
-  eachGot: (k, n) => `Jeder bekommt ${ZAHL[k]} davon. Mit der ersten Kugel hat jetzt jeder ${ZAHL[n]}.`,
-  enjoy: ['{Lass es dir|Lasst es euch} schmecken.', 'Guten Appetit!'],
 
   // ---------- Auf der Bank (Eulentour e.hastMehr, e.eineMehr, e.nMehr)
   full: ['Ich bin schon satt. Du bekommst eine von mir.', 'Das ist mir zu viel. Hier, eine für dich.'],
-  melting: ['Oh, mein Eis schmilzt. Ich esse schnell eine Kugel.', 'Schnell, mein Eis tropft. Ich esse eine Kugel.'],
-  youHave: (a, n, b) => `Du hast ${ZAHL[a]}, ${n.nom} hat ${ZAHL[b]}.`,
-  nMoreIs: (n) => (n === 1 ? 'Du hast eine Kugel mehr.' : `Du hast ${ZAHL[n]} Kugeln mehr.`),
 
   // ---------- Essen und weitergehen (Eulentour e.kalt, e.meins, e.weiter.*)
   eat: [
