@@ -95,6 +95,7 @@ export default {
   'form.add': 'Kind hinzufügen',
   'form.name': 'Name des Kindes',
   'form.nameNote': 'Die Freunde im Spiel sprechen das Kind mit diesem Namen an.',
+  'form.nameTaken': 'Ein anderes Kind auf diesem Gerät hat schon diesen Namen. Bitte einen anderen wählen, zum Beispiel einen Spitznamen oder mit Anfangsbuchstaben.',
   'form.sayName': 'Die Freunde sprechen den Namen aus',
   'form.hearName': 'Namen anhören',
   'form.sayNameNote': 'Spricht das Gerät den Namen falsch aus? Dann schalten Sie das aus, und die Freunde sagen stattdessen „du“.',

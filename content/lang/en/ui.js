@@ -96,6 +96,7 @@ export default {
   'form.add': 'Add a child',
   'form.name': 'Name',
   'form.nameNote': 'The friends in the game call the child by this name.',
+  'form.nameTaken': 'Another child on this device already has this name. Please choose a different one, for example with a nickname or an initial.',
   'form.sayName': 'The friends say the name aloud',
   'form.hearName': 'Hear the name',
   'form.sayNameNote': 'Does the device say the name wrongly? Then switch this off, and the friends say "you" instead.',

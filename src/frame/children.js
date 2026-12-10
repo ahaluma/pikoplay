@@ -83,9 +83,33 @@ export function cleanChild(c) {
 export const childById = (data, id) => data.children.find((c) => c.id === id) ?? null;
 export const canAdd = (data) => data.children.length < MAX_CHILDREN;
 
+// Two children with the same name cannot be told apart on the home screen, so a name is used only once per
+// device (case and spaces do not count). exceptId: the child being edited may keep its own name.
+const sameName = (a, b) => cleanName(a).toLocaleLowerCase() === cleanName(b).toLocaleLowerCase();
+export const nameTaken = (data, name, exceptId = null) => data.children.some((c) => c.id !== exceptId && sameName(c.name, name));
+
+// A child whose name is already taken is not added a second time: a double tap on "Add" sends the form twice,
+// and each send would make a new child with a new id.
 export function addChild(data, child) {
+  if (nameTaken(data, child.name)) return data;
   if (!canAdd(data)) throw new Error(`At most ${MAX_CHILDREN} children per device`);
   return { ...data, children: [...data.children, child] };
+}
+
+// A child that never played: nothing learnt, nothing remembered, no play time.
+const untouched = (c) => !Object.keys(c.state.knowledge).length && !Object.keys(c.state.anchors).length && !Object.keys(c.memory).length && !c.today;
+
+// Children stored twice under the same name (an "Add" sent twice before names had to differ): of each name
+// the twins that never played go, as long as one child of that name stays. Twins that both played stay;
+// the parents remove one in the parents' area.
+export function withoutTwins(children) {
+  return children.filter((c) => {
+    const twins = children.filter((o) => sameName(o.name, c.name));
+    if (twins.length < 2 || !untouched(c)) return true;
+    const played = twins.filter((o) => !untouched(o));
+    // Of untouched twins with no played one, the first stays.
+    return !played.length && twins.find(untouched) === c;
+  });
 }
 
 const replace = (data, id, f) => ({ ...data, children: data.children.map((c) => (c.id === id ? f(c) : c)) });
