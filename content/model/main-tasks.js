@@ -90,6 +90,27 @@ export default [
     played: true,
   },
   {
+    // The boat hire at the pond (new, plans/fehlende-faehigkeiten-bericht.md): how many boats, two in each (G15)?
+    // Below it: are there as many in each boat (G14), how many pairs (G5), at last Piko puts them in pair by pair.
+    // Above it, from 6½: more children come, a partner for each, how many are left over (G6, G16).
+    activity: 'boats',
+    type: 'groups',
+    main: { apply: 'G15:predict', check: 'G15:check' },
+    down: [
+      { question: 'G14:recognize', hint: 'The boats are there, and the children got in as they came.' },
+      { question: 'G5:recognize', hint: 'Who goes with whom?' },
+      { question: null, hint: 'Piko puts them in pair by pair.', always: true },
+    ],
+    entry: [[0, 1], [6.5, 0]],
+    ranges: [10],
+    start: [[0, 10]],
+    top: [[0, 10]],
+    up: [
+      { event: 'boats.late', age: 6.5, after: 10 },
+    ],
+    played: true,
+  },
+  {
     // The race to the tree (new, plans/fehlende-faehigkeiten-bericht.md): at the last stone it is "go". The guest
     // counts and gets stuck, what comes next (N3)? The number word sequence has no easier skill below it, so the
     // only level down is Piko counting slowly while the child taps along. Above it, from 6½: like a rocket, from ten

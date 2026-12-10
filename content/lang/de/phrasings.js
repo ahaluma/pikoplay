@@ -760,6 +760,43 @@ export default {
     big: ['{m} {things} sind drin. Wie viele kommen noch dazu bis zehn?', 'Zehn passen hinein, {m} sind drin. Wie viele brauchen wir mehr bis zehn?'],
     school: ['{m} {things} sind drin. Wie viele kommen noch dazu, damit es zehn sind?', 'Zehn passen hinein, und {m} sind drin. Wie viele brauchen wir mehr bis zehn?'],
   },
+  // G5, G6, G14 bis G16: Zweiergruppen (der Bootsverleih am Teich), gleich große Gruppen, Paare und der Rest.
+  'G15:predict': {
+    little: ['{n} {things}, zwei in jede Gruppe. Wie viele Gruppen?', 'Zwei in jede Gruppe. Wie viele Gruppen sind das?'],
+    middle: ['{n} {things}, zwei in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei kommen in jede Gruppe. Wie viele Gruppen für {n} {things}?'],
+    big: ['Es sind {n} {things}, zwei in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei in jede Gruppe. Wie viele Gruppen ergeben {n} {things}?'],
+    school: ['Es sind {n} {things}, und genau zwei kommen in jede Gruppe. Wie viele Gruppen sind das?', 'Zwei in jede Gruppe. Wie viele Gruppen ergeben {n} {things}?'],
+  },
+  'G15:check': {
+    little: ['{who} sagt, wie viele Gruppen, zwei in jede. Stimmt das?', 'Zwei in jede Gruppe. Wie viele Gruppen? Hat {who} recht?'],
+    middle: ['{who} sagt, wie viele Gruppen es sind, zwei in jede. Stimmt das?', 'Zwei in jede Gruppe. Hat {who} recht, wie viele Gruppen es sind?'],
+    big: ['Zwei kommen in jede Gruppe. Hat {who} recht, wie viele Gruppen es sind?', '{who} sagt, wie viele Gruppen {n} {things} ergeben, zwei in jede. Stimmt das?'],
+    school: ['Genau zwei kommen in jede Gruppe. Hat {who} recht, wie viele Gruppen es sind?', '{who} sagt, wie viele Gruppen es sind, zwei in jede. Stimmt das?'],
+  },
+  'G14:recognize': {
+    little: ['Sind in jeder Gruppe genauso viele?', 'In jeder Gruppe genauso viele?'],
+    middle: ['Sind in jeder Gruppe genauso viele {things}?', 'Schau dir die Gruppen an. Sind in jeder genauso viele?'],
+    big: ['Schau dir die Gruppen an. Sind in jeder genauso viele {things}?', 'Sind in jeder Gruppe genauso viele {things}?'],
+    school: ['Schau genau hin. Sind in jeder Gruppe genauso viele {things}?', 'Sind in jeder Gruppe genauso viele {things}?'],
+  },
+  'G5:recognize': {
+    little: ['Sie sind zu zweit. Wie viele Paare?', 'Wie viele Paare sind das?'],
+    middle: ['Sie sind zu zweit. Wie viele Paare sind das?', 'Wie viele Paare sind es jetzt?'],
+    big: ['Die {things} sind zu zweit. Wie viele Paare sind das?', 'Schau dir die Zweier an. Wie viele Paare sind das?'],
+    school: ['Die {n} {things} sind zu zweit. Wie viele Paare sind das?', 'Schau dir die Zweier an. Wie viele Paare sind es?'],
+  },
+  'G6:predict': {
+    little: ['Hat jedes einen Partner?', 'Für jedes ein Partner?'],
+    middle: ['Hat jedes einen Partner?', 'Findet jedes einen Partner?'],
+    big: ['Es sind {n} {things}. Hat jedes einen Partner?', 'Findet jedes einen Partner?'],
+    school: ['Es sind {n} {things}. Findet jedes einen Partner?', 'Hat jedes der {n} {things} einen Partner?'],
+  },
+  'G16:predict': {
+    little: ['Zwei in jede Gruppe. Wie viele bleiben übrig?', 'Wie viele bleiben übrig, zwei in jeder Gruppe?'],
+    middle: ['Zwei in jede Gruppe. Wie viele {things} bleiben übrig?', '{n} {things}, zwei in jede Gruppe. Wie viele bleiben übrig?'],
+    big: ['{n} {things}, zwei in jede Gruppe. Wie viele bleiben übrig?', 'Zwei in jede Gruppe. Wie viele {things} bleiben übrig?'],
+    school: ['Es sind {n} {things}, zwei in jede Gruppe. Wie viele bleiben übrig?', 'Zwei in jede Gruppe. Wie viele der {n} {things} bleiben übrig?'],
+  },
   'G8:predict': {
     little: ['Rollt er hinunter?', 'Rollt der Block?'],
     middle: ['Rollt dieser Block die Schräge hinunter?', 'Schau dir den Block an. Rollt er?'],

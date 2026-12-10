@@ -19,4 +19,6 @@ export default [
   // Flowers by the path, with across the meadow as its level up: no number range, how many flowers comes from
   // chance (the script).
   sequence({ activity: 'pick-flowers', start: () => ({}), samples: [{}] }),
+  // The boat hire: how many children want to go out is the script's business (four or six, more come later).
+  sequence({ activity: 'boats', start: () => ({}), samples: [{}] }),
 ];

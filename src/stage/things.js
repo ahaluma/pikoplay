@@ -630,6 +630,18 @@ Object.assign(PICTURE, {
   'keep-ring': () => '<circle cx="0" cy="0" r="9" fill="none" stroke="#e3b75a" stroke-width="3.2"/><circle cx="0" cy="0" r="9" fill="none" stroke="#b48a33" stroke-width="1" stroke-dasharray="3 3"/>',
 });
 
+// The boat hire at the pond: a child from the playground (i: the colour of the shirt and hair), and a pedal boat
+// for two, seen from the side (the children sit in it, the boat in front of their legs).
+const KID_SHIRT = ['#f25f5c', '#3d9be9', '#ffd23f', '#5bc27a', '#b07ad9', '#ff9f43', '#2ec4b6', '#e86aa6'];
+const KID_HAIR = ['#5e3b20', '#2b2b2b', '#c9822b', '#8a5a36', '#e8c45a', '#3b2a1e', '#a0522d', '#1f1f1f'];
+Object.assign(PICTURE, {
+  kid: (i = 0) => {
+    const shirt = KID_SHIRT[i % 8], hair = KID_HAIR[(i * 3) % 8];
+    return `<ellipse cx="0" cy="34" rx="14" ry="3.5" fill="#0002"/><path d="M-6 14 V32 M6 14 V32" stroke="#4a5a7a" stroke-width="6" stroke-linecap="round"/><path d="M-12 -8 Q0 -14 12 -8 L13 16 H-13 Z" fill="${shirt}" stroke="#0003" stroke-width="1.6"/><path d="M-12 -6 L-17 10 M12 -6 L17 10" stroke="${shirt}" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-22" r="11" fill="#f4c9a0" stroke="#d9a77a" stroke-width="1.6"/><path d="M-11 -24 Q-10 -36 0 -35 Q10 -36 11 -24 Q4 -30 -11 -24 Z" fill="${hair}"/><circle cx="-4" cy="-22" r="1.6" fill="#333"/><circle cx="4" cy="-22" r="1.6" fill="#333"/><path d="M-3 -17 q3 2.5 6 0" stroke="#333" stroke-width="1.4" fill="none"/>`;
+  },
+  'pedal-boat': () => '<ellipse cx="0" cy="24" rx="62" ry="6" fill="#2a6f9e" opacity=".35"/><path d="M-62 -4 H62 Q60 22 36 24 H-40 Q-62 20 -62 -4 Z" fill="#fdfdfd" stroke="#9fb3c4" stroke-width="2.4"/><path d="M-60 6 H60" stroke="#3d9be9" stroke-width="5"/><path d="M-40 -4 V-18 Q-40 -22 -36 -22 H-14 Q-10 -22 -10 -18 V-4 M10 -4 V-18 Q10 -22 14 -22 H36 Q40 -22 40 -18 V-4" fill="#f2a33a" stroke="#c9822b" stroke-width="2"/><circle cx="0" cy="12" r="7" fill="#f25f5c" stroke="#c23b38" stroke-width="2"/>',
+});
+
 export function thingPicture(kind, i = 0) {
   if (!PICTURE[kind]) throw new Error(`Unknown thing: ${kind}`);
   return PICTURE[kind](i);
@@ -649,7 +661,7 @@ export const THING_SIZE = {
   seesaw: [140, 30], 'stick-line': [18, 110], bucket: [28, 36], mould: [28, 24], 'sand-cake': [18, 12], tyre: [36, 14], 'wing-level': [60, 110],
   'lily-pad': [30, 18], frog: [16, 16], 'frog-mum': [25, 22], fly: [12, 10], leaf: [24, 18],
   'whole-apple': [16, 18], berries: [18, 14], tally: [44, 18], hand: [30, 44], locomotive: [62, 46], 'train-car': [44, 30], pebble: [24, 16], flag: [30, 66],
-  egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22], squirrel: [60, 70], nut: [16, 16], 'nut-bag': [40, 40], nest: [100, 34], hen: [64, 66], 'keep-ring': [20, 20],
+  egg: [14, 16], carton: [72, 34], bowl: [46, 30], recipe: [40, 32], tin: [34, 22], squirrel: [60, 70], nut: [16, 16], 'nut-bag': [40, 40], nest: [100, 34], hen: [64, 66], 'keep-ring': [20, 20], kid: [18, 36], 'pedal-boat': [64, 28],
   wiggle: [16, 22], toy: [20, 18], toybox: [46, 32], shapebox: [56, 32], block: [16, 16], ball: [18, 18], teddy: [16, 24],
   plank: [60, 13], print: [8, 12], flower: [12, 14], stick: [12, 70], stair: [32, 20], 'slide-block': [32, 21], 'slide-mat': [24, 16], 'mat-box': [40, 30], shoe: [20, 12], 'sun-hat': [24, 14], 'soft-solid': [22, 22], 'soft-basket': [40, 26], 'soft-slope': [80, 30], dish: [26, 12], dishes: [28, 26], spoon: [12, 16], spoons: [26, 16], chair: [22, 36], sandwiches: [32, 14], cake: [40, 22], piece: [14, 12],
 };

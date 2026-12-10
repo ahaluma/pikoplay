@@ -760,6 +760,43 @@ export default {
     big: ['{m} {things} are in. How many more to make ten?', 'Ten fit in, {m} are in. How many more to make ten?'],
     school: ['{m} {things} are in. How many more to make ten?', 'Ten fit in, and {m} are in. How many more to make ten?'],
   },
+  // G5, G6, G14 to G16: groups of two (the boat hire at the pond), equal groups, pairs and what is left over.
+  'G15:predict': {
+    little: ['{n} {things}, two in each group. How many groups?', 'Two in each group. How many groups are there?'],
+    middle: ['{n} {things}, two in each group. How many groups are there?', 'Two go in each group. How many groups for {n} {things}?'],
+    big: ['There are {n} {things}, two in each group. How many groups are there?', 'Two in each group. How many groups do {n} {things} make?'],
+    school: ['There are {n} {things}, and exactly two go in each group. How many groups are there?', 'Two in each group. How many groups do {n} {things} make?'],
+  },
+  'G15:check': {
+    little: ['{who} says how many groups, two in each. Is that right?', 'Two in each group. How many groups? Is {who} right?'],
+    middle: ['{who} says how many groups there are, two in each. Is that right?', 'Two in each group. Is {who} right about how many groups?'],
+    big: ['Two go in each group. Is {who} right about how many groups there are?', '{who} says how many groups {n} {things} make, two in each. Is that right?'],
+    school: ['Exactly two go in each group. Is {who} right about how many groups there are?', '{who} says how many groups there are, two in each. Is that right?'],
+  },
+  'G14:recognize': {
+    little: ['Are there as many in each group?', 'As many in each group?'],
+    middle: ['Are there as many {things} in each group?', 'Look at the groups. Are there as many in each?'],
+    big: ['Look at the groups. Are there as many {things} in each?', 'Are there as many {things} in every group?'],
+    school: ['Look closely. Are there as many {things} in every group?', 'Are there as many {things} in each group?'],
+  },
+  'G5:recognize': {
+    little: ['They are in twos. How many pairs?', 'How many pairs are there?'],
+    middle: ['They are in twos. How many pairs are there?', 'How many pairs are there now?'],
+    big: ['The {things} are in twos. How many pairs are there?', 'Look at the twos. How many pairs are there?'],
+    school: ['The {n} {things} are in twos. How many pairs are there?', 'Look at the twos. How many pairs are there?'],
+  },
+  'G6:predict': {
+    little: ['Does each one have a partner?', 'A partner for each one?'],
+    middle: ['Does each one have a partner?', 'Will each one find a partner?'],
+    big: ['There are {n} {things}. Does each one have a partner?', 'Will each one find a partner?'],
+    school: ['There are {n} {things}. Will each one find a partner?', 'Does each of the {n} {things} have a partner?'],
+  },
+  'G16:predict': {
+    little: ['Two in each group. How many are left over?', 'How many are left over, two in each group?'],
+    middle: ['Two in each group. How many {things} are left over?', '{n} {things}, two in each group. How many are left over?'],
+    big: ['{n} {things}, two in each group. How many are left over?', 'Two in each group. How many {things} are left over?'],
+    school: ['There are {n} {things}, two in each group. How many are left over?', 'Two in each group. How many of the {n} {things} are left over?'],
+  },
   'G8:predict': {
     little: ['Will it roll down?', 'Does it roll?'],
     middle: ['Will this block roll down the slope?', 'Look at the block. Will it roll?'],
