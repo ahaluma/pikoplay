@@ -63,3 +63,37 @@ export function pointerShape(from, to, colour) {
 }
 
 const r = (n) => Math.round(n * 10) / 10;
+
+// ---------- Pointing in time with the words
+//
+// A line marks where it points: {@a} before the words that mean the thing, for example
+// "{@long}This one is long, and {@short}this one is short." The mark is never spoken. From a mark on, the
+// speaker's pointer stands on that thing; the script says which thing each name means
+// (ctx.say(role, text, { at: { long: id, short: id } })). The speaker speaks the line piece by piece, because
+// the word boundaries of the device voice are unreliable on iPhone and iPad.
+const MARK = /\{@(\w+)\}/g;
+
+// The line without its marks, as it is heard and shown in the caption.
+export const plain = (text) => String(text).replace(MARK, '').replace(/ {2,}/g, ' ').trim();
+
+// The line in pieces: [{ text, at }], at the name of the thing pointed at while the piece is spoken, or null
+// before the first mark. Pieces without words are left out.
+export function pieces(text) {
+  const out = [];
+  let at = null, from = 0;
+  const s = String(text);
+  for (const m of s.matchAll(MARK)) {
+    out.push({ text: s.slice(from, m.index), at });
+    at = m[1];
+    from = m.index + m[0].length;
+  }
+  out.push({ text: s.slice(from), at });
+  return out.map((p) => ({ ...p, text: p.text.trim() })).filter((p) => /\p{L}|\p{N}/u.test(p.text));
+}
+
+// The names a line points at, in order.
+export const marks = (text) => [...String(text).matchAll(MARK)].map((m) => m[1]);
+
+// A line with a word that points at a thing and no mark: the language's grammar names those words
+// (content/lang/<code>/grammar.js, pointing). tools/check.mjs lists such lines, so no place is forgotten.
+export const needsMark = (text, pointing) => Boolean(pointing?.test(plain(text))) && marks(text).length === 0;

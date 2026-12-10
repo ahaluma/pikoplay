@@ -1,4 +1,5 @@
 // A stage without DOM for tests: does everything at once, logs what is said and answers by a rule.
+import { plain, marks } from '../../src/stage/pointer.js';
 //   answer(spec) => value   how the "child" answers; default: the first option
 export function fakeStage({ answer = null } = {}) {
   const things = new Map();
@@ -61,7 +62,8 @@ export function fakeStage({ answer = null } = {}) {
     wear(c) { if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ wears: c }); },
     async takeOut(id, c, at) { const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ takeOut: id, from: c }); t.at = at; t.visible = true; },
     async putIn(id, c) { const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ putIn: id, into: c }); t.at = things.get(`fig:${c}`).at; t.visible = false; },
-    async say(character, text) { log.push({ character, text }); },
+    // A line with pointing marks is logged without them, with what it points at.
+    async say(character, text, { at = null } = {}) { log.push({ character, text: plain(text), ...(at ? { at, marks: marks(text) } : {}) }); },
     async wait(ms) { clock += ms; },
     now: () => clock,
     async answer(spec) { log.push({ answer: spec.kind }); return (answer ?? firstAnswer)(spec, firstAnswer); },

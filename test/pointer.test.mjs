@@ -3,7 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FIGURES } from '../src/stage/figures.js';
-import { POINTER_COLOUR, TAP_COLOURS, colourDistance, pointerPath, pointerShape } from '../src/stage/pointer.js';
+import { POINTER_COLOUR, TAP_COLOURS, colourDistance, pointerPath, pointerShape, plain, pieces, marks, needsMark } from '../src/stage/pointer.js';
+import { PACKS } from '../content/lang/index.js';
 import { Stage, INTERFACE } from '../src/stage/stage.js';
 import { ScriptStage } from '../src/stage/script-stage.js';
 
@@ -44,4 +45,37 @@ test('the shape is drawn in the character colour, with a white seam, and never g
 test('the stage and the script stage offer the pointer', () => {
   for (const m of ['pointAt', 'unpoint']) assert.ok(INTERFACE.includes(m) && typeof Stage.prototype[m] === 'function', m);
   for (const m of ['pointWith', 'unpointWith']) assert.equal(typeof ScriptStage.prototype[m], 'function', m);
+});
+
+test('a line with pointing marks is heard without them, piece by piece, each piece with its thing', () => {
+  const line = '{@long}This one is long, and {@short}this one is short.';
+  assert.equal(plain(line), 'This one is long, and this one is short.');
+  assert.deepEqual(pieces(line), [{ text: 'This one is long, and', at: 'long' }, { text: 'this one is short.', at: 'short' }]);
+  assert.deepEqual(marks(line), ['long', 'short']);
+  // Words before the first mark are spoken without pointing; a line without marks is one piece.
+  assert.deepEqual(pieces('Look, {@a}this one.'), [{ text: 'Look,', at: null }, { text: 'this one.', at: 'a' }]);
+  assert.deepEqual(pieces('Here are two boards.'), [{ text: 'Here are two boards.', at: null }]);
+});
+
+test('a line that says "this one" or "das hier" without a mark is found, in each language', () => {
+  const { en, de } = PACKS;
+  assert.ok(needsMark('This one is long.', en.grammar.pointing));
+  assert.ok(!needsMark('{@a}This one is long.', en.grammar.pointing));
+  assert.ok(!needsMark('Here are two boards.', en.grammar.pointing));
+  assert.ok(needsMark('Das hier ist lang.', de.grammar.pointing));
+  assert.ok(!needsMark('{@a}Das hier ist lang.', de.grammar.pointing));
+  for (const code of Object.keys(PACKS)) assert.ok(PACKS[code].grammar.pointing instanceof RegExp, code);
+});
+
+test('the script stage points at the thing each piece means, and the pointer goes after the line', async () => {
+  const calls = [];
+  const inner = {
+    async say(key, text, { point }) { for (const p of pieces(text)) { if (p.at) await point(p.at); calls.push(['speak', p.text]); } inner.unpoint(key); },
+    async pointAt(key, goal) { calls.push(['point', key, goal.x]); },
+    unpoint(key) { calls.push(['unpoint', key]); },
+  };
+  const s = new ScriptStage(inner, { backdrop: null, toStage: (p) => ({ x: p.x, y: p.y }) });
+  s.role.piko = 'piko';
+  await s.say('piko', '{@a}This one is long, and {@b}this one is short.', { at: { a: { x: 10, y: 0 }, b: { x: 20, y: 0 } } });
+  assert.deepEqual(calls, [['point', 'piko', 10], ['speak', 'This one is long, and'], ['point', 'piko', 20], ['speak', 'this one is short.'], ['unpoint', 'piko']]);
 });
