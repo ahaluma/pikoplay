@@ -79,9 +79,10 @@ export default [
       { question: null, hint: 'Piko counts them.', always: true },
     ],
     entry: [[0, 2], [4, 1], [4.5, 0]],
-    ranges: [3, 5],
+    // Up to 10 from 6 (sheep only: six graze, four come).
+    ranges: [3, 5, 10],
     start: [[0, 3], [5, 5]],
-    top: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5], [6, 10]],
     up: [
       { event: 'meadow.several-go', age: 5, after: 3 },
       { activity: 'all-there', age: 5.5, after: 5 },
@@ -207,9 +208,11 @@ export default [
       { question: null, hint: 'Which place still has no chair?', always: true },
     ],
     entry: [[0, 2], [4, 1], [6, 0]],
-    ranges: [5],
-    start: [[0, 5]],
-    top: [[0, 5]],
+    // Up to 3 just the three of us sit at the table (from 6, before that the levels down); up to 5 the visitors
+    // come too.
+    ranges: [3, 5],
+    start: [[0, 3], [6.5, 5]],
+    top: [[0, 3], [5, 5]],
     up: [],
     played: true,
   },

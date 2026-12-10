@@ -16,6 +16,11 @@ export default {
     [['a', "I'm hungry."], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming.'], ['b?', "Then let's lay the table."]],
     [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Soup. And visitors are coming soon.'], ['b?', "Then let's lay the table."]],
   ],
+  // Just the three of us (up to 3): nobody rings.
+  arriveAlone: [
+    [['a', "I'm hungry."], ['p', 'What are we having today?'], ['a', 'Soup. Just for the three of us.'], ['b?', "Then let's lay the table."]],
+    [['a', 'Mmm, something smells good.'], ['p', 'What are we having today?'], ['a', 'Soup. Today it is only us.'], ['b?', "Then let's lay the table."]],
+  ],
   hands: ['Our hands are washed. We can start.', 'Hands are clean. Off we go.'],
   // ---------- Are there enough chairs? (the ladder): the plates are taken to the places first, without a question.
   getPlates: ["I'll get the plates.", "I'll get the plates from the cupboard."],

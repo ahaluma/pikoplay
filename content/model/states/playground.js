@@ -65,7 +65,10 @@ export default [
     number: {
       'frog-pond.further': () => null,
       'frog-pond.find': () => null,
+      // One back, one further on the pads to 10.
+      'frog-pond.flower': (w) => w.home,
     },
+    when: { 'frog-pond.flower': (w) => w.home >= 10 },
   }),
   // At the seesaw and in the sandpit. Comparing weight and measuring with buckets have no number range. Who sits
   // where and the buckets are the script's business.

@@ -135,6 +135,7 @@ export default {
   allFound: ['All the pairs are found.', 'There are no cards left face down.'],
   claimMore: ['I think I have more pairs.', 'I think I have more.'],
   claimOops: ['Oh, I have fewer.', 'Oh, I looked wrong.'],
+  claimSame: ['Oh, we have the same.', 'Oh, it is the same.'],
   oneToOne: ["I'll put one pair opposite each pair.", "Now I'll lay them opposite each other, one by one."],
   pickAgain: ['Look where a pair lies alone. Who has more pairs?', 'Look at the pairs opposite each other. Who has more?'],
   whoMoreSay: (side, name) => (side === 'me' ? 'I have more pairs.' : side === 'piko' ? 'You have more pairs.' : `${cap(String(name))} has more pairs.`),

@@ -84,3 +84,19 @@ test('some go back in only once the main task is secure, from 5; are all there f
   }
   assert.ok(ups > 10, `levels up ${ups}`);
 });
+
+test('from 6, once up to 5 is secure, the farmer lets sheep out up to 10', async () => {
+  let ten = 0;
+  for (let seed = 1; seed <= 30; seed++) {
+    const r = await visit(seed, { profile: { age: 6 }, knowledge: secure(5), tasks: { 'add-to': { range: 10, last: 0, visits: 6, mains: 4, low: 0 } } });
+    if (r.plan.task?.range !== 10) continue;
+    ten += 1;
+    const q = r.asked.find((x) => /^N(16|6|4)-/.test(x));
+    assert.match(q ?? '', /-10:/, `seed ${seed}: ${r.asked}`);
+    const result = r.said.find((l) => /^\w+ were out, \w+ came out\. \w+ sheep\.$/.test(l.text ?? ''));
+    assert.ok(result, `seed ${seed}: no result with sheep`);
+    const n = result.text.match(/(\w+) sheep\.$/)[1];
+    assert.ok(['six', 'seven', 'eight', 'nine', 'ten'].includes(n.toLowerCase()), `seed ${seed}: ${result.text}`);
+  }
+  assert.ok(ten >= 20, `visits up to 10: ${ten}`);
+});

@@ -28,7 +28,7 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', guests = s
     const p = plan(model, { age, anchors: {}, knowledge: {} }, { stations: ['home'], random });
     const all = activity.events.flatMap((e) => e.questions).map((q) => [random(), q]).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
     Object.assign(p, {
-      activity: 'lay-table', group: GROUP(age), most: 5, anchorQuestions: [],
+      activity: 'lay-table', group: GROUP(age), most: 5, anchorQuestions: [], range: table <= 3 ? 3 : 5,
       setup: { ...p.setup, guests, range: table <= 3 ? 3 : 5, table },
       questions: only ?? (first ? [first, ...all.filter((q) => q !== first)] : all),
     });
@@ -76,7 +76,7 @@ test('the dining room has five places with plate, napkin, spoon and chair, spare
   assert.ok(thingPicture('dish', 1) !== thingPicture('dish', 0));
 });
 
-test('300 visits end with a plate and a chair for everybody, and the visitors gone home', async () => {
+test('300 visits end with a plate and a chair for everybody, and the visitors gone home (just us up to 3)', async () => {
   const asked = new Set(), events = new Set();
   for (let seed = 1; seed <= 300; seed++) {
     const r = await run(seed, { answer: seed % 3 === 0 ? WRONG : undefined });
@@ -89,7 +89,7 @@ test('300 visits end with a plate and a chair for everybody, and the visitors go
     const seats = [2, 1, 3, 0, 4].slice(0, v.total);
     for (const s of seats) assert.ok(v.chair.has(s), `seed ${seed}: no chair at ${s}`);
     assert.ok(v.ate, `seed ${seed}: nobody ate`);
-    assert.ok(v.visitors.length >= 1 && v.roles.every((x) => !x.startsWith('visitor')), `seed ${seed}: visitors`);
+    assert.ok((v.total > v.people ? v.visitors.length >= 1 : v.visitors.length === 0) && v.roles.every((x) => !x.startsWith('visitor')), `seed ${seed}: visitors`);
     assert.equal(r.events[0], 'lay-table.chairs', `seed ${seed}: ${r.events}`);
   }
   assert.equal(events.size, activity.events.length, [...events].join(', '));
@@ -99,7 +99,7 @@ test('300 visits end with a plate and a chair for everybody, and the visitors go
 test('starting a level down, the places without a chair are seen: how many chairs are missing', async () => {
   let asked = 0;
   for (let seed = 1; seed <= 40; seed++) {
-    const r = await run(seed, { only: ['N15-5:recognize', 'N4-5:do'], answer: seed % 2 ? WRONG : undefined });
+    const r = await run(seed, { only: ['N15-5:recognize', 'N4-5:do'], table: 4 + (seed % 2), answer: seed % 2 ? WRONG : undefined });
     if (r.asked[0] === 'N15-5:recognize') asked += 1;
     for (const s of [2, 1, 3, 0, 4].slice(0, r.after.total)) assert.ok(r.after.chair.has(s), `seed ${seed}: no chair at ${s}`);
   }

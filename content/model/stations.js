@@ -41,7 +41,7 @@ export default [
         guests(1, 1),
         // How many animals are on it, and which kind today. Cows stay at five or fewer
         // (content/model/states/pasture.js).
-        { id: 'animals', what: 'animals on the meadow', from: 2, to: 8, learning: true },
+        { id: 'animals', what: 'animals on the meadow', from: 2, to: 10, learning: true },
         { id: 'kind', what: 'which animals are on the meadow', values: ['sheep', 'cows', 'blackbirds'] },
       ],
       activities: ['meadow', 'all-there'],
@@ -128,8 +128,9 @@ export default [
         guests(1, 1),
         // How many eggs the recipe needs: two or three, four or five, up to eight (docs/station-plans.md).
         { id: 'eggs', what: 'eggs the recipe needs', from: 2, to: 8, learning: true },
-        // How many sit at the table, the visitors who rang included (we are three, so four or five).
-        { id: 'table', what: 'places at the table, visitors included', from: 4, to: 5, learning: true },
+        // How many sit at the table, the visitors who rang included (we are three: just us up to 3, four or five
+        // with visitors).
+        { id: 'table', what: 'places at the table, visitors included', from: 3, to: 5, learning: true },
         // How many steps the staircase up to the platform in the jumping room has: three for the youngest, four or five later.
         { id: 'steps', what: 'steps up to the platform', from: 3, to: 5, learning: true },
         // How many shapes of soft blocks there are in the jumping room: sphere and cube, then the cylinder, then the cuboid.
@@ -149,9 +150,9 @@ export default [
         range([3, 5, 10]),
         // Exactly one guest when tidying (17a); nobody but Piko when playing against her.
         guests(0, 1),
-        // How big the game is: five balls win at the ball machine and three pairs lie at memory, or ten balls and
-        // six pairs (Eulentour kugelZiel, memoryPaare).
-        { id: 'target', what: 'balls to win at the ball machine (5 or 10); pairs at memory (3 or 6)', values: [5, 10], learning: true },
+        // How big the game is: three or five balls win at the ball machine and three pairs lie at memory, or ten
+        // balls and six pairs (Eulentour kugelZiel, memoryPaare). Three for the youngest: who has more pairs up to 3.
+        { id: 'target', what: 'balls to win at the ball machine (3, 5 or 10); pairs at memory (3 or 6)', values: [3, 5, 10], learning: true },
       ],
       activities: ['tidy-treehouse', 'play-treehouse'],
     },

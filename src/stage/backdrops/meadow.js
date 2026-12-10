@@ -26,7 +26,7 @@ const AT_POST = { piko: 0.9, player: 1.95, guest: 3.0 };
 // The places on the meadow where animals stand, spread out with room between them, front to back.
 const SPOTS = [
   [6.6, 6.5], [9.9, 6.5], [13.2, 6.5], [8.2, 5.9], [11.5, 5.9], [14.8, 5.9],
-  [6.8, 5.3], [10.1, 5.3], [13.4, 5.3],
+  [6.8, 5.3], [10.1, 5.3], [13.4, 5.3], [16.4, 6.5],
 ];
 // Places on the top rail of the fence for blackbirds (the first nearest the friends), and branches in the tree.
 const RAIL = [8.4, 9.8, 11.2, 13.0, 14.4, 15.8, 17.2, 18.6];

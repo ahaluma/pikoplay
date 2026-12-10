@@ -128,7 +128,7 @@ export default [
     setting: 'meadow',
     twins: [],
     guests: [1, 1],
-    ranges: [3, 5],
+    ranges: [3, 5, 10],
     occasions: ['Tonight the farmer takes the animals back in, and he lets some more out first.', 'The farmer needs to know how many animals are out.'],
     orders: [
       // The farmer lets more out first. Then, as a level up, some go back in.
@@ -142,9 +142,9 @@ export default [
     end: 'the farmer knows how many are out, and the friends go on',
     events: [
       { id: 'meadow.let-out', what: 'Tonight the farmer takes them all back into the shed and must know how many are out. Some graze, more wait in the door (or fly over, for the bird count): how many will there be then (or the guest says how many and asks)? The farmer puts the number as chalk lines on the shed wall, then they come out. Lines and animals do not match: the guest notices, the farmer wipes the lines off. Levels down: they come out and the child says how many there are now; they are counted together; Piko counts.',
-        questions: [...ranged('N16:predict', [3, 5]), ...ranged('N16:check', [3, 5]), ...ranged('N6:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'spread', required: true },
+        questions: [...ranged('N16:predict', [3, 5, 10]), ...ranged('N16:check', [3, 5, 10]), ...ranged('N6:recognize', [3, 5, 10]), ...ranged('N4:do', [3, 5, 10])], layout: 'spread', required: true },
       { id: 'meadow.several-go', what: 'From 5: some go back into the shed or fly away. How many are left out? The farmer changes his lines; when they do not match, the animals are counted together.',
-        questions: [...ranged('N17:apply', [3, 5]), ...ranged('N17:predict', [3, 5]), ...ranged('N17:check', [3, 5])], layout: 'spread', arriving: true },
+        questions: [...ranged('N17:apply', [3, 5, 10]), ...ranged('N17:predict', [3, 5, 10]), ...ranged('N17:check', [3, 5, 10])], layout: 'spread', arriving: true },
     ],
   },
   {
@@ -430,8 +430,9 @@ export default [
     occasions: ['Somebody is croaking at the pond. A little frog cannot find home.', 'A very small frog sits on a lily pad and looks sad.'],
     orders: [
       // Pip hops along the lily pads, a number track, from 0 to his home: one pad further each time, the numbers
-      // (up, from 5), and the main task last: how many hops are still missing to get home?
-      ['frog-pond.further', 'frog-pond.find', 'frog-pond.tired'],
+      // (up, from 5), his flower one pad back or one further (up, from 5, on the pads to 10), and the main task
+      // last: how many hops are still missing to get home?
+      ['frog-pond.further', 'frog-pond.find', 'frog-pond.flower', 'frog-pond.tired'],
     ],
     parents: {
       why: 'Lily pads with numbers are a number track: each number has its place, and the next one is one further. How many hops are still missing is counting on to a goal.',
@@ -444,6 +445,8 @@ export default [
         questions: ['N10:predict'], layout: 'row' },
       { id: 'frog-pond.find', what: 'Up, from 5: Pip does not know where to go. Where is the lily pad with the four?',
         questions: ['N20:do'], layout: 'row' },
+      { id: 'frog-pond.flower', what: 'Up, from 5, on the pads to 10: Pip has lost his little flower; it lies on the pad behind him, or floats onto the pad in front of him. He sits on the seven and hops one back (or one further): where does he land? Pip hops onto the pad the child taps; when the flower is not there, the guest notices, we read the numbers together, and Pip hops on to it.',
+        questions: [...ranged('N9-fewer:predict', [10]), ...ranged('N9-more:predict', [10])], layout: 'row' },
       { id: 'frog-pond.tired', what: 'Pip is tired. How many hops are still missing to get home? He hops that many; then how far is it still, then pad by pad.',
         questions: ranged('N15:apply', [5, 10]), layout: 'row', required: true },
     ],
@@ -563,7 +566,7 @@ export default [
     setting: 'lay-table',
     twins: [],
     guests: [1, 1],
-    ranges: [5],
+    ranges: [3, 5],
     occasions: ['There is soup for dinner, and visitors are coming.', 'The doorbell rings: our visitors. Everybody needs a plate.'],
     orders: [
       ['lay-table.chairs'],
@@ -576,7 +579,7 @@ export default [
     end: 'everybody has eaten, and the visitors go home',
     events: [
       { id: 'lay-table.chairs', what: 'The visitors are here and everybody has a plate at their place, but some places have no chair. How many chairs are missing (or the guest says how many and asks)? That many are fetched from the wall. When it does not fit: look at the places without a chair; count them together; at last one chair after the other.',
-        questions: [...ranged('N19:apply', [5]), ...ranged('N19:check', [5]), ...ranged('N15:recognize', [5]), ...ranged('N4:do', [5])], layout: 'row', required: true },
+        questions: [...ranged('N19:apply', [3, 5]), ...ranged('N19:check', [3, 5]), ...ranged('N15:recognize', [3, 5]), ...ranged('N4:do', [3, 5])], layout: 'row', required: true },
     ],
   },
   {
@@ -794,7 +797,7 @@ export default [
     end: 'a game was played, the game is back in its box on the shelf, and the player has climbed down',
     events: [
       { id: 'play-treehouse.game', what: 'The game the child chose. The ball machine: how many balls do you still need? Memory for three (the child, the guest and Piko; a pair found gives another go): afterwards the pairs of the child and the guest lie in two rows, one wide apart, and the guest says it has more; who has more pairs? Every pick is played out: Piko lays the pairs one to one; after a pick that does not fit we look together first and the child picks again; Piko says the result and the guest names its mistake. Hiding beads: Piko hid some under a cloth; how many did she hide? The dice game (17d; the child, the guest and Piko, whoever reaches the goal first chooses the game next time): at a roll of the child, how many dots does the die show? The piece moves as many fields as the child says; when that is not the dots, the guest wonders, we count the dots together, then the piece goes back and moves field by field, counted.',
-        questions: ['N2:recognize', ...ranged('N15:apply', [5, 10]), ...ranged('N8-more:recognize', [5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
+        questions: ['N2:recognize', ...ranged('N15:apply', [3, 5, 10]), ...ranged('N8-more:recognize', [3, 5, 10]), ...ranged('N15:recognize', [5, 10])], layout: 'track', required: true },
       { id: 'play-treehouse.on', what: 'The dice game, from about 5 and a half: your piece is on the four and you rolled two; where do you land? The child taps a field and the piece goes there; when it is not the field, the guest wonders, the piece goes back and we count on from the four, field by field.',
         questions: ['N18:apply'], layout: 'track' },
       { id: 'play-treehouse.back', what: 'After the ball machine: the balls go back into the ball track. Put this many in.',

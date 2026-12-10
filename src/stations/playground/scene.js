@@ -105,9 +105,9 @@ export const UNDER = (home) => { const p = PAD(home, home); return { x: p.x, y: 
 
 export const POND_PICTURES = {
   pad: (i) => thingPicture('lily-pad', i), frog: (open = false) => thingPicture('frog', open ? 1 : 0), mum: () => thingPicture('frog-mum'),
-  fly: () => thingPicture('fly'), leaf: () => thingPicture('leaf'),
+  fly: () => thingPicture('fly'), leaf: () => thingPicture('leaf'), flower: () => thingPicture('flower', 1),
 };
-export const POND_SIZE = { pad: THING_SIZE['lily-pad'], frog: THING_SIZE.frog, mum: THING_SIZE['frog-mum'], fly: THING_SIZE.fly, leaf: THING_SIZE.leaf };
+export const POND_SIZE = { pad: THING_SIZE['lily-pad'], frog: THING_SIZE.frog, mum: THING_SIZE['frog-mum'], fly: THING_SIZE.fly, leaf: THING_SIZE.leaf, flower: [18, 21] };
 
 // ---------- The seesaw and the sandpit
 

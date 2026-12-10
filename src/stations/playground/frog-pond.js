@@ -72,7 +72,7 @@ async function callTo(ctx, to) {
 }
 
 // Where Pip must sit for a scene, by how far the pads go: [from, to] for 0 to 10, and for 0 to 5.
-const RANGE = { further: [[0, 4], [0, 2]], find: [[0, 6], [0, 3]], tired: [[3, 8], [1, 4]] };
+const RANGE = { further: [[0, 4], [0, 2]], find: [[0, 6], [0, 3]], flower: [[5, 8], [2, 3]], tired: [[3, 8], [1, 4]] };
 async function bringInto(ctx, scene) {
   const [lo, hi] = RANGE[scene][home(ctx) > 5 ? 0 : 1], p = ctx.v.pip;
   if (p < lo) await callTo(ctx, between(ctx, lo, Math.min(hi, lo + 1)));
@@ -177,6 +177,49 @@ events['frog-pond.find'] = {
   },
 };
 
+// One more, one fewer up to 10 (up, from 5 and a half, plans/fehlende-faehigkeiten-bericht.md): Pip has lost his
+// little flower. It lies on the pad behind him (he hops one back) or floats onto the pad in front of him (one
+// further). Pip sits on the seven and hops one back: where does he land? Pip hops onto the pad the child taps; when
+// the flower is not there, the guest notices, we read the numbers together, and Pip hops on to it.
+events['frog-pond.flower'] = {
+  async show(ctx) {
+    await bringInto(ctx, 'flower');
+    const p = ctx.v.pip, wanted = new Set(ctx.plan.questions ?? []);
+    const fewer = wanted.has('N9-fewer-10:predict'), more = wanted.has('N9-more-10:predict');
+    const back = fewer === more ? ctx.random() < 0.5 : fewer;
+    const q = back ? p - 1 : p + 1;
+    await ctx.stage.add('flower', P.flower(), PIP_AT(q, home(ctx)), { size: SIZE.flower, layer: 'front' });
+    ctx.stage.point?.('flower');
+    await tell(ctx, back ? 'flowerBehind' : 'flowerAhead');
+    return { p, q, back, vars: { n: p, things: L().things.pads } };
+  },
+  questions: {
+    'N9-fewer:predict': (ctx, f = ctx.facts) => (f.back ? {
+      vars: { n: f.p },
+      answer: { kind: 'pick', ids: padsFrom(ctx, f.p - 3, f.p + 1).filter((id) => padOf(id) !== f.p) },
+      correct: padId(f.q), say: (v) => L().hopsOnto(padOf(v)), pointAt: (v) => v,
+    } : null),
+    'N9-more:predict': (ctx, f = ctx.facts) => (f.back ? null : {
+      vars: { n: f.p },
+      answer: { kind: 'pick', ids: padsFrom(ctx, f.p - 1, f.p + 3).filter((id) => padOf(id) !== f.p && padOf(id) < home(ctx)) },
+      correct: padId(f.q), say: (v) => L().hopsOnto(padOf(v)), pointAt: (v) => v,
+    }),
+  },
+  async reveal(ctx, result) {
+    const { p, q, back } = ctx.facts;
+    const tapped = result?.value ? padOf(result.value) : q;
+    await hop(ctx, tapped);
+    if (tapped !== q) {
+      await guestSays(ctx, L().noFlower);
+      await readTogether(ctx, p, q);
+      await hop(ctx, q);
+    }
+    ctx.stage.remove('flower');
+    await tell(ctx, 'gotFlower');
+    if (result) await pikoSays(ctx, back ? L().oneBack(p, q) : L().oneFurther(p, q));
+  },
+};
+
 // Pip is tired. How many hops are still missing to get home? Pip hops the child's number: short of home he hops on,
 // past it he lands in the water and climbs back. The hops are counted together. (Eulentour f.muede, f.bisHause,
 // f.fehlt)
@@ -262,7 +305,9 @@ export default {
   phrasings: PHRASINGS,
   unstaged: {},
   // The numbers on the pads are the level up, from 5.
-  leaveOut: (ctx, event) => event === 'frog-pond.find' && !['big', 'school'].includes(ctx.plan.group),
+  // One more, one fewer on the pads up to 10 is a level up too, from 5 and only on the pads to 10.
+  leaveOut: (ctx, event) => (['frog-pond.find', 'frog-pond.flower'].includes(event) && !['big', 'school'].includes(ctx.plan.group))
+    || (event === 'frog-pond.flower' && ctx.v.home < 10),
   async begin(ctx) {
     const { stage } = ctx, H = ctx.world.home;
     ctx.v = { home: H, pip: 0, baby: 'Pip' };
