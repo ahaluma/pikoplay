@@ -176,8 +176,8 @@ export const activities = {
   },
   'lay-table': {
     name: 'Alle sollen sitzen',
-    why: 'Für jeden einen Teller ist Zuordnen eins zu eins. Wenn Stühle fehlen, fragt Ihr Kind: Wie viele fehlen?',
-    tip: 'Lassen Sie Ihr Kind für alle Teller hinstellen und fragen Sie: Hat jeder einen?',
+    why: 'Fünf Teller, aber nur drei Stühle: Wie viele fehlen? Ihr Kind vergleicht zwei Anzahlen und findet den Unterschied.',
+    tip: 'Stellen Sie beim Tischdecken weniger Stühle als Teller hin und fragen Sie: Wie viele Stühle fehlen noch?',
   },
   'tidy-room': {
     name: 'Boden frei zum Spielen',
