@@ -62,8 +62,8 @@ export default [
     },
   },
   {
-    // The picnic (stations 4a to 4c of the flow of 10 December 2026): plates for everybody, sharing fairly with a
-    // piece left for the mole, or the juice in see-through cups until all are the same.
+    // The picnic (stations 4b and 4c of the flow of 10 December 2026): sharing fairly with a piece left for the
+    // mole, or the juice in see-through cups until all are the same.
     id: 'picnic', name: 'Picnic', kind: 'place',
     wish: ['I am hungry. Let us have a picnic.', 'I would like a picnic on the meadow. I brought a snack.'],
     setup: {
@@ -76,7 +76,7 @@ export default [
         // for counting to twenty and estimating.
         { id: 'snacks', what: 'pieces on the tray at first', from: 3, to: 20, learning: true },
       ],
-      activities: ['picnic-plates', 'share-snack', 'pour-juice'],
+      activities: ['share-snack', 'pour-juice'],
     },
   },
   {

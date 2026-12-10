@@ -1,6 +1,5 @@
 // The picnic's own wording of its questions: they speak of our plates, the tray, the mole and the cups
-// (content/model/phrasings.js has the shared wording). Plates for everybody (station 4a) has its own wording
-// in plates-phrasings.js, because its N8-same:apply speaks of plates, not cups.
+// (content/model/phrasings.js has the shared wording).
 //
 // Same rules as the shared phrasings (content/model/index.js, checkOwnPhrasings): every age group, at least
 // two each, the same terms, {who} in a check question.

@@ -1,4 +1,4 @@
-// The picnic with the snack (stations 4a and 4b) played through the visit runner with a fake stage: every
+// The picnic with the snack (station 4b) played through the visit runner with a fake stage: every
 // event is staged, visits end, the plates and the sharing always come out right in the world, what is left goes
 // to the mole and the mole takes it, the player's character only asks or answers, and the German is German.
 import test from 'node:test';
@@ -9,10 +9,8 @@ import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import { setLanguage } from '../src/core/languages.js';
 import script from '../src/stations/picnic/share-snack.js';
-import plates from '../src/stations/picnic/plates.js';
 import { SCRIPTS } from '../src/stations/picnic/index.js';
 import PHRASINGS, { TERMS } from '../src/stations/picnic/phrasings.js';
-import PLATE_PHRASINGS, { TERMS as PLATE_TERMS } from '../src/stations/picnic/plates-phrasings.js';
 import { LINES } from '../src/stations/picnic/lines.js';
 import { picnicBackdrop, PLACES } from '../src/stage/backdrops/picnic.js';
 import { SNACKS } from '../src/stage/things.js';
@@ -23,7 +21,6 @@ import { takenUp } from './helpers/reaction.mjs';
 
 const sm = stateModels.find((s) => s.activity === 'share-snack');
 const activity = model.activity['share-snack'];
-const plateActivity = model.activity['picnic-plates'];
 
 // A child who shares fairly: one for each plate, round and round.
 const fairly = (spec, first) => {
@@ -57,22 +54,19 @@ const said = (stage) => stage.log.filter((l) => l.text).map((l) => l.text);
 // Piko's result after the sharing: "Seven strawberries. Two, two, two. One is left for the mole."
 const RESULT = /^\w+ [\w ]+\. (One|Two|Three|Four)(, (one|two|three|four))+\. (One is|Two are) left for the mole\.$/;
 
-test('the picnic plays plates, sharing and juice, and every event has a scene that stages its questions', () => {
+test('the picnic plays sharing and juice, and every event has a scene that stages its questions', () => {
   assert.equal(SCRIPTS['share-snack'], script);
-  assert.equal(SCRIPTS['picnic-plates'], plates);
-  assert.deepEqual(model.station.picnic.setup.activities, ['picnic-plates', 'share-snack', 'pour-juice']);
-  for (const [act, s] of [[activity, script], [plateActivity, plates]]) {
-    for (const e of act.events) {
-      const scene = s.events[e.id];
-      assert.ok(scene, `no scene for ${e.id}`);
-      for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
-    }
+  assert.deepEqual(model.station.picnic.setup.activities, ['share-snack', 'pour-juice']);
+  for (const e of activity.events) {
+    const scene = script.events[e.id];
+    assert.ok(scene, `no scene for ${e.id}`);
+    for (const q of e.questions) assert.ok(scene.questions?.[model.question[q].type], `${e.id}: ${q} is not staged`);
   }
+  assert.equal(model.activity['picnic-plates'], undefined);
 });
 
 test('the picnic\'s own wording follows the rules in every language', () => {
   assert.deepEqual(checkOwnPhrasings(model, PHRASINGS, 'picnic', TERMS), []);
-  assert.deepEqual(checkOwnPhrasings(model, PLATE_PHRASINGS, 'picnic plates', PLATE_TERMS), []);
 });
 
 test('every picnic line is there in every language, with every snack', () => {
@@ -91,7 +85,7 @@ test('the tray never shares out exactly among three, so one is always left for t
   }
 });
 
-for (const which of [script, plates]) {
+for (const which of [script]) {
   test(`${which.activity}: 200 visits end, record every answer, and nothing is left on the blanket or by the molehill`, async () => {
     const events = new Set();
     for (let seed = 1; seed <= 200; seed++) {
@@ -100,7 +94,7 @@ for (const which of [script, plates]) {
       const recorded = Object.values(r.state.knowledge ?? {}).reduce((n, list) => n + list.length, 0);
       assert.equal(recorded, r.asked.length, `seed ${seed}: answers not recorded`);
       for (const e of r.events) events.add(e);
-      const left = [...r.stage.things.keys()].filter((id) => id.startsWith('snack-') || id.startsWith('napkin:') || (which === plates && id.startsWith('plate')));
+      const left = [...r.stage.things.keys()].filter((id) => id.startsWith('snack-') || id.startsWith('napkin:'));
       assert.deepEqual(left, [], `seed ${seed}: left on the blanket`);
       const text = said(r.stage);
       // The short frame: the mole is introduced on arriving, and Piko brings the sharing together.
@@ -141,12 +135,35 @@ test('the child\'s sharing is never wrong: the guest notices, the plates are cou
     const i = text.findIndex((t) => /more than me!|has fewer!|got fewer!/.test(t));
     if (i >= 0) {
       unfair += 1;
-      assert.ok(text.slice(i).some((t) => /^You have \w+\.$/.test(t)), `seed ${seed}: the child's plate was not counted`);
-      assert.ok(text.slice(i).some((t) => /^Can you (make it fair|move them)/.test(t)), `seed ${seed}: the child was not asked to even out`);
+      assert.ok(/^(Let's put them all back|All back on the tray)/.test(text[i + 1]), `seed ${seed}: ${text.slice(i, i + 2).join(' | ')}`);
+      const even = text.findIndex((t, j) => j > i && /^Can you (make it fair|move them)/.test(t));
+      if (even > 0) assert.ok(text.slice(i, even).some((t) => /^You have \w+\.$/.test(t)), `seed ${seed}: the child's plate was not counted`);
     }
     assert.ok(events.includes('share-snack.share'));
   }
   assert.ok(unfair > 0);
+});
+
+test('uneven plates: all go back and the child shares again, then takes turns, then Piko lays the first round', async () => {
+  let levels = 0, evened = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // The child puts everything onto one plate, every time.
+    const { stage } = await run(seed, { every: true });
+    const text = said(stage);
+    const at = (re, from = 0) => text.findIndex((t, j) => j >= from && re.test(t));
+    const first = at(/^(Let's put them all back|All back on the tray)/);
+    if (first < 0) continue;
+    const turns = at(/^(Take turns|Round and round)/, first);
+    const plate = at(/^(Each of us has a plate|Look, there is a plate)/, first);
+    const round = at(/^(I'll do the first round|I'll start\. One on every plate)/, first);
+    assert.ok(first < turns && turns < plate && plate < round, `seed ${seed}: ${text.slice(first).join(' | ')}`);
+    levels += 1;
+    const result = at(RESULT, round);
+    assert.ok(result > round, `seed ${seed}: no result`);
+    if (text.slice(round, result).some((t) => /^Can you (make it fair|move them)/.test(t))) evened += 1;
+    assert.ok(!text.some((t) => /\b(wrong|not fair)\b/i.test(t)), `seed ${seed}`);
+  }
+  assert.ok(levels > 5 && evened > 0, `levels ${levels}, evened ${evened}`);
 });
 
 test('what is left for the mole: the guest puts the child\'s number by the molehill, it is counted when it does not fit, and the result follows', async () => {
@@ -170,29 +187,11 @@ test('what is left for the mole: the guest puts the child\'s number by the moleh
   assert.ok(asked > 5 && counted > 0, `asked ${asked}, counted ${counted}`);
 });
 
-test('plates: as many come out as the child says; the guest notices, we count us, and the result comes after every answer', async () => {
-  let fewer = 0, more = 0, fits = 0;
-  for (let seed = 1; seed <= 60; seed++) {
-    const answer = (spec, first) => (spec.kind === 'number' ? spec.options[seed % spec.options.length] : first(spec));
-    const { stage } = await run(seed, { which: plates, answer, every: true });
-    const text = said(stage);
-    const i = text.findIndex((t) => /^I'll take out \w+ plates?\.$/.test(t));
-    assert.ok(i >= 0, `seed ${seed}: ${text.join(' | ')}`);
-    const end = text.findIndex((t, j) => j > i && /^Three of us, three plates\.$/.test(t));
-    assert.ok(end > i, `seed ${seed}: no result`);
-    const part = text.slice(i, end);
-    if (part.some((t) => /haven't got a plate/.test(t))) { fewer += 1; assert.ok(part.includes('One.') && part.some((t) => /^I'll get (one|two) more\.$/.test(t)), `seed ${seed}`); }
-    else if (part.some((t) => /left over\.$/.test(t))) { more += 1; assert.ok(part.includes('One.') && part.some((t) => /back in the basket\.$/.test(t)), `seed ${seed}`); }
-    else fits += 1;
-  }
-  assert.ok(fewer > 0 && more > 0 && fits > 0, `fewer ${fewer}, more ${more}, fits ${fits}`);
-});
-
 test('the snack is never the same as on the two visits before', async () => {
   let brought = [];
   const kinds = [];
   for (let seed = 1; seed <= 30; seed++) {
-    const r = await run(seed, { brought, which: seed % 2 ? script : plates });
+    const r = await run(seed, { brought });
     brought = r.brought;
     kinds.push(brought.filter((b) => b.item.startsWith('snack:')).at(-1).item);
   }
@@ -204,7 +203,7 @@ test('the player\'s character only asks, or says the child\'s answer, never "Let
   let answered = 0;
   for (let seed = 1; seed <= 60; seed++) {
     for (const lang of ['en', 'de']) {
-      const { stage } = await run(seed, { lang, answer: seed % 2 ? fairly : undefined, every: true, which: seed % 3 ? script : plates });
+      const { stage } = await run(seed, { lang, answer: seed % 2 ? fairly : undefined, every: true });
       stage.log.forEach((l, i) => {
         if (!l.text || l.character !== 'fox') return;
         const afterAnswer = stage.log.slice(0, i).reverse().find((x) => x.text || x.answer)?.answer;
@@ -220,7 +219,7 @@ test('a wrong answer plays out: Piko takes it up without a verdict, and the worl
   let checks = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const answer = (spec, first) => (spec.kind === 'yesno' ? false : spec.kind === 'number' ? spec.options.at(-1) : first(spec));
-    const { stage } = await run(seed, { answer, every: true, which: seed % 2 ? script : plates });
+    const { stage } = await run(seed, { answer, every: true });
     checks += takenUp(stage.log, { seed });
   }
   assert.ok(checks > 0);
@@ -228,7 +227,7 @@ test('a wrong answer plays out: Piko takes it up without a verdict, and the worl
 
 test('in German everything said is German, with no placeholder left', async () => {
   for (let seed = 1; seed <= 60; seed++) {
-    const { stage } = await run(seed, { lang: 'de', answer: seed % 2 ? fairly : undefined, every: true, which: seed % 3 ? script : plates });
+    const { stage } = await run(seed, { lang: 'de', answer: seed % 2 ? fairly : undefined, every: true });
     for (const l of stage.log.filter((x) => x.text)) {
       assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|Let us|Everybody|pieces?|mole)\b/, `seed ${seed}: "${l.text}"`);
     }
@@ -248,7 +247,7 @@ test('after a number that does not fit, the child counts by hand and a friend sa
   let byHand = 0;
   for (let seed = 1; seed <= 40; seed++) {
     const answer = (spec, first) => (spec.kind === 'number' ? spec.options.find((o) => o !== spec.options[1]) ?? spec.options[0] : first(spec));
-    const { stage } = await run(seed, { answer, every: true, which: seed % 2 ? script : plates });
+    const { stage } = await run(seed, { answer, every: true });
     stage.log.forEach((l, i) => {
       if (l.answer !== 'countAlong' || !/count along|count together|count with you/.test(stage.log[i - 1]?.text ?? '')) return;
       byHand += 1;

@@ -97,12 +97,6 @@ export const skills = {
 };
 
 export const activities = {
-  // Eulentour K1 „Wer kommt mit?“: eltern.satz und eltern.vorschlag.
-  'picnic-plates': {
-    name: 'Teller für alle',
-    why: 'Für jeden einen Teller: Ihr Kind ordnet zwei Mengen eins zu eins zu, Leute und Teller.',
-    tip: 'Lassen Sie Ihr Kind den Tisch decken: für jeden, der mitisst, einen Teller. Wie viele Teller brauchen wir?',
-  },
   'share-snack': {
     name: 'Gerecht teilen',
     why: 'Gerecht teilen heißt: Jeder bekommt gleich viele. Und manchmal bleibt etwas übrig.',

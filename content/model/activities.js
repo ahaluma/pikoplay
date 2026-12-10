@@ -226,32 +226,6 @@ export default [
     ],
   },
   {
-    // Plates for everybody (station 4a of the flow of 10 December 2026). We unpack, and everybody needs a plate:
-    // how many of us are there, or how many plates do we take out of the basket? The guest takes out as many as
-    // the child says. Then the picnic runs on: the guest shares out the snack, the rest goes to the mole, we eat.
-    id: 'picnic-plates',
-    name: 'Plates for everybody',
-    station: 'picnic',
-    setting: 'picnic-plates',
-    twins: [],
-    guests: [1, 1],
-    ranges: [3],
-    occasions: ['I am hungry. Let us have a picnic.', 'I brought a snack for all of us.'],
-    parents: {
-      why: 'One plate for each of us: your child matches two amounts one to one, people and plates.',
-      tip: 'Let your child lay the table: one plate for everybody who eats. How many plates do we need?',
-    },
-    open: [
-      { id: 'picnic-plates.eat', what: 'The guest shares out the snack, what is left goes to the mole, and everybody eats.' },
-      { id: 'picnic-plates.tidy', what: 'The child puts the napkin into the bin.' },
-    ],
-    end: 'eaten, the mole has its piece, and tidied up',
-    events: [
-      { id: 'picnic-plates.plates', what: 'Everybody needs a plate. How many of us are there, or how many plates do we take out? That many come out of the basket.',
-        questions: [...ranged('N6:recognize', [3]), ...ranged('N8-same:apply', [3])], layout: 'side-by-side', required: true },
-    ],
-  },
-  {
     // Sharing fairly (station 4b of the flow of 10 December 2026): everybody should get the same number, and one
     // piece is always left for the mole that lives by the blanket. The tray never shares out exactly (4, 5, 7 or
     // 8). The child shares out onto the three plates; from 5, how many are left for the mole; from 6, the full

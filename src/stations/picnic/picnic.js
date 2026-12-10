@@ -1,7 +1,7 @@
-// The picnic with the snack, as stations 4a and 4b share it (the flow of 10 December 2026,
-// plans/grober-verlauf-stationen.md, "4. Wiese: Picknick"). In both stations the whole picnic runs: arrive,
-// unpack, plates, share, eat, the mole fetches its piece, pack up. Only the child's sub-task changes: how many
-// plates (plates.js) or sharing fairly (share-snack.js).
+// The picnic with the snack, station 4b (the flow of 10 December 2026, plans/grober-verlauf-stationen.md,
+// "4. Wiese: Picknick"): arrive, unpack, plates, share, eat, the mole fetches its piece, pack up. The child's
+// sub-task is sharing fairly (share-snack.js). Plates for everybody (4a) is no station of its own any more: it
+// is the lowest level of help when sharing (plans/hauptaufgabe-stufen-konzept.md).
 //
 // The short frame: one line on arriving, the molehill and one line about the mole ("A mole lives here. We always
 // leave a piece for it."), the things come out of the backpacks without talk, the maths, then we eat, the mole
@@ -11,7 +11,7 @@
 // the child to count together and says the result. The guest fetches, tries first and notices what does not fit.
 import { linesFor, fillLine, text as storyText } from '../story.js';
 import { LINES } from './lines.js';
-import { STAND, OFF, BLANKET, TRAY, BOX, BIN, PLATE, NAPKIN, SNACKS, PICTURES, SIZE, MOLE, PLATE_BASKET, trayPlace, platePlace, byMole } from './scene.js';
+import { STAND, OFF, BLANKET, TRAY, BOX, BIN, PLATE, NAPKIN, SNACKS, PICTURES, SIZE, MOLE, trayPlace, platePlace, byMole } from './scene.js';
 import { packUp, takeOut, putIn } from './packs.js';
 import { TEACHER, PARTNER } from '../../core/cast.js';
 
@@ -111,7 +111,7 @@ export async function roundRobin(ctx) {
   while (ctx.pic.tray.length >= who.length) for (const r of who) await give(ctx, r);
 }
 
-// The guest shares out (stations 4a, and 4b when the child works out what is left for the mole).
+// The guest shares out (4b, when the child works out what is left for the mole).
 export async function friendsShare(ctx) {
   await guestSays(ctx, T(ctx).iShare);
   await roundRobin(ctx);
@@ -137,6 +137,16 @@ async function backOnTray(ctx, from, piece) {
   ctx.pic.tray.push(id);
   await ctx.stage.move(id, trayPlace(ctx.pic.tray.length - 1), MOVE);
   await layPlate(ctx, from);
+}
+
+// Everything on the plates goes back onto the tray, to share once more (4b, the help after uneven plates).
+export async function allBack(ctx) {
+  for (const r of sharing(ctx)) while (ctx.pic.plates[r].length) await backOnTray(ctx, r);
+}
+
+// Piko lays the first round: one onto every plate.
+export async function firstRound(ctx) {
+  for (const r of sharing(ctx)) await give(ctx, r);
 }
 
 // Whose plate (or the tray) a piece lies on.
@@ -202,7 +212,8 @@ export async function noticeUnfair(ctx) {
   const poor = rs.includes(PARTNER) && c[PARTNER] === low ? PARTNER : rs.find((r) => c[r] === low);
   const rich = rs.includes('player') && c.player === high ? 'player' : rs.find((r) => c[r] === high);
   for (const r of [poor, rich]) ctx.stage.point?.(plateId(r));
-  if (poor === guest(ctx)) await guestSays(ctx, T(ctx).moreThanMe(rich === 'player' ? null : ctx.name(rich)));
+  if (rich === guest(ctx) && c[poor] < high) await guestSays(ctx, T(ctx).iHaveMore(poor === 'player' ? null : ctx.name(poor)));
+  else if (poor === guest(ctx)) await guestSays(ctx, T(ctx).moreThanMe(rich === 'player' ? null : ctx.name(rich)));
   else await guestSays(ctx, T(ctx).fewerThan(poor === 'player' ? null : ctx.name(poor)));
 }
 
@@ -240,12 +251,11 @@ function chooseSnack(ctx) {
 }
 
 // Arriving: everybody walks up with a backpack, one line, the molehill and one line about the mole, then "Let's
-// unpack" and the things come out without talk. plates: everybody takes out their own plate (station 4b);
-// otherwise the plates stay in the basket for the child's question (station 4a).
-export async function arrive(ctx, { plates = true } = {}) {
+// unpack" and the things come out without talk. Everybody takes out their own plate and napkin.
+export async function arrive(ctx) {
   const { stage } = ctx;
   const kind = chooseSnack(ctx);
-  ctx.pic = { kind, tray: [], plates: Object.fromEntries(ctx.roles.map((r) => [r, []])), next: 0, mole: [], filled: false, kept: false, ownPlates: plates, laid: [] };
+  ctx.pic = { kind, tray: [], plates: Object.fromEntries(ctx.roles.map((r) => [r, []])), next: 0, mole: [], filled: false, kept: false };
   stage.backdrop();
   await stage.add('mole', PICTURES.mole(), MOLE, { size: SIZE.mole, layer: 'things' });
   await stage.add('blanket', PICTURES.blanket(), BLANKET, { size: SIZE.blanket, layer: 'back' });
@@ -253,23 +263,16 @@ export async function arrive(ctx, { plates = true } = {}) {
   await stage.add('box', PICTURES.box(), BOX, { size: SIZE.box, layer: 'things' });
   await stage.add('bin', PICTURES.bin(), BIN, { size: SIZE.bin, layer: 'things' });
   const shown = ['blanket', 'tray', 'box'];
-  if (!plates) {
-    await stage.add('basket', PICTURES.basket(), PLATE_BASKET, { size: SIZE.basket, layer: 'things' });
-    shown.push('basket');
-  }
   for (const r of sharing(ctx)) {
-    if (plates) {
-      await stage.add(plateId(r), PICTURES.plate(), PLATE[r], { size: SIZE.plate, layer: 'things' });
-      shown.push(plateId(r));
-    }
+    await stage.add(plateId(r), PICTURES.plate(), PLATE[r], { size: SIZE.plate, layer: 'things' });
+    shown.push(plateId(r));
     await stage.add(`napkin:${r}`, PICTURES.napkin(), NAPKIN[r], { size: SIZE.napkin, layer: 'things' });
     shown.push(`napkin:${r}`);
   }
   for (const id of shown) stage.show(id, false);
   for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
-  // Everybody brings a backpack (src/stations/picnic/packs.js); who carries the blanket, the tray and the basket
-  // is chance.
-  const packs = packUp(ctx, plates ? ['blanket', 'tray'] : ['blanket', 'tray', 'basket']);
+  // Everybody brings a backpack (src/stations/picnic/packs.js); who carries the blanket and the tray is chance.
+  const packs = packUp(ctx, ['blanket', 'tray']);
   await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
   await tell(ctx, 'arrive', ctx.friend());
   ctx.stage.point?.('mole');
@@ -282,9 +285,8 @@ export async function arrive(ctx, { plates = true } = {}) {
   await Promise.all([
     takeOut(ctx, 'tray', packs.tray, TRAY),
     takeOut(ctx, 'box', bringer, BOX),
-    ...(plates ? [] : [takeOut(ctx, 'basket', packs.basket, PLATE_BASKET)]),
     ...sharing(ctx).map(async (r) => {
-      if (plates) await takeOut(ctx, plateId(r), r, PLATE[r]);
+      await takeOut(ctx, plateId(r), r, PLATE[r]);
       await takeOut(ctx, `napkin:${r}`, r, NAPKIN[r]);
     }),
   ]);
@@ -327,11 +329,9 @@ export async function finish(ctx) {
   const toBin = async (r) => { thrown.add(r); await stage.move(`napkin:${r}`, BIN, 500); stage.remove(`napkin:${r}`); };
   await stage.answer({ kind: 'feed', wait: 15000, things: () => (thrown.has('player') ? [] : ['napkin:player']), targets: () => ['bin'], onFeed: () => toBin('player'), until: () => thrown.has('player') });
   for (const r of sharing(ctx)) if (!thrown.has(r)) await toBin(r);
-  // Everything goes back into the backpack it came out of; plates from the basket go back into the basket.
+  // Everything goes back into the backpack it came out of.
   stage.change('box', PICTURES.box());
-  const plates = p.ownPlates ? sharing(ctx).map((r) => putIn(ctx, plateId(r), r)) : [];
-  if (!p.ownPlates) for (const id of p.laid) { await stage.move(id, PLATE_BASKET, 300); stage.remove(id); }
-  await Promise.all([putIn(ctx, 'tray', ctx.packs.tray), putIn(ctx, 'box', p.bringer), ...plates, ...(p.ownPlates ? [] : [putIn(ctx, 'basket', ctx.packs.basket)])]);
+  await Promise.all([putIn(ctx, 'tray', ctx.packs.tray), putIn(ctx, 'box', p.bringer), ...sharing(ctx).map((r) => putIn(ctx, plateId(r), r))]);
   await putIn(ctx, 'blanket', ctx.packs.blanket);
   await tell(ctx, 'goOn', ctx.friend());
   await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.right.x + i * 120, y: STAND.player.y })));

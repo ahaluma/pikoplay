@@ -12,11 +12,10 @@ import { beat } from '../../stage/tools.js';
 import { picnicBackdrop } from '../../stage/backdrops/picnic.js';
 import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
-import plates from './plates.js';
 import shareSnack from './share-snack.js';
 import pourJuice from './pour-juice.js';
 
-export const SCRIPTS = { 'picnic-plates': plates, 'share-snack': shareSnack, 'pour-juice': pourJuice };
+export const SCRIPTS = { 'share-snack': shareSnack, 'pour-juice': pourJuice };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
