@@ -163,6 +163,38 @@ test('two ducks share: every visit ends with both heaps the same, the same sente
   assert.ok(unfair > 20, `unfair ${unfair}`);
 });
 
+test('two ducks share unfairly: the guest notices, the child shares again, then taking turns, then Piko gives the first round', async () => {
+  let levels = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    // The child puts every crumb on the first duck, every time.
+    const { said } = await visit(seed, { activity: 'share-crumbs', answer: (spec, first) => {
+      if (spec.kind === 'feed' && spec.targets().length === 2) return (async () => { while (!spec.until() && spec.things().length) await spec.onFeed(spec.things()[0], spec.targets()[0]); return true; })();
+      return first(spec);
+    } });
+    const texts = said.map((l) => l.text ?? '');
+    const asked = said.some((l) => l.answer === 'feed');
+    const notice = texts.findIndex((t) => EN.noticeMore.includes(t));
+    const turns = texts.findIndex((t) => EN.takeTurns.includes(t));
+    const round = texts.findIndex((t) => EN.firstRound.includes(t));
+    if (!asked || turns < 0) continue;
+    assert.ok(notice >= 0 && notice < turns && turns < round, `seed ${seed}: ${notice} ${turns} ${round}`);
+    assert.equal(said.find((l) => EN.firstRound.includes(l.text)).character, 'piko');
+    levels += 1;
+  }
+  assert.ok(levels > 5, `levels ${levels}`);
+});
+
+test('the crumbs share out exactly before 5, and from 5 an odd number leaves one over sometimes', async () => {
+  const left = { young: 0, old: 0 };
+  for (let seed = 1; seed <= 80; seed++) {
+    const { said } = await visit(seed, { activity: 'share-crumbs' });
+    const r = said.find((l) => /^Two ducks, \w+ crumbs? each\./.test(l.text ?? ''));
+    if (/left over/.test(r.text)) left[3 + (seed % 4) >= 5 ? 'old' : 'young'] += 1;
+  }
+  assert.equal(left.young, 0);
+  assert.ok(left.old > 5, `${left.old}`);
+});
+
 test('the bread is cut in geometric shapes, flat and solid, and nobody talks about the shapes', () => {
   assert.deepEqual(BREAD_SHAPES, ['circle', 'square', 'triangle', 'rectangle', 'cube', 'cuboid']);
   const pictures = BREAD_SHAPES.map((_, i) => thingPicture('bread', i));

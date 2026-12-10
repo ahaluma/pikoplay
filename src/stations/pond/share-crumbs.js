@@ -3,7 +3,9 @@
 // bank. The child's sub-task: share them out by hand (N12:do), or say whether the guest shared them fairly
 // (N12:check, the second perspective, right about half the time). Crumbs that are not the same on both heaps
 // show it: the duck with fewer paddles over, the guest notices, both heaps are counted together and the child
-// makes it fair. Piko brings it together: "Two ducks, two crumbs each. One is left over."
+// makes it fair. Piko brings it together: "Two ducks, two crumbs each. One is left over." When the child's
+// sharing is not fair, the levels down help within the visit: the guest notices and the child shares once more,
+// then one for you, one for you, taking turns, then Piko gives the first round and the child goes on.
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { PICTURES, SIZE, BAG, AT_BANK, atBank } from './scene.js';
@@ -46,12 +48,24 @@ async function toBag(ctx, id) {
   await tidy(ctx);
 }
 
+// The crumbs on the heaps go back onto the board, for sharing once more.
+async function backToBoard(ctx) {
+  const p = ctx.pond;
+  for (const d of p.ducks) for (const id of [...heaps(ctx)[d]]) {
+    heaps(ctx)[d] = heaps(ctx)[d].filter((x) => x !== id);
+    p.board.push(id);
+  }
+  await Promise.all(p.board.map((id, i) => ctx.stage.move(id, boardPlace(i), 220)));
+}
+const boardPlace = (i) => ({ x: 720 - 96 + (i % 5) * 48, y: 360 - 24 + Math.floor(i / 5) * 48 });
+
 // The guest shares one for you, one for you. fairly: right; otherwise the last crumb goes to the first duck
 // too (a typical child's mistake: one more than the other).
 async function guestShares(ctx, fairly) {
   const p = ctx.pond;
   await guestSays(ctx, L().guestShares);
-  for (let i = 0; fairly ? p.board.length >= 2 : p.board.length > 0; i++) await toHeap(ctx, p.board[0], p.ducks[i % 2]);
+  // Fairly: round by round, a crumb for each, as long as a whole round is left (the second of a round always comes).
+  for (let i = 0; fairly ? (i % 2 ? p.board.length > 0 : p.board.length >= 2) : p.board.length > 0; i++) await toHeap(ctx, p.board[0], p.ducks[i % 2]);
   // Wrong with an even number: it came out the same, so one went across after all.
   if (!fairly && fair(ctx)) await toHeap(ctx, heaps(ctx)[p.ducks[1]][0], p.ducks[0]);
 }
@@ -84,17 +98,18 @@ const events = {};
 events['share-crumbs.share'] = {
   async show(ctx) {
     const p = ctx.pond;
-    // Levels by age group (plans/pond-share-two-report.md): 2 to 5 crumbs, from about 5½ 4 to 7; even and odd
-    // about half and half, so it sometimes shares out exactly and sometimes one is left over.
+    // By age group (plans/pond-share-two-report.md): 2 or 4 crumbs that share out exactly; from about 5½ 4 to 7,
+    // even and odd about half and half, so sometimes one is left over.
+    // The level up (from about 5½): an odd number, and one is left over; before that it shares out exactly.
     const big = ['big', 'school'].includes(ctx.plan.group);
-    const low = big ? 4 : 2, c = low + Math.floor(ctx.random() * 4);
+    const c = big ? [5, 7, 4, 6][Math.floor(ctx.random() * 4)] : [2, 4][Math.floor(ctx.random() * 2)];
     p.food = 'crumbs';
     p.heaps = Object.fromEntries(p.ducks.map((d) => [d, []]));
     await guestSays(ctx, text(ctx, 'crumbsLeft'));
     for (let i = 0; i < c; i++) {
       const id = newId(ctx, 'crumb');
       await ctx.stage.add(id, `<g transform="scale(.7)">${PICTURES.bread(p.shape++)}</g>`, BAG, { size: SIZE.bread, layer: 'front' });
-      await ctx.stage.move(id, { x: 720 - 96 + (i % 5) * 48, y: 360 - 24 + Math.floor(i / 5) * 48 }, 220);
+      await ctx.stage.move(id, boardPlace(i), 220);
       p.board.push(id);
     }
     return { c, right: ctx.guestRight() };
@@ -113,6 +128,29 @@ events['share-crumbs.share'] = {
     // A doubted claim is tried out like a believed one: the heaps are counted only when the ducks show they are
     // not the same (the user's feedback of 10 December 2026: count only when it is needed).
     if (type === 'N12:check') ctx.invited = false;
+    if (!fair(ctx) && result?.mine && type === 'N12:do') {
+      // The levels down, help within the visit. Level 1: the ducks show it, the guest notices, and the crumbs
+      // come back onto the board: the child shares once more (not scored).
+      ctx.stage.nod?.(smaller(ctx));
+      await guestSays(ctx, L().noticeMore);
+      await backToBoard(ctx);
+      await pikoSays(ctx, L().shareAgain);
+      await ctx.stage.answer(shareSpec(ctx));
+      if (!fair(ctx)) {
+        // Level 2: one for you, one for you, taking turns.
+        await backToBoard(ctx);
+        await pikoSays(ctx, L().takeTurns);
+        await ctx.stage.answer(shareSpec(ctx));
+      }
+      if (!fair(ctx)) {
+        // Level 3: Piko gives the first round, and the child goes on.
+        await backToBoard(ctx);
+        await pikoSays(ctx, L().firstRound);
+        for (const d of p.ducks) if (p.board.length) await toHeap(ctx, p.board[0], d);
+        await ctx.stage.answer(shareSpec(ctx));
+      }
+      if (p.board.length >= 2) await guestShares(ctx, true);
+    }
     if (!fair(ctx)) {
       // The ducks look at their heaps; the one with fewer paddles over to the other heap.
       ctx.stage.nod?.(smaller(ctx));
