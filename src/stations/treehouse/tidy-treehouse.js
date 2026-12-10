@@ -16,7 +16,7 @@ import { thingPicture } from '../../stage/things.js';
 import { plannedTask, Word } from '../../play/visit.js';
 import { LINES } from './tidy-lines.js';
 import PHRASINGS from './tidy-phrasings.js';
-import { L as GAME, piko, guest, hasGuest, addBoards, nextGame } from './games.js';
+import { L as GAME, piko, guest, hasGuest, nextGame } from './games.js';
 import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
@@ -328,7 +328,6 @@ export default {
     ctx.v = { n, hollow: Array(n).fill(null), ready: [], loose: [], aside: [], at: {}, gameOut: true, trayBalls: [], trayOut: false, boxes: [0, 1, 2].map((j) => ({ where: `slot:${j}`, at: SLOT[j] })) };
     stage.backdrop();
     for (const j of [0, 1, 2]) await stage.add(`box-${j}`, P.box(j), SLOT[j], { size: SIZE.box, layer: 'front' });
-    await addBoards(ctx);
     // Yesterday's game on the rug: the board with a ball in every hollow, and the basket beside it.
     await stage.add('track', P.track(n), TRACK, { size: SIZE.track(n), layer: 'front' });
     for (let j = 0; j < n; j++) await stage.add(hollowId(j), '', HOLLOW(j, n), { size: [14, 14], layer: 'front' });

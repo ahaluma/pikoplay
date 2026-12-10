@@ -10,8 +10,8 @@
 // sometimes loses anyway. The child taps a colour button; the player's character says the guess. A tap anywhere
 // draws a ball, and without a tap Piko draws it for the child.
 //
-// ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
-import { L, piko, TURN_MS, fetchBox, putBack, star } from './games.js';
+// ctx.v.game holds the game. What the games share (boxes, lines) is in games.js.
+import { L, piko, TURN_MS, fetchBox, putBack } from './games.js';
 import { MACHINE, MACHINE_OUT, TRAY, IN_TRAY, BOX, GUESS, PICTURES as P, SIZE } from './scene.js';
 
 export const ROUNDS = 7;
@@ -164,12 +164,11 @@ export async function play(ctx, stop = () => false) {
   g.winner = g.me.length > g.piko.length ? 'me' : g.me.length < g.piko.length ? 'piko' : 'both';
 }
 
-// Piko says how many balls each kept, and the star goes on the chalkboard (both on a draw).
+// Piko says how many balls each kept, and who kept more. No stars.
 export async function finish(ctx) {
   const g = ctx.v.game;
   await ctx.say('piko', L().kept(g.me.length, g.piko.length));
   await piko(ctx, L().colourWon[g.winner]);
-  await star(ctx, 'colours', g.winner);
 }
 
 export async function putAway(ctx, { say = true } = {}) {

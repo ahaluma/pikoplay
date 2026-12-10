@@ -56,7 +56,6 @@ export default {
     big: ['Das war knapp. Fast hätte es andersherum ausgehen können.'],
     school: ['Das war knapp. Mit einer Kugel mehr wäre es andersherum ausgegangen.'],
   },
-  // ---------- Der Stern an der Tafel (Eulentour ta.*)
   // Der Gast am Kugelautomaten: Die gelben Kugeln gehören ihm (neu, 10. Dezember 2026). Auf Deutsch geschrieben.
   rulesGuest: ['Und Gelb ist für mich!', 'Dann ist Gelb meins!'],
   colourMine: ['Gelb! Die ist meine.', 'Eine gelbe. Die gehört mir.'],
@@ -65,15 +64,12 @@ export default {
   guestEmpty: (n, who) => `${n === 1 ? 'Ein Platz ist' : `${Word(n, 'de')} Plätze sind`} noch leer. ${up(who)} braucht noch ${n === 1 ? 'eine' : word(n, 'de')}.`,
   guestOops: ['Oh, ich hab mich verzählt.', 'Hoppla, verzählt.'],
   wonGuest: ['Meine Dose ist zuerst voll!', 'Meine Dose ist voll! Glück gehabt.'],
-  noStar: (who) => `${up(who)} war heute am schnellsten. Diesmal gibt es keinen Stern für uns zwei.`,
   // Kugeln zurück: Der Gast legt zuerst ein paar hinein.
   guestPuts: ['Ich helfe. Ich lege ein paar von deinen Kugeln rein.', 'Warte, ich helfe dir. Ein paar von deinen kommen rein.'],
   guestPutClaim: (k) => `So. Das sind genau ${word(k, 'de')}.`,
   // Perlen verstecken, zweite Runde: Der Gast rät zuerst.
   guestGuess: (n) => (n === 1 ? 'Ich glaube, Piko hat eine Perle versteckt.' : `Ich glaube, Piko hat ${word(n, 'de')} Perlen versteckt.`),
   guessOops: ['Oh, falsch geraten.', 'Hoppla, da hab ich falsch geraten.'],
-  starYou: ['Dein Stern kommt an die Tafel.', 'Ich male dir einen Stern an die Tafel.'],
-  starMe: ['Mein Stern kommt an die Tafel.', 'Ich male mir einen Stern an die Tafel.'],
   // ---------- Danach (Eulentour d.*)
   back: { little: ['Die Kugeln kommen in die Bahn.'], middle: ['Die Kugeln kommen zurück in die Kugelbahn.'] },
   lie: (n) => (n === 0 ? 'Die Bahn ist noch leer.' : n === 1 ? 'In der Bahn liegt eine Kugel.' : `In der Bahn liegen ${['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] ?? n} Kugeln.`),
@@ -95,7 +91,6 @@ export default {
   which: ['Welches Spiel spielen wir?'],
   take: { balls: 'Ich nehme die Kugeln.', cards: 'Ich nehme die Karten.', beads: 'Ich nehme die Perlen.', colours: 'Ich möchte Farben raten.', dice: 'Ich nehme das Würfelspiel.' },
   then: ['Dann spielen wir das.'],
-  starBoth: ['Wir bekommen beide einen Stern.', 'Für jeden von uns kommt ein Stern an die Tafel.'],
   // ---------- Memory (Eulentour me.*, d.neben, d.du, d.ich, d.mehr)
   cardsRule: {
     little: ['Wir suchen zwei gleiche Karten.'],

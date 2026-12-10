@@ -7,11 +7,11 @@
 // Without a guest (nobody came along) the child and Piko play alone.
 //
 // Afterwards (17b, "Who has won?"): the pairs of the child and the guest lie in two rows, not one to one (spread),
-// and later one to one (sideBySide). Whoever has the most pairs of all three gets a star on the chalkboard
-// (finish); the chalkboard holds the child's stars and Piko's.
+// and later one to one (sideBySide). Piko says who has the most pairs of all three
+// (finish); no stars.
 //
-// ctx.v.game holds the game. What the games share (stars, boxes, lines) is in games.js.
-import { L, piko, TURN_MS, fetchBox, putBack, star } from './games.js';
+// ctx.v.game holds the game. What the games share (boxes, lines) is in games.js.
+import { L, piko, TURN_MS, fetchBox, putBack } from './games.js';
 import { BOX, CARD, PILE, PAIR, PICTURES as P, SIZE } from './scene.js';
 
 const cardId = (i) => `card-${i}`;
@@ -141,7 +141,7 @@ export async function result(ctx) {
   await piko(ctx, L().pairsResult(g.me.length, g[g.other].length, g.other === 'piko' ? null : ctx.name(g.other), g.more === 'me' ? 'me' : g.more ? 'other' : 'same'));
 }
 
-// Piko says how many pairs she has, and whoever has the most of all gets a star.
+// Piko says how many pairs she has, and who has the most of all. No stars.
 export async function finish(ctx) {
   const g = ctx.v.game, order = players(ctx);
   if (!g.done) await play(ctx);
@@ -156,7 +156,6 @@ export async function finish(ctx) {
     return;
   }
   await piko(ctx, L().cardsWon[g.winner]);
-  await star(ctx, 'cards', g.winner);
 }
 
 export async function putAway(ctx, { say = true } = {}) {

@@ -17,7 +17,7 @@ import { takeUp, HAND_WAIT_MS } from '../../play/visit.js';
 import { LINES as HOUSE } from './tidy-lines.js';
 import { LINES } from './game-lines.js';
 import PHRASINGS, { EVENT_PHRASINGS } from './play-phrasings.js';
-import { L, piko, guest, hasGuest, claimed, addBoards, chooseGame } from './games.js';
+import { L, piko, guest, hasGuest, claimed, chooseGame } from './games.js';
 import * as balls from './ball-machine.js';
 import * as cards from './memory-game.js';
 import * as beads from './beads-game.js';
@@ -444,7 +444,6 @@ export default {
     ctx.v = { boxes: [0, 1, 2].map((j) => ({ where: `slot:${j}`, at: SLOT[j] })), game: null, choice: null };
     stage.backdrop();
     for (const j of [0, 1, 2]) await stage.add(`box-${j}`, P.box(j), SLOT[j], { size: SIZE.box, layer: 'front' });
-    await addBoards(ctx);
     for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), BELOW, r, { standing: true });
     for (const r of ctx.roles) {
       await stage.walk(ctx.character(r), HATCH, 700);
