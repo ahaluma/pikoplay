@@ -9,12 +9,14 @@
 // child's number is how many cases the guest takes, and the tray shows how it fits. The child shares by hand and
 // evens it out by hand when it did not come out the same; what is left over goes back into the box, as many as
 // the child says. Piko asks, takes up the answer without a verdict, invites the child to count together and says
-// the result after every answer ("Five strawberries, five cases."). The guest fetches, tries first and notices
-// what does not fit. (One more, comparing and spreading out follow in their own step.)
+// the result after every answer ("Five strawberries, five cases."). The guest fetches, tries first, notices what
+// does not fit, and makes every claim (right about half the time, ctx.guestRight()): we all have the same (it
+// may forget Piko), and spreading out its pieces made more. Before we eat, the guest may eat one too early and a
+// sparrow comes: whoever has more gives it a piece. We eat together, one bite at a time, so fewer shows.
 import { linesFor, fillLine, text as storyText, talk as storyTalk, numberCards } from '../story.js';
 import { LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
-import { STAND, OFF, BLANKET, TRAY, BOX, BIN, PLATE, NAPKIN, SNACKS, PICTURES, SIZE, CASES, PACKS, trayPlace, platePlace, spreadPlace, besideBox } from './scene.js';
+import { STAND, OFF, BLANKET, TRAY, BOX, BIN, PLATE, NAPKIN, SNACKS, PICTURES, SIZE, CASES, PACKS, SPARROW, SPARROW_SKY, trayPlace, platePlace, spreadPlace, besideBox } from './scene.js';
 import { packUp, takeOut, putIn } from './packs.js';
 import { TEACHER, PARTNER } from '../../core/cast.js';
 
@@ -159,21 +161,6 @@ async function sortOut(ctx) {
       await ctx.stage.move(id, trayPlace(ctx.pic.tray.length - 1), MOVE);
     }
   }
-}
-
-// After an answer, how it is: nothing more when a friend already agreed; otherwise the one whose turn it is
-// counts the pieces and says how many. Nobody says right or wrong.
-async function confirmOrCount(ctx, result, ids, line) {
-  if (ctx.agreed) return;
-  const who = ctx.shower();
-  if (result?.mine && result.correct) {
-    ctx.stage.nod?.(ctx.character(who));
-    await ctx.say(who, line);
-    return;
-  }
-  if (!ctx.checking) await ctx.say(who, T(ctx).letUsCount);
-  await ctx.count(who, ids);
-  await ctx.say(who, line);
 }
 
 // ---------- The paper cases (plans/picnic-teacher-report.md, A1)
@@ -468,112 +455,250 @@ events['share-snack.share'] = {
   },
 };
 
-// Somebody gives the child one more: what is left on the tray, or one from the box. How many will you have?
+// ---------- One more, comparing, spreading out (plans/picnic-teacher-report.md, A3 to A5)
+
+// A piece leaves a plate: it goes back into the box, or (to: a place) is taken there, and goes.
+async function offPlate(ctx, role, to = BOX) {
+  const id = ctx.pic.plates[role].pop();
+  if (!id) return;
+  await ctx.stage.move(id, to, MOVE);
+  ctx.stage.remove(id);
+  await layPlate(ctx, role);
+}
+
+// Makes a plate hold k: more from the box, or the extra back into the box.
+async function plateTo(ctx, role, k) {
+  while (ctx.pic.plates[role].length < k) await give(ctx, role, { from: 'box' });
+  while (ctx.pic.plates[role].length > k) await offPlate(ctx, role);
+}
+
+// We eat together, one bite at a time: a piece leaves every plate that still has one, all at once. Stops when
+// one plate is empty while others still have some (and returns that plate's role), or when all are empty.
+async function eatTogether(ctx) {
+  const p = ctx.pic;
+  p.eaten = true;
+  for (let guard = 0; guard < 12; guard++) {
+    const full = sharing(ctx).filter((r) => p.plates[r].length);
+    if (!full.length) return null;
+    const empty = sharing(ctx).find((r) => !p.plates[r].length);
+    if (empty) return empty;
+    for (const r of full) ctx.stage.remove(p.plates[r].pop());
+    await ctx.stage.wait(400);
+  }
+  return null;
+}
+
+// Somebody gives the child one more: the guest takes its own first, because it wants just as many as the child
+// will have. The child's prediction is how many the guest takes for itself and for Piko; then the child gets
+// its one, and the plates side by side show how it fits.
 events['share-snack.one-more'] = {
   async show(ctx) {
-    const giver = ctx.friend();
     const n = ctx.pic.plates.player.length;
-    const from = ctx.pic.tray.length ? 'tray' : 'box';
-    await ctx.say(giver, from === 'box' ? T(ctx).moreInBox : ctx.pic.tray.length > 1 ? T(ctx).someLeft : T(ctx).oneLeft);
-    return { giver, n, total: n + 1, from, shift: Math.floor(ctx.random() * 3) };
+    await guestSays(ctx, ctx.pick(T(ctx).oneMoreAll));
+    return { giver: guest(ctx), n, total: n + 1, shift: Math.floor(ctx.random() * 3) };
   },
   questions: {
-    // Only the child is asked (childOnly): "you" is the child; the friends would talk about their own plates.
+    // Only the child is asked (childOnly): "you" is the child.
     'N9-more:predict': (ctx) => ({
       childOnly: true, who: ctx.facts.giver, vars: { n: ctx.facts.n, things: snackWords(ctx).things },
       answer: { kind: 'number', options: cards(ctx, ctx.facts.total) }, correct: ctx.facts.total, say: (v) => T(ctx).thenIHave(v),
     }),
   },
   async reveal(ctx, result) {
-    const f = ctx.facts;
-    // After the child's answer the one who checks goes on; otherwise the giver says it.
-    if (!ctx.checking) await ctx.say(f.giver, T(ctx).forYou);
-    await give(ctx, 'player', { from: f.from });
-    await confirmOrCount(ctx, result, ctx.pic.plates.player, T(ctx).youHave(f.total));
+    const f = ctx.facts, others = sharing(ctx).filter((r) => r !== 'player');
+    const v = result?.mine && typeof result.value === 'number' ? result.value : f.total;
+    // The guest and Piko take as many as the child said, then the child gets its one.
+    await guestSays(ctx, T(ctx).fillTo(v, ctx.name(piko(ctx))));
+    for (const r of others) await plateTo(ctx, r, v);
+    await guestSays(ctx, T(ctx).forYou);
+    await give(ctx, 'player', { from: 'box' });
+    if (v !== f.total) {
+      // Not the same: the guest notices, we count the child's plate together, and the guest and Piko put right.
+      for (const r of sharing(ctx)) ctx.stage.point?.(plateId(r));
+      await guestSays(ctx, v > f.total ? T(ctx).fewerThanUs : T(ctx).iHaveFewer);
+      await countTogether(ctx, [...ctx.pic.plates.player]);
+      await pikoSays(ctx, T(ctx).youHave(f.total));
+      await guestSays(ctx, v > f.total ? T(ctx).weTakeBack(v - f.total, ctx.name(piko(ctx))) : T(ctx).weTakeMore(f.total - v, ctx.name(piko(ctx))));
+      for (const r of others) await plateTo(ctx, r, f.total);
+    }
+    await pikoSays(ctx, T(ctx).oneMoreResult(f.n, f.total));
   },
 };
 
-// Who has more, you or a friend? Do we all have the same number? How many are on your plate?
+// What a question of the comparing scene is before the scene is set: it can be asked, nothing more.
+const PROVISIONAL = { answer: { kind: 'none' } };
+
+// Comparing, always just before we eat (A4). Either the guest has eaten one already and a sparrow comes: whoever
+// has more gives it a piece (who has more, you or the guest?); or the guest hands out one more for everybody,
+// forgetting Piko about half the time, and says we all have the same, so we can eat (is that right?). The eating
+// shows it: a plate with fewer is empty first.
 events['share-snack.compare'] = {
   async show(ctx) {
-    const c = counts(ctx);
-    const others = sharing(ctx).filter((r) => r !== 'player');
-    const other = others.find((r) => c[r] !== c.player) ?? ctx.pick(others);
-    await tell(ctx, 'lookPlates');
-    return { mine: c.player, other, theirs: c[other], same: fair(ctx), claimant: ctx.friend(), shift: Math.floor(ctx.random() * 3) };
+    return { shift: Math.floor(ctx.random() * 3), coin: ctx.random() };
+  },
+  async prepare(ctx, type) {
+    const f = ctx.facts, p = ctx.pic, g = guest(ctx);
+    f.scene = type === 'N8-more:recognize' ? 'sparrow' : type === 'N8-same:check' || f.coin < 0.5 ? 'same' : 'none';
+    if (f.scene === 'sparrow') {
+      // The guest could not wait; then a sparrow hops onto the blanket.
+      await guestSays(ctx, ctx.pick(T(ctx).ateOne));
+      ctx.stage.remove(p.plates[g].pop());
+      await layPlate(ctx, g);
+      await ctx.stage.add('sparrow', PICTURES.sparrow(true), SPARROW_SKY, { size: SIZE.sparrow, layer: 'front' });
+      await ctx.stage.move('sparrow', SPARROW, 1100);
+      ctx.stage.change('sparrow', PICTURES.sparrow());
+      await guestSays(ctx, ctx.pick(T(ctx).sparrowCame));
+      await pikoSays(ctx, ctx.pick(T(ctx).sparrowRule));
+      Object.assign(f, { other: g, mine: p.plates.player.length, theirs: p.plates[g].length });
+      return;
+    }
+    if (f.scene === 'same') {
+      // The guest hands out one more for everybody; wrong (half the time), it forgets Piko.
+      f.right = ctx.guestRight();
+      f.forgot = f.right ? null : piko(ctx);
+      await guestSays(ctx, ctx.pick(T(ctx).oneMoreEach));
+      for (const r of sharing(ctx)) if (r !== f.forgot) await give(ctx, r, { from: 'box' });
+      f.same = fair(ctx);
+    }
   },
   questions: {
-    'N6:recognize': (ctx) => ({
-      childOnly: true, vars: { place: T(ctx).words.onYourPlate, things: snackWords(ctx).things },
-      answer: { kind: 'number', options: cards(ctx, ctx.facts.mine) }, correct: ctx.facts.mine, say: (v) => T(ctx).iHave(v),
-      pointAt: () => plateId('player'),
-    }),
+    // Before the scene is set (prepare), both can still be asked; afterwards only the one the scene is for.
     'N8-more:recognize': (ctx) => {
       const f = ctx.facts;
-      if (f.mine === f.theirs) return null;
-      // The other one does not ask (nobody names themselves); alone with Piko, Piko asks "you or me?".
-      const alone = sharing(ctx).length === 2;
+      if (!f.scene) return PROVISIONAL;
+      if (f.scene !== 'sparrow' || f.mine === f.theirs) return null;
       return {
-        childOnly: true, who: alone ? null : f.other, vars: { figure: alone ? T(ctx).me : ctx.name(f.other), things: snackWords(ctx).things },
+        childOnly: true, who: f.other, vars: { figure: ctx.name(f.other), things: snackWords(ctx).things },
         answer: { kind: 'pick', ids: [plateId('player'), plateId(f.other)] },
         correct: f.mine > f.theirs ? plateId('player') : plateId(f.other),
         say: (v) => (v === plateId('player') ? T(ctx).iHaveMore : T(ctx).hasMore(ctx.name(f.other))), pointAt: (v) => v,
       };
     },
-    'N8-same:check': (ctx) => ({
-      who: ctx.facts.claimant, claim: ctx.pick(T(ctx).claimSame), vars: { things: snackWords(ctx).things },
+    // The guest claims; it asks the child for help (src/play/visit.js).
+    'N8-same:check': (ctx) => (!ctx.facts.scene ? PROVISIONAL : ctx.facts.scene !== 'same' ? null : {
+      who: guest(ctx), claim: ctx.pick(T(ctx).claimSameEat), vars: { things: snackWords(ctx).things },
       answer: { kind: 'yesno' }, correct: ctx.facts.same, say: (v) => T(ctx).right(v),
     }),
   },
   async reveal(ctx, result) {
-    const f = ctx.facts, p = ctx.pic;
-    if (result && !ctx.agreed) {
-      // Somebody counts the two plates, the child's and the other one.
-      const who = ctx.shower();
-      if (!ctx.checking) await ctx.say(who, T(ctx).letUsCount);
-      await ctx.count(who, p.plates.player);
-      if (result.type !== 'N6:recognize') await ctx.count(who, p.plates[f.other], { from: 1 });
-      await ctx.say(who, result.type === 'N6:recognize' ? T(ctx).youHave(f.mine) : T(ctx).bothHave(f.mine, ctx.name(f.other), f.theirs));
-    }
-    // Nobody was asked: somebody says how it came out.
-    if (!result) await ctx.anyone(f.same ? text(ctx, 'eachHas', { k: f.mine }) : T(ctx).bothHave(f.mine, ctx.name(f.other), f.theirs));
-    // The child had one more: the others take one more from the box, so it is fair again (Eulentour einigen.A1).
-    const c = counts(ctx);
-    const behind = sharing(ctx).filter((r) => c[r] < c.player);
-    if (behind.length) {
-      await ctx.say(behind.find((r) => r !== 'player') ?? ctx.friend(), T(ctx).meToo);
-      for (const r of behind) await give(ctx, r, { from: 'box' });
-      await ctx.anyone(text(ctx, 'eachHas', { k: c.player }));
-    }
+    const f = ctx.facts;
+    if (f.scene === 'sparrow') return sparrowEnding(ctx, result);
+    if (f.scene === 'same') return sameEnding(ctx, result);
+    await ctx.anyone(text(ctx, 'eachHas', { k: Object.values(counts(ctx))[0] ?? 0 }));
   },
 };
 
-// A friend spreads out their pieces and says how many they have now (Eulentour 6e). Is that right?
+// Whoever the child picked gives the sparrow a piece. If that was the one with fewer, the gap grows: the one
+// with fewer notices, both plates are counted together, and the one with more gives one over. Piko gives the
+// sparrow a piece too, so we all have the same. "Two and two. The same."
+async function sparrowEnding(ctx, result) {
+  const f = ctx.facts, p = ctx.pic, g = f.other;
+  const rich = f.mine > f.theirs ? 'player' : g;
+  const picked = result?.mine && result.value ? (result.value === plateId('player') ? 'player' : g) : rich;
+  if (picked !== 'player') await guestSays(ctx, ctx.pick(T(ctx).hereSparrow));
+  await offPlate(ctx, picked, SPARROW);
+  if (picked !== rich) {
+    const poor = picked;
+    for (const r of ['player', g]) ctx.stage.point?.(plateId(r));
+    await guestSays(ctx, T(ctx).evenFewer(poor === g));
+    await countTogether(ctx, [...p.plates.player]);
+    await countTogether(ctx, [...p.plates[g]]);
+    await pikoSays(ctx, T(ctx).bothHave(p.plates.player.length, ctx.name(g), p.plates[g].length));
+    // The one with more gives one over: the child by hand (the guest asks after a while), or the guest.
+    if (rich === 'player') {
+      await guestSays(ctx, ctx.pick(T(ctx).canIHaveOne));
+      await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => [...p.plates.player], targets: () => [plateId(g)],
+        onFeed: (piece) => give(ctx, g, { piece, from: 'player' }), until: () => p.plates[g].length >= p.plates.player.length });
+      if (p.plates[g].length < p.plates.player.length) await give(ctx, g, { from: 'player' });
+    } else {
+      await guestSays(ctx, T(ctx).forYou);
+      await give(ctx, 'player', { from: g });
+    }
+  }
+  // Piko gives the sparrow a piece too, so we all have the same; then it flies off.
+  const pk = piko(ctx);
+  if (p.plates[pk].length > p.plates.player.length) {
+    await pikoSays(ctx, T(ctx).pikoToo);
+    while (p.plates[pk].length > p.plates.player.length) await offPlate(ctx, pk, SPARROW);
+  }
+  await pikoSays(ctx, T(ctx).sameBoth(p.plates.player.length));
+  ctx.stage.change('sparrow', PICTURES.sparrow(true));
+  await ctx.stage.move('sparrow', SPARROW_SKY, 1100);
+  ctx.stage.remove('sparrow');
+}
+
+// The guest said we all have the same, so we can eat. Yes: we eat together, and a forgotten plate is empty
+// first; the guest notices, the plates still left are counted together, and the guest names its mistake. No:
+// every plate is counted together first. Either way the forgotten one gets its piece, and we eat it up.
+async function sameEnding(ctx, result) {
+  const f = ctx.facts, p = ctx.pic, g = guest(ctx);
+  const yes = !result || result.value !== false;
+  const each = Math.max(...sharing(ctx).map((r) => p.plates[r].length));
+  if (yes) {
+    await tell(ctx, 'appetit', piko(ctx));
+    const empty = await eatTogether(ctx);
+    if (empty) {
+      ctx.stage.point?.(plateId(empty));
+      await guestSays(ctx, T(ctx).noneLeftFirst(ctx.name(empty)));
+      await countTogether(ctx, [...p.plates[g]]);
+      await pikoSays(ctx, T(ctx).pieces(p.plates[g].length, p.kind));
+    }
+  } else {
+    for (const r of sharing(ctx)) {
+      await countTogether(ctx, [...p.plates[r]]);
+      await pikoSays(ctx, plateSays(ctx, r, p.plates[r].length));
+    }
+  }
+  if (f.forgot) {
+    await guestSays(ctx, T(ctx).forgot(ctx.name(f.forgot)));
+    await guestSays(ctx, T(ctx).forName(ctx.name(f.forgot)));
+    await give(ctx, f.forgot, { from: 'box' });
+  }
+  if (!yes) await tell(ctx, 'appetit', piko(ctx));
+  await eatTogether(ctx);
+  if (!f.forgot) await guestSays(ctx, ctx.pick(T(ctx).allGone));
+  await pikoSays(ctx, T(ctx).hadEach(each));
+}
+
+// The guest spreads its pieces out and says how many it has now (Eulentour 6e): right about half the time
+// (still three), otherwise one more, because it looks like more, and then it gives the child one to be fair.
 events['share-snack.spread'] = {
   async show(ctx) {
-    const spreader = sharing(ctx).filter((r) => r !== 'player').sort((a, b) => ctx.pic.plates[b].length - ctx.pic.plates[a].length)[0];
-    const n = ctx.pic.plates[spreader].length;
-    await ctx.say(spreader, T(ctx).spreadMine);
-    await layPlate(ctx, spreader, true);
-    // The claim: as many as before, or one more, because it looks like more.
-    const claim = ctx.random() < 0.5 ? n : n + 1;
-    return { spreader, n, claim };
+    const g = guest(ctx), n = ctx.pic.plates[g].length;
+    await guestSays(ctx, T(ctx).spreadMine);
+    await layPlate(ctx, g, true);
+    const right = ctx.guestRight();
+    return { spreader: g, n, right, claim: right ? n : n + 1 };
   },
   questions: {
-    'N7:check': (ctx) => ({
-      who: ctx.facts.spreader, claim: T(ctx).claimSpread(ctx.facts.claim), vars: { n: ctx.facts.claim, things: snackWords(ctx).things },
-      answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.n, say: (v) => T(ctx).right(v),
+    'N7:check': (ctx, f = ctx.facts) => ({
+      who: f.spreader, claim: f.right ? T(ctx).claimSpreadRight(f.n) : T(ctx).claimSpreadWrong(f.claim),
+      vars: { n: f.claim, things: snackWords(ctx).things }, answer: { kind: 'yesno' }, correct: f.right, say: (v) => T(ctx).right(v),
     }),
   },
   async reveal(ctx, result) {
-    const f = ctx.facts;
-    if (result && !ctx.agreed) {
-      const who = ctx.shower(f.spreader);
-      if (!ctx.checking) await ctx.say(who, T(ctx).letUsCount);
-      await ctx.count(who, ctx.pic.plates[f.spreader]);
-      await ctx.say(who, T(ctx).stillN(f.n));
-    } else if (!result) await ctx.say(f.spreader, T(ctx).stillN(f.n));
-    await layPlate(ctx, f.spreader);
+    const f = ctx.facts, p = ctx.pic, g = f.spreader;
+    const yes = result ? result.value !== false : true;
+    if (result && yes && !f.right) {
+      // The child went along: the guest gives the child one, and now its plate looks empty. We count it together.
+      await give(ctx, 'player', { from: g });
+      await layPlate(ctx, g, true);
+      ctx.stage.point?.(plateId(g));
+      await guestSays(ctx, T(ctx).looksEmpty);
+      await countTogether(ctx, [...p.plates[g]]);
+      await pikoSays(ctx, T(ctx).pieces(p.plates[g].length, p.kind));
+      await guestSays(ctx, T(ctx).miscounted);
+      await guestSays(ctx, T(ctx).giveBack);
+      await give(ctx, g, { from: 'player' });
+      await layPlate(ctx, g, true);
+    } else if (result && !yes) {
+      // The child doubted: we count the guest's plate together.
+      await countTogether(ctx, [...p.plates[g]]);
+      await pikoSays(ctx, T(ctx).pieces(f.n, p.kind));
+      if (!f.right) await guestSays(ctx, T(ctx).miscounted);
+    }
+    await pikoSays(ctx, T(ctx).stillN(f.n));
+    await layPlate(ctx, g);
   },
 };
 
@@ -593,7 +718,7 @@ export default {
   async begin(ctx) {
     const { stage } = ctx;
     const kind = chooseSnack(ctx);
-    ctx.pic = { kind, tray: [], plates: Object.fromEntries(ctx.roles.map((r) => [r, []])), next: 0, sharedBy: null, inCase: new Set(), empty: [], cased: false, packs: false };
+    ctx.pic = { kind, tray: [], plates: Object.fromEntries(ctx.roles.map((r) => [r, []])), next: 0, sharedBy: null, inCase: new Set(), empty: [], cased: false, packs: false, eaten: false };
     stage.backdrop();
     await stage.add('blanket', PICTURES.blanket(), BLANKET, { size: SIZE.blanket, layer: 'back' });
     await stage.add('tray', PICTURES.tray(), TRAY, { size: SIZE.tray, layer: 'things' });
@@ -635,7 +760,11 @@ export default {
       await tell(ctx, 'takeRest');
       await backToBox(ctx, p.tray.length);
     }
-    await tell(ctx, 'appetit');
+    // We eat together, one bite at a time (unless we already did, when comparing).
+    if (!p.eaten) {
+      await tell(ctx, 'appetit');
+      await eatTogether(ctx);
+    }
     for (const r of sharing(ctx)) for (const id of p.plates[r].splice(0)) stage.remove(id);
     await tell(ctx, 'full');
     // The napkins go into the bin (Eulentour tuecher.*): the child brings their own; the friends bring theirs.

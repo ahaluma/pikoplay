@@ -27,6 +27,10 @@ export const NAPKIN = Object.fromEntries(Object.entries(PLATE).map(([r, p]) => [
 // the tray; for estimating, three packs (about five, ten and twenty) lie below the guest's plate.
 export const CASES = { x: TRAY.x - 204, y: TRAY.y + 84 };
 export const PACKS = [0, 1, 2].map((i) => ({ x: PLATE.guest.x - 24 + i * 84, y: PLATE.guest.y + 136 }));
+// The sparrow comes from the sky on the right and lands on the blanket in front of the tray, between the guest's
+// plate and the player's.
+export const SPARROW = { x: TRAY.x, y: TRAY.y + 150 };
+export const SPARROW_SKY = { x: 1700, y: -60 };
 // What is left over goes next to the box first, where it is counted, and then into it.
 export const besideBox = (i) => ({ x: BOX.x, y: BOX.y + 70 + i * SNACK_PLACE });
 
@@ -55,6 +59,7 @@ export const PICTURES = {
   snack: (kind, cased = false, i = 0) => (cased ? casedSnack(kind, i) : thingPicture(kind)),
   paperCase: (i) => thingPicture('paper-case', i),
   caseStack: () => thingPicture('case-stack'),
+  sparrow: (flying = false) => thingPicture('sparrow', flying ? 1 : 0),
   casePack: (n) => thingPicture('case-pack', n),
   cup: (wide, sips, band = null) => (band == null ? thingPicture(wide ? 'cup-wide' : 'cup', sips) : cupWithBand(sips, wide, band)),
   bottle: (sips) => thingPicture('bottle', sips),
@@ -62,5 +67,5 @@ export const PICTURES = {
   juiceCard: (wideSips, tallSips) => juiceCard(wideSips, tallSips),
 };
 export const SIZE = { ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, THING_SIZE[kind]])), snack: THING_SIZE.grape,
-  paperCase: THING_SIZE['paper-case'], caseStack: THING_SIZE['case-stack'], casePack: THING_SIZE['case-pack'],
+  paperCase: THING_SIZE['paper-case'], sparrow: THING_SIZE.sparrow, caseStack: THING_SIZE['case-stack'], casePack: THING_SIZE['case-pack'],
   cup: (wide) => THING_SIZE[wide ? 'cup-wide' : 'cup'], bottle: THING_SIZE.bottle };
