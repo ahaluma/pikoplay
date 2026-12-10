@@ -1,7 +1,7 @@
 // Piko's treehouse as the frame plays it: one visit of the planned activity, on the stage, through the visit
 // runner. The same contract as home (src/stations/home/index.js). It is a secret place (src/stations/index.js):
 // never on the signpost; Piko invites the child at the end of a day it ended itself (src/stations/home/go-out.js).
-// Only Piko and the player's character are there.
+// When the game is put away the guest is there too (17a); playing against Piko, only Piko and the player's character.
 //
 //   play({ root, child, model, plan, speed, mute }) resolves to { state, brought, claims, treehouse }
 //   treehouse: what the treehouse remembers over the days, { stars, last } (the stars on the chalkboards, the game
@@ -17,6 +17,7 @@ import { Speaker } from '../../stage/speech.js';
 import { beat } from '../../stage/tools.js';
 import { treehouseBackdrop } from '../../stage/backdrops/treehouse.js';
 import { toStage, SCALE } from './scene.js';
+import { chooseGuest } from '../pond/index.js';
 import tidyTreehouse from './tidy-treehouse.js';
 import playTreehouse from './play-treehouse.js';
 
@@ -39,7 +40,7 @@ export async function play({ root, child, model, plan, speed = 1, mute = false, 
   const last = child.memory?.treehouse?.last ?? null;
   const visit = { ...plan, boards: stars, lastGame: last, colourGames: child.memory?.treehouse?.colourGames ?? 0 };
   const result = await playVisit({
-    model, sm, plan: visit, script, stage: scripted, cast: { player, guest: null },
+    model, sm, plan: visit, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
     state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
   });
   stage.hush();

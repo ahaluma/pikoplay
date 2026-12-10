@@ -1,40 +1,34 @@
-// Tidying the treehouse's own wording of its questions, in English. Eulentour's questions (js/stationen/baumhaus/
-// saetze.en.js: r.raeumst, r.wasGehoert, r.welche, r.unter, r.zwischen, k.fehlen) where they fit the rules.
+// Putting the game away's own wording of its questions, in English: a ball in each hollow (the ladder of
+// src/stations/one-each.js), and how many balls are missing (Eulentour k.fehlen).
 export default {
-  'P1:do': {
-    little: ['Put everything in the boxes, please.', 'Put everything in its box, please.'],
-    middle: ['Put everything in the boxes, please.', 'Can you put the things in their boxes?'],
-    big: ['Can you put everything into the right boxes?', 'Everything has its box. Can you put it all away?'],
-    school: ['Can you put everything into the box for its kind?', 'Everything has its box. Can you sort it all into the boxes?'],
+  'N8-same:apply': {
+    little: ['Each hollow gets one ball. Get one for each hollow from the basket.', 'A ball for each hollow. Get them from the basket.'],
+    middle: ['Each hollow gets one ball. Get one for each hollow from the basket.', 'Each hollow gets one ball. Can you get the balls from the basket?'],
+    big: ['Get balls from the basket, one for each hollow.', 'Each hollow gets exactly one ball. Can you get the balls for the hollows from the basket?'],
+    school: ['Get the balls from the basket: each hollow should get exactly one.', 'The game is complete when each hollow has exactly one ball. Can you get the balls from the basket?'],
   },
-  'P1:recognize': {
-    little: ['What goes in this box?', 'Which thing goes in this box?'],
-    middle: ['What goes in this box?', 'Look at the picture. Which thing goes in this box?'],
-    big: ['Look at the picture on the box. What goes in it?', 'What goes in this box? Show me.'],
-    school: ['Look at the picture on the box. What belongs in it?', 'Which things go in this box? Show me one.'],
+  'N8-same:check': {
+    little: ['{who} says the balls are enough. Is that true?', '{who} thinks the balls are enough for the hollows. Is that true?'],
+    middle: ['{who} says the balls are enough for all the hollows. Is that true?', '{who} thinks those are enough balls. Is that true?'],
+    big: ['{who} looks at the balls and says they are enough. Is that true?', '{who} is sure the balls are enough for all the hollows. Is that true?'],
+    school: ['{who} claims the balls on the rug are enough for all the hollows. Is that true?', '{who} says there are enough balls for all the hollows. Is that true?'],
   },
-  'P1:apply': {
-    little: ['Which box is this for?', 'Which box is this thing for?'],
-    middle: ['Which box does this go into?', 'Look at it. Which box is it for?'],
-    big: ['Look at what it is. Which box does it go into?', 'Which of the boxes does this go into?'],
-    school: ['Look at what it is. Which of the boxes does it go into?', 'Which box does this one belong in, do you think?'],
+  'N4:do': {
+    little: ["Shall we count the hollows together, each one once? I'll count along.", "Count the hollows, each one only once. I'll count along."],
+    middle: ["Shall we count the hollows together, each one once? I'll count along.", "Count the hollows, each one only once. I'll count along."],
+    big: ["Shall we count the hollows together, each one once? You count, I'll count along.", "Count the hollows of the game, each one only once. I'll count along."],
+    school: ["Count the hollows in turn, each one exactly once. I'll count along.", "Shall we count the hollows together? Each one exactly once, I'll count along."],
   },
-  'S1:do': {
-    little: ['Can you push the box {place}?', 'The box goes {place}. Can you push it there?'],
-    middle: ['Can you push the box {place}?', 'The box belongs {place}. Can you push it there?'],
-    big: ['The last box belongs {place}. Can you push it there?', 'Can you push the box {place} for me?'],
-    school: ['The last box belongs {place}. Can you push it exactly there?', 'Can you push the box exactly {place}?'],
+  'N6:recognize': {
+    little: ['How many hollows does the game have?', 'How many hollows do you see?'],
+    middle: ['How many hollows does the game have?', 'Look carefully. How many hollows are there?'],
+    big: ['Look at the game. How many hollows does it have?', 'How many hollows does the game have? Look carefully.'],
+    school: ['Look at the whole game. How many hollows does it have?', 'Look along the game, from one end to the other. How many hollows does it have?'],
   },
-  'S2:do': {
-    little: ['Can you put the box {place}?', 'The box goes {place}. Can you put it there?'],
-    middle: ['Can you put the box {place}?', 'The box belongs {place}. Can you put it there?'],
-    big: ['The last box belongs {place}. Can you put it there?', 'Can you put the box {place} for me?'],
-    school: ['The last box belongs {place}. Can you put it exactly there?', 'Can you put the box exactly {place}?'],
-  },
-  'N15:recognize': {
-    little: ['How many balls are missing?', 'How many balls are still missing?'],
-    middle: ['How many balls are missing?', 'Look at the track. How many balls are missing?'],
-    big: ['The track holds {n}. How many balls are missing?', 'Look at the empty spaces in the track. How many balls are missing?'],
-    school: ['The track holds exactly {n}. How many balls are missing?', 'Look at the empty spaces. How many balls are missing?'],
+  'N15:apply': {
+    little: ['{n} hollows, {m} balls. How many are missing?', 'The tray has {n} hollows. We have {m} balls. How many are missing?'],
+    middle: ['{n} hollows, but only {m} balls. How many balls are missing?', 'The tray has {n} hollows, and {m} balls are here. How many are missing?'],
+    big: ['The tray has {n} hollows, and there were only {m} balls in the basket. How many balls are missing?', '{n} hollows, {m} balls. How many balls are still missing?'],
+    school: ['For {n} hollows we only have {m} balls. How many balls are missing to make the game complete?', 'The tray has {n} hollows, and {m} balls are here. How many are still missing?'],
   },
 };

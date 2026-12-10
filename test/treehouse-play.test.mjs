@@ -41,7 +41,7 @@ async function run(seed, { age = 3 + (seed % 4), answer, lang = 'en', target = s
     const stage = fakeStage({ answer });
     let after = null;
     const watched = { ...which, end: async (ctx) => { await which.end(ctx); after = { game: { ...ctx.v.game }, choice: ctx.v.choice, boxes: ctx.v.boxes.map((b) => ({ ...b })) }; } };
-    const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player, guest: null }, state: { profile: { age } }, day: '2027-01-01', random });
+    const r = await playVisit({ model, sm, plan: p, script: watched, stage, cast: { player, guest: which.activity === 'tidy-treehouse' ? (player === 'bear' ? 'hedgehog' : 'bear') : null }, state: { profile: { age } }, day: '2027-01-01', random });
     return { ...r, plan: p, stage, after, player };
   } finally {
     setLanguage('en');

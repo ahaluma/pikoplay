@@ -1,107 +1,85 @@
-// What Piko says while tidying the treehouse, in English (docs/languages.md). Taken from the English of Eulentour's
-// treehouse (js/stationen/baumhaus/saetze.en.js: an.*, r.*, k.*, ab.*) where there is a line; the owl is Piko here.
-// The same keys as tidy-lines/de.js. Conversations are lists of turns [who, line]: 'a' Piko, 'p' the player's
-// character (it only asks). Only Piko and the player's character are in the treehouse.
+// What is said in the treehouse while the game is put away, in English (docs/languages.md). Taken from the English
+// of Eulentour's treehouse (js/stationen/baumhaus/saetze.en.js: an.*, k.*, ab.*) where there is a line; the owl is
+// Piko here. The same keys as tidy-lines/de.js. Conversations are lists of turns [who, line]: 'a' Piko, 'p' the
+// player's character (it only asks). The guest is there while the game is put away.
+const NUMBER = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+const balls = (n) => (n === 1 ? 'one ball' : `${NUMBER[n]} balls`);
+
 export default {
-  words: { things: 'things', place: 'under the nest', singular: {} },
-  things: { things: 'things', balls: 'balls', box: 'box' },
+  words: { things: 'hollows', place: 'in the game', singular: { hollows: '1 hollow', balls: '1 ball' } },
+  things: { hollows: 'hollows', balls: 'balls' },
 
   // ---------- Climbing up (Eulentour an.*)
-  arrive: [
+    arrive: [
     [['p', 'Do you live up here?'], ['a', 'Yes. This is where I live.'], ['a', 'Up here nobody can see us.']],
     [['p', 'Is this your treehouse?'], ['a', 'Yes. This is my favourite place.'], ['a', 'Up here nobody can see us.']],
   ],
 
-  // ---------- Into the boxes (Eulentour r.voll, r.erst, r.jedes, r.falsch.*, r.hinein.*, r.zu.*, r.ohne*, r.rest)
-  full: {
-    little: ['Everything is on the floor.'],
-    middle: ["The floor is full of things. We can't play like this."],
-    big: ['The floor is full of things. It looks as if a storm came through.'],
-    school: ['The floor is full of things. Not even a detective could find anything here.'],
+  // ---------- Putting the game away complete (17a), as a ladder (src/stations/one-each.js)
+  gameOut: {
+    little: ["Yesterday's ball game is still here."],
+    middle: ["Yesterday's ball game is still on the rug. The balls are in the basket."],
+    big: ["Yesterday's ball game is still on the rug, and all the balls are in the basket."],
+    school: ["Yesterday's ball game is still on the rug. We just threw the balls into the basket."],
   },
-  first: {
-    little: ['First we tidy up.'],
-    middle: ['So first we tidy up.'],
-    big: ["Before we play, we tidy up. Otherwise, we'll never find anything."],
-    school: ["Before we play, we tidy up. When everything is in its place, we don't have to search so much."],
+  ballsLadder: {
+    problem: ['Each hollow gets one ball. Then the game is complete.', 'The game is only complete when there is a ball in each hollow.'],
+    askGuest: (g) => [`${g}, will you put the balls into the game?`, `${g}, can you get the balls from the basket?`],
+    guestUnsure: ['How many balls, though? I need to know how many hollows there are.', "Hmm, how many hollows does the game have? Otherwise I don't know how many balls."],
+    tryFirst: ["I'll take some balls out of the basket.", "I'll get some balls."],
+    claimEnough: ["That's enough for all the hollows.", "I think that's enough."],
+    right: (yes) => (yes ? "Yes, they're enough." : "No, they're not enough."),
+    noticeWaiting: (k) => (k === 1 ? 'One hollow is empty.' : 'Some hollows are empty.'),
+    noticeLeft: (k) => (k === 1 ? "There's still a ball here." : `There are still ${NUMBER[k]} balls here.`),
+    fits: ['Now there is a ball in each hollow.', 'No hollow is empty now.'],
+    mistake: { guessed: ['Oops, I only guessed.', "Oh, I didn't count the hollows at all."], miscounted: ['Oh, I miscounted.', 'Oops, I counted wrong.'] },
+    hintHowMany: ["I'd need to know how many hollows there are first.", 'How many hollows does the game have, anyway?'],
+    hintCount: ["Now I don't know how many hollows there are.", "Now I'm all mixed up. How many hollows are there?"],
+    hintEach: ['Where is there a ball already, and where not?', 'Which hollow has one already?'],
+    eachTogether: ["Come on, let's put a ball in each hollow. One here, one here.", "Let's put the balls in one at a time, one in each hollow."],
+    total: (n) => `${cap(NUMBER[n])} hollows.`,
+    needN: (n) => `${cap(NUMBER[n])} hollows, so we need ${balls(n)}.`,
+    addN: (k) => (k === 1 ? "Then I'll get one more." : `Then I'll get ${NUMBER[k]} more.`),
+    takeN: (k) => (k === 1 ? "Then I'll put one back." : `Then I'll put ${NUMBER[k]} back.`),
+    putOutN: (n) => `Then I'll get ${balls(n)}.`,
+    putBack: (k) => (k === 1 ? 'One is too many. It goes back into the basket.' : `${cap(NUMBER[k])} are too many. They go back into the basket.`),
+    fetchMore: 'Can you get more balls from the basket?',
+    getMore: (k) => (k === 1 ? "I'll get one more." : `I'll get ${NUMBER[k]} more.`),
+    keepIt: 'What is left goes back into the basket.',
+    result: (n) => `${cap(NUMBER[n])} hollows, ${balls(n)}. The game is complete.`,
   },
-  eachBox: {
-    little: ['Everything has a box.'],
-    middle: ['Everything has its own box.'],
-    big: ["Each kind gets its own box. That's called sorting."],
-    school: ['Each kind gets its own box. Scientists call that sorting by features.'],
-  },
-  belongs: {
-    ball: { little: ['The ball goes with the balls.'], middle: ['This one rolls. So it goes with the balls.', 'This is a ball. It goes with the balls.'], big: ['It rolls. So it goes with the balls.'], school: ["It rolls. So it's a ball, and it goes with the balls."] },
-    card: { little: ['The card goes with the cards.'], middle: ['This one is flat. So it goes with the cards.', 'This is a card. It goes with the cards.'], big: ["It's very flat. So it goes with the cards."], school: ["It's thin and flat. So it goes with the cards."] },
-    bead: { little: ['The bead goes with the beads.'], middle: ['This one has a hole. So it goes with the beads.', 'This is a bead. It goes with the beads.'], big: ['It has a hole. So it goes with the beads.'], school: ['It has a hole for the string. So it goes with the beads.'] },
-  },
-  goesIn: { ball: 'The balls go in this box.', card: 'The cards go in this box.', bead: 'The beads go in this box.' },
-  goesWith: { ball: 'The ball goes with the balls.', card: 'The card goes with the cards.', bead: 'The bead goes with the beads.' },
-  kindSay: { ball: 'The balls.', card: 'The cards.', bead: 'The beads.' },
-  boxSay: { ball: 'With the balls.', card: 'With the cards.', bead: 'With the beads.' },
-  together: { ball: 'The balls with the balls.', card: 'The cards with the cards.', bead: 'The beads with the beads.' },
-  whatHere: ['And this box?', 'Look, this box.'],
-  holdUp: ["Here's something else.", 'And this one?'],
-  rest: {
-    little: ["We'll put the rest away together."],
-    middle: ["We'll put the rest away together."],
-    big: ["We'll put the rest away together. Two of us are quicker."],
-    school: ["We'll put the rest away together. Four hands are twice as fast as two."],
-  },
+  toShelf: ['Then the game goes on the shelf.', "I'll put the game on the shelf."],
 
-  // ---------- The boxes in their places (Eulentour r.regal, r.unterIst, r.zwischenIst)
-  shelf: {
-    little: ['The boxes go back to their places.'],
-    middle: ['The boxes go back to their places.'],
-    big: ['The boxes go back to their places. Then the floor is free at last.'],
-    school: ['The boxes go back to their places. Each box has its own place, and the floor stays free.'],
+  // ---------- Too few balls in the basket (from 5 and a half; Eulentour k.*)
+  trayToo: {
+    little: ['The tray is part of the game too.'],
+    middle: ['The tray is part of the game too. Each hollow gets a ball.'],
+    big: ['The tray belongs to the game as well. There too, each hollow gets a ball.'],
+    school: ['The tray belongs to the game as well. Only when each hollow there has a ball is the game complete.'],
   },
-  boxPlace: { under: 'under the nest', between: 'between the two' },
-  boxIs: {
-    under: 'Now the box is under the nest.', on: 'Now the box is on the nest.', next: 'Now the box is next to the nest.',
-    between: 'Now the box is between the other two.', front: 'Now the box is in front of the shelf.', beside: 'Now the box is beside the shelf.',
-  },
-  boxBelongs: { under: 'It belongs under the nest.', between: 'It belongs between the two.' },
-  boxPut: ["I'll put the last box {place}.", 'The box goes {place}.'],
-
-  // ---------- A ball is missing (Eulentour k.*)
-  check: {
-    little: ['Are all the balls here?'],
-    middle: ["Let's see if all the balls are here."],
-    big: ["Let's see if all the balls are here. Every space needs a ball."],
-    school: ["Let's see if all the balls are here. Every space in the track needs exactly one ball."],
-  },
-  notFull: ["The track isn't full yet.", "There's still room in the track."],
-  empty: (n) => (n === 1 ? 'One space is empty.' : `${['', '', 'Two', 'Three', 'Four', 'Five'][n] ?? n} spaces are empty.`),
-  missingSay: (n) => (n === 1 ? 'One ball is missing.' : `${['', '', 'Two', 'Three', 'Four', 'Five'][n] ?? n} balls are missing.`),
-  underNest: {
+  fewLeft: (m) => `There are only ${NUMBER[m]} balls left in the basket.`,
+    missingSay: (n) => (n === 1 ? 'One ball is missing.' : `${['', '', 'Two', 'Three', 'Four', 'Five'][n] ?? n} balls are missing.`),
+    underNest: {
     little: ["There's something under the nest."],
     middle: ["There's something under the nest."],
     big: ["There's still something under the nest. Balls like to roll there."],
     school: ["There's still something under the nest. The floor slopes a little there, so balls roll that way."],
   },
-  full2: {
-    little: ['Now the track is full.'],
-    middle: ['Now the track is full.'],
-    big: ['Now the track is full. No space is empty.'],
-    school: ['Now the track is full. Not a single space is empty.'],
-  },
-  allHere: {
-    little: ['Now all the balls are here.'],
-    middle: ['Now all the balls are here.'],
-    big: ['Now all the balls are here. None of them rolled away.'],
-    school: ['Now all the balls are here. The track is complete.'],
-  },
+  onlyThese: (k) => (k === 1 ? "There's only one." : `There are only ${NUMBER[k]}.`),
+  fetchN: (k) => (k === 1 ? "I'll get one." : `I'll get ${NUMBER[k]}.`),
+  stillEmpty: (k) => (k === 1 ? 'One hollow is still empty.' : 'Some hollows are still empty.'),
+  emptyNow: (k) => (k === 1 ? 'One hollow is empty.' : `${cap(NUMBER[k])} hollows are empty.`),
+  missingResult: (m, k, n) => `${cap(NUMBER[m])} there, ${NUMBER[k]} here. ${cap(NUMBER[n])}. The game is complete.`,
 
   // ---------- Room, and goodbye (Eulentour r.platz, ab.*)
-  room: {
+    room: {
     little: ["Now there's room."],
     middle: ["Now there's room."],
     big: ['Now we have enough room. Tidying up is worth it.'],
     school: ["Now we have enough room. Tidying up is boring, but it's worth it."],
   },
-  bye: [
+    bye: [
     [['a', "That was lovely. Now I'm tired."], ['p', 'Can I come again?'], ['a', 'Of course. Sleep well. See you tomorrow.']],
     [['a', "It's getting dark."], ['p', 'Are we going to sleep now?'], ['a', "Yes. Let's sleep now. See you tomorrow."]],
   ],

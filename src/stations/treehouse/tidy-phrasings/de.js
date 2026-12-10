@@ -1,40 +1,34 @@
-// Die eigenen Fragen beim Aufräumen im Baumhaus, auf Deutsch. Eulentours Fragen (js/stationen/baumhaus/saetze.js:
-// r.raeumst, r.wasGehoert, r.welche, r.unter, r.zwischen, k.fehlen), wo sie zu den Regeln passen.
+// Die eigenen Fragen beim Wegräumen im Baumhaus, auf Deutsch: eine Kugel in jede Mulde (die Leiter aus
+// src/stations/one-each.js), und wie viele Kugeln fehlen (Eulentour k.fehlen).
 export default {
-  'P1:do': {
-    little: ['Räumst du alles in die Kisten?', 'Räum alles in die Kisten, bitte.'],
-    middle: ['Räumst du alles in die Kisten?', 'Räumst du die Sachen in ihre Kisten?'],
-    big: ['Räumst du alles in die richtigen Kisten ein?', 'Alles hat seine Kiste. Räumst du es ein?'],
-    school: ['Räumst du alles in die passenden Kisten ein?', 'Alles hat seine Kiste. Räumst du alles richtig ein?'],
+  'N8-same:apply': {
+    little: ['In jede Mulde gehört eine Kugel. Hol für jede Mulde eine aus dem Korb.', 'Jede Mulde bekommt eine Kugel. Hol sie aus dem Korb.'],
+    middle: ['In jede Mulde gehört eine Kugel. Hol für jede Mulde eine aus dem Korb.', 'Jede Mulde bekommt eine Kugel. Holst du die Kugeln aus dem Korb?'],
+    big: ['Hol Kugeln aus dem Korb, für jede Mulde eine.', 'Jede Mulde bekommt genau eine Kugel. Holst du die Kugeln für die Mulden aus dem Korb?'],
+    school: ['Hol die Kugeln aus dem Korb: Jede Mulde soll genau eine bekommen.', 'Das Spiel ist vollständig, wenn jede Mulde genau eine Kugel hat. Holst du die Kugeln aus dem Korb?'],
   },
-  'P1:recognize': {
-    little: ['Was gehört in diese Kiste?', 'Was kommt in diese Kiste hinein?'],
-    middle: ['Was gehört in diese Kiste?', 'Schau das Bild an. Was kommt in diese Kiste hinein?'],
-    big: ['Schau das Bild auf der Kiste an. Was gehört hinein?', 'Was gehört in diese Kiste? Zeig es mir.'],
-    school: ['Schau das Bild auf der Kiste an. Was gehört alles hinein?', 'Welche Sachen gehören in diese Kiste? Zeig mir eine.'],
+  'N8-same:check': {
+    little: ['{who} sagt: Die Kugeln reichen. Stimmt das?', '{who} meint, die Kugeln reichen für die Mulden. Stimmt das?'],
+    middle: ['{who} sagt: Die Kugeln reichen für alle Mulden. Stimmt das?', '{who} meint, das sind genug Kugeln. Stimmt das?'],
+    big: ['{who} schaut auf die Kugeln und sagt: Die reichen. Stimmt das?', '{who} ist sicher, die Kugeln reichen für alle Mulden. Stimmt das?'],
+    school: ['{who} behauptet, die Kugeln auf dem Teppich reichen für alle Mulden. Stimmt das?', '{who} sagt, da liegen genug Kugeln für alle Mulden. Stimmt das?'],
   },
-  'P1:apply': {
-    little: ['In welche Kiste gehört dieses Ding?', 'In welche Kiste kommt dieses Ding?'],
-    middle: ['In welche Kiste gehört dieses Ding?', 'Schau es an. In welche Kiste kommt es?'],
-    big: ['Schau, was es ist. In welche Kiste gehört es?', 'In welche von den Kisten gehört das?'],
-    school: ['Schau, was es ist. In welche von den Kisten gehört es?', 'Was meinst du, in welche Kiste gehört das hier?'],
+  'N4:do': {
+    little: ['Zählen wir die Mulden zusammen, jede einmal? Ich zähle mit.', 'Zähl die Mulden, jede nur einmal. Ich zähle mit.'],
+    middle: ['Zählen wir die Mulden zusammen, jede einmal? Ich zähle mit.', 'Zähl die Mulden, jede nur einmal. Ich zähle mit.'],
+    big: ['Zählen wir die Mulden zusammen, jede einmal? Du zählst, ich zähle mit.', 'Zähl die Mulden im Spiel, jede nur einmal. Ich zähle dabei mit.'],
+    school: ['Zähl die Mulden der Reihe nach, jede genau einmal. Ich zähle mit.', 'Zählen wir die Mulden zusammen? Jede genau einmal, ich zähle mit.'],
   },
-  'S1:do': {
-    little: ['Schiebst du die Kiste {place}?', 'Die Kiste kommt {place}. Schiebst du sie hin?'],
-    middle: ['Schiebst du die Kiste {place}?', 'Die Kiste gehört {place}. Schiebst du sie hin?'],
-    big: ['Die letzte Kiste gehört {place}. Schiebst du sie hin?', 'Schiebst du die Kiste für mich {place}?'],
-    school: ['Die letzte Kiste gehört {place}. Schiebst du sie genau dorthin?', 'Schiebst du die Kiste genau {place}?'],
+  'N6:recognize': {
+    little: ['Wie viele Mulden hat das Spiel?', 'Wie viele Mulden siehst du?'],
+    middle: ['Wie viele Mulden hat das Spiel?', 'Schau genau hin. Wie viele Mulden sind da?'],
+    big: ['Schau dir das Spiel an. Wie viele Mulden hat es?', 'Wie viele Mulden hat das Spiel? Schau genau hin.'],
+    school: ['Schau dir das ganze Spiel an. Wie viele Mulden hat es?', 'Schau das Spiel entlang, von einem Ende zum anderen. Wie viele Mulden hat es?'],
   },
-  'S2:do': {
-    little: ['Stellst du die Kiste {place}?', 'Die Kiste kommt {place}. Stellst du sie hin?'],
-    middle: ['Stellst du die Kiste {place}?', 'Die Kiste gehört {place}. Stellst du sie hin?'],
-    big: ['Die letzte Kiste gehört {place}. Stellst du sie hin?', 'Stellst du die Kiste für mich {place}?'],
-    school: ['Die letzte Kiste gehört {place}. Stellst du sie genau dorthin?', 'Stellst du die Kiste genau {place}?'],
-  },
-  'N15:recognize': {
-    little: ['Wie viele Kugeln fehlen?', 'Wie viele Kugeln fehlen noch?'],
-    middle: ['Wie viele Kugeln fehlen?', 'Schau die Bahn an. Wie viele Kugeln fehlen?'],
-    big: ['In die Bahn passen {n}. Wie viele Kugeln fehlen?', 'Schau die leeren Plätze in der Bahn an. Wie viele Kugeln fehlen?'],
-    school: ['In die Bahn passen genau {n}. Wie viele Kugeln fehlen?', 'Schau die leeren Plätze an. Wie viele Kugeln fehlen?'],
+  'N15:apply': {
+    little: ['{n} Mulden, {m} Kugeln. Wie viele fehlen?', 'Im Tablett sind {n} Mulden. Wir haben {m} Kugeln. Wie viele fehlen?'],
+    middle: ['{n} Mulden, aber nur {m} Kugeln. Wie viele Kugeln fehlen?', 'Das Tablett hat {n} Mulden, und {m} Kugeln sind da. Wie viele fehlen?'],
+    big: ['Das Tablett hat {n} Mulden, im Korb waren nur {m} Kugeln. Wie viele Kugeln fehlen?', '{n} Mulden, {m} Kugeln. Wie viele Kugeln fehlen noch?'],
+    school: ['Für {n} Mulden haben wir nur {m} Kugeln. Wie viele Kugeln fehlen, damit das Spiel vollständig ist?', 'Das Tablett hat {n} Mulden, und {m} Kugeln sind da. Wie viele fehlen noch?'],
   },
 };

@@ -140,15 +140,15 @@ export default [
   },
   {
     // Piko's treehouse (Eulentour B1 and B2, docs/station-plans.md): a secret place, not on the signpost. Piko
-    // invites the child at the end of a day it ended itself. Only Piko and the player's character are there.
+    // invites the child at the end of a day it ended itself. When the game is put away, the guest is there too.
     id: 'treehouse', name: 'Treehouse', kind: 'secret',
     wish: ['Will you play with me in the treehouse?', 'Come up to my treehouse.'],
     setup: {
       id: 'treehouse', name: 'Piko\'s room in the treehouse: a rug, a shelf with three game boxes, a nest',
       knobs: [
         range([3, 5, 10]),
-        // How many places the ball track has: three, five or ten (how many balls are missing).
-        { id: 'track', what: 'places in the ball track', values: [3, 5, 10], learning: true },
+        // Exactly one guest when tidying (17a); nobody but Piko when playing against her.
+        guests(0, 1),
         // How big the game is: five balls win at the ball machine and three pairs lie at memory, or ten balls and
         // six pairs (Eulentour kugelZiel, memoryPaare).
         { id: 'target', what: 'balls to win at the ball machine (5 or 10); pairs at memory (3 or 6)', values: [5, 10], learning: true },
