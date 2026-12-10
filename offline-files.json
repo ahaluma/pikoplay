@@ -75,6 +75,7 @@
  "src/frame/offline.js",
  "src/frame/parents.js",
  "src/frame/report.js",
+ "src/frame/run-day.js",
  "src/frame/run-report.js",
  "src/frame/screen.js",
  "src/frame/storage.js",

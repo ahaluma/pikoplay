@@ -8,7 +8,9 @@ import { playVisit } from '../src/play/visit.js';
 import { newRun, thoroughPlan, afterVisit, notReached, openCount, wantedQuestions, MOST_VISITS } from '../src/core/thorough.js';
 import { runReport } from '../src/frame/run-report.js';
 import { emptyData, keepRun, cleanData, MAX_RUNS } from '../src/frame/storage.js';
-import { STATION_IDS } from '../src/stations/index.js';
+import { STATION_IDS, PLACE_IDS, DAY_START, TREEHOUSE } from '../src/stations/index.js';
+import { isDayRun, dayOf, nextStep, visited } from '../src/frame/run-day.js';
+import { signOf, placesOf } from '../src/frame/day.js';
 import pond from '../src/stations/pond/feed-ducks.js';
 import diveDucks from '../src/stations/pond/dive-ducks.js';
 import pickFlowers from '../src/stations/pond/pick-flowers.js';
@@ -186,5 +188,77 @@ test('nobody asks the group: the player\'s character asks no maths, and nobody b
       assert.ok(!/that's right|I think so too|stimmt|finde ich auch/i.test(l.text), `${l.activity}: ${l.character} said "${l.text}"`);
     }
     assert.ok(!said.some((l) => l.character === 'smiley' && /says .*\. Is that right\?$/.test(l.text)), 'the player\'s character asked about a claim');
+  }
+});
+
+// ---------- The run as a day (src/frame/run-day.js): parents play the child's day, with every station and game.
+
+test('a run of all places is played as a day, a run of one place is not', () => {
+  const places = PLACE_IDS;
+  assert.equal(isDayRun(newRun(model, { age: 4, stations: STATION_IDS }), places), true);
+  assert.equal(isDayRun(newRun(model, { age: 4, stations: ['pond'] }), places), false);
+});
+
+test('a new day of a run has a guest, and a day that ended is followed by the next one', () => {
+  const run = newRun(model, { age: 4, stations: STATION_IDS });
+  const first = dayOf(run, seeded(1));
+  assert.equal(first.n, 1);
+  assert.ok(first.outing.guest && first.outing.guest !== 'smiley');
+  assert.equal(dayOf({ ...run, memory: { day: first } }), first);
+  assert.equal(dayOf({ ...run, memory: { day: { ...first, ended: true } } }, seeded(2)).n, 2);
+});
+
+test('a day run starts at the crossroads, then offers only signs that still lead to a game', () => {
+  const run = newRun(model, { age: 4, stations: STATION_IDS });
+  const day = dayOf(run, seeded(3));
+  const signs = [...new Set(PLACE_IDS.filter((s) => s !== DAY_START).map(signOf))];
+  const places = PLACE_IDS.filter((s) => s !== DAY_START);
+  assert.deepEqual(nextStep(run, day, { signs, places }), { kind: 'morning' });
+  const later = visited(day, DAY_START);
+  assert.equal(nextStep(run, later, { signs, places }).kind, 'signpost');
+  // The pond is through: its sign is no longer offered.
+  const pondDone = { ...run, todo: run.todo.map((t) => (t.station === 'pond' ? { ...t, wanted: [] } : t)) };
+  assert.ok(!nextStep(pondDone, later, { signs, places }).signs.includes('pond'));
+  // Only the treehouse is left: up there; then nothing is left: the friends get tired.
+  const onlyTree = { ...run, todo: run.todo.map((t) => (t.station === TREEHOUSE ? t : { ...t, wanted: [] })) };
+  assert.deepEqual(nextStep(onlyTree, later, { signs, places }), { kind: 'treehouse' });
+  const none = { ...run, todo: run.todo.map((t) => ({ ...t, wanted: [] })) };
+  assert.deepEqual(nextStep(none, later, { signs, places }), { kind: 'tired' });
+});
+
+test('playing day after day, a run reaches every station and every game, and ends', async () => {
+  for (const age of [3, 6]) {
+    const random = seeded(age * 7);
+    let run = newRun(model, { age, stations: STATION_IDS, now: 1 });
+    const signs = [...new Set(PLACE_IDS.filter((s) => s !== DAY_START).map(signOf))];
+    const places = PLACE_IDS.filter((s) => s !== DAY_START);
+    const played = new Set();
+    let days = 0, visits = 0;
+    while (!run.finished) {
+      let day = dayOf(run, random);
+      days++;
+      for (;;) {
+        const step = nextStep(run, day, { signs, places });
+        if (step.kind === 'tired') break;
+        const stations = step.kind === 'morning' ? [DAY_START] : step.kind === 'treehouse' ? [TREEHOUSE]
+          : placesOf(step.signs[Math.floor(random() * step.signs.length)], places);
+        const p = thoroughPlan(model, run, { random, stations });
+        assert.ok(p && stations.includes(p.station), `age ${age}: ${step.kind} has a game`);
+        const sm = stateModels.find((s) => s.activity === p.activity);
+        const stage = fakeStage({ answer: chance(random), seats: seatsOf(p.activity) });
+        const r = await playVisit({ model, sm, plan: p, script: SCRIPTS[p.activity], stage, cast: { player: 'smiley', guest: day.outing.guest }, state: { profile: { age } }, day: '2027-01-01', random });
+        run = afterVisit(model, run, p, r.state, 2);
+        played.add(p.activity);
+        day = visited(day, p.station);
+        assert.ok(++visits < 400, 'the run ends');
+        if (p.station === TREEHOUSE) break;
+      }
+      run = { ...run, memory: { day: { ...day, ended: true } } };
+    }
+    assert.ok(days > 1, `age ${age}: more than one day`);
+    // Every game that has a question for this age was played.
+    for (const t of newRun(model, { age, stations: STATION_IDS }).todo) {
+      if (t.wanted.length) assert.ok(played.has(t.activity), `age ${age}: ${t.activity} was played`);
+    }
   }
 });

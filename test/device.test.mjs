@@ -96,7 +96,7 @@ test('the game wakes speech before it waits for anything, so Safari lets it spea
   const { readFileSync } = await import('node:fs');
   const game = readFileSync(new URL('../src/frame/game.js', import.meta.url), 'utf8');
   assert.equal((game.match(/\.wake\(\);\s*\n\s*await enterFullscreen\(\);/g) ?? []).length, 1, 'the one start wakes speech first');
-  assert.equal((game.match(/startOnce\(\(\) => (visit|runVisit)\(id\)\)/g) ?? []).length, 2, 'a child and a parents\' run both start through it');
+  assert.equal((game.match(/startOnce\(\(\) => (visit|runStart)\(id\)\)/g) ?? []).length, 2, 'a child and a parents\' run both start through it');
   assert.doesNotMatch(game, /await enterFullscreen\(\);[^}]*\.wake\(\)/, 'never after the await');
 });
 
