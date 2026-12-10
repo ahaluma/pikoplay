@@ -17,10 +17,11 @@ const SCALE = 0.62;
 // Where the friends stop when they arrive, in fields, before they join the line.
 const ROW = { player: 1.2, piko: 2.6, guest: 4.0 };
 // The slide: the ladder, the platform on top and where the chute ends.
-export const SLIDE = { ladder: 16.3, top: 2.75, platform: 16.9, end: 19.6 };
+// The chute ends well inside the right edge, so the whole slide shows on every screen.
+export const SLIDE = { ladder: 15.5, top: 2.75, platform: 16.1, end: 18.8 };
 // The line: place 0 stands at the ladder, the others one step further left each. Spread out, they stand
 // further apart.
-export const LINE = { front: 15.3, step: 1.45, wide: 2.1, places: 8 };
+export const LINE = { front: 14.5, step: 1.45, wide: 2.1, places: 8 };
 // The steps up to the slide, made of soft blocks: step 1 has one block, step 2 two, up to 3, 5 or 10 steps. The
 // top step stands where the ladder stood and reaches the platform. A block is as wide as BLOCK_WIDE (in stage
 // units, by the number of steps) and as high as the platform's height shared out among the steps.
@@ -32,6 +33,9 @@ const stepX = (n, i) => SLIDE.ladder - (n - i) * blockSize(n).w;
 const stepTop = (n, i) => GROUND - i * blockSize(n).h;
 // Who waits below the steps stands on the path left of step 1.
 const belowX = (n, k) => stepX(n, 1) - blockSize(n).w / 2 - 0.75 - k * LINE.step;
+// At the mats, who has no mat yet waits at the foot of the steps, a little closer together.
+const FOOT_STEP = 1.15;
+const footX = (n, k) => stepX(n, 1) - blockSize(n).w / 2 - 0.75 - k * FOOT_STEP;
 // Seats for the children of the playground (side characters): they already stand in the line.
 export const KIDS = 6;
 // The ice-cream van: its body, the window with the counter, where the seller stands, the chain on its side.
@@ -83,12 +87,13 @@ const field = (x, y, rx = 0.6, ry = 0.5) => ({ x: x * Q, y: y * Q, rx: rx * Q, r
 //   'cake:0'..'cake:5'  sand cakes on the rim                 'share:0:2'  the third cake in front of whoever stands at sand:0
 //   'step:5:2'  standing on top of step 2 of 5           'block:5:2:0'  the bottom block of step 2 of 5
 //   'tower:5:2' the middle of the whole step 2 of 5       'below:5:1'  the second place on the path below the steps
+//   'foot:5:1'  the second place at the foot of the steps, for who waits for a mat
 //   'fallen:5'  where a block that fell off lies, in front of the steps
 //   'pile:5:0'  the bottom block of the guest's own tower of spare blocks, left of the line, as big as a block of
 //               the 5 steps; 'onpile:5:3' standing on top of that tower when it has 3 blocks
 //   'box'       the box at the foot of the ladder with the mats and the spare blocks
 //   'left', 'right'   outside the picture
-export const PLACES = ['step', 'block', 'tower', 'below', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'served', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'tyre', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'mould2', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
+export const PLACES = ['step', 'block', 'tower', 'below', 'foot', 'fallen', 'pile', 'onpile', 'box', 'line', 'wide', 'ladder', 'top', 'bottom', 'away', 'queue', 'holder', 'counter', 'chain', 'hook', 'loose', 'bench', 'treat', 'bin', 'served', 'pad', 'pad5', 'buzz', 'wind', 'seesaw', 'tyre', 'ride', 'by', 'stick', 'sand', 'heap', 'mould', 'mould2', 'bucket', 'over', 'cake', 'share', 'left', 'right'];
 export const RINGS = 7;
 const RIDE_Y = { level: 0, down: 1, up: -1 };
 function ride(parts) {
@@ -100,7 +105,7 @@ function ride(parts) {
 // The guest's own tower of spare blocks (plans/playground-teacher-report.md, A3): on the path left of the line,
 // on the same ground as the steps, so that whoever stands on it is as high as on a step with as many blocks.
 const PILE_X = 5.4;
-// The steps: 'step:n:i', 'tower:n:i', 'block:n:i:j', 'below:n:k', 'fallen:n', 'pile:n:j', 'onpile:n:k'.
+// The steps: 'step:n:i', 'tower:n:i', 'block:n:i:j', 'below:n:k', 'foot:n:k', 'fallen:n', 'pile:n:j', 'onpile:n:k'.
 function steps(parts) {
   const [a, ...rest] = parts, nums = rest.map(Number), n = nums[0];
   if (!STEP_COUNTS.includes(n) || !nums.every(Number.isInteger)) return null;
@@ -110,6 +115,7 @@ function steps(parts) {
   if (a === 'tower' && rest.length === 2 && isStep) return field(stepX(n, i), GROUND - (i * h) / 2, w / 2, (i * h) / 2);
   if (a === 'block' && rest.length === 3 && isStep && nums[2] >= 0 && nums[2] <= n) return field(stepX(n, i), GROUND - (nums[2] + 0.5) * h, w / 2, h / 2);
   if (a === 'below' && rest.length === 2 && i >= 0 && i < LINE.places) return field(belowX(n, i), GROUND, 0.6, 0.4);
+  if (a === 'foot' && rest.length === 2 && i >= 0 && i < LINE.places) return field(footX(n, i), GROUND, 0.6, 0.4);
   if (a === 'fallen' && rest.length === 1) return field(stepX(n, 1) + 0.2, GROUND + 0.75, w / 2, h / 2);
   if (a === 'pile' && rest.length === 2 && i >= 0 && i < 10) return field(PILE_X, GROUND - (i + 0.5) * h, w / 2, h / 2);
   if (a === 'onpile' && rest.length === 2 && i >= 0 && i <= 10) return field(PILE_X, GROUND - i * h, w / 2, 0.3);
@@ -118,7 +124,7 @@ function steps(parts) {
 export function place(name, L) {
   const parts = String(name).split(':');
   if (parts[0] === 'ride') return ride(parts);
-  if (['step', 'tower', 'block', 'below', 'fallen', 'pile', 'onpile'].includes(parts[0])) return steps(parts);
+  if (['step', 'tower', 'block', 'below', 'foot', 'fallen', 'pile', 'onpile'].includes(parts[0])) return steps(parts);
   if (parts[0] === 'share' && parts.length === 3) {
     const r = Number(parts[1]), j = Number(parts[2]);
     if (![0, 1, 2].includes(r) || !Number.isInteger(j) || j < 0 || j > 3) return null;
@@ -134,7 +140,7 @@ export function place(name, L) {
   if (a === 'top' && b === undefined) return field(SLIDE.platform, SLIDE.top, 0.5, 0.3);
   if (a === 'bottom' && b === undefined) return field(SLIDE.end, GROUND + 0.2, 0.5, 0.3);
   if (a === 'box' && b === undefined) return field(SLIDE.ladder + 1.1, GROUND + 0.55, 0.6, 0.4);
-  if (a === 'away' && b === undefined) return field(SLIDE.end + 2, GROUND + 1.6, 0.5, 0.3);
+  if (a === 'away' && b === undefined) return field(SLIDE.end + 2.8, GROUND + 1.6, 0.5, 0.3);
   if (a === 'queue' && one(QUEUE.places)) return field(QUEUE.front - i * QUEUE.step, GROUND, 0.6, 0.4);
   if (a === 'holder' && one(5)) return field(VAN.window[0] + 0.45 + i * 0.75, VAN.window[3] - 0.25, 0.3, 0.55);
   if (a === 'counter' && one(9)) return field(VAN.window[1] - 1.6 + (i % 3) * 0.55, VAN.window[3] - 0.3 - Math.floor(i / 3) * 0.48, 0.25, 0.25);
@@ -174,8 +180,8 @@ function slide() {
   <g stroke="#7d8b98" stroke-width="9" stroke-linecap="round"><path d="M${px + 30} ${foot} V${top}" /></g>
   <rect x="${lx - 34}" y="${top - 6}" width="${px - lx + 70}" height="14" rx="5" fill="#5aa3e8" stroke="#2f7fd0" stroke-width="3"/>
   <path d="M${lx - 30} ${top - 6} V${top - 52} H${px + 34} V${top - 6}" fill="none" stroke="#2f7fd0" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M${px + 30} ${top + 4} C${px + 120} ${top + 20} ${ex - 110} ${foot - 40} ${ex + 20} ${foot - 8}" fill="none" stroke="#c23b38" stroke-width="30" stroke-linecap="round"/>
-  <path d="M${px + 30} ${top + 4} C${px + 120} ${top + 20} ${ex - 110} ${foot - 40} ${ex + 20} ${foot - 8}" fill="none" stroke="#f25f5c" stroke-width="20" stroke-linecap="round"/>`;
+  <path d="M${px + 30} ${top + 4} C${px + 120} ${top + 20} ${ex - 110} ${foot - 40} ${ex} ${foot - 8}" fill="none" stroke="#c23b38" stroke-width="30" stroke-linecap="round"/>
+  <path d="M${px + 30} ${top + 4} C${px + 120} ${top + 20} ${ex - 110} ${foot - 40} ${ex} ${foot - 8}" fill="none" stroke="#f25f5c" stroke-width="20" stroke-linecap="round"/>`;
 }
 
 // The ice-cream van. world: the van behind the seller; front: its lower body and the counter, in front of the
