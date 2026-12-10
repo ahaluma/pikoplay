@@ -122,7 +122,7 @@ test('the guest brings the child\'s number of mats; a child without one or a mat
 });
 
 test('in German the slide is German, with no placeholder left', async () => {
-  for (const event of [...Object.keys(RESULT), 'slide-turn.join', 'slide-turn.move-up']) {
+  for (const event of [...Object.keys(RESULT), 'slide-turn.move-up']) {
     for (let seed = 1; seed <= 20; seed++) {
       const { stage } = await visit(seed, { event, lang: 'de' });
       for (const l of stage.log.filter((x) => x.text)) assert.doesNotMatch(l.text, /\{|\}|undefined|\[object|\b(the|is|mats?|step|block|tower|slid|self|you)\b/, `${event} seed ${seed}: "${l.text}"`);
@@ -130,14 +130,13 @@ test('in German the slide is German, with no placeholder left', async () => {
   }
 });
 
-// ---------- The second part (A7, A10): joining (the level up), sliding in order
+// ---------- The second part (A10): sliding in order (we always join at the back, without a question)
 
 const RESULT2 = {
-  'slide-turn.join': (t) => /^Now you're standing (in the \w+ place|in front of [\w ]+|between [\w ]+ and [\w ]+)\.$/.test(t),
   'slide-turn.move-up': (t) => /^([\w ]+ slid \w+|You slid \w+|[\w ]+ was in the \w+ place and slid \w+)\.$/.test(t),
 };
 
-test('joining and sliding in order end with their result, said by Piko, whatever was answered', async () => {
+test('sliding in order ends with their result, said by Piko, whatever was answered', async () => {
   for (const [event, isResult] of Object.entries(RESULT2)) {
     let seen = 0;
     for (let seed = 1; seed <= 80; seed++) {

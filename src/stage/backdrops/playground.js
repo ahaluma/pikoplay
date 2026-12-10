@@ -17,25 +17,27 @@ const SCALE = 0.62;
 // Where the friends stop when they arrive, in fields, before they join the line.
 const ROW = { player: 1.2, piko: 2.6, guest: 4.0 };
 // The slide: the ladder, the platform on top and where the chute ends.
-// The chute ends well inside the right edge, so the whole slide shows on every screen.
-export const SLIDE = { ladder: 15.5, top: 2.75, platform: 16.1, end: 18.8 };
+// A big slide (the person's wish of 10 December 2026): a high platform, ten steps up to it, and a long chute that
+// ends well inside the right edge, so the whole slide shows on every screen.
+export const SLIDE = { ladder: 14.4, top: 2.0, platform: 15.0, end: 18.8 };
 // The line: place 0 stands at the ladder, the others one step further left each. Spread out, they stand
 // further apart.
-export const LINE = { front: 14.5, step: 1.45, wide: 2.1, places: 8 };
+export const LINE = { front: 13.4, step: 1.45, wide: 2.1, places: 8 };
 // The steps up to the slide, made of soft blocks: step 1 has one block, step 2 two, up to 3, 5 or 10 steps. The
 // top step stands where the ladder stood and reaches the platform. A block is as wide as BLOCK_WIDE (in stage
 // units, by the number of steps) and as high as the platform's height shared out among the steps.
 export const STEP_COUNTS = [3, 5, 10];
-const BLOCK_WIDE = { 3: 80, 5: 64, 10: 48 };
+const BLOCK_WIDE = { 3: 80, 5: 64, 10: 52 };
 export const blockSize = (n) => ({ w: BLOCK_WIDE[n] / Q, h: (GROUND - SLIDE.top) / n });
 // Step i (1 to n): the middle of its tower and the height of its top, in fields.
 const stepX = (n, i) => SLIDE.ladder - (n - i) * blockSize(n).w;
 const stepTop = (n, i) => GROUND - i * blockSize(n).h;
 // Who waits below the steps stands on the path left of step 1.
 const belowX = (n, k) => stepX(n, 1) - blockSize(n).w / 2 - 0.75 - k * LINE.step;
-// At the mats, who has no mat yet waits at the foot of the steps, a little closer together.
-const FOOT_STEP = 1.15;
-const footX = (n, k) => stepX(n, 1) - blockSize(n).w / 2 - 0.75 - k * FOOT_STEP;
+// At the mats, who has no mat yet waits in front of the steps, by the box at their foot: the first nearest the
+// box, the others further left, a little closer together than the line.
+const FOOT_STEP = 1.0;
+const footX = (n, k) => SLIDE.ladder - 0.9 - k * FOOT_STEP;
 // Seats for the children of the playground (side characters): they already stand in the line.
 export const KIDS = 6;
 // The ice-cream van: its body, the window with the counter, where the seller stands, the chain on its side.
@@ -124,7 +126,7 @@ function steps(parts) {
   if (a === 'tower' && rest.length === 2 && isStep) return field(stepX(n, i), GROUND - (i * h) / 2, w / 2, (i * h) / 2);
   if (a === 'block' && rest.length === 3 && isStep && nums[2] >= 0 && nums[2] <= n) return field(stepX(n, i), GROUND - (nums[2] + 0.5) * h, w / 2, h / 2);
   if (a === 'below' && rest.length === 2 && i >= 0 && i < LINE.places) return field(belowX(n, i), GROUND, 0.6, 0.4);
-  if (a === 'foot' && rest.length === 2 && i >= 0 && i < LINE.places) return field(footX(n, i), GROUND, 0.6, 0.4);
+  if (a === 'foot' && rest.length === 2 && i >= 0 && i < LINE.places) return field(footX(n, i), GROUND + 0.8, 0.6, 0.4);
   if (a === 'fallen' && rest.length === 1) return field(stepX(n, 1) + 0.2, GROUND + 0.75, w / 2, h / 2);
   if (a === 'pile' && rest.length === 2 && i >= 0 && i < 10) return field(PILE_X, GROUND - (i + 0.5) * h, w / 2, h / 2);
   if (a === 'onpile' && rest.length === 2 && i >= 0 && i <= 10) return field(PILE_X, GROUND - i * h, w / 2, 0.3);
