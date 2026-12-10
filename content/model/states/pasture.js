@@ -58,4 +58,14 @@ export default [
     number: { 'race.rocket': () => null },
     when: { 'race.rocket': (w) => w.stones >= 10 },
   }),
+  // The eggs in the hen house. World: how many eggs the hens laid today (three, four or five, six to ten); how
+  // many lie open and how many under the hen is the script's business. The cake wants seven of the farmer's basket;
+  // the carton for ten has no number range of its own.
+  sequence({
+    activity: 'eggs',
+    start: ({ range = 3 }) => ({ eggs: range >= 10 ? 8 : range >= 5 ? 5 : 3 }),
+    samples: [{ range: 3, guests: 1 }, { range: 5, guests: 1 }, { range: 10, guests: 1 }],
+    numberOf: (w) => w.eggs,
+    number: { 'eggs.cake': () => 7, 'eggs.ten': () => null },
+  }),
 ];

@@ -15,8 +15,9 @@ import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './meadow-scene.js';
 import meadow, { allThere } from './meadow.js';
 import race from './race.js';
+import eggs from './eggs.js';
 
-export const SCRIPTS = { meadow, 'all-there': allThere, race };
+export const SCRIPTS = { meadow, 'all-there': allThere, race, eggs };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

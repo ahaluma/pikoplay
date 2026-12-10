@@ -33,7 +33,8 @@ async function visit(seed, state, { answer } = {}) {
   // anchor ladder of the number words is still open).
   const child = { age: state.profile.age, anchors: { 'number-words': { low: 2, high: 3 } }, knowledge: state.knowledge ?? {}, tasks: state.tasks ?? {} };
   let p = null;
-  for (let s = seed; !p || p.activity !== 'meadow'; s += 1000) p = plan(model, child, { random: seeded(s), stations: ['pasture'] });
+  // The eggs were played last at the pasture, so the plan is not the hen house (which a child of 5 needs too).
+  for (let s = seed; !p || p.activity !== 'meadow'; s += 1000) p = plan(model, child, { random: seeded(s), stations: ['pasture'], memory: { last: { pasture: 'eggs' } } });
   p.setup = { ...p.setup, guests: 1, kind: KINDS[seed % 3] };
   const stage = fakeStage({ answer });
   const r = await playVisit({ model, sm, plan: p, script: SCRIPTS.meadow, stage, cast: { player: 'fox', guest: 'bear' }, state, day: '2027-01-01', random });

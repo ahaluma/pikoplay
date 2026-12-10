@@ -177,6 +177,36 @@ export default [
     ],
   },
   {
+    // The eggs in the hen house (new, plans/fehlende-faehigkeiten-bericht.md, N14 splitting into parts): the farmer
+    // says how many eggs his hens laid today; some lie open in one nest, a hen still sits on the other. How many are
+    // under the hen? The guest keeps that many places free in the carton, the hen gets up, and the eggs show
+    // whether it fits. Up, from 5: the farmer wants seven eggs for a cake (N5 up to 10); from 6: a carton for ten,
+    // how many more to make ten (G2).
+    id: 'eggs',
+    name: 'Eggs in the hen house',
+    station: 'pasture',
+    setting: 'eggs',
+    twins: [],
+    guests: [1, 1],
+    ranges: [3, 5, 10],
+    occasions: ['The hens have laid eggs. The farmer needs help collecting them.', 'A hen is still sitting on her nest.'],
+    orders: [['eggs.collect', 'eggs.cake', 'eggs.ten']],
+    parents: {
+      why: 'Five eggs together, three are here: how many are under the hen? Your child splits a number into two parts and finds the part that is hidden.',
+      tip: 'Hide some of five buttons in your hand: Five together, three are on the table. How many are in my hand?',
+    },
+    open: [{ id: 'eggs.hens', what: 'The hens peck about in front of the shed.' }],
+    end: 'all the eggs are in the carton, and the farmer is glad',
+    events: [
+      { id: 'eggs.collect', what: 'The farmer says how many eggs there are today. Some lie in one nest, a hen sits on the other: how many are under the hen (or the guest says how many and asks)? The guest keeps that many places free in the carton; the hen gets up, and when eggs and places do not match the guest notices. Levels down: the hen gets up and the child says how many eggs lie in the other nest; they are counted together; Piko counts them into the carton.',
+        questions: [...ranged('N14:predict', [3, 5, 10]), ...ranged('N14:check', [3, 5, 10]), ...ranged('N6:recognize', [3, 5, 10]), ...ranged('N4:do', [3, 5, 10])], layout: 'spread', required: true },
+      { id: 'eggs.cake', what: 'Up, from 5: the farmer wants seven eggs for a cake. The child puts them from his basket into a carton for ten; when it is not seven, the guest wonders, and they are counted together.',
+        questions: ranged('N5:do', [10]), layout: 'row' },
+      { id: 'eggs.ten', what: 'Up, from 6: a carton for ten, six are in. How many more to make ten? The guest puts the child\'s number in; an egg without a place, or a place left empty, shows it.',
+        questions: ['G2:recognize'], layout: 'row' },
+    ],
+  },
+  {
     // Are all there (station 5b)? The farmer comes by and says how many sheep (or cows) he has. Some are behind the
     // shed: how many are hidden (N15, from about 5½, which the controller decides)? They get their pieces by the
     // shed, come out to eat, and Piko says: "Three here, two behind the shed. Five. They are all here."

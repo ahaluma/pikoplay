@@ -77,3 +77,29 @@ export const RACE = {
 };
 export const RACE_PICTURES = { pebble: (lit) => thingPicture('pebble', lit ? 1 : 0), flag: () => thingPicture('flag') };
 export const RACE_SIZE = { pebble: THING_SIZE.pebble, flag: THING_SIZE.flag };
+
+// ---------- The eggs in the hen house (plans/fehlende-faehigkeiten-bericht.md, N14)
+//
+// Two nests on the grass right of the shed: the eggs lie open in the left one, a hen sits on the right one. The
+// farmer's egg carton stands on the top rail of the fence; the eggs go into its places one by one. For the cake,
+// the farmer's basket with the eggs of the week stands on the grass further right.
+const NEST_Y = 6.7 * 60;
+export const EGGS = {
+  nest: [{ x: 5.9 * 60, y: NEST_Y }, { x: 9.8 * 60, y: NEST_Y }],
+  // Egg k of `count` in nest j: up to four in a row, a second row behind.
+  inNest: (j, k, count) => {
+    const row = Math.floor(k / 4), inRow = Math.min(4, count - row * 4), c = k % 4;
+    return { x: EGGS.nest[j].x + (c - (inRow - 1) / 2) * 22, y: NEST_Y - 6 - row * 13 };
+  },
+  hen: { x: 9.8 * 60, y: NEST_Y - 22 },
+  henAside: { x: 11.6 * 60, y: NEST_Y - 26 },
+  carton: { x: 10.4 * 60, y: at('rail:0').y - 6 },
+  basket: { x: 14.2 * 60, y: NEST_Y },
+  inBasket: (k) => ({ x: 14.2 * 60 + ((k % 5) - 2) * 15, y: NEST_Y - 12 - Math.floor(k / 5) * 11 }),
+  farmer: { x: STAND.guest.x + 130, y: STAND.guest.y },
+};
+export const EGG_PICTURES = {
+  egg: () => thingPicture('egg'), nest: (wide) => thingPicture('nest', wide ? 1 : 0), hen: (standing) => thingPicture('hen', standing ? 1 : 0),
+  carton: (cap) => thingPicture('carton', cap * 100), ring: () => thingPicture('keep-ring'), basket: () => thingPicture('basket'),
+};
+export const EGG_SIZE = { egg: THING_SIZE.egg, nest: THING_SIZE.nest, hen: THING_SIZE.hen, carton: THING_SIZE.carton, ring: THING_SIZE['keep-ring'], basket: THING_SIZE.basket };
