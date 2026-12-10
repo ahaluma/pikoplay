@@ -107,4 +107,21 @@ export default [
     ],
     played: true,
   },
+  {
+    // At the ice-cream van (9a): a cone for each of us, always three. More scoops (9b) comes above it, from 6.
+    activity: 'ice-cream-van',
+    type: 'one-each',
+    main: { apply: 'N8-same:apply', check: 'N8-same:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'How many cones do I have to order?' },
+      { question: 'N4:do', hint: 'Now I do not know how many we are.' },
+      { question: null, hint: 'Who has a cone already, and who not?', always: true },
+    ],
+    entry: [[0, 2], [4, 1], [6, 0]],
+    ranges: [3],
+    start: [[0, 3]],
+    top: [[0, 3]],
+    up: [{ activity: 'ice-cream-scoops', age: 6, after: 3 }],
+    played: true,
+  },
 ];

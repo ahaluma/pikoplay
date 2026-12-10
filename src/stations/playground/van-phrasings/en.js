@@ -3,10 +3,23 @@
 export default {
   // The guest orders and asks the child (9a).
   'N8-same:apply': {
-    little: ['Each of us gets a cone. How many cones do we need?', 'A cone for each of us. How many is that?'],
-    middle: ['Each of us gets one cone. How many cones do we need?', 'One cone for each of us. How many cones is that?'],
-    big: ['Each of us should get a cone. How many cones do we need?', 'One cone for each of us. How many shall we order?'],
-    school: ['Each of us should get exactly one cone. How many cones do we need?', 'Exactly one cone for each of us. How many shall we order?'],
+    little: ['Each of us gets a cone. Get one for each.', 'A cone for each of us. Get the cones.'],
+    middle: ['Each of us gets one cone. Get one for each of us.', 'One cone for each of us. Will you get the cones?'],
+    big: ['Get one cone for each of us.', 'Each of us should get exactly one cone. Will you get the cones?'],
+    school: ['Get exactly one cone for each of us.', 'Each of us should get exactly one cone at the van. Will you get the cones?'],
+  },
+  // Counting us together, when the cones did not fit (level 2), and how many we are (level 1).
+  'N4:do': {
+    little: ["Shall we count us together, each one once? I'll count along.", "Count us, each one only once. I'll count along."],
+    middle: ["Shall we count us together, each one once? I'll count along.", "Count us, each one only once. I'll count along."],
+    big: ["Shall we count us together, each one once? You count, I'll count along.", "Count us one after the other, each one only once. I'll count along."],
+    school: ["Count us one after the other, each exactly once. I'll count along.", "Shall we count us together? Each exactly once, I'll count along."],
+  },
+  'N6:recognize': {
+    little: ['How many of us are there?', 'How many of us want an ice cream?'],
+    middle: ['How many of us are there?', 'Look at us all. How many of us want an ice cream?'],
+    big: ['We are standing at the van. How many of us are there?', 'How many of us want an ice cream?'],
+    school: ['Look at us at the van. How many of us are there?', 'How many of us would like an ice cream?'],
   },
   'N8-same:check': {
     little: ['The cones are enough, says {who}. Is that right?', 'That is enough, thinks {who}. Is that right?'],

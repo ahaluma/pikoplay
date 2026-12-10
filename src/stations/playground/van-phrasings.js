@@ -6,4 +6,4 @@ import de from './van-phrasings/de.js';
 export default { en, de };
 
 // Questions whose wording here uses other terms than the shared wording.
-export const TERMS = {};
+export const TERMS = { 'N8-same:apply': ['each'] };

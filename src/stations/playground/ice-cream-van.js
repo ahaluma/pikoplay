@@ -1,10 +1,10 @@
 // The ice-cream van on the playground (stations 9a and 9b of the flow of 10 December 2026,
 // plans/grober-verlauf-stationen.md in the project files). It is hot, the van is there, and the children in front
 // of us get their ice cream first.
-//   9a "At the ice-cream van" (ice-cream-van): everybody gets a cone with ice cream. How many cones do we need?
-//      The guest orders the child's number (or its own, and asks whether it is enough); the seller puts out that
-//      many, everybody takes one, and somebody without a cone or a cone left over shows how it fits. Only then do
-//      we count us together. "Three of us, three cones." Piko pays.
+//   9a "At the ice-cream van" (ice-cream-van): everybody gets a cone with ice cream, the ladder of "one for each":
+//      the child gets a cone into the holder for each of us (or the guest orders and asks whether it is enough),
+//      everybody takes one, and somebody without a cone or a cone left over shows how it fits; then the levels
+//      below. "Three of us, three cones." Piko pays.
 //   9b "More scoops" (ice-cream-scoops, from 6): the guest got more scoops than the child, and everybody should
 //      have the same. How many more has the guest? The seller puts the child's number onto the child's cone; if
 //      the cones still differ, the guest notices and the scoops are counted together.
@@ -14,6 +14,7 @@
 // (docs/concept.md). The seller sells and gives, but says no maths.
 import { PICKABLE } from '../../../content/characters.js';
 import { characterName } from '../../play/visit.js';
+import { oneEachScene } from '../one-each.js';
 import { linesFor, fillLine, text as storyText, numberCards } from '../story.js';
 import { LINES } from './van-lines.js';
 import PHRASINGS from './van-phrasings.js';
@@ -162,69 +163,101 @@ async function ourTurn(ctx) {
 
 const events = {};
 
-// 9a: everybody gets a cone with ice cream. Piko says so; the guest orders and needs to know how many cones: it
-// asks the child (spec.who: not Piko), or says a number itself and asks whether that is enough. The seller puts
-// out what was ordered, everybody takes one (the guest last), and whoever has none or a cone left over shows how
-// it fits; only then do we count us together (the user's feedback of 10 December 2026: count only when needed).
-events['ice-cream-van.cones'] = {
-  async show(ctx) {
+// 9a: everybody gets a cone with ice cream, as a ladder of "one for each" (src/stations/one-each.js,
+// plans/hauptaufgabe-stufen-konzept.md). The main task: the child gets cones into the holder on the counter, one
+// for each of us (the seller puts one in for every tap), and then everybody takes one, the guest last (or the guest
+// orders first and asks whether it is enough). When it does not fit: how many are we, then counting us together,
+// then each of us gets a cone, one by one. Then everybody picks a flavour, and Piko pays.
+const ready = (ctx) => ctx.v.cones.filter((x) => !x.role);
+const withoutCone = (ctx) => {
+  const order = [...eaters(ctx).filter((r) => r !== 'guest'), ...eaters(ctx).filter((r) => r === 'guest')];
+  return order.filter((r) => !coneOf(ctx, r));
+};
+const holderFree = (ctx) => HOLDER.findIndex((_, j) => !ready(ctx).some((x) => x.slot === j));
+
+// The seller puts cones into the holder, or takes them back, until k stand there.
+async function conesReady(ctx, k) {
+  const v = ctx.v;
+  while (ready(ctx).length > k) {
+    const x = ready(ctx).at(-1);
+    ctx.stage.remove(x.id);
+    v.cones.splice(v.cones.indexOf(x), 1);
+  }
+  while (ready(ctx).length < k) {
+    const j = holderFree(ctx);
+    if (j < 0) break;
+    const cone = await addCone(ctx, j, null);
+    cone.slot = j;
+  }
+}
+// Somebody of us takes a cone from the holder (the given one, else the first).
+async function takeCone(ctx, role, id = null) {
+  if (!role || coneOf(ctx, role) || !ready(ctx).length) return false;
+  const cone = ready(ctx).find((x) => x.id === id) ?? ready(ctx)[0];
+  cone.role = role;
+  cone.slot = null;
+  const at = ctx.stage.where?.(ctx.character(role));
+  if (at) await ctx.stage.move(cone.id, { x: at.x + 22, y: at.y - 48 }, 380);
+  return true;
+}
+const roleOf = (ctx, c) => eaters(ctx).find((r) => ctx.character(r) === c) ?? null;
+const callGuest = (ctx) => { const n = ctx.name(guest(ctx)); return n.name ?? String(n).replace(/^the /, '').replace(/^./, (x) => x.toUpperCase()); };
+
+// The lines of the ladder, by the names src/stations/one-each.js uses.
+function conesLine(ctx, key, ...args) {
+  if (key === 'noticeWaiting') {
+    const w = withoutCone(ctx);
+    return w.length > 1 ? L().conesLadder.noticeSeveral(w.length) : w[0] === 'guest' ? L().noCone : L().conesLadder.noticeOther(nameOf(ctx.character(w[0])));
+  }
+  if (key === 'noticeLeft') return L().coneLeft(args[0]);
+  if (key === 'result') return L().usCones(args[0]);
+  if (key === 'total') return L().weAre(args[0]);
+  const v = L().conesLadder[key];
+  return typeof v === 'function' ? v(...args) : v;
+}
+
+events['ice-cream-van.cones'] = oneEachScene({
+  async setUp(ctx) {
     await ourTurn(ctx);
-    const people = eaters(ctx).length;
-    const right = ctx.roles.includes('guest') ? ctx.guestRight() : true;
-    const claim = right ? people : people - 1;
-    return { people, claim, shift: Math.floor(ctx.random() * 3), vars: { things: L().things.cones } };
-  },
-  async prepare(ctx, type) {
-    if (!type) return;
-    await pikoSays(ctx, L().coneEach);
-    if (type === 'N8-same:apply') await guestSays(ctx, L().howManyCones);
-  },
-  questions: {
-    'N8-same:apply': (ctx) => ({
-      who: piko(ctx), vars: { n: ctx.facts.people },
-      answer: { kind: 'number', options: numberCards(ctx.facts.people, ctx.facts.shift, { min: 1, max: 5 }) },
-      correct: ctx.facts.people, say: (v) => L().conesSay(v),
-    }),
-    // The guest orders and asks the child for help (src/play/visit.js).
-    'N8-same:check': (ctx) => (!ctx.roles.includes('guest') ? null : {
-      claim: L().claimCones(ctx.facts.claim), answer: { kind: 'yesno' }, correct: ctx.facts.claim === ctx.facts.people, say: (v) => L().enoughSay(v),
-    }),
-  },
-  async reveal(ctx, result) {
-    const v = ctx.v, { people, claim } = ctx.facts;
-    const type = result?.type, said = typeof result?.value === 'number' ? result.value : null;
-    const k = type === 'N8-same:apply' && said !== null ? said : type === 'N8-same:check' ? claim : people;
-    // A doubted claim is tried out too: the seller puts out what the guest ordered.
-    ctx.invited = false;
-    await guestSays(ctx, L().orderCones(k));
-    for (let j = 0; j < k; j++) await addCone(ctx, j, null);
-    await sell(ctx, L().handOut);
-    // Everybody takes one, the guest last.
-    const order = [...eaters(ctx).filter((r) => r !== 'guest'), ...eaters(ctx).filter((r) => r === 'guest')];
-    for (const [j, r] of order.entries()) if (v.cones[j]) v.cones[j].role = r;
-    const without = order.filter((r) => !coneOf(ctx, r));
-    const left = v.cones.filter((x) => !x.role);
-    if (without.length || left.length) {
-      // The guest takes one last, so it is the one without.
-      if (without.length) await guestSays(ctx, L().noCone);
-      else { for (const x of left) ctx.stage.point?.(x.id); await guestSays(ctx, L().coneLeft(left.length)); }
-      await countTogether(ctx, eaters(ctx).map((r) => ctx.character(r)));
-      await pikoSays(ctx, L().weAre(people));
-      if (type === 'N8-same:check' && claim !== people) await guestSays(ctx, L().forgotMe);
-      if (without.length) {
-        await sell(ctx, L().getMore(without.length));
-        for (const r of without) { const cone = await addCone(ctx, v.cones.length, r); cone.role = r; }
-      } else {
-        await sell(ctx, L().takeBack);
-        for (const x of left) { ctx.stage.remove(x.id); v.cones.splice(v.cones.indexOf(x), 1); }
-      }
+    if (!ctx.stage.where?.('cone-holder')) {
+      const first = HOLDER[0], last = HOLDER.at(-1);
+      await ctx.stage.add('cone-holder', '', { x: (first.x + last.x) / 2, y: (first.y + last.y) / 2 }, { size: [Math.abs(last.x - first.x) / 2 + 40, 40], layer: 'front' });
     }
-    await pikoSays(ctx, L().usCones(people));
+    return eaters(ctx).length;
+  },
+  ready: (ctx) => ready(ctx).length,
+  received: (ctx) => eaters(ctx).length - withoutCone(ctx).length,
+  waiting: (ctx) => withoutCone(ctx).map((r) => ctx.character(r)),
+  recipients: (ctx) => eaters(ctx).map((r) => ctx.character(r)),
+  setReady: conesReady,
+  // A cone into the holder for every tap (or drag) on the van's window.
+  putOut: (ctx) => ({ kind: 'putOut', from: 'van-window', to: 'cone-holder', picture: P.cone(0, 0), max: HOLDER.length, onPut: () => conesReady(ctx, ready(ctx).length + 1) }),
+  // Everybody who has none takes one: the others first, the guest last.
+  async handOut(ctx) {
+    await sell(ctx, L().handOut);
+    for (const r of withoutCone(ctx)) if (!(await takeCone(ctx, r))) break;
+  },
+  // Each of us without a cone gets one, one by one; the child hands them out, and the friends help.
+  async oneEach(ctx, count) {
+    await conesReady(ctx, withoutCone(ctx).length);
+    await ctx.stage.answer({ kind: 'feed', wait: 15000, things: () => ready(ctx).map((x) => x.id), targets: () => withoutCone(ctx).map((r) => ctx.character(r)), onFeed: async (id, c) => { if (await takeCone(ctx, roleOf(ctx, c), id)) await count(); }, until: () => !ready(ctx).length || !withoutCone(ctx).length });
+    for (const r of withoutCone(ctx)) { if (!ready(ctx).length) await conesReady(ctx, 1); if (await takeCone(ctx, r)) await count(); }
+  },
+  piko,
+  guest,
+  say: (ctx, who, v) => ctx.say(who, fillLine(ctx, one(ctx, v)), { keep: true }),
+  line: conesLine,
+  callGuest,
+  numberSay: (n) => L().weAre(n),
+  cards: (ctx, f) => numberCards(f.n, f.shift, { min: 1, max: 5 }),
+  vars: () => ({ things: L().things.cones }),
+  // Everybody picks a flavour, the cones get their scoop, and Piko pays.
+  async done(ctx) {
     await order_(ctx);
-    for (const cone of v.cones) { cone.flavour = v.flavour[cone.role] ?? 0; await setCone(ctx, cone, 1); }
+    for (const cone of ctx.v.cones) { cone.flavour = ctx.v.flavour[cone.role] ?? 0; await setCone(ctx, cone, 1); }
     await pikoSays(ctx, L().iPay);
   },
-};
+});
 
 // 9b, from 6: the guest got more scoops than the child, and everybody should have the same. How many more has the
 // guest? The seller puts the child's number onto the child's cone; if the cones still differ, the guest notices,
@@ -313,7 +346,8 @@ function vanScript(activity) {
       for (let i = 0; i < (w.ahead ?? 1); i++) ctx.v.queue.push(await newKid(ctx, QUEUE_SPOT[i]));
       for (const r of ctx.roles) await stage.addCharacter(ctx.character(r), OFF.left, r, { standing: true });
       await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-      // The short frame: one line, and we join the queue.
+      // The short frame: one line, and we join the queue. Cones come out of the van's window.
+      await stage.add('van-window', '', COUNTER[4], { size: [80, 40], layer: 'front' });
       await tell(ctx, 'arriveVan', ctx.friend());
     },
     async end(ctx) {

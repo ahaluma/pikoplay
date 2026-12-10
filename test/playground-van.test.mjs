@@ -85,7 +85,7 @@ test('200 visits end with a cone for each of us, the same scoops for all, on the
     assert.ok(r.after.seller && !r.after.ours.includes(r.after.seller), `seed ${seed}: the seller is one of us`);
     assert.ok(r.after.kids <= KIDS, `seed ${seed}`);
   }
-  assert.deepEqual([...asked].sort(), ['N19:recognize', 'N8-same:apply', 'N8-same:check']);
+  assert.deepEqual([...asked].sort(), ['N19:recognize', 'N4:do', 'N6:recognize', 'N8-same:apply', 'N8-same:check']);
 });
 
 // Choosing a flavour is no maths: the seller answers it, not Piko.
@@ -95,24 +95,26 @@ test('nobody gives a verdict, and every spoken answer is taken up', async () => 
   assert.ok(n > 60, `taken up ${n}`);
 });
 
-test('9a: the guest orders the child\'s number; we count us only when somebody has no cone or one is left over', async () => {
-  let counted = 0, fits = 0;
+test('9a: the cones are a ladder: when somebody has no cone or one is left over, the guest notices and the visit goes down', async () => {
+  let down = 0, fits = 0;
   for (let seed = 1; seed <= 120; seed++) {
     const { said, answers } = await run(seed, { id: 'ice-cream-van', answer: seed % 2 ? WRONG : undefined });
-    const a = answers.find((x) => x.event === 'ice-cream-van.cones');
-    if (!a) continue;
+    const mine = answers.filter((x) => x.event === 'ice-cream-van.cones');
+    if (!mine.length) continue;
     const text = said.map((l) => l.text ?? '');
-    const askAt = text.findIndex((t) => t === a.text || /enough|reicht/.test(t));
     const off = text.findIndex((t) => /got a cone!|left over/.test(t));
-    const count = said.findIndex((l) => l.answer === 'countAlong');
-    const ok = typeof a.value === 'number' ? a.correct : a.expected;
-    if (ok) { assert.equal(count, -1, `seed ${seed}: counted although it fitted`); fits += 1; continue; }
-    assert.ok(off > askAt && count > off, `seed ${seed}: ${text.join(' | ')}`);
+    // One result for the cones, by Piko, whatever happened (src/stations/one-each.js).
+    const results = said.filter((l) => /^(One cone for one\.|\w+ of us, \w+ cones\.)$/.test(l.text ?? ''));
+    assert.equal(results.length, 1, `seed ${seed}: ${text.join(' | ')}`);
+    assert.equal(results[0].character, 'piko');
+    // No notice: it fitted, or the child doubted the guest's order and we counted straight away.
+    if (off < 0) { assert.ok(mine.length === 1 || mine[0].value === false, `seed ${seed}: went down although it fitted`); fits += 1; continue; }
     assert.equal(said[off].character, GUEST);
-    assert.ok(text.includes('Three of us, three cones.') || text.some((t) => /^\w+ of us, \w+ cones\.$/.test(t)), `seed ${seed}`);
-    counted += 1;
+    // After the notice comes the next level down: the number, counting us, or each a cone.
+    assert.ok(mine.length > 1 || text.slice(off).some((t) => /Who has|let's give/.test(t)), `seed ${seed}: ${text.join(' | ')}`);
+    down += 1;
   }
-  assert.ok(counted > 10 && fits > 10, `counted ${counted}, fitted ${fits}`);
+  assert.ok(down > 10 && fits > 10, `went down ${down}, fitted ${fits}`);
 });
 
 test('9b: the seller puts the child\'s number on; if it still differs the guest notices and the scoops are counted', async () => {
