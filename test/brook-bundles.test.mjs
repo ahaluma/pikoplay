@@ -3,6 +3,7 @@
 // guest, its slats come out again, the right one is laid in, and Piko says the result after every answer. The
 // railing is whole before going across.
 import test from 'node:test';
+import { plain } from '../src/stage/pointer.js';
 import assert from 'node:assert/strict';
 import { model } from '../content/model/index.js';
 import stateModels from '../content/model/states/index.js';
@@ -70,7 +71,7 @@ test('the bundle is laid in; a wrong one is noticed by the guest, taken out, and
       if (notice < 0) continue;
       wrong += 1;
       assert.equal(said[notice].character, GUEST);
-      assert.ok(notice < result && EN.outAgain.includes(text[notice + 1]) && text[notice + 2] === EN.layRight, `${t} seed ${seed}: ${text.slice(notice, result + 1).join(' | ')}`);
+      assert.ok(notice < result && EN.outAgain.includes(text[notice + 1]) && text[notice + 2] === plain(EN.layRight), `${t} seed ${seed}: ${text.slice(notice, result + 1).join(' | ')}`);
     }
   }
   assert.ok(wrong > 10 && checks > 0, `wrong ${wrong}, checks ${checks}`);

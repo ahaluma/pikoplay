@@ -40,8 +40,9 @@
 //   say      (value) => text: how somebody in the group says the answer
 //   who      the role who did what the question is about (claims, puts out bread); default: chosen by the cast.
 //            That role does not ask the question: nobody names themselves.
-//   pointAt  (value) => id: what a friend points at while saying the answer of a group question (a duck in the
-//            bay with more), so that "here" and "there" are clear
+//   pointAt  (value) => id: what the one who says the answer points at (what the child chose; for a group
+//            question, a duck in the bay with more), so that "this one", "here" and "there" are clear
+//   claimAt  id: what the claimant points at while making the claim ("This one is wrong.")
 //   before   () => promise: what happens between the question and the answer (ducks dive, fly away)
 //   childOnly  only the child is asked, never the group: "you" in the question is the child (the picnic's
 //            "How many are on your plate?")
@@ -54,7 +55,7 @@ import { CHARACTERS } from '../../content/characters.js';
 import { PACKS, table } from '../../content/lang/index.js';
 import { language, SOURCE } from '../core/languages.js';
 import { greetingsNow, speak } from '../core/greeting-pattern.js';
-import { plain } from '../stage/pointer.js';
+import { plain, marks } from '../stage/pointer.js';
 
 // Without an answer for this long the scene goes on, and nothing is recorded.
 export const WAIT_MS = 30000;
@@ -155,8 +156,14 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
     pick: (list) => list[Math.floor(random() * list.length)],
     // Somebody says a sentence. role: 'player' | 'piko' | 'guest'.
     // keep: the sentence stays with this speaker whatever was said before (a script pins what only they can say).
-    // at: what the line's pointing marks mean ({@name}, src/stage/pointer.js): { name: thing id }.
+    // at: what the line's pointing marks mean ({@name}, src/stage/pointer.js): { name: thing id }. Or one thing
+    // id (a character, a place): the speaker points at it for the whole line, from its mark {@it} or else from
+    // the first word.
     async say(role, text, { keep = false, at = null } = {}) {
+      if (at != null && (typeof at !== 'object' || 'x' in at)) {
+        at = { it: at };
+        if (!marks(text).length) text = `{@it}${text}`;
+      }
       // Piko may talk as much as the child needs, a monologue included (decided 9 December 2026). The guest does
       // not lecture: a third sentence in a row goes to Piko, unless it speaks of the guest themselves ("I will
       // get the spoons."), belongs to what they are doing (counting) or is part of a question.
@@ -259,13 +266,11 @@ export function makeContext({ model, plan, stage, cast, random, script, brought 
           const t = talkNow();
           await stage.say(character[role], ctx.invited ? t.countAlong : `${t.countTogether} ${t.countAlong}`);
         }
-        const got = await stage.answer({ kind: 'countAlong', ids: [...ids], wait: HAND_WAIT_MS, onCount: (i) => stage.say(character[role], `${Word(from + i - 1)}.`) });
+        const got = await stage.answer({ kind: 'countAlong', ids: [...ids], wait: HAND_WAIT_MS, onCount: (i) => stage.say(character[role], `{@it}${Word(from + i - 1)}.`, { at: { it: ids[i - 1] } }) });
         if (got !== null) return;
       }
-      for (const [i, id] of ids.entries()) {
-        stage.point?.(id);
-        await stage.say(character[role], `${Word(from + i)}.`);
-      }
+      // Whoever counts points at each thing with the number word: the pointer hops from thing to thing.
+      for (const [i, id] of ids.entries()) await stage.say(character[role], `{@it}${Word(from + i)}.`, { at: { it: id } });
     },
   };
   return ctx;
@@ -290,9 +295,8 @@ const SPOKEN = ['number', 'picture', 'yesno', 'side', 'pick'];
 async function react(ctx, spec, got) {
   if (!SPOKEN.includes(spec.answer.kind) || !spec.say) return;
   const { stage } = ctx;
-  const at = spec.pointAt?.(got);
-  if (at) stage.point?.(at);
-  await ctx.say('player', spec.say(got));
+  // The player's character points at what the child chose while it says the answer (docs/stage.md#the-pointer).
+  await ctx.say('player', spec.say(got), { at: spec.pointAt?.(got) ?? null });
   // Piko shows how it is, unless she made the claim (a script may still pin one on her): then the other friend.
   const friends = ctx.mathsRoles().filter((r) => r !== 'player');
   const piko = friends.includes(TEACHER) ? TEACHER : friends[0] ?? TEACHER;
@@ -400,7 +404,8 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
     asks = 'player';
     await spec.before?.();
     ctx.claimant = claimant;
-    await ctx.say(claimant, spec.claim);
+    // The claimant points at what the claim is about (claimAt), as anybody does with "this one".
+    await ctx.say(claimant, spec.claim, { at: spec.claimAt ?? null });
     heard(ctx, spec, claimant, spec.correct);
     await ctx.say(asks, fill(sentence, { ...vars, ...spec.vars, who: ctx.name(claimant) }, w.singular));
   } else {
@@ -415,9 +420,7 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
   const shows = friends.filter((r) => r !== answers && r !== claimant);
   ctx.checker = shows.length ? ctx.pick(shows) : null;
   await stage.think?.(ctx.character(answers));
-  const at = spec.pointAt?.(spec.correct);
-  if (at) stage.point?.(at);
-  await ctx.say(answers, spec.say(spec.correct));
+  await ctx.say(answers, spec.say(spec.correct), { at: spec.pointAt?.(spec.correct) ?? null });
   return { state, result: { mine: false, value: spec.correct, correct: true, type, spec } };
 }
 

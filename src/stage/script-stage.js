@@ -123,6 +123,8 @@ export class ScriptStage {
   // without c, everybody's pointer goes.
   pointWith(c, at) {
     const known = this.things.has(at) || this.role[at];
+    // A name that is no longer in the scene (a slat taken out): nobody points.
+    if (!known && (at == null || typeof at !== 'object')) return this.stage.unpoint(this.key(c));
     const goal = known ? this.spot(at) : { rx: 30 * this.unit, ry: 30 * this.unit, ...this.toStage(at) };
     return this.stage.pointAt(this.key(c), goal, { el: this.things.has(at) ? this.get(at).g : null });
   }

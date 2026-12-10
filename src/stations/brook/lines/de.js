@@ -29,12 +29,12 @@ export default {
   planHere: (c) => `Auf dem Plan ist hier eine ${FE[c]}.`,
   then: (c) => `Dann kommt ${F[c]}.`,
   claimNext: (c) => `Als Nächstes kommt ${F[c]}. Die setze ich ein.`,
-  claimWrong: 'Die hier ist falsch. Die tausche ich aus.',
+  claimWrong: '{@it}Die hier ist falsch. Die tausche ich aus.',
   claimLikePlan: 'Jetzt sieht es aus wie auf dem Plan.',
   claimSame: (c) => `Es ist das gleiche Muster, nur mit ${FEN[c]}.`,
   colourSay: (c) => `${cap(F[c])}.`,
-  thisOne: 'Die hier.',
-  fits: 'Die passt.',
+  thisOne: '{@it}Die hier.',
+  fits: '{@it}Die passt.',
   swapThis: 'Diese Latte tauschen wir aus.',
   rest: 'Die anderen setze ich ein.',
   goes: (cs) => `${cap(cs.map((c) => F[c]).join(', '))}.`,
@@ -50,7 +50,7 @@ export default {
   noticeRow: ['Hier stimmt etwas nicht.', 'Hm, hier stimmt etwas nicht.'],
   noticeTwo: ['Jetzt passen ja zwei nicht!', 'Oh, jetzt passen zwei nicht!'],
   sayTogether: ['Sagen wir die Farben zusammen, von links? Du tippst, und ich sage mit.', 'Wir sagen die Farben zusammen, von links. Du tippst, und ich sage mit.'],
-  outThis: 'Die hier kommt heraus.',
+  outThis: '{@it}Die hier kommt heraus.',
   outThese: 'Die hier kommen heraus.',
   // Die Hilfe, wenn eine Latte nicht passt: wie war das, die Farben zusammen sagen, Piko setzt die erste ein.
   howWasIt: ['Wie war das noch mal?', 'Hm, wie war das noch mal?'],
@@ -70,7 +70,7 @@ export default {
   // Die Bündel mit Ersatzlatten für das nächste Hochwasser (P7).
   layAlong: ['Ich lege es am Geländer an.', 'Ich halte es ans Geländer.'],
   noticeBundle: ['Hier passt es nicht.', 'Oh, hier passt es nicht mehr.'],
-  layRight: 'Wir legen das hier an.',
+  layRight: 'Wir legen {@it}das hier an.',
   mistakeBundle: ['Ach, ich habe das falsche gebunden.', 'Hoppla, mein Bündel war das falsche.'],
   // Die Ergebnisse, nach jeder Antwort gesagt.
   rowThen: (cs, c) => `${cap(cs.map((x) => F[x]).join(', '))}. Dann kommt ${F[c]}.`,
@@ -83,7 +83,7 @@ export default {
   claimCore: (cs) => `Ich habe schon eins gebunden. ${cap(list(cs.map((c) => F[c])))}, immer wieder.`,
 
   // ---------- Der Boden (Eulentour boden.*, hin.*)
-  twoBoards: ['Das hier ist lang, und das hier ist kurz.', 'Hier sind zwei Bretter.'],
+  twoBoards: ['{@first}Hier sind {@second}zwei Bretter.'],
   boardSay: (long) => (long ? 'Das lange.' : 'Das kurze.'),
   tryIt: 'Ich probiere es aus.',
   takeLong: 'Ich nehme ein langes.',
