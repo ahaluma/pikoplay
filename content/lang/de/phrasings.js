@@ -299,6 +299,18 @@ export default {
     big: ['{who} schaut hin und sagt: Jetzt sind es {n} {things}. Stimmt das?', '{who} ist sicher, jetzt sind es {n} {things}. Stimmt das?'],
     school: ['{who} behauptet, jetzt sind es nur noch {n} {things}. Stimmt das?', '{who} sagt, jetzt sind es insgesamt {n} {things}. Stimmt das?'],
   },
+  'N8-fewer:recognize': {
+    little: ['Wo sind weniger {things}?', 'Wo gibt es weniger {things}?'],
+    middle: ['Wo sind weniger {things}, hier oder dort?', 'Schau dir beide an. Wo sind weniger {things}?'],
+    big: ['Schau dir beide genau an. Wo sind weniger {things}?', 'Hier und dort sind {things}. Wo sind weniger?'],
+    school: ['Vergleiche beide Mengen. Wo sind weniger {things}?', 'Du kannst auch zählen. Wo sind weniger {things}?'],
+  },
+  'N8-fewer:check': {
+    little: ['{who} sagt, wo weniger sind. Stimmt das?', 'Dort weniger? Hat {who} recht?'],
+    middle: ['{who} sagt, dort sind weniger {things}. Stimmt das?', 'Sind dort weniger, wie {who} sagt?'],
+    big: ['{who} glaubt, dort sind weniger {things}. Stimmt das?', 'Sind dort wirklich weniger, wie {who} sagt?'],
+    school: ['{who} glaubt, auf dieser Seite sind weniger {things}. Stimmt das?', 'Hat {who} recht, dass dort weniger sind?'],
+  },
   'N8-more:recognize': {
     little: ['Wo sind mehr {things}?', 'Wo gibt es mehr {things}?'],
     middle: ['Wo sind mehr {things}, hier oder dort?', 'Schau dir beide an. Wo sind mehr {things}?'],

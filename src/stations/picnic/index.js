@@ -14,8 +14,9 @@ import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
 import shareSnack from './share-snack.js';
 import pourJuice from './pour-juice.js';
+import squirrels from './squirrels.js';
 
-export const SCRIPTS = { 'share-snack': shareSnack, 'pour-juice': pourJuice };
+export const SCRIPTS = { 'share-snack': shareSnack, 'pour-juice': pourJuice, squirrels };
 
 const today = () => new Date().toISOString().slice(0, 10);
 

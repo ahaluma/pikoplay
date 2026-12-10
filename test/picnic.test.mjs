@@ -37,7 +37,8 @@ async function run(seed, { age = 4 + (seed % 3), answer, lang = 'en', brought = 
   setLanguage(lang);
   try {
     const random = seeded(seed);
-    const p = plan(model, { age, anchors: {}, knowledge }, { stations: ['picnic'], random });
+    // The squirrels were played last at the picnic, so the plan is sharing or the juice (its setup holds the snack).
+    const p = plan(model, { age, anchors: {}, knowledge }, { stations: ['picnic'], random, memory: { last: { picnic: 'squirrels' } } });
     if (setup) Object.assign(p.setup, setup);
     const act = model.activity[which.activity];
     p.activity = which.activity;
@@ -56,7 +57,7 @@ const RESULT = /^\w+ [\w ]+\. (One|Two|Three|Four)(, (one|two|three|four))+\. (O
 
 test('the picnic plays sharing and juice, and every event has a scene that stages its questions', () => {
   assert.equal(SCRIPTS['share-snack'], script);
-  assert.deepEqual(model.station.picnic.setup.activities, ['share-snack', 'pour-juice']);
+  assert.deepEqual(model.station.picnic.setup.activities, ['share-snack', 'pour-juice', 'squirrels']);
   for (const e of activity.events) {
     const scene = script.events[e.id];
     assert.ok(scene, `no scene for ${e.id}`);

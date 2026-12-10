@@ -76,7 +76,7 @@ export default [
         // for counting to twenty and estimating.
         { id: 'snacks', what: 'pieces on the tray at first', from: 3, to: 20, learning: true },
       ],
-      activities: ['share-snack', 'pour-juice'],
+      activities: ['share-snack', 'pour-juice', 'squirrels'],
     },
   },
   {

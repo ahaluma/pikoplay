@@ -14,6 +14,7 @@ import diveDucks from '../src/stations/pond/dive-ducks.js';
 import pickFlowers from '../src/stations/pond/pick-flowers.js';
 import shareSnack from '../src/stations/picnic/share-snack.js';
 import pourJuice from '../src/stations/picnic/pour-juice.js';
+import squirrels from '../src/stations/picnic/squirrels.js';
 import pretzels from '../src/stations/crossroads/pretzels.js';
 import wayToMill from '../src/stations/crossroads/way-to-mill.js';
 import mendRailing from '../src/stations/brook/mend-railing.js';
@@ -48,7 +49,7 @@ import { seeded } from '../tools/simulate.mjs';
 import tidyTreehouse from '../src/stations/treehouse/tidy-treehouse.js';
 import bakeOrder from '../src/stations/home/bake-order.js';
 import playTreehouse from '../src/stations/treehouse/play-treehouse.js';
-const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'pick-flowers': pickFlowers, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'railing-bundles': railingBundles, ...SLIDE_SCRIPTS, ...VAN_SCRIPTS, 'frog-pond': frogPond, 'little-train': littleTrain, ...SEESAW_SCRIPTS, 'bake-order': bakeOrder, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'hide-seek': hideSeek, 'shape-box': shapeBox, 'build-stairs': buildStairs, 'soft-shapes': softShapes, meadow, 'all-there': allThere, race };
+const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse, 'feed-ducks': pond, 'dive-ducks': diveDucks, 'pick-flowers': pickFlowers, 'share-snack': shareSnack, 'pour-juice': pourJuice, pretzels, 'way-to-mill': wayToMill, 'mend-railing': mendRailing, 'mend-floor': mendFloor, 'railing-bundles': railingBundles, ...SLIDE_SCRIPTS, ...VAN_SCRIPTS, 'frog-pond': frogPond, 'little-train': littleTrain, ...SEESAW_SCRIPTS, 'bake-order': bakeOrder, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'hide-seek': hideSeek, 'shape-box': shapeBox, 'build-stairs': buildStairs, 'soft-shapes': softShapes, meadow, 'all-there': allThere, race, squirrels };
 
 // The seats of the backdrop each activity plays on (the stations' index.js), so a character without a seat
 // fails here as it does on the real stage.

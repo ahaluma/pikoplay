@@ -298,6 +298,18 @@ export default {
     big: ['{who} looks and says: now there are {n} {things}. Is that right?', '{who} is sure there are {n} {things} now. Is that right?'],
     school: ['{who} claims there are only {n} {things} now. Is that right?', '{who} says that now there are {n} {things} in all. Is that right?'],
   },
+  'N8-fewer:recognize': {
+    little: ['Which side has fewer {things}?', 'Where are there fewer {things}?'],
+    middle: ['Are there fewer {things} here or there?', 'Look at both. Where are there fewer {things}?'],
+    big: ['Look closely at both. Where are there fewer {things}?', 'Both have some {things}. Where are there fewer?'],
+    school: ['Compare both amounts. Where are there fewer {things}?', 'Count if you like. Where are there fewer {things}?'],
+  },
+  'N8-fewer:check': {
+    little: ['{who} says where there are fewer. Is that right?', 'Fewer there? Is {who} right?'],
+    middle: ['{who} says there are fewer {things} there. Is that right?', 'Are there fewer there, as {who} says?'],
+    big: ['{who} thinks there are fewer {things} there. Is that right?', 'Are there really fewer there, as {who} says?'],
+    school: ['{who} thinks there are fewer {things} on that side. Is that right?', 'Is {who} right that there are fewer there?'],
+  },
   'N8-more:recognize': {
     little: ['Which side has more {things}?', 'Where are there more {things}?'],
     middle: ['Are there more {things} here or there?', 'Look at both. Where are there more {things}?'],

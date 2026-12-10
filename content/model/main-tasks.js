@@ -110,6 +110,25 @@ export default [
     played: true,
   },
   {
+    // Nuts for the squirrels (new, plans/fehlende-faehigkeiten-bericht.md): which squirrel has fewer nuts? It gets
+    // the next one (N8 fewer). Below it: how many nuts does the spread pile have (N6), counting them together (N4), at
+    // last Piko lays the nuts side by side.
+    activity: 'squirrels',
+    type: 'fewer',
+    main: { apply: 'N8-fewer:recognize', check: 'N8-fewer:check' },
+    down: [
+      { question: 'N6:recognize', hint: 'The spread pile looks like so many.' },
+      { question: 'N4:do', hint: 'Now I do not know how many there are.' },
+      { question: null, hint: 'Piko lays the nuts side by side.', always: true },
+    ],
+    entry: [[0, 2], [4.5, 1], [5.5, 0]],
+    ranges: [3, 5, 10],
+    start: [[0, 3], [5, 5]],
+    top: [[0, 3], [5, 5], [5.5, 10]],
+    up: [],
+    played: true,
+  },
+  {
     // Are they still all the balls (17a, the amount stays the same since 10 December 2026,
     // plans/hauptaufgaben-vielfalt-bericht.md)? The balls rolled far apart over the rug: back in the board, how many
     // will there be (N7)? Above it, from about 5 and a half: the tray has too few balls in the basket, how many are
