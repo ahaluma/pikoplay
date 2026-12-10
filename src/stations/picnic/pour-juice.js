@@ -1,16 +1,18 @@
-// Pouring the juice (content/model/activities.js; docs/station-plans.md, "Picnic: juice in see-through cups").
-// The friends find a spot and spread the blanket; somebody is thirsty, and whoever's turn it is brought the
-// juice. One cup for each of us: how many cups? Then a friend pours, and the see-through cups show who has
-// more. Higher is not always more: in a wide cup the same juice stands lower. Then everybody drinks, and the
-// rest goes along for later in the bottle.
+// Pouring the juice (station 4c of the flow of 10 December 2026, plans/grober-verlauf-stationen.md): everybody
+// should have the same juice. One cup for each of us: how many cups? Then a friend pours, and the see-through
+// cups show who has more (from 4½). Higher is not always more: in a wide cup the same juice stands lower. In
+// the end the juice is poured over until all stand the same: "Three cups, all the same."
+//
+// The short frame: one line on arriving, "Let's unpack", the things come out without talk, the maths, then we
+// drink, one line to pack up and one to go. The bottle for later is struck (the flow of 10 December 2026).
 //
 // Piko as teacher (decided 9 December 2026, plans/picnic-teacher-report.md, B): every answer is tried out. The
-// guest fetches as many cups as the child says, pours from the cup the child picked, pours into the wide cup
-// past the rubber band Piko put where the child said, and tries the cup for later whatever the child chose. Piko
+// guest fetches as many cups as the child says, pours from the cup the child picked, and pours into the wide cup
+// past the rubber band Piko put where the child said. Piko
 // asks, takes up the answer without a verdict, invites the child to count or look together and says the result
 // after every answer ("Three of us, three cups."). The guest makes the one claim (tall and wide), right about
 // half the time, notices what does not fit and names its own mistake.
-import { linesFor, text as storyText, talk as storyTalk, numberCards } from '../story.js';
+import { linesFor, text as storyText, numberCards } from '../story.js';
 import { JUICE_LINES as LINES } from './lines.js';
 import PHRASINGS from './phrasings.js';
 import { STAND, OFF, BLANKET, CUP, BESIDE, BASKET, BOTTLE, JUICE, PICTURES, SIZE } from './scene.js';
@@ -23,7 +25,6 @@ const MOVE = 420;
 const SIP_MS = 140;
 
 const tell = (ctx, key, who = null, vars = {}) => (who ? ctx.say(who, storyText(ctx, LINES, key, vars)) : ctx.anyone(storyText(ctx, LINES, key, vars)));
-const talk = (ctx, key, a = ctx.friend()) => storyTalk(ctx, LINES, key, { a });
 const friends = (ctx) => ctx.roles.filter((r) => r !== 'player');
 // The age groups that see cups of different widths when comparing (docs/station-plans.md: first cups of the
 // same shape, then a tall and a wide one).
@@ -341,35 +342,6 @@ events['pour-juice.tall-wide'] = {
   },
 };
 
-// There is juice left (B5). We take it along for later, for all of us: the bottle or a cup? Whatever the child
-// says, the guest tries the cup: it is full, and there is still juice in the bottle.
-events['pour-juice.bottle'] = {
-  async show(ctx) {
-    await pourForAll(ctx);
-    // Enough left in the bottle that one cup cannot take it.
-    if (ctx.juice.bottle <= JUICE.tall) setSips(ctx, 'bottle', JUICE.tall + 4);
-    const cup = await newCup(ctx, false, { x: BOTTLE.x + 130, y: BOTTLE.y + 50 });
-    await tell(ctx, 'forLater', piko(ctx));
-    return { cup };
-  },
-  questions: {
-    'M4:apply': (ctx) => ({
-      answer: { kind: 'pick', ids: ['bottle', ctx.facts.cup] },
-      correct: 'bottle', say: (v) => (v === 'bottle' ? L().theBottle : L().theCup), pointAt: (v) => v,
-    }),
-  },
-  async reveal(ctx, result) {
-    const f = ctx.facts;
-    await guestSays(ctx, result?.mine && result.value === f.cup ? L().intoCup : L().tryCupToo);
-    await pour(ctx, 'bottle', f.cup, JUICE.tall);
-    ctx.stage.point?.('bottle');
-    await guestSays(ctx, L().notAll);
-    await pour(ctx, f.cup, 'bottle');
-    await pikoSays(ctx, L().bottleHolds);
-    await putAway(ctx, f.cup);
-  },
-};
-
 // ---------- Arriving, drinking, tidying up
 
 export default {
@@ -393,34 +365,29 @@ export default {
     // the cups is chance.
     const packs = packUp(ctx, ['blanket', 'basket']);
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), STAND[r], 1400 + i * 250)));
-    // Finding a spot, spreading the blanket (Eulentour ankommen.*, decke.*), being thirsty (saft.A*).
-    await talk(ctx, 'arrive');
-    await Promise.all([talk(ctx, 'blanket', packs.blanket), takeOut(ctx, 'blanket', packs.blanket, BLANKET)]);
-    await takeOut(ctx, 'basket', packs.basket, BASKET);
-    await talk(ctx, 'thirsty');
-    // Who brought the juice: it rotates through everybody, the player's character too. It only asks, so when
-    // it brought the juice, a friend says so (Eulentour saft.B*). Whoever brought it pours; if that is the
-    // player's character, a friend pours (the child does not pour).
+    await tell(ctx, 'arrive', ctx.friend());
+    await tell(ctx, 'unpack', ctx.friend());
+    // Who brought the juice: it rotates through everybody, the player's character too. Whoever brought it
+    // pours; if that is the player's character, a friend pours (the child does not pour).
     const bringer = ctx.brings('juice');
-    const speaker = bringer === 'player' ? ctx.friend() : bringer;
-    ctx.juice.pourer = speaker;
+    ctx.juice.pourer = bringer === 'player' ? ctx.friend() : bringer;
     ctx.juice.bringer = bringer;
-    await takeOut(ctx, 'bottle', bringer, BOTTLE);
-    await talk(ctx, bringer === 'player' ? 'broughtJuiceMine' : 'broughtJuice', speaker);
+    await takeOut(ctx, 'blanket', packs.blanket, BLANKET);
+    await Promise.all([takeOut(ctx, 'basket', packs.basket, BASKET), takeOut(ctx, 'bottle', bringer, BOTTLE)]);
   },
   async end(ctx) {
     const { stage } = ctx, j = ctx.juice;
     await pourForAll(ctx);
-    // Everybody drinks (Eulentour saft.*), then the cups go back into the basket (aufraeumen.*, weiter.*).
+    // All the same: Piko says it. "Three cups, all the same."
+    await pikoSays(ctx, L().allSame(ctx.roles.length));
+    // Everybody drinks (Eulentour saft.*), then everything goes back into the backpacks it came out of.
     await tell(ctx, 'cheers');
     for (const id of Object.keys(j.cups)) setSips(ctx, id, 0);
-    await tell(ctx, 'yummy');
-    await talk(ctx, 'tidy');
+    await tell(ctx, 'packUp', ctx.friend());
     for (const id of Object.keys(j.cups)) await putAway(ctx, id);
-    // The bottle, the basket and the blanket go back into the backpacks they came out of.
     await Promise.all([putIn(ctx, 'bottle', j.bringer), putIn(ctx, 'basket', ctx.packs.basket)]);
     await putIn(ctx, 'blanket', ctx.packs.blanket);
-    await talk(ctx, 'moveOn');
+    await tell(ctx, 'goOn', ctx.friend());
     await Promise.all(ctx.roles.map((r, i) => stage.walk(ctx.character(r), { x: OFF.right.x + i * 120, y: STAND.player.y })));
   },
   events,

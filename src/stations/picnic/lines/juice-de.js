@@ -11,30 +11,6 @@ const becher = (n) => (n === 1 ? 'einen Becher' : `${word(n, 'de')} Becher`);
 export default {
   words: { things: 'Becher', figure: { nom: 'wir', acc: 'uns', dat: 'uns' }, place: 'auf der Decke', singular: { Becher: 'ein Becher' } },
 
-  // ---------- Ankommen (Eulentour ankommen.*, decke.*, saft.*)
-  arrive: [
-    [['a', 'Hier ist ein schöner Platz.'], ['b?', 'Und das Gras ist so weich.'], ['p', 'Bleiben wir hier?'], ['a', 'Ja, hier bleiben wir.']],
-    [['a', 'Schön ist es hier.'], ['p', 'Haben wir alle Platz?'], ['a', 'Ja, Platz genug.']],
-    [['a', 'Heute ist es richtig warm.'], ['p', 'Darf ich mich neben dich stellen?'], ['a', 'Na klar.']],
-  ],
-  blanket: [
-    [['a', 'Ich breite die Decke aus.'], ['b?', 'Ich halte die Ecke fest.']],
-    [['p', 'Soll ich mit der Decke helfen?'], ['a', 'Danke. Jetzt liegt sie glatt.']],
-  ],
-  thirsty: [
-    [['a', 'Wer hat Durst?'], ['b?', 'Ich habe Durst.'], ['p', 'Bekomme ich auch was zu trinken?'], ['a', 'Na klar.']],
-    [['a', 'Ist das warm heute. Ich habe Durst.'], ['b?', 'Ich auch, bitte.']],
-    [['p', 'Gibt es was zu trinken?'], ['a', 'Ja, ich habe auch Durst.']],
-  ],
-  broughtJuice: [
-    [['a', 'Ich habe Apfelsaft dabei.'], ['b?', 'Den mag ich gern.'], ['p', 'Ist der Saft für uns?'], ['a', 'Ja, jeder bekommt einen Becher voll.']],
-    [['a', 'Ich habe eine große Flasche Saft mitgebracht.'], ['p', 'Ist das Apfelsaft?'], ['a', 'Ja, Apfelsaft.']],
-  ],
-  broughtJuiceMine: [
-    [['a', 'Du hast heute die Flasche dabei.'], ['p', 'Trinken wir jetzt den Saft?'], ['a', 'Oh ja, ich habe Durst.']],
-    [['a', 'Was ist in deiner Flasche?'], ['p', 'Wer möchte Apfelsaft?'], ['a', 'Ich, bitte.']],
-  ],
-
   // ---------- Die Becher (Eulentour P1.becher.*)
   getCups: (k) => `Ich hole ${becher(k)} aus dem Korb.`,
   cupsSay: (k) => `${cap(becher(k))}.`,
@@ -63,12 +39,6 @@ export default {
   pourWideToo: 'Ich gieße ihn auch in einen breiten Becher.',
   sameHigh: 'Jetzt stehen beide gleich hoch. Es ist derselbe Saft.',
 
-  // ---------- Die Flasche für später
-  forLater: ['Da ist noch Saft übrig. Den nehmen wir für später mit, für uns alle.', 'Der Rest ist für später, wenn wir wieder Durst haben.'],
-  theBottle: 'Die Flasche.',
-  theCup: 'Den Becher.',
-  bottleHolds: 'In die Flasche passt mehr. Wir nehmen die Flasche.',
-
   // ---------- Piko als Lehrerin (plans/picnic-teacher-report.md, B)
   getCupsFor: ['Ich hole die Becher aus dem Korb.', 'Ich hole die Becher.'],
   cupLeft: (k) => (k === 1 ? 'Da ist ja ein Becher übrig.' : `Da sind ja ${word(k, 'de')} Becher übrig.`),
@@ -89,21 +59,16 @@ export default {
   nowYouMore: 'Ach, jetzt hast du mehr. Mein Becher war nur schmaler.',
   onlyThinner: 'Ach, mein Becher war nur schmaler.',
   backInBottle: 'Das gieße ich wieder zurück in die Flasche.',
-  tryCupToo: 'Passt alles in den Becher? Ich probiere es.',
-  intoCup: 'Dann gieße ich ihn in den Becher.',
-  notAll: 'Da passt ja nicht alles rein!',
 
   // ---------- Trinken und aufräumen (Eulentour aufraeumen.*, weiter.*)
+  // Der kurze Rahmen
+  arrive: ['Hier ist es perfekt. Ich habe Durst.', 'Schön ist es hier. Zeit für einen Schluck Saft.', 'Hier machen wir Pause. Wer hat Durst?'],
+  unpack: ['Lass uns auspacken.', 'Jetzt packen wir aus.'],
+  packUp: ['Lass uns einpacken.', 'Jetzt packen wir ein.'],
+  goOn: ['Lass uns gehen.', 'Komm, wir gehen weiter.'],
+  // Piko am Ende: „Drei Becher, gleich voll.“
+  allSame: (n) => `${W(n)} Becher, gleich voll.`,
   cheers: ['Prost!', 'Zum Wohl!'],
-  yummy: ['Das hat gutgetan.', 'Jetzt habe ich keinen Durst mehr.', 'Feiner Apfelsaft.'],
-  tidy: [
-    [['a', 'Jetzt räumen wir auf.'], ['b?', 'Die Becher kommen zurück in den Korb.']],
-    [['a', 'Die Decke rolle ich ein.'], ['p', 'Wohin kommen die Becher?'], ['a', 'In den Korb.']],
-  ],
-  moveOn: [
-    [['a', 'Lass uns weitergehen.'], ['p', 'Wohin gehen wir jetzt?'], ['a', 'Wir schauen am Wegweiser nach.']],
-    [['a', 'Das war ein schönes Picknick.'], ['p', 'Gehen wir weiter?'], ['a', 'Ja, komm.']],
-  ],
 
   right: (yes) => (yes ? 'Ja, das stimmt.' : 'Ich glaube, das stimmt nicht.'),
 };

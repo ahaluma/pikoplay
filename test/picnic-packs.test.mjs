@@ -9,6 +9,7 @@ import { plan } from '../src/core/controller.js';
 import { playVisit } from '../src/play/visit.js';
 import snack from '../src/stations/picnic/share-snack.js';
 import juice from '../src/stations/picnic/pour-juice.js';
+import plates from '../src/stations/picnic/plates.js';
 import { packFront, packBack, opening, PACK_COLOURS } from '../src/stage/packs.js';
 import { FIGURES } from '../src/stage/figures.js';
 import { fakeStage } from './helpers/fake-stage.mjs';
@@ -40,7 +41,7 @@ test('every character but the kangaroo is drawn with a backpack, and the kangaro
   }
 });
 
-for (const script of [snack, juice]) {
+for (const script of [snack, plates, juice]) {
   test(`${script.activity}: everybody wears a backpack, and what is unpacked goes back into the same one`, async () => {
     for (let seed = 1; seed <= 12; seed++) {
       const { stage } = await run(script, seed, seed % 2 ? 'kangaroo' : 'bear');
@@ -52,7 +53,7 @@ for (const script of [snack, juice]) {
       assert.ok(out.blanket, `seed ${seed}: the blanket comes out of a backpack`);
       assert.notEqual(out.blanket, 'fox', `seed ${seed}: the player's character only asks, so a friend brings the blanket`);
       for (const [id, who] of Object.entries(back)) assert.equal(who, out[id], `seed ${seed}: ${id} goes back where it came from`);
-      for (const id of script === snack ? ['blanket', 'tray', 'box'] : ['blanket', 'basket', 'bottle']) assert.ok(back[id], `seed ${seed}: ${id} is packed away`);
+      for (const id of script === snack ? ['blanket', 'tray', 'box'] : script === plates ? ['blanket', 'tray', 'box', 'basket'] : ['blanket', 'basket', 'bottle']) assert.ok(back[id], `seed ${seed}: ${id} is packed away`);
     }
   });
 }
