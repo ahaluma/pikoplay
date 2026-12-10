@@ -182,8 +182,8 @@ export const activities = {
   },
   'cross-ditch': {
     name: 'Über den Graben',
-    why: 'Länger, kürzer, gleich lang: Messen beginnt mit Nebeneinanderlegen.',
-    tip: 'Sammeln Sie Stöcke und lassen Sie Ihr Kind sie der Länge nach ordnen. Fragen Sie: Wie viele Schritte ist der Weg lang?',
+    why: 'Länger, kürzer: Messen beginnt mit Nebeneinanderlegen.',
+    tip: 'Sammeln Sie Stöcke und fragen Sie: Welcher ist länger? Legen Sie sie nebeneinander, dann sieht man es.',
   },
   'tidy-treehouse': {
     name: 'Baumhaus: erst aufräumen',
@@ -204,6 +204,11 @@ export const activities = {
     name: 'Enten tauchen',
     why: 'Enten unter Wasser sind trotzdem da: Ihr Kind lernt, dass eine Menge gleich bleibt, auch wenn man einen Teil nicht sieht.',
     tip: 'Legen Sie ein Tuch über ein paar Spielsachen und fragen Sie: Wie viele sind es insgesamt?',
+  },
+  'pick-flowers': {
+    name: 'Blumen am Weg',
+    why: 'Wo sind mehr? Zwei Mengen auf einen Blick vergleichen kommt vor dem Zählen.',
+    tip: 'Fragen Sie beim Spaziergang: Wo sind mehr Blumen, hier oder dort? Dann pflücken Sie dort, wo viele sind.',
   },
   'share-crumbs': {
     name: 'Zwei Enten teilen',
