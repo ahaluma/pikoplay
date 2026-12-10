@@ -43,7 +43,7 @@ function newOnes(before, after) {
   return after;
 }
 
-test('the guest\'s count of us is right about half the time over the visits, never three alike in a row', async () => {
+test('the guest\'s claim about the bag is right about half the time over the visits, never three alike in a row', async () => {
   let claims = [];
   const heard = [];
   for (let seed = 1; seed <= 300; seed++) {
@@ -73,7 +73,7 @@ test('only the guest claims, and asks the child for help; Piko never claims', as
 });
 
 test('every answer plays out and ends with the result, the same sentence whatever was answered', async () => {
-  const RESULT = /^(There (are|is) \w+ of us, \w+ (pretzels\. .*|places\.)|The way .* goes (left|right)\.)$/;
+  const RESULT = /^([A-Z]\w+ pretzels, \w+ eaten, (one is|\w+ are) still in the bag\.|The way .* goes (left|right)\.)$/;
   let endings = 0;
   for (let seed = 1; seed <= 150; seed++) {
     const id = MORNING[seed % 2];
@@ -84,19 +84,16 @@ test('every answer plays out and ends with the result, the same sentence whateve
       assert.equal(results.length, 1, `seed ${seed}`);
       assert.equal(results[0].character, 'piko');
       endings += 1;
-      return;
+      continue;
     }
-    said.forEach((l, i) => {
-      if (!['number', 'yesno', 'side'].includes(l.answer)) return;
-      // Before the next question, the result is said by Piko.
-      const rest = said.slice(i + 1);
-      const next = rest.findIndex((x) => ['number', 'yesno', 'side'].includes(x.answer));
-      const until = next < 0 ? rest : rest.slice(0, next);
-      const result = until.find((x) => x.text && RESULT.test(x.text));
-      assert.ok(result, `seed ${seed}: no result after "${said[i - 1].text}"`);
-      assert.equal(result.character, 'piko', `seed ${seed}: "${result.text}"`);
-      endings += 1;
-    });
+    // The way to the mill: a way that does not fit is tried, and the child shows again; the result comes once the
+    // hiker has found the way, after the last answer.
+    const last = said.findLastIndex((x) => ['number', 'yesno', 'side'].includes(x.answer));
+    if (last < 0) continue;
+    const result = said.slice(last + 1).find((x) => x.text && RESULT.test(x.text));
+    assert.ok(result, `seed ${seed}: no result after "${said[last - 1].text}"`);
+    assert.equal(result.character, 'piko', `seed ${seed}: "${result.text}"`);
+    endings += 1;
   }
   assert.ok(endings > 120, `endings ${endings}`);
 });
@@ -116,11 +113,11 @@ test('when the guest\'s try did not fit and the child went along, the world show
   let seen = 0;
   for (let seed = 1; seed <= 300 && seen < 5; seed++) {
     const { said } = await visit(seed, { id: 'pretzels', answer: (spec, first) => (spec.kind === 'yesno' ? true : spec.kind === 'number' ? spec.options[1] : first(spec)) });
-    const mistake = said.findIndex((l) => /miscounted|counted wrong|wasn't enough|only guessed/.test(l.text ?? ''));
+    const mistake = said.findIndex((l) => /only guessed|felt wrong/.test(l.text ?? ''));
     if (mistake < 0) continue;
     seen += 1;
     assert.equal(said[mistake].character, 'bear');
-    const shown = said.slice(0, mistake).findIndex((l) => /haven't got a pretzel|none for me|pretzels? left over|haven't got one/.test(l.text ?? ''));
+    const shown = said.slice(0, mistake).findIndex((l) => /^Oh, (there|the bag)/.test(l.text ?? ''));
     assert.ok(shown >= 0, `seed ${seed}: the guest named its mistake before the world showed it`);
   }
   assert.ok(seen > 0);

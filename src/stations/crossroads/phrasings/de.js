@@ -2,30 +2,31 @@
 // sentences where it has one (zaehlen.frage „Wie viele sind wir heute?“, kommt.frage „Wie viele sind wir
 // jetzt?“, geht.frage „Wie viele sind wir noch?“, weg.frage „Wo ist {seite}?“), not translated from the English.
 export default {
+  // Die Hauptaufgabe: Wie viele Brezeln sind noch in der Tüte (man sieht nicht hinein)?
+  'N17:predict': {
+    little: ['In der Tüte waren {n} Brezeln. Wir haben {k} davon gegessen. Wie viele sind noch übrig?', 'Wir haben {k} aus der Tüte genommen. Wie viele sind noch übrig?'],
+    middle: ['In der Tüte waren {n} Brezeln, und wir haben {k} davon gegessen. Wie viele sind noch übrig?', '{n} Brezeln kamen in die Tüte, {k} wieder heraus. Wie viele sind noch übrig?'],
+    big: ['In der Tüte waren {n} Brezeln. Wir haben {k} davon gegessen. Wie viele sind jetzt noch übrig?', 'Die Tüte ist zu. {n} kamen hinein, {k} heraus. Wie viele sind übrig?'],
+    school: ['{n} Brezeln kamen in die Tüte, und wir haben {k} davon gegessen. Wie viele sind noch übrig?', 'Überleg mal, ohne hineinzuschauen: {n} in der Tüte, {k} herausgenommen. Wie viele sind übrig?'],
+  },
+  'N17:check': {
+    little: ['{who} sagt, {m} sind noch übrig. Stimmt das?', '{who} meint, da sind {m} übrig. Stimmt das?'],
+    middle: ['{who} hat die Tüte geschüttelt und sagt: {m} sind übrig. Stimmt das?', '{who} meint, in der Tüte sind {m} Brezeln übrig. Stimmt das?'],
+    big: ['{n} kamen hinein, {k} heraus. {who} sagt: {m} sind übrig. Stimmt das?', '{who} ist sich sicher: {m} Brezeln sind übrig. Stimmt das?'],
+    school: ['{n} in der Tüte, {k} herausgenommen. {who} sagt: {m} sind übrig. Stimmt das?', '{who} behauptet, in der Tüte sind {m} Brezeln übrig. Stimmt das?'],
+  },
+  // Eine Stufe tiefer: Die Brezeln bleiben auf der Bank, man sieht, wie sie genommen werden (Eulentour „Wie viele sind übrig?“).
   'N6:recognize': {
-    little: ['Wie viele sind wir?', 'Wie viele sind wir heute?'],
-    middle: ['Wie viele sind wir heute?', 'Schau uns alle an. Wie viele sind wir?'],
-    big: ['Wir stehen alle in einer Reihe. Wie viele sind wir heute?', 'Wie viele von uns machen heute den Ausflug?'],
-    school: ['Schau unsere Reihe entlang. Wie viele sind wir heute?', 'Wie viele von uns sind heute beim Ausflug dabei?'],
-  },
-  // Die Hauptaufgabe: Brezeln auf die Bank legen, für jeden eine.
-  'N8-same:apply': {
-    little: ['Jeder soll eine Brezel kriegen. Leg für jeden eine auf die Bank.', 'Für jeden von uns eine Brezel. Leg sie auf die Bank.'],
-    middle: ['Jeder soll eine Brezel kriegen. Leg für jeden eine auf die Bank.', 'Für jeden von uns eine Brezel. Legst du sie schon mal auf die Bank?'],
-    big: ['Leg für jeden von uns eine Brezel auf die Bank.', 'Jeder kriegt genau eine Brezel für unterwegs. Legst du sie auf die Bank?'],
-    school: ['Leg für jeden von uns genau eine Brezel auf die Bank.', 'Jeder soll genau eine Brezel für unterwegs kriegen. Legst du sie auf die Bank?'],
-  },
-  'N8-same:check': {
-    little: ['{who} sagt: Die Brezeln reichen. Stimmt das?', '{who} meint, das reicht für uns alle. Stimmt das?'],
-    middle: ['{who} sagt: Die Brezeln reichen für alle. Stimmt das?', '{who} meint, es liegen genug Brezeln für alle da. Stimmt das?'],
-    big: ['{who} schaut auf die Bank und sagt: Das reicht für alle. Stimmt das?', '{who} ist sicher, die Brezeln reichen für uns alle. Stimmt das?'],
-    school: ['{who} behauptet, auf der Bank liegen genug Brezeln für alle. Stimmt das?', '{who} sagt, es sind genug Brezeln für uns alle da. Stimmt das?'],
+    little: ['Wir haben {k} davon gegessen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf der Bank übrig?'],
+    middle: ['Es waren {n} Brezeln, und wir haben {k} davon gegessen. Wie viele sind übrig?', 'Schau auf die Bank. Wie viele Brezeln sind für den Heimweg übrig?'],
+    big: ['Auf der Bank lagen {n} Brezeln, und wir haben {k} davon gegessen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf der Bank für den Heimweg übrig?'],
+    school: ['{n} Brezeln lagen auf der Bank, {k} wurden genommen. Wie viele sind übrig?', 'Wie viele Brezeln sind auf der Bank für den Heimweg übrig?'],
   },
   'N4:do': {
-    little: ['Zählen wir uns zusammen, jeden einmal? Ich zähle mit.', 'Zähl uns, jeden nur einmal. Ich zähle mit.'],
-    middle: ['Zählen wir uns zusammen, jeden einmal? Ich zähle mit.', 'Zähl uns, jeden nur einmal. Ich zähle mit.'],
-    big: ['Zählen wir uns zusammen, jeden einmal? Du zählst, ich zähle mit.', 'Zähl uns der Reihe nach, jeden nur einmal. Ich zähle mit.'],
-    school: ['Zähl unsere Reihe entlang, jeden genau einmal. Ich zähle mit.', 'Zählen wir uns zusammen? Jeden genau einmal, ich zähle mit.'],
+    little: ['Wie viele sind für den Heimweg übrig? Zählen wir sie zusammen? Ich zähle mit.', 'Wie viele Brezeln sind übrig? Zähl sie mit mir. Ich zähle mit.'],
+    middle: ['Wie viele sind für den Heimweg übrig? Zählen wir sie zusammen? Ich zähle mit.', 'Wie viele Brezeln sind übrig? Zähl sie, eine nach der anderen. Ich zähle mit.'],
+    big: ['Wie viele sind für den Heimweg übrig? Zähl die Brezeln, eine nach der anderen. Ich zähle mit.', 'Wie viele Brezeln sind übrig? Du zählst, ich zähle mit.'],
+    school: ['Wie viele Brezeln sind übrig? Zähl sie, eine nach der anderen. Ich zähle mit.', 'Wie viele sind für den Heimweg übrig? Du zählst, ich zähle mit.'],
   },
   'S3:apply': {
     little: ['Wo ist {place}?', 'Welcher Weg geht nach {place}?'],
