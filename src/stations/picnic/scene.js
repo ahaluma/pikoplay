@@ -3,7 +3,7 @@
 // of a stage unit, as at the crossroads. The pictures come from src/stage/things.js.
 import { layout, plateAt, BLANKET as B, TRAY_AT, BIN_AT } from '../../stage/backdrops/picnic.js';
 import { Q } from '../../stage/backdrops/grid.js';
-import { thingPicture, juiceCard, THING_SIZE, SNACK_PLACE, SNACKS, JUICE } from '../../stage/things.js';
+import { thingPicture, juiceCard, cupWithBand, THING_SIZE, SNACK_PLACE, SNACKS, JUICE } from '../../stage/things.js';
 
 export const SCALE = 0.75;
 export const toStage = (p) => ({ x: p.x * SCALE, y: p.y * SCALE });
@@ -45,7 +45,7 @@ const KIND = { tray: 'tray', plate: 'plate', box: 'box', boxOpen: 'box-open', na
 export const PICTURES = {
   ...Object.fromEntries(Object.entries(KIND).map(([name, kind]) => [name, () => thingPicture(kind)])),
   snack: (kind) => thingPicture(kind),
-  cup: (wide, sips) => thingPicture(wide ? 'cup-wide' : 'cup', sips),
+  cup: (wide, sips, band = null) => (band == null ? thingPicture(wide ? 'cup-wide' : 'cup', sips) : cupWithBand(sips, wide, band)),
   bottle: (sips) => thingPicture('bottle', sips),
   // A card: the wide cup with juice, and a dashed line where it stands in the tall cup now.
   juiceCard: (wideSips, tallSips) => juiceCard(wideSips, tallSips),

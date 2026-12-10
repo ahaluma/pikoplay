@@ -34,6 +34,9 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   (counting, flying past, one or several coming and going); the hidden ones get theirs by the shed, the ones that
   came while we looked away have straw on their backs, and when the guest put out too many pieces, the child lets
   animals out until every piece has one.
+- **Pouring the juice with Piko as teacher** (step 6, plans/picnic-teacher-report.md, B): as many cups as the
+  child says, pouring from the cup the child picks, a rubber band where the child says the juice will stand, the
+  guest's tall-and-wide claim right about half the time, and the cup for later always tried.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
