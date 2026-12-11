@@ -1,4 +1,4 @@
-# The state of the work (9 December 2026)
+# The state of the work (11 December 2026)
 
 Where PikoPlay stands and how the work is done, for whoever goes on.
 
@@ -87,6 +87,14 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
 - **At the seesaw and in the sandpit** (D1 to D5): the tyre under the side the child says; Piko sits on the other
   side from the one named heavier (the guest's claim through ctx.guestRight()); Piko's wing at the measuring stick;
   both buckets are tried (a second mould); the small bucket pours the child's number; cakes moved by the child.
+- **The parents' simulation** (decided 11 December 2026, PRs 215 to 219, [frame](frame.md#simulation)): parents
+  choose a child, and the game plays its days by itself, the child's part included, on a copy of the child. A
+  simulated child (five kinds, typical children's mistakes, a learning curve) answers through the stage's
+  `answer`; every station's `play` takes `sim` and `day`. Three speeds: as in the game, fast, or report only
+  (the quiet stage, a day in a moment). After each day: how it went, and "Simulate the next day". The report
+  in the parents' area shows the skills over the days and every answer. `node tools/simulate.mjs --play` plays
+  real days for ages 3 to 6. The pages with pictures (the game page with `?sim=`, the tab and the report) have
+  not been looked at in a browser yet.
 - **No word cards** (PR 90): the child answers by taps and picture cards.
 - **Texts for children** (PR 92): every station's texts reworded where it helps; no limit on words per sentence.
 - **The camera** (PR 91): scenes can ride to a closer view; the signpost is seen from behind, the meadow in front.
@@ -104,7 +112,9 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
    device checks.
 2. **Nepali** (step 8 of the [road to Version 1](concept.md#the-road-to-version-1)).
 3. **A test with 3 to 5 children** (step 9), then corrections.
-4. **Checks on real devices:** the device work has passed the tests but has not been tried on a real Android
+4. **A look at the simulation in a browser:** the game page with `?sim=<id>` (the simulated child tapping its
+   choice, the sign, the card after the day), and the child's tab Simulate with the report.
+5. **Checks on real devices:** the device work has passed the tests but has not been tried on a real Android
    phone, iPhone or iPad.
 
 ## How the work is done
@@ -135,5 +145,8 @@ Where PikoPlay stands and how the work is done, for whoever goes on.
   - `ctx.stage.where(id)` is undefined when the thing is not on the stage, on the real stage as on the fake one;
     the fake stage takes the backdrop's `seats`, so a character without a seat fails in the tests too.
   - Add every new script to `test/thorough.test.mjs`; run `node tools/offline-files.mjs` after adding files.
+  - A station's `stage.answer` call that is not a question to the child (a repair, a choice in the story) gives the
+    simulated child no solution: it then chooses as it likes. Pass `check` or `correct` where a fitting choice
+    matters for the story.
 - **Checks:** `npm test` and `npm run check` (model validation: sentences in a row per age group, terms, at
   least two wordings each) must pass. Say in every PR whether the visuals were looked at in a browser.

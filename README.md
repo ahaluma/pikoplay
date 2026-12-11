@@ -30,6 +30,7 @@ Needs Node.js 22, no packages.
 npm run check             # does the data model fit together?
 npm test                  # all tests
 node tools/simulate.mjs   # simulated children play through the controller
+node tools/simulate.mjs --play   # simulated children play real days, as the parents' simulation does
 node tools/offline-files.mjs   # after adding or removing files: the list the game keeps offline
 node tools/icons.mjs      # after Piko's drawing changes: the app icons (--png needs Playwright)
 ```
