@@ -103,6 +103,13 @@ shown, and nothing goes back into the child's profile.
   the speed with `?fast`). After the evening pictures the card says how the day went (questions, answers that
   fitted, skills secure and new today, skills practising, scenes that went wrong) and offers the next day or the
   end. The house leaves the day; nothing of it is kept.
+- **In the parents' area** (`src/frame/parents.js`): a child's tab **Simulate** (`#child/<id>/sim`) explains the
+  simulation and starts one with the kind of child (learning by default) and the speed: as in the game with
+  voices (the default), fast with captions (`?fast&mute`), or report only, where the day is played right there
+  without pictures. It lists the child's simulations with their report and the next day. The report
+  (`#sim/<id>`, `src/frame/sim-report.js`) shows the skills by status over the days in a small table, then
+  every day, newest first: minutes, places, questions, answers that fitted, skills secure since that day,
+  scenes that went wrong, and folded, every question of the day with the answer, as in the report of a run.
 - **Kept** with the data under `sims`, the latest five (`keepSim`, `simsOf`, `removeSim` in
   `src/frame/storage.js`), and in the backup file. Removing a child removes its simulations.
 - **For development:** `node tools/simulate.mjs --play [--days 7] [--kind learning] [--minutes 10]` plays real
@@ -135,10 +142,11 @@ The area is ordered in three levels, as Eulentour's parents' view (`js/quer/elte
 - **Play it yourself:** "The best way to get to know PikoPlay: play a round yourself, then take the ideas into everyday life." The age and places are folded under "Choose an age and places"; the runs played so far are listed with their reports ([below](#playing-it-yourself)).
 - **Help & info:** a quiet list of parts, all closed at first: how PikoPlay works, why nobody says "wrong" (every answer is played out in the world and the solution comes at the end), how the game finds the right step (the ladder of a main task: entry by age, help steps below, one step up after a visit solved without help, larger numbers once the main task is secure), good to know while playing, **this device** (speech, a voice per language, offline; [what a device needs](#what-a-device-needs)), what a device needs, the language of the website (only with more than one), **data on this device** (whether the browser keeps the data permanently and a button to ask for it, download a backup, load a backup, delete everything), privacy, install and offline. "Data on this device" is open while there is no child, because loading a backup is then the one thing to do. "This device" opens by itself when something keeps the game silent (an app's built-in browser, no speech, no voice for a child's language).
 
-**A child** (`#child/<id>`): the face, name, the line from the card (age, character, minutes a day) and what it practises, then three tabs. The tab is in the address (`#child/<id>/profile`), so Cancel and Save in the form come back to it.
+**A child** (`#child/<id>`): the face, name, the line from the card (age, character, minutes a day) and what it practises, then four tabs. The tab is in the address (`#child/<id>/profile`), so Cancel and Save in the form come back to it.
 
 - **Learning:** the idea for everyday life, what the child is practising, what comes next (up to three skills) and what it has shown securely, all from the controller (`src/frame/report.js`), as skill names, never as scores.
 - **Profile:** name, whether the name is said aloud, age, sex, character, play time, counts safely up to, language of the game (only with more than one), today's play time. Edit, and "Play again today" when the time is used up.
+- **Simulate:** a parent's [simulation](#simulation) of the child's days.
 - **Data:** download a backup (it holds all children of the device), start learning from scratch, remove the child. Every deletion asks once, in place.
 
 ## Playing it yourself

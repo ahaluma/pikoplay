@@ -2,7 +2,10 @@
 // sets up or wants to know: the children (add, edit, remove, up to six), the play time, what each child can
 // do in plain sentences with an idea for everyday life, a backup file, and deleting everything.
 import { model } from '../../content/model/index.js';
-import { load, update, save, clearAll, backupText, backupName, readBackup, emptyData, keepRun, removeRun, runById } from './storage.js';
+import { load, update, save, clearAll, backupText, backupName, readBackup, emptyData, keepRun, removeRun, runById, keepSim, removeSim, simById, simsOf } from './storage.js';
+import { newSim, simulateDay } from './sim-day.js';
+import { simReport } from './sim-report.js';
+import { KINDS } from '../play/sim-child.js';
 import { SEXES, AGES, MINUTES, COUNTS_TO, NAME_LENGTH, MAX_CHILDREN, cleanName, newChild, addChild, editChild, removeChild,
   resetLearning, restartToday, childById, canAdd, nameTaken, timeLeft, playedToday, mayPlayAgain } from './children.js';
 import { report, summaryLine } from './report.js';
@@ -10,7 +13,7 @@ import { gateTask, solves, isOpen, open } from './gate.js';
 import { face, nameOf, PICKABLE } from './faces.js';
 import { registerOffline } from './offline.js';
 import { translatePage, deviceLanguage, keepAddressLanguage, t, languageName } from './i18n.js';
-import { choosable, languageFromBrowser, language, bcp } from '../core/languages.js';
+import { choosable, languageFromBrowser, language, bcp, setLanguage } from '../core/languages.js';
 import { newRun } from '../core/thorough.js';
 import { runReport } from './run-report.js';
 import { stationName } from './model-text.js';
@@ -108,20 +111,22 @@ function wireRun() {
   });
 }
 
+// One answer in a report, in words: what was answered, whether it fitted, what would have, and whether it took long.
+const shown = (v) => (typeof v === 'boolean' ? t(v ? 'run.yes' : 'run.no') : String(v));
+function answer(a) {
+  if (a.none) return t('run.noAnswer');
+  const parts = [];
+  if (a.value !== null) parts.push(t('run.answer', { value: esc(shown(a.value)) }));
+  parts.push(a.correct ? t('run.fits') : t('run.notFits'));
+  if (!a.correct && a.expected !== null && a.value !== null) parts.push(t('run.expected', { value: esc(shown(a.expected)) }));
+  if (a.slow) parts.push(t('run.slow'));
+  return parts.join(', ');
+}
+
 function runPage(id) {
   const run = runById(load(), id);
   if (!run) { location.hash = ''; return; }
   const r = runReport(model, run);
-  const shown = (v) => (typeof v === 'boolean' ? t(v ? 'run.yes' : 'run.no') : String(v));
-  const answer = (a) => {
-    if (a.none) return t('run.noAnswer');
-    const parts = [];
-    if (a.value !== null) parts.push(t('run.answer', { value: esc(shown(a.value)) }));
-    parts.push(a.correct ? t('run.fits') : t('run.notFits'));
-    if (!a.correct && a.expected !== null && a.value !== null) parts.push(t('run.expected', { value: esc(shown(a.expected)) }));
-    if (a.slow) parts.push(t('run.slow'));
-    return parts.join(', ');
-  };
   const skills = r.skills.map((s) => `<li><b>${esc(s.name)}</b>: ${t(`run.how.${s.how}`)}
     <ul>${s.answers.map((a) => `<li>${t('run.said', { text: esc(a.text) })} (${t(`run.p.${a.perspective}`)}): ${answer(a)}</li>`).join('')}</ul></li>`).join('');
   const missing = r.notReached.map((s) => `<li>${esc(s.name)} (${s.perspectives.map((p) => t(`run.p.${p}`)).join(', ')})</li>`).join('');
@@ -218,7 +223,7 @@ function form(child = null) {
 // ---------- One child: a head with the face, then three tabs as in Eulentour: what the child is learning,
 // its profile, its data. The tab is in the address (#child/<id>/profile), so Back and Cancel return to it.
 
-const TABS = ['learning', 'profile', 'data'];
+const TABS = ['learning', 'profile', 'sim', 'data'];
 
 function childPage(id, tab = 'learning') {
   const child = childById(load(), id);
@@ -231,11 +236,12 @@ function childPage(id, tab = 'learning') {
     <section class="panel child"><div class="child-head">${face(p.character, { label: '' })}<div><h1>${name}</h1>
       <p>${line}</p><p class="note">${esc(summaryLine(model, child))}</p></div></div>
       <nav class="tabs" role="tablist">${tabs}</nav>
-      <div class="tab" role="tabpanel">${{ learning: learningTab, profile: profileTab, data: dataTab }[tab](child)}</div></section>`;
+      <div class="tab" role="tabpanel">${{ learning: learningTab, profile: profileTab, sim: simTab, data: dataTab }[tab](child)}</div></section>`;
   main.querySelector('[data-act=again]')?.addEventListener('click', () => { update((d) => restartToday(d, id)); childPage(id, tab); });
   main.querySelector('[data-act=reset]')?.addEventListener('click', () => confirm(t('child.resetAsk', { name }), t('child.resetYes'), () => { update((d) => resetLearning(d, id)); childPage(id, tab); }));
   main.querySelector('[data-act=remove]')?.addEventListener('click', () => confirm(t('child.removeAsk', { name }), t('child.removeYes'), () => { update((d) => removeChild(d, id)); location.hash = ''; }));
   if (tab === 'data') wireData();
+  if (tab === 'sim') wireSim(child);
 }
 
 function learningTab(child) {
@@ -266,6 +272,86 @@ function profileTab(child) {
   return `<dl class="profile">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     <div class="buttons"><a class="primary" href="#edit/${esc(child.id)}">${t('child.edit')}</a>
     ${mayPlayAgain(child) ? `<button class="secondary" data-act="again">${t('child.again')}</button>` : ''}</div>`;
+}
+
+// ---------- A parent's simulation of the child (docs/frame.md#simulation)
+
+const TEMPOS = ['play', 'fast', 'report'];
+const kindText = (k) => t(`sim.kind.${k}`);
+// Where a simulation's next day plays: on the game page, as fast as chosen; "report only" plays it here.
+const simLink = (s) => `play.html?${s.tempo === 'fast' ? 'fast&mute&' : ''}sim=${encodeURIComponent(s.id)}`;
+
+function simTab(child) {
+  const name = esc(child.name);
+  const sims = simsOf(load(), child.id).map((s) => `<li>${t('sim.item', { date: dateText(s.started), kind: kindText(s.kind), days: s.days.length })}:
+    <a href="#sim/${esc(s.id)}">${t('sim.report')}</a> · ${nextDayButton(s)}</li>`).join('');
+  return `<h2>${t('sim.h', { name })}</h2><p>${t('sim.p', { name })}</p>
+    <form class="sim-form">
+      <fieldset><legend>${t('sim.kind')}</legend>${choice('sim-kind', KINDS, 'learning', kindText)}</fieldset>
+      <fieldset><legend>${t('sim.tempo')}</legend>${choice('sim-tempo', TEMPOS, 'play', (v) => t(`sim.tempo.${v}`))}</fieldset>
+      <div class="buttons"><button class="primary">${t('sim.startBtn')}</button></div>
+    </form>
+    <p class="note sim-running" hidden>${t('sim.running')}</p>
+    ${sims ? `<h3>${t('sim.list', { name })}</h3><ul class="sims">${sims}</ul>` : ''}`;
+}
+
+const nextDayButton = (s) => (s.tempo === 'report'
+  ? `<button class="link" data-act="sim-day" data-id="${esc(s.id)}">${t('sim.next')}</button>`
+  : `<a href="${simLink(s)}">${t('sim.next')}</a>`);
+
+// "Report only": the next day is played here, without pictures, in a moment; then its report shows.
+async function quietDay(id) {
+  const s = simById(load(), id);
+  if (!s) return;
+  for (const n of main.querySelectorAll('.sim-running')) n.hidden = false;
+  const after = await simulateDay(model, s, { quiet: true });
+  setLanguage(deviceLanguage());
+  update((d) => keepSim(d, after));
+  if (location.hash === `#sim/${id}`) simPage(id);
+  else location.hash = `#sim/${id}`;
+}
+
+function wireSim(child) {
+  const f = main.querySelector('.sim-form');
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    const s = { ...newSim(childById(load(), child.id), { kind: v['sim-kind'] }), tempo: TEMPOS.includes(v['sim-tempo']) ? v['sim-tempo'] : 'play' };
+    update((d) => keepSim(d, s));
+    if (s.tempo === 'report') return quietDay(s.id);
+    location.href = simLink(s);
+  });
+  wireSimDays();
+}
+
+const wireSimDays = () => {
+  for (const b of main.querySelectorAll('[data-act=sim-day]')) b.addEventListener('click', () => { b.disabled = true; quietDay(b.dataset.id); });
+};
+
+function simPage(id) {
+  const s = simById(load(), id);
+  if (!s) { location.hash = ''; return; }
+  const r = simReport(model, s), name = esc(r.name);
+  const course = r.days.length ? `<table class="sim-course"><thead><tr><th>${t('sim.col.day')}</th><th>${t('sim.col.secure')}</th><th>${t('sim.col.practising')}</th><th>${t('sim.col.shaky')}</th></tr></thead>
+    <tbody>${r.days.map((d) => `<tr><td>${d.n}</td><td>${d.secure}</td><td>${d.practising}</td><td>${d.shaky}</td></tr>`).join('')}</tbody></table>` : '';
+  const days = [...r.days].reverse().map((d) => `<section class="panel"><h2>${t('sim.dayH', { n: d.n, date: dateText(Date.parse(d.date)) })}</h2>
+      <p>${t('sim.dayLine', { minutes: d.minutes, places: esc(d.places.join(', ')) })}</p>
+      <p>${t('sim.daySummary', { questions: d.questions, fitted: d.fitted, secure: d.secure, newly: d.newlySecure.length, practising: d.practising })}</p>
+      ${d.newlySecure.length ? `<p>${t('sim.newly', { skills: esc(d.newlySecure.join(', ')) })}</p>` : ''}
+      ${d.errors ? `<p class="note">${t('sim.errors', { n: d.errors })}</p>` : ''}
+      ${d.answers.length ? `<details><summary>${t('sim.answers')}</summary><ul>${d.answers.map((a) => `<li>${t('run.said', { text: esc(a.text) })} (${esc(a.skill)}): ${answer(a)}</li>`).join('')}</ul></details>` : ''}
+    </section>`).join('');
+  main.innerHTML = `<p><a href="#child/${esc(s.child)}/sim">${t('sim.back', { name })}</a></p>
+    <section class="panel"><h1>${t('sim.reportH', { name })}</h1>
+      <p>${t('sim.reportP', { date: dateText(r.started), kind: kindText(r.kind) })}</p>
+      <p class="note">${t('sim.copyNote', { name })}</p>
+      <div class="buttons">${nextDayButton(s).replace('class="link"', 'class="primary"').replace('<a ', '<a class="primary" ')}</div>
+      <p class="note sim-running" hidden>${t('sim.running')}</p>
+      ${r.days.length ? `<h2>${t('sim.course')}</h2>${course}` : `<p class="note">${t('sim.noDays')}</p>`}</section>
+    ${days}
+    <section class="panel"><div class="buttons"><button class="danger" data-act="remove-sim">${t('sim.remove')}</button></div><div class="confirm" hidden></div></section>`;
+  wireSimDays();
+  main.querySelector('[data-act=remove-sim]').addEventListener('click', () => confirm(t('sim.removeAsk', { name }), t('sim.removeYes'), () => { update((d) => removeSim(d, id)); location.hash = `#child/${s.child}/sim`; }));
 }
 
 function dataTab(child) {
@@ -407,7 +493,7 @@ function helpSection(data) {
   </section>`;
 }
 
-// ---------- Routing by the address: #, #add, #child/<id>[/<tab>], #edit/<id>, #run/<id>
+// ---------- Routing by the address: #, #add, #child/<id>[/<tab>], #edit/<id>, #run/<id>, #sim/<id>
 
 function route() {
   const [what, id, tab] = location.hash.slice(1).split('/');
@@ -415,6 +501,7 @@ function route() {
   else if (what === 'edit') form(childById(load(), id));
   else if (what === 'child') childPage(id, tab);
   else if (what === 'run') runPage(decodeURIComponent(id ?? ''));
+  else if (what === 'sim') simPage(decodeURIComponent(id ?? ''));
   else overview();
   keepAddressLanguage(main);
   scrollTo(0, 0);
