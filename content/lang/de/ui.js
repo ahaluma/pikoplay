@@ -247,6 +247,14 @@ export default {
   'install.start': 'Jetzt spielen',
 
   // Eltern spielen selbst (parents.html, play.html?run=, src/frame/run-report.js)
+  'sim.title': 'Simulation · Tag {n}',
+  'sim.start': 'Das Spiel spielt einen ganzen Tag von selbst, auch den Teil von {name}. Für {name} selbst zählt nichts davon.',
+  'sim.begin': 'Ersten Tag simulieren',
+  'sim.dayOver': 'Tag {n} ist vorbei.',
+  'sim.daySummary': '{questions} Fragen, {fitted} Antworten haben gepasst. Sicher kann das Kind jetzt {secure} Fähigkeiten, davon {newly} seit heute. Am Üben: {practising}.',
+  'sim.errors': 'In {n} Szenen ist etwas schiefgegangen. Der Tag ging trotzdem weiter.',
+  'sim.next': 'Nächsten Tag simulieren',
+  'sim.end': 'Beenden',
   'run.h': 'Selbst durchspielen',
   'run.p': 'Spielen Sie die Orte so, wie Ihr Kind sie erlebt, für ein Alter Ihrer Wahl. Jede Frage, die es in diesem Alter gibt, kommt einmal vor, ohne Spielzeit und ohne Fragenlimit. Für Ihre Kinder zählt davon nichts. Danach bekommen Sie einen Bericht, aufgebaut wie der Lernbericht eines Kindes.',
   'run.best': 'Am besten spielen Sie selbst eine Runde und bringen die Ideen in Ihren Alltag.',

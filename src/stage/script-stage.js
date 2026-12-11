@@ -2,7 +2,7 @@
 // script's own units, characters by name, and one answer() for every kind of answer. It runs on the stage
 // (src/stage/stage.js), so the characters, speech, gaze and tap help are the same everywhere.
 // test/helpers/fake-stage.mjs offers exactly the same methods without a DOM.
-import { svg, place, positionOf, hop } from './tools.js';
+import { svg, place, positionOf, hop, thinkTime } from './tools.js';
 
 export const STAGE_API = ['backdrop', 'add', 'move', 'change', 'remove', 'show', 'scale', 'where', 'point', 'pointWith', 'unpointWith', 'nod', 'gesture', 'look', 'think',
   'addCharacter', 'walk', 'put', 'turn', 'wear', 'takeOut', 'putIn', 'say', 'wait', 'now', 'answer', 'view'];
@@ -17,6 +17,9 @@ const within = (p, a, m = 30) => ({ x: Math.min(a.x + a.w - m, Math.max(a.x + m,
 // destination ({ thing, target }) is.
 // How big a thing is when it comes out of a backpack or goes back in: it grows to its full size on the way.
 const SMALL = 0.15;
+
+// The kinds of answer that choose among what the stage shows (cards, thumbs, rings).
+const CHOOSING = ['number', 'picture', 'yesno', 'side', 'pick'];
 
 export const isAnswer = (v) => v === null || typeof v !== 'object' || v.next || 'target' in v;
 
@@ -266,7 +269,47 @@ export class ScriptStage {
 
   // Waits for the child's answer (see src/play/visit.js for the kinds). Resolves with the value, or null when
   // nothing came within spec.wait milliseconds. Handling is shown by the stage: glow, rings, pointing hand.
-  async answer(spec) {
+  // In a parent's simulation (this.auto, src/stations/stage-for.js) the simulated child answers.
+  answer(spec) {
+    return this.auto ? this.autoAnswer(spec) : this.answerByHand(spec);
+  }
+
+  // The simulated child answers on the stage (src/play/sim-child.js). A choice shows the cards, thumbs or rings
+  // as for a child, and the simulated child taps the one it chose, so the parents see it; the pointing hand
+  // shows a tap in the scene. Doing something (feeding, putting out, counting along) moves the things through
+  // the station's own callbacks, and a ring flashes at each thing it touches. No answer: the waiting runs out
+  // and the help shows, as for a child.
+  async autoAnswer(spec) {
+    const clock = { wait: (ms) => new Promise((done) => setTimeout(done, thinkTime(ms))), now: () => Date.now(), touch: (id) => this.point(id) };
+    if (!CHOOSING.includes(spec.kind)) {
+      try {
+        return await this.auto(spec, () => null, clock);
+      } finally {
+        this.stage.clearAnswers();
+      }
+    }
+    const shown = this.answerByHand(spec);
+    const v = await this.auto(spec, () => null, clock);
+    if (v != null) await this.tapFor(spec, v);
+    return shown;
+  }
+
+  // The simulated child taps its choice: a button in the answer bar, or a place in the scene.
+  async tapFor(spec, v) {
+    const input = this.stage.input;
+    if (spec.kind === 'side' || spec.kind === 'pick') {
+      const at = spec.kind === 'side' ? this.region(spec.areas[v]) : this.spot(v);
+      input.showHand([at]);
+      await new Promise((done) => setTimeout(done, thinkTime(900)));
+      input.waiter?.(v);
+      return;
+    }
+    const values = spec.kind === 'yesno' ? [true, false] : spec.options.map((o) => o?.value ?? o);
+    const i = values.findIndex((x) => x === v);
+    input.bar.querySelectorAll('button')[i]?.click();
+  }
+
+  async answerByHand(spec) {
     const s = this.stage, ms = spec.wait ?? 30000;
     const things = (ids) => ids.map((id) => ({ at: this.spot(id), value: id }));
     try {

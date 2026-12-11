@@ -6,6 +6,8 @@
 //   ?run=<id>  a parent plays a thorough run (src/core/thorough.js) instead of a child: every question once,
 //              no play time, nothing counts for any child; the report is in the parents' area
 //   ?try=<age> a new run of all places for that age, then as ?run=<id>: parents play before there is a child
+//   ?sim=<id>  a parent's simulation of a child (src/frame/sim-day.js): the game plays the child's days by
+//              itself, the child's part included, on a copy of the child; after each day it asks whether to go on
 //
 // The cards are in the device's language; while a child plays, the child's own language holds
 // (docs/languages.md).
@@ -19,7 +21,8 @@ import { pikoRoom, playerRoom, starrySky } from '../stage/backdrops/evening.js';
 import { STATION_IDS, PLACE_IDS, TREEHOUSE, loadStation, stationsNow, DAY_START } from '../stations/index.js';
 import { SIGNS } from '../stage/backdrops/crossroads.js';
 import { outingFor, guestKnobs, afterChoice, friendWish, placesOf, signOf, isTired, invites } from './day.js';
-import { load, update, runById, keepRun } from './storage.js';
+import { load, update, runById, keepRun, simById, keepSim } from './storage.js';
+import { simulateDay, daySummary } from './sim-day.js';
 import { thoroughPlan, afterVisit, openCount, newRun, openStations } from '../core/thorough.js';
 import { isDayRun, dayOf, nextStep, openSigns, visited, PLAYER } from './run-day.js';
 import { childById, timeLeft, addPlayTime, today, AGES } from './children.js';
@@ -485,6 +488,58 @@ async function runEvening(id) {
 
 translatePage();
 registerOffline();
-if (params.get('run')) runScreen(params.get('run'));
+// ---------- A parent's simulation of a child (docs/frame.md#simulation)
+
+// Before the first day and after each day: what the day brought, and whether the simulation goes on. In the
+// language of this device: this screen is for the parents.
+function simScreen(id) {
+  awake.off();
+  setLanguage(deviceLanguage());
+  const s = simById(load(), id);
+  if (!s) return home();
+  const last = s.days.at(-1);
+  const x = last && daySummary(last);
+  app.className = 'frame game between sim';
+  app.innerHTML = `<div class="empty sim-card">${face(s.state.profile.character ?? 'smiley', { label: '' })}
+      ${x ? `<h2>${t('sim.dayOver', { n: x.n })}</h2>
+        <p>${t('sim.daySummary', { questions: x.questions, fitted: x.fitted, secure: x.secure, newly: x.newlySecure, practising: x.practising })}</p>
+        ${x.errors ? `<p class="small">${t('sim.errors', { n: x.errors })}</p>` : ''}`
+      : `<h2>${t('sim.title', { n: 1 })}</h2><p>${t('sim.start', { name: esc(s.name) })}</p>`}
+      <button class="big next-day">${x ? t('sim.next') : t('sim.begin')}</button>
+      <a class="small" href="parents.html">${t('sim.end')}</a></div>`;
+  keepAddressLanguage(app);
+  started = false; // the next day starts with a tap again (speech and full screen need it)
+  app.querySelector('.next-day').addEventListener('click', () => startOnce(() => simDay(id)));
+}
+
+// One simulated day on the real stage, with a small sign that it is a simulation. Going home leaves the day:
+// nothing of it is kept.
+async function simDay(id) {
+  const s = simById(load(), id);
+  if (!s) return home();
+  const n = s.days.length + 1;
+  const me = s.state.profile.character;
+  running = null;
+  const root = () => {
+    const stage = gameScreen();
+    app.insertAdjacentHTML('beforeend', `<p class="sim-badge" aria-hidden="true">${esc(t('sim.title', { n }))}</p>`);
+    return stage;
+  };
+  const after = await simulateDay(model, s, {
+    quiet: false, root, speed, mute,
+    evening: async () => {
+      app.className = 'frame game tired-screen';
+      if (!app.querySelector('.home-button')) app.innerHTML = `<button class="corner home-button" aria-label="${t('game.home')}">${HOUSE}</button>`;
+      app.querySelector('.home-button').onclick = goHome;
+      await evening(me);
+      await new Promise((done) => setTimeout(done, EVENING_PICTURE * speed));
+    },
+  });
+  update((d) => keepSim(d, after));
+  simScreen(id);
+}
+
+if (params.get('sim')) simScreen(params.get('sim'));
+else if (params.get('run')) runScreen(params.get('run'));
 else if (params.get('try')) tryRun(Number(params.get('try')));
 else home();

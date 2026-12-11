@@ -15,7 +15,8 @@
 //     spec      what the stage asks: kind, options or ids, and for a question to the child (src/play/visit.js)
 //               question, correct and check
 //     first     the stage's default answer for kinds this file leaves to it
-//     stage     the stage, for its clock: stage.wait(ms) is the child thinking
+//     stage     the stage, for its clock: stage.wait(ms) is the child thinking; stage.touch(id), where there is
+//               one, shows the thing the child touches
 import { SLOW_MS } from './visit.js';
 
 export const KINDS = ['learning', 'knows', 'half', 'guesses', 'hesitant'];
@@ -115,6 +116,7 @@ export function simAnswer(model, child, { age, random }) {
           if (spec.until?.()) break;
           if (i >= stop) return null;
           await think(stage, random, TAP);
+          stage?.touch?.(id);
           await spec.onCount?.(i + 1);
           await spec.onTap?.(id);
         }
@@ -128,6 +130,7 @@ export function simAnswer(model, child, { age, random }) {
           if (spec.until?.()) break;
           await think(stage, random, TAP);
           seen += 1;
+          stage?.touch?.(id);
           await spec.onTap?.(id);
           await spec.onCount?.(seen);
         }
@@ -139,7 +142,9 @@ export function simAnswer(model, child, { age, random }) {
         while (!spec.until?.() && spec.things().length && spec.targets().length) {
           await think(stage, random, TAP);
           const things = spec.things(), targets = spec.targets();
-          await spec.onFeed(want === 'fit' ? things.at(-1) : any(things, random), want === 'fit' ? targets[0] : any(targets, random));
+          const target = want === 'fit' ? targets[0] : any(targets, random);
+          stage?.touch?.(target);
+          await spec.onFeed(want === 'fit' ? things.at(-1) : any(things, random), target);
         }
         return true;
       }
