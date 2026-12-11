@@ -12,10 +12,8 @@
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
-import { Stage } from '../../stage/stage.js';
+import { stageFor, dayOf } from '../stage-for.js';
 import { ScriptStage } from '../../stage/script-stage.js';
-import { Speaker } from '../../stage/speech.js';
-import { beat } from '../../stage/tools.js';
 import { treehouseBackdrop } from '../../stage/backdrops/treehouse.js';
 import { toStage, SCALE } from './scene.js';
 import { chooseGuest } from '../pond/index.js';
@@ -24,26 +22,21 @@ import playTreehouse from './play-treehouse.js';
 
 export const SCRIPTS = { 'tidy-treehouse': tidyTreehouse, 'play-treehouse': playTreehouse };
 
-const today = () => new Date().toISOString().slice(0, 10);
-
-export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random }) {
+export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random, sim = null, day = null }) {
   const script = SCRIPTS[plan.activity];
   if (!script) throw new Error(`The treehouse has no script for ${plan.activity}`);
   const sm = stateModels.find((s) => s.activity === plan.activity);
   const profile = child.state?.profile ?? { age: child.age, character: child.character };
   const player = profile.character ?? child.character ?? 'smiley';
-  beat.tempo = speed;
-  const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
-  const stage = new Stage(root, { speaker });
-  speaker.wake();
-  const scripted = new ScriptStage(stage, { backdrop: treehouseBackdrop(), toStage, scale: SCALE });
+  const { scripted, hush } = stageFor({ root, speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null, sim },
+    (stage) => new ScriptStage(stage, { backdrop: treehouseBackdrop(), toStage, scale: SCALE }));
   const stars = JSON.parse(JSON.stringify(child.memory?.treehouse?.stars ?? {}));
   const last = child.memory?.treehouse?.last ?? null;
   const visit = { ...plan, boards: stars, lastGame: last, colourGames: child.memory?.treehouse?.colourGames ?? 0, chooser: child.memory?.treehouse?.chooser ?? null };
   const result = await playVisit({
     model, sm, plan: visit, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
-    state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
+    state: child.state ?? { profile }, day: dayOf(day), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
   });
-  stage.hush();
+  hush();
   return { state: result.state, brought: result.brought, claims: result.claims, treehouse: { ...(child.memory?.treehouse ?? {}), stars, last: visit.played ?? last, colourGames: visit.colourGames, chooser: visit.chooser ?? null } };
 }

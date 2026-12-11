@@ -1,0 +1,24 @@
+// The stage a station plays a visit on. In the game it is the real stage with voices (src/stage/stage.js) and
+// the script stage over it. In a parent's simulation without pictures (sim.quiet) it is the quiet stage
+// (src/stage/quiet-stage.js), and the simulated child answers (src/play/sim-child.js).
+//
+//   stageFor({ root, speed, mute, group, player, sex, sim }, make) -> { scripted, hush }
+//     make(stage)  builds the station's script stage over the real stage (its backdrop, units and rooms); not
+//                  called without pictures, so no picture is drawn there
+//     sim          null in the game; { quiet: true, answer(spec, first, stage) } in a simulation without pictures
+import { Stage } from '../stage/stage.js';
+import { Speaker } from '../stage/speech.js';
+import { beat } from '../stage/tools.js';
+import { quietStage } from '../stage/quiet-stage.js';
+
+export function stageFor({ root, speed = 1, mute = false, group, player, sex = null, sim = null }, make) {
+  if (sim?.quiet) return { scripted: quietStage({ answer: sim.answer }), hush() {} };
+  beat.tempo = speed;
+  const speaker = new Speaker({ tempo: speed, mute, group, player, sex });
+  const stage = new Stage(root, { speaker });
+  speaker.wake();
+  return { scripted: make(stage), hush: () => stage.hush() };
+}
+
+// The day a visit is recorded on: the simulated day, or today.
+export const dayOf = (day = null) => day ?? new Date().toISOString().slice(0, 10);
