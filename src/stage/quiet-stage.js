@@ -6,7 +6,10 @@ import { plain, marks } from './pointer.js';
 //          option, every thing fed, every thing counted); stage: this stage, so an answer can take its time
 //   seats: the seats of the station's backdrop (layout().seats); when given, a character whose role has no
 //          seat is an error, as on the real stage (seatOf in src/stage/stage.js)
-export function quietStage({ answer = null, seats = null } = {}) {
+//   speaking: how long a said line takes (ms) on the stage's clock; 0 in the tests, a few seconds in a
+//          simulation, so its play time runs out as a child's would; acting: the same for a movement (a thing
+//          or a character moving, taken out or put in, a gesture)
+export function quietStage({ answer = null, seats = null, speaking = 0, acting = 0 } = {}) {
   const things = new Map();
   const log = [];
   let clock = 0;
@@ -47,7 +50,7 @@ export function quietStage({ answer = null, seats = null } = {}) {
     // A room change (src/stations/home/rooms.js) is logged; the station's own backdrop is not.
     backdrop(room = null) { if (room) log.push({ room }); },
     async add(id, svg, at) { if (things.has(id)) throw new Error(`Thing ${id} exists`); things.set(id, { at, visible: true }); },
-    async move(id, at) { const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); t.at = at; },
+    async move(id, at) { clock += acting; const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); t.at = at; },
     change(id) { if (!things.has(id)) throw new Error(`No thing ${id}`); },
     remove(id) { things.delete(id); },
     show(id, visible) { const t = things.get(id); if (t) t.visible = visible; },
@@ -57,19 +60,19 @@ export function quietStage({ answer = null, seats = null } = {}) {
     pointWith(c, at) { if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ points: c, at }); },
     unpointWith() {},
     nod() {},
-    async gesture() {},
+    async gesture() { clock += acting; },
     look() {},
     think() {},
     async addCharacter(c, at, role) { if (!role) throw new Error(`No role for ${c}`); if (seats && !seats[role]) throw new Error(`No seat for "${role}"`); things.set(`fig:${c}`, { at }); },
-    async walk(c, at) { things.get(`fig:${c}`).at = at; },
+    async walk(c, at) { clock += acting; things.get(`fig:${c}`).at = at; },
     put(c, at) { things.get(`fig:${c}`).at = at; },
     async turn(c, back = true) { if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ turn: c, back }); },
     async view(name) { log.push({ view: name }); },
     wear(c) { if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ wears: c }); },
-    async takeOut(id, c, at) { const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ takeOut: id, from: c }); t.at = at; t.visible = true; },
-    async putIn(id, c) { const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ putIn: id, into: c }); t.at = things.get(`fig:${c}`).at; t.visible = false; },
+    async takeOut(id, c, at) { clock += acting; const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ takeOut: id, from: c }); t.at = at; t.visible = true; },
+    async putIn(id, c) { clock += acting; const t = things.get(id); if (!t) throw new Error(`No thing ${id}`); if (!things.has(`fig:${c}`)) throw new Error(`"${c}" is not in the scene`); log.push({ putIn: id, into: c }); t.at = things.get(`fig:${c}`).at; t.visible = false; },
     // A line with pointing marks is logged without them, with what it points at.
-    async say(character, text, { at = null } = {}) { log.push({ character, text: plain(text), ...(at ? { at, marks: marks(text) } : {}) }); },
+    async say(character, text, { at = null } = {}) { clock += speaking; log.push({ character, text: plain(text), ...(at ? { at, marks: marks(text) } : {}) }); },
     async wait(ms) { clock += ms; },
     now: () => clock,
     async answer(spec) { log.push({ answer: spec.kind }); return (answer ?? firstAnswer)(spec, firstAnswer, stage); },

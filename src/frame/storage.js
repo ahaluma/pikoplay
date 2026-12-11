@@ -1,5 +1,5 @@
 // Everything PikoPlay keeps, on this device only (docs/frame.md#storage). One entry in localStorage under
-// KEY: { version, children, settings, runs }. Nothing is imported from Eulentour: every child starts fresh.
+// KEY: { version, children, settings, runs, sims }. Nothing is imported from Eulentour: every child starts fresh.
 //
 // Pure apart from the store, which comes in as an argument (localStorage in the browser, a fake in tests).
 import { cleanChild, withoutTwins, MAX_CHILDREN } from './children.js';
@@ -13,9 +13,11 @@ export const DEFAULT_SETTINGS = { minutes: 10, language: null };
 
 // The thorough runs parents played themselves (src/core/thorough.js), the latest MAX_RUNS, oldest first.
 export const MAX_RUNS = 5;
+// The parents' simulations of a child (src/frame/sim-day.js), the latest MAX_SIMS, oldest first.
+export const MAX_SIMS = 5;
 
 export function emptyData() {
-  return { version: VERSION, children: [], settings: { ...DEFAULT_SETTINGS }, runs: [] };
+  return { version: VERSION, children: [], settings: { ...DEFAULT_SETTINGS }, runs: [], sims: [] };
 }
 
 // A run as stored, or null if it is not one.
@@ -37,6 +39,27 @@ export function removeRun(data, id) {
 
 export const runById = (data, id) => (data.runs ?? []).find((r) => r.id === id) ?? null;
 
+// A simulation as stored, or null if it is not one.
+export function cleanSim(s) {
+  if (!s || typeof s !== 'object' || typeof s.id !== 'string' || typeof s.child !== 'string') return null;
+  if (!s.state?.profile || !Array.isArray(s.days) || !s.sim || typeof s.date !== 'string') return null;
+  return s;
+}
+
+// The data with a simulation added or replaced (by id); only the latest MAX_SIMS stay.
+export function keepSim(data, sim) {
+  const others = (data.sims ?? []).filter((s) => s.id !== sim.id);
+  return { ...data, sims: [...others, sim].slice(-MAX_SIMS) };
+}
+
+export function removeSim(data, id) {
+  return { ...data, sims: (data.sims ?? []).filter((s) => s.id !== id) };
+}
+
+export const simById = (data, id) => (data.sims ?? []).find((s) => s.id === id) ?? null;
+// The simulations of one child, newest first.
+export const simsOf = (data, child) => (data.sims ?? []).filter((s) => s.child === child).reverse();
+
 // What is usable in data read from somewhere (storage or a backup file), or null if it is not PikoPlay data.
 export function cleanData(data) {
   if (!data || typeof data !== 'object' || data.version !== VERSION || !Array.isArray(data.children)) return null;
@@ -45,6 +68,7 @@ export function cleanData(data) {
     children: withoutTwins(data.children.map(cleanChild).filter(Boolean)).slice(0, MAX_CHILDREN),
     settings: { ...DEFAULT_SETTINGS, ...(data.settings ?? {}) },
     runs: (Array.isArray(data.runs) ? data.runs : []).map(cleanRun).filter(Boolean).slice(-MAX_RUNS),
+    sims: (Array.isArray(data.sims) ? data.sims : []).map(cleanSim).filter(Boolean).slice(-MAX_SIMS),
   };
 }
 

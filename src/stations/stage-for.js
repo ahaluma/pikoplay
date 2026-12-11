@@ -5,14 +5,20 @@
 //   stageFor({ root, speed, mute, group, player, sex, sim }, make) -> { scripted, hush }
 //     make(stage)  builds the station's script stage over the real stage (its backdrop, units and rooms); not
 //                  called without pictures, so no picture is drawn there
-//     sim          null in the game; { quiet: true, answer(spec, first, stage) } in a simulation without pictures
+//     sim          null in the game; in a simulation without pictures { quiet: true, answer(spec, first, stage),
+//                  speaking, acting, onStage(stage) }: how long a line and a movement take on the quiet stage's clock,
+//                  and onStage gets the quiet stage, so the simulation can read its clock afterwards
 import { Stage } from '../stage/stage.js';
 import { Speaker } from '../stage/speech.js';
 import { beat } from '../stage/tools.js';
 import { quietStage } from '../stage/quiet-stage.js';
 
 export function stageFor({ root, speed = 1, mute = false, group, player, sex = null, sim = null }, make) {
-  if (sim?.quiet) return { scripted: quietStage({ answer: sim.answer }), hush() {} };
+  if (sim?.quiet) {
+    const scripted = quietStage({ answer: sim.answer, speaking: sim.speaking ?? 0, acting: sim.acting ?? 0 });
+    sim.onStage?.(scripted);
+    return { scripted, hush() {} };
+  }
   beat.tempo = speed;
   const speaker = new Speaker({ tempo: speed, mute, group, player, sex });
   const stage = new Stage(root, { speaker });

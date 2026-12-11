@@ -131,7 +131,8 @@ const defined = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v 
 // time stay.
 export const resetLearning = (data, id) => replace(data, id, (c) => ({ ...c, state: { profile: c.state.profile, knowledge: {}, anchors: {} }, memory: {} }));
 
-export const removeChild = (data, id) => ({ ...data, children: data.children.filter((c) => c.id !== id) });
+// The child's simulations (src/frame/sim-day.js) go with it.
+export const removeChild = (data, id) => ({ ...data, children: data.children.filter((c) => c.id !== id), sims: (data.sims ?? []).filter((s) => s.child !== id) });
 
 // ---------- Play time per day
 
