@@ -575,8 +575,8 @@ export async function playVisit({ model, sm, plan, script, stage, cast, state, d
   }
   ctx.world = s.world;
   await script.end?.(ctx);
-  // A thorough run reads the answers from the state the station returns, so every station passes them on
-  // without knowing about it.
-  if (plan.thorough) state = { ...state, answers: [...(state.answers ?? []), ...ctx.answers], events: [...(state.events ?? []), ...events] };
+  // A thorough run and a parent's simulation (plan.record) read the answers from the state the station returns,
+  // so every station passes them on without knowing about it.
+  if (plan.thorough || plan.record) state = { ...state, answers: [...(state.answers ?? []), ...ctx.answers], events: [...(state.events ?? []), ...events] };
   return { state, asked: ctx.asked, answers: ctx.answers, events, talk: ctx.talk, brought: ctx.brought, claims: ctx.claims, solvedAt: ctx.solvedAt ?? null };
 }

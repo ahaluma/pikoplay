@@ -3,6 +3,10 @@
 // whether real children learn: a simulated child is an assumption, not a measurement.
 //
 //   node tools/simulate.mjs              a short report for children aged 3 to 6
+//   node tools/simulate.mjs --play [--days 7] [--kind learning] [--minutes 10] [--seed 1]
+//                                        plays real days for simulated children aged 3 to 6, through every
+//                                        station's own script, without pictures (src/frame/sim-day.js), and
+//                                        prints a line per day; errors of a station show with their place
 import { model } from '../content/model/index.js';
 import stateModels from '../content/model/states/index.js';
 import { situation, successors } from '../src/core/state-tree.js';
@@ -69,7 +73,27 @@ export function simulate({ age, skill = 0.9, days = 20, visits = 2, seed = 1, st
   return { state, questions, secure, known: known(model, childFrom(state)), anchorsDone: model.anchors.filter((l) => done(probe[l.id])).map((l) => l.id) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Real days for a simulated child of each age, as a parent's simulation plays them.
+async function playDays({ days = 7, kind = 'learning', minutes = 10, seed = 1 }) {
+  const { newChild } = await import('../src/frame/children.js');
+  const { newSim, simulateDay, daySummary } = await import('../src/frame/sim-day.js');
+  for (const age of [3, 4, 5, 6]) {
+    const random = seeded(seed);
+    let s = newSim(newChild({ name: 'Sim', age, minutes }, { id: `sim${age}`, now: Date.parse('2027-01-04') }), { kind, now: Date.parse('2027-01-04T08:00:00Z') });
+    console.log(`age ${age}, ${kind}, ${minutes} minutes a day`);
+    for (let d = 0; d < days; d++) {
+      s = await simulateDay(model, s, { random });
+      const x = daySummary(s.days.at(-1));
+      console.log(`  day ${x.n}: ${x.minutes} min, ${x.places.join(' ')}; ${x.fitted} of ${x.questions} answers fitted${x.silent ? `, ${x.silent} without answer` : ''}; ${x.secure} skills secure (+${x.newlySecure}), ${x.practising} practising, ${x.shaky} shaky`);
+      for (const e of s.days.at(-1).errors) console.log(`    error in ${e.where}: ${e.error.split('\n')[0]}`);
+    }
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes('--play')) {
+  const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
+  await playDays({ days: Number(arg('days', 7)), kind: arg('kind', 'learning'), minutes: Number(arg('minutes', 10)), seed: Number(arg('seed', 1)) });
+} else if (import.meta.url === `file://${process.argv[1]}`) {
   for (const age of [3, 4, 5, 6]) {
     const r = simulate({ age });
     console.log(`age ${age}: ${r.questions} questions in 20 days, ${r.secure.length} skills secure, ${r.known.size} known, anchors done: ${r.anchorsDone.join(', ') || 'none'}`);

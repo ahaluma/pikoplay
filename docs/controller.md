@@ -65,4 +65,4 @@ How a visit uses the roles after an answer is in [stations](stations.md#after-th
 
 ## Simulation
 
-`node tools/simulate.mjs` lets simulated children of 3 to 6 play the built activities for 20 days through the controller. It checks the rules: children get questions, skills become secure, the anchor probe finds its border, and a child that only guesses becomes secure far less often than one that knows. A simulated child is an assumption, not a measurement; whether real children learn is shown by a test with real children before Version 1.
+`node tools/simulate.mjs` lets simulated children of 3 to 6 play the built activities for 20 days through the controller. It checks the rules: children get questions, skills become secure, the anchor probe finds its border, and a child that only guesses becomes secure far less often than one that knows. `node tools/simulate.mjs --play` plays real days instead, through every station's script, as a parent's [simulation](frame.md#simulation) does. A simulated child is an assumption, not a measurement; whether real children learn is shown by a test with real children before Version 1.

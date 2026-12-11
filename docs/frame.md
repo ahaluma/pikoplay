@@ -82,6 +82,20 @@ shown, and nothing goes back into the child's profile.
 - **Without pictures:** a station's `play` takes `sim`; `src/stations/stage-for.js` then gives it the quiet
   stage (`src/stage/quiet-stage.js`, the stage the tests play on) instead of the real one, and the visit runs
   in a moment.
+- **The days** (`src/frame/sim-day.js`): `newSim(child, { kind })` copies the child (its state and the world's
+  memory, but a day of its own and a new guest). `simulateDay(model, sim, { random })` plays the next day as
+  `game.js` plays a child's day: the morning at the crossroads, the signpost (the simulated child chooses when it
+  is its turn), the places, home with "Shall we go out again?", the treehouse when Piko invites us, and the
+  goodbye at the signpost when the play time is used up. Day 1 is the day the simulation was started, every
+  further day the next date, so skills can become secure (two days) and knobs keep their week. On the quiet stage
+  a line takes 2.5 seconds and a movement 0.8 seconds (`SPEAKING`, `ACTING`), so the play time runs out about as
+  for a child. A visit records its answers (`plan.record`, as a thorough run does); each day keeps its visits, its
+  answers, the skills by status (`secure`, `newlySecure`, `practising`, `shaky`), the ladders (`tasks`) and any
+  error of a station with its place. `daySummary(day)` is the short line for the end of a day.
+- **Kept** with the data under `sims`, the latest five (`keepSim`, `simsOf`, `removeSim` in
+  `src/frame/storage.js`), and in the backup file. Removing a child removes its simulations.
+- **For development:** `node tools/simulate.mjs --play [--days 7] [--kind learning] [--minutes 10]` plays real
+  days for simulated children aged 3 to 6 and prints a line per day, with any station's error.
 
 ## Children
 
@@ -132,7 +146,7 @@ The latest five runs are kept in the stored data (`runs`) and go into the backup
 
 ## Storage
 
-One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings, runs }` (`runs`: the parents' own [runs](#playing-it-yourself)); `settings.language` is the language of the website on this device ([languages](languages.md)). Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
+One entry in `localStorage` under `pikoplay` (`src/frame/storage.js`): `{ version: 1, children: [...], settings, runs, sims }` (`runs`: the parents' own [runs](#playing-it-yourself); `sims`: their [simulations](#simulation)); `settings.language` is the language of the website on this device ([languages](languages.md)). Unreadable data is kept aside under `pikoplay-unreadable` before the game starts fresh. Every change reads the stored data fresh first, so the game and the parents' area open in two tabs do not overwrite each other. A backup file is `{ kind: 'pikoplay-backup', saved, data }`; files from Eulentour are refused.
 
 ## What a device needs
 
