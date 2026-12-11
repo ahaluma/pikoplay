@@ -80,6 +80,7 @@
  "src/frame/scene.js",
  "src/frame/screen.js",
  "src/frame/sim-day.js",
+ "src/frame/sim-report.js",
  "src/frame/storage.js",
  "src/play/sim-child.js",
  "src/play/visit.js",

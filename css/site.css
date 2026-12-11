@@ -159,3 +159,7 @@ details .inner>p:first-child{margin-top:6px}
 .checks li.warn::before{content:"!";color:#c98a1e;left:8px}
 .checks li.hint{color:var(--soft);font-size:15px}
 .checks button,.checks a{margin-left:6px}
+/* A parent's simulation (parents.html, #child/<id>/sim and #sim/<id>) */
+.sim-course{border-collapse:collapse;margin:8px 0}
+.sim-course th,.sim-course td{padding:4px 12px;text-align:right;border-bottom:1px solid #e6d9b8}
+.sim-course th:first-child,.sim-course td:first-child{text-align:left}

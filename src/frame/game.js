@@ -506,6 +506,7 @@ function simScreen(id) {
         ${x.errors ? `<p class="small">${t('sim.errors', { n: x.errors })}</p>` : ''}`
       : `<h2>${t('sim.title', { n: 1 })}</h2><p>${t('sim.start', { name: esc(s.name) })}</p>`}
       <button class="big next-day">${x ? t('sim.next') : t('sim.begin')}</button>
+      ${x ? `<a class="small" href="parents.html#sim/${encodeURIComponent(id)}">${t('sim.toReport')}</a>` : ''}
       <a class="small" href="parents.html">${t('sim.end')}</a></div>`;
   keepAddressLanguage(app);
   started = false; // the next day starts with a tap again (speech and full screen need it)
