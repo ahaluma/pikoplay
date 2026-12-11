@@ -8,10 +8,8 @@
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
-import { Stage } from '../../stage/stage.js';
+import { stageFor, dayOf } from '../stage-for.js';
 import { ScriptStage } from '../../stage/script-stage.js';
-import { Speaker } from '../../stage/speech.js';
-import { beat } from '../../stage/tools.js';
 import { homeBackdrop } from '../../stage/backdrops/home.js';
 import { chooseGuest } from '../pond/index.js';
 import { toStage, SCALE } from './scene.js';
@@ -27,27 +25,22 @@ import { ROOM } from './rooms.js';
 
 export const SCRIPTS = { 'bake-order': bakeOrder, 'bake-cake': bakeCake, 'lay-table': layTable, 'tidy-room': tidyRoom, 'hide-seek': hideSeek, 'shape-box': shapeBox, 'build-stairs': buildStairs, 'soft-shapes': softShapes };
 
-const today = () => new Date().toISOString().slice(0, 10);
-
-export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random, askOut = null, invite = false }) {
+export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random, askOut = null, invite = false, sim = null, day = null }) {
   const script = SCRIPTS[plan.activity];
   if (!script) throw new Error(`Home has no script for ${plan.activity}`);
   const sm = stateModels.find((s) => s.activity === plan.activity);
   const profile = child.state?.profile ?? { age: child.age, character: child.character };
   const player = profile.character ?? child.character ?? 'smiley';
-  beat.tempo = speed;
-  const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
-  const stage = new Stage(root, { speaker });
-  speaker.wake();
   // The kids' room is the boy's or the girl's room, as in Eulentour (the girl's when the parents gave no sex).
   // Every visit starts in the kids' room and goes through at least two rooms (src/stations/home/rooms.js).
   const room = (part) => homeBackdrop(part, { boy: profile.sex === 'boy' });
-  const scripted = new ScriptStage(stage, { backdrop: room(ROOM[plan.activity]), rooms: room, toStage, scale: SCALE });
+  const { scripted, hush } = stageFor({ root, speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null, sim },
+    (stage) => new ScriptStage(stage, { backdrop: room(ROOM[plan.activity]), rooms: room, toStage, scale: SCALE }));
   const out = { ask: askOut ?? (() => false), invite, stay: false, treehouse: false };
   const result = await playVisit({
     model, sm, plan: { ...plan, out }, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
-    state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
+    state: child.state ?? { profile }, day: dayOf(day), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
   });
-  stage.hush();
+  hush();
   return { state: result.state, brought: result.brought, claims: result.claims, stay: out.stay, toTreehouse: out.treehouse };
 }

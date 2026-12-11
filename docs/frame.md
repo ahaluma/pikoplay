@@ -58,8 +58,30 @@ A station module exports `async play(ctx)` and resolves to `{ state, brought, cl
 | `speed` | 1, or 0.03 with `?fast` |
 | `mute` | captions instead of speech, with `?mute` |
 | `timeLeft()` | milliseconds of play time left today |
+| `sim` | null in the game; in a parent's simulation without pictures `{ quiet: true, answer }`: the visit plays on the quiet stage and the simulated child answers ([simulation](#simulation)) |
+| `day` | the day the answers are recorded on; today when not given (a simulation plays days ahead) |
 
 `state` is the child's state after the visit, with every scored answer recorded by `recordAnswer`. If a station's module is missing or broken, the game shows a calm "still being built" card instead of failing.
+
+## Simulation
+
+Parents choose a child and let the game play its days by itself, the child's part included (decided 11 December
+2026; being built step by step). The simulation plays on a copy of the child: it starts from what the child has
+shown, and nothing goes back into the child's profile.
+
+- **The simulated child** (`src/play/sim-child.js`, pure): `newSimChild(kind)` with one of five kinds (learning,
+  knows, half and half, guesses, hesitant). For every answer it first decides whether the answer fits, then how: a
+  wrong answer is a typical child's mistake (a number one off, stopping early when counting by hand, another
+  thing picked), so the world plays it out as for a real child. A learning child knows what lies two years below
+  its age, rarely what lies above it, and gets better with every answer to a skill. A hesitant child sometimes
+  gives no answer. It takes a few seconds to think, sometimes long enough for the answer to count as slow.
+- **Where it answers:** every answer goes through the stage's `answer(spec)`. For a question to the child, the
+  visit runner passes the question, `correct` and `check` along (`src/play/visit.js`), so the simulated child
+  knows which choice fits; a `putOut` is checked after every thing put out, because its check looks at the world.
+  A choice without a known solution (the signpost, going out again) is the child's own.
+- **Without pictures:** a station's `play` takes `sim`; `src/stations/stage-for.js` then gives it the quiet
+  stage (`src/stage/quiet-stage.js`, the stage the tests play on) instead of the real one, and the visit runs
+  in a moment.
 
 ## Children
 

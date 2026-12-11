@@ -10,11 +10,9 @@
 import stateModels from '../../../content/model/states/index.js';
 import { ageGroup } from '../../core/age-group.js';
 import { playVisit } from '../../play/visit.js';
-import { Stage } from '../../stage/stage.js';
+import { stageFor, dayOf } from '../stage-for.js';
 import { ScriptStage } from '../../stage/script-stage.js';
-import { Speaker } from '../../stage/speech.js';
 import { pickGuest, mayBeGuest } from '../../frame/day.js';
-import { beat } from '../../stage/tools.js';
 import { pondBackdrop } from '../../stage/backdrops/pond.js';
 import { ditchBackdrop } from '../../stage/backdrops/ditch.js';
 import { toStage, SCALE } from './scene.js';
@@ -33,8 +31,6 @@ const SCENES = {
   'pick-flowers': { backdrop: ditchBackdrop, toStage: ditch.toStage, scale: ditch.SCALE },
 };
 
-const today = () => new Date().toISOString().slice(0, 10);
-
 // The guest, when the setup has one: the guest of the day (plan.guest, src/frame/day.js), who comes along to
 // every place, or anybody but the player's character (pickGuest).
 export function chooseGuest(plan, player, random = Math.random, sex = null) {
@@ -43,22 +39,19 @@ export function chooseGuest(plan, player, random = Math.random, sex = null) {
   return pickGuest(player, random, sex);
 }
 
-export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random }) {
+export async function play({ root, child, model, plan, speed = 1, mute = false, random = Math.random, sim = null, day = null }) {
   const script = SCRIPTS[plan.activity];
   if (!script) throw new Error(`The pond has no script for ${plan.activity}`);
   const sm = stateModels.find((s) => s.activity === plan.activity);
   const profile = child.state?.profile ?? { age: child.age, character: child.character };
   const player = profile.character ?? child.character ?? 'smiley';
-  beat.tempo = speed;
-  const speaker = new Speaker({ tempo: speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null });
-  const stage = new Stage(root, { speaker });
-  speaker.wake();
   const scene = SCENES[plan.activity];
-  const scripted = new ScriptStage(stage, { backdrop: scene.backdrop(), toStage: scene.toStage, scale: scene.scale });
+  const { scripted, hush } = stageFor({ root, speed, mute, group: ageGroup(profile.age ?? child.age), player, sex: profile.sex ?? null, sim },
+    (stage) => new ScriptStage(stage, { backdrop: scene.backdrop(), toStage: scene.toStage, scale: scene.scale }));
   const result = await playVisit({
     model, sm, plan, script, stage: scripted, cast: { player, guest: chooseGuest(plan, player, random, profile.sex ?? null) },
-    state: child.state ?? { profile }, day: today(), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
+    state: child.state ?? { profile }, day: dayOf(day), random, brought: child.memory?.brought ?? [], claims: child.memory?.claims ?? [],
   });
-  stage.hush();
+  hush();
   return { state: result.state, brought: result.brought, claims: result.claims };
 }

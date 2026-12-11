@@ -372,7 +372,9 @@ async function ask(ctx, scene, { q, types, day, state, level = null }) {
       answer.onCount = (i) => stage.say(ctx.character(along), `${Word(i)}.`);
     }
     const started = stage.now?.() ?? Date.now();
-    const got = await stage.answer({ ...answer, asker: ctx.character(p.asks), wait: WAIT_MS });
+    // question, correct and check go along for a simulated child (src/play/sim-child.js); the stage itself only
+    // uses the kind of answer and what can be chosen.
+    const got = await stage.answer({ ...answer, asker: ctx.character(p.asks), wait: WAIT_MS, question: q, correct: spec.correct, check: spec.check });
     const ms = (stage.now?.() ?? Date.now()) - started;
     ctx.asked.push(q);
     // What was asked and answered, for the report of a thorough run (src/core/thorough.js). Only plain values

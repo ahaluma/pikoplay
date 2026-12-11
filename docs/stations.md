@@ -79,7 +79,7 @@ The tests (`test/visit.test.mjs`) play many visits with a fake stage and check t
 
 ## The stage
 
-Scripts draw in their own frame of 1600 × 900 script units and only use the methods in `STAGE_API` (`src/stage/script-stage.js`); `test/helpers/fake-stage.mjs` has exactly the same ones. `ScriptStage` maps that narrow API onto the real stage (`src/stage/stage.js`, see [the stage](stage.md)): it converts script units to the stage grid with the station's `toStage` and one uniform scale, and turns each `answer` spec into the stage's inputs (cards, words, thumbs, taps). Each station's `scene.js` holds its places in script units and its `toStage`.
+Scripts draw in their own frame of 1600 × 900 script units and only use the methods in `STAGE_API` (`src/stage/script-stage.js`); the quiet stage (`src/stage/quiet-stage.js`, which the tests use as `test/helpers/fake-stage.mjs`) has exactly the same ones. `ScriptStage` maps that narrow API onto the real stage (`src/stage/stage.js`, see [the stage](stage.md)): it converts script units to the stage grid with the station's `toStage` and one uniform scale, and turns each `answer` spec into the stage's inputs (cards, words, thumbs, taps). Each station's `scene.js` holds its places in script units and its `toStage`.
 
 ## Playing a station
 
