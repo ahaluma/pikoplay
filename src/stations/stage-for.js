@@ -7,7 +7,8 @@
 //                  called without pictures, so no picture is drawn there
 //     sim          null in the game; in a simulation without pictures { quiet: true, answer(spec, first, stage),
 //                  speaking, acting, onStage(stage) }: how long a line and a movement take on the quiet stage's clock,
-//                  and onStage gets the quiet stage, so the simulation can read its clock afterwards
+//                  and onStage gets the quiet stage, so the simulation can read its clock afterwards;
+//                  { answer } in a simulation with pictures: the real stage, and the simulated child answers there
 import { Stage } from '../stage/stage.js';
 import { Speaker } from '../stage/speech.js';
 import { beat } from '../stage/tools.js';
@@ -23,7 +24,10 @@ export function stageFor({ root, speed = 1, mute = false, group, player, sex = n
   const speaker = new Speaker({ tempo: speed, mute, group, player, sex });
   const stage = new Stage(root, { speaker });
   speaker.wake();
-  return { scripted: make(stage), hush: () => stage.hush() };
+  const scripted = make(stage);
+  // A simulation with pictures: the simulated child answers on the real stage (ScriptStage.autoAnswer).
+  if (sim?.answer) scripted.auto = sim.answer;
+  return { scripted, hush: () => stage.hush() };
 }
 
 // The day a visit is recorded on: the simulated day, or today.

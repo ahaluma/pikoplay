@@ -248,6 +248,14 @@ export default {
   'install.start': 'Start playing',
 
   // A parent plays it themselves (parents.html, play.html?run=, src/frame/run-report.js)
+  'sim.title': 'Simulation · day {n}',
+  'sim.start': 'The game plays a whole day by itself, {name}’s part included. Nothing of it counts for {name}.',
+  'sim.begin': 'Simulate the first day',
+  'sim.dayOver': 'Day {n} is over.',
+  'sim.daySummary': '{questions} questions, {fitted} answers fitted. Skills secure: {secure} ({newly} new today). Practising: {practising}.',
+  'sim.errors': 'Something went wrong in {n} scenes. The day went on.',
+  'sim.next': 'Simulate the next day',
+  'sim.end': 'End',
   'run.h': 'Play it yourself',
   'run.p': 'Play the places the way your child would, for an age you choose. Every question that age can get comes up once, with no play time and no question limit. Nothing counts for your children. Afterwards you get a report, built like the learning report of a child.',
   'run.best': 'The best way to get to know PikoPlay: play a round yourself, then take the ideas into everyday life.',

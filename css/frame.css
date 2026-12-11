@@ -69,3 +69,7 @@
 .firefly{animation:firefly 6s ease-in-out infinite}
 @keyframes firefly{0%,100%{transform:translate(0,0);opacity:.2}30%{opacity:1}50%{transform:translate(18px,-26px);opacity:.9}80%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.ball-roll,.ball-spin,.ball-play,.twinkle,.firefly{animation:none}.shooting{display:none}}
+/* A parent's simulation (src/frame/game.js, ?sim=): a quiet sign on the stage, and the card between the days. */
+.sim-badge{position:fixed;top:12px;left:50%;transform:translateX(-50%);margin:0;padding:4px 14px;border-radius:999px;background:rgba(255,241,199,.85);color:#5a3a22;font-size:14px;pointer-events:none;z-index:5}
+.sim-card h2{margin:6px 0 0;font-size:26px}
+.sim-card .small{display:block;margin-top:12px}

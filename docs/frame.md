@@ -92,6 +92,17 @@ shown, and nothing goes back into the child's profile.
   for a child. A visit records its answers (`plan.record`, as a thorough run does); each day keeps its visits, its
   answers, the skills by status (`secure`, `newlySecure`, `practising`, `shaky`), the ladders (`tasks`) and any
   error of a station with its place. `daySummary(day)` is the short line for the end of a day.
+- **With pictures** (`play.html?sim=<id>`, `src/frame/game.js`): a card for the parents (in the device's
+  language) starts the first day; a tap is needed, because speech and full screen need one. The day plays on the
+  real stage with the child's character, voices and the guest of the day, and a small sign "Simulation · day N"
+  above it. `stageFor` gives the script stage the simulated child (`scripted.auto`), and
+  `ScriptStage.autoAnswer` lets it answer there: a choice shows the cards, thumbs or rings as for a child and the
+  simulated child taps the one it chose (a tap in the scene with the pointing hand); feeding, putting out and
+  counting along move the things through the station's own callbacks, with a ring at each thing touched; no
+  answer lets the waiting run out, so the help shows. The play time is the real time the day took (divided by
+  the speed with `?fast`). After the evening pictures the card says how the day went (questions, answers that
+  fitted, skills secure and new today, skills practising, scenes that went wrong) and offers the next day or the
+  end. The house leaves the day; nothing of it is kept.
 - **Kept** with the data under `sims`, the latest five (`keepSim`, `simsOf`, `removeSim` in
   `src/frame/storage.js`), and in the backup file. Removing a child removes its simulations.
 - **For development:** `node tools/simulate.mjs --play [--days 7] [--kind learning] [--minutes 10]` plays real
